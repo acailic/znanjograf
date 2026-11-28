@@ -14,7 +14,7 @@ from tests import helpers
 FIGURES = Path(__file__).parent / "fixtures" / "figures.json"
 QUESTION = "mat-brojevi-do-10-q1"  # a grade-1 question
 ALT = "Brojevna prava od 0 do 10 sa oznakom na broju 7."
-KIND_CODE, ALT_CODE, PARAM, GEOMETRY = "V9-figure-kind", "V9-figure-alt", "V9-figure-param", "V9-figure-geometry"
+KIND_CODE, ALT_CODE, PARAM, GEOMETRY, SPACING = "V9-figure-kind", "V9-figure-alt", "V9-figure-param", "V9-figure-geometry", "V9-figure-spacing"
 
 
 def fig(kind: str, **params) -> dict:
@@ -303,6 +303,113 @@ class FigureGeometryTest(FigureCase):
         self.assertEqual(self.codes(spec), {PARAM})
         spec = fig("polygon", vertices=self.oblique, sides=[{"index": 0, "label": 5}])
         self.assertEqual(self.codes(spec), {PARAM})
+
+
+class FigureSpacingTest(FigureCase):
+    """A text that states the spacing of the labels of a coordinate system, and the ticks the page really draws."""
+
+    def stated(self, spec: dict, prompt: object) -> list[tuple[str, str]]:
+        """(code, message) of V9 on the fixture with ``spec`` as the figure of ``QUESTION`` and ``prompt`` as its prompt."""
+        raw = helpers.fixture_raw()
+        question = helpers.question(raw, QUESTION)
+        question["figure"], question["prompt"] = spec, prompt
+        issues = Issues()
+        figure.run(Corpus.from_raw("math", raw), issues)
+        return [(issue.code, issue.message) for issue in issues]
+
+    def test_the_step_of_an_axis_is_the_renderers(self):
+        # The table of tests/node/figure.test.js ``ticksBetween``: a change there is a change here.
+        table = [
+            (-6, 6, False, 1), (-6, 6, True, 1), (-7, 7, False, 2), (-7, 7, True, 1),  # fifteen labels keep apart stacked, not under the axis
+            (0, 18, False, 2), (0, 600, True, 50), (0, 600, False, 100), (0, 4, False, 1), (0, 14, False, 2), (0, 20, False, 2),
+            (0, 1000000, False, 500000), (0.5, 2.5, False, 0.5),
+        ]
+        for low, high, stacked, step in table:
+            with self.subTest(low=low, high=high, stacked=stacked):
+                self.assertEqual(figure.axes_step(low, high, stacked), step)
+
+    def test_no_axis_carries_more_than_fifteen_labels_and_they_keep_apart(self):
+        for low, high in [(-7, 7), (0, 18), (0, 20), (0, 600), (0, 1000000)]:
+            for stacked in (False, True):
+                with self.subTest(low=low, high=high, stacked=stacked):
+                    step = figure.axes_step(low, high, stacked)
+                    self.assertLessEqual((high - low) / step + 1, figure.AXES_LABELS)
+                    room = figure.AXES_ROOM[stacked] / ((high - low) / step)
+                    need = figure.AXES_FONT + 1 if stacked else max(figure._axes_label_length(value) for value in (low, high)) * figure.AXES_CHAR_W + 4
+                    self.assertGreaterEqual(room, need)
+
+    def test_the_label_as_the_renderer_writes_it(self):
+        self.assertEqual([figure._axes_label_length(value) for value in (6, -6, 0.5, 1500, -10000)], [1, 2, 3, 5, 7])
+
+    def test_a_stated_spacing_the_figure_draws_is_silent(self):
+        both = fig("axes", xmin=-6, xmax=6, ymin=-6, ymax=6)
+        self.assertEqual(self.stated(both, "Razmak između susednih oznaka na obe ose je $1$."), [])
+        self.assertEqual(self.stated(both, "U koordinatnom sistemu su tačke $A$ i $B$, a razmak između susednih oznaka je $1$."), [])
+        self.assertEqual(self.stated(both, "Tačke su nacrtane u koordinatnom sistemu."), [])  # nothing stated, nothing judged
+        long = fig("axes", xmin=0, xmax=18, ymin=-5, ymax=5)
+        # Each axis that states a spacing does it in its own sentence: a clause without the phrase is not read.
+        both = "Razmak između susednih oznaka na horizontalnoj osi je $2$ sata. Razmak između susednih oznaka na vertikalnoj osi je $1$ stepen."
+        self.assertEqual(self.stated(long, both), [])
+        self.assertEqual(self.stated(long, "Na vodoravnoj osi razmak između susednih oznaka je $2$ sata, a na uspravnoj na svaki stepen."), [])
+        self.assertEqual(self.stated(long, "Na osi x razmak između susednih oznaka je $2$ sata."), [])
+
+    def test_a_decimal_spacing_is_read_whole(self):
+        thin = fig("axes", xmin=0.5, xmax=2.5, ymin=0, ymax=1)  # the horizontal axis takes every second tenth, the vertical one whole numbers
+        horizontal = "Razmak između susednih oznaka na horizontalnoj osi je"
+        self.assertEqual(self.stated(thin, f"{horizontal} $0{{,}}5$."), [])
+        self.assertEqual(self.stated(thin, f"{horizontal} 0,5."), [])  # as an alt text writes it
+        self.assertEqual(
+            self.stated(thin, f"{horizontal} $1$."),
+            [(SPACING, "axes: tekst zadatka kaže da je razmak između susednih oznaka 1, a slika ga crta 0,5 na horizontalnoj osi")],
+        )
+        self.assertEqual(  # without a named axis the sentence speaks of both
+            self.stated(thin, "Razmak između susednih oznaka je $0{,}5$."),
+            [(SPACING, "axes: tekst zadatka kaže da je razmak između susednih oznaka 0,5, a slika ga crta 1 na vertikalnoj osi")],
+        )
+
+    def test_each_axis_is_judged_by_its_own_sentence(self):
+        long = fig("axes", xmin=0, xmax=18, ymin=-5, ymax=5)
+        wrong = self.stated(long, "Razmak između susednih oznaka na horizontalnoj osi je $2$ sata. Razmak između susednih oznaka na vertikalnoj osi je $2$ stepena.")
+        self.assertEqual(wrong, [(SPACING, "axes: tekst zadatka kaže da je razmak između susednih oznaka 2, a slika ga crta 1 na vertikalnoj osi")])
+
+    def test_an_axis_named_by_its_letter(self):
+        long = fig("axes", xmin=0, xmax=18, ymin=-5, ymax=5)
+        self.assertEqual(
+            self.stated(long, "Na osi x razmak između susednih oznaka je $5$ sati."),
+            [(SPACING, "axes: tekst zadatka kaže da je razmak između susednih oznaka 5, a slika ga crta 2 na horizontalnoj osi")],
+        )
+        self.assertEqual(
+            self.stated(long, "Sa osom y razmak između susednih oznaka je $5$ stepena."),
+            [(SPACING, "axes: tekst zadatka kaže da je razmak između susednih oznaka 5, a slika ga crta 1 na vertikalnoj osi")],
+        )
+
+    def test_a_stated_spacing_the_figure_does_not_draw_is_reported_per_axis(self):
+        wide = fig("axes", xmin=-7, xmax=7, ymin=-7, ymax=7)
+        self.assertEqual(
+            self.stated(wide, "Razmak između susednih oznaka je $1$. Gde je tačka $A$?"),
+            [(SPACING, "axes: tekst zadatka kaže da je razmak između susednih oznaka 1, a slika ga crta 2 na horizontalnoj osi")],
+        )
+        tall = fig("axes", xmin=0, xmax=5, ymin=0, ymax=600)
+        self.assertEqual(
+            self.stated(tall, "Na vertikalnoj osi razmak između susednih oznaka je $100$."),
+            [(SPACING, "axes: tekst zadatka kaže da je razmak između susednih oznaka 100, a slika ga crta 50 na vertikalnoj osi")],
+        )
+        both = self.stated(tall, "Razmak između susednih oznaka na obe ose je $10$.")
+        self.assertEqual([code for code, _ in both], [SPACING, SPACING])
+        self.assertEqual([message.rsplit(" ", 3)[-3:] for _, message in both], [["na", "horizontalnoj", "osi"], ["na", "vertikalnoj", "osi"]])
+
+    def test_alt_is_read_as_well_as_the_prompt(self):
+        both = fig("axes", xmin=-7, xmax=7, ymin=-7, ymax=7, alt="Koordinatne ose od -7 do 7. Razmak između susednih oznaka je 1.")
+        self.assertEqual(
+            self.stated(both, "Gde je tačka $A$?"),
+            [(SPACING, "axes: „alt“ kaže da je razmak između susednih oznaka 1, a slika ga crta 2 na horizontalnoj osi")],
+        )
+
+    def test_spacing_is_not_judged_on_a_broken_figure(self):
+        broken = fig("axes", xmin=5, xmax=5, ymin=0, ymax=10)
+        self.assertEqual(self.stated(broken, "Razmak između susednih oznaka je $1$."), [(PARAM, "axes: „xmax“ mora biti veći od „xmin“ (xmin je 5, a xmax 5)")])
+        other = fig("clock", hour=13, minute=0, alt="Sat. Razmak između susednih oznaka je 1.")
+        self.assertEqual(self.stated(other, "Razmak između susednih oznaka je $1$."), [(PARAM, "clock: parametar „hour“ mora biti ceo broj od 1 do 12, a jeste „13“")])
 
 
 class FigureRunTest(FigureCase):

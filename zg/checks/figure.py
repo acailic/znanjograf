@@ -23,9 +23,12 @@ SIDE_TOLERANCE = 0.01  # a side label may differ from the length of its side by 
 MAX_TICKS = 60  # a longer number line is more than site/js/figure.js draws
 MAX_PARTS = 120  # equal parts (``subticks``) a number line may be cut into: the renderer keeps them 12 px apart
 MAX_LINES = 2  # straight lines (``lines``) drawn in a coordinate system: the second is dashed, there is no third style
+AXES_LABELS = 15  # most labels on one axis of a coordinate system: a pupil counts them to read a point
+AXES_FONT, AXES_CHAR_W = 14, 8  # the label font size in px, and the renderer's estimate of one label character
+AXES_ROOM = (268, 236)  # px of the plot: its width for a horizontal axis, its height for a vertical one
 
-KIND_CODE, ALT_CODE, PARAM_CODE, GEOMETRY_CODE = (
-    "V9-figure-kind", "V9-figure-alt", "V9-figure-param", "V9-figure-geometry",
+KIND_CODE, ALT_CODE, PARAM_CODE, GEOMETRY_CODE, SPACING_CODE = (
+    "V9-figure-kind", "V9-figure-alt", "V9-figure-param", "V9-figure-geometry", "V9-figure-spacing",
 )
 
 # ----- parameter schema -------------------------------------------------------------------
@@ -328,6 +331,70 @@ def _geometry(spec: dict) -> list[str]:
     return found
 
 
+# ----- the ticks of a coordinate system ----------------------------------------------------
+
+# The rule of ``ticksBetween`` in site/js/figure.js, kept here so that a text which states the spacing between the
+# labels can be checked against what the page draws. The two change together, and their tests hold one table of ranges.
+# The axis may be named before the phrase („Na vertikalnoj osi razmak …“) or after it („… oznaka na obe ose je $1$“).
+_STATED_SPACING = re.compile(
+    r"(?P<before>[^.;!?]{0,60}?)razmak između susednih oznaka(?P<where>[^.;!?]*?)(?:je\s*)?\$?(?P<stated>\d+(?:,\d+)?)\$?",
+    re.IGNORECASE,
+)
+_AXIS_NAME = {"x": "horizontalnoj osi", "y": "vertikalnoj osi"}
+# How a sentence names an axis: the usual words, and the axis by its letter („na osi x“, „osom y“).
+_NAMED_AXIS = {"x": ("horizontal", "vodorav", r"\bos[a-z]*\s+x\b"), "y": ("vertikal", "usprav", r"\bos[a-z]*\s+y\b")}
+
+
+def _axes_label_length(value: object) -> int:
+    """Characters of ``value`` as the renderer writes it on an axis: a minus sign, groups of three digits, a decimal comma."""
+    number = abs(float(value))
+    whole, _, fraction = (str(int(number)) if number.is_integer() else repr(number)).partition(".")
+    grouped = len(whole) + (len(whole) - 1) // 3
+    return grouped + (len(fraction) + 1 if fraction else 0) + (1 if float(value) < 0 else 0)
+
+
+def axes_step(low: float, high: float, stacked: bool = False) -> float:
+    """Spacing of the labelled ticks the renderer draws on an axis from ``low`` to ``high``; ``stacked`` for a vertical one."""
+    span = high - low
+    need = AXES_FONT + 1 if stacked else max(_axes_label_length(value) for value in (low, high)) * AXES_CHAR_W + 4
+    smallest = max(span / (AXES_LABELS - 1), span * need / AXES_ROOM[stacked])
+    # The step is 1, 2, 5, 10, … times a power of ten; between whole numbers it is never smaller than 1.
+    whole = float(low).is_integer() and float(high).is_integer()
+    unit = max(1 if whole else 1e-6, 10 ** math.floor(math.log10(smallest)))
+    return next(multiple for multiple in (1, 2, 5, 10) if multiple * unit >= smallest * (1 - 1e-9)) * unit
+
+
+def named_axis(text: str) -> str:
+    """``"x"`` or ``"y"`` for the part of a sentence that names one axis of a coordinate system, else ``""``."""
+    lowered = text.lower()
+    if any(re.search(pattern, lowered) for pattern in _NAMED_AXIS["x"]):
+        return "x"
+    return "y" if any(re.search(pattern, lowered) for pattern in _NAMED_AXIS["y"]) else ""
+
+
+def _spacing(spec: dict, place: str, text: object) -> list[str]:
+    """What is wrong where a ``text`` (the ``place``: the prompt or ``alt``) states a spacing of the labels the figure does not draw.
+
+    Called only on an axes figure without a parameter problem. A text that states no spacing is not judged.
+    """
+    if not isinstance(text, str):
+        return []
+    # A decimal point between digits would end the sentence for the pattern: in a spacing it is a decimal comma.
+    found, drawn = [], None
+    for match in _STATED_SPACING.finditer(re.sub(r"(?<=\d)\.(?=\d)", ",", text).replace("{,}", ",")):
+        if drawn is None:  # the renderer's rule is needed only for a figure whose text states a spacing
+            drawn = {"x": axes_step(spec["xmin"], spec["xmax"]), "y": axes_step(spec["ymin"], spec["ymax"], stacked=True)}
+        stated = float(match["stated"].replace(",", "."))
+        axes = named_axis(match["where"]) or named_axis(match["before"]) or "xy"
+        for axis in axes:
+            if not math.isclose(drawn[axis], stated, rel_tol=1e-9):
+                found.append(
+                    f"axes: {place} kaže da je razmak između susednih oznaka {_quantity(stated)}, "
+                    f"a slika ga crta {_quantity(drawn[axis])} na {_AXIS_NAME[axis]}"
+                )
+    return found
+
+
 # ----- the gate ---------------------------------------------------------------------------
 
 
@@ -387,5 +454,13 @@ def run(corpus: Corpus, issues: Issues) -> None:
             continue
         question_id = question.get("id")
         where = question_id if isinstance(question_id, str) else "-"
-        for code, message in _problems(question["figure"]):
+        spec = question["figure"]
+        problems = _problems(spec)
+        if not problems and isinstance(spec, dict) and spec["kind"] == "axes":  # spacing is worth judging only on sound parameters
+            problems += [
+                (SPACING_CODE, message)
+                for place, text in (("tekst zadatka", question.get("prompt")), ("„alt“", spec["alt"]))
+                for message in _spacing(spec, place, text)
+            ]
+        for code, message in problems:
             issues.add(corpus.question_file.get(where, "-"), where, code, message)

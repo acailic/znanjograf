@@ -277,6 +277,7 @@ Kad u `check` uđe `pi` ili koren broja koji nije kvadrat, vrednost nije tačan 
 - `kind` je jedna od dvanaest vrsta (`V9-figure-kind`).
 - `alt` je običan tekst od najmanje 20 znakova (`V9-figure-alt`) koji opisuje sliku dovoljno da se zadatak reši i bez nje. Sajt ga ispisuje i kad sliku ne može da nacrta, i čita ga čitaču ekrana. Prikaže se onakav kakav je, bez iscrtavanja formula: brojevi se u njemu pišu ciframa, a ne u `$…$`.
 - Parametri koje vrsta nema, obavezni parametar koji nedostaje i vrednosti koje se ne slažu prijavljuju `V9-figure-param`.
+- Kod `axes` oznake na osama bira crtač: svaki ceo broj dok oznake imaju mesta, inače svaki drugi, peti, deseti … od nule. Tekst ili `alt` koji navodi razmak između susednih oznaka mora da se slaže s tim (`V9-figure-spacing`). Od −7 do 7 oznake na horizontalnoj osi idu na svaka 2, a na vertikalnoj na svaki broj, pa je za gust sistem bolje uzeti raspon od −6 do 6. Osa se u toj rečenici imenuje rečima (horizontalna ili vodoravna, vertikalna ili uspravna) ili slovom („na osi x“); bez imena važi za obe ose. Svaka osa navodi razmak u svojoj rečenici s tom frazom.
 
 Obavezni parametri su podebljani; ostali mogu da izostanu. Kod `numberline` parametar `subticks` deli razmak između dve susedne oznake na toliko jednakih delova; crtići između su kraći i bez natpisa (za razlomke i decimale na pravoj).
 
@@ -291,7 +292,7 @@ Obavezni parametri su podebljani; ostali mogu da izostanu. Kod `numberline` para
 | `grid` | **`cols`**, **`rows`** (celi brojevi od 1 do 15), `cells` (niz parova `[red, kolona]`) | svako polje u mreži; red i kolona se broje od nule |
 | `polygon` | **`vertices`** (niz parova `[x, y]`), `sides` (niz stavaka `{index, label}`), `labels` (niz stavaka `{text, x, y}`) | od 3 do 8 temena; `index` je redni broj temena; natpis strane s brojem mora odgovarati dužini te strane do 1 % (`V9-figure-geometry`) |
 | `angle` | **`degrees`** (broj od 0 do 360), `label` (tekst), `vertex` (par `[x, y]`) | |
-| `axes` | **`xmin`**, **`xmax`**, **`ymin`**, **`ymax`** (brojevi), `points` (niz stavaka `{x, y, label}`), `lines` (niz najviše dve stavke `{k, n}`, svaka crta pravu `y = kx + n` u polju koordinatnog sistema; druga je isprekidana; prava van polja se ne crta) | `xmax` veći od `xmin` i `ymax` veći od `ymin`; svaka tačka unutar osa; najviše dve prave u `lines` |
+| `axes` | **`xmin`**, **`xmax`**, **`ymin`**, **`ymax`** (brojevi), `points` (niz stavaka `{x, y, label}`), `lines` (niz najviše dve stavke `{k, n}`, svaka crta pravu `y = kx + n` u polju koordinatnog sistema; druga je isprekidana; prava van polja se ne crta) | `xmax` veći od `xmin` i `ymax` veći od `ymin`; svaka tačka unutar osa; najviše dve prave u `lines`. Oznake na osi idu na svaki ceo broj dok ih ima najviše 15 i dok se ne dodiruju, a inače na svaka 2, 5, 10 …; nula je uvek označena. Kad tekst zadatka kaže „razmak između susednih oznaka je …“, taj broj mora da bude razmak koji slika crta (`V9-figure-spacing`) |
 | `clock` | **`hour`** (ceo broj od 1 do 12), **`minute`** (ceo broj od 0 do 59) | |
 | `table` | **`columns`** (niz tekstova), **`rows`** (niz nizova tekstova) | bar jedna kolona; svaki red ima onoliko ćelija koliko `columns` |
 
@@ -645,6 +646,7 @@ Transliteracija bez rečnika čita svaki par kao jedno slovo, pa pogrešna klasi
 | `V9-figure-alt` | `alt` nedostaje, nije tekst, ili ima manje od 20 znakova |
 | `V9-figure-param` | parametar slike je nepoznat, obavezan parametar nedostaje, ili se vrednosti ne slažu |
 | `V9-figure-geometry` | natpis strane mnogougla s brojem ne odgovara dužini te strane do 1 % |
+| `V9-figure-spacing` | tekst ili `alt` navodi razmak između susednih oznaka koordinatnog sistema, a slika crta drugi |
 | `V10-dollar` | neparan broj znakova `$` u tekstu, ili prazna formula `$…$` |
 | `V11-alias-chain` | alias je cilj drugog aliasa |
 | `V11-alias-target` | vrednost aliasa nije neprazan niz postojećih tema |

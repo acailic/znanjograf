@@ -16,6 +16,7 @@ const PAD = 16; // canvas margin, px
 const FONT = 14; // label font size, px
 const CHAR_W = 8; // estimated width of one label character at FONT
 const MINOR_GAP = 12; // least distance between two neighbouring minor ticks, px
+const MAX_LABELS = 15; // most labels on one axis of a coordinate system: a pupil counts them to read a point
 const STROKE = 'stroke="currentColor" fill="none"';
 const ACCENT = 'fill="var(--zg-accent, currentColor)"';
 
@@ -363,13 +364,17 @@ function axes({ xmin, xmax, ymin, ymax, points = [], lines }) {
 
   let grid = "";
   let body = `<path class="zg-axis" d="M${px(x(axisX))} ${bottom}v${top - bottom}M${left} ${px(y(axisY))}h${right - left}" ${STROKE}/>`;
-  for (const value of ticksBetween(xmin, xmax)) {
+  for (const value of ticksBetween(xmin, xmax, right - left, false)) {
     grid += `M${px(x(value))} ${top}v${bottom - top}`;
     body += text(x(value), y(axisY) + (xBelow ? 18 : -6), formatNumber(value));
   }
-  for (const value of ticksBetween(ymin, ymax)) {
+  for (const value of ticksBetween(ymin, ymax, bottom - top, true)) {
     grid += `M${left} ${px(y(value))}h${right - left}`;
-    if (value !== axisY) body += text(x(axisX) + (yLeft ? -6 : 6), y(value) + 5, formatNumber(value), { anchor: yLeft ? "end" : "start" });
+    if (value !== 0) {
+      // Where the horizontal axis lies on the edge of the plot, its own value is written beside the line, not across it.
+      const beside = value === axisY ? (axisY === ymin ? -4 : 14) : 5;
+      body += text(x(axisX) + (yLeft ? -6 : 6), y(value) + beside, formatNumber(value), { anchor: yLeft ? "end" : "start" }); // zero is written once, under the horizontal axis
+    }
   }
   body = `<path class="zg-grid" d="${grid}" stroke="var(--zg-ink, currentColor)" stroke-opacity="0.15" fill="none"/>` + body;
   for (const [index, { k, n }] of (lines ?? []).entries()) {
@@ -477,13 +482,20 @@ function formatNumber(value) {
   return `${value < 0 ? "\u2212" : ""}${fraction === undefined ? grouped : `${grouped},${fraction}`}`;
 }
 
-/** Tick values from min to max in a 1-2-5 step that keeps them near eight per axis. */
-function ticksBetween(min, max) {
-  const rough = (max - min) / 8;
-  const unit = 10 ** Math.floor(Math.log10(rough));
-  const step = [1, 2, 5, 10].find((multiple) => multiple * unit >= rough) * unit;
+/** The tick values of an axis: every integer while the labels keep apart on `room` pixels, then every 2, 5, 10, … */
+function ticksBetween(min, max, room, stacked) {
+  // A pupil counts the labels to read a point, so the rule is written for reading, not for a pleasing density:
+  // whole numbers wherever they keep apart, and never a missing zero, because the ticks are multiples of the
+  // step, so zero is one of them whenever it lies in range. Labels of a vertical axis (`stacked`) lie one
+  // under another: it is their height, not their width, that keeps them apart.
+  const span = max - min;
+  const need = stacked ? FONT + 1 : Math.max(...[min, max].map((value) => chars(formatNumber(value)).length)) * CHAR_W + 4;
+  const smallest = Math.max(span / (MAX_LABELS - 1), (span * need) / room);
+  // The step is 1, 2, 5, 10, … times a power of ten; between whole numbers it is never smaller than 1.
+  const unit = Math.max(Number.isInteger(min) && Number.isInteger(max) ? 1 : 1e-6, 10 ** Math.floor(Math.log10(smallest)));
+  const step = [1, 2, 5, 10].find((multiple) => multiple * unit >= smallest * (1 - 1e-9)) * unit;
   const values = [];
-  for (let value = min; value <= max + step * 1e-9; value += step) values.push(Number(value.toPrecision(12)));
+  for (let value = Math.ceil(min / step - 1e-9) * step; value <= max + step * 1e-9; value += step) values.push(Number(value.toPrecision(12)));
   return values;
 }
 

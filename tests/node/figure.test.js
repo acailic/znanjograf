@@ -420,6 +420,84 @@ test("an unknown or malformed spec throws ZG_FIGURE", () => {
   for (const spec of bad) assert.throws(() => renderFigure(spec), { name: "Error", message: "ZG_FIGURE" }), JSON.stringify(spec);
 });
 
+/* The tick labels of an axes figure: a pupil counts them to read a point. */
+const WHOLE = (from, to) => Array.from({ length: to - from + 1 }, (_, at) => from + at);
+
+/** Whole numbers as the module writes them, with a minus sign before the negative ones. */
+const asWritten = (from, to) => WHOLE(from, to).map((value) => (value < 0 ? `\u2212${-value}` : String(value)));
+
+/** The tick labels of both axes of a figure without points: those under or over the horizontal axis, and those beside the vertical one. */
+function axisLabels(figure) {
+  const labelled = [...renderFigure(figure).svg.matchAll(/<text\b([^>]*)>([^]*?)<\/text>/g)].map((m) => [/text-anchor="([^"]*)"/.exec(m[1])[1], unescapeXml(m[2])]);
+  return {
+    x: labelled.filter(([anchor]) => anchor === "middle").map(([, label]) => label),
+    y: labelled.filter(([anchor]) => anchor !== "middle").map(([, label]) => label),
+  };
+}
+
+/** Every label of the axis as the number it names. */
+function numbers(labels) {
+  return labels.map((label) => Number(label.replace("\u2212", "-").replace(",", ".")));
+}
+
+test("an axis is labelled with every whole number where the labels keep apart", () => {
+  const { x, y } = axisLabels({ ...SYSTEM, xmin: -6, xmax: 6, ymin: -6, ymax: 6 });
+  assert.deepEqual(x, asWritten(-6, 6));
+  // Zero is written once, under the horizontal axis, so the vertical axis lists the rest.
+  assert.deepEqual(y, asWritten(-6, -1).concat(asWritten(1, 6)));
+  const single = axisLabels({ ...SYSTEM, xmin: 0, xmax: 4, ymin: 0, ymax: 10 });
+  assert.deepEqual(single.x, asWritten(0, 4), "no halves between whole bounds");
+  assert.deepEqual(single.y, asWritten(1, 10));
+  // Without zero in its range the vertical axis lies on the edge of the plot and labels that value too.
+  const shifted = axisLabels({ ...SYSTEM, xmin: 0, xmax: 12, ymin: 6, ymax: 16 });
+  assert.deepEqual(shifted.x, asWritten(0, 12));
+  assert.deepEqual(shifted.y, asWritten(6, 16));
+});
+
+test("zero is labelled on every axis, and the ticks are multiples of the step", () => {
+  // From -7 to 7 fifteen labels do not keep apart under the horizontal axis: it takes every second one, from zero.
+  const both = axisLabels({ ...SYSTEM, xmin: -7, xmax: 7, ymin: -7, ymax: 7 });
+  assert.deepEqual(numbers(both.x), [-6, -4, -2, 0, 2, 4, 6]);
+  assert.deepEqual(numbers(both.y), WHOLE(-7, -1).concat(WHOLE(1, 7)));
+  const long = axisLabels({ ...SYSTEM, xmin: 0, xmax: 18, ymin: 0, ymax: 1 });
+  assert.deepEqual(numbers(long.x), WHOLE(0, 9).map((at) => 2 * at));
+  // A vertical axis stacks its labels, so it carries more of them than a long horizontal one.
+  const tall = axisLabels({ ...SYSTEM, xmin: 0, xmax: 1, ymin: 0, ymax: 600 });
+  assert.deepEqual(numbers(tall.y), WHOLE(1, 12).map((at) => 50 * at));
+  const wide = axisLabels({ ...SYSTEM, xmin: 0, xmax: 600, ymin: 0, ymax: 1 });
+  assert.deepEqual(numbers(wide.x), WHOLE(0, 6).map((at) => 100 * at), "under a long horizontal axis the labels need more room");
+});
+
+test("a grid line stands at every tick, and between whole bounds there are whole numbers only", () => {
+  for (const [xmin, xmax, ymin, ymax] of [[-6, 6, -6, 6], [0, 18, -5, 5], [0, 5, 0, 600], [-1, 4, -7, 1]]) {
+    const figure = { ...SYSTEM, xmin, xmax, ymin, ymax };
+    const { x, y } = axisLabels(figure);
+    const runs = /<path class="zg-grid"[^>]*d="([^"]*)"/.exec(renderFigure(figure).svg)[1].split("M").slice(1);
+    assert.equal(runs.filter((run) => run.includes("v")).length, x.length, `from ${xmin} to ${xmax}`);
+    assert.equal(runs.filter((run) => run.includes("h")).length, y.length + 1, `from ${ymin} to ${ymax}: the line at zero is drawn for the vertical axis' labels only`);
+    assert.ok(numbers(x).concat(numbers(y)).every(Number.isInteger), `from ${xmin} to ${xmax}`);
+  }
+});
+
+test("no axis carries more than fifteen labels, and the labels keep apart", () => {
+  // Along a horizontal axis the width of a label counts, along a vertical one its height (the module's estimate: 15 px).
+  for (const [low, high] of [[-7, 7], [0, 14], [0, 18], [0, 20], [0, 600], [0, 1000000]]) {
+    for (const stacked of [false, true]) {
+      const figure = stacked ? { ...SYSTEM, xmin: 0, xmax: 1, ymin: low, ymax: high } : { ...SYSTEM, xmin: low, xmax: high, ymin: 0, ymax: 1 };
+      const { x, y } = axisLabels(figure);
+      const labels = stacked ? y.concat("0") : x; // the vertical axis leaves zero to the horizontal one
+      assert.ok(labels.length <= 15, `from ${low} to ${high}: ${labels.length} labels`);
+      const room = (stacked ? PLOT.bottom - PLOT.top : PLOT.right - PLOT.left) / (labels.length - 1); // px from one label to the next
+      for (const label of labels) assert.ok(room >= (stacked ? 15 : label.length * 8 + 4), `from ${low} to ${high}: "${label}" has ${room.toFixed(1)} px`);
+    }
+  }
+});
+
+test("between bounds that are not whole numbers the ticks are still multiples of the step", () => {
+  const { x } = axisLabels({ ...SYSTEM, xmin: 0.5, xmax: 2.5, ymin: 0, ymax: 1 });
+  assert.deepEqual(x, ["0,5", "1", "1,5", "2", "2,5"]);
+});
+
 /* helpers */
 
 function attrs(tag) {

@@ -1,0 +1,632 @@
+[
+  {
+    "id": "mat-kvadrat-racionalnog-broja",
+    "grade": 7,
+    "area": "numbers",
+    "unit": "Realni brojevi",
+    "kind": "procedure",
+    "name": "Kvadrat racionalnog broja",
+    "summary": "Kvadrat broja je njegov proizvod sa samim sobom: $\\left(\\frac{2}{3}\\right)^2 = \\frac{4}{9}$, a $(-5)^2 = 25$. Kvadrat nikad nije negativan.",
+    "mastery": [
+      "izračuna kvadrat razlomka, decimalnog broja i negativnog broja",
+      "nađe broj čiji je kvadrat dati pozitivni racionalan broj, ako postoji"
+    ],
+    "curriculum": [
+      {
+        "edition": "g7-2026",
+        "outcome": "g7-2026-001",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-jednacina-x2-jednako-a",
+    "grade": 7,
+    "area": "numbers",
+    "unit": "Realni brojevi",
+    "kind": "concept",
+    "name": "Jednačina x² = a i novi brojevi",
+    "summary": "Jednačina $x^2 = a$ za $a > 0$ ima dva rešenja, $\\sqrt{a}$ i $-\\sqrt{a}$, za $a = 0$ jedno, a za $a < 0$ nijedno. Za $a = 2$ rešenja nisu racionalni brojevi, pa nastaje potreba za novim brojevima.",
+    "mastery": [
+      "reši jednačinu $x^2 = a$ kad je $a$ kvadrat racionalnog broja",
+      "kaže za koje $a$ jednačina $x^2 = a$ nema rešenja među racionalnim brojevima"
+    ],
+    "curriculum": [
+      {
+        "edition": "g7-2026",
+        "outcome": "g7-2026-001",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-realni-brojevi",
+    "grade": 7,
+    "area": "numbers",
+    "unit": "Realni brojevi",
+    "kind": "concept",
+    "name": "Realni brojevi i brojevna prava",
+    "summary": "Realni brojevi su racionalni i iracionalni brojevi zajedno. Svaki realan broj ima tačno jednu tačku na brojevnoj pravoj i obrnuto; iracionalni se mogu zapisati samo beskonačnim neperiodičnim decimalama ($\\sqrt{2} = 1{,}4142\\ldots$).",
+    "mastery": [
+      "razlikuje racionalan od iracionalnog broja",
+      "na brojevnoj pravoj nađe približno mesto datog iracionalnog broja"
+    ],
+    "curriculum": [
+      {
+        "edition": "g7-2026",
+        "outcome": "g7-2026-001",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-kvadratni-koren",
+    "grade": 7,
+    "area": "numbers",
+    "unit": "Realni brojevi",
+    "kind": "procedure",
+    "name": "Kvadratni koren",
+    "summary": "Kvadratni koren nenegativnog broja $a$ je nenegativan broj čiji je kvadrat $a$ ($\\sqrt{25} = 5$). Za svaki realan broj važi $\\sqrt{a^2} = |a|$.",
+    "mastery": [
+      "izračuna koren potpunog kvadrata",
+      "pojednostavi $\\sqrt{a^2}$ za dati pozitivan i negativan $a$"
+    ],
+    "curriculum": [
+      {
+        "edition": "g7-2026",
+        "outcome": "g7-2026-001",
+        "match": "exact"
+      }
+    ]
+  },
+  {
+    "id": "mat-priblizna-vrednost-i-greska",
+    "grade": 7,
+    "area": "numbers",
+    "unit": "Realni brojevi",
+    "kind": "procedure",
+    "name": "Približna vrednost i apsolutna greška",
+    "summary": "Iracionalan broj zapisuje se približno, sa zadatim brojem decimala ($\\sqrt{2} \\approx 1{,}41$). Apsolutna greška je razlika između tačne i približne vrednosti i nije veća od polovine jedinice poslednjeg zapisanog mesta.",
+    "mastery": [
+      "zapiše približnu vrednost broja na zadatu decimalku",
+      "proceni kolika je najveća apsolutna greška približne vrednosti"
+    ],
+    "curriculum": [
+      {
+        "edition": "g7-2026",
+        "outcome": "g7-2026-004",
+        "match": "exact"
+      }
+    ]
+  },
+  {
+    "id": "mat-izraz-sa-realnim-brojevima",
+    "grade": 7,
+    "area": "numbers",
+    "unit": "Realni brojevi",
+    "kind": "procedure",
+    "name": "Računanje izraza s korenima i stepenima",
+    "summary": "Vrednost izraza s korenima i stepenima računa se po redosledu operacija i svojstvima korenovanja: $\\sqrt{9} + \\sqrt{16} = 7$, a $2\\sqrt{3} + 5\\sqrt{3} = 7\\sqrt{3}$.",
+    "mastery": [
+      "izračuna vrednost jednostavnijeg izraza s korenima i stepenima",
+      "sabere i oduzme slične članove s korenima"
+    ],
+    "curriculum": [
+      {
+        "edition": "g7-2026",
+        "outcome": "g7-2026-002",
+        "match": "exact"
+      }
+    ]
+  },
+  {
+    "id": "mat-zadaci-izrazom-sa-realnim-brojevima",
+    "grade": 7,
+    "area": "numbers",
+    "unit": "Realni brojevi",
+    "kind": "problem",
+    "name": "Problem iz života izrazom s realnim brojevima",
+    "summary": "Za problem iz života sastavlja se brojevni izraz s realnim brojevima (dijagonala kvadrata, visina trougla), izračuna se njegova vrednost i zaokruži onoliko koliko situacija traži.",
+    "mastery": [
+      "za dati problem sastavi izraz s kvadratom ili korenom i izračuna ga",
+      "rezultat zaokruži i protumači u kontekstu problema"
+    ],
+    "curriculum": [
+      {
+        "edition": "g7-2026",
+        "outcome": "g7-2026-003",
+        "match": "exact"
+      }
+    ]
+  },
+  {
+    "id": "mat-grafik-funkcije-y-kx",
+    "grade": 7,
+    "area": "numbers",
+    "unit": "Realni brojevi",
+    "kind": "procedure",
+    "name": "Grafik funkcije y = kx",
+    "summary": "Funkcija $y = kx$ svakom realnom broju $x$ dodeljuje $k$ puta veći broj; njen grafik je prava kroz koordinatni početak. Za $k > 0$ raste, za $k < 0$ opada, a što je $|k|$ veće, prava je strmija.",
+    "mastery": [
+      "za dato $k$ nacrta grafik funkcije $y = kx$",
+      "sa grafika očita vrednost $y$ za dati $x$ i obrnuto"
+    ],
+    "curriculum": [
+      {
+        "edition": "g7-2026",
+        "outcome": "g7-2026-005",
+        "match": "exact"
+      },
+      {
+        "edition": "g8-2026",
+        "outcome": "g8-2026-011",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-produzena-proporcija",
+    "grade": 7,
+    "area": "numbers",
+    "unit": "Realni brojevi",
+    "kind": "procedure",
+    "name": "Produžena proporcija",
+    "summary": "U produženoj proporciji $a : b = c : d = e : f$ svi odnosi su jednaki, pa se veličina deli na delove čije su vrednosti u datom odnosu: podela iznosa u odnosu $2 : 3 : 5$.",
+    "mastery": [
+      "podeli veličinu u datom odnosu triju delova",
+      "reši zadatak iz života pomoću produžene proporcije"
+    ],
+    "curriculum": [
+      {
+        "edition": "g7-2026",
+        "outcome": "g7-2026-006",
+        "match": "exact"
+      }
+    ]
+  },
+  {
+    "id": "mat-pitagorina-teorema",
+    "grade": 7,
+    "area": "geometry",
+    "unit": "Pitagorina teorema",
+    "kind": "reasoning",
+    "name": "Pitagorina teorema",
+    "summary": "U pravouglom trouglu zbir kvadrata kateta jednak je kvadratu hipotenuze ($a^2 + b^2 = c^2$). Obrnuto važi: ako je $a^2 + b^2 = c^2$, trougao je pravougli s hipotenuzom $c$.",
+    "mastery": [
+      "iz dve stranice pravouglog trougla izračuna treću",
+      "proveri obratom Pitagorine teoreme da li je trougao pravougli"
+    ],
+    "curriculum": [
+      {
+        "edition": "g7-2026",
+        "outcome": "g7-2026-007",
+        "match": "partial"
+      },
+      {
+        "edition": "g8-2026",
+        "outcome": "g8-2026-005",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-konstrukcija-kvadratnih-korena",
+    "grade": 7,
+    "area": "geometry",
+    "unit": "Pitagorina teorema",
+    "kind": "procedure",
+    "name": "Tačke za kvadratne korene na brojevnoj pravoj",
+    "summary": "Tačka za $\\sqrt{2}$ dobija se iz jediničnog kvadrata: njegova dijagonala duga je $\\sqrt{2}$, pa se šestarom prenese na brojevnu pravu. Iz pravouglog trougla s katetama $1$ i $\\sqrt{2}$ dobija se $\\sqrt{3}$, i tako dalje.",
+    "mastery": [
+      "konstruiše na brojevnoj pravoj tačku za $\\sqrt{2}$ i $\\sqrt{3}$",
+      "objasni odakle potiče duž duga $\\sqrt{5}$"
+    ],
+    "curriculum": [
+      {
+        "edition": "g7-2026",
+        "outcome": "g7-2026-007",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-rastojanje-dveju-tacaka",
+    "grade": 7,
+    "area": "geometry",
+    "unit": "Pitagorina teorema",
+    "kind": "procedure",
+    "name": "Rastojanje dveju tačaka u koordinatnom sistemu",
+    "summary": "Rastojanje tačaka $A(x_1, y_1)$ i $B(x_2, y_2)$ jednako je hipotenuzi pravouglog trougla s katetama $|x_2 - x_1|$ i $|y_2 - y_1|$, pa se računa Pitagorinom teoremom.",
+    "mastery": [
+      "izračuna rastojanje dveju tačaka zadatih koordinata",
+      "nađe dužinu stranice poligona zadatog koordinatama temena"
+    ],
+    "curriculum": [
+      {
+        "edition": "g7-2026",
+        "outcome": "g7-2026-007",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-stepen-s-prirodnim-izloziocem",
+    "grade": 7,
+    "area": "numbers",
+    "unit": "Celi algebarski izrazi",
+    "kind": "procedure",
+    "name": "Stepen s prirodnim izložiocem",
+    "summary": "Stepen $a^n$ je proizvod $n$ jednakih činilaca $a$. Pri množenju stepeni istog osnova izložioci se sabiraju, pri deljenju oduzimaju, a stepen stepena ima proizvod izložilaca: $a^m \\cdot a^n = a^{m+n}$, $(a^m)^n = a^{mn}$.",
+    "mastery": [
+      "izračuna stepen realnog broja s prirodnim izložiocem",
+      "pojednostavi izraz sa stepenima pomoću svojstava"
+    ],
+    "curriculum": [
+      {
+        "edition": "g7-2026",
+        "outcome": "g7-2026-001",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-stepen-dekadne-jedinice",
+    "grade": 7,
+    "area": "numbers",
+    "unit": "Celi algebarski izrazi",
+    "kind": "procedure",
+    "name": "Stepen dekadne jedinice s celobrojnim izložiocem",
+    "summary": "$10^n$ je jedinica iza koje ide $n$ nula, a $10^{-n}$ se zapisuje sa $n$ nula ispred jedinice, računajući i nulu pre zareza: $10^{-3} = 0{,}001$.",
+    "mastery": [
+      "zapiše stepen dekadne jedinice s pozitivnim i negativnim izložiocem",
+      "upotrebi stepen dekadne jedinice da skrati zapis velikog ili malog broja"
+    ],
+    "curriculum": [
+      {
+        "edition": "g7-2026",
+        "outcome": "g7-2026-001",
+        "match": "partial"
+      },
+      {
+        "edition": "g7-2026",
+        "outcome": "g7-2026-002",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-monomi-i-polinomi",
+    "grade": 7,
+    "area": "numbers",
+    "unit": "Celi algebarski izrazi",
+    "kind": "concept",
+    "name": "Monomi i polinomi",
+    "summary": "Monom je proizvod broja i promenljivih ($-3x^2y$), a polinom zbir monoma ($2x^2 - 5x + 1$). Sređeni oblik ima po jedan monom svakog stepena, poredane od najvećeg.",
+    "mastery": [
+      "prepozna monom i polinom i imenuje njihove članove",
+      "polinom dovede u sređeni oblik"
+    ],
+    "curriculum": [
+      {
+        "edition": "g7-2026",
+        "outcome": "g7-2026-008",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-zbir-razlika-i-proizvod-polinoma",
+    "grade": 7,
+    "area": "numbers",
+    "unit": "Celi algebarski izrazi",
+    "kind": "procedure",
+    "name": "Zbir, razlika i proizvod polinoma",
+    "summary": "Polinomi se sabiraju i oduzimaju tako što se spoje slični članovi, a množe tako što se svaki član jednog pomnoži sa svakim članom drugog, pa se proizvod sredi.",
+    "mastery": [
+      "sabere i oduzme dva polinoma i rezultat sredi",
+      "pomnoži dva polinoma i proizvod sredi"
+    ],
+    "curriculum": [
+      {
+        "edition": "g7-2026",
+        "outcome": "g7-2026-008",
+        "match": "exact"
+      }
+    ]
+  },
+  {
+    "id": "mat-kvadrat-binoma-i-razlika-kvadrata",
+    "grade": 7,
+    "area": "numbers",
+    "unit": "Celi algebarski izrazi",
+    "kind": "procedure",
+    "name": "Kvadrat binoma i razlika kvadrata",
+    "summary": "$(a + b)^2 = a^2 + 2ab + b^2$, $(a - b)^2 = a^2 - 2ab + b^2$ i $a^2 - b^2 = (a - b)(a + b)$; formule se koriste u oba smera.",
+    "mastery": [
+      "primeni formule za kvadrat binoma i razliku kvadrata da izračuna ili pojednostavi",
+      "prepozna izraz oblika razlike kvadrata i rastavi ga"
+    ],
+    "curriculum": [
+      {
+        "edition": "g7-2026",
+        "outcome": "g7-2026-009",
+        "match": "exact"
+      }
+    ]
+  },
+  {
+    "id": "mat-rastavljanje-polinoma-na-cinioce",
+    "grade": 7,
+    "area": "numbers",
+    "unit": "Celi algebarski izrazi",
+    "kind": "procedure",
+    "name": "Rastavljanje polinoma na činioce",
+    "summary": "Polinom se rastavlja iznošenjem zajedničkog činioca ispred zagrada (distributivni zakon) ili primenom formula za kvadrat binoma i razliku kvadrata: $x^2 - 9 = (x - 3)(x + 3)$.",
+    "mastery": [
+      "iznese zajednički činilac iz polinoma",
+      "rastavi polinom primenom razlike kvadrata ili kvadrata binoma"
+    ],
+    "curriculum": [
+      {
+        "edition": "g7-2026",
+        "outcome": "g7-2026-010",
+        "match": "exact"
+      }
+    ]
+  },
+  {
+    "id": "mat-jednacine-preobrazavanjem-polinoma",
+    "grade": 7,
+    "area": "numbers",
+    "unit": "Celi algebarski izrazi",
+    "kind": "procedure",
+    "name": "Jednačine preobrazavanjem polinoma",
+    "summary": "Jednačina se rešava tako što se polinomi na obe strane srede i rastave na činioce, pa se iz proizvoda jednakog nuli nalaze rešenja ($x(x - 3) = 0$).",
+    "mastery": [
+      "reši jednačinu u kojoj se pojavljuju zagrade i proizvodi binoma",
+      "rešenje jednačine proveri zamenom"
+    ],
+    "curriculum": [
+      {
+        "edition": "g7-2026",
+        "outcome": "g7-2026-011",
+        "match": "exact"
+      }
+    ]
+  },
+  {
+    "id": "mat-mnogougao-i-vrste",
+    "grade": 7,
+    "area": "geometry",
+    "unit": "Mnogougao",
+    "kind": "concept",
+    "name": "Mnogougao i vrste mnogouglova",
+    "summary": "Mnogougao je deo ravni oivičen izlomljenom linijom; ima temena, stranice i uglove. Može biti konveksan ili nekonveksan, a pravilan je kad su mu sve stranice i svi uglovi jednaki.",
+    "mastery": [
+      "imenuje mnogougao po broju stranica i njegove elemente",
+      "razlikuje konveksan od nekonveksnog i pravilan od nepravilnog mnogougla"
+    ],
+    "curriculum": [
+      {
+        "edition": "g7-2026",
+        "outcome": "g7-2026-012",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-zbir-uglova-i-dijagonale-mnogougla",
+    "grade": 7,
+    "area": "geometry",
+    "unit": "Mnogougao",
+    "kind": "reasoning",
+    "name": "Zbir uglova i broj dijagonala mnogougla",
+    "summary": "Zbir unutrašnjih uglova mnogougla s $n$ stranica je $(n - 2) \\cdot 180^\\circ$, jer se dijagonalama iz jednog temena deli na $n - 2$ trougla; dijagonala ima $\\frac{n(n - 3)}{2}$.",
+    "mastery": [
+      "izračuna zbir uglova mnogougla s $n$ stranica",
+      "izračuna broj dijagonala i nađe broj stranica iz zbira uglova"
+    ],
+    "curriculum": [
+      {
+        "edition": "g7-2026",
+        "outcome": "g7-2026-012",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-pravilni-mnogouglovi",
+    "grade": 7,
+    "area": "geometry",
+    "unit": "Mnogougao",
+    "kind": "procedure",
+    "name": "Pravilni mnogouglovi",
+    "summary": "Pravilan mnogougao ima sve stranice i sve uglove jednake, ima centar i može se upisati u kružnicu; šestarom se konstruišu pravilan šestougao, trougao i kvadrat.",
+    "mastery": [
+      "konstruiše pravilan šestougao i trougao dati stranice",
+      "izračuna ugao pravilnog mnogougla"
+    ],
+    "curriculum": [
+      {
+        "edition": "g7-2026",
+        "outcome": "g7-2026-012",
+        "match": "partial"
+      },
+      {
+        "edition": "g7-2026",
+        "outcome": "g7-2026-013",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-povrsina-mnogougla",
+    "grade": 7,
+    "area": "geometry",
+    "unit": "Mnogougao",
+    "kind": "procedure",
+    "name": "Površina mnogougla",
+    "summary": "Površina mnogougla dobija se dijagonalama rastavljanjem na trouglove i četvorouglove poznatih površina; pravilan mnogougao deli se na jednake jednakokrake trouglove s temenom u centru.",
+    "mastery": [
+      "izračuna površinu mnogougla rastavljanjem na poznate figure",
+      "izračuna površinu pravilnog mnogougla"
+    ],
+    "curriculum": [
+      {
+        "edition": "g7-2026",
+        "outcome": "g7-2026-013",
+        "match": "exact"
+      }
+    ]
+  },
+  {
+    "id": "mat-tezisna-duz-ortocentar-i-teziste",
+    "grade": 7,
+    "area": "geometry",
+    "unit": "Mnogougao",
+    "kind": "procedure",
+    "name": "Težišna duž, ortocentar i težište trougla",
+    "summary": "Težišna duž spaja teme sa središtem naspramne stranice; tri težišne duži seku se u težištu i dele se u odnosu $2 : 1$ od temena. Ortocentar je presek visina.",
+    "mastery": [
+      "konstruiše težište trougla",
+      "konstruiše ortocentar trougla"
+    ],
+    "curriculum": [
+      {
+        "edition": "g7-2026",
+        "outcome": "g7-2026-014",
+        "match": "exact"
+      }
+    ]
+  },
+  {
+    "id": "mat-primena-podudarnosti-u-dokazima",
+    "grade": 7,
+    "area": "geometry",
+    "unit": "Mnogougao",
+    "kind": "reasoning",
+    "name": "Stavovi podudarnosti u dokazima i konstrukcijama",
+    "summary": "Stavovi o podudarnosti trouglova koriste se da se dokažu jednostavnija tvrđenja o jednakosti stranica ili uglova i pri konstrukcijama: prvo se nađe trougao po stavu, pa se zaključi o njegovim elementima.",
+    "mastery": [
+      "stavom podudarnosti dokaže jednostavno tvrđenje o jednakosti stranica ili uglova",
+      "koristi stavove podudarnosti pri konstrukciji zadatog trougla"
+    ],
+    "curriculum": [
+      {
+        "edition": "g7-2026",
+        "outcome": "g7-2026-015",
+        "match": "exact"
+      }
+    ]
+  },
+  {
+    "id": "mat-centralni-i-periferijski-ugao",
+    "grade": 7,
+    "area": "geometry",
+    "unit": "Krug",
+    "kind": "reasoning",
+    "name": "Centralni i periferijski ugao",
+    "summary": "Centralni ugao ima vrh u centru kruga, a periferijski na kružnici. Periferijski ugao nad istim lukom jednak je polovini centralnog ugla, pa su svi periferijski uglovi nad istim lukom jednaki.",
+    "mastery": [
+      "iz mere centralnog ugla nađe meru periferijskog nad istim lukom i obrnuto",
+      "primeni jednakost periferijskih uglova nad istim lukom u zadatku"
+    ],
+    "curriculum": [
+      {
+        "edition": "g7-2026",
+        "outcome": "g7-2026-016",
+        "match": "exact"
+      }
+    ]
+  },
+  {
+    "id": "mat-obim-kruga-i-duzina-luka",
+    "grade": 7,
+    "area": "geometry",
+    "unit": "Krug",
+    "kind": "procedure",
+    "name": "Obim kruga i dužina kružnog luka",
+    "summary": "Obim kruga je $O = 2r\\pi$, gde je $\\pi$ odnos obima i prečnika. Luk od $n^\\circ$ ima dužinu $\\frac{n}{360} \\cdot 2r\\pi$.",
+    "mastery": [
+      "izračuna obim kruga iz poluprečnika ili prečnika",
+      "izračuna dužinu kružnog luka"
+    ],
+    "curriculum": [
+      {
+        "edition": "g7-2026",
+        "outcome": "g7-2026-017",
+        "match": "partial"
+      },
+      {
+        "edition": "g8-2026",
+        "outcome": "g8-2026-009",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-povrsina-kruga-isecka-i-prstena",
+    "grade": 7,
+    "area": "geometry",
+    "unit": "Krug",
+    "kind": "procedure",
+    "name": "Površina kruga, kružnog isečka i prstena",
+    "summary": "Površina kruga je $P = r^2\\pi$. Isečak od $n^\\circ$ ima $\\frac{n}{360}$ površine kruga, a prsten je razlika površina dva kruga: $P = (R^2 - r^2)\\pi$.",
+    "mastery": [
+      "izračuna površinu kruga iz poluprečnika",
+      "izračuna površinu kružnog isečka i prstena"
+    ],
+    "curriculum": [
+      {
+        "edition": "g7-2026",
+        "outcome": "g7-2026-017",
+        "match": "partial"
+      },
+      {
+        "edition": "g8-2026",
+        "outcome": "g8-2026-009",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-rotacija",
+    "grade": 7,
+    "area": "geometry",
+    "unit": "Krug",
+    "kind": "procedure",
+    "name": "Rotacija",
+    "summary": "Rotacijom oko centra za dati ugao svaka tačka figure opisuje luk istog ugla u istom smeru i ostaje na istom rastojanju od centra; figura se preslikava u podudarnu figuru.",
+    "mastery": [
+      "rotacijom preslika tačku, duž i figuru za dati ugao",
+      "odredi centar i ugao rotacije kojom jedna figura prelazi u drugu"
+    ],
+    "curriculum": [
+      {
+        "edition": "g7-2026",
+        "outcome": "g7-2026-018",
+        "match": "exact"
+      }
+    ]
+  },
+  {
+    "id": "mat-srednja-vrednost-medijana-i-mod",
+    "grade": 7,
+    "area": "data",
+    "unit": "Obrada podataka",
+    "kind": "procedure",
+    "name": "Srednja vrednost, medijana i mod",
+    "summary": "Srednja vrednost je zbir podataka podeljen njihovim brojem, medijana je srednji po veličini (ili srednja vrednost dva srednja), a mod je podatak koji se najčešće ponavlja.",
+    "mastery": [
+      "izračuna srednju vrednost skupa podataka",
+      "nađe medijanu i mod skupa podataka"
+    ],
+    "curriculum": [
+      {
+        "edition": "g7-2026",
+        "outcome": "g7-2026-019",
+        "match": "exact"
+      }
+    ]
+  }
+]

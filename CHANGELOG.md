@@ -6,6 +6,13 @@ Sadržaj pišu AI modeli po [autorskom vodiču](docs/autorski-vodic.md), a provo
 
 ## 2026-11-28
 
+**Sadržaj 6. razreda** (`f261314`)
+
+- Dodato: 35 tema, 67 grana (2 čvrste, 65 mekih) i 140 zadataka. Sadržaj je time narastao na 180 tema, 316 grana i 720 zadataka (razredi 1–6). Svih 17 ishoda izdanja `g6-2026` pokriva po jedna tema.
+- Slepi prolaz: četiri rešavača (35, 35, 43 i 35 zadataka); nijedan odgovor se nije razlikovao od banke. Jedan zadatak imao je dva branjiva odgovora, deset pretpostavku i četrnaest branjivu pogrešnu ponudu, pa je devet zadataka preformulisano. Ukupno je 34 zadatka menjano posle prve provere i dato novim rešavačima.
+- Pregled dva čitaoca-nastavnika (zadaci s brojevima i zadaci s geometrijom): 31 nalaz (1 ozbiljan, 6 srednjih, 24 sitna). Čitalac je iz teksta zadatka prepoznao i grešku crtača: oznake na osama koordinatnog sistema nisu se slagale s tekstom (ispravljeno u `7131b0e`). Dva standardna zadatka oslanjala su se na svojstvo koje tekst nije dao, a jedan se rešavao bez ijedne osobine trapeza; sada ih koriste. Jedan rešavač je uvideo da je zadatak o podudarnosti trouglova tačan samo za nivo razreda, pa su date stranice zamenjene.
+- Pregled grana protivnim testom u tri kruga: od 75 grana 19 je prošlo, 50 je prejakih, 5 beskorisnih i 1 razlog netačan; 51 grana je omekšana, 8 uklonjeno. Drugi krug na 49 izmenjenih grana: 40 prošlo, 9 razloga prepisano. Treći krug na 6 grana čija se tema posle pregleda menjala: 4 prošle, 1 omekšana, 1 uklonjena. Od 53 čvrste grane pre pregleda ostale su 2.
+
 **Sadržaj 5. razreda** (`1222250`)
 
 - Dodato: 33 teme, 46 grana (4 čvrste, 42 meke) i 132 zadatka. Sadržaj je time narastao na 145 tema, 249 grana i 580 zadataka (razredi 1–5). Svih 31 ishod izdanja `g5-2026` pokriva po jedna tema.

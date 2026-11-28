@@ -1,0 +1,290 @@
+[
+  {
+    "topic": "mat-kvadrat-racionalnog-broja",
+    "requires": "mat-mnozenje-i-deljenje-razlomaka",
+    "strength": "soft",
+    "reason": "Kvadrat razlomka i deo cele trake računaju se množenjem i deljenjem razlomaka, ali zadaci koriste samo pozitivne razlomke, bez negativnog razlomka i decimale iz standardnih zadataka te teme."
+  },
+  {
+    "topic": "mat-jednacina-x2-jednako-a",
+    "requires": "mat-kvadrat-racionalnog-broja",
+    "strength": "hard",
+    "reason": "Rešenja jednačine $x^2 = a$ traže se kao broj čiji je kvadrat $a$."
+  },
+  {
+    "topic": "mat-realni-brojevi",
+    "requires": "mat-jednacina-x2-jednako-a",
+    "strength": "soft",
+    "reason": "U zadatku s dvorištem stranica kvadrata površine $6{,}25$ nalazi se kao nenegativno rešenje jednačine $x^2 = 6{,}25$, dakle $2{,}5$, ali zadatak s tri negativna broja rešava se neposrednim rešavanjem jednačina $x^2 = 6{,}25$ i $x^2 = \\frac{49}{4}$ i procenom $\\sqrt{10}$, bez izbora rešenja za dužinu."
+  },
+  {
+    "topic": "mat-realni-brojevi",
+    "requires": "mat-racionalni-brojevi",
+    "strength": "soft",
+    "reason": "U zadacima se $\\sqrt{6{,}25}$ i $\\sqrt{\\frac{49}{4}}$ prevode u decimale $2{,}5$ i $3{,}5$ pa se negativni brojevi porede na brojevnoj pravoj, ali su razmaci među njima veliki, pa dostače osnovno poređenje razlomka i decimale, a ne precizno ređanje bliskih brojeva iz standardnih zadataka te teme."
+  },
+  {
+    "topic": "mat-kvadratni-koren",
+    "requires": "mat-realni-brojevi",
+    "strength": "soft",
+    "reason": "Kvadratni koren broja koji nije kvadrat racionalnog broja je iracionalan broj, koji se u zadacima procenjuje između susednih prirodnih brojeva ($8$ i $9$ za $\\sqrt{70}$, $11$ i $12$ za $\\sqrt{130}$), a $\\sqrt{70}$ zatim i između decimala s jednom decimalom, ali zadaci ne traže redosled negativnih korena u mešovitom zapisu ni pomeraj po brojevnoj pravoj, koje proveravaju standardni zadaci te teme."
+  },
+  {
+    "topic": "mat-priblizna-vrednost-i-greska",
+    "requires": "mat-zaokruzivanje-i-greska",
+    "strength": "soft",
+    "reason": "Približna vrednost zaokružuje se na zadata decimalu, ali zadaci ne traže pretvaranje jedinica ni stvarnu grešku izmerene dužine, koje proveravaju standardni zadaci te teme; najveću grešku kao polovinu jedinice zadnjeg mesta uči sama ova tema."
+  },
+  {
+    "topic": "mat-priblizna-vrednost-i-greska",
+    "requires": "mat-realni-brojevi",
+    "strength": "soft",
+    "reason": "Približna vrednost korena suzuje se kvadratima decimala, što je postupak osnovnog zadatka te teme, ali zadaci ne traže poređenje negativnih korena u mešovitom zapisu, koje proveravaju standardni zadaci te teme."
+  },
+  {
+    "topic": "mat-izraz-sa-realnim-brojevima",
+    "requires": "mat-kvadratni-koren",
+    "strength": "soft",
+    "reason": "Koren kvadrata negativnog broja je njegova apsolutna vrednost ($\\sqrt{(-12)^2} = 12$), ali zadaci ne traže procenu korena između decimala, koju proveravaju standardni zadaci te teme."
+  },
+  {
+    "topic": "mat-izraz-sa-realnim-brojevima",
+    "requires": "mat-izraz-sa-racionalnim-brojevima",
+    "strength": "soft",
+    "reason": "Izraz s realnim brojevima računa se po redosledu operacija i sa znacima, kao i izraz s razlomcima, ali su zadaci direktni izrazi, bez prevođenja teksta u izraz i bez svojstava operacija."
+  },
+  {
+    "topic": "mat-izraz-sa-realnim-brojevima",
+    "requires": "mat-stepen-s-prirodnim-izloziocem",
+    "strength": "soft",
+    "reason": "U zadacima se računaju samo stepeni celih brojeva ($2^3 = 8$ i $(-2)^2 = 4$), ali se ne traži ivica kocke iz površine stranice pa njen kub, s razlomkom ili decimalom, kako traže standardni zadaci te teme."
+  },
+  {
+    "topic": "mat-zadaci-izrazom-sa-realnim-brojevima",
+    "requires": "mat-izraz-sa-realnim-brojevima",
+    "strength": "soft",
+    "reason": "Zadaci se svode na spajanje sličnih članova s korenima ($\\sqrt{5} + 2\\sqrt{5} = 3\\sqrt{5}$), ali ne traže višekorakne izraze s stepenima, korenima i razlomkom iz standardnih zadataka te teme."
+  },
+  {
+    "topic": "mat-zadaci-izrazom-sa-realnim-brojevima",
+    "requires": "mat-zadaci-izrazom-jednacinom-ili-nejednacinom",
+    "strength": "soft",
+    "reason": "Prevođenje problema u matematički zapis vežbano je i ranije."
+  },
+  {
+    "topic": "mat-grafik-funkcije-y-kx",
+    "requires": "mat-direktna-proporcionalnost",
+    "strength": "soft",
+    "reason": "Grafičkom funkcijom $y = kx$ prikazuje se srazmernost, pa se jedinična cena i brzina čitaju kao kod direktne proporcionalnosti, ali su svi brojevi u zadacima celi, bez proporcija s razlomcima vremena iz standardnih zadataka te teme."
+  },
+  {
+    "topic": "mat-produzena-proporcija",
+    "requires": "mat-proporcija",
+    "strength": "soft",
+    "reason": "Produžena proporcija rešava se kroz dve srazmernosti, ali su u zadacima svi brojevi celi, pa dostače osnovni zadatak te teme, bez proporcija s razlomcima i decimalama."
+  },
+  {
+    "topic": "mat-pitagorina-teorema",
+    "requires": "mat-uglovi-trougla",
+    "strength": "hard",
+    "reason": "Teorema važi samo u pravouglom trouglu, čiji se uglovi računaju."
+  },
+  {
+    "topic": "mat-pitagorina-teorema",
+    "requires": "mat-kvadratni-koren",
+    "strength": "hard",
+    "reason": "Treća stranica računa se kao koren zbira kvadrata."
+  },
+  {
+    "topic": "mat-konstrukcija-kvadratnih-korena",
+    "requires": "mat-pitagorina-teorema",
+    "strength": "soft",
+    "reason": "Novi koren je hipotenuza pravouglog trougla, pa se računa Pitagorinom teoremom, ali je pravi ugao dat samom konstrukcijom i teoremu treba samo neposredno primeniti."
+  },
+  {
+    "topic": "mat-konstrukcija-kvadratnih-korena",
+    "requires": "mat-normala-na-pravu",
+    "strength": "soft",
+    "reason": "Prava normalna na brojevnu pravu daje pravi ugao od koga zavisi crtanje, ali zadaci traže samo da pravi ugao postoji, a ne crtanje normale ni proveru normalnosti."
+  },
+  {
+    "topic": "mat-rastojanje-dveju-tacaka",
+    "requires": "mat-pitagorina-teorema",
+    "strength": "soft",
+    "reason": "Razlike koordinata su katete pravouglog trougla čija je hipotenuza rastojanje, pa se primenjuje Pitagorina teorema, ali pravi ugao dolazi iz osa i ne treba ga dokazivati računanjem uglova."
+  },
+  {
+    "topic": "mat-rastojanje-dveju-tacaka",
+    "requires": "mat-koordinatni-sistem",
+    "strength": "soft",
+    "reason": "Koordinate tačaka očitavaju se u koordinatnom sistemu, ali zadaci ne traže poredak tačaka ni poređenje po koordinatama, koje proveravaju standardni zadaci te teme."
+  },
+  {
+    "topic": "mat-stepen-s-prirodnim-izloziocem",
+    "requires": "mat-kvadrat-racionalnog-broja",
+    "strength": "hard",
+    "reason": "Kvadrat je stepen s izložiocem $2$."
+  },
+  {
+    "topic": "mat-stepen-dekadne-jedinice",
+    "requires": "mat-stepen-s-prirodnim-izloziocem",
+    "strength": "hard",
+    "reason": "Oba zadataka traže ivicu kocke iz površine stranice ($\\sqrt{6{,}25} = 2{,}5$ odnosno $\\sqrt{2{,}25} = 1{,}5$) i zapreminu kocke, kao standardni zadaci te teme, a tek zatim pretvaranje jedinica i zapis oblika $a \\cdot 10^n$."
+  },
+  {
+    "topic": "mat-stepen-dekadne-jedinice",
+    "requires": "mat-decimalni-zapis-razlomka",
+    "strength": "soft",
+    "reason": "Negativan izložilac zapisuje se decimalno."
+  },
+  {
+    "topic": "mat-monomi-i-polinomi",
+    "requires": "mat-izrazi-sa-promenljivom",
+    "strength": "soft",
+    "reason": "Izraz s promenljivom zapisuje površinu dva kvadrata kao $2a^2$, ali se zadaci rešavaju i običnim računom, bez višekoraknog sastavljanja izraza."
+  },
+  {
+    "topic": "mat-monomi-i-polinomi",
+    "requires": "mat-stepen-s-prirodnim-izloziocem",
+    "strength": "soft",
+    "reason": "Stepen $a^2$ znači $a \\cdot a$, pa se iz $6{,}25 = 2{,}5^2$ nalazi stranica, ali zadaci ne traže stepen razlomka i decimalnog broja ni svojstva stepena."
+  },
+  {
+    "topic": "mat-zbir-razlika-i-proizvod-polinoma",
+    "requires": "mat-monomi-i-polinomi",
+    "strength": "soft",
+    "reason": "Posle množenja binoma spajaju se slični članovi, što je računanje s monomima, ali zadaci ne traže sastavljanje monoma iz opisa ni koren od $6{,}25$."
+  },
+  {
+    "topic": "mat-kvadrat-binoma-i-razlika-kvadrata",
+    "requires": "mat-zbir-razlika-i-proizvod-polinoma",
+    "strength": "soft",
+    "reason": "Kvadrat binoma i razlika kvadrata množe se i oduzimaju kao polinomi, ali zadatak s terenima ima stranice date izrazima i dostače mu množenje i oduzimanje binoma, dok samo zadatak s parkom traži prevođenje teksta u izraze kao standardni zadaci te teme."
+  },
+  {
+    "topic": "mat-rastavljanje-polinoma-na-cinioce",
+    "requires": "mat-kvadrat-binoma-i-razlika-kvadrata",
+    "strength": "soft",
+    "reason": "Rastavljanje čita formule kvadrata binoma i razlike kvadrata s desna na levo, ali zadaci ne traže množenje formula ni model površina iz standardnih zadataka te teme."
+  },
+  {
+    "topic": "mat-jednacine-preobrazavanjem-polinoma",
+    "requires": "mat-rastavljanje-polinoma-na-cinioce",
+    "strength": "soft",
+    "reason": "Leva strana jednačine, nakon prebacivanja svih članova na nju, rastavlja se na činioce: u zadatku s Lenom i Markom kvadratom binoma $x^2 - 2x + 1 = (x - 1)^2$ i iznošenjem zajedničkog činioca $x - 1$, a u zadatku s dva kvadrata binoma razlikom kvadrata s binomima kao članovima."
+  },
+  {
+    "topic": "mat-jednacine-preobrazavanjem-polinoma",
+    "requires": "mat-jednacina-i-nejednacina-u-q",
+    "strength": "soft",
+    "reason": "Jednačina s razlomcima rešava se množenjem obe strane zajedničkim imeniocem, ali se u zadacima ona svodi na proizvod činilaca jednak nuli, pa dostače osnovno rešavanje jednačina."
+  },
+  {
+    "topic": "mat-mnogougao-i-vrste",
+    "requires": "mat-cetvorougao-i-zbir-uglova",
+    "strength": "soft",
+    "reason": "Zbir uglova četvorougla ($360^\\circ$) koristi se kad su tri ugla data, ali zadaci ne traže računanje uglova preko dijagonale, koje proveravaju standardni zadaci te teme."
+  },
+  {
+    "topic": "mat-zbir-uglova-i-dijagonale-mnogougla",
+    "requires": "mat-mnogougao-i-vrste",
+    "strength": "soft",
+    "reason": "Broj stranica mnogougla određuje zbir njegovih uglova i broj dijagonala, ali zadaci traže samo brojanje stranica i temena, a ne uglove nekonveksnog četvorougla."
+  },
+  {
+    "topic": "mat-pravilni-mnogouglovi",
+    "requires": "mat-mnogougao-i-vrste",
+    "strength": "soft",
+    "reason": "Pravilan mnogougao je vrsta mnogougla i imenuje se po broju stranica, ali zadaci ne traže računanje uglova nekonveksnog četvorougla ni petougla, koje proveravaju standardni zadaci te teme."
+  },
+  {
+    "topic": "mat-pravilni-mnogouglovi",
+    "requires": "mat-konstrukcija-uglova",
+    "strength": "soft",
+    "reason": "Konstrukcija pravilnog mnogougla polazi od ugla u centru dobijenog šestarom (60°) i simetralom (30°), ali zadaci ne traže merenje transporterom ni postupke iz standardnih zadataka te teme."
+  },
+  {
+    "topic": "mat-pravilni-mnogouglovi",
+    "requires": "mat-krug-i-kruznica",
+    "strength": "soft",
+    "reason": "Pravilan mnogougao upisuje se u kružnicu."
+  },
+  {
+    "topic": "mat-povrsina-mnogougla",
+    "requires": "mat-povrsina-paralelograma-trougla-i-trapeza",
+    "strength": "hard",
+    "reason": "Mnogougao se rastavlja na trouglove i četvorouglove."
+  },
+  {
+    "topic": "mat-povrsina-mnogougla",
+    "requires": "mat-zbir-uglova-i-dijagonale-mnogougla",
+    "strength": "soft",
+    "reason": "Rastavljanje ide dijagonalama iz jednog temena."
+  },
+  {
+    "topic": "mat-tezisna-duz-ortocentar-i-teziste",
+    "requires": "mat-visina-trougla",
+    "strength": "soft",
+    "reason": "Ortocentar je presek visina, pa zadatak o tupouglom trouglu traži šestarsko crtanje visina i određivanje koliko njih pada van trougla na produžetke stranica, kao standardni zadatak te teme, a zadatak o uglu BHC samo definiciju visine."
+  },
+  {
+    "topic": "mat-primena-podudarnosti-u-dokazima",
+    "requires": "mat-podudarnost-trouglova",
+    "strength": "soft",
+    "reason": "Dokazi počivaju na stavovima o podudarnosti, ali zadaci biraju stav iz nabrojanih elemenata, bez prevrnutog trougla i ugla koji nije između jednakih stranica iz standardnih zadataka te teme."
+  },
+  {
+    "topic": "mat-centralni-i-periferijski-ugao",
+    "requires": "mat-krug-tangenta-i-tetiva",
+    "strength": "hard",
+    "reason": "Oba zadatka počivaju na prečniku kao tetivi koja prolazi kroz centar: u zadatku s kartonom treba prepoznati da je dijagonala AC, duga koliko i dva poluprečnika, prečnik, a u zadatku s satom da je tetiva AD, nad kojom je periferijski ugao pravi, prečnik od koga se dolazi do poluprečnika."
+  },
+  {
+    "topic": "mat-centralni-i-periferijski-ugao",
+    "requires": "mat-uglovi-trougla",
+    "strength": "hard",
+    "reason": "Odnos centralnog i periferijskog ugla dokazuje se u trouglu s temenom u centru."
+  },
+  {
+    "topic": "mat-obim-kruga-i-duzina-luka",
+    "requires": "mat-centralni-i-periferijski-ugao",
+    "strength": "soft",
+    "reason": "Periferijski ugao je polovina centralnog, pa se centralni ugao luka nalazi iz datog periferijskog, ali zadaci ne traže spoljašnje uglove, prečnik ni računanje uglova trougla iz standardnih zadataka te teme."
+  },
+  {
+    "topic": "mat-povrsina-kruga-isecka-i-prstena",
+    "requires": "mat-obim-kruga-i-duzina-luka",
+    "strength": "soft",
+    "reason": "Dužina luka od $90^\\circ$ koristi se u zadatku s cvetnjakom obrnuto, da se iz nje nađe poluprečnik, a u zadatku sa stazom neposredno, za spoljašnji i unutrašnji luk ograde, ali bez spajanja lukova u jedan put i razlike puteva iz standardnih zadataka te teme."
+  },
+  {
+    "topic": "mat-povrsina-kruga-isecka-i-prstena",
+    "requires": "mat-povrsina-paralelograma-trougla-i-trapeza",
+    "strength": "soft",
+    "reason": "U oba zadatka trougao OAB je pravougli pri O, pa se površina cvetnjaka dobija kad se od površine kružnog isečka oduzme površina trougla izračunata osnovnom formulom, a spoljašnji poluprečnik staze nalazi iz date površine trougla, bez trapeza i likova sastavljenih od pravougaonika iz standardnih zadataka te teme."
+  },
+  {
+    "topic": "mat-rotacija",
+    "requires": "mat-centralna-simetrija-i-translacija",
+    "strength": "hard",
+    "reason": "Rotacija za 180° je centralna simetrija, a pomeraj lika pre rotacije je translacija, pa se rastojanje slike od polazne tačke računa po svojstvima ta dva preslikavanja."
+  },
+  {
+    "topic": "mat-rotacija",
+    "requires": "mat-merenje-ugla-i-crtanje-ugla",
+    "strength": "soft",
+    "reason": "Ugao rotacije sa slike meri se transporterom i sabira s datim uglom, ali zadaci rotacije ne traže crtanje ugla ni dopunu do pravog ugla, koje proveravaju ostali zadaci te teme."
+  },
+  {
+    "topic": "mat-srednja-vrednost-medijana-i-mod",
+    "requires": "mat-aritmeticka-sredina",
+    "strength": "soft",
+    "reason": "Srednja vrednost je aritmetička sredina podataka: u zadatku s tabelom zbir svih poena deli se brojem učenika, a u zadatku sa šest utakmica iz zadatog proseka računa se ukupan broj poena da bi se našao šesti rezultat, i to sa manjim brojevima nego u standardnim zadacima te teme."
+  },
+  {
+    "topic": "mat-srednja-vrednost-medijana-i-mod",
+    "requires": "mat-citanje-tabele-i-grafikona",
+    "strength": "soft",
+    "reason": "Podaci se najčešće čitaju iz tabele."
+  }
+]

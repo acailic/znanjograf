@@ -1,0 +1,70 @@
+# Dnevnik promena
+
+Dnevnik beleži šta je promenjeno, koliko i kako je provereno, po danima, najnovije prvo. Ukupna stanja ovde ne stoje: tabela u [README-u](README.md) se generiše iz podataka i proverava u svakoj automatskoj proveri, a šta je od sadržaja prošlo koju proveru kaže [evidencija](docs/poznata-ogranicenja.md).
+
+Sadržaj pišu AI modeli po [autorskom vodiču](docs/autorski-vodic.md), a provode ga programske kapije, slepi prolaz i protivnički pregled grana. Nijedan nastavnik ga do sada nije pregledao.
+
+## 2026-11-28
+
+**Sadržaj 5. razreda** (`1222250`)
+
+- Dodato: 33 teme, 46 grana (4 čvrste, 42 meke) i 132 zadatka. Sadržaj je time narastao na 145 tema, 249 grana i 580 zadataka (razredi 1–5). Svih 31 ishod izdanja `g5-2026` pokriva po jedna tema.
+- Slepi prolaz: četiri rešavača po 33 zadatka; nijedan odgovor se nije razlikovao od banke. Tri zadatka su imala dva branjiva odgovora, jedanaest pretpostavku i četrnaest branjivu pogrešnu ponudu, pa je 26 zadataka preformulisano. Ukupno je 35 zadataka menjano posle prve provere i dato novim rešavačima.
+- Prvi pregled čitaoca-nastavnika: 18 nalaza u zadacima s brojevima (1 ozbiljan, 8 srednjih, 9 sitnih). Najvažniji je bio osam zadataka gde je alat prihvatao broj iz teksta kao odgovor („Pretvori 11/4 u mešoviti broj“), jer upis poredi po vrednosti; ti zadaci sada traže deo odgovora ili nude izbor. Jedan zadatak je koristio reč „stepen“, koju učenik uči tek u 7. razredu.
+- Pregled grana protivnim testom u dva kruga: od 50 grana 13 je prošlo, 35 je prejakih, 2 beskorisne; 35 je omekšano, 4 uklonjene. Drugi krug na 33 izmenjene grane: 26 prošlo, 7 razloga prepisano. Od 39 čvrstih grana pre pregleda ostale su 4.
+- Uz to: podeoci na lenjiru na dva zadatka 3. i 4. razreda, a pravilo o rečima bez dijakritika ne prijavljuje više „kraci“ naspram „kraći“, „reci“ naspram „reči“ i „niza“ naspram „niža“.
+
+**Sadržaj 4. razreda** (`3136580`)
+
+- Dodato: 22 teme, 36 grana (21 čvrsta, 15 mekih) i 88 zadataka. Sadržaj je time narastao sa 90 tema, 167 grana i 360 zadataka na 112 tema, 203 grane i 448 zadataka (razredi 1–4). Sva 23 ishoda izdanja `g4-2026` pokriva po jedna tema.
+- Slepi prolaz: tri rešavača su rešila 30, 30 i 28 zadataka; nijedan odgovor se nije razlikovao od banke; jedna pogrešna ponuda ocenjena je branjivom i sedam zadataka je preformulisano, pa dati novom rešavaču.
+- Pregled grana protivnim testom u četiri kruga: od 38 grana 17 je prošlo u prvom krugu; 12 ih je pretvoreno u meke, 2 uklonjene, 19 razloga ispravljeno.
+- Strogo čitanje testa grane (učenik koji „nije savladao“ prethodnu temu ne ume njene standardne zadatke, a osnovne zna) upisano je u autorski vodič i objašnjeno u poznatim ograničenjima.
+- Pregled koda pre objave: četiri teme o merenju prebačene su iz celine „Geometrija“ u „Merenje i mere“, ispravljene su brojke u poznatim ograničenjima, test pravila o rečima bez dijakritika sada proverava svaku reč posebno.
+
+**Alat i sajt**
+
+- Slika `numberline` dobija parametar `subticks`: razmak između dve oznake deli se na 2 do 12 jednakih delova, crtići između su kraći i bez natpisa (`0999c55`). Do tada slika nije mogla da pokaže ono što tekst zadatka kaže („podeljen na četiri jednaka dela“).
+- Novo pravilo provere `V7-topic-unit`: tematska celina teme mora biti naziv teme bar jednog izdanja koje tema navodi (`55bef75`). Pregled je našao četiri teme u pogrešnoj celini, a kapija to nije mogla da vidi.
+- Slika `axes` dobija parametar `lines`: najviše dve prave `y = kx + n` u polju koordinatnog sistema, a druga je isprekidana (`dc7e5ee`). Do sada je slika znala samo ose, mrežu i tačke, a teme o linearnoj funkciji i o sistemu dve linearne jednačine (7. i 8. razred) govore o pravoj.
+- Oznake na osama koordinatnog sistema idu na svaki ceo broj dok ih ima najviše 15 i dok se ne dodiruju, a inače na svaka 2, 5, 10 …; nula je uvek označena (`7131b0e`). Do tada je crtač od −6 do 6 ispisivao svaki drugi broj, a od −7 do 7 samo neparne, bez nule, dok su tekstovi zadataka govorili da je razmak između susednih oznaka 1. To je našao čitalac-nastavnik u zadacima 6. razreda, pre nego što su objavljeni. Novo pravilo provere `V9-figure-spacing` javlja kad tekst zadatka ili `alt` navodi razmak koji slika ne crta.
+- Dnevnik promena, fajl za citiranje i pravila o dokazu u priručniku za doprinos, po uzoru na način rada projekta [cn-math-taxonomy](https://github.com/xiaoyang111222/cn-math-taxonomy) (samo ideje, bez sadržaja).
+
+## 2026-11-27
+
+**Sadržaj 3. razreda** (`76209f2`)
+
+- Dodato: 28 tema, 52 grane (25 čvrstih, 27 mekih) i 112 zadataka; sadržaj je narastao na 90 tema, 167 grana i 360 zadataka (razredi 1–3).
+- Slepi prolaz: tri rešavača (38, 38 i 36 zadataka); jedna branjiva ponuda preformulisana.
+- Pregled grana u četiri kruga: od 52 grane 27 prošlo u prvom krugu; 20 ih je omekšano, 3 uklonjene, 5 razloga ispravljeno, 3 dodate. Od ovog razreda pregledači primenjuju test strogo.
+
+**Sadržaj 2. razreda** (`8bcef8c`, `0ee90d0`)
+
+- Dodato: 25 tema, 42 grane i 100 zadataka.
+- Slepi prolaz: dva rešavača po 50 zadataka; sedam zadataka označeno je zbog onoga što je rešavač morao da pretpostavi. Svaki zadatak čiji se tekst posle toga menjao dat je rešavaču koji ga pre toga nije video: devet, zatim tri, pa osam koje je izmenio pregled grana.
+- Pregled grana u pet krugova: od 46 grana 28 prošlo u prvom krugu; devet uklonjeno, četiri omekšano, pet dodato.
+
+**Sadržaj 1. razreda** (`2a94929`, `0f23745`, `7646d1a`, `c7cb657`, `88ee12e`)
+
+- Dodato: 37 tema, 73 grane i 148 zadataka, uz izdanje nastavnog programa za 1. razred.
+- Slepi prolaz: tri rešavača, svih 148 zadataka; trinaest dorađeno zbog pretpostavki, jedan zbog dva branjiva odgovora, sedamnaest dato novom rešavaču.
+- Protivnički pregled grana: čitalac koji nije pisao ni grane ni zadatke primenio je test na svih tadašnjih 72 grane; devet primedbi razrešeno. Četiri nove ili izmenjene grane niko posle toga nije pregledao i u evidenciji stoje kao zastarele.
+
+**Program**
+
+- Upisana izdanja nastavnog programa matematike za 2–8. razred za 2026/27. (`74afb5c`, `563b5b2`, `518867b`), 174 ishoda u osam izdanja.
+
+**Alat i sajt**
+
+- Paket sajta za objavu nastaje u poslu provere, a posao objave ga samo objavljuje (`b38794f`): pre toga su se dva posla mogla preteći i objaviti stari sajt.
+- Pravilo o rečima bez dijakritika ne prijavljuje „sto“ i „mesa“ (`27e0a87`).
+
+## 2026-11-26
+
+**Početak projekta**
+
+- Odluke: kod pod [MIT](LICENSE), podaci pod [CC BY 4.0](LICENSE-DATA); prvi obim je matematika 1–8. razred; bez naloga, bez pozadinskog sistema, odgovori ne napuštaju pregledač.
+- Alat `zg`: učitavanje korpusa, provere šeme i grafa, provera odgovora tačnim računom, provera notacije po razredu, lint teksta u oba pisma, gradnja sajta u latinici i ćirilici, evidencija provera, slepi list.
+- Sajt: mapa znanja, stranica teme, dijagnostika koja od izabrane teme ide unazad po čvrstim granama, deklarativne slike, ispis formula.
+- Automatska provera pri svakom slanju: sve kapije, testovi, gradnja i objava na GitHub Pages.
+- Izdanje nastavnog programa za 1. razred (`98130c0`) i dokumenta: program, format podataka, dijagnostika, poznata ograničenja, autorski vodič, priručnik za doprinos.

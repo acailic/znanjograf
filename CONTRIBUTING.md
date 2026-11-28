@@ -36,6 +36,22 @@ python3 -m zg serve      # sajt na http://127.0.0.1:8765/
 
 Pravila za rad u repozitorijumu su u [AGENTS.md](AGENTS.md).
 
+## Dnevnik promena i dokaz za izmenu
+
+Svaka izmena sadržaja dobija unos u [dnevniku promena](CHANGELOG.md): šta je promenjeno, koliko, i kako je provereno. Ukupna stanja ne upisujte ručno; tabelu u README-u piše alat.
+
+Uz izmenu recite odakle znate ono što ste upisali:
+
+- **zadatak** — račun koji se može proveriti, ili ukazanje na mesto gde tekst ostavlja dva odgovora;
+- **ishod programa** — akt, stranu i datum provere (pravilo je u `data/curriculum/sources.json`);
+- **grana** — rečenica razloga i jačina: protivni test iz [autorskog vodiča](docs/autorski-vodic.md), odeljak 3.
+
+Ako ne možete da nađete izvor, nemojte da ga izmišljate: to napišite u prijavi.
+
+## Pomoć veštačke inteligencije
+
+Sadržaj i alat ovog projekta do sada su pisali AI modeli. Ako je i vaš doprinos nastao uz pomoć modela, napišite to u opisu povlačenja, zajedno s time kako ste proverili ono što je model napisao. To nije mana doprinosa; skrivanje jeste.
+
 ## Licenca doprinosa
 
 Slanjem izmene pristajete da vaš kod bude pod MIT licencom, a podaci koje ste napisali pod CC BY 4.0.

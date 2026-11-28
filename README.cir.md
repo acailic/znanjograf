@@ -55,6 +55,41 @@ python3 -m unittest discover -s tests -q     # testovi alata
 node --test "tests/node/**/*.test.js"         # testovi motora dijagnostike
 ```
 
+## Брзи почетак за програмере
+
+Извор је у `data/`; сајт га не чита, него пакете које изградња прави у `_site/podaci/`. Сва поља су описана у [Формату података](docs/format-podataka.md); последња колона наводи одељак тог документа.
+
+| Фајл | Шта садржи | Где су поља описана |
+|---|---|---|
+| `data/math/gN/topics.json` | теме једног разреда, редом из програма | одељак 3 |
+| `data/math/gN/edges.json` | гране чија је зависна тема у том разреду | одељак 4 |
+| `data/math/gN/questions.json` | задаци тема тог разреда | одељак 5, поља у 5.1 |
+| `data/curriculum/math/<izdanje>.json` | теме и исходе наставног програма једног разреда | одељак 9 |
+| `_site/podaci/index.lat.json` | `subject`, `name`, `grades`, `areas`, `topics` (низ `{id, grade, area, unit, kind, name}`), `edges` (низ `[topic, requires, strength]`), `aliases`, `units`, `counts` | одељак 18 |
+| `_site/podaci/gN.lat.json` | `topics` по ид-у теме (`summary`, `mastery`, `curriculum`, `review`) и `questions` по ид-у задатка (`level`, `type`, `prompt`, `answer`, `explanation`), уз `choices` и `figure` кад их задатак има и `answerRational` за нумеричке задатке | одељак 18 |
+| `_site/podaci/ishodi/<izdanje>.lat.json` | `themes` и `outcomes` наставног програма једног разреда | одељак 18 |
+
+- `N` у `gN` је разред, а `<izdanje>` је `gN-YYYY`: `g1-2026` је програм 1. разреда који важи у 2026/27.
+- Ћирилични пандан сваког пакета има наставак `.cyr.json` и стоји у `_site/cir/podaci/`. Текстови су у њему на ћирилици, а ид-јеви, вредности набрајања (`numeric`, `choice`, `basic`, `standard`, `hard`, `soft`) и поља `answer`, `round_to`, `points_to` иста су као у латиници.
+- `answerRational` је одговор нумеричког задатка као скраћен разломак `[numerator, denominator]`, с оба дела као текст (`answer` `"5/10"` постаје `["1", "2"]`); код одговора који се заокружује стоји заокружена вредност.
+
+Задатак у пакету нема поље `topic`: ид му је `<id teme>-q<n>`, па се тема добија одбацивањем тог наставка (у сајту `topicOfQuestion` из `site/js/data.js`). Најкраће учитавање, без библиотека, у `<script type="module">` на почетној страници коју служи `python3 -m zg serve`:
+
+```html
+<script type="module">
+  const uzmi = (f) => fetch("podaci/" + f).then((odgovor) => odgovor.json());
+  const indeks = await uzmi("index.lat.json");   // topics: niz {id, grade, area, unit, kind, name}
+  const paket = await uzmi("g1.lat.json");       // topics, questions: objekti po id-u
+  const tema = indeks.topics.find((t) => t.grade === 1);
+  const zadaci = Object.entries(paket.questions)  // id zadatka je <id teme>-q<n>
+    .filter(([id]) => id.replace(/-q\d+$/, "") === tema.id)
+    .map(([id, zadatak]) => ({ id, ...zadatak }));
+  console.log(tema.name, paket.topics[tema.id].summary, zadaci.map((z) => z.prompt));
+</script>
+```
+
+**Шта је уписано.** Табела „Стање садржаја“ горе у овом README-у даје бројеве по разреду, а `python3 -m zg status` исте бројеве исписује као JSON, уз колико је записа по разреду проверено, а колико застарело.
+
 ## Документација
 
 - [Програм: одакле долази садржај](docs/program.md) — који акт важи за који разред и како се то записује.

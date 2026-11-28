@@ -6,6 +6,13 @@ Sadržaj pišu AI modeli po [autorskom vodiču](docs/autorski-vodic.md), a provo
 
 ## 2026-11-28
 
+**Sadržaj 7. razreda** (`816d232`)
+
+- Dodato: 30 tema, 48 grana (9 čvrstih, 39 mekih) i 120 zadataka. Sadržaj je time narastao na 210 tema, 364 grane i 840 zadataka (razredi 1–7). Svih 19 ishoda izdanja `g7-2026` pokriva po jedna tema.
+- Slepi prolaz: četiri rešavača po 30 zadataka; nijedan odgovor se nije razlikovao od banke. Jedan zadatak imao je dva branjiva odgovora, deset pretpostavku i četrnaest branjivu pogrešnu ponudu, pa je 22 zadatka preformulisano; šest ih je menjano posle primedbi novog rešavača (kolika se duž nanela s lenjirom, nedostajuće slovo, dvosmisleno „na drugoj strani“) i ponovo dato. Ukupno je 23 zadatka menjano posle prve provere i dato novim rešavačima.
+- Pregled grana protivnim testom u dva kruga: od 50 grana 11 je prošlo, 36 je prejakih, jedna beskorisna i dva razloga netačna; 35 grana je omekšano, dve uklonjene. Drugi krug na 37 izmenjenih grana: 24 prošle, 11 razloga prepisano rečenicom čitaoca, a dve grane vraćene među čvrste, jer oba standardna zadatka njihovih tema ponavljaju strukturu standardnih zadataka prethodne teme. Od 44 čvrste grane pre pregleda ostalo ih je 9.
+- Zadatke 7. razreda čitalac-nastavnik još nije pregledao.
+
 **Sadržaj 6. razreda** (`f261314`)
 
 - Dodato: 35 tema, 67 grana (2 čvrste, 65 mekih) i 140 zadataka. Sadržaj je time narastao na 180 tema, 316 grana i 720 zadataka (razredi 1–6). Svih 17 ishoda izdanja `g6-2026` pokriva po jedna tema.
@@ -36,6 +43,7 @@ Sadržaj pišu AI modeli po [autorskom vodiču](docs/autorski-vodic.md), a provo
 - Slika `axes` dobija parametar `lines`: najviše dve prave `y = kx + n` u polju koordinatnog sistema, a druga je isprekidana (`dc7e5ee`). Do sada je slika znala samo ose, mrežu i tačke, a teme o linearnoj funkciji i o sistemu dve linearne jednačine (7. i 8. razred) govore o pravoj.
 - Oznake na osama koordinatnog sistema idu na svaki ceo broj dok ih ima najviše 15 i dok se ne dodiruju, a inače na svaka 2, 5, 10 …; nula je uvek označena (`7131b0e`). Do tada je crtač od −6 do 6 ispisivao svaki drugi broj, a od −7 do 7 samo neparne, bez nule, dok su tekstovi zadataka govorili da je razmak između susednih oznaka 1. To je našao čitalac-nastavnik u zadacima 6. razreda, pre nego što su objavljeni. Novo pravilo provere `V9-figure-spacing` javlja kad tekst zadatka ili `alt` navodi razmak koji slika ne crta.
 - Dnevnik promena, fajl za citiranje i pravila o dokazu u priručniku za doprinos, po uzoru na način rada projekta [cn-math-taxonomy](https://github.com/xiaoyang111222/cn-math-taxonomy) (samo ideje, bez sadržaja).
+- Opis slike (`alt`) više se ne ispisuje ispod nacrtane slike: čita ga samo čitač ekrana, a prikazuje se samo kad slika ne može da se nacrta. Sken banke je našao da je u dvadesetak zadataka opis rečima kazivao upravo ono što zadatak traži da učenik očita sa slike („Tačka A ima koordinate (3, -4)“ ispod slike uz pitanje o drugoj koordinati). Uz to je autoru onemogućen i oblačić s opisom pri prelasku miša preko slike.
 
 ## 2026-11-27
 

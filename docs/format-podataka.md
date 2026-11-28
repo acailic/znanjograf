@@ -275,7 +275,7 @@ Kad u `check` uđe `pi` ili koren broja koji nije kvadrat, vrednost nije tačan 
 ```
 
 - `kind` je jedna od dvanaest vrsta (`V9-figure-kind`).
-- `alt` je običan tekst od najmanje 20 znakova (`V9-figure-alt`) koji opisuje sliku dovoljno da se zadatak reši i bez nje. Sajt ga ispisuje i kad sliku ne može da nacrta, i čita ga čitaču ekrana. Prikaže se onakav kakav je, bez iscrtavanja formula: brojevi se u njemu pišu ciframa, a ne u `$…$`.
+- `alt` je običan tekst od najmanje 20 znakova (`V9-figure-alt`) koji opisuje sliku dovoljno da se zadatak reši i bez nje. Sajt ga prikazuje samo kad sliku ne može da nacrta; uz nacrtanu sliku ga čita samo čitač ekrana, jer opis rečima kazuje ono što zadatak traži da učenik očita sa slike. Prikaže se onakav kakav je, bez iscrtavanja formula: brojevi se u njemu pišu ciframa, a ne u `$…$`.
 - Parametri koje vrsta nema, obavezni parametar koji nedostaje i vrednosti koje se ne slažu prijavljuju `V9-figure-param`.
 - Kod `axes` oznake na osama bira crtač: svaki ceo broj dok oznake imaju mesta, inače svaki drugi, peti, deseti … od nule. Tekst ili `alt` koji navodi razmak između susednih oznaka mora da se slaže s tim (`V9-figure-spacing`). Od −7 do 7 oznake na horizontalnoj osi idu na svaka 2, a na vertikalnoj na svaki broj, pa je za gust sistem bolje uzeti raspon od −6 do 6. Osa se u toj rečenici imenuje rečima (horizontalna ili vodoravna, vertikalna ili uspravna) ili slovom („na osi x“); bez imena važi za obe ose. Svaka osa navodi razmak u svojoj rečenici s tom frazom.
 

@@ -922,15 +922,11 @@ svg {
   margin: 0 0 1rem;
 }
 
+/* The svg takes no pointer: the description in its <title> would otherwise pop up as a tooltip. */
 .zg-fig svg.zg-figure {
   display: block;
   height: auto;
-}
-
-.zg-fig-cap {
-  margin: 0.4rem 0 0;
-  font-size: 0.9375rem;
-  color: var(--zg-muted);
+  pointer-events: none;
 }
 
 .zg-answer {

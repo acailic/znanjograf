@@ -62,9 +62,9 @@ function figureMarkup(figure) {
   }
   const alt = String(drawn?.alt ?? figure?.alt ?? "");
   if (typeof drawn?.svg !== "string") return `<p class="zg-note">${esc(alt)}</p>`;
-  // The svg already carries the description for assistive technology, so the visible
-  // copy of it is hidden from that technology to keep it from being read twice.
-  return `<div class="zg-fig">${drawn.svg}${alt ? `<p class="zg-fig-cap" aria-hidden="true">${esc(alt)}</p>` : ""}</div>`;
+  // The svg carries the description for assistive technology, and only there: a description says in words what
+  // the picture shows, and many a question asks the pupil to read just that off the picture.
+  return `<div class="zg-fig">${drawn.svg}</div>`;
 }
 
 // ----- markup -----------------------------------------------------------------------------

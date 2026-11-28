@@ -1,0 +1,404 @@
+[
+  {
+    "topic": "mat-celi-brojevi",
+    "requires": "mat-brojevna-prava",
+    "strength": "soft",
+    "reason": "Negativni brojevi su tačke levo od nule na brojevnoj pravoj, ali zadaci traže samo čitanje oznaka pored upisanih brojeva."
+  },
+  {
+    "topic": "mat-apsolutna-vrednost",
+    "requires": "mat-celi-brojevi",
+    "strength": "hard",
+    "reason": "Suprotan broj i udaljenost od nule određuju se na brojevnoj pravoj celih brojeva."
+  },
+  {
+    "topic": "mat-sabiranje-i-oduzimanje-celih-brojeva",
+    "requires": "mat-apsolutna-vrednost",
+    "strength": "soft",
+    "reason": "Sabiranje celih brojeva različitih znakova svodi se na oduzimanje apsolutnih vrednosti, a oduzimanje na sabiranje s suprotnim brojem, ali zadaci traže samo osnovno nalaženje suprotnog broja i apsolutne vrednosti."
+  },
+  {
+    "topic": "mat-sabiranje-i-oduzimanje-celih-brojeva",
+    "requires": "mat-sabiranje-do-100-u-glavi",
+    "strength": "soft",
+    "reason": "Zbir i razlika apsolutnih vrednosti računaju se kao i do sada."
+  },
+  {
+    "topic": "mat-mnozenje-i-deljenje-celih-brojeva",
+    "requires": "mat-sabiranje-i-oduzimanje-celih-brojeva",
+    "strength": "soft",
+    "reason": "Množenje je ponovljeno sabiranje jednakih sabiraka, pa znak proizvoda proizlazi iz zbira, ali zadaci traže samo osnovno sabiranje celih brojeva."
+  },
+  {
+    "topic": "mat-mnozenje-i-deljenje-celih-brojeva",
+    "requires": "mat-tablicno-mnozenje",
+    "strength": "soft",
+    "reason": "Proizvod i količnik apsolutnih vrednosti računaju se iz tablice množenja, ali samo jedan zadatak traži i prevođenje teksta u množenje, a drugi se svodi na deljenje iz tablice."
+  },
+  {
+    "topic": "mat-racionalni-brojevi",
+    "requires": "mat-celi-brojevi",
+    "strength": "hard",
+    "reason": "Celi brojevi su racionalni brojevi sa imeniocem $1$."
+  },
+  {
+    "topic": "mat-racionalni-brojevi",
+    "requires": "mat-razlomak-oblika-a-preko-b",
+    "strength": "soft",
+    "reason": "Racionalan broj zapisuje se kao razlomak $\\frac{a}{b}$, ali zadaci koriste razlomke koji su već zapisani."
+  },
+  {
+    "topic": "mat-racionalni-brojevi",
+    "requires": "mat-uporedjivanje-razlomaka-razliciti-imenioci",
+    "strength": "soft",
+    "reason": "Poređenje racionalnih brojeva svodi se na poređenje razlomaka, ali zadaci traže samo osnovno poređenje dva razlomka i poredak triju."
+  },
+  {
+    "topic": "mat-racionalni-brojevi",
+    "requires": "mat-decimalni-zapis-razlomka",
+    "strength": "soft",
+    "reason": "Decimalni zapis je drugi način zapisa istog racionalnog broja."
+  },
+  {
+    "topic": "mat-sabiranje-i-oduzimanje-racionalnih-brojeva",
+    "requires": "mat-racionalni-brojevi",
+    "strength": "soft",
+    "reason": "Sabirci su racionalni brojevi, pozitivni i negativni, ali zadaci traže samo zapis decimalnog broja kao razlomka, a ne poređenje racionalnih brojeva."
+  },
+  {
+    "topic": "mat-sabiranje-i-oduzimanje-racionalnih-brojeva",
+    "requires": "mat-sabiranje-i-oduzimanje-celih-brojeva",
+    "strength": "soft",
+    "reason": "Znak zbira razlomaka određuje se pravilima za cele brojeve, ali zadaci traže samo osnovno računanje s celim brojevima na brojiocima."
+  },
+  {
+    "topic": "mat-sabiranje-i-oduzimanje-racionalnih-brojeva",
+    "requires": "mat-sabiranje-razlomaka-jednaki-imenioci",
+    "strength": "soft",
+    "reason": "Nakon proširivanja razlomci imaju isti imenilac i sabiraju se kao u 4. razredu, ali zadaci se svode na osnovno sabiranje brojilaca uz isti imenilac."
+  },
+  {
+    "topic": "mat-sabiranje-i-oduzimanje-racionalnih-brojeva",
+    "requires": "mat-nzss-i-nzd",
+    "strength": "soft",
+    "reason": "Zajednički imenilac je najmanji zajednički sadržalac imenilaca."
+  },
+  {
+    "topic": "mat-mnozenje-i-deljenje-razlomaka",
+    "requires": "mat-razlomak-oblika-a-preko-b",
+    "strength": "soft",
+    "reason": "Množe se brojioci i imenioci razlomaka $\\frac{a}{b}$, ali su razlomci u zadacima već zapisani."
+  },
+  {
+    "topic": "mat-mnozenje-i-deljenje-razlomaka",
+    "requires": "mat-mnozenje-i-deljenje-celih-brojeva",
+    "strength": "soft",
+    "reason": "Znak proizvoda i količnika određuje se pravilima za cele brojeve, ali zadaci traže samo pravilo znaka, a ne dvostepene zadatke s celim brojevima."
+  },
+  {
+    "topic": "mat-mnozenje-i-deljenje-razlomaka",
+    "requires": "mat-prosirivanje-i-skracivanje-razlomka",
+    "strength": "soft",
+    "reason": "Proizvod se skraćuje pre množenja, deljenjem brojioca i imenioca zajedničkim deliocem, ali zadaci traže samo osnovno skraćivanje gotovog razlomka."
+  },
+  {
+    "topic": "mat-suprotan-broj-apsolutna-reciprocna",
+    "requires": "mat-racionalni-brojevi",
+    "strength": "soft",
+    "reason": "Suprotan broj i apsolutna vrednost određuju se za brojeve iz skupa racionalnih brojeva, ali zadaci ne porede negativne brojeve u mešovitom zapisu."
+  },
+  {
+    "topic": "mat-suprotan-broj-apsolutna-reciprocna",
+    "requires": "mat-mnozenje-i-deljenje-razlomaka",
+    "strength": "soft",
+    "reason": "Recipročna vrednost je onaj broj čiji je proizvod s datim brojem $1$, a zadaci množe samo pozitivne razlomke, što je osnovni nivo te teme."
+  },
+  {
+    "topic": "mat-izraz-sa-racionalnim-brojevima",
+    "requires": "mat-sabiranje-i-oduzimanje-racionalnih-brojeva",
+    "strength": "soft",
+    "reason": "Izraz sadrži sabiranje i oduzimanje razlomaka različitih znakova i imenilaca, ali zadaci traže samo osnovno računanje razlomcima, a ne standardne zadatke te teme u kojima se sabiraju decimalni brojevi i razlomci."
+  },
+  {
+    "topic": "mat-izraz-sa-racionalnim-brojevima",
+    "requires": "mat-mnozenje-i-deljenje-razlomaka",
+    "strength": "soft",
+    "reason": "Izraz sadrži množenje razlomaka, ali zadaci ne traže deljenje, nego samo osnovno množenje."
+  },
+  {
+    "topic": "mat-izraz-sa-racionalnim-brojevima",
+    "requires": "mat-redosled-operacija",
+    "strength": "soft",
+    "reason": "Vrednost izraza računa se istim redosledom operacija kao i do sada, ali zadaci ne traže više od osnovnog zadatka te teme."
+  },
+  {
+    "topic": "mat-jednacina-i-nejednacina-u-q",
+    "requires": "mat-linearna-jednacina-i-nejednacina",
+    "strength": "soft",
+    "reason": "Oblik jednačine je isti, samo je skup brojeva veći, ali se gola jednačina rešava istim koracima kao osnovni zadatak te teme, bez prevođenja teksta."
+  },
+  {
+    "topic": "mat-jednacina-i-nejednacina-u-q",
+    "requires": "mat-izraz-sa-racionalnim-brojevima",
+    "strength": "soft",
+    "reason": "Računanje na obe strane jednačine i nejednačine koristi izraze s razlomcima, ali zadaci traže od njih samo osnovno računanje s razlomcima po redosledu operacija, a ne prevođenje teksta ni pojednostavljivanje svojstvima operacija, koje traže standardni zadaci te teme."
+  },
+  {
+    "topic": "mat-zadaci-izrazom-jednacinom-ili-nejednacinom",
+    "requires": "mat-jednacina-i-nejednacina-u-q",
+    "strength": "soft",
+    "reason": "Problem rešen jednačinom traži da učenik ume da je reši u skupu racionalnih brojeva, ali se standardni zadaci svode na iste korake kao osnovni zadaci te teme."
+  },
+  {
+    "topic": "mat-zadaci-izrazom-jednacinom-ili-nejednacinom",
+    "requires": "mat-zadaci-jednacinom-ili-nejednacinom",
+    "strength": "soft",
+    "reason": "Prevođenje teksta u jednačinu vežbano je u 5. razredu."
+  },
+  {
+    "topic": "mat-koordinatni-sistem",
+    "requires": "mat-celi-brojevi",
+    "strength": "soft",
+    "reason": "Ose imaju i negativne delove, pa su koordinate tačaka negativni brojevi, ali zadaci traže samo očitavanje koordinata sa slike, a ne poređenje više celih brojeva."
+  },
+  {
+    "topic": "mat-stubicasti-tackasti-linijski-dijagram",
+    "requires": "mat-koordinatni-sistem",
+    "strength": "soft",
+    "reason": "Svaki od ta tri dijagrama crta se u koordinatnom sistemu, ali zadaci traže samo osnovno znanje koordinata."
+  },
+  {
+    "topic": "mat-stubicasti-tackasti-linijski-dijagram",
+    "requires": "mat-tabela-i-kruzni-dijagram",
+    "strength": "soft",
+    "reason": "Nastavak je prikaza podataka iz 5. razreda."
+  },
+  {
+    "topic": "mat-citanje-tabele-i-grafikona",
+    "requires": "mat-stubicasti-tackasti-linijski-dijagram",
+    "strength": "soft",
+    "reason": "Grafikon je jedan od tih dijagrama."
+  },
+  {
+    "topic": "mat-proporcija",
+    "requires": "mat-razmera",
+    "strength": "soft",
+    "reason": "Proporcija je jednakost dve razmere, ali zadaci koriste samo osnovno skraćivanje razmere."
+  },
+  {
+    "topic": "mat-proporcija",
+    "requires": "mat-jednakost-razlomaka",
+    "strength": "soft",
+    "reason": "Jednakost dva razlomka zapisuje se i proverava kao jednakost razlomaka iz 4. razreda, ali se zadaci rešavaju s decimalama ili množenjem i deljenjem razlomaka, bez prevođenja razlomka u drugi imenilac."
+  },
+  {
+    "topic": "mat-direktna-proporcionalnost",
+    "requires": "mat-proporcija",
+    "strength": "soft",
+    "reason": "Zadatak s direktnom proporcionalnošću rešava se proporcijom, ali se zadaci daju rešiti i kraćim putem, brzinom odnosno tri puta dužim vremenom."
+  },
+  {
+    "topic": "mat-obrnuta-proporcionalnost",
+    "requires": "mat-proporcija",
+    "strength": "soft",
+    "reason": "Obrnuta proporcionalnost piše se kao proporcija s obrnutim redosledom, ali se zadaci, pošto je odgovor samo broj, rešavaju stalnim proizvodom bez proporcije."
+  },
+  {
+    "topic": "mat-obrnuta-proporcionalnost",
+    "requires": "mat-mnozenje-i-deljenje-razlomaka",
+    "strength": "soft",
+    "reason": "Stalni proizvod dveju veličina računa se množenjem razlomaka, ali zadaci koriste samo osnovno množenje i deljenje razlomaka."
+  },
+  {
+    "topic": "mat-jednakokraki-i-jednakostranicni-trougao",
+    "requires": "mat-vrste-trouglova",
+    "strength": "soft",
+    "reason": "Jednakokraki i jednakostranični trougao poznati su već po stranicama iz 3. razreda, ali zadaci traže samo prepoznavanje trougla po stranicama."
+  },
+  {
+    "topic": "mat-visina-trougla",
+    "requires": "mat-normala-na-pravu",
+    "strength": "soft",
+    "reason": "Visina je normala iz temena na naspramnu stranicu, ali zadaci traže samo pojam da je normala pod pravim uglom."
+  },
+  {
+    "topic": "mat-uglovi-trougla",
+    "requires": "mat-susedni-uporedni-unakrsni-uglovi",
+    "strength": "soft",
+    "reason": "Zbir uglova trougla izvodi se pravom kroz teme paralelnom naspramnoj stranici i jednakim uglovima na paralelama, ali zadaci koriste samo susedne uglove i jednake uporedne uglove, što je osnovni nivo te teme."
+  },
+  {
+    "topic": "mat-uglovi-trougla",
+    "requires": "mat-sabiranje-i-oduzimanje-uglova",
+    "strength": "soft",
+    "reason": "Treći ugao je razlika $180^\\circ$ i zbira druga dva, ali zadaci traže samo zbir i razliku mera uglova, a ne nadovezivanje uglova šestarom."
+  },
+  {
+    "topic": "mat-odnos-stranica-i-uglova",
+    "requires": "mat-uglovi-trougla",
+    "strength": "soft",
+    "reason": "Redosled uglova i vrste trougla traže zbir uglova, ali zadaci koriste samo treći ugao iz dva data, što je osnovni nivo te teme."
+  },
+  {
+    "topic": "mat-konstrukcija-uglova",
+    "requires": "mat-merenje-ugla-i-crtanje-ugla",
+    "strength": "soft",
+    "reason": "Konstruisani ugao proverava se merenjem, ali zadaci traže samo osnovno merenje i crtanje transporterom."
+  },
+  {
+    "topic": "mat-konstrukcija-uglova",
+    "requires": "mat-simetrala-duzi-i-simetrala-ugla",
+    "strength": "soft",
+    "reason": "Polovine uglova dobijaju se simetralom ugla, ali zadaci traže samo da simetrala polovi ugao i da se crta šestarom, što je osnovni nivo te teme."
+  },
+  {
+    "topic": "mat-konstrukcija-trougla-po-elementima",
+    "requires": "mat-konstrukcija-uglova",
+    "strength": "soft",
+    "reason": "Zadati ugao treba konstruisati pre stranica, ali zadaci traže samo konstrukciju ugla od $60^\\circ$ šestarom, što je osnovni nivo te teme."
+  },
+  {
+    "topic": "mat-konstrukcija-trougla-po-elementima",
+    "requires": "mat-sabiranje-i-oduzimanje-duzi",
+    "strength": "soft",
+    "reason": "Stranice se prenose šestarom."
+  },
+  {
+    "topic": "mat-podudarnost-trouglova",
+    "requires": "mat-podudarne-figure",
+    "strength": "soft",
+    "reason": "Podudarnost trouglova je podudarnost figure, samo strože utvrđena, ali se zadaci rešavaju pravilom o stavovima podudarnosti, a jedan i prepoznavanjem podudarnih figura po stranicama."
+  },
+  {
+    "topic": "mat-podudarnost-trouglova",
+    "requires": "mat-elementi-figura",
+    "strength": "soft",
+    "reason": "Odgovarajući elementi su stranice i uglovi trougla."
+  },
+  {
+    "topic": "mat-podudarnost-trouglova",
+    "requires": "mat-konstrukcija-trougla-po-elementima",
+    "strength": "soft",
+    "reason": "Stavovi o podudarnosti odgovaraju konstrukcijama trougla."
+  },
+  {
+    "topic": "mat-centar-opisane-i-upisane-kruznice",
+    "requires": "mat-simetrala-duzi-i-simetrala-ugla",
+    "strength": "soft",
+    "reason": "Centar opisane kružnice je presek simetrala duži, a upisane presek simetrala uglova, ali zadaci traže samo da simetrala polovi ugao, što je osnovni nivo te teme."
+  },
+  {
+    "topic": "mat-centar-opisane-i-upisane-kruznice",
+    "requires": "mat-krug-tangenta-i-tetiva",
+    "strength": "soft",
+    "reason": "Upisana kružnica dodiruje stranice, a opisana prolazi kroz temena, pa pojmovi tetive i tangente pomažu, ali zadaci ovde koriste samo te pojmove, a ne ono što proveravaju standardni zadaci te teme."
+  },
+  {
+    "topic": "mat-centar-opisane-i-upisane-kruznice",
+    "requires": "mat-uglovi-trougla",
+    "strength": "soft",
+    "reason": "Ugao u trouglu $AOB$, odnosno $AOT$, računa se iz zbira uglova trougla kad su druga dva ugla poznata."
+  },
+  {
+    "topic": "mat-cetvorougao-i-zbir-uglova",
+    "requires": "mat-uglovi-trougla",
+    "strength": "soft",
+    "reason": "Dijagonala deli četvorougao na dva trougla, ali zadaci koriste samo treći ugao trougla iz dva poznata, što je osnovni nivo te teme."
+  },
+  {
+    "topic": "mat-paralelogram-osobine-i-uslovi",
+    "requires": "mat-paralelogram-osobine",
+    "strength": "soft",
+    "reason": "Osobine iz 5. razreda dopunjuju se uslovima i dijagonalama, ali jedan standardni zadatak traži samo ugao paralelograma, a ne račun s obimom, koji je sadržaj standardnih zadataka te teme."
+  },
+  {
+    "topic": "mat-paralelogram-osobine-i-uslovi",
+    "requires": "mat-cetvorougao-i-zbir-uglova",
+    "strength": "soft",
+    "reason": "Paralelogram je četvorougao, pa važi zbir njegovih uglova."
+  },
+  {
+    "topic": "mat-romb-pravougaonik-i-kvadrat",
+    "requires": "mat-paralelogram-osobine-i-uslovi",
+    "strength": "soft",
+    "reason": "Romb i pravougaonik su paralelogrami, pa zadatak o ramu koristi uslov za paralelogram i polovljenje dijagonala, ali zadatak o letvicama traži samo da su dijagonale romba normalne."
+  },
+  {
+    "topic": "mat-romb-pravougaonik-i-kvadrat",
+    "requires": "mat-osobine-pravougaonika-i-kvadrata",
+    "strength": "soft",
+    "reason": "Osobine pravougaonika i kvadrata poznate su iz 3. razreda."
+  },
+  {
+    "topic": "mat-konstrukcija-paralelograma-i-trapeza",
+    "requires": "mat-paralelogram-osobine-i-uslovi",
+    "strength": "soft",
+    "reason": "Konstrukcija koristi polovljenje dijagonale i uslov da su naspravne stranice jednake, ali nijedan zadatak ne traži račun s uglom ili s obimom, koji proveravaju standardni zadaci te teme."
+  },
+  {
+    "topic": "mat-konstrukcija-paralelograma-i-trapeza",
+    "requires": "mat-konstrukcija-trougla-po-elementima",
+    "strength": "soft",
+    "reason": "Dijagonala deli četvorougao na trouglove."
+  },
+  {
+    "topic": "mat-vektori",
+    "requires": "mat-centralna-simetrija-i-translacija",
+    "strength": "soft",
+    "reason": "Vektor određuje translaciju, pa pojam pomeraja iz te teme pomaže u oba zadatka, ali se pomeraji samo sabiraju i oduzimaju po poljima."
+  },
+  {
+    "topic": "mat-vektori",
+    "requires": "mat-sabiranje-i-oduzimanje-duzi",
+    "strength": "soft",
+    "reason": "Nadovezivanje vektora je nadovezivanje duži s oznakom smera."
+  },
+  {
+    "topic": "mat-trapez",
+    "requires": "mat-cetvorougao-i-zbir-uglova",
+    "strength": "soft",
+    "reason": "Trapez je četvorougao, ali zadaci koriste samo zbir uglova četvorougla, koji je osnovni nivo te teme."
+  },
+  {
+    "topic": "mat-srednja-linija-trougla-i-trapeza",
+    "requires": "mat-trapez",
+    "strength": "soft",
+    "reason": "Srednja linija trapeza paralelna je s osnovicama, ali zadaci koriste samo pojam osnovica i krakova, a ne standardne zadatke te teme."
+  },
+  {
+    "topic": "mat-deltoid",
+    "requires": "mat-cetvorougao-i-zbir-uglova",
+    "strength": "soft",
+    "reason": "Deltoid je četvorougao, ali zadaci koriste samo zbir uglova četvorougla, koji je osnovni nivo te teme."
+  },
+  {
+    "topic": "mat-deltoid",
+    "requires": "mat-osna-simetrija",
+    "strength": "soft",
+    "reason": "Deltoid je osnosimetrična figura."
+  },
+  {
+    "topic": "mat-povrsina-paralelograma-trougla-i-trapeza",
+    "requires": "mat-povrsina-kvadrata-i-pravougaonika",
+    "strength": "soft",
+    "reason": "Paralelogram se pretvara u pravougaonik iste površine, ali zadaci traže samo površinu pravougaonika iz datih stranica, a ne standardne zadatke s jedinicama i velikim brojevima."
+  },
+  {
+    "topic": "mat-povrsina-paralelograma-trougla-i-trapeza",
+    "requires": "mat-visina-trougla",
+    "strength": "soft",
+    "reason": "Obrasci koriste visinu uz datu osnovicu, ali je visina u zadacima data kao rastojanje, pa ne treba crtati visinu trougla."
+  },
+  {
+    "topic": "mat-povrsina-cetvorougla-normalne-dijagonale",
+    "requires": "mat-povrsina-paralelograma-trougla-i-trapeza",
+    "strength": "soft",
+    "reason": "Četvorougao se dijagonalama deli na trouglove poznatih površina, ali zadaci koriste samo osnovnu površinu trougla iz osnovice i visine."
+  },
+  {
+    "topic": "mat-povrsina-cetvorougla-normalne-dijagonale",
+    "requires": "mat-deltoid",
+    "strength": "soft",
+    "reason": "Deltoid ima normalne dijagonale."
+  }
+]

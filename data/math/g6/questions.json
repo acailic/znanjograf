@@ -1,0 +1,3017 @@
+[
+  {
+    "id": "mat-celi-brojevi-q1",
+    "topic": "mat-celi-brojevi",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Koji broj je označen tačkom na brojevnoj pravoj? Upiši ga.",
+    "figure": {
+      "kind": "numberline",
+      "min": -6,
+      "max": 6,
+      "marks": [
+        -4
+      ],
+      "alt": "Brojevna prava od -6 do 6 na kojoj su upisani brojevi -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5 i 6. Tačka stoji iznad broja -4."
+    },
+    "answer": "-4",
+    "check": "(- 4)",
+    "explanation": "Levo od nule su negativni brojevi. Tačka je četiri mesta levo od nule, pa je označen broj $-4$."
+  },
+  {
+    "id": "mat-celi-brojevi-q2",
+    "topic": "mat-celi-brojevi",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Koji znak treba upisati: $-9$ ____ $-4$?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "$>$"
+      },
+      {
+        "id": "b",
+        "text": "$<$"
+      },
+      {
+        "id": "c",
+        "text": "$=$"
+      }
+    ],
+    "answer": "b",
+    "check": "<",
+    "explanation": "Na brojevnoj pravoj $-9$ stoji levo od $-4$, jer je dalje od nule na negativnoj strani. Zato je $-9 < -4$."
+  },
+  {
+    "id": "mat-celi-brojevi-q3",
+    "topic": "mat-celi-brojevi",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Na igralištu je nacrtana brojevna prava i nula je start. U igri pobeđuje igrač koji stoji na najvećem broju. Tri igrača stoje na označenim tačkama. Na kom broju stoji pobednik? Upiši taj broj.",
+    "figure": {
+      "kind": "numberline",
+      "min": -8,
+      "max": 8,
+      "marks": [
+        -5,
+        -1,
+        3
+      ],
+      "alt": "Brojevna prava od -8 do 8 na kojoj su upisani brojevi -8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7 i 8. Tri tačke stoje iznad brojeva -5, -1 i 3."
+    },
+    "answer": "3",
+    "check": "(max -5 -1 3)",
+    "explanation": "Označene tačke stoje na brojevima $-5$, $-1$ i $3$. Najveći je $3$, jer stoji najdalje desno na brojevnoj pravoj. Pobednik stoji na broju $3$."
+  },
+  {
+    "id": "mat-celi-brojevi-q4",
+    "topic": "mat-celi-brojevi",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "U kvizu timovi mogu imati i negativne poene. Na brojevnoj pravoj su tačkama označeni poeni četiri tima. Tim s najviše poena je prvi. Koliko poena ima treći tim? Upiši taj broj.",
+    "figure": {
+      "kind": "numberline",
+      "min": -10,
+      "max": 10,
+      "marks": [
+        -7,
+        -2,
+        4,
+        9
+      ],
+      "alt": "Brojevna prava od -10 do 10 na kojoj su upisani brojevi -10, -9, -8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 i 10. Četiri tačke stoje iznad brojeva -7, -2, 4 i 9."
+    },
+    "answer": "-2",
+    "check": "(- 2)",
+    "explanation": "Poredaj poene od najvećeg: $9$, $4$, $-2$, $-7$. Treći tim ima $-2$ poena."
+  },
+  {
+    "id": "mat-apsolutna-vrednost-q1",
+    "topic": "mat-apsolutna-vrednost",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Izračunaj: $|-7|$.",
+    "answer": "7",
+    "check": "(abs -7)",
+    "explanation": "Apsolutna vrednost je rastojanje broja od nule. Broj $-7$ je $7$ mesta daleko od nule, pa je $|-7| = 7$."
+  },
+  {
+    "id": "mat-apsolutna-vrednost-q2",
+    "topic": "mat-apsolutna-vrednost",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Koji je broj suprotan broju $-12$? Upiši ga.",
+    "answer": "12",
+    "check": "(- -12)",
+    "explanation": "Suprotni brojevi su jednako udaljeni od nule, a stoje sa dve njene strane. Broj $-12$ je $12$ mesta levo od nule, pa mu je suprotan broj $12$."
+  },
+  {
+    "id": "mat-apsolutna-vrednost-q3",
+    "topic": "mat-apsolutna-vrednost",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "U zgradi je prizemlje sprat $0$, spratovi iznad njega imaju pozitivne brojeve, a garažni spratovi negativne. Mila je pritisnula dugme za sprat $-4$, Luka za sprat $3$, a Teodora za sprat $-7$. Koliko spratova ispod prizemlja je najniži od ta tri sprata? Upiši taj broj.",
+    "answer": "7",
+    "check": "(abs -7)",
+    "explanation": "Najniže je sprat s najmanjim brojem: $-7 < -4 < 3$. Sprat $-7$ je $|-7| = 7$ spratova ispod prizemlja."
+  },
+  {
+    "id": "mat-apsolutna-vrednost-q4",
+    "topic": "mat-apsolutna-vrednost",
+    "level": "standard",
+    "type": "choice",
+    "prompt": "Na tabli za igru nacrtana je brojevna prava i polje $0$ je start. Tri figure stoje na označenim tačkama. Pravilo kaže: figura na najmanjem broju vraća se na start, pa se premešta na suprotnu stranu od starta, na isto rastojanje od njega. Na kom broju se ona zaustavi?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "$-6$"
+      },
+      {
+        "id": "b",
+        "text": "$2$"
+      },
+      {
+        "id": "c",
+        "text": "$-2$"
+      },
+      {
+        "id": "d",
+        "text": "$6$"
+      }
+    ],
+    "answer": "d",
+    "check": "(- -6)",
+    "points_to": {
+      "b": "mat-celi-brojevi",
+      "c": "mat-celi-brojevi"
+    },
+    "figure": {
+      "kind": "numberline",
+      "min": -8,
+      "max": 8,
+      "marks": [
+        -6,
+        -2,
+        5
+      ],
+      "alt": "Brojevna prava od -8 do 8 na kojoj su upisani brojevi -8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7 i 8. Tri tačke stoje iznad brojeva -6, -2 i 5."
+    },
+    "explanation": "Najmanji od brojeva $-6$, $-2$ i $5$ je $-6$. Ta figura je $|-6| = 6$ polja daleko od starta, pa se na drugoj strani zaustavi na broju $6$."
+  },
+  {
+    "id": "mat-sabiranje-i-oduzimanje-celih-brojeva-q1",
+    "topic": "mat-sabiranje-i-oduzimanje-celih-brojeva",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Izračunaj: $-15 + 8$.",
+    "answer": "-7",
+    "check": "(+ -15 8)",
+    "explanation": "Brojevi imaju različite znakove, pa oduzmi manju apsolutnu vrednost od veće: $15 - 8 = 7$. Veću apsolutnu vrednost ima negativan broj, pa je rezultat $-7$."
+  },
+  {
+    "id": "mat-sabiranje-i-oduzimanje-celih-brojeva-q2",
+    "topic": "mat-sabiranje-i-oduzimanje-celih-brojeva",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Izračunaj: $3 - (-9)$.",
+    "answer": "12",
+    "check": "(- 3 (- 9))",
+    "explanation": "Oduzimanje je sabiranje s suprotnim brojem, a suprotan od $-9$ je $9$. Zato je $3 - (-9) = 3 + 9 = 12$."
+  },
+  {
+    "id": "mat-sabiranje-i-oduzimanje-celih-brojeva-q3",
+    "topic": "mat-sabiranje-i-oduzimanje-celih-brojeva",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Ujutru je termometar pokazivao $-12$ stepeni, a u podne $7$ stepeni. Za koliko stepeni se temperatura podigla od jutra do podneva? Upiši taj broj.",
+    "answer": "19",
+    "check": "(- 7 -12)",
+    "explanation": "Podneva je bilo toplije, jer je $7 > -12$. Oduzimanje je sabiranje s suprotnim brojem, pa je temperatura porasla $7 - (-12) = 7 + 12 = 19$ stepeni."
+  },
+  {
+    "id": "mat-sabiranje-i-oduzimanje-celih-brojeva-q4",
+    "topic": "mat-sabiranje-i-oduzimanje-celih-brojeva",
+    "level": "standard",
+    "type": "choice",
+    "prompt": "U igri je Luka u tri kruga osvojio $38$ poena, izgubio $75$ poena i osvojio $26$ poena. Koliko poena treba još da osvoji da bi njegov rezultat bio nula?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "$-11$"
+      },
+      {
+        "id": "b",
+        "text": "$11$"
+      },
+      {
+        "id": "c",
+        "text": "$139$"
+      }
+    ],
+    "answer": "b",
+    "check": "(abs (+ 38 -75 26))",
+    "explanation": "Lukin rezultat je $38 + (-75) + 26 = -11$ poena. Broj $-11$ je $|-11| = 11$ poena daleko od nule, pa Luka treba da osvoji još $11$ poena."
+  },
+  {
+    "id": "mat-mnozenje-i-deljenje-celih-brojeva-q1",
+    "topic": "mat-mnozenje-i-deljenje-celih-brojeva",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Izračunaj: $(-7) \\cdot 8$.",
+    "answer": "-56",
+    "check": "(* -7 8)",
+    "explanation": "Pomnoži apsolutne vrednosti: $7 \\cdot 8 = 56$. Brojevi imaju različite znakove, pa je proizvod negativan: $(-7) \\cdot 8 = -56$."
+  },
+  {
+    "id": "mat-mnozenje-i-deljenje-celih-brojeva-q2",
+    "topic": "mat-mnozenje-i-deljenje-celih-brojeva",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Izračunaj: $(-48) : (-6)$.",
+    "answer": "8",
+    "check": "(/ -48 -6)",
+    "explanation": "Podeli apsolutne vrednosti: $48 : 6 = 8$. Oba broja imaju isti znak, pa je količnik pozitivan: $(-48) : (-6) = 8$."
+  },
+  {
+    "id": "mat-mnozenje-i-deljenje-celih-brojeva-q3",
+    "topic": "mat-mnozenje-i-deljenje-celih-brojeva",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "U kvizu tim za svako tačno pitanje dobija $9$ poena, a za svako pogrešno gubi $5$ poena. Tim je tačno odgovorio na $3$ pitanja i pogrešio na $8$ pitanja. Koliko poena tim ima sada? Upiši taj broj.",
+    "answer": "-13",
+    "check": "(+ (* 3 9) (* 8 -5))",
+    "explanation": "Za tačne odgovore tim ima $3 \\cdot 9 = 27$ poena, a za pogrešne $8 \\cdot (-5) = -40$ poena. Zbir je $27 + (-40) = -13$ poena."
+  },
+  {
+    "id": "mat-mnozenje-i-deljenje-celih-brojeva-q4",
+    "topic": "mat-mnozenje-i-deljenje-celih-brojeva",
+    "level": "standard",
+    "type": "choice",
+    "prompt": "Nivo vode u jezeru meri se u odnosu na uobičajeni nivo. Na početku sušnog perioda bio je $5$ centimetara iznad njega, a posle $8$ dana $43$ centimetra ispod njega. Svaki je dan nivo padao za isto toliko. Za koliko centimetara nivo padne u jednom danu?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "$48$"
+      },
+      {
+        "id": "b",
+        "text": "$38$"
+      },
+      {
+        "id": "c",
+        "text": "$6$"
+      },
+      {
+        "id": "d",
+        "text": "$-6$"
+      }
+    ],
+    "answer": "c",
+    "check": "(/ (- 5 -43) 8)",
+    "explanation": "Iznad uobičajenog nivoa je $5$, a ispod njega $-43$, pa je nivo ukupno pao $5 - (-43) = 48$ centimetara. Za $8$ dana padao je $48 : 8 = 6$ centimetara dnevno."
+  },
+  {
+    "id": "mat-racionalni-brojevi-q1",
+    "topic": "mat-racionalni-brojevi",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Zapiši broj $0{,}75$ u obliku razlomka $\\frac{a}{b}$.",
+    "answer": "3/4",
+    "check": "(/ 3 4)",
+    "explanation": "$0{,}75$ je $75$ stotina: $0{,}75 = \\frac{75}{100}$. Skraćivanjem se dobija $\\frac{3}{4}$, jer je $75 : 25 = 3$ i $100 : 25 = 4$."
+  },
+  {
+    "id": "mat-racionalni-brojevi-q2",
+    "topic": "mat-racionalni-brojevi",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Koji znak treba upisati: $-0{,}5$ ____ $-\\frac{2}{3}$?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "$<$"
+      },
+      {
+        "id": "b",
+        "text": "$>$"
+      },
+      {
+        "id": "c",
+        "text": "$=$"
+      }
+    ],
+    "answer": "b",
+    "check": ">",
+    "points_to": {
+      "a": "mat-celi-brojevi"
+    },
+    "explanation": "$0{,}5 = \\frac{1}{2} = \\frac{3}{6}$, a $\\frac{2}{3} = \\frac{4}{6}$. Od negativnih brojeva veći je onaj koji je bliži nuli, pa je $-0{,}5 > -\\frac{2}{3}$."
+  },
+  {
+    "id": "mat-racionalni-brojevi-q3",
+    "topic": "mat-racionalni-brojevi",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "U ponedeljak nivo vode u reci bio je $-\\frac{2}{3}$ metra u odnosu na uobičajeni nivo, a u utorak $-0{,}6$ metra. Koji je dan nivo vode bio niži? Upiši tadašnji nivo u metrima, kao razlomak.",
+    "answer": "-2/3",
+    "check": "(/ -2 3)",
+    "explanation": "$0{,}6 = \\frac{3}{5}$, a $\\frac{2}{3} = \\frac{10}{15} > \\frac{9}{15} = \\frac{3}{5}$. Od negativnih brojeva manji je onaj koji je dalje od nule, pa je $-\\frac{2}{3} < -0{,}6$. Niži nivo bio je u ponedeljak: $-\\frac{2}{3}$ metra."
+  },
+  {
+    "id": "mat-racionalni-brojevi-q4",
+    "topic": "mat-racionalni-brojevi",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Na karticama za igru pišu brojevi $-1$, $-0{,}8$ i $-\\frac{5}{6}$. Kartice treba poredati na brojevnoj pravoj od najmanjeg do najvećeg broja. Koji broj je na kartici u sredini? Upiši ga.",
+    "answer": "-5/6",
+    "check": "(/ -5 6)",
+    "explanation": "$0{,}8 = \\frac{4}{5}$, a $\\frac{5}{6} = \\frac{25}{30} > \\frac{24}{30} = \\frac{4}{5}$. Pošto je $1 > \\frac{5}{6} > \\frac{4}{5}$, redosled od najmanjeg je $-1$, $-\\frac{5}{6}$, $-0{,}8$. U sredini je $-\\frac{5}{6}$."
+  },
+  {
+    "id": "mat-sabiranje-i-oduzimanje-racionalnih-brojeva-q1",
+    "topic": "mat-sabiranje-i-oduzimanje-racionalnih-brojeva",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Izračunaj: $-\\frac{1}{2} + \\frac{3}{4}$.",
+    "answer": "1/4",
+    "check": "(+ (/ -1 2) (/ 3 4))",
+    "explanation": "Proširi $\\frac{1}{2}$ na imenilac $4$: $\\frac{1}{2} = \\frac{2}{4}$. Zbir je $-\\frac{2}{4} + \\frac{3}{4} = \\frac{-2 + 3}{4} = \\frac{1}{4}$."
+  },
+  {
+    "id": "mat-sabiranje-i-oduzimanje-racionalnih-brojeva-q2",
+    "topic": "mat-sabiranje-i-oduzimanje-racionalnih-brojeva",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Izračunaj: $0{,}8 - 2{,}3$.",
+    "answer": "-1.5",
+    "check": "(- 0.8 2.3)",
+    "explanation": "Oduzimanje je sabiranje s suprotnim brojem: $0{,}8 + (-2{,}3)$. Oduzmi apsolutne vrednosti: $2{,}3 - 0{,}8 = 1{,}5$, a znak je negativan, jer je $2{,}3 > 0{,}8$."
+  },
+  {
+    "id": "mat-sabiranje-i-oduzimanje-racionalnih-brojeva-q3",
+    "topic": "mat-sabiranje-i-oduzimanje-racionalnih-brojeva",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "U kvizu Mila ima $-0{,}75$ poena, a Luka ima $\\frac{5}{6}$ poena. Koliko poena imaju zajedno? Upiši rezultat kao razlomak.",
+    "answer": "1/12",
+    "check": "(+ -0.75 (/ 5 6))",
+    "explanation": "$-0{,}75 = -\\frac{3}{4} = -\\frac{9}{12}$, a $\\frac{5}{6} = \\frac{10}{12}$. Zajedno imaju $-\\frac{9}{12} + \\frac{10}{12} = \\frac{1}{12}$ poena."
+  },
+  {
+    "id": "mat-sabiranje-i-oduzimanje-racionalnih-brojeva-q4",
+    "topic": "mat-sabiranje-i-oduzimanje-racionalnih-brojeva",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "U ponedeljak nivo vode u reci bio je $-0{,}5$ metra u odnosu na uobičajeni nivo. U utorak je porastao $\\frac{2}{3}$ metra, a u sredu je pao $0{,}75$ metra. Koliki je nivo bio u sredu? Upiši rezultat kao razlomak.",
+    "answer": "-7/12",
+    "check": "(- (+ -0.5 (/ 2 3)) 0.75)",
+    "explanation": "Zapiši sve brojeve kao razlomke s imeniocem $12$: $-0{,}5 = -\\frac{6}{12}$, $\\frac{2}{3} = \\frac{8}{12}$ i $0{,}75 = \\frac{9}{12}$. Nivo u sredu bio je $-\\frac{6}{12} + \\frac{8}{12} - \\frac{9}{12} = \\frac{-6 + 8 - 9}{12} = -\\frac{7}{12}$ metra."
+  },
+  {
+    "id": "mat-mnozenje-i-deljenje-razlomaka-q1",
+    "topic": "mat-mnozenje-i-deljenje-razlomaka",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Izračunaj i skrati: $\\frac{3}{4} \\cdot \\frac{8}{9}$.",
+    "answer": "2/3",
+    "check": "(/ (* 3 8) (* 4 9))",
+    "explanation": "Pomnoži brojioce i imenioce: $\\frac{3 \\cdot 8}{4 \\cdot 9} = \\frac{24}{36}$. Razlomak $\\frac{24}{36}$ skraćuje se na $\\frac{2}{3}$."
+  },
+  {
+    "id": "mat-mnozenje-i-deljenje-razlomaka-q2",
+    "topic": "mat-mnozenje-i-deljenje-razlomaka",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Izračunaj: $-\\frac{5}{6} : \\frac{10}{9}$.",
+    "answer": "-3/4",
+    "check": "(/ (/ -5 6) (/ 10 9))",
+    "explanation": "Deljenje je množenje recipročnim razlomkom: $-\\frac{5}{6} \\cdot \\frac{9}{10} = -\\frac{45}{60} = -\\frac{3}{4}$."
+  },
+  {
+    "id": "mat-mnozenje-i-deljenje-razlomaka-q3",
+    "topic": "mat-mnozenje-i-deljenje-razlomaka",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "U igri važi pravilo: Milin tim dobija $\\frac{2}{3}$ poena za svaki poen koji ima Lukin tim. Lukin tim sada ima $-\\frac{3}{4}$ poena. Koliko poena ima Milin tim? Upiši rezultat kao razlomak.",
+    "answer": "-1/2",
+    "check": "(* (/ 2 3) (/ -3 4))",
+    "explanation": "Milin tim ima $\\frac{2}{3} \\cdot \\left(-\\frac{3}{4}\\right) = \\frac{2 \\cdot (-3)}{3 \\cdot 4} = -\\frac{6}{12} = -\\frac{1}{2}$ poena. Proizvod je negativan, jer brojevi imaju različite znakove."
+  },
+  {
+    "id": "mat-mnozenje-i-deljenje-razlomaka-q4",
+    "topic": "mat-mnozenje-i-deljenje-razlomaka",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "U kvizu je tim krenuo od $0$ poena i na svakom pitanju izgubio $\\frac{3}{4}$ poena. Posle svih pitanja imao je $-4{,}5$ poena. Na koliko pitanja je tim odgovorio? Upiši taj broj.",
+    "answer": "6",
+    "check": "(/ -4.5 (/ -3 4))",
+    "explanation": "Zapiši $-4{,}5 = -\\frac{9}{2}$. Broj pitanja je $-\\frac{9}{2} : \\left(-\\frac{3}{4}\\right) = -\\frac{9}{2} \\cdot \\left(-\\frac{4}{3}\\right) = \\frac{36}{6} = 6$."
+  },
+  {
+    "id": "mat-suprotan-broj-apsolutna-reciprocna-q1",
+    "topic": "mat-suprotan-broj-apsolutna-reciprocna",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Izračunaj: $\\left|-\\frac{5}{8}\\right|$.",
+    "answer": "5/8",
+    "check": "(abs (/ -5 8))",
+    "explanation": "Apsolutna vrednost je rastojanje broja od nule. Broj $-\\frac{5}{8}$ je $\\frac{5}{8}$ daleko od nule, pa je $\\left|-\\frac{5}{8}\\right| = \\frac{5}{8}$."
+  },
+  {
+    "id": "mat-suprotan-broj-apsolutna-reciprocna-q2",
+    "topic": "mat-suprotan-broj-apsolutna-reciprocna",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Nađi recipročnu vrednost broja $-\\frac{5}{8}$.",
+    "choices": [
+      {
+        "id": "a",
+        "text": "$\\frac{5}{8}$"
+      },
+      {
+        "id": "b",
+        "text": "$\\frac{8}{5}$"
+      },
+      {
+        "id": "c",
+        "text": "$-\\frac{8}{5}$"
+      }
+    ],
+    "answer": "c",
+    "check": "-\\frac{8}{5}",
+    "explanation": "Recipročna vrednost razlomka dobija se zamenom brojioca i imenioca, a znak se ne menja. Zato je recipročna vrednost broja $-\\frac{5}{8}$ broj $-\\frac{8}{5}$, jer je $-\\frac{5}{8} \\cdot \\left(-\\frac{8}{5}\\right) = 1$."
+  },
+  {
+    "id": "mat-suprotan-broj-apsolutna-reciprocna-q3",
+    "topic": "mat-suprotan-broj-apsolutna-reciprocna",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Termometar pokazuje da temperatura pada $\\frac{2}{3}$ stepena na sat. Kolika je promena temperature za $0{,}75$ sata? Koji je broj suprotan toj promeni? Upiši ga kao razlomak.",
+    "answer": "1/2",
+    "check": "(- (* (/ -2 3) 0.75))",
+    "explanation": "Za $0{,}75 = \\frac{3}{4}$ sata temperatura se promenila za $-\\frac{2}{3} \\cdot \\frac{3}{4} = -\\frac{6}{12} = -\\frac{1}{2}$ stepena. Broj suprotan od $-\\frac{1}{2}$ je $\\frac{1}{2}$."
+  },
+  {
+    "id": "mat-suprotan-broj-apsolutna-reciprocna-q4",
+    "topic": "mat-suprotan-broj-apsolutna-reciprocna",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "U ponedeljak je temperatura padala $\\frac{2}{3}$ stepena na sat tokom $0{,}5$ sata. U utorak je padala $0{,}5$ stepena na sat tokom $\\frac{5}{6}$ sata. Promene temperature za ova dva dana zapisane su negativnim razlomcima. Upiši apsolutnu vrednost one promene koja je po apsolutnoj vrednosti veća, kao razlomak.",
+    "answer": "5/12",
+    "check": "(abs (* -0.5 (/ 5 6)))",
+    "explanation": "U ponedeljak promena je $-\\frac{2}{3} \\cdot \\frac{1}{2} = -\\frac{1}{3}$ stepena, a u utorak $-\\frac{1}{2} \\cdot \\frac{5}{6} = -\\frac{5}{12}$ stepena. Po apsolutnoj vrednosti veća je promena od $\\frac{5}{12}$ stepena, jer je $\\frac{5}{12} > \\frac{4}{12} = \\frac{1}{3}$."
+  },
+  {
+    "id": "mat-izraz-sa-racionalnim-brojevima-q1",
+    "topic": "mat-izraz-sa-racionalnim-brojevima",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Izračunaj: $\\frac{1}{2} + \\frac{1}{4} \\cdot \\frac{2}{3}$.",
+    "answer": "2/3",
+    "check": "(+ (/ 1 2) (* (/ 1 4) (/ 2 3)))",
+    "explanation": "Prvo pomnoži: $\\frac{1}{4} \\cdot \\frac{2}{3} = \\frac{2}{12} = \\frac{1}{6}$. Zatim saberi: $\\frac{1}{2} + \\frac{1}{6} = \\frac{3}{6} + \\frac{1}{6} = \\frac{4}{6} = \\frac{2}{3}$."
+  },
+  {
+    "id": "mat-izraz-sa-racionalnim-brojevima-q2",
+    "topic": "mat-izraz-sa-racionalnim-brojevima",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Izračunaj: $\\frac{2}{3} : \\frac{4}{9} - \\frac{1}{6}$.",
+    "answer": "4/3",
+    "check": "(- (/ (/ 2 3) (/ 4 9)) (/ 1 6))",
+    "explanation": "Prvo podeli: $\\frac{2}{3} : \\frac{4}{9} = \\frac{2}{3} \\cdot \\frac{9}{4} = \\frac{18}{12} = \\frac{3}{2}$. Zatim oduzmi: $\\frac{3}{2} - \\frac{1}{6} = \\frac{9}{6} - \\frac{1}{6} = \\frac{8}{6} = \\frac{4}{3}$."
+  },
+  {
+    "id": "mat-izraz-sa-racionalnim-brojevima-q3",
+    "topic": "mat-izraz-sa-racionalnim-brojevima",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "U igri je tim u prvoj rundi osvojio $\\frac{3}{4}$ jednog poena, u drugoj $\\frac{1}{6}$ od toga, a u trećoj rundi izgubio $\\frac{1}{3}$ jednog poena. Koliko poena tim ima posle tri runde? Upiši rezultat kao razlomak.",
+    "answer": "13/24",
+    "check": "(- (+ (/ 3 4) (* (/ 1 6) (/ 3 4))) (/ 1 3))",
+    "explanation": "U drugoj rundi tim je osvojio $\\frac{1}{6} \\cdot \\frac{3}{4} = \\frac{3}{24} = \\frac{1}{8}$ poena. Posle tri runde ima $\\frac{3}{4} + \\frac{1}{8} - \\frac{1}{3} = \\frac{18}{24} + \\frac{3}{24} - \\frac{8}{24} = \\frac{13}{24}$ poena."
+  },
+  {
+    "id": "mat-izraz-sa-racionalnim-brojevima-q4",
+    "topic": "mat-izraz-sa-racionalnim-brojevima",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Izračunaj: $\\frac{3}{4} \\cdot \\left(-\\frac{1}{3}\\right) + \\frac{3}{4} \\cdot \\frac{5}{6}$. Pojednostavi računanje pomoću svojstava operacija.",
+    "answer": "3/8",
+    "check": "(+ (* (/ 3 4) (/ -1 3)) (* (/ 3 4) (/ 5 6)))",
+    "explanation": "Izvuci $\\frac{3}{4}$ ispred zagrade: $\\frac{3}{4} \\cdot \\left(-\\frac{1}{3} + \\frac{5}{6}\\right)$. U zagradi je $-\\frac{2}{6} + \\frac{5}{6} = \\frac{3}{6} = \\frac{1}{2}$, pa je rezultat $\\frac{3}{4} \\cdot \\frac{1}{2} = \\frac{3}{8}$."
+  },
+  {
+    "id": "mat-jednacina-i-nejednacina-u-q-q1",
+    "topic": "mat-jednacina-i-nejednacina-u-q",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Reši jednačinu: $4x - 3 = -8$. Upiši rešenje.",
+    "answer": "-5/4",
+    "check": "(/ (+ -8 3) 4)",
+    "explanation": "Prebaci $-3$ na desnu stranu: $4x = -8 + 3 = -5$. Podeli sa $4$: $x = -5 : 4 = -\\frac{5}{4}$."
+  },
+  {
+    "id": "mat-jednacina-i-nejednacina-u-q-q2",
+    "topic": "mat-jednacina-i-nejednacina-u-q",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Reši nejednačinu: $-3x + 2 > 0$. Koji je najveći cio broj $x$ koji je ispunjava?",
+    "answer": "0",
+    "check": "(floor (/ -2 -3))",
+    "explanation": "Prebaci $2$ na desnu stranu: $-3x > -2$. Deljenje negativnim brojem menja smer nejednačine: $x < (-2) : (-3) = \\frac{2}{3}$. Najveći cio broj manji od $\\frac{2}{3}$ je $0$."
+  },
+  {
+    "id": "mat-jednacina-i-nejednacina-u-q-q3",
+    "topic": "mat-jednacina-i-nejednacina-u-q",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Reši jednačinu: $\\frac{1}{2} \\cdot \\left(x - \\frac{3}{4}\\right) = -\\frac{5}{6} + \\frac{1}{3}$. Upiši rešenje.",
+    "answer": "-1/4",
+    "check": "(+ (* 2 (+ (/ -5 6) (/ 1 3))) (/ 3 4))",
+    "explanation": "Prvo izračunaj desnu stranu: $-\\frac{5}{6} + \\frac{1}{3} = -\\frac{5}{6} + \\frac{2}{6} = -\\frac{1}{2}$. Pomnoži obe strane sa $2$: $x - \\frac{3}{4} = -1$, pa je $x = -1 + \\frac{3}{4} = -\\frac{1}{4}$."
+  },
+  {
+    "id": "mat-jednacina-i-nejednacina-u-q-q4",
+    "topic": "mat-jednacina-i-nejednacina-u-q",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Reši nejednačinu: $-\\frac{x}{2} + \\frac{3}{4} > \\frac{1}{6} \\cdot (x - 3)$. Koji je najveći cio broj $x$ koji je ispunjava?",
+    "answer": "1",
+    "check": "(floor (/ (- (/ -1 2) (/ 3 4)) (- (/ -1 2) (/ 1 6))))",
+    "explanation": "Oslobodi se zagrada: $-\\frac{x}{2} + \\frac{3}{4} > \\frac{x}{6} - \\frac{1}{2}$. Prebaci članove sa $x$ levo, a ostale desno: $-\\frac{x}{2} - \\frac{x}{6} > -\\frac{1}{2} - \\frac{3}{4}$, to jest $-\\frac{2x}{3} > -\\frac{5}{4}$. Deljenje negativnim brojem menja smer: $x < \\frac{15}{8}$, pa je najveći cio broj koji je ispunjava $1$."
+  },
+  {
+    "id": "mat-zadaci-izrazom-jednacinom-ili-nejednacinom-q1",
+    "topic": "mat-zadaci-izrazom-jednacinom-ili-nejednacinom",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Kolut trake dugačak je $\\frac{3}{4}$ metra. Isečen je na $3$ jednaka dela. Sastavi jednačinu i reši je. Koliko metara je dugačak svaki deo?",
+    "answer": "1/4",
+    "check": "(/ 3 4 3)",
+    "explanation": "Označi dužinu dela sa $x$. Jednačina glasi $3x = \\frac{3}{4}$, pa je $x = \\frac{3}{4} : 3 = \\frac{1}{4}$. Svaki deo je dug $\\frac{1}{4}$ metra."
+  },
+  {
+    "id": "mat-zadaci-izrazom-jednacinom-ili-nejednacinom-q2",
+    "topic": "mat-zadaci-izrazom-jednacinom-ili-nejednacinom",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Ujutru je temperatura bila $x$ stepeni. Do podneva je pala za $3{,}5$ stepeni. Koji izraz pokazuje kolika je temperatura bila podne?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "$x + 3{,}5$"
+      },
+      {
+        "id": "b",
+        "text": "$3{,}5 - x$"
+      },
+      {
+        "id": "c",
+        "text": "$x - 3{,}5$"
+      }
+    ],
+    "answer": "c",
+    "check": "x - 3{,}5",
+    "explanation": "Kad temperatura pada, početni broj se umanjuje. Podne je bila $x - 3{,}5$ stepeni."
+  },
+  {
+    "id": "mat-zadaci-izrazom-jednacinom-ili-nejednacinom-q3",
+    "topic": "mat-zadaci-izrazom-jednacinom-ili-nejednacinom",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Mila je dobila džeparac. Za knjigu je potrošila $\\frac{1}{2}$ džeparca, a za sveske još $20$ dinara. Ostalo joj je $\\frac{1}{3}$ džeparca. Koliki džeparac je Mila dobila? Reši zadatak jednačinom. Upiši broj dinara.",
+    "answer": "120",
+    "check": "(/ 20 (- 1 (/ 1 2) (/ 1 3)))",
+    "explanation": "Označi džeparac sa $x$. Jednačina glasi $x - \\frac{1}{2}x - 20 = \\frac{1}{3}x$. Prebaci članove sa $x$ levo, a broj desno: $x - \\frac{1}{2}x - \\frac{1}{3}x = 20$, to jest $\\frac{6 - 3 - 2}{6}x = \\frac{1}{6}x = 20$, pa je $x = 120$. Mila je dobila $120$ dinara."
+  },
+  {
+    "id": "mat-zadaci-izrazom-jednacinom-ili-nejednacinom-q4",
+    "topic": "mat-zadaci-izrazom-jednacinom-ili-nejednacinom",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Iz boce u kojoj je $\\frac{3}{2}$ litre soka svakog minuta isteče $\\frac{1}{20}$ litre soka. Posle koliko najmanje celih minuta u boci ostane najviše $\\frac{1}{3}$ litre soka? Reši zadatak nejednačinom.",
+    "answer": "24",
+    "check": "(ceil (* 20 (- (/ 3 2) (/ 1 3))))",
+    "explanation": "Označi sa $x$ broj minuta. Treba $\\frac{3}{2} - \\frac{x}{20} \\le \\frac{1}{3}$, pa je $-\\frac{x}{20} \\le -\\frac{7}{6}$. Deljenje negativnim brojem menja smer: $x \\ge \\frac{70}{3}$. Pošto su minute celi brojevi, to se događa posle $24$ minuta."
+  },
+  {
+    "id": "mat-koordinatni-sistem-q1",
+    "topic": "mat-koordinatni-sistem",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Tačka $A$ je nacrtana u koordinatnom sistemu. Razmak između susednih oznaka na obe ose je $1$. Kolika je njena druga koordinata?",
+    "figure": {
+      "kind": "axes",
+      "xmin": -6,
+      "xmax": 6,
+      "ymin": -6,
+      "ymax": 6,
+      "points": [
+        {
+          "x": 3,
+          "y": -4,
+          "label": "A"
+        }
+      ],
+      "alt": "Koordinatne ose od -6 do 6 na obe ose. Tačka A ima koordinate (3, -4)."
+    },
+    "answer": "-4",
+    "check": "-4",
+    "explanation": "Od koordinatnog početka idi $3$ koraka udesno, pa $4$ koraka nadole do tačke $A$. Druga koordinata se čita na vertikalnoj osi: $-4$."
+  },
+  {
+    "id": "mat-koordinatni-sistem-q2",
+    "topic": "mat-koordinatni-sistem",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Tačka $B$ je nacrtana u koordinatnom sistemu. Razmak između susednih oznaka na obe ose je $1$. Koje su njene koordinate?",
+    "figure": {
+      "kind": "axes",
+      "xmin": -6,
+      "xmax": 6,
+      "ymin": -6,
+      "ymax": 6,
+      "points": [
+        {
+          "x": -5,
+          "y": 2,
+          "label": "B"
+        }
+      ],
+      "alt": "Koordinatne ose od -6 do 6 na obe ose. Tačka B ima koordinate (-5, 2)."
+    },
+    "choices": [
+      {
+        "id": "a",
+        "text": "$(2, -5)$"
+      },
+      {
+        "id": "b",
+        "text": "$(-5, 2)$"
+      },
+      {
+        "id": "c",
+        "text": "$(5, 2)$"
+      },
+      {
+        "id": "d",
+        "text": "$(-5, -2)$"
+      }
+    ],
+    "answer": "b",
+    "check": "(-5, 2)",
+    "explanation": "Tačka $B$ je $5$ koraka levo od koordinatnog početka i $2$ koraka gore. Prva koordinata je $-5$, a druga je $2$: $B(-5, 2)$."
+  },
+  {
+    "id": "mat-koordinatni-sistem-q3",
+    "topic": "mat-koordinatni-sistem",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "U koordinatnom sistemu nacrtane su tačke $A$, $B$ i $C$, a razmak između susednih oznaka je $1$. Treba nacrtati još tačku $D(-6, -3)$. Koja od te četiri tačke će biti najniža? Upiši njenu prvu koordinatu.",
+    "figure": {
+      "kind": "axes",
+      "alt": "Koordinatne ose od -6 do 6 na obe ose. Tačka A ima koordinate (3, -2). Tačka B ima koordinate (-4, 1). Tačka C ima koordinate (-2, -5).",
+      "xmin": -6,
+      "xmax": 6,
+      "ymin": -6,
+      "ymax": 6,
+      "points": [
+        {
+          "x": 3,
+          "y": -2,
+          "label": "A"
+        },
+        {
+          "x": -4,
+          "y": 1,
+          "label": "B"
+        },
+        {
+          "x": -2,
+          "y": -5,
+          "label": "C"
+        }
+      ]
+    },
+    "answer": "-2",
+    "check": "-2",
+    "explanation": "Druge koordinate su $-2$, $1$, $-5$ i $-3$. Najmanji od tih brojeva je $-5$, pa je najniža tačka $C$. Njena prva koordinata je $-2$."
+  },
+  {
+    "id": "mat-koordinatni-sistem-q4",
+    "topic": "mat-koordinatni-sistem",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Tačke $A(2, -3)$, $B(-5, 4)$, $C(0, -1)$ i $D(-2, 3)$ treba nacrtati u koordinatnom sistemu. Poredaj ih po prvoj koordinati, od najmanje ka najvećoj. Kolika je druga koordinata treće tačke u tom poretku?",
+    "answer": "-1",
+    "check": "-1",
+    "explanation": "Prve koordinate su $2$, $-5$, $0$ i $-2$. Od najmanje ka najvećoj: $-5$, $-2$, $0$, $2$, pa je redosled $B$, $D$, $C$, $A$. Treća je $C$, čija je druga koordinata $-1$."
+  },
+  {
+    "id": "mat-stubicasti-tackasti-linijski-dijagram-q1",
+    "topic": "mat-stubicasti-tackasti-linijski-dijagram",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Prodavnica je u utorak prodala $35$ sladoleda. Podatke o prodaji prikazuješ stubičastim dijagramom u koordinatnom sistemu. Na vertikalnoj osi jedan kvadratić je $5$ sladoleda. Od koliko kvadratića je visok stubić za utorak?",
+    "answer": "7",
+    "check": "(/ 35 5)",
+    "explanation": "Jedan kvadratić na vertikalnoj osi je $5$ sladoleda. Stubić za utorak je visok $35 : 5 = 7$ kvadratića."
+  },
+  {
+    "id": "mat-stubicasti-tackasti-linijski-dijagram-q2",
+    "topic": "mat-stubicasti-tackasti-linijski-dijagram",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Temperatura ujutru merena je pet dana i zapisana u tabeli. Prikazuješ je tačkastim dijagramom: na horizontalnoj osi su dani ($1$ je ponedeljak, $2$ je utorak, $3$ je sreda, $4$ je četvrtak, $5$ je petak), a na vertikalnoj osi temperatura u stepenima. Koje su koordinate tačke koja prikazuje četvrtak?",
+    "figure": {
+      "kind": "table",
+      "columns": [
+        "Dan",
+        "Temperatura u stepenima"
+      ],
+      "rows": [
+        [
+          "ponedeljak",
+          "2"
+        ],
+        [
+          "utorak",
+          "-3"
+        ],
+        [
+          "sreda",
+          "0"
+        ],
+        [
+          "četvrtak",
+          "-1"
+        ],
+        [
+          "petak",
+          "4"
+        ]
+      ],
+      "alt": "Tabela sa kolonama Dan i Temperatura u stepenima i 5 redova sa podacima. Ponedeljak: 2 stepena. Utorak: -3 stepena. Sreda: 0 stepeni. Četvrtak: -1 stepen. Petak: 4 stepena."
+    },
+    "choices": [
+      {
+        "id": "a",
+        "text": "$(-1, 4)$"
+      },
+      {
+        "id": "b",
+        "text": "$(4, 1)$"
+      },
+      {
+        "id": "c",
+        "text": "$(3, -1)$"
+      },
+      {
+        "id": "d",
+        "text": "$(4, -1)$"
+      }
+    ],
+    "answer": "d",
+    "check": "(4, -1)",
+    "explanation": "Četvrtak je četvrti dan, pa je prva koordinata $4$. U tabeli je za četvrtak $-1$ stepen, pa je druga koordinata $-1$. Koordinate tačke su $(4, -1)$."
+  },
+  {
+    "id": "mat-stubicasti-tackasti-linijski-dijagram-q3",
+    "topic": "mat-stubicasti-tackasti-linijski-dijagram",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Temperatura u podne pet dana bila je: ponedeljak $-4$, utorak $-6$, sreda $0$, četvrtak $-2$, petak $2$ stepena. Prikazuješ je tačkastim dijagramom, a na vertikalnoj osi jedan kvadratić je $2$ stepena. Koliko kvadratića ispod koordinatnog početka treba da ima vertikalna osa da bi se nacrtale sve tačke?",
+    "answer": "3",
+    "check": "(/ (abs (min -4 -6 0 -2 2)) 2)",
+    "explanation": "Najmanja temperatura je $-6$ stepeni, pa je tačka za utorak najniža. Treba joj $6$ stepeni ispod nule, a jedan kvadratić je $2$ stepena: $6 : 2 = 3$ kvadratića."
+  },
+  {
+    "id": "mat-stubicasti-tackasti-linijski-dijagram-q4",
+    "topic": "mat-stubicasti-tackasti-linijski-dijagram",
+    "level": "standard",
+    "type": "choice",
+    "prompt": "Lena je merila temperaturu svaka $2$ sata i prikazuje je linijskim dijagramom u koordinatnom sistemu čiji je koordinatni početak $0$ sati i $0$ stepeni. U $14$ sati bilo je $-8$ stepeni, a u $16$ sati $-4$ stepeni. Koja od te dve tačke leži niže i koje su njene koordinate?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Tačka za $16$ sati, $(16, -4)$"
+      },
+      {
+        "id": "b",
+        "text": "Tačka za $14$ sati, $(14, 8)$"
+      },
+      {
+        "id": "c",
+        "text": "Tačka za $14$ sati, $(14, -8)$"
+      },
+      {
+        "id": "d",
+        "text": "Tačka za $14$ sati, $(7, -4)$"
+      }
+    ],
+    "answer": "c",
+    "check": "Tačka za $14$ sati, $(14, -8)$",
+    "explanation": "Niža je tačka za $14$ sati, jer je $-8 < -4$. Koordinate tačke su vrednosti koje se čitaju na osama: $14$ sati i $-8$ stepeni, pa su joj koordinate $(14, -8)$."
+  },
+  {
+    "id": "mat-citanje-tabele-i-grafikona-q1",
+    "topic": "mat-citanje-tabele-i-grafikona",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "U tabeli je zapisana jutarnja temperatura od ponedeljka do petka. Kolika je bila temperatura u četvrtak? Upiši broj stepeni.",
+    "figure": {
+      "kind": "table",
+      "columns": [
+        "Dan",
+        "Temperatura u stepenima"
+      ],
+      "rows": [
+        [
+          "ponedeljak",
+          "-2"
+        ],
+        [
+          "utorak",
+          "1"
+        ],
+        [
+          "sreda",
+          "4"
+        ],
+        [
+          "četvrtak",
+          "-3"
+        ],
+        [
+          "petak",
+          "0"
+        ]
+      ],
+      "alt": "Tabela sa kolonama Dan i Temperatura u stepenima i 5 redova sa podacima. Ponedeljak: -2 stepena. Utorak: 1 stepen. Sreda: 4 stepena. Četvrtak: -3 stepena. Petak: 0 stepeni."
+    },
+    "answer": "-3",
+    "check": "-3",
+    "explanation": "Nađi red za četvrtak i pročitaj broj u koloni temperature. U četvrtak je bilo $-3$ stepena."
+  },
+  {
+    "id": "mat-citanje-tabele-i-grafikona-q2",
+    "topic": "mat-citanje-tabele-i-grafikona",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Na stubičastom dijagramu je broj sladoleda prodatih od ponedeljka do petka. Koliko sladoleda je prodato u četvrtak?",
+    "figure": {
+      "kind": "bars",
+      "title": "Prodato sladoleda",
+      "categories": [
+        "ponedeljak",
+        "utorak",
+        "sreda",
+        "četvrtak",
+        "petak"
+      ],
+      "values": [
+        20,
+        30,
+        25,
+        35,
+        30
+      ],
+      "alt": "Stubičasti dijagram Prodato sladoleda sa 5 stubića. Ponedeljak: 20 sladoleda. Utorak: 30 sladoleda. Sreda: 25 sladoleda. Četvrtak: 35 sladoleda. Petak: 30 sladoleda."
+    },
+    "answer": "35",
+    "check": "35",
+    "explanation": "Nađi stubić za četvrtak. Njegova visina odgovara broju $35$, pa je u četvrtak prodato $35$ sladoleda."
+  },
+  {
+    "id": "mat-citanje-tabele-i-grafikona-q3",
+    "topic": "mat-citanje-tabele-i-grafikona",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Na tačkastom dijagramu tačke $A$, $B$, $C$, $D$, $E$ i $F$ pokazuju temperaturu u $6$, $8$, $10$, $12$, $14$ i $16$ sati. Na horizontalnoj osi oznake idu na svaka dva sata, a na vertikalnoj na svaki stepen. Za koliko stepeni je porasla temperatura od $6$ do $12$ sati? Upiši broj stepeni.",
+    "figure": {
+      "kind": "axes",
+      "alt": "Tačkasti dijagram sa horizontalnom osom od 0 do 18 sati i vertikalnom osom od -5 do 5 stepeni. Tačka A: 6 sati, -3 stepena. Tačka B: 8 sati, -1 stepen. Tačka C: 10 sati, 2 stepena. Tačka D: 12 sati, 4 stepena. Tačka E: 14 sati, 3 stepena. Tačka F: 16 sati, 1 stepen.",
+      "xmin": 0,
+      "xmax": 18,
+      "ymin": -5,
+      "ymax": 5,
+      "points": [
+        {
+          "x": 6,
+          "y": -3,
+          "label": "A"
+        },
+        {
+          "x": 8,
+          "y": -1,
+          "label": "B"
+        },
+        {
+          "x": 10,
+          "y": 2,
+          "label": "C"
+        },
+        {
+          "x": 12,
+          "y": 4,
+          "label": "D"
+        },
+        {
+          "x": 14,
+          "y": 3,
+          "label": "E"
+        },
+        {
+          "x": 16,
+          "y": 1,
+          "label": "F"
+        }
+      ]
+    },
+    "answer": "7",
+    "check": "(- 4 -3)",
+    "explanation": "U $6$ sati temperatura je bila $-3$ stepena, a u $12$ sati $4$ stepena. Od $-3$ do $0$ ima $3$ stepena, a od $0$ do $4$ još $4$. Temperatura je porasla za $7$ stepeni."
+  },
+  {
+    "id": "mat-citanje-tabele-i-grafikona-q4",
+    "topic": "mat-citanje-tabele-i-grafikona",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Na stubičastom dijagramu je broj kolača koje je prodavnica prodala u šest dana. Ako bi se ti podaci prikazali kružnim dijagramom, koliko procenata celog kruga bi činila subota?",
+    "figure": {
+      "kind": "bars",
+      "title": "Prodato kolača",
+      "categories": [
+        "ponedeljak",
+        "utorak",
+        "sreda",
+        "četvrtak",
+        "petak",
+        "subota"
+      ],
+      "values": [
+        20,
+        30,
+        25,
+        35,
+        30,
+        60
+      ],
+      "alt": "Stubičasti dijagram Prodato kolača sa 6 stubića. Ponedeljak: 20 kolača. Utorak: 30 kolača. Sreda: 25 kolača. Četvrtak: 35 kolača. Petak: 30 kolača. Subota: 60 kolača."
+    },
+    "answer": "30",
+    "check": "(/ (* 100 60) (+ 20 30 25 35 30 60))",
+    "explanation": "Ukupno je prodato $20 + 30 + 25 + 35 + 30 + 60 = 200$ kolača. Subota je $60$ od $200$, to jest $\\frac{60}{200} = \\frac{30}{100}$, pa bi činila $30\\,\\%$ kruga."
+  },
+  {
+    "id": "mat-proporcija-q1",
+    "topic": "mat-proporcija",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Nađi nepoznati član proporcije: $2 : 5 = 8 : x$. Upiši broj koji zamenjuje $x$.",
+    "answer": "20",
+    "check": "(/ (* 5 8) 2)",
+    "explanation": "U proporciji je proizvod krajnjih članova jednak proizvodu srednjih: $2 \\cdot x = 5 \\cdot 8 = 40$. Odatle je $x = 40 : 2 = 20$."
+  },
+  {
+    "id": "mat-proporcija-q2",
+    "topic": "mat-proporcija",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Koja razmera je proporcionalna razmeri $3 : 4$?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "$5 : 6$"
+      },
+      {
+        "id": "b",
+        "text": "$4 : 3$"
+      },
+      {
+        "id": "c",
+        "text": "$9 : 12$"
+      }
+    ],
+    "answer": "c",
+    "check": "9 : 12",
+    "explanation": "$9 : 12$ dobija se iz $3 : 4$ kada oba člana pomnožimo sa $3$. Proizvod krajnjih članova je $3 \\cdot 12 = 36$, a srednjih $4 \\cdot 9 = 36$, pa je proporcija tačna."
+  },
+  {
+    "id": "mat-proporcija-q3",
+    "topic": "mat-proporcija",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Za $\\frac{3}{4}$ kilograma brašna ide $\\frac{1}{2}$ kilograma šećera. Koliko kilograma šećera ide na $\\frac{9}{2}$ kilograma brašna? Reši zadatak proporcijom.",
+    "answer": "3",
+    "check": "(/ (* (/ 1 2) (/ 9 2)) (/ 3 4))",
+    "explanation": "Količina šećera je proporcionalna količini brašna: $\\frac{3}{4} : \\frac{1}{2} = \\frac{9}{2} : x$. Proizvod krajnjih je jednak proizvodu srednjih: $\\frac{3}{4} \\cdot x = \\frac{1}{2} \\cdot \\frac{9}{2} = \\frac{9}{4}$, pa je $x = \\frac{9}{4} : \\frac{3}{4} = 3$. Treba $3$ kilograma šećera."
+  },
+  {
+    "id": "mat-proporcija-q4",
+    "topic": "mat-proporcija",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Na karti je most dug $3{,}5$ centimetra, a u stvarnosti je dug $70$ metara. Trg je na karti dug $2{,}5$ centimetara. Koliko je trg dug u stvarnosti? Reši zadatak proporcijom. Upiši odgovor u metrima.",
+    "answer": "50",
+    "check": "(/ (* 70 2.5) 3.5)",
+    "explanation": "Dužina na karti i dužina u stvarnosti proporcionalne su: $3{,}5 : 70 = 2{,}5 : x$. Proizvod krajnjih je jednak proizvodu srednjih: $3{,}5 \\cdot x = 70 \\cdot 2{,}5 = 175$, pa je $x = 175 : 3{,}5 = 50$. Trg je u stvarnosti dug $50$ metara."
+  },
+  {
+    "id": "mat-direktna-proporcionalnost-q1",
+    "topic": "mat-direktna-proporcionalnost",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "$2$ kilograma banana koštaju $320$ dinara. Koliko koštaju $5$ kilograma banana? Reši proporcijom. Upiši odgovor u dinarima.",
+    "answer": "800",
+    "check": "(/ (* 320 5) 2)",
+    "explanation": "Cena je direktno proporcionalna masi: $2 : 320 = 5 : x$. Proizvod krajnjih je jednak proizvodu srednjih: $2 \\cdot x = 320 \\cdot 5 = 1600$, pa je $x = 800$. Pet kilograma košta $800$ dinara."
+  },
+  {
+    "id": "mat-direktna-proporcionalnost-q2",
+    "topic": "mat-direktna-proporcionalnost",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "U tabeli je cena jabuka u prodavnici za različite mase. Da li je cena direktno proporcionalna masi?",
+    "figure": {
+      "kind": "table",
+      "columns": [
+        "Masa u kilogramima",
+        "Cena u dinarima"
+      ],
+      "rows": [
+        [
+          "1",
+          "150"
+        ],
+        [
+          "2",
+          "280"
+        ],
+        [
+          "3",
+          "430"
+        ]
+      ],
+      "alt": "Tabela sa kolonama Masa u kilogramima i Cena u dinarima i 3 reda sa podacima. Masa 1 kilogram: cena 150 dinara. Masa 2 kilograma: cena 280 dinara. Masa 3 kilograma: cena 430 dinara."
+    },
+    "choices": [
+      {
+        "id": "a",
+        "text": "Jeste, jer cena raste kad masa raste."
+      },
+      {
+        "id": "b",
+        "text": "Nije, jer količnik cene i mase nije uvek isti."
+      },
+      {
+        "id": "c",
+        "text": "Jeste, jer se svaka cena dobija množenjem mase nekim brojem."
+      }
+    ],
+    "answer": "b",
+    "check": "Nije, jer količnik cene i mase nije uvek isti.",
+    "explanation": "Kad je cena direktno proporcionalna masi, količnik cene i mase je uvek isti. Ovde je $150 : 1 = 150$, a $280 : 2 = 140$, pa količnik nije stalan: cena nije direktno proporcionalna masi."
+  },
+  {
+    "id": "mat-direktna-proporcionalnost-q3",
+    "topic": "mat-direktna-proporcionalnost",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Autobus za $\\frac{3}{4}$ sata pređe $45$ kilometara. Koliko kilometara pređe za $\\frac{5}{6}$ sata, ako vozi istom brzinom? Reši proporcijom.",
+    "answer": "50",
+    "check": "(/ (* 45 (/ 5 6)) (/ 3 4))",
+    "explanation": "Pređeni put je direktno proporcionalan vremenu: $\\frac{3}{4} : 45 = \\frac{5}{6} : x$. Odatle je $\\frac{3}{4} \\cdot x = 45 \\cdot \\frac{5}{6}$, pa je $x = \\frac{75}{2} : \\frac{3}{4} = 50$. Autobus pređe $50$ kilometara."
+  },
+  {
+    "id": "mat-direktna-proporcionalnost-q4",
+    "topic": "mat-direktna-proporcionalnost",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Luka je biciklom za $\\frac{3}{4}$ sata prešao $12$ kilometara. Koliko kilometara će preći za $2$ sata i $15$ minuta, ako vozi istom brzinom? Reši proporcijom.",
+    "answer": "36",
+    "check": "(/ (* 12 (+ 2 (/ 15 60))) (/ 3 4))",
+    "explanation": "$2$ sata i $15$ minuta su $2{,}25$ sata. Put je direktno proporcionalan vremenu: $\\frac{3}{4} : 12 = 2{,}25 : x$, pa je $\\frac{3}{4} \\cdot x = 12 \\cdot 2{,}25 = 27$ i $x = 27 : \\frac{3}{4} = 36$."
+  },
+  {
+    "id": "mat-obrnuta-proporcionalnost-q1",
+    "topic": "mat-obrnuta-proporcionalnost",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "$6$ radnika završe posao za $12$ dana. Za koliko dana isti posao završe $9$ radnika, ako svi rade jednako? Upiši broj dana.",
+    "answer": "8",
+    "check": "(/ (* 6 12) 9)",
+    "explanation": "Broj radnika i vreme su obrnuto proporcionalni, pa je proizvod stalan: $6 \\cdot 12 = 72$. Za $9$ radnika je $72 : 9 = 8$, pa posao završe za $8$ dana."
+  },
+  {
+    "id": "mat-obrnuta-proporcionalnost-q2",
+    "topic": "mat-obrnuta-proporcionalnost",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "U tabeli je vreme potrebno da se pređe isti put različitim brzinama. Kako su povezane brzina i vreme u tabeli?",
+    "figure": {
+      "kind": "table",
+      "columns": [
+        "Brzina u km/h",
+        "Vreme u satima"
+      ],
+      "rows": [
+        [
+          "30",
+          "4"
+        ],
+        [
+          "40",
+          "3"
+        ],
+        [
+          "60",
+          "2"
+        ],
+        [
+          "80",
+          "1,5"
+        ]
+      ],
+      "alt": "Tabela sa kolonama Brzina u km/h i Vreme u satima i 4 reda sa podacima. Brzina 30 km/h: vreme 4 sata. Brzina 40 km/h: vreme 3 sata. Brzina 60 km/h: vreme 2 sata. Brzina 80 km/h: vreme 1,5 sati."
+    },
+    "choices": [
+      {
+        "id": "a",
+        "text": "Brzina i vreme su obrnuto proporcionalni, jer im je proizvod uvek $120$."
+      },
+      {
+        "id": "b",
+        "text": "Brzina i vreme su direktno proporcionalni, jer se menja jedna pa se menja i druga."
+      },
+      {
+        "id": "c",
+        "text": "Brzina i vreme nisu ni direktno ni obrnuto proporcionalni, jer brzina raste, a vreme opada."
+      }
+    ],
+    "answer": "a",
+    "check": "Brzina i vreme su obrnuto proporcionalni, jer im je proizvod uvek $120$.",
+    "explanation": "Kad se brzina uveća, vreme se umanji isti put: $30 \\cdot 4 = 40 \\cdot 3 = 60 \\cdot 2 = 80 \\cdot 1{,}5 = 120$. Proizvod je stalan, pa su brzina i vreme obrnuto proporcionalni."
+  },
+  {
+    "id": "mat-obrnuta-proporcionalnost-q3",
+    "topic": "mat-obrnuta-proporcionalnost",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Voz brzinom od $90$ km/h pređe određeni put za $\\frac{5}{6}$ sata. Kojom brzinom treba da ide automobil da pređe isti put za $\\frac{3}{4}$ sata? Reši proporcijom. Upiši odgovor u km/h.",
+    "answer": "100",
+    "check": "(/ (* (/ 5 6) 90) (/ 3 4))",
+    "explanation": "Vreme je obrnuto proporcionalno brzini, pa se proporcija piše obrnutim redom: $\\frac{5}{6} : \\frac{3}{4} = x : 90$. Odatle je $\\frac{3}{4} \\cdot x = \\frac{5}{6} \\cdot 90 = 75$, pa je $x = 75 : \\frac{3}{4} = 100$. Automobil treba da vozi $100$ km/h."
+  },
+  {
+    "id": "mat-obrnuta-proporcionalnost-q4",
+    "topic": "mat-obrnuta-proporcionalnost",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Pet učenika sređuje učionicu nakon priredbe $\\frac{3}{2}$ sata. Koliko učenika treba da istu učionicu srede za $\\frac{5}{4}$ sata, ako svaki radi isto? Reši proporcijom.",
+    "answer": "6",
+    "check": "(/ (* 5 (/ 3 2)) (/ 5 4))",
+    "explanation": "Broj učenika i vreme su obrnuto proporcionalni, pa se proporcija piše obrnutim redom: $5 : x = \\frac{5}{4} : \\frac{3}{2}$. Odatle je $x \\cdot \\frac{5}{4} = 5 \\cdot \\frac{3}{2} = \\frac{15}{2}$, pa je $x = \\frac{15}{2} : \\frac{5}{4} = 6$. Treba $6$ učenika."
+  },
+  {
+    "id": "mat-jednakokraki-i-jednakostranicni-trougao-q1",
+    "topic": "mat-jednakokraki-i-jednakostranicni-trougao",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "U jednakokrakom trouglu kraci su dugi $12\\text{ cm}$, a osnovica $17\\text{ cm}$. Izračunaj obim tog trougla u centimetrima.",
+    "answer": "41",
+    "check": "(+ 12 12 17)",
+    "explanation": "U jednakokrakom trouglu oba kraka su jednaka, pa su oba duga $12\\text{ cm}$. Obim je $12 + 12 + 17 = 41\\text{ cm}$."
+  },
+  {
+    "id": "mat-jednakokraki-i-jednakostranicni-trougao-q2",
+    "topic": "mat-jednakokraki-i-jednakostranicni-trougao",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Trougao ima stranice dugačke $7\\text{ cm}$, $7\\text{ cm}$ i $10\\text{ cm}$. Kakav je ovaj trougao po stranicama?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "raznostranični"
+      },
+      {
+        "id": "b",
+        "text": "jednakokraki"
+      },
+      {
+        "id": "c",
+        "text": "jednakostranični"
+      }
+    ],
+    "answer": "b",
+    "check": "jednakokraki",
+    "explanation": "Dve stranice ovog trougla su jednake, a treća je od njih duža, pa je trougao jednakokraki."
+  },
+  {
+    "id": "mat-jednakokraki-i-jednakostranicni-trougao-q3",
+    "topic": "mat-jednakokraki-i-jednakostranicni-trougao",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Krov nastambe za psa čini trougao $ABC$ sa stranicama $AB = 90\\text{ cm}$, $BC = 90\\text{ cm}$ i $CA = 120\\text{ cm}$ (na slici su dužine u centimetrima). Ugao pri temenu $A$ iznosi $48^\\circ$. Koliki je ugao pri temenu $C$? Upiši broj stepeni.",
+    "figure": {
+      "kind": "polygon",
+      "vertices": [
+        [
+          -60,
+          0
+        ],
+        [
+          0,
+          67.082
+        ],
+        [
+          60,
+          0
+        ]
+      ],
+      "sides": [
+        {
+          "index": 0,
+          "label": "90"
+        },
+        {
+          "index": 1,
+          "label": "90"
+        },
+        {
+          "index": 2,
+          "label": "120"
+        }
+      ],
+      "labels": [
+        {
+          "text": "A",
+          "x": -70.876,
+          "y": -5.071
+        },
+        {
+          "text": "B",
+          "x": 0,
+          "y": 79.082
+        },
+        {
+          "text": "C",
+          "x": 70.876,
+          "y": -5.071
+        },
+        {
+          "text": "48°",
+          "x": -36.248,
+          "y": 10.575
+        }
+      ],
+      "alt": "Trougao ABC. Stranica AB duga je 90 cm, stranica BC 90 cm, a stranica CA 120 cm. Ugao pri temenu A iznosi 48 stepeni."
+    },
+    "answer": "48",
+    "check": "48",
+    "explanation": "Dve stranice trougla su jednake, pa je trougao jednakokraki, a stranica $CA$ je osnovica. Uglovi uz osnovicu su jednaki, pa je i ugao pri temenu $C$ jednak $48^\\circ$."
+  },
+  {
+    "id": "mat-jednakokraki-i-jednakostranicni-trougao-q4",
+    "topic": "mat-jednakokraki-i-jednakostranicni-trougao",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Za novogodišnju čestitku Luka seče dva trougla. Jelka je jednakokraki trougao s krakovima od $14\\text{ cm}$ i osnovicom od $8\\text{ cm}$, a snežni vrh je jednakostranični trougao sa stranicom od $11\\text{ cm}$. Za koliko centimetara obim jele prevazilazi obim snežnog vrha? Upiši samo broj.",
+    "answer": "3",
+    "check": "(- (+ 14 14 8) (* 3 11))",
+    "explanation": "Obim jele je $14 + 14 + 8 = 36\\text{ cm}$, jer je jednakokraki, a obim snežnog vrha je $3 \\cdot 11 = 33\\text{ cm}$, jer je jednakostranični. Razlika je $36 - 33 = 3\\text{ cm}$."
+  },
+  {
+    "id": "mat-visina-trougla-q1",
+    "topic": "mat-visina-trougla",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Iz svakog temena trougla može se povući po jedna visina na naspramnu stranicu. Koliko visina ima jedan trougao? Upiši broj.",
+    "answer": "3",
+    "check": "3",
+    "explanation": "Trougao ima tri temena, pa ima i tri visine: po jednu iz svakog temena."
+  },
+  {
+    "id": "mat-visina-trougla-q2",
+    "topic": "mat-visina-trougla",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Za školski list crtaš trougao $ABC$ i treba šestarom da povučeš visinu iz temena $A$ na pravu $BC$. Teme $A$ ne leži na pravoj $BC$. Koji je ispravan postupak?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Opiši luk sa centrom u $B$ koji seče stranicu $AC$ u dve tačke. Iz njih opiši jednake lukove i spoji $B$ sa njihovim presekom."
+      },
+      {
+        "id": "b",
+        "text": "Nađi središte stranice $BC$ i spoji ga sa temenom $A$."
+      },
+      {
+        "id": "c",
+        "text": "Nacrtaj kroz teme $A$ pravu paralelnu sa stranicom $BC$."
+      },
+      {
+        "id": "d",
+        "text": "Opiši luk sa centrom u $A$ koji seče pravu $BC$ u dve tačke. Iz tih dve tačke opiši lukove istog poluprečnika, sa druge strane prave od $A$. Spoji $A$ sa presekom tih lukova."
+      }
+    ],
+    "answer": "d",
+    "check": "Opiši luk sa centrom u $A$ koji seče pravu $BC$ u dve tačke. Iz tih dve tačke opiši lukove istog poluprečnika, sa druge strane prave od $A$. Spoji $A$ sa presekom tih lukova.",
+    "explanation": "Luk sa centrom u $A$ seče pravu $BC$ u dve tačke koje su jednako udaljene od $A$. Presek druga dva luka jednako je udaljen od tih tačaka, pa i $A$ i taj presek leže na simetrali duži između njih. Ta simetrala je normala na pravu $BC$, a duž od $A$ do te prave jeste visina."
+  },
+  {
+    "id": "mat-visina-trougla-q3",
+    "topic": "mat-visina-trougla",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Luka je na crtežu zmaja nacrtao tupougli trougao $ABC$ s tupim uglom pri temenu $B$ i iz svakog temena povukao visinu na pravu kroz naspramnu stranicu. Koliko visina padne van trougla, na produžetak stranice? Upiši broj.",
+    "answer": "2",
+    "check": "2",
+    "explanation": "Visina je normala na naspramnu stranicu ili na njen produžetak. Kod tupouglog trougla visine iz temena $A$ i $C$ padaju na produžetke stranica $CB$ i $BA$, a visina iz $B$ na stranicu $AC$. Van trougla padaju dve visine."
+  },
+  {
+    "id": "mat-visina-trougla-q4",
+    "topic": "mat-visina-trougla",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Mila je od daske isekla policu u obliku pravouglog trougla $ABC$ s pravim uglom pri temenu $C$. Stranica $BC$ duga je $5\\text{ cm}$, a stranica $AC$ duga je $12\\text{ cm}$. Kolika je visina tog trougla iz temena $B$? Upiši broj centimetara.",
+    "answer": "5",
+    "check": "5",
+    "explanation": "Visina iz temena $B$ mora biti normalna na stranicu $AC$. Stranica $BC$ već je normalna na $AC$, jer je ugao $C$ pravi. Zato je visina iz $B$ jednaka stranici $BC$ i duga je $5\\text{ cm}$."
+  },
+  {
+    "id": "mat-uglovi-trougla-q1",
+    "topic": "mat-uglovi-trougla",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Na slici je trougao $ABC$. Koliki je ugao pri temenu $C$, koji je označen upitnikom? Upiši broj stepeni.",
+    "figure": {
+      "kind": "polygon",
+      "vertices": [
+        [
+          0,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          3.4119,
+          7.3168
+        ]
+      ],
+      "labels": [
+        {
+          "text": "A",
+          "x": -1.1468,
+          "y": -0.803
+        },
+        {
+          "text": "B",
+          "x": 11.1468,
+          "y": -0.803
+        },
+        {
+          "text": "C",
+          "x": 3.0572,
+          "y": 9.6905
+        },
+        {
+          "text": "65°",
+          "x": 2.8675,
+          "y": 1.8268
+        },
+        {
+          "text": "48°",
+          "x": 6.8939,
+          "y": 1.3829
+        },
+        {
+          "text": "?",
+          "x": 3.9144,
+          "y": 3.9542
+        }
+      ],
+      "alt": "Trougao ABC. Ugao pri temenu A je 65 stepeni, ugao pri temenu B je 48 stepeni, a ugao pri temenu C označen je upitnikom."
+    },
+    "answer": "67",
+    "check": "(- 180 65 48)",
+    "explanation": "Zbir uglova trougla je $180^\\circ$. Ugao pri temenu $C$ iznosi $180^\\circ - 65^\\circ - 48^\\circ = 67^\\circ$."
+  },
+  {
+    "id": "mat-uglovi-trougla-q2",
+    "topic": "mat-uglovi-trougla",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Dva ugla trougla iznose $35^\\circ$ i $55^\\circ$. Kakav je taj trougao po uglovima?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "oštrougli"
+      },
+      {
+        "id": "b",
+        "text": "pravougli"
+      },
+      {
+        "id": "c",
+        "text": "tupougli"
+      }
+    ],
+    "answer": "b",
+    "check": "pravougli",
+    "explanation": "Treći ugao iznosi $180^\\circ - 35^\\circ - 55^\\circ = 90^\\circ$. Trougao koji ima pravi ugao je pravougli."
+  },
+  {
+    "id": "mat-uglovi-trougla-q3",
+    "topic": "mat-uglovi-trougla",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Trouglasta polica za sličice pričvršćena je za zid. Njena donja ivica $AB$ produžava se preko temena $B$ ravnom letvicom do tačke $D$, pa ugao $CBD$ iznosi $114^\\circ$. Ugao pri temenu $A$ iznosi $42^\\circ$. Koliki je ugao pri temenu $C$? Upiši broj stepeni.",
+    "answer": "72",
+    "check": "(- 180 66 42)",
+    "explanation": "Uglovi $ABC$ i $CBD$ su susedni, pa ugao $B$ iznosi $180^\\circ - 114^\\circ = 66^\\circ$. Zbir uglova $A$ i $B$ je $42^\\circ + 66^\\circ = 108^\\circ$, pa je ugao $C$ jednak $180^\\circ - 108^\\circ = 72^\\circ$."
+  },
+  {
+    "id": "mat-uglovi-trougla-q4",
+    "topic": "mat-uglovi-trougla",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Zabat iznad ulaza u školu ima oblik trougla $ABC$ s osnovicom $BC$. Letva za lampice paralelna je s osnovicom i seče krovne strane $AB$ i $AC$ u tačkama $M$ i $N$. Ugao $AMN$ iznosi $55^\\circ$, a ugao pri temenu $A$ $63^\\circ$. Koliki je ugao pri temenu $C$? Upiši broj stepeni.",
+    "answer": "62",
+    "check": "(- 180 55 63)",
+    "explanation": "Letva $MN$ je paralelna s $BC$, pa su uglovi $AMN$ i $ABC$ uporedni i jednaki: oba iznose $55^\\circ$. Zbir uglova $A$ i $B$ je $63^\\circ + 55^\\circ = 118^\\circ$, pa je ugao $C$ jednak $180^\\circ - 118^\\circ = 62^\\circ$."
+  },
+  {
+    "id": "mat-odnos-stranica-i-uglova-q1",
+    "topic": "mat-odnos-stranica-i-uglova",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "U trouglu $ABC$ stranice su dugačke $AB = 9\\text{ cm}$, $BC = 5\\text{ cm}$ i $CA = 7\\text{ cm}$. Koji ugao ovog trougla je najveći?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "ugao pri temenu $A$"
+      },
+      {
+        "id": "b",
+        "text": "ugao pri temenu $B$"
+      },
+      {
+        "id": "c",
+        "text": "ugao pri temenu $C$"
+      }
+    ],
+    "answer": "c",
+    "check": "ugao pri temenu $C$",
+    "explanation": "Naspram najduže stranice leži najveći ugao. Najduža je stranica $AB$, a njoj je naspramno teme $C$, pa je najveći ugao onaj pri temenu $C$."
+  },
+  {
+    "id": "mat-odnos-stranica-i-uglova-q2",
+    "topic": "mat-odnos-stranica-i-uglova",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Dve stranice trougla dugačke su $8\\text{ cm}$ i $5\\text{ cm}$. Kolika je najmanja moguća celobrojna dužina treće stranice u centimetrima? Upiši broj.",
+    "answer": "4",
+    "check": "(+ (- 8 5) 1)",
+    "explanation": "Treća stranica mora biti veća od razlike prve dve stranice, a ta iznosi $8 - 5 = 3\\text{ cm}$. Najmanji ceo broj veći od $3$ je $4$, a $4 + 5 = 9$ je više od $8$, pa takav trougao postoji."
+  },
+  {
+    "id": "mat-odnos-stranica-i-uglova-q3",
+    "topic": "mat-odnos-stranica-i-uglova",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Etiketa za poklon ima oblik trougla $ABC$. Njene ivice dugačke su $10\\text{ cm}$, $14\\text{ cm}$ i $16\\text{ cm}$. Uglovi pri temenima $A$ i $B$ iznose $38^\\circ$ i $60^\\circ$. Kolika je ivica koja leži naspram ugla od $60^\\circ$? Upiši broj centimetara.",
+    "figure": {
+      "kind": "polygon",
+      "vertices": [
+        [
+          0,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          6.8914,
+          5.3842
+        ]
+      ],
+      "labels": [
+        {
+          "text": "A",
+          "x": -1.2245,
+          "y": -0.6787
+        },
+        {
+          "text": "B",
+          "x": 11.2245,
+          "y": -0.6787
+        },
+        {
+          "text": "C",
+          "x": 7.3494,
+          "y": 7.7401
+        },
+        {
+          "text": "38°",
+          "x": 3.2148,
+          "y": 1.1069
+        },
+        {
+          "text": "60°",
+          "x": 7.0555,
+          "y": 1.7
+        }
+      ],
+      "alt": "Trougao ABC. Ugao pri temenu A je 38 stepeni, a ugao pri temenu B 60 stepeni."
+    },
+    "answer": "14",
+    "check": "14",
+    "explanation": "Treći ugao, pri temenu $C$, iznosi $180^\\circ - 38^\\circ - 60^\\circ = 82^\\circ$. Ugao od $60^\\circ$ je srednji po veličini, pa je naspram njega ivica srednje dužine: $14\\text{ cm}$."
+  },
+  {
+    "id": "mat-odnos-stranica-i-uglova-q4",
+    "topic": "mat-odnos-stranica-i-uglova",
+    "level": "standard",
+    "type": "choice",
+    "prompt": "Za ukras na vratima Luka hoće da iseče trougao $ABC$ čiji su uglovi pri temenima $A$ i $B$ jednaki $38^\\circ$ i $60^\\circ$. Nacrtao je $BC = 10\\text{ cm}$ i $CA = 14\\text{ cm}$, pa za $AB$ predložio $24\\text{ cm}$. Koja tvrdnja je tačna?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Trougao je oštrougli, a $AB$ treba da bude najduža stranica, ali kraća od $24\\text{ cm}$."
+      },
+      {
+        "id": "b",
+        "text": "Trougao je tupougli, a $AB$ treba da bude najduža stranica, ali kraća od $24\\text{ cm}$."
+      },
+      {
+        "id": "c",
+        "text": "Trougao je oštrougli, a $AB$ može da bude $24\\text{ cm}$, jer je naspram najvećeg ugla."
+      },
+      {
+        "id": "d",
+        "text": "Trougao je oštrougli, a $AB$ treba da bude najkraća stranica, duža od $4\\text{ cm}$."
+      }
+    ],
+    "answer": "a",
+    "check": "Trougao je oštrougli, a $AB$ treba da bude najduža stranica, ali kraća od $24\\text{ cm}$.",
+    "explanation": "Treći ugao je $180^\\circ - 38^\\circ - 60^\\circ = 82^\\circ$, pa je trougao oštrougli. On je najveći ugao, pa je njemu naspramna stranica $AB$ najduža, dakle duža od $14\\text{ cm}$. Zbir druge dve stranice je $10 + 14 = 24\\text{ cm}$, pa $AB$ mora biti kraća od $24\\text{ cm}$."
+  },
+  {
+    "id": "mat-konstrukcija-uglova-q1",
+    "topic": "mat-konstrukcija-uglova",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Šestarom je konstruisan ugao od $60^\\circ$, a zatim je simetralom podeljen na dva jednaka ugla. Koliki je svaki od tih uglova? Upiši broj stepeni.",
+    "answer": "30",
+    "check": "(/ 60 2)",
+    "explanation": "Simetrala deli ugao na dva jednaka dela: $60^\\circ : 2 = 30^\\circ$."
+  },
+  {
+    "id": "mat-konstrukcija-uglova-q2",
+    "topic": "mat-konstrukcija-uglova",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Kako šestarom i lenjirom konstruišeš ugao od $60^\\circ$?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Sa temena $A$ konstruiši normalu na polupravu."
+      },
+      {
+        "id": "b",
+        "text": "Nacrtaj pravi ugao i konstruiši njegovu simetralu."
+      },
+      {
+        "id": "c",
+        "text": "Nacrtaj polupravu sa temenom $A$ i iz $A$ opiši luk koji seče polupravu u tački $B$. Iz $B$, istim poluprečnikom, opiši drugi luk koji seče prvi u tački $C$. Spoji $A$ i $C$."
+      }
+    ],
+    "answer": "c",
+    "check": "Nacrtaj polupravu sa temenom $A$ i iz $A$ opiši luk koji seče polupravu u tački $B$. Iz $B$, istim poluprečnikom, opiši drugi luk koji seče prvi u tački $C$. Spoji $A$ i $C$.",
+    "explanation": "Sve tri stranice trougla $ABC$ jednake su poluprečniku lukova, pa je trougao jednakostranični. Zato ugao pri temenu $A$ iznosi $60^\\circ$."
+  },
+  {
+    "id": "mat-konstrukcija-uglova-q3",
+    "topic": "mat-konstrukcija-uglova",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Pri izradi makete krova Ana je transporterom izmerila ugao koji krovna daska zaklapa s podlogom. Jedan krak ugla pokazivao je $0$, a drugi $40$ na jednoj skali i $140$ na drugoj; ugao je oštar. Ana je zatim šestarom konstruisala simetralu tog ugla. Koliko iznosi svaka njegova polovina? Upiši broj stepeni.",
+    "answer": "20",
+    "check": "(/ 40 2)",
+    "explanation": "Oštar ugao manji je od $90^\\circ$, pa ugao iznosi $40^\\circ$, a ne $140^\\circ$. Simetrala deli ugao na dva jednaka dela: $40^\\circ : 2 = 20^\\circ$."
+  },
+  {
+    "id": "mat-konstrukcija-uglova-q4",
+    "topic": "mat-konstrukcija-uglova",
+    "level": "standard",
+    "type": "choice",
+    "prompt": "Za školski list Luka treba da nacrta ugao od $100^\\circ$ i da ga simetralom podeli na dva jednaka ugla. Koji postupak je ispravan?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Transporterom nacrtaj ugao od $100^\\circ$, pa transporterom uz jedan krak nacrtaj ugao od $55^\\circ$ i smatraj da je ugao podeljen na pola."
+      },
+      {
+        "id": "b",
+        "text": "Transporterom nacrtaj ugao od $100^\\circ$, pa šestarom konstruiši simetralu tog ugla."
+      },
+      {
+        "id": "c",
+        "text": "Šestarom nacrtaj ugao od $60^\\circ$ i nadoveži polovinu pravog ugla ($60^\\circ + 45^\\circ$), pa šestarom konstruiši simetralu tako dobijenog ugla."
+      }
+    ],
+    "answer": "b",
+    "check": "Transporterom nacrtaj ugao od $100^\\circ$, pa šestarom konstruiši simetralu tog ugla.",
+    "explanation": "Iz uglova od $90^\\circ$ i $60^\\circ$ i njihovih simetrala ne može se dobiti ugao od $100^\\circ$, pa se on crta transporterom. Simetrala ga zatim deli na dva jednaka ugla, po $50^\\circ$."
+  },
+  {
+    "id": "mat-konstrukcija-trougla-po-elementima-q1",
+    "topic": "mat-konstrukcija-trougla-po-elementima",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Konstruišeš trougao $ABC$ iz tri stranice: $AB = 10\\text{ cm}$, $BC = 8\\text{ cm}$ i $CA = 6\\text{ cm}$. Nacrtaš duž $AB$ i iz temena $A$ opišeš luk poluprečnika $6\\text{ cm}$. Koliki poluprečnik treba da ima luk koji opišeš iz temena $B$? Upiši broj centimetara.",
+    "answer": "8",
+    "check": "8",
+    "explanation": "Luk iz temena $B$ mora sadržati teme $C$, a ono je od $B$ udaljeno koliko i stranica $BC$. Zato poluprečnik tog luka iznosi $8\\text{ cm}$."
+  },
+  {
+    "id": "mat-konstrukcija-trougla-po-elementima-q2",
+    "topic": "mat-konstrukcija-trougla-po-elementima",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Kojim pomagalima konstruišeš trougao iz tri zadate stranice?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "transporterom i lenjirom"
+      },
+      {
+        "id": "b",
+        "text": "samo lenjirom"
+      },
+      {
+        "id": "c",
+        "text": "šestarom i lenjirom"
+      }
+    ],
+    "answer": "c",
+    "check": "šestarom i lenjirom",
+    "explanation": "Nacrta se jedna stranica, a iz njenih krajeva se šestarom opišu lukovi čiji su poluprečnici jednaki drugim dvema stranicama; presek lukova je treće teme. Zato su potrebni lenjir i šestar, a transporter nije."
+  },
+  {
+    "id": "mat-konstrukcija-trougla-po-elementima-q3",
+    "topic": "mat-konstrukcija-trougla-po-elementima",
+    "level": "standard",
+    "type": "choice",
+    "prompt": "Za školski list o mostovima Ana konstruiše trouglasti nosač $ABC$ iz stranica $AB = 5\\text{ cm}$ i $AC = 6\\text{ cm}$ i ugla od $60^\\circ$ između njih. Koji je ispravan postupak?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Nacrtaj duž $AB = 5\\text{ cm}$, pa iz $A$ opiši luk poluprečnika $6\\text{ cm}$ i na njemu bilo gde uzmi teme $C$."
+      },
+      {
+        "id": "b",
+        "text": "Šestarom konstruiši pravi ugao sa temenom $A$, pa na krakovima odloži $5\\text{ cm}$ i $6\\text{ cm}$ i spoji krajeve."
+      },
+      {
+        "id": "c",
+        "text": "Šestarom konstruiši ugao od $60^\\circ$ sa temenom $A$, pa na jednom kraku odloži $5\\text{ cm}$ i $6\\text{ cm}$ i spoji tako dobijene tačke."
+      },
+      {
+        "id": "d",
+        "text": "Šestarom konstruiši ugao od $60^\\circ$ sa temenom $A$. Lenjirom na krakovima odloži $AB = 5\\text{ cm}$ i $AC = 6\\text{ cm}$. Spoji $B$ i $C$."
+      }
+    ],
+    "answer": "d",
+    "check": "Šestarom konstruiši ugao od $60^\\circ$ sa temenom $A$. Lenjirom na krakovima odloži $AB = 5\\text{ cm}$ i $AC = 6\\text{ cm}$. Spoji $B$ i $C$.",
+    "explanation": "Trougao se konstruiše iz dve stranice i ugla između njih: prvo se šestarom konstruiše ugao od $60^\\circ$, zatim se na njegovim krakovima odlože dužine stranica, pa se spoje njihovi krajevi."
+  },
+  {
+    "id": "mat-konstrukcija-trougla-po-elementima-q4",
+    "topic": "mat-konstrukcija-trougla-po-elementima",
+    "level": "standard",
+    "type": "choice",
+    "prompt": "Za girlandu Luka treba da konstruiše jednakostranični trougao sa stranicom od $4\\text{ cm}$, pri čemu hoće da iskoristi konstrukciju ugla od $60^\\circ$. Koji postupak je ispravan?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Konstruiši ugao od $60^\\circ$ tako da lukovi imaju poluprečnik $2\\text{ cm}$: presek lukova je već treće teme i trougao je gotov."
+      },
+      {
+        "id": "b",
+        "text": "Konstruiši ugao od $30^\\circ$ (simetralom ugla od $60^\\circ$), pa na krakovima odloži po $4\\text{ cm}$ i spoji krajeve duži."
+      },
+      {
+        "id": "c",
+        "text": "Konstruiši ugao od $60^\\circ$, pa na njegovim krakovima odloži po $4\\text{ cm}$ i spoji krajeve duži."
+      },
+      {
+        "id": "d",
+        "text": "Konstruiši pravi ugao, pa na krakovima odloži po $4\\text{ cm}$ i spoji krajeve duži."
+      }
+    ],
+    "answer": "c",
+    "check": "Konstruiši ugao od $60^\\circ$, pa na njegovim krakovima odloži po $4\\text{ cm}$ i spoji krajeve duži.",
+    "explanation": "Svaki ugao jednakostraničnog trougla iznosi $60^\\circ$. Zato se konstruiše ugao od $60^\\circ$, na njegovim krakovima odloži po $4\\text{ cm}$ i spoje krajevi: treća stranica je onda takođe $4\\text{ cm}$."
+  },
+  {
+    "id": "mat-podudarnost-trouglova-q1",
+    "topic": "mat-podudarnost-trouglova",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Trouglovi $ABC$ i $DEF$ su podudarni. Stranice prvog trougla dugačke su $5\\text{ cm}$, $7\\text{ cm}$ i $9\\text{ cm}$. U drugom trouglu poznate su stranice $DE = 5\\text{ cm}$ i $EF = 7\\text{ cm}$. Kolika je stranica $DF$? Upiši broj centimetara.",
+    "answer": "9",
+    "check": "(- (+ 5 7 9) 5 7)",
+    "explanation": "Podudarni trouglovi imaju jednake odgovarajuće stranice, pa im je i obim isti. Obim prvog trougla je $5 + 7 + 9 = 21\\text{ cm}$, pa je $DF = 21 - 5 - 7 = 9\\text{ cm}$."
+  },
+  {
+    "id": "mat-podudarnost-trouglova-q2",
+    "topic": "mat-podudarnost-trouglova",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Trouglovi $ABC$ i $KLM$ imaju $AB = KL$, $BC = LM$ i ugao $B$ jednak uglu $L$. Kojim stavom podudarnosti se utvrđuje da su podudarni?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "$SSS$"
+      },
+      {
+        "id": "b",
+        "text": "$SUS$"
+      },
+      {
+        "id": "c",
+        "text": "$USU$"
+      },
+      {
+        "id": "d",
+        "text": "$UUS$"
+      }
+    ],
+    "answer": "b",
+    "check": "SUS",
+    "explanation": "Poznate su dve stranice i ugao između njih, pa se koristi stav $SUS$ (stranica, ugao, stranica)."
+  },
+  {
+    "id": "mat-podudarnost-trouglova-q3",
+    "topic": "mat-podudarnost-trouglova",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Ana je na crvenom i plavom papiru precrtala isti trouglasti šablon za dve zastavice, a zatim je plavi trougao prevrnula na drugu stranu. Stranice crvenog trougla dugačke su $7\\text{ cm}$, $9\\text{ cm}$ i $11\\text{ cm}$. Na plavom trouglu Ana je izmerila dve stranice: $9\\text{ cm}$ i $11\\text{ cm}$. Kolika je treća stranica plavog trougla? Upiši broj centimetara.",
+    "answer": "7",
+    "check": "(- (+ 7 9 11) 9 11)",
+    "explanation": "Oba trougla nastala su iz istog šablona i poklapaju se kad se jedan prevrne, pa su podudarni. Obim crvenog trougla je $7 + 9 + 11 = 27\\text{ cm}$, a podudarni trouglovi imaju jednake odgovarajuće stranice, pa je treća stranica plavog trougla $27 - 9 - 11 = 7\\text{ cm}$."
+  },
+  {
+    "id": "mat-podudarnost-trouglova-q4",
+    "topic": "mat-podudarnost-trouglova",
+    "level": "standard",
+    "type": "choice",
+    "prompt": "Za ukras na čestitki Luka je nacrtao dva trougla, $ABC$ i $DEF$, i tvrdi da su podudarni. Dobio je $AB = DE = 9\\text{ cm}$, $BC = EF = 6\\text{ cm}$ i uglove $BAC$ i $EDF$ jednake. Koja tvrdnja je tačna?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Podudarni su po stavu $SUS$: data su dva para jednakih stranica i jedan par jednakih uglova."
+      },
+      {
+        "id": "b",
+        "text": "Podudarni su po stavu $SSS$: jednake su sve tri stranice u oba trougla."
+      },
+      {
+        "id": "c",
+        "text": "Podudarni su po stavu $UUS$: data su po dva ugla i jedna stranica u svakom trouglu."
+      },
+      {
+        "id": "d",
+        "text": "Podudarnost se ne može utvrditi: jednaki ugao nije između jednakih stranica."
+      }
+    ],
+    "answer": "d",
+    "check": "Podudarnost se ne može utvrditi: jednaki ugao nije između jednakih stranica.",
+    "explanation": "Za stav $SUS$ ugao mora biti između jednakih stranica, za stav $SSS$ moraju biti jednake sve tri stranice, a za stav $UUS$ su potrebna po dva ugla. Ovde su jednake samo dve stranice i jedan ugao koji nije između njih, pa se podudarnost ne može utvrditi."
+  },
+  {
+    "id": "mat-centar-opisane-i-upisane-kruznice-q1",
+    "topic": "mat-centar-opisane-i-upisane-kruznice",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Luka je konstruisao simetrale duži $AB$ i $BC$, stranica trougla $ABC$, i našao njihov presek $O$. Šta je tačka $O$?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "centar upisane kružnice trougla"
+      },
+      {
+        "id": "b",
+        "text": "centar opisane kružnice trougla"
+      },
+      {
+        "id": "c",
+        "text": "središte najduže stranice trougla"
+      }
+    ],
+    "answer": "b",
+    "check": "centar opisane kružnice trougla",
+    "explanation": "Tačka na simetrali duži jednako je udaljena od krajeva duži, pa je $O$ jednako udaljena od temena $A$, $B$ i $C$. Presek simetrala stranica je centar kružnice koja prolazi kroz sva tri temena, to jest centar opisane kružnice."
+  },
+  {
+    "id": "mat-centar-opisane-i-upisane-kruznice-q2",
+    "topic": "mat-centar-opisane-i-upisane-kruznice",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Centar upisane kružnice trougla $ABC$ udaljen je $2\\text{ cm}$ od stranice $AB$. Koliko je udaljen od stranice $BC$? Upiši broj centimetara.",
+    "answer": "2",
+    "check": "2",
+    "explanation": "Upisana kružnica dodiruje sve tri stranice trougla, pa je njen centar jednako udaljen od svake stranice. To rastojanje je poluprečnik kružnice, pa iznosi $2\\text{ cm}$."
+  },
+  {
+    "id": "mat-centar-opisane-i-upisane-kruznice-q3",
+    "topic": "mat-centar-opisane-i-upisane-kruznice",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Na školskom igralištu kružna staza prolazi kroz tri klupe: $A$, $B$ i $C$. Luka je našao njeno središte $O$ kao presek simetrala duži $AB$ i $BC$. Ravna staza dodiruje kružnu stazu kod klupe $B$, pa je tangenta; u tački dodira ona je normalna na poluprečnik $OB$. Ugao $AOB$ iznosi $100^\\circ$. Koliki iznosi manji od dva ugla koji tangenta zaklapa s tetivom $AB$? Upiši broj stepeni.",
+    "answer": "50",
+    "check": "(- 90 (/ (- 180 100) 2))",
+    "explanation": "Tačka $O$ leži na simetrali duži $AB$, pa je $OA = OB$ i trougao $AOB$ je jednakokraki: ugao $OBA$ iznosi $(180^\\circ - 100^\\circ) : 2 = 40^\\circ$. Tangenta je u tački $B$ normalna na poluprečnik $OB$, pa traženi ugao iznosi $90^\\circ - 40^\\circ = 50^\\circ$."
+  },
+  {
+    "id": "mat-centar-opisane-i-upisane-kruznice-q4",
+    "topic": "mat-centar-opisane-i-upisane-kruznice",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "U trouglastoj leji za cveće $ABC$, čiji ugao $A$ iznosi $70^\\circ$, ucrtan je okrugli bazenčić za ptice: kružnica dodiruje sve tri stranice leje, a njen centar $O$ leži na simetrali ugla $A$. Kružnica dodiruje stranicu $AB$ u tački $T$, pa je poluprečnik $OT$ normalan na $AB$. Koliki iznosi ugao $AOT$ pri temenu $O$? Upiši broj stepeni.",
+    "answer": "55",
+    "check": "(- 180 90 (/ 70 2))",
+    "explanation": "Simetrala deli ugao $A$ na pola, pa je ugao $OAT$ $35^\\circ$. Kružnica dodiruje stranicu $AB$, pa je poluprečnik $OT$ normalan na nju i ugao $ATO$ iznosi $90^\\circ$. Zato je ugao $AOT$ jednak $180^\\circ - 90^\\circ - 35^\\circ = 55^\\circ$."
+  },
+  {
+    "id": "mat-cetvorougao-i-zbir-uglova-q1",
+    "topic": "mat-cetvorougao-i-zbir-uglova",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Duž $AC$ spaja naspramna temena četvorougla $ABCD$. Kako se naziva ta duž?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "stranica"
+      },
+      {
+        "id": "b",
+        "text": "dijagonala"
+      },
+      {
+        "id": "c",
+        "text": "visina"
+      },
+      {
+        "id": "d",
+        "text": "simetrala"
+      }
+    ],
+    "answer": "b",
+    "check": "dijagonala",
+    "explanation": "Dijagonala četvorougla je duž koja spaja dva naspramna temena. Četvorougao $ABCD$ ima dve dijagonale: $AC$ i $BD$."
+  },
+  {
+    "id": "mat-cetvorougao-i-zbir-uglova-q2",
+    "topic": "mat-cetvorougao-i-zbir-uglova",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Na slici je četvorougao $ABCD$. Koliki je ugao pri temenu $D$, koji je označen upitnikom? Upiši broj stepeni.",
+    "figure": {
+      "kind": "polygon",
+      "vertices": [
+        [
+          0,
+          0
+        ],
+        [
+          8.5454,
+          5.9836
+        ],
+        [
+          12,
+          0
+        ],
+        [
+          4.4412,
+          -6.3426
+        ]
+      ],
+      "labels": [
+        {
+          "text": "A",
+          "x": -1.6742,
+          "y": 0.2952
+        },
+        {
+          "text": "B",
+          "x": 8.8917,
+          "y": 7.5456
+        },
+        {
+          "text": "C",
+          "x": 13.6742,
+          "y": -0.2952
+        },
+        {
+          "text": "D",
+          "x": 4.2323,
+          "y": -7.9289
+        },
+        {
+          "text": "90°",
+          "x": 3.3483,
+          "y": -0.5904
+        },
+        {
+          "text": "85°",
+          "x": 7.8528,
+          "y": 2.8594
+        },
+        {
+          "text": "100°",
+          "x": 8.8486,
+          "y": 0.5557
+        },
+        {
+          "text": "?",
+          "x": 4.8588,
+          "y": -3.17
+        }
+      ],
+      "alt": "Četvorougao ABCD. Ugao pri temenu A je 90 stepeni, pri temenu B 85 stepeni, pri temenu C 100 stepeni, a ugao pri temenu D označen je upitnikom."
+    },
+    "answer": "85",
+    "check": "(- 360 90 85 100)",
+    "explanation": "Zbir uglova četvorougla je $360^\\circ$. Ugao pri temenu $D$ iznosi $360^\\circ - 90^\\circ - 85^\\circ - 100^\\circ = 85^\\circ$."
+  },
+  {
+    "id": "mat-cetvorougao-i-zbir-uglova-q3",
+    "topic": "mat-cetvorougao-i-zbir-uglova",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Krov staklenika u školskom vrtu ima oblik četvorougla $ABCD$ i ojačan je dijagonalom $AC$, koja leži unutar ugla $A$ i deli ga na dva ugla. Ugao $BAD$ iznosi $78^\\circ$, ugao $CAD$ $33^\\circ$, a ugao $ABC$ $97^\\circ$. Koliki je ugao $ACB$, koji dijagonala zaklapa sa stranicom $BC$? Upiši broj stepeni.",
+    "answer": "38",
+    "check": "(- 180 (- 78 33) 97)",
+    "explanation": "Dijagonala deli ugao $A$ na dva dela, pa je ugao $BAC$ jednak $78^\\circ - 33^\\circ = 45^\\circ$. U trouglu $ABC$ je onda ugao $ACB$ jednak $180^\\circ - 45^\\circ - 97^\\circ = 38^\\circ$."
+  },
+  {
+    "id": "mat-cetvorougao-i-zbir-uglova-q4",
+    "topic": "mat-cetvorougao-i-zbir-uglova",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Tabla za izveštaje u holu škole ima oblik četvorougla $ABCD$ ojačanog dijagonalom $AC$, koja deli ugao $A$ na dva ugla. Uglovi $ABC$, $BCA$, $CDA$ i $ACD$ iznose $70^\\circ$, $55^\\circ$, $88^\\circ$ i $50^\\circ$. Koliki je ceo ugao $A$ table, to jest ugao $BAD$? Upiši broj stepeni.",
+    "answer": "97",
+    "check": "(+ (- 180 70 55) (- 180 88 50))",
+    "explanation": "U trouglu $ABC$ ugao $BAC$ iznosi $180^\\circ - 70^\\circ - 55^\\circ = 55^\\circ$. U trouglu $ACD$ ugao $CAD$ iznosi $180^\\circ - 88^\\circ - 50^\\circ = 42^\\circ$. Dijagonala deli ugao $A$ na ta dva ugla, pa je on $55^\\circ + 42^\\circ = 97^\\circ$."
+  },
+  {
+    "id": "mat-paralelogram-osobine-i-uslovi-q1",
+    "topic": "mat-paralelogram-osobine-i-uslovi",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Dijagonale paralelograma $ABCD$ seku se u tački $O$. Dijagonala $AC$ dugačka je $14\\text{ cm}$. Kolika je dužina duži $AO$? Upiši broj centimetara.",
+    "answer": "7",
+    "check": "(/ 14 2)",
+    "explanation": "Dijagonale paralelograma se međusobno polove, pa je $O$ središte dijagonale $AC$. Zato je $AO = 14 : 2 = 7\\text{ cm}$."
+  },
+  {
+    "id": "mat-paralelogram-osobine-i-uslovi-q2",
+    "topic": "mat-paralelogram-osobine-i-uslovi",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Pera je nacrtao četvorougao čije se dijagonale međusobno polove. Kakav je to četvorougao?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Četvorougao koji nema nijedan par paralelnih stranica."
+      },
+      {
+        "id": "b",
+        "text": "Četvorougao koji ima samo jedan par paralelnih stranica."
+      },
+      {
+        "id": "c",
+        "text": "Četvorougao koji ima dva para paralelnih stranica."
+      }
+    ],
+    "answer": "c",
+    "check": "Četvorougao koji ima dva para paralelnih stranica.",
+    "explanation": "Četvorougao kome se dijagonale međusobno polove ima dva para paralelnih stranica, pa je paralelogram. Četvorougao bez paralelnih stranica i onaj s jednim parom (trapez) nemaju tu osobinu dijagonala."
+  },
+  {
+    "id": "mat-paralelogram-osobine-i-uslovi-q3",
+    "topic": "mat-paralelogram-osobine-i-uslovi",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Nika je nacrtala dve duži koje se seku u tački $O$ i međusobno se polove, pa je povezala njihove krajeve. Dobila je četvorougao $ABCD$ s uglom od $70^\\circ$ uz teme $A$, kao na slici. Koliki je ugao uz teme $B$? Upiši broj stepeni.",
+    "figure": {
+      "kind": "polygon",
+      "vertices": [
+        [
+          0,
+          0
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          10.7101,
+          4.6985
+        ],
+        [
+          1.7101,
+          4.6985
+        ]
+      ],
+      "labels": [
+        {
+          "text": "A",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "text": "B",
+          "x": 9,
+          "y": 0
+        },
+        {
+          "text": "C",
+          "x": 10.7101,
+          "y": 4.6985
+        },
+        {
+          "text": "D",
+          "x": 1.7101,
+          "y": 4.6985
+        },
+        {
+          "text": "70°",
+          "x": 1.39,
+          "y": 0.97
+        }
+      ],
+      "alt": "Četvorougao ABCD. Teme A je dole levo, B dole desno, C gore desno, D gore levo. Stranice AB i CD su vodoravne, a stranice BC i AD kose. Ugao uz teme A je 70 stepeni; ostali uglovi nisu označeni."
+    },
+    "answer": "110",
+    "check": "(- 180 70)",
+    "explanation": "Duži koje je Nika nacrtala jesu dijagonale četvorougla, a četvorougao čije se dijagonale međusobno polove jeste paralelogram. U paralelogramu uglovi uz istu stranicu imaju zbir $180^\\circ$, pa je $\\angle B = 180^\\circ - 70^\\circ = 110^\\circ$."
+  },
+  {
+    "id": "mat-paralelogram-osobine-i-uslovi-q4",
+    "topic": "mat-paralelogram-osobine-i-uslovi",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Od kartona za maketu Pera je isekao četvorougao $ABCD$ kod kog je stranica $AB$ jednaka stranici $CD$ i paralelna s njom. Obim četvorougla je $30\\text{ cm}$, a stranica $AB$ je za $3\\text{ cm}$ duža od stranice $BC$. Kolika je stranica $AB$? Upiši broj centimetara.",
+    "answer": "9",
+    "check": "(/ (+ (/ 30 2) 3) 2)",
+    "explanation": "Četvorougao s jednim parom naspramnih stranica koje su jednake i paralelne jeste paralelogram, pa je $AD = BC$. Zato je $AB + BC = 30 : 2 = 15$. Kada od $15$ oduzmeš razliku $3$, ostaju dve jednake stranice: $BC = (15 - 3) : 2 = 6$, pa je $AB = 6 + 3 = 9\\text{ cm}$."
+  },
+  {
+    "id": "mat-romb-pravougaonik-i-kvadrat-q1",
+    "topic": "mat-romb-pravougaonik-i-kvadrat",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Romb $ABCD$ ima stranicu dugačku $7\\text{ cm}$. Koliki je njegov obim? Upiši broj centimetara.",
+    "answer": "28",
+    "check": "(* 4 7)",
+    "explanation": "Romb ima sve stranice jednake, pa je obim $4 \\cdot 7 = 28\\text{ cm}$."
+  },
+  {
+    "id": "mat-romb-pravougaonik-i-kvadrat-q2",
+    "topic": "mat-romb-pravougaonik-i-kvadrat",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Paralelogram ima dijagonale koje su jednake, ali nisu normalne. Kakav je to četvorougao?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "kvadrat"
+      },
+      {
+        "id": "b",
+        "text": "romb"
+      },
+      {
+        "id": "c",
+        "text": "pravougaonik"
+      }
+    ],
+    "answer": "c",
+    "check": "pravougaonik",
+    "explanation": "Jednake dijagonale ima pravougaonik. Dijagonale kvadrata i romba su normalne, a ovde one nisu."
+  },
+  {
+    "id": "mat-romb-pravougaonik-i-kvadrat-q3",
+    "topic": "mat-romb-pravougaonik-i-kvadrat",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Stolar pravi ram za sliku u obliku četvorougla $ABCD$. Stranica $AB$ jednaka je stranici $CD$ i paralelna s njom, a ugao uz teme $A$ pravi je. Dijagonale se seku u tački $O$ i duž $AO$ dugačka je $25\\text{ cm}$. Kolika je dijagonala $BD$? Upiši broj centimetara.",
+    "answer": "50",
+    "check": "(* 2 25)",
+    "explanation": "Četvorougao s jednim parom jednakih i paralelnih naspramnih stranica jeste paralelogram, a paralelogram s pravim uglom jeste pravougaonik. Dijagonale pravougaonika su jednake i polove se, pa je $AC = 2 \\cdot 25 = 50\\text{ cm}$ i $BD = AC = 50\\text{ cm}$."
+  },
+  {
+    "id": "mat-romb-pravougaonik-i-kvadrat-q4",
+    "topic": "mat-romb-pravougaonik-i-kvadrat",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Nika je od četiri jednake letvice dugačke $6\\text{ cm}$ sklopila četvorougao $ABCD$ kao na slici. Nacrtala je dijagonale i one se seku u tački $O$. Koliki je ugao $AOB$? Upiši broj stepeni.",
+    "figure": {
+      "kind": "polygon",
+      "vertices": [
+        [
+          0,
+          0
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          9,
+          5.1962
+        ],
+        [
+          3,
+          5.1962
+        ]
+      ],
+      "sides": [
+        {
+          "index": 0,
+          "label": "6 cm"
+        },
+        {
+          "index": 1,
+          "label": "6 cm"
+        },
+        {
+          "index": 2,
+          "label": "6 cm"
+        },
+        {
+          "index": 3,
+          "label": "6 cm"
+        }
+      ],
+      "labels": [
+        {
+          "text": "A",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "text": "B",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "text": "C",
+          "x": 9,
+          "y": 5.1962
+        },
+        {
+          "text": "D",
+          "x": 3,
+          "y": 5.1962
+        }
+      ],
+      "alt": "Četvorougao ABCD. Teme A je dole levo, B dole desno, C gore desno, D gore levo. Stranice AB i CD su vodoravne, a stranice BC i AD kose. Sve četiri stranice dugačke su 6 cm. Dijagonale i tačku O slika ne pokazuje."
+    },
+    "answer": "90",
+    "check": "90",
+    "explanation": "Četvorougao kome su sve stranice jednake jeste paralelogram, jer su mu i naspravne stranice jednake, a to je romb. Dijagonale romba su normalne, pa je ugao $AOB$ prav: $90^\\circ$."
+  },
+  {
+    "id": "mat-konstrukcija-paralelograma-i-trapeza-q1",
+    "topic": "mat-konstrukcija-paralelograma-i-trapeza",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Konstruišeš paralelogram $ABCD$ iz stranica $AB = 7\\text{ cm}$ i $BC = 4\\text{ cm}$ i ugla $\\angle ABC = 65^\\circ$, kao na slici. Kakva će stranica $CD$ biti dugačka kad završiš crtež? Upiši broj centimetara.",
+    "figure": {
+      "kind": "polygon",
+      "vertices": [
+        [
+          0,
+          0
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          5.3095,
+          3.6252
+        ],
+        [
+          -1.6905,
+          3.6252
+        ]
+      ],
+      "sides": [
+        {
+          "index": 0,
+          "label": "7 cm"
+        },
+        {
+          "index": 1,
+          "label": "4 cm"
+        }
+      ],
+      "labels": [
+        {
+          "text": "A",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "text": "B",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "text": "C",
+          "x": 5.3095,
+          "y": 3.6252
+        },
+        {
+          "text": "D",
+          "x": -1.6905,
+          "y": 3.6252
+        },
+        {
+          "text": "65°",
+          "x": 6.1144,
+          "y": 0.5642
+        }
+      ],
+      "alt": "Paralelogram ABCD. Teme A je dole, B dole desno, C gore desno, D gore levo, levo od temena A. Stranice AB i CD su vodoravne. Stranica AB dugačka je 7 cm, a stranica BC 4 cm. Ugao uz teme B je 65 stepeni. Stranice CD i DA nisu označene, a ni ostali uglovi."
+    },
+    "answer": "7",
+    "check": "7",
+    "explanation": "Kad se crtež završi, $ABCD$ je paralelogram, a u paralelogramu su naspramne stranice jednake. Zato je $CD = AB = 7\\text{ cm}$."
+  },
+  {
+    "id": "mat-konstrukcija-paralelograma-i-trapeza-q2",
+    "topic": "mat-konstrukcija-paralelograma-i-trapeza",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Nika konstruiše trapez $ABCD$ iz osnovice $AB$, kraka $AD$ i uglova uz osnovicu. Nacrtala je osnovicu $AB$. Koji je sledeći korak?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Uz $A$ i uz $B$ nacrta uglove iz zadatka i na kraku ugla uz $A$ odloži duž $AD$."
+      },
+      {
+        "id": "b",
+        "text": "Nacrta dijagonale $AC$ i $BD$ i nađi njihov presek."
+      },
+      {
+        "id": "c",
+        "text": "Nacrta visinu iz temena $C$ na osnovicu $AB$."
+      },
+      {
+        "id": "d",
+        "text": "Uz $A$ nacrta ugao iz zadatka, na kraku odloži duž $AD$ i spoji $D$ sa $B$."
+      }
+    ],
+    "answer": "a",
+    "check": "Uz $A$ i uz $B$ nacrta uglove iz zadatka i na kraku ugla uz $A$ odloži duž $AD$.",
+    "explanation": "Posle osnovice crtaju se uglovi uz nju, jer tek tada znaš u kom smeru idu kraci. Na kraku ugla uz $A$ odloži $AD$, pa kroz $D$ nacrta pravu paralelnu s $AB$."
+  },
+  {
+    "id": "mat-konstrukcija-paralelograma-i-trapeza-q3",
+    "topic": "mat-konstrukcija-paralelograma-i-trapeza",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Za maketu mosta Pera konstruiše paralelogram $ABCD$ iz stranica $AB = 7\\text{ cm}$, $AD = 5\\text{ cm}$ i dijagonale $BD = 8\\text{ cm}$. Kad završi crtež, dijagonale se seku u tački $O$. Kolika je dužina $BO$? Upiši broj centimetara.",
+    "figure": {
+      "kind": "polygon",
+      "vertices": [
+        [
+          0,
+          0
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7.7143,
+          4.9487
+        ],
+        [
+          0.7143,
+          4.9487
+        ]
+      ],
+      "sides": [
+        {
+          "index": 0,
+          "label": "7 cm"
+        },
+        {
+          "index": 3,
+          "label": "5 cm"
+        }
+      ],
+      "labels": [
+        {
+          "text": "A",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "text": "B",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "text": "C",
+          "x": 7.7143,
+          "y": 4.9487
+        },
+        {
+          "text": "D",
+          "x": 0.7143,
+          "y": 4.9487
+        }
+      ],
+      "alt": "Paralelogram ABCD. Teme A je dole levo, B dole desno, C gore desno, D gore levo. Stranice AB i CD su vodoravne. Stranica AB dugačka je 7 cm, a stranica DA 5 cm. Stranice BC i CD nisu označene, a dijagonala BD nije nacrtana."
+    },
+    "answer": "4",
+    "check": "(/ 8 2)",
+    "explanation": "Prvo se crta trougao $ABD$ iz tri date stranice, pa tek onda teme $C$. U paralelogramu se dijagonale polove, pa je $BO = 8 : 2 = 4\\text{ cm}$."
+  },
+  {
+    "id": "mat-konstrukcija-paralelograma-i-trapeza-q4",
+    "topic": "mat-konstrukcija-paralelograma-i-trapeza",
+    "level": "standard",
+    "type": "choice",
+    "prompt": "Na času tehničkog Nika konstruiše paralelogram $ABCD$ iz $AB = 6\\text{ cm}$, $AD = 4\\text{ cm}$ i ugla od $60^\\circ$ kod temena $A$. Nacrtala je trougao $ABD$, pa šestarom luk sa centrom $B$ poluprečnika $4\\text{ cm}$ i luk sa centrom $D$ poluprečnika $6\\text{ cm}$. Teme $C$ je presek tih lukova s druge strane duži $BD$ od temena $A$. Po čemu Nika zna da je $ABCD$ paralelogram?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Dijagonale su mu jednake: $AC = BD$."
+      },
+      {
+        "id": "b",
+        "text": "Naspravne stranice su mu jednake: $BC = AD$ i $CD = AB$."
+      },
+      {
+        "id": "c",
+        "text": "Dijagonale su mu normalne: seku se pod pravim uglom."
+      },
+      {
+        "id": "d",
+        "text": "Svi uglovi su mu pravi: ugao kod temena $A$ iznosi $90^\\circ$."
+      }
+    ],
+    "answer": "b",
+    "check": "Naspravne stranice su mu jednake: $BC = AD$ i $CD = AB$.",
+    "explanation": "Lukovi daju $BC = 4\\text{ cm}$ i $CD = 6\\text{ cm}$, pa su obe dvojice naspramnih stranica jednake. Četvorougao s jednakim naspravnim stranicama jeste paralelogram."
+  },
+  {
+    "id": "mat-vektori-q1",
+    "topic": "mat-vektori",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Vektori $\\vec{a}$ i $\\vec{b}$ imaju isti pravac i isti smer. Intenzitet vektora $\\vec{a}$ je $5\\text{ cm}$, a intenzitet vektora $\\vec{b}$ je $3\\text{ cm}$. Koliki je intenzitet vektora $\\vec{a} + \\vec{b}$? Upiši broj centimetara.",
+    "answer": "8",
+    "check": "(+ 5 3)",
+    "explanation": "Vektori istog smera nadovezuju se jedan na drugi, pa se intenziteti sabiraju: $5 + 3 = 8\\text{ cm}$."
+  },
+  {
+    "id": "mat-vektori-q2",
+    "topic": "mat-vektori",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Intenzitet vektora $\\vec{a}$ je $4\\text{ cm}$. Koliki je intenzitet vektora $-2\\vec{a}$ (u centimetrima)?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "$8$"
+      },
+      {
+        "id": "b",
+        "text": "$-8$"
+      },
+      {
+        "id": "c",
+        "text": "$6$"
+      },
+      {
+        "id": "d",
+        "text": "$2$"
+      }
+    ],
+    "answer": "a",
+    "check": "(* 2 4)",
+    "explanation": "Broj $-2$ udvostručuje intenzitet, ali menja smer u suprotni: $2 \\cdot 4 = 8\\text{ cm}$. Intenzitet je dužina, pa je uvek pozitivan broj."
+  },
+  {
+    "id": "mat-vektori-q3",
+    "topic": "mat-vektori",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "U igrici na ekranu lik se pomera samo translacijama. Jedan potez je vektor $\\vec{a}$, koji pomera lik $6$ polja udesno, a drugi je vektor $\\vec{b}$, koji pomera lik $4$ polja ulevo. Mila je izvršila oba poteza. Na koliko polja udesno od početnog polja stoji lik? Upiši broj polja (negativan, ako je lik levo od početnog polja).",
+    "answer": "2",
+    "check": "(- 6 4)",
+    "explanation": "Dve translacije zaredom daju jednu translaciju vektorom $\\vec{a} + \\vec{b}$. Vektori imaju suprotan smer, pa je zbir udesno $6 - 4 = 2$ polja."
+  },
+  {
+    "id": "mat-vektori-q4",
+    "topic": "mat-vektori",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Robot-igračka prima naredbe u obliku vektora. Vektor $\\vec{a}$ pomera robota $3$ polja udesno i $1$ polje nagore, a vektor $\\vec{b}$ $1$ polje ulevo i $2$ polja nagore. Pera je poslao naredbu $2\\vec{a} + \\vec{b}$. Na koliko polja udesno od početnog polja stoji robot posle naredbe? Upiši broj polja (negativan, ako je robot levo od početnog polja).",
+    "answer": "5",
+    "check": "(+ (* 2 3) -1)",
+    "explanation": "Vektor $2\\vec{a}$ pomera robota $6$ polja udesno i $2$ nagore, a vektor $\\vec{b}$ još $1$ polje ulevo i $2$ nagore. Udesno je dakle $6 - 1 = 5$ polja, a nagore $4$ polja."
+  },
+  {
+    "id": "mat-trapez-q1",
+    "topic": "mat-trapez",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Na slici je trapez $ABCD$ čije su osnovice $AB$ i $CD$. Koliki je ugao $\\angle ADC$? Upiši broj stepeni.",
+    "figure": {
+      "kind": "polygon",
+      "vertices": [
+        [
+          0,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          6.7101,
+          4.6985
+        ],
+        [
+          1.7101,
+          4.6985
+        ]
+      ],
+      "labels": [
+        {
+          "text": "A",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "text": "B",
+          "x": 10,
+          "y": 0
+        },
+        {
+          "text": "C",
+          "x": 6.7101,
+          "y": 4.6985
+        },
+        {
+          "text": "D",
+          "x": 1.7101,
+          "y": 4.6985
+        },
+        {
+          "text": "70°",
+          "x": 1.0239,
+          "y": 0.717
+        }
+      ],
+      "alt": "Trapez ABCD. Osnovica AB je dole i vodoravna je, a osnovica CD je gore, kraća i paralelna s njom. Teme A je dole levo, B dole desno, C gore desno, D gore levo. Ugao uz teme A je 70 stepeni; ostali uglovi nisu označeni."
+    },
+    "answer": "110",
+    "check": "(- 180 70)",
+    "explanation": "Krak $AD$ seče obe paralelne osnovice, pa uglovi uz njega imaju zbir $180^\\circ$. Zato je $\\angle ADC = 180^\\circ - 70^\\circ = 110^\\circ$."
+  },
+  {
+    "id": "mat-trapez-q2",
+    "topic": "mat-trapez",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Jednakokraki trapez $ABCD$ ima osnovice $AB = 10\\text{ cm}$ i $CD = 6\\text{ cm}$ i krak $BC = 4\\text{ cm}$. Koliki je obim trapeza? Upiši broj centimetara.",
+    "answer": "24",
+    "check": "(+ 10 6 4 4)",
+    "explanation": "Kod jednakokrakog trapeza kraci su jednaki, pa je $AD = BC = 4\\text{ cm}$. Obim je $10 + 6 + 4 + 4 = 24\\text{ cm}$."
+  },
+  {
+    "id": "mat-trapez-q3",
+    "topic": "mat-trapez",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Krovni prozor na tavanu ima oblik jednakokrakog trapeza $ABCD$ čije su osnovice $AB$ i $CD$. Ugao $\\angle A$ iznosi $70^\\circ$. Koliki iznosi ugao $\\angle C$? Upiši broj stepeni.",
+    "figure": {
+      "kind": "polygon",
+      "alt": "Jednakokraki trapez ABCD. Osnovica AB je dole i vodoravna je, a osnovica CD je gore i paralelna s njom. Teme A je dole levo, B dole desno, C gore desno, D gore levo. Ugao uz teme A je 70 stepeni. Ostali uglovi nisu označeni.",
+      "vertices": [
+        [
+          0,
+          0
+        ],
+        [
+          12,
+          0
+        ],
+        [
+          10.253,
+          4.8
+        ],
+        [
+          1.747,
+          4.8
+        ]
+      ],
+      "labels": [
+        {
+          "text": "A",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "text": "B",
+          "x": 12,
+          "y": 0
+        },
+        {
+          "text": "C",
+          "x": 10.253,
+          "y": 4.8
+        },
+        {
+          "text": "D",
+          "x": 1.747,
+          "y": 4.8
+        },
+        {
+          "text": "70°",
+          "x": 1.057,
+          "y": 0.74
+        }
+      ]
+    },
+    "answer": "110",
+    "check": "(- 180 70)",
+    "explanation": "Jednakokraki trapez ima jednake uglove uz osnovicu, pa je $\\angle B = 70^\\circ$. Uglovi $\\angle B$ i $\\angle C$ leže uz isti krak, pa je $\\angle C = 180^\\circ - 70^\\circ = 110^\\circ$."
+  },
+  {
+    "id": "mat-trapez-q4",
+    "topic": "mat-trapez",
+    "level": "standard",
+    "type": "choice",
+    "prompt": "Četvorougao $ABCD$ ima uglove kao na slici. Kakav je to četvorougao?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "pravougli trapez"
+      },
+      {
+        "id": "b",
+        "text": "jednakokraki trapez"
+      },
+      {
+        "id": "c",
+        "text": "pravougaonik"
+      },
+      {
+        "id": "d",
+        "text": "paralelogram"
+      }
+    ],
+    "figure": {
+      "kind": "polygon",
+      "vertices": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          9,
+          5
+        ],
+        [
+          6.6685,
+          0
+        ]
+      ],
+      "labels": [
+        {
+          "text": "A",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "text": "B",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "text": "C",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "text": "D",
+          "x": 6.6685,
+          "y": 0
+        },
+        {
+          "text": "90°",
+          "x": 0.6718,
+          "y": 0.6718
+        },
+        {
+          "text": "90°",
+          "x": 0.6718,
+          "y": 4.3282
+        },
+        {
+          "text": "65°",
+          "x": 7.9458,
+          "y": 4.3284
+        }
+      ],
+      "alt": "Četvorougao ABCD. Teme A je dole levo, B gore levo, C gore desno, D dole, desno od temena A. Stranica AB je uspravna, a stranice BC i AD su vodoravne. Uglovi uz temena A i B su 90 stepeni, a ugao uz teme C je 65 stepeni. Ugao uz teme D nije označen."
+    },
+    "answer": "a",
+    "check": "pravougli trapez",
+    "explanation": "Uglovi uz $A$ i uz $B$ zajedno daju $180^\\circ$, pa su $AD$ i $BC$ paralelne osnovice, a $AB$ je krak: četvorougao je trapez. Četvrti ugao je $360^\\circ - 90^\\circ - 90^\\circ - 65^\\circ = 115^\\circ$. Kako su dva ugla prava, a uglovi uz osnovice nisu jednaki, to je pravougli trapez."
+  },
+  {
+    "id": "mat-srednja-linija-trougla-i-trapeza-q1",
+    "topic": "mat-srednja-linija-trougla-i-trapeza",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Tačke $M$ i $N$ središta su stranica $AC$ i $BC$ trougla $ABC$. Stranica $AB$ dugačka je $14\\text{ cm}$. Kolika je dužina $MN$? Upiši broj centimetara.",
+    "answer": "7",
+    "check": "(/ 14 2)",
+    "explanation": "Duž $MN$ je srednja linija trougla, jer spaja središta dveju stranica. Ona je paralelna s trećom stranicom i upola je kraća od nje, pa je $MN = 14 : 2 = 7\\text{ cm}$."
+  },
+  {
+    "id": "mat-srednja-linija-trougla-i-trapeza-q2",
+    "topic": "mat-srednja-linija-trougla-i-trapeza",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Osnovice trapeza dugačke su $11\\text{ cm}$ i $7\\text{ cm}$. Kolika je srednja linija tog trapeza? Upiši broj centimetara.",
+    "answer": "9",
+    "check": "(/ (+ 11 7) 2)",
+    "explanation": "Srednja linija trapeza jednaka je polovini zbira osnovica: $(11 + 7) : 2 = 9\\text{ cm}$."
+  },
+  {
+    "id": "mat-srednja-linija-trougla-i-trapeza-q3",
+    "topic": "mat-srednja-linija-trougla-i-trapeza",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Deo školskog dvorišta ima oblik četvorougla $ABCD$ čiji su uglovi $\\angle A = 70^\\circ$, $\\angle B = 110^\\circ$, $\\angle C = 120^\\circ$ i $\\angle D = 60^\\circ$. Duž koja spaja središta stranica $AB$ i $CD$ dugačka je $8\\text{ m}$, a stranica $AD$ je dugačka $10\\text{ m}$. Kolika je stranica $BC$? Upiši broj metara.",
+    "answer": "6",
+    "check": "(- (* 2 8) 10)",
+    "explanation": "Uglovi uz $A$ i uz $B$ zajedno daju $180^\\circ$, pa su $AD$ i $BC$ paralelne osnovice, a $AB$ i $CD$ kraci. Duž koja spaja središta krakova jeste srednja linija trapeza, pa je $AD + BC = 2 \\cdot 8 = 16\\text{ m}$. Zato je $BC = 16 - 10 = 6\\text{ m}$."
+  },
+  {
+    "id": "mat-srednja-linija-trougla-i-trapeza-q4",
+    "topic": "mat-srednja-linija-trougla-i-trapeza",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Park ima oblik četvorougla $ABCD$ čiji su uglovi $\\angle A = 65^\\circ$, $\\angle B = 115^\\circ$, $\\angle C = 125^\\circ$ i $\\angle D = 55^\\circ$, a dijagonala $BD$ deli ga na dva trougla. U trouglu $ABD$ srednja linija paralelna s $AD$ dugačka je $6\\text{ m}$, a duž koja spaja središta stranica $AB$ i $CD$ dugačka je $10\\text{ m}$. Kolika je stranica $BC$? Upiši broj metara.",
+    "answer": "8",
+    "check": "(- (* 2 10) (* 2 6))",
+    "explanation": "Srednja linija trougla upola je kraća od stranice s kojom je paralelna, pa je $AD = 2 \\cdot 6 = 12\\text{ m}$. Uglovi uz $A$ i uz $B$ zajedno daju $180^\\circ$, pa su $AD$ i $BC$ osnovice, a duž između središta krakova $AB$ i $CD$ jeste srednja linija: $AD + BC = 2 \\cdot 10 = 20\\text{ m}$. Zato je $BC = 20 - 12 = 8\\text{ m}$."
+  },
+  {
+    "id": "mat-deltoid-q1",
+    "topic": "mat-deltoid",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Dijagonala $AC$ deltoida $ABCD$ njegova je osa simetrije i polovi dijagonalu $BD$ u tački $O$. Kolika je dužina dijagonale $BD$ ako je $BO = 6\\text{ cm}$? Upiši broj centimetara.",
+    "answer": "12",
+    "check": "(* 2 6)",
+    "explanation": "Osa simetrije deltoida polovi drugu dijagonalu, pa je $BO = OD$. Zato je $BD = 2 \\cdot 6 = 12\\text{ cm}$."
+  },
+  {
+    "id": "mat-deltoid-q2",
+    "topic": "mat-deltoid",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Koji četvorougao $ABCD$ je deltoid?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "$AB = CD = 5\\text{ cm}$ i $BC = AD = 3\\text{ cm}$"
+      },
+      {
+        "id": "b",
+        "text": "$AB = BC = 5\\text{ cm}$ i $CD = DA = 3\\text{ cm}$"
+      },
+      {
+        "id": "c",
+        "text": "$AB = BC = 5\\text{ cm}$, $CD = 6\\text{ cm}$ i $DA = 7\\text{ cm}$"
+      }
+    ],
+    "answer": "b",
+    "check": "$AB = BC = 5\\text{ cm}$ i $CD = DA = 3\\text{ cm}$",
+    "explanation": "Deltoid ima dva para susednih jednakih stranica: kod njega su jednake $AB$ i $BC$ uz teme $B$ i $CD$ i $DA$ uz teme $D$. U ponudi a) jednake su naspravne stranice, a to je paralelogram."
+  },
+  {
+    "id": "mat-deltoid-q3",
+    "topic": "mat-deltoid",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Papirni zmaj ima oblik deltoida $ABCD$ u kome je $AB = AD$ i $CB = CD$. Na slici su označeni uglovi uz temena $A$ i $B$. Koliki je ugao uz teme $C$? Upiši broj stepeni.",
+    "figure": {
+      "kind": "polygon",
+      "vertices": [
+        [
+          0,
+          8.391
+        ],
+        [
+          -10,
+          0
+        ],
+        [
+          0,
+          -5.7735
+        ],
+        [
+          10,
+          0
+        ]
+      ],
+      "labels": [
+        {
+          "text": "A",
+          "x": 0,
+          "y": 8.391
+        },
+        {
+          "text": "B",
+          "x": -10,
+          "y": 0
+        },
+        {
+          "text": "C",
+          "x": 0,
+          "y": -5.7735
+        },
+        {
+          "text": "D",
+          "x": 10,
+          "y": 0
+        },
+        {
+          "text": "100°",
+          "x": 0,
+          "y": 5.391
+        },
+        {
+          "text": "70°",
+          "x": -7.0114,
+          "y": 0.2615
+        }
+      ],
+      "alt": "Deltoid ABCD. Teme A je gore, B levo, C dole, D desno. Leva i desna polovina slike simetrične su jedna drugoj. Ugao uz teme A je 100 stepeni, a ugao uz teme B 70 stepeni. Uglovi uz temena C i D nisu označeni."
+    },
+    "answer": "120",
+    "check": "(- 360 100 70 70)",
+    "explanation": "Dijagonala $AC$ je osa simetrije deltoida, pa je $\\angle D = \\angle B = 70^\\circ$. Zbir uglova četvorougla je $360^\\circ$, pa je $\\angle C = 360^\\circ - 100^\\circ - 70^\\circ - 70^\\circ = 120^\\circ$."
+  },
+  {
+    "id": "mat-deltoid-q4",
+    "topic": "mat-deltoid",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Nika je za zmaja spojila četiri letvice tako da je $AB = BC$ i $CD = DA$. Na slici su označeni uglovi uz temena $A$ i $B$. Koliki je ugao uz teme $D$? Upiši broj stepeni.",
+    "figure": {
+      "kind": "polygon",
+      "vertices": [
+        [
+          0,
+          6
+        ],
+        [
+          4.2012,
+          0
+        ],
+        [
+          0,
+          -6
+        ],
+        [
+          -5.0346,
+          0
+        ]
+      ],
+      "labels": [
+        {
+          "text": "A",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "text": "B",
+          "x": 4.2012,
+          "y": 0
+        },
+        {
+          "text": "C",
+          "x": 0,
+          "y": -6
+        },
+        {
+          "text": "D",
+          "x": -5.0346,
+          "y": 0
+        },
+        {
+          "text": "75°",
+          "x": -0.0829,
+          "y": 4.1018
+        },
+        {
+          "text": "110°",
+          "x": 2.3012,
+          "y": 0
+        }
+      ],
+      "alt": "Deltoid ABCD. Teme A je gore, B desno, C dole, D levo. Gornja i donja polovina slike simetrične su jedna drugoj. Ugao uz teme A je 75 stepeni, a ugao uz teme B 110 stepeni. Uglovi uz temena C i D nisu označeni."
+    },
+    "answer": "100",
+    "check": "(- 360 75 75 110)",
+    "explanation": "Jednake stranice sastaju se uz $B$ i uz $D$, pa je dijagonala $BD$ osa simetrije i $\\angle C = \\angle A = 75^\\circ$. Zato je $\\angle D = 360^\\circ - 75^\\circ - 75^\\circ - 110^\\circ = 100^\\circ$."
+  },
+  {
+    "id": "mat-povrsina-paralelograma-trougla-i-trapeza-q1",
+    "topic": "mat-povrsina-paralelograma-trougla-i-trapeza",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Paralelogram ima osnovicu dugačku $12\\text{ cm}$ i visinu uz nju dugačku $5\\text{ cm}$. Kolika je površina paralelograma? Upiši broj kvadratnih centimetara.",
+    "answer": "60",
+    "check": "(* 12 5)",
+    "explanation": "Površina paralelograma jednaka je proizvodu osnovice i visine uz nju: $12 \\cdot 5 = 60$ kvadratnih centimetara."
+  },
+  {
+    "id": "mat-povrsina-paralelograma-trougla-i-trapeza-q2",
+    "topic": "mat-povrsina-paralelograma-trougla-i-trapeza",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Osnovica trougla dugačka je $9\\text{ cm}$, a visina na nju $6\\text{ cm}$. Kolika je površina trougla? Upiši broj kvadratnih centimetara.",
+    "answer": "27",
+    "check": "(/ (* 9 6) 2)",
+    "explanation": "Površina trougla jednaka je polovini proizvoda osnovice i visine na nju: $\\frac{9 \\cdot 6}{2} = 27$ kvadratnih centimetara."
+  },
+  {
+    "id": "mat-povrsina-paralelograma-trougla-i-trapeza-q3",
+    "topic": "mat-povrsina-paralelograma-trougla-i-trapeza",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Za priredbu Nika je od kartona isekla znak u obliku kućice $ABCDEF$ kao na slici: pravougaonik $ABCF$ čije su stranice $12\\text{ cm}$ i $8\\text{ cm}$ i trapez-krov $FCDE$ čija je duža osnovica stranica $FC$, kraća osnovica $ED$ dugačka je $6\\text{ cm}$, a vrh krova je $4\\text{ cm}$ udaljen od stranice $FC$. Kolika je površina znaka? Upiši broj kvadratnih centimetara.",
+    "answer": "132",
+    "check": "(+ (* 12 8) (/ (* (+ 12 6) 4) 2))",
+    "explanation": "Površina pravougaonika je $12 \\cdot 8$, a to je $96$ kvadratnih centimetara. Trapez ima osnovice $12\\text{ cm}$ i $6\\text{ cm}$ i visinu $4\\text{ cm}$, pa je njegova površina $\\frac{12 + 6}{2} \\cdot 4 = 36$ kvadratnih centimetara. Cela površina je $96 + 36 = 132$ kvadratna centimetara.",
+    "figure": {
+      "kind": "polygon",
+      "vertices": [
+        [
+          0,
+          0
+        ],
+        [
+          12,
+          0
+        ],
+        [
+          12,
+          8
+        ],
+        [
+          9,
+          12
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          0,
+          8
+        ]
+      ],
+      "sides": [
+        {
+          "index": 0,
+          "label": "12 cm"
+        },
+        {
+          "index": 1,
+          "label": "8 cm"
+        },
+        {
+          "index": 3,
+          "label": "6 cm"
+        },
+        {
+          "index": 5,
+          "label": "8 cm"
+        }
+      ],
+      "labels": [
+        {
+          "text": "A",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "text": "B",
+          "x": 12,
+          "y": 0
+        },
+        {
+          "text": "C",
+          "x": 12,
+          "y": 8
+        },
+        {
+          "text": "D",
+          "x": 9,
+          "y": 12
+        },
+        {
+          "text": "E",
+          "x": 3,
+          "y": 12
+        },
+        {
+          "text": "F",
+          "x": 0,
+          "y": 8
+        }
+      ],
+      "alt": "Lik u obliku kućice sa šest temena. Teme A je dole levo, B dole desno, C gore desno na zidu, D gore desno na krovu, E gore levo na krovu, F gore levo na zidu. Donja stranica AB dugačka je 12 cm, zidovi BC i FA dugački su po 8 cm, a gornja vodoravna stranica DE dugačka je 6 cm. Stranice krova CD i EF nisu označene."
+    }
+  },
+  {
+    "id": "mat-povrsina-paralelograma-trougla-i-trapeza-q4",
+    "topic": "mat-povrsina-paralelograma-trougla-i-trapeza",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Mila je od pravougaonog lista papira, dugačkog $14\\text{ cm}$ i širokog $6\\text{ cm}$, odsekla gornja dva ugla jednakim pravouglim trouglovima, čije se dve kraće stranice poklapaju s ivicama lista. Na gornjoj ivici lista, između rezova, ostalo je $8\\text{ cm}$, a na svakoj bočnoj ivici, ispod reza, po $4\\text{ cm}$. Kolika je površina lika koji joj je ostao? Upiši broj kvadratnih centimetara.",
+    "answer": "78",
+    "check": "(- (* 14 6) (* 2 (/ (* (/ (- 14 8) 2) (- 6 4)) 2)))",
+    "explanation": "Površina lista je $14 \\cdot 6$, a to je $84$ kvadratna centimetra. Osnovica svakog odsečenog trougla, na gornjoj ivici, dugačka je $(14 - 8) : 2 = 3\\text{ cm}$, a visina mu je na bočnoj ivici $6 - 4 = 2\\text{ cm}$, pa je njegova površina $\\frac{3 \\cdot 2}{2} = 3$ kvadratna centimetra. Lik koji je ostao ima površinu $84 - 3 - 3 = 78$ kvadratnih centimetara."
+  },
+  {
+    "id": "mat-povrsina-cetvorougla-normalne-dijagonale-q1",
+    "topic": "mat-povrsina-cetvorougla-normalne-dijagonale",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Četvorougao ima normalne dijagonale dugačke $10\\text{ cm}$ i $6\\text{ cm}$. Kolika je njegova površina? Upiši broj kvadratnih centimetara.",
+    "answer": "30",
+    "check": "(/ (* 10 6) 2)",
+    "explanation": "Površina četvorougla s normalnim dijagonalama jednaka je polovini proizvoda dijagonala: $\\frac{10 \\cdot 6}{2} = 30$ kvadratnih centimetara."
+  },
+  {
+    "id": "mat-povrsina-cetvorougla-normalne-dijagonale-q2",
+    "topic": "mat-povrsina-cetvorougla-normalne-dijagonale",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Površina četvorougla s normalnim dijagonalama je $42$ kvadratna centimetra, a jedna dijagonala dugačka je $7\\text{ cm}$. Kolika je druga dijagonala? Upiši broj centimetara.",
+    "answer": "12",
+    "check": "(/ (* 2 42) 7)",
+    "explanation": "Dvaput površina jednaka je proizvodu dijagonala: $2 \\cdot 42 = 84$. Druga dijagonala dugačka je $84 : 7 = 12\\text{ cm}$."
+  },
+  {
+    "id": "mat-povrsina-cetvorougla-normalne-dijagonale-q3",
+    "topic": "mat-povrsina-cetvorougla-normalne-dijagonale",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Dve površi u školskom dvorištu treba popločati: jedna je u obliku romba s dijagonalama $6\\text{ m}$ i $4\\text{ m}$, a druga u obliku trougla sa stranicama $10\\text{ m}$, $17\\text{ m}$ i $21\\text{ m}$, čija je visina na najdužu stranicu $8\\text{ m}$. Kolika je ukupna površina te dve površi? Upiši broj kvadratnih metara.",
+    "answer": "96",
+    "check": "(+ (/ (* 6 4) 2) (/ (* 21 8) 2))",
+    "explanation": "Dijagonale romba su normalne, pa je njegova površina $\\frac{6 \\cdot 4}{2}$, što je $12$ kvadratnih metara. Visina od $8\\text{ m}$ pripada osnovici od $21\\text{ m}$, pa je površina trougla $\\frac{21 \\cdot 8}{2}$, što je $84$ kvadratnih metara. Ukupno je $12 + 84 = 96$ kvadratnih metara."
+  },
+  {
+    "id": "mat-povrsina-cetvorougla-normalne-dijagonale-q4",
+    "topic": "mat-povrsina-cetvorougla-normalne-dijagonale",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Nika ima papirnog zmaja u obliku deltoida $ABCD$. Dijagonala $BD$ dugačka je $40\\text{ cm}$, normalna je na dijagonalu $AC$ i seče je u tački $O$ između temena $A$ i $C$. Površina trougla $ABD$ je $300$ kvadratnih centimetara, a površina celog zmaja $900$ kvadratnih centimetara. Kolika je dužina $OC$? Upiši broj centimetara.",
+    "answer": "30",
+    "check": "(- (/ (* 2 900) 40) (/ (* 2 300) 40))",
+    "explanation": "Površina zmaja jednaka je $\\frac{BD \\cdot AC}{2}$, pa je $AC = 2 \\cdot 900 : 40 = 45\\text{ cm}$. Trougao $ABD$ ima osnovicu $BD$ i visinu $AO$, pa je $AO = 2 \\cdot 300 : 40 = 15\\text{ cm}$. Zato je $OC = 45 - 15 = 30\\text{ cm}$."
+  }
+]

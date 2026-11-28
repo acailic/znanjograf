@@ -1,0 +1,782 @@
+[
+  {
+    "id": "mat-celi-brojevi",
+    "grade": 6,
+    "area": "numbers",
+    "unit": "Racionalni brojevi",
+    "kind": "concept",
+    "name": "Celi brojevi",
+    "summary": "Celi brojevi su prirodni brojevi, nula i negativni brojevi, zajedno skup $\\mathbb{Z}$. Na brojevnoj pravoj negativni su levo od nule; što je broj negativniji, to je manji ($-5 < -2 < 3$).",
+    "mastery": [
+      "čita i zapiše cio broj i nađe ga na brojevnoj pravoj",
+      "uporedi dva cela broja i poreda više njih"
+    ],
+    "curriculum": [
+      {
+        "edition": "g6-2026",
+        "outcome": "g6-2026-001",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-apsolutna-vrednost",
+    "grade": 6,
+    "area": "numbers",
+    "unit": "Racionalni brojevi",
+    "kind": "concept",
+    "name": "Apsolutna vrednost celog broja",
+    "summary": "Broj suprotan cio broju je onaj koji je na brojevnoj pravoj jednako udaljen od nule, s druge strane ($-4$ i $4$). Apsolutna vrednost je rastojanje od nule: $|-4| = 4$.",
+    "mastery": [
+      "nađe broj suprotan datom celom broju",
+      "izračuna apsolutnu vrednost celog broja"
+    ],
+    "curriculum": [
+      {
+        "edition": "g6-2026",
+        "outcome": "g6-2026-002",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-sabiranje-i-oduzimanje-celih-brojeva",
+    "grade": 6,
+    "area": "numbers",
+    "unit": "Racionalni brojevi",
+    "kind": "procedure",
+    "name": "Sabiranje i oduzimanje celih brojeva",
+    "summary": "Brojevi istog znaka sabiraju se po apsolutnim vrednostima i zadržavaju znak ($-3 + (-5) = -8$); kod različitih znakova oduzimaju se apsolutne vrednosti i uzima se znak većeg. Oduzimanje je sabiranje s suprotnim brojem.",
+    "mastery": [
+      "sabira i oduzima cele brojeve",
+      "izračuna zbir i razliku više celih brojeva"
+    ],
+    "curriculum": [
+      {
+        "edition": "g6-2026",
+        "outcome": "g6-2026-003",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-mnozenje-i-deljenje-celih-brojeva",
+    "grade": 6,
+    "area": "numbers",
+    "unit": "Racionalni brojevi",
+    "kind": "procedure",
+    "name": "Množenje i deljenje celih brojeva",
+    "summary": "Proizvod i količnik dva broja pozitivni su ako imaju isti znak, a negativni ako imaju različite znakove: $(-3) \\cdot (-4) = 12$, a $(-12) : 3 = -4$.",
+    "mastery": [
+      "pomnoži dva cela broja",
+      "podeli cio broj celim brojem"
+    ],
+    "curriculum": [
+      {
+        "edition": "g6-2026",
+        "outcome": "g6-2026-003",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-racionalni-brojevi",
+    "grade": 6,
+    "area": "numbers",
+    "unit": "Racionalni brojevi",
+    "kind": "concept",
+    "name": "Racionalni brojevi",
+    "summary": "Racionalni brojevi su oni koje se može zapisati kao razlomak $\\frac{a}{b}$ gde su $a$ i $b$ celi brojevi i $b \\neq 0$; obuhvataju cele brojeve, razlomke i decimalne brojeve, a svaki ima svoje mesto na brojevnoj pravoj.",
+    "mastery": [
+      "zapiše dati razlomak, decimalni broj ili cio broj u obliku $\\frac{a}{b}$",
+      "uporedi dva racionalna broja i prikaže ih na brojevnoj pravoj"
+    ],
+    "curriculum": [
+      {
+        "edition": "g6-2026",
+        "outcome": "g6-2026-001",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-sabiranje-i-oduzimanje-racionalnih-brojeva",
+    "grade": 6,
+    "area": "numbers",
+    "unit": "Racionalni brojevi",
+    "kind": "procedure",
+    "name": "Sabiranje i oduzimanje racionalnih brojeva",
+    "summary": "Razlomci se sabiraju i oduzimaju tako što se dovedu na zajednički imenilac, a znakovi se uzimaju kao kod celih brojeva: $\\frac{1}{2} + \\left(-\\frac{3}{4}\\right) = -\\frac{1}{4}$. Decimalni brojevi sabiraju se po poznatom postupku.",
+    "mastery": [
+      "sabere i oduzme dva razlomka s različitim znacima i imeniocima",
+      "sabere i oduzme decimalne brojeve različitih znakova"
+    ],
+    "curriculum": [
+      {
+        "edition": "g6-2026",
+        "outcome": "g6-2026-003",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-mnozenje-i-deljenje-razlomaka",
+    "grade": 6,
+    "area": "numbers",
+    "unit": "Racionalni brojevi",
+    "kind": "procedure",
+    "name": "Množenje i deljenje razlomaka",
+    "summary": "Proizvod razlomaka je razlomak čiji je brojilac proizvod brojilaca, a imenilac proizvod imenilaca; količnik se množi recipročnim razlomkom: $\\frac{2}{3} : \\frac{4}{5} = \\frac{2}{3} \\cdot \\frac{5}{4} = \\frac{5}{6}$.",
+    "mastery": [
+      "pomnoži dva razlomka i skrati proizvod",
+      "podeli razlomak razlomkom"
+    ],
+    "curriculum": [
+      {
+        "edition": "g6-2026",
+        "outcome": "g6-2026-003",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-suprotan-broj-apsolutna-reciprocna",
+    "grade": 6,
+    "area": "numbers",
+    "unit": "Racionalni brojevi",
+    "kind": "concept",
+    "name": "Suprotan broj, apsolutna i recipročna vrednost",
+    "summary": "Za racionalne brojeve važi isto što i za cele: suprotan broj od $\\frac{2}{3}$ je $-\\frac{2}{3}$, a apsolutna vrednost je $\\frac{2}{3}$. Recipročna vrednost je $\\frac{3}{2}$, jer je njihov proizvod $1$.",
+    "mastery": [
+      "nađe suprotan broj i apsolutnu vrednost racionalnog broja",
+      "nađe recipročnu vrednost razlomka"
+    ],
+    "curriculum": [
+      {
+        "edition": "g6-2026",
+        "outcome": "g6-2026-002",
+        "match": "exact"
+      }
+    ]
+  },
+  {
+    "id": "mat-izraz-sa-racionalnim-brojevima",
+    "grade": 6,
+    "area": "numbers",
+    "unit": "Racionalni brojevi",
+    "kind": "procedure",
+    "name": "Vrednost izraza s racionalnim brojevima",
+    "summary": "Vrednost izraza s razlomcima računa se po redosledu operacija: prvo zagrade, pa množenje i deljenje, pa sabiranje i oduzimanje; znakovi se određuju pravilima za cele brojeve.",
+    "mastery": [
+      "izračuna vrednost jednostavnijeg izraza s razlomcima",
+      "koristi svojstva operacija da pojednostavi izraz"
+    ],
+    "curriculum": [
+      {
+        "edition": "g6-2026",
+        "outcome": "g6-2026-003",
+        "match": "partial"
+      },
+      {
+        "edition": "g7-2026",
+        "outcome": "g7-2026-002",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-jednacina-i-nejednacina-u-q",
+    "grade": 6,
+    "area": "numbers",
+    "unit": "Racionalni brojevi",
+    "kind": "procedure",
+    "name": "Jednačina i nejednačina u skupu racionalnih brojeva",
+    "summary": "Jednačina $ax + b = c$ i nejednačine oblika $ax + b < c$ rešavaju se istim računskim operacijama na obe strane; rešenje može biti i razlomak ili negativan broj ($\\frac{x}{2} - 1 = \\frac{3}{4}$).",
+    "mastery": [
+      "reši jednostavnu linearnu jednačinu čije je rešenje racionalan broj",
+      "reši jednostavnu linearnu nejednačinu u skupu racionalnih brojeva"
+    ],
+    "curriculum": [
+      {
+        "edition": "g6-2026",
+        "outcome": "g6-2026-003",
+        "match": "exact"
+      },
+      {
+        "edition": "g7-2026",
+        "outcome": "g7-2026-011",
+        "match": "partial"
+      },
+      {
+        "edition": "g8-2026",
+        "outcome": "g8-2026-006",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-zadaci-izrazom-jednacinom-ili-nejednacinom",
+    "grade": 6,
+    "area": "numbers",
+    "unit": "Racionalni brojevi",
+    "kind": "problem",
+    "name": "Problem iz života jednačinom, nejednačinom ili izrazom",
+    "summary": "Problem iz svakodnevnog života modeluje se brojnim izrazom, jednačinom ili nejednačinom; rešenje se nalazi u skupu racionalnih brojeva i tumači u kontekstu problema.",
+    "mastery": [
+      "za problem iz života sastavi izraz, jednačinu ili nejednačinu i reši ga",
+      "proveri da li rešenje ima smisao u kontekstu problema"
+    ],
+    "curriculum": [
+      {
+        "edition": "g6-2026",
+        "outcome": "g6-2026-004",
+        "match": "exact"
+      },
+      {
+        "edition": "g8-2026",
+        "outcome": "g8-2026-007",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-koordinatni-sistem",
+    "grade": 6,
+    "area": "numbers",
+    "unit": "Racionalni brojevi",
+    "kind": "concept",
+    "name": "Koordinatni sistem",
+    "summary": "Koordinatni sistem čine dve ose koje se seku pod pravim uglom u koordinatnom početku; svaka tačka ima uređen par koordinata $(x, y)$: prva se čita na horizontalnoj, a druga na vertikalnoj osi.",
+    "mastery": [
+      "u koordinatnom sistemu nacrta tačku zadatih koordinata",
+      "očita koordinate date tačke"
+    ],
+    "curriculum": [
+      {
+        "edition": "g6-2026",
+        "outcome": "g6-2026-006",
+        "match": "partial"
+      },
+      {
+        "edition": "g8-2026",
+        "outcome": "g8-2026-011",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-stubicasti-tackasti-linijski-dijagram",
+    "grade": 6,
+    "area": "data",
+    "unit": "Racionalni brojevi",
+    "kind": "procedure",
+    "name": "Stubičasti, tačkasti i linijski dijagram",
+    "summary": "U koordinatnom sistemu podaci se prikazuju stubićima, tačkama ili tačkama spojenim u liniju; linijski dijagram pokazuje kako se veličina menja, a stubičasti poredi veličine.",
+    "mastery": [
+      "date podatke prikaže stubičastim ili tačkastim dijagramom",
+      "zavisnost između dveju veličina prikaže linijskim dijagramom"
+    ],
+    "curriculum": [
+      {
+        "edition": "g6-2026",
+        "outcome": "g6-2026-006",
+        "match": "exact"
+      }
+    ]
+  },
+  {
+    "id": "mat-citanje-tabele-i-grafikona",
+    "grade": 6,
+    "area": "data",
+    "unit": "Racionalni brojevi",
+    "kind": "concept",
+    "name": "Čitanje tabele i grafikona",
+    "summary": "Iz tabele i grafikona čitaju se vrednosti i upoređuju: koliko iznosi veličina, kada je najveća ili najmanja, za koliko se promenila i kakav je trend.",
+    "mastery": [
+      "iz tabele i grafikona očita traženu vrednost",
+      "uporedi vrednosti i opiše promenu prikazanu grafikonom"
+    ],
+    "curriculum": [
+      {
+        "edition": "g6-2026",
+        "outcome": "g6-2026-007",
+        "match": "exact"
+      }
+    ]
+  },
+  {
+    "id": "mat-proporcija",
+    "grade": 6,
+    "area": "numbers",
+    "unit": "Racionalni brojevi",
+    "kind": "concept",
+    "name": "Proporcija",
+    "summary": "Proporcija je jednakost dve razmere ($\\frac{a}{b} = \\frac{c}{d}$); u njoj je proizvod krajnjih članova jednak proizvodu srednjih ($a \\cdot d = b \\cdot c$), pa se iz tri poznata člana nalazi četvrti.",
+    "mastery": [
+      "proveri da li su dve razmere proporcionalne",
+      "nađe nepoznati član proporcije"
+    ],
+    "curriculum": [
+      {
+        "edition": "g6-2026",
+        "outcome": "g6-2026-005",
+        "match": "partial"
+      },
+      {
+        "edition": "g7-2026",
+        "outcome": "g7-2026-006",
+        "match": "partial"
+      },
+      {
+        "edition": "g8-2026",
+        "outcome": "g8-2026-002",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-direktna-proporcionalnost",
+    "grade": 6,
+    "area": "numbers",
+    "unit": "Racionalni brojevi",
+    "kind": "procedure",
+    "name": "Direktna proporcionalnost",
+    "summary": "Dve veličine direktno su proporcionalne kad se uvećanjem jedne druga uveća isti put: njihov količnik je stalan ($\\frac{y}{x} = k$). Zadatak se rešava proporcijom: $3$ kg koštaju $540$ dinara, koliko $5$ kg?",
+    "mastery": [
+      "prepozna direktnu proporcionalnost iz opisa ili tabele",
+      "reši zadatak s direktnom proporcionalnošću pomoću proporcije"
+    ],
+    "curriculum": [
+      {
+        "edition": "g6-2026",
+        "outcome": "g6-2026-005",
+        "match": "partial"
+      },
+      {
+        "edition": "g7-2026",
+        "outcome": "g7-2026-005",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-obrnuta-proporcionalnost",
+    "grade": 6,
+    "area": "numbers",
+    "unit": "Racionalni brojevi",
+    "kind": "procedure",
+    "name": "Obrnuta proporcionalnost",
+    "summary": "Dve veličine obrnuto su proporcionalne kad se uvećanjem jedne druga umanji isti put: njihov proizvod je stalan ($x \\cdot y = k$). Više radnika kraće radi; brži voz pređe put za manje vremena.",
+    "mastery": [
+      "prepozna obrnutu proporcionalnost iz opisa ili tabele",
+      "reši zadatak s obrnutom proporcionalnošću"
+    ],
+    "curriculum": [
+      {
+        "edition": "g6-2026",
+        "outcome": "g6-2026-005",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-jednakokraki-i-jednakostranicni-trougao",
+    "grade": 6,
+    "area": "geometry",
+    "unit": "Trougao",
+    "kind": "concept",
+    "name": "Jednakokraki i jednakostranični trougao",
+    "summary": "Jednakokraki trougao ima dve jednake stranice (krake) i dva jednaka ugla uz osnovicu; jednakostranični ima sve tri stranice jednake i sve uglove po $60^\\circ$.",
+    "mastery": [
+      "prepozna jednakokraki i jednakostranični trougao po stranicama i uglovima",
+      "u jednakokrakom trouglu nađe ostale uglove ili stranice"
+    ],
+    "curriculum": [
+      {
+        "edition": "g6-2026",
+        "outcome": "g6-2026-008",
+        "match": "partial"
+      },
+      {
+        "edition": "g6-2026",
+        "outcome": "g6-2026-013",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-visina-trougla",
+    "grade": 6,
+    "area": "geometry",
+    "unit": "Trougao",
+    "kind": "procedure",
+    "name": "Visina trougla",
+    "summary": "Visina trougla je duž iz temena normalna na naspramnu stranicu ili na njen produžetak; svaki trougao ima tri visine, a njihovo je presečište unutar trougla samo kad je oštrougli.",
+    "mastery": [
+      "nacrta visinu iz zadatog temena",
+      "za datu stranicu odredi koja joj visina pripada"
+    ],
+    "curriculum": [
+      {
+        "edition": "g6-2026",
+        "outcome": "g6-2026-013",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-uglovi-trougla",
+    "grade": 6,
+    "area": "geometry",
+    "unit": "Trougao",
+    "kind": "reasoning",
+    "name": "Uglovi trougla i zbir uglova",
+    "summary": "Zbir sva tri ugla trougla uvek je $180^\\circ$; po uglovima trougao je oštrougli, pravougli (jedan ugao je $90^\\circ$) ili tupougli (jedan ugao je veći od $90^\\circ$).",
+    "mastery": [
+      "iz dva poznata ugla trougla izračuna treći",
+      "odredi vrstu trougla prema uglovima"
+    ],
+    "curriculum": [
+      {
+        "edition": "g6-2026",
+        "outcome": "g6-2026-008",
+        "match": "partial"
+      },
+      {
+        "edition": "g6-2026",
+        "outcome": "g6-2026-013",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-odnos-stranica-i-uglova",
+    "grade": 6,
+    "area": "geometry",
+    "unit": "Trougao",
+    "kind": "reasoning",
+    "name": "Odnos stranica i uglova i nejednakost trougla",
+    "summary": "Naspram veće stranice leži veći ugao. Zbir dve stranice trougla veći je od treće, a njihova razlika manja; zato tri duži čine trougao samo ako je to ispunjeno ($2$, $3$ i $6$ ne čine).",
+    "mastery": [
+      "uporedi uglove trougla na osnovu dužina stranica",
+      "proveri mogu li tri duži biti stranice trougla"
+    ],
+    "curriculum": [
+      {
+        "edition": "g6-2026",
+        "outcome": "g6-2026-013",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-konstrukcija-uglova",
+    "grade": 6,
+    "area": "geometry",
+    "unit": "Trougao",
+    "kind": "procedure",
+    "name": "Konstrukcija uglova od 90° i 60° i njihovih delova",
+    "summary": "Ugao od $90^\\circ$ crta se kao normala na pravu, a ugao od $60^\\circ$ šestarom kao ugao jednakostraničnog trougla; simetralom se dobijaju $45^\\circ$, $30^\\circ$ i $15^\\circ$, a nadovezivanjem $120^\\circ$, $75^\\circ$ i $135^\\circ$.",
+    "mastery": [
+      "konstruiše ugao od $90^\\circ$ i ugao od $60^\\circ$",
+      "konstruiše ugao od $30^\\circ$, $45^\\circ$, $120^\\circ$ ili $135^\\circ$ pomoću poznatih uglova"
+    ],
+    "curriculum": [
+      {
+        "edition": "g6-2026",
+        "outcome": "g6-2026-009",
+        "match": "exact"
+      }
+    ]
+  },
+  {
+    "id": "mat-konstrukcija-trougla-po-elementima",
+    "grade": 6,
+    "area": "geometry",
+    "unit": "Trougao",
+    "kind": "procedure",
+    "name": "Konstrukcija trougla po zadatim elementima",
+    "summary": "Trougao se konstruiše iz tri zadata elementa: tri stranice, dve stranice i ugao između njih, stranica i dva ugla; pre crtanja proveri se mogu li biti trougao.",
+    "mastery": [
+      "konstruiše trougao iz tri zadate stranice",
+      "konstruiše trougao iz dve stranice i ugla između njih"
+    ],
+    "curriculum": [
+      {
+        "edition": "g6-2026",
+        "outcome": "g6-2026-012",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-podudarnost-trouglova",
+    "grade": 6,
+    "area": "geometry",
+    "unit": "Trougao",
+    "kind": "reasoning",
+    "name": "Podudarnost trouglova",
+    "summary": "Trouglovi su podudarni ako se poklapaju; to se utvrđuje stavovima $SSS$, $SUS$, $USU$ i $UUS$ bez poklapanja, a poklapaju se i odgovarajući elementi: stranice, uglovi i visine.",
+    "mastery": [
+      "uoči odgovarajuće elemente podudarnih trouglova",
+      "stavom podudarnosti utvrdi da li su dva trougla podudarna"
+    ],
+    "curriculum": [
+      {
+        "edition": "g6-2026",
+        "outcome": "g6-2026-010",
+        "match": "partial"
+      },
+      {
+        "edition": "g6-2026",
+        "outcome": "g6-2026-011",
+        "match": "exact"
+      },
+      {
+        "edition": "g6-2026",
+        "outcome": "g6-2026-016",
+        "match": "partial"
+      },
+      {
+        "edition": "g8-2026",
+        "outcome": "g8-2026-002",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-centar-opisane-i-upisane-kruznice",
+    "grade": 6,
+    "area": "geometry",
+    "unit": "Trougao",
+    "kind": "procedure",
+    "name": "Centar opisane i upisane kružnice trougla",
+    "summary": "Centar opisane kružnice jednako je udaljen od sva tri temena, pa je presek simetrala stranica; centar upisane kružnice jednako je udaljen od svih stranica, pa je presek simetrala uglova. Poluprečnik do tačke dodira jednak je toj udaljenosti, pa je normalan na stranicu.",
+    "mastery": [
+      "konstruiše centar opisane kružnice trougla",
+      "konstruiše centar upisane kružnice trougla"
+    ],
+    "curriculum": [
+      {
+        "edition": "g6-2026",
+        "outcome": "g6-2026-015",
+        "match": "exact"
+      }
+    ]
+  },
+  {
+    "id": "mat-cetvorougao-i-zbir-uglova",
+    "grade": 6,
+    "area": "geometry",
+    "unit": "Četvorougao",
+    "kind": "concept",
+    "name": "Četvorougao i zbir njegovih uglova",
+    "summary": "Četvorougao ima četiri stranice, četiri ugla i dve dijagonale; dijagonala ga deli na dva trougla, pa je zbir njegovih uglova $360^\\circ$.",
+    "mastery": [
+      "imenuje elemente četvorougla",
+      "iz tri poznata ugla četvorougla izračuna četvrti"
+    ],
+    "curriculum": [
+      {
+        "edition": "g6-2026",
+        "outcome": "g6-2026-008",
+        "match": "partial"
+      },
+      {
+        "edition": "g6-2026",
+        "outcome": "g6-2026-013",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-paralelogram-osobine-i-uslovi",
+    "grade": 6,
+    "area": "geometry",
+    "unit": "Četvorougao",
+    "kind": "reasoning",
+    "name": "Paralelogram: osobine i uslovi",
+    "summary": "Paralelogram ima naspravne stranice jednake i paralelne, naspramne uglove jednake i dijagonale koje se polove; četvorougao je paralelogram ako ispunjava bar jedan od tih uslova.",
+    "mastery": [
+      "koristi osobine paralelograma da nađe stranice, uglove ili delove dijagonala",
+      "utvrdi da li je četvorougao paralelogram po datim uslovima"
+    ],
+    "curriculum": [
+      {
+        "edition": "g6-2026",
+        "outcome": "g6-2026-008",
+        "match": "partial"
+      },
+      {
+        "edition": "g6-2026",
+        "outcome": "g6-2026-013",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-romb-pravougaonik-i-kvadrat",
+    "grade": 6,
+    "area": "geometry",
+    "unit": "Četvorougao",
+    "kind": "concept",
+    "name": "Romb, pravougaonik i kvadrat",
+    "summary": "Romb je paralelogram sa svim jednakim stranicama i normalnim dijagonalama; pravougaonik je paralelogram sa svim pravim uglovima i jednakim dijagonalama; kvadrat je i romb i pravougaonik.",
+    "mastery": [
+      "navede i primene osobine romba, pravougaonika i kvadrata",
+      "imenuje vrstu četvorougla po zadatim osobinama"
+    ],
+    "curriculum": [
+      {
+        "edition": "g6-2026",
+        "outcome": "g6-2026-008",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-konstrukcija-paralelograma-i-trapeza",
+    "grade": 6,
+    "area": "geometry",
+    "unit": "Četvorougao",
+    "kind": "procedure",
+    "name": "Konstrukcija paralelograma i trapeza",
+    "summary": "Paralelogram se konstruiše iz dve susedne stranice i ugla između njih ili iz stranica i dijagonala, a trapez iz stranica i uglova; crta se kao i trougao, šestarom i lenjirom.",
+    "mastery": [
+      "konstruiše paralelogram iz zadatih stranica i ugla",
+      "konstruiše trapez iz zadatih elemenata"
+    ],
+    "curriculum": [
+      {
+        "edition": "g6-2026",
+        "outcome": "g6-2026-012",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-vektori",
+    "grade": 6,
+    "area": "geometry",
+    "unit": "Četvorougao",
+    "kind": "procedure",
+    "name": "Sabiranje i oduzimanje vektora i množenje vektora brojem",
+    "summary": "Vektor je usmerena duž: ima pravac, smer i intenzitet. Zbir se dobija paralelogramskim pravilom, razlika je zbir s suprotnim vektorom, a proizvod brojem menja intenzitet i po potrebi smer.",
+    "mastery": [
+      "sabere i oduzme dva vektora",
+      "pomnoži vektor brojem i upotrebi vektore u jednostavnom zadatku"
+    ],
+    "curriculum": [
+      {
+        "edition": "g6-2026",
+        "outcome": "g6-2026-014",
+        "match": "exact"
+      }
+    ]
+  },
+  {
+    "id": "mat-trapez",
+    "grade": 6,
+    "area": "geometry",
+    "unit": "Četvorougao",
+    "kind": "concept",
+    "name": "Trapez i njegove osobine",
+    "summary": "Trapez je četvorougao sa jednim parom paralelnih stranica (osnovica); jednakokraki trapez ima jednake krake i uglove uz osnovicu, a pravougli trapez dva prava ugla. Zbir uglova uz isti krak je $180^\\circ$.",
+    "mastery": [
+      "prepozna trapez i njegovu vrstu po zadatim osobinama",
+      "koristi osobine trapeza da nađe uglove ili stranice"
+    ],
+    "curriculum": [
+      {
+        "edition": "g6-2026",
+        "outcome": "g6-2026-008",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-srednja-linija-trougla-i-trapeza",
+    "grade": 6,
+    "area": "geometry",
+    "unit": "Četvorougao",
+    "kind": "reasoning",
+    "name": "Srednja linija trougla i trapeza",
+    "summary": "Srednja linija trougla spaja središta dve stranice, paralelna je s trećom i upola je kraća; srednja linija trapeza paralelna je s osnovicama i jednaka je polovini njihovog zbira.",
+    "mastery": [
+      "koristi osobinu srednje linije trougla u zadatku",
+      "izračuna srednju liniju trapeza ili nađe osnovicu"
+    ],
+    "curriculum": [
+      {
+        "edition": "g6-2026",
+        "outcome": "g6-2026-013",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-deltoid",
+    "grade": 6,
+    "area": "geometry",
+    "unit": "Četvorougao",
+    "kind": "concept",
+    "name": "Deltoid",
+    "summary": "Deltoid je četvorougao sa dva para susednih jednakih stranica; dijagonale su mu normalne, a jedna je osa simetrije i polovi drugu.",
+    "mastery": [
+      "prepozna deltoid po stranicama",
+      "koristi osobine deltoida da nađe njegove elemente"
+    ],
+    "curriculum": [
+      {
+        "edition": "g6-2026",
+        "outcome": "g6-2026-008",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-povrsina-paralelograma-trougla-i-trapeza",
+    "grade": 6,
+    "area": "geometry",
+    "unit": "Površina četvorougla i trougla",
+    "kind": "procedure",
+    "name": "Površina paralelograma, trougla i trapeza",
+    "summary": "Površina paralelograma je proizvod stranice i visine ($P = a \\cdot h$), trougla polovina toga ($P = \\frac{a \\cdot h}{2}$), a trapeza proizvod polovine zbira osnovica i visine ($P = \\frac{a + c}{2} \\cdot h$).",
+    "mastery": [
+      "izračuna površinu paralelograma i trougla zadate stranice i visine",
+      "izračuna površinu trapeza iz osnovica i visine"
+    ],
+    "curriculum": [
+      {
+        "edition": "g6-2026",
+        "outcome": "g6-2026-017",
+        "match": "exact"
+      },
+      {
+        "edition": "g7-2026",
+        "outcome": "g7-2026-013",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-povrsina-cetvorougla-normalne-dijagonale",
+    "grade": 6,
+    "area": "geometry",
+    "unit": "Površina četvorougla i trougla",
+    "kind": "procedure",
+    "name": "Površina četvorougla s normalnim dijagonalama",
+    "summary": "Ako su dijagonale četvorougla normalne, površina je polovina proizvoda njihovih dužina ($P = \\frac{d_1 \\cdot d_2}{2}$); to važi za romb, deltoid i svaki takav četvorougao.",
+    "mastery": [
+      "izračuna površinu četvorougla s normalnim dijagonalama",
+      "iz površine i jedne dijagonale nađe drugu"
+    ],
+    "curriculum": [
+      {
+        "edition": "g6-2026",
+        "outcome": "g6-2026-017",
+        "match": "partial"
+      }
+    ]
+  }
+]

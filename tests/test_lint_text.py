@@ -188,8 +188,8 @@ class FoldedWordsTest(unittest.TestCase):
     def test_words_that_are_right_as_they_stand_are_left_alone(self):
         # Each word of the set stands in the fixture beside the word it folds to.
         # „sto“ (the table, the hundred) folds like „što“ and „mesa“ (of meat) like „meša“: neither lacks a letter
-        helpers.topic(self.raw, TOPIC)["summary"] = "Učenik zna šta i što radi i kako meša boje. Zbir je suma brojeva, a šuma je puna drveta."
-        helpers.question(self.raw, QUESTION)["explanation"] = "Na stolu ima sto kockica i komad mesa."
+        helpers.topic(self.raw, TOPIC)["summary"] = "Učenik zna šta i što radi i kako meša boje. Zbir je suma brojeva, a šuma je puna drveta. Poslednja stopica niza je niža od prve."
+        helpers.question(self.raw, QUESTION)["explanation"] = "Na stolu ima sto kockica i komad mesa. Kraći su kraci trapeza od osnovice, pa reci učeniku te reči."
         # ``zapisu`` (of a notation) is not ``zapišu``, ``sume`` (of sums) is not ``šume`` (of forests)
         helpers.question(self.raw, QUESTION)["prompt"] = "U decimalnom zapisu broja učenici zapišu cifru 5 jednom; sume su zbirovi, a šume su velike."
         self.assertEqual(only(lint(self.raw), "L2-folded"), [])

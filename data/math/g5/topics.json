@@ -1,0 +1,703 @@
+[
+  {
+    "id": "mat-deljivost-po-poslednjim-ciframa",
+    "grade": 5,
+    "area": "numbers",
+    "unit": "Prirodni brojevi i deljivost",
+    "kind": "concept",
+    "name": "Deljivost po poslednjim ciframa",
+    "summary": "Broj je deljiv sa $2$ ako mu je poslednja cifra parna, sa $5$ ako je poslednja cifra $0$ ili $5$, a sa $10$ ako je poslednja cifra $0$; sa $4$ i $25$ gledaju se poslednje dve cifre ($4325$ nije deljiv sa $4$, a deljiv je sa $25$).",
+    "mastery": [
+      "primeni pravilo deljivosti sa $2$, $5$ ili $10$ na dati broj",
+      "proveri da li je broj deljiv sa $4$ ili sa $25$"
+    ],
+    "curriculum": [
+      {
+        "edition": "g5-2026",
+        "outcome": "g5-2026-003",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-deljivost-po-zbiru-cifara",
+    "grade": 5,
+    "area": "numbers",
+    "unit": "Prirodni brojevi i deljivost",
+    "kind": "concept",
+    "name": "Deljivost po zbiru cifara",
+    "summary": "Broj je deljiv sa $3$ kad je zbir njegovih cifara deljiv sa $3$, a sa $9$ kad je zbir cifara deljiv sa $9$: za $2745$ zbir cifara je $18$, pa je deljiv i sa $3$ i sa $9$.",
+    "mastery": [
+      "proveri deljivost broja sa $3$ pomoću zbira cifara",
+      "proveri deljivost broja sa $9$ pomoću zbira cifara"
+    ],
+    "curriculum": [
+      {
+        "edition": "g5-2026",
+        "outcome": "g5-2026-003",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-prosti-i-slozeni-brojevi",
+    "grade": 5,
+    "area": "numbers",
+    "unit": "Prirodni brojevi i deljivost",
+    "kind": "concept",
+    "name": "Prosti i složeni brojevi",
+    "summary": "Prost broj ima tačno dva delioca, jedinicu i samog sebe ($2$, $3$, $5$, $7$), a složen broj ima bar jednog drugog delioca ($12 = 2 \\cdot 6$). Eratostenovim sitom se precrtavaju složeni brojevi, a prosti ostaju.",
+    "mastery": [
+      "razlikuje prost od složenog broja i obrazloži",
+      "Eratostenovim sitom nađe proste brojeve do zadatog broja"
+    ],
+    "curriculum": [
+      {
+        "edition": "g5-2026",
+        "outcome": "g5-2026-004",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-rastavljanje-na-proste-cinioce",
+    "grade": 5,
+    "area": "numbers",
+    "unit": "Prirodni brojevi i deljivost",
+    "kind": "procedure",
+    "name": "Rastavljanje na proste činioce",
+    "summary": "Složen broj rastavlja se deljenjem na proste činioce dok svi činioci ne budu prosti: $60 = 2 \\cdot 2 \\cdot 3 \\cdot 5$.",
+    "mastery": [
+      "rastavi dati broj na proste činioce",
+      "prepozna tačan zapis broja u obliku proizvoda prostih činilaca"
+    ],
+    "curriculum": [
+      {
+        "edition": "g5-2026",
+        "outcome": "g5-2026-004",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-nzss-i-nzd",
+    "grade": 5,
+    "area": "numbers",
+    "unit": "Prirodni brojevi i deljivost",
+    "kind": "procedure",
+    "name": "Najveći zajednički delilac i najmanji zajednički sadržalac",
+    "summary": "Najveći zajednički delilac dva broja najveći je broj kojim se oba dele, a najmanji zajednički sadržalac najmanji je broj koji se deli sa oba: za $12$ i $18$ to su $6$ i $36$.",
+    "mastery": [
+      "nađe najveći zajednički delilac dva broja",
+      "nađe najmanji zajednički sadržalac dva broja",
+      "primeni najveći zajednički delilac ili najmanji zajednički sadržalac u zadatku"
+    ],
+    "curriculum": [
+      {
+        "edition": "g5-2026",
+        "outcome": "g5-2026-005",
+        "match": "exact"
+      }
+    ]
+  },
+  {
+    "id": "mat-skupovi-unija-presek-razlika",
+    "grade": 5,
+    "area": "numbers",
+    "unit": "Prirodni brojevi i deljivost",
+    "kind": "procedure",
+    "name": "Unija, presek i razlika skupova",
+    "summary": "Skup se zapisuje vitičastim zagradama. Unija $A \\cup B$ ima sve elemente oba skupa, presek $A \\cap B$ samo zajedničke, a razlika $A \\setminus B$ one koji su u $A$, a nisu u $B$.",
+    "mastery": [
+      "za dva data skupa nađe uniju, presek i razliku",
+      "odgovor zapiše pravilnim oznakama za skupove"
+    ],
+    "curriculum": [
+      {
+        "edition": "g5-2026",
+        "outcome": "g5-2026-006",
+        "match": "exact"
+      }
+    ]
+  },
+  {
+    "id": "mat-reci-i-ili-ne-svaki",
+    "grade": 5,
+    "area": "numbers",
+    "unit": "Prirodni brojevi i deljivost",
+    "kind": "reasoning",
+    "name": "Reči „i“, „ili“, „ne“ i „svaki“ u matematičkom značenju",
+    "summary": "U matematici „i“ zahteva da oba iskaza važe, „ili“ da važi bar jedan, „ne“ obrće iskaz, a „svaki“ da iskaz važi bez ijednog izuzetka: svaki broj deljiv sa $4$ deljiv je i sa $2$.",
+    "mastery": [
+      "odluči da li iskaz s rečima „i“ ili „ili“ važi",
+      "nađe protivprimer za iskaz koji počinje rečju „svaki“"
+    ],
+    "curriculum": [
+      {
+        "edition": "g5-2026",
+        "outcome": "g5-2026-007",
+        "match": "exact"
+      }
+    ]
+  },
+  {
+    "id": "mat-linearna-jednacina-i-nejednacina",
+    "grade": 5,
+    "area": "numbers",
+    "unit": "Prirodni brojevi i deljivost",
+    "kind": "procedure",
+    "name": "Jednostavna linearna jednačina i nejednačina",
+    "summary": "Linearna jednačina ima nepoznatu samo u prvom stepenu ($3 \\cdot x + 4 = 19$) i rešava se istim računskim operacijama na obe strane; rešenje se traži među prirodnim brojevima. Nejednačina se rešava na isti način.",
+    "mastery": [
+      "reši jednostavnu linearnu jednačinu u skupu prirodnih brojeva",
+      "nađe skup rešenja linearne nejednačine u prirodnim brojevima"
+    ],
+    "curriculum": [
+      {
+        "edition": "g5-2026",
+        "outcome": "g5-2026-001",
+        "match": "exact"
+      },
+      {
+        "edition": "g5-2026",
+        "outcome": "g5-2026-022",
+        "match": "exact"
+      }
+    ]
+  },
+  {
+    "id": "mat-zadaci-jednacinom-ili-nejednacinom",
+    "grade": 5,
+    "area": "numbers",
+    "unit": "Prirodni brojevi i deljivost",
+    "kind": "problem",
+    "name": "Svakodnevni zadatak jednačinom ili nejednačinom",
+    "summary": "Tekst zadatka prevede se u jednačinu ili nejednačinu: nepoznata se označi slovom, uslov iz teksta zapiše, rešenje se nađe i proveri u tekstu zadatka.",
+    "mastery": [
+      "za tekst zadatka sastavi linearnu jednačinu i reši je",
+      "rešenje jednačine protumači u kontekstu zadatka"
+    ],
+    "curriculum": [
+      {
+        "edition": "g5-2026",
+        "outcome": "g5-2026-002",
+        "match": "exact"
+      },
+      {
+        "edition": "g5-2026",
+        "outcome": "g5-2026-023",
+        "match": "exact"
+      }
+    ]
+  },
+  {
+    "id": "mat-odnosi-medju-objektima",
+    "grade": 5,
+    "area": "geometry",
+    "unit": "Osnovni pojmovi geometrije",
+    "kind": "reasoning",
+    "name": "Odnosi među geometrijskim objektima",
+    "summary": "Odnosi se zapisuju znakovima: tačka $A$ pripada pravoj $p$ ($A \\in p$), prave $a$ i $b$ su paralelne ($a \\parallel b$), prave $a$ i $b$ su normalne ($a \\perp b$).",
+    "mastery": [
+      "opisani odnos između tačaka i pravih zapiše znakovima",
+      "pročita zapis odnosa i kaže šta znači"
+    ],
+    "curriculum": [
+      {
+        "edition": "g5-2026",
+        "outcome": "g5-2026-008",
+        "match": "exact"
+      }
+    ]
+  },
+  {
+    "id": "mat-krug-tangenta-i-tetiva",
+    "grade": 5,
+    "area": "geometry",
+    "unit": "Osnovni pojmovi geometrije",
+    "kind": "concept",
+    "name": "Krug, tangenta i tetiva",
+    "summary": "Tetiva je duž čiji su krajevi na kružnici, a tangenta je prava koja ima samo jednu zajedničku tačku s kružnicom. Tačka je u krugu ako je od centra bliža nego što je dug poluprečnik; prava kružnicu seče, dodiruje ili promašuje. Tangenta je u tački dodira normalna na poluprečnik do te tačke.",
+    "mastery": [
+      "imenuje centar, poluprečnik, tetivu i tangentu na crtežu kruga",
+      "odredi položaj tačke i prave u odnosu na krug"
+    ],
+    "curriculum": [
+      {
+        "edition": "g5-2026",
+        "outcome": "g5-2026-009",
+        "match": "exact"
+      }
+    ]
+  },
+  {
+    "id": "mat-paralelna-prava-konstrukcija",
+    "grade": 5,
+    "area": "geometry",
+    "unit": "Osnovni pojmovi geometrije",
+    "kind": "procedure",
+    "name": "Prava paralelna s datom pravom",
+    "summary": "Kroz datu tačku prava paralelna s datom pravom crta se lenjirom i trouglom: jedna stranica trougla prisloni se uz datu pravu, druga uz lenjir, pa se trougao pomeri lenjirom do date tačke.",
+    "mastery": [
+      "kroz datu tačku nacrta pravu paralelnu s datom pravom",
+      "proveri lenjirom i trouglom da li su dve prave paralelne"
+    ],
+    "curriculum": [
+      {
+        "edition": "g5-2026",
+        "outcome": "g5-2026-010",
+        "match": "exact"
+      },
+      {
+        "edition": "g5-2026",
+        "outcome": "g5-2026-013",
+        "match": "partial"
+      },
+      {
+        "edition": "g5-2026",
+        "outcome": "g5-2026-031",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-normala-na-pravu",
+    "grade": 5,
+    "area": "geometry",
+    "unit": "Osnovni pojmovi geometrije",
+    "kind": "procedure",
+    "name": "Prava normalna na datu pravu",
+    "summary": "Prava normalna na datu pravu crta se lenjirom i trouglom kroz datu tačku: stranica trougla pod pravim uglom prisloni se uz datu pravu, pa se druga stranica prevuče kroz tačku.",
+    "mastery": [
+      "kroz datu tačku nacrta pravu normalnu na datu pravu",
+      "proveri da li su dve prave normalne"
+    ],
+    "curriculum": [
+      {
+        "edition": "g5-2026",
+        "outcome": "g5-2026-015",
+        "match": "exact"
+      },
+      {
+        "edition": "g5-2026",
+        "outcome": "g5-2026-013",
+        "match": "partial"
+      },
+      {
+        "edition": "g5-2026",
+        "outcome": "g5-2026-031",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-sabiranje-i-oduzimanje-duzi",
+    "grade": 5,
+    "area": "geometry",
+    "unit": "Osnovni pojmovi geometrije",
+    "kind": "procedure",
+    "name": "Sabiranje i oduzimanje duži",
+    "summary": "Duži se upoređuju šestarom ili merenjem, a nadovezuju šestarom: duž od $3\\text{ cm}$ i duž od $4\\text{ cm}$ daju duž od $7\\text{ cm}$. Oduzimanje je nadovezivanje u suprotnom smeru: $7\\text{ cm} - 4\\text{ cm} = 3\\text{ cm}$.",
+    "mastery": [
+      "šestarom nadoveže duži i nađe njihov zbir",
+      "računski izračuna zbir i razliku duži"
+    ],
+    "curriculum": [
+      {
+        "edition": "g5-2026",
+        "outcome": "g5-2026-011",
+        "match": "exact"
+      }
+    ]
+  },
+  {
+    "id": "mat-centralna-simetrija-i-translacija",
+    "grade": 5,
+    "area": "geometry",
+    "unit": "Osnovni pojmovi geometrije",
+    "kind": "procedure",
+    "name": "Centralna simetrija i translacija",
+    "summary": "Centralnom simetrijom svaka se tačka preslikava u tačku koja je s druge strane centra, na istom rastojanju od njega. Translacijom se figura pomera tako što svaka njena tačka prelazi isti put u istom smeru.",
+    "mastery": [
+      "preslika tačku, duž i figuru centralnom simetrijom",
+      "preslika figuru zadatom translacijom"
+    ],
+    "curriculum": [
+      {
+        "edition": "g5-2026",
+        "outcome": "g5-2026-012",
+        "match": "exact"
+      }
+    ]
+  },
+  {
+    "id": "mat-susedni-uporedni-unakrsni-uglovi",
+    "grade": 5,
+    "area": "geometry",
+    "unit": "Ugao",
+    "kind": "reasoning",
+    "name": "Susedni, uporedni i unakrsni uglovi",
+    "summary": "Transverzala seče dve prave i zaklapa susedne uglove (zbir $180^\\circ$) i uporedne odnosno unakrsne uglove; kad su prave paralelne, uporedni i unakrsni uglovi su jednaki.",
+    "mastery": [
+      "prepozna susedne, uporedne i unakrsne uglove na crtežu",
+      "koristi jednakost uporednih ili unakrsnih uglova da nađe nepoznatu meru ugla"
+    ],
+    "curriculum": [
+      {
+        "edition": "g5-2026",
+        "outcome": "g5-2026-014",
+        "match": "exact"
+      }
+    ]
+  },
+  {
+    "id": "mat-merenje-ugla-i-crtanje-ugla",
+    "grade": 5,
+    "area": "geometry",
+    "unit": "Ugao",
+    "kind": "procedure",
+    "name": "Merenje ugla i crtanje ugla zadate mere",
+    "summary": "Ugao se meri ugaonim merilom (transporterom): vrh ugla se poklopi sa sredinom merila, a jedan krak s nultom crticom. Ugao zadate mere crta se tako što se na kraku odredi tačka sa date oznake na merilu.",
+    "mastery": [
+      "izmeri dati ugao u stepenima",
+      "nacrta ugao zadate mere"
+    ],
+    "curriculum": [
+      {
+        "edition": "g5-2026",
+        "outcome": "g5-2026-016",
+        "match": "exact"
+      },
+      {
+        "edition": "g5-2026",
+        "outcome": "g5-2026-013",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-sabiranje-i-oduzimanje-uglova",
+    "grade": 5,
+    "area": "geometry",
+    "unit": "Ugao",
+    "kind": "procedure",
+    "name": "Sabiranje i oduzimanje uglova",
+    "summary": "Uglovi se upoređuju po meri i nadovezuju šestarom; zbir uglova računa se kao zbir mera ($35^\\circ + 40^\\circ = 75^\\circ$), a razlika kao razlika mera.",
+    "mastery": [
+      "šestarom nadovezu uglove i nađe njihov zbir",
+      "računski izračuna zbir i razliku uglova"
+    ],
+    "curriculum": [
+      {
+        "edition": "g5-2026",
+        "outcome": "g5-2026-017",
+        "match": "exact"
+      }
+    ]
+  },
+  {
+    "id": "mat-paralelogram-osobine",
+    "grade": 5,
+    "area": "geometry",
+    "unit": "Ugao",
+    "kind": "reasoning",
+    "name": "Osnovna svojstva paralelograma",
+    "summary": "Paralelogram je četvorougao kome su naspramne stranice jednake i naspramni uglovi jednaki; iz mere jedne stranice ili ugla zaključuje se mera naspramne.",
+    "mastery": [
+      "za dati paralelogram nađe naspramnu stranicu ili ugao",
+      "reši jednostavan zadatak pomoću svojstava paralelograma"
+    ],
+    "curriculum": [
+      {
+        "edition": "g5-2026",
+        "outcome": "g5-2026-018",
+        "match": "exact"
+      }
+    ]
+  },
+  {
+    "id": "mat-razlomak-oblika-a-preko-b",
+    "grade": 5,
+    "area": "numbers",
+    "unit": "Razlomci",
+    "kind": "concept",
+    "name": "Razlomak a/b i brojevna poluprava",
+    "summary": "Razlomak $\\frac{a}{b}$ govori da je celina podeljena na $b$ jednakih delova i uzeto $a$ takvih delova; na brojevnoj polupravoj svaki razlomak je jedna tačka ($\\frac{3}{4}$ je između $0$ i $1$).",
+    "mastery": [
+      "pročita i zapiše razlomak oblika $\\frac{a}{b}$ za date brojeve $a$ i $b$",
+      "prikaže dati razlomak tačkom na brojevnoj polupravoj"
+    ],
+    "curriculum": [
+      {
+        "edition": "g5-2026",
+        "outcome": "g5-2026-019",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-mesoviti-broj",
+    "grade": 5,
+    "area": "numbers",
+    "unit": "Razlomci",
+    "kind": "procedure",
+    "name": "Mešoviti broj",
+    "summary": "U mešovitom broju prvo se piše ceo deo, pa ostatak kao razlomak: $\\frac{7}{4}$ je $1\\frac{3}{4}$, jer je $7 = 1 \\cdot 4 + 3$.",
+    "mastery": [
+      "razlomak pretvori u mešoviti broj",
+      "mešoviti broj pretvori u razlomak"
+    ],
+    "curriculum": [
+      {
+        "edition": "g5-2026",
+        "outcome": "g5-2026-019",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-prosirivanje-i-skracivanje-razlomka",
+    "grade": 5,
+    "area": "numbers",
+    "unit": "Razlomci",
+    "kind": "procedure",
+    "name": "Proširivanje i skraćivanje razlomka",
+    "summary": "Razlomak se ne menja ako se brojilac i imenilac pomnože ili podele istim brojem: $\\frac{2}{3} = \\frac{4}{6} = \\frac{6}{9}$. Skraćivanje se radi deljenjem brojioca i imenioca zajedničkim deliocem.",
+    "mastery": [
+      "razlomak proširi na dati imenilac",
+      "razlomak skrati najvećim zajedničkim deliocem"
+    ],
+    "curriculum": [
+      {
+        "edition": "g5-2026",
+        "outcome": "g5-2026-019",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-uporedjivanje-razlomaka-razliciti-imenioci",
+    "grade": 5,
+    "area": "numbers",
+    "unit": "Razlomci",
+    "kind": "procedure",
+    "name": "Upoređivanje razlomaka s različitim imeniocima",
+    "summary": "Dva razlomka s različitim imeniocima uporede se tako što se prošire na zajednički imenilac, a onda se porede po brojiocu: $\\frac{2}{3} = \\frac{10}{15}$ je veće od $\\frac{3}{5} = \\frac{9}{15}$.",
+    "mastery": [
+      "uporedi dva razlomka proširivanjem na zajednički imenilac",
+      "poreda tri razlomka od najmanjeg do najvećeg"
+    ],
+    "curriculum": [
+      {
+        "edition": "g5-2026",
+        "outcome": "g5-2026-019",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-decimalni-zapis-razlomka",
+    "grade": 5,
+    "area": "numbers",
+    "unit": "Razlomci",
+    "kind": "procedure",
+    "name": "Decimalni zapis razlomka",
+    "summary": "Razlomak se zapisuje decimalno tako što se proširi na imenilac $10$, $100$ ili $1000$: $\\frac{3}{4} = \\frac{75}{100} = 0{,}75$. Decimalni broj čita se kao razlomak: $1{,}4 = \\frac{14}{10}$.",
+    "mastery": [
+      "razlomak zapiše decimalno",
+      "decimalni broj zapiše u obliku razlomka"
+    ],
+    "curriculum": [
+      {
+        "edition": "g5-2026",
+        "outcome": "g5-2026-019",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-mesna-vrednost-u-decimalnom-zapisu",
+    "grade": 5,
+    "area": "numbers",
+    "unit": "Razlomci",
+    "kind": "concept",
+    "name": "Mesna vrednost u decimalnom zapisu",
+    "summary": "Desno od decimalnog zareza mesta imaju vrednost desetina, stotina, hiljaditih delova: u broju $2{,}457$ cifra $4$ vredi $4$ desetine, a cifra $5$ vredi $5$ stotina.",
+    "mastery": [
+      "kaže koliku vrednost ima data cifra decimalnog broja",
+      "zapiše decimalni broj kao zbir mesnih vrednosti"
+    ],
+    "curriculum": [
+      {
+        "edition": "g5-2026",
+        "outcome": "g5-2026-020",
+        "match": "exact"
+      }
+    ]
+  },
+  {
+    "id": "mat-zaokruzivanje-i-greska",
+    "grade": 5,
+    "area": "numbers",
+    "unit": "Razlomci",
+    "kind": "procedure",
+    "name": "Zaokruživanje broja i greška zaokruživanja",
+    "summary": "Broj se zaokružuje na zadatu jedinicu ($3{,}456$ na stotine je $3{,}46$). Greška zaokruživanja je razlika tačnog i zaokruženog broja i nije veća od polovine jedinice na koju se zaokružuje.",
+    "mastery": [
+      "zaokruži broj na zadatu jedinicu",
+      "izračuna grešku zaokruživanja"
+    ],
+    "curriculum": [
+      {
+        "edition": "g5-2026",
+        "outcome": "g5-2026-021",
+        "match": "exact"
+      }
+    ]
+  },
+  {
+    "id": "mat-procenat-velicine",
+    "grade": 5,
+    "area": "numbers",
+    "unit": "Razlomci",
+    "kind": "procedure",
+    "name": "Procenat date veličine",
+    "summary": "Procenat je stoti deo celine ($1\\% = \\frac{1}{100}$). Procenat veličine nalazi se tako što se nađe $1\\%$ i pomnoži, ili tako što se veličina pomnoži razlomkom $\\frac{p}{100}$: $20\\%$ od $150$ je $30$.",
+    "mastery": [
+      "izračuna procenat date veličine",
+      "reši jednostavan zadatak s procentom"
+    ],
+    "curriculum": [
+      {
+        "edition": "g5-2026",
+        "outcome": "g5-2026-024",
+        "match": "exact"
+      }
+    ]
+  },
+  {
+    "id": "mat-razmera",
+    "grade": 5,
+    "area": "numbers",
+    "unit": "Razlomci",
+    "kind": "procedure",
+    "name": "Razmera",
+    "summary": "Razmera $3 : 2$ kaže da prva veličina ima $3$ dela, a druga $2$ ista takva dela; koristi se za podelu u datom odnosu i za razmeru na karti i crtežu ($1 : 100$).",
+    "mastery": [
+      "skrati datu razmeru",
+      "podeli veličinu u datoj razmeri"
+    ],
+    "curriculum": [
+      {
+        "edition": "g5-2026",
+        "outcome": "g5-2026-025",
+        "match": "exact"
+      }
+    ]
+  },
+  {
+    "id": "mat-aritmeticka-sredina",
+    "grade": 5,
+    "area": "numbers",
+    "unit": "Razlomci",
+    "kind": "procedure",
+    "name": "Aritmetička sredina",
+    "summary": "Aritmetička sredina datih brojeva njihov je zbir podeljen brojem sabiraka: za $4$, $5$ i $12$ to je $21 : 3 = 7$. Uvek je između najmanjeg i najvećeg od tih brojeva.",
+    "mastery": [
+      "izračuna aritmetičku sredinu datih brojeva",
+      "u zadatku nađe srednju vrednost skupa podataka"
+    ],
+    "curriculum": [
+      {
+        "edition": "g5-2026",
+        "outcome": "g5-2026-026",
+        "match": "exact"
+      }
+    ]
+  },
+  {
+    "id": "mat-tabela-i-kruzni-dijagram",
+    "grade": 5,
+    "area": "data",
+    "unit": "Razlomci",
+    "kind": "procedure",
+    "name": "Tabela i kružni dijagram",
+    "summary": "Prikupljeni podaci srede se u tabelu, a udeli celine prikažu kružnim dijagramom: ceo krug je $100\\%$, pa svaki isečak zauzima deo kruga srazmeran svom udelu.",
+    "mastery": [
+      "prikupljene podatke prikaže tabelom",
+      "nacrta i pročita kružni dijagram"
+    ],
+    "curriculum": [
+      {
+        "edition": "g5-2026",
+        "outcome": "g5-2026-027",
+        "match": "exact"
+      }
+    ]
+  },
+  {
+    "id": "mat-osnosimetricna-figura-i-osa",
+    "grade": 5,
+    "area": "geometry",
+    "unit": "Osna simetrija",
+    "kind": "concept",
+    "name": "Osnosimetrična figura i njena osa",
+    "summary": "Figura je osnosimetrična ako se preklapanjem preko prave poklopi sama sa sobom; ta prava je osa simetrije i figura može imati jednu ili više osa (kvadrat ima $4$).",
+    "mastery": [
+      "prepozna da li je data figura osnosimetrična",
+      "nacrta ose simetrije date figure"
+    ],
+    "curriculum": [
+      {
+        "edition": "g5-2026",
+        "outcome": "g5-2026-028",
+        "match": "exact"
+      }
+    ]
+  },
+  {
+    "id": "mat-osna-simetrija",
+    "grade": 5,
+    "area": "geometry",
+    "unit": "Osna simetrija",
+    "kind": "procedure",
+    "name": "Osna simetrija tačke, duži i figure",
+    "summary": "Osna simetrija preslikava tačku u tačku s druge strane ose, na istom rastojanju, tako da je osa simetrala duži koja spaja tačku i njenu sliku; duž i figura preslikavaju se preko svojih tačaka.",
+    "mastery": [
+      "nacrta sliku tačke u osnoj simetriji",
+      "nacrta sliku duži i jednostavnije figure u osnoj simetriji"
+    ],
+    "curriculum": [
+      {
+        "edition": "g5-2026",
+        "outcome": "g5-2026-029",
+        "match": "exact"
+      }
+    ]
+  },
+  {
+    "id": "mat-simetrala-duzi-i-simetrala-ugla",
+    "grade": 5,
+    "area": "geometry",
+    "unit": "Osna simetrija",
+    "kind": "procedure",
+    "name": "Simetrala duži i simetrala ugla",
+    "summary": "Simetrala duži je prava koja je normalna na duž u njenoj sredini; svaka njena tačka jednako je udaljena od krajeva duži. Simetrala ugla polovi ugao, a njene su tačke jednako udaljene od krakova.",
+    "mastery": [
+      "konstruiše simetralu duži lenjirom i šestarom",
+      "konstruiše simetralu ugla i primeni njeno svojstvo"
+    ],
+    "curriculum": [
+      {
+        "edition": "g5-2026",
+        "outcome": "g5-2026-030",
+        "match": "exact"
+      },
+      {
+        "edition": "g5-2026",
+        "outcome": "g5-2026-031",
+        "match": "partial"
+      }
+    ]
+  }
+]

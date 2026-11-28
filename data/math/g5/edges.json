@@ -1,0 +1,278 @@
+[
+  {
+    "topic": "mat-deljivost-po-poslednjim-ciframa",
+    "requires": "mat-parni-neparni",
+    "strength": "soft",
+    "reason": "Pravilo deljivosti sa $2$ glasi: poslednja cifra je parna, pa pojam parnog broja pomaže, ali zadaci ga traže samo na osnovnom nivou."
+  },
+  {
+    "topic": "mat-deljivost-po-poslednjim-ciframa",
+    "requires": "mat-mesna-vrednost-cifre",
+    "strength": "soft",
+    "reason": "Za pravila sa $4$ i $25$ gledaju se poslednje dve cifre kao desetice i jedinice."
+  },
+  {
+    "topic": "mat-deljivost-po-zbiru-cifara",
+    "requires": "mat-tablicno-deljenje",
+    "strength": "soft",
+    "reason": "Zbir cifara proverava se deljenjem iz tablice, ali zadaci traže samo višekratnike brojeva $3$ i $9$, a ne rešavanje tekstualnog zadatka deljenjem."
+  },
+  {
+    "topic": "mat-prosti-i-slozeni-brojevi",
+    "requires": "mat-tablicno-mnozenje",
+    "strength": "soft",
+    "reason": "Prost broj se prepoznaje po proizvodima iz tablice množenja, ali zadaci ne traže prevođenje teksta u množenje."
+  },
+  {
+    "topic": "mat-rastavljanje-na-proste-cinioce",
+    "requires": "mat-prosti-i-slozeni-brojevi",
+    "strength": "soft",
+    "reason": "Rastavljanje traje dok svi činioci ne budu prosti, pa pomaže razlikovanje prostih od složenih brojeva, ali zadaci traže samo jednocifrene proste brojeve."
+  },
+  {
+    "topic": "mat-nzss-i-nzd",
+    "requires": "mat-rastavljanje-na-proste-cinioce",
+    "strength": "soft",
+    "reason": "Najveći zajednički delilac i najmanji zajednički sadržalac nalaze se rastavljanjem na proste činioce, ali se u zadacima mogu naći i nabrajanjem delilaca, odnosno višekratnika."
+  },
+  {
+    "topic": "mat-reci-i-ili-ne-svaki",
+    "requires": "mat-skupovi-unija-presek-razlika",
+    "strength": "soft",
+    "reason": "„I“ znači da element pripada obema skupovima (presek), a „ili“ bar jednom od njih (unija)."
+  },
+  {
+    "topic": "mat-skupovi-unija-presek-razlika",
+    "requires": "mat-grupisanje",
+    "strength": "soft",
+    "reason": "Skup je grupa elemenata, pa pomaže iskustvo grupisanja predmeta po osobini."
+  },
+  {
+    "topic": "mat-linearna-jednacina-i-nejednacina",
+    "requires": "mat-jednacine-i-nejednacine-u-n0",
+    "strength": "soft",
+    "reason": "Linearna jednačina i nejednačina rešavaju se istim postupkom kao u 4. razredu, ali se prvi standardni zadatak rešava i običnim računom, bez jednačine."
+  },
+  {
+    "topic": "mat-linearna-jednacina-i-nejednacina",
+    "requires": "mat-izrazi-sa-promenljivom",
+    "strength": "soft",
+    "reason": "Strane linearne jednačine jesu izrazi s promenljivom, ali zadaci traže od njih samo računanje vrednosti, koje je osnovni nivo te teme."
+  },
+  {
+    "topic": "mat-zadaci-jednacinom-ili-nejednacinom",
+    "requires": "mat-linearna-jednacina-i-nejednacina",
+    "strength": "soft",
+    "reason": "Zadatak rešen jednačinom traži da učenik ume da je reši, ali se oba standardna zadatka daju rešiti i običnim računom."
+  },
+  {
+    "topic": "mat-zadaci-jednacinom-ili-nejednacinom",
+    "requires": "mat-zadaci-izraz-jednacina-nejednacina",
+    "strength": "soft",
+    "reason": "Prevođenje teksta u izraz, jednačinu ili nejednačinu vežbano je u 4. razredu."
+  },
+  {
+    "topic": "mat-odnosi-medju-objektima",
+    "requires": "mat-paralelne-i-normalne-prave",
+    "strength": "soft",
+    "reason": "Znakovima se zapisuje upravo to da li su prave paralelne ili normalne, ali zadaci koriste samo osnovne pojmove paralelnosti i normalnosti."
+  },
+  {
+    "topic": "mat-krug-tangenta-i-tetiva",
+    "requires": "mat-krug-i-kruznica",
+    "strength": "soft",
+    "reason": "Tangenta i tetiva definišu se preko kružnice i kruga iz 3. razreda, ali zadaci koriste samo osnovni pojam da su tačke kružnice jednako udaljene od centra."
+  },
+  {
+    "topic": "mat-paralelna-prava-konstrukcija",
+    "requires": "mat-paralelne-i-normalne-prave",
+    "strength": "soft",
+    "reason": "Da bi nacrtao paralelnu pravu, učenik mora da zna koje su prave paralelne, ali zadaci koriste samo taj osnovni pojam."
+  },
+  {
+    "topic": "mat-normala-na-pravu",
+    "requires": "mat-odnosi-medju-objektima",
+    "strength": "soft",
+    "reason": "Normala se crta kroz datu tačku, a odnos tačke i prave zapisuje se znakovima."
+  },
+  {
+    "topic": "mat-sabiranje-i-oduzimanje-duzi",
+    "requires": "mat-merenje-duzine",
+    "strength": "hard",
+    "reason": "Zbir i razlika duži proveravaju se merenjem lenjirom."
+  },
+  {
+    "topic": "mat-sabiranje-i-oduzimanje-duzi",
+    "requires": "mat-konstrukcija-trougla",
+    "strength": "soft",
+    "reason": "Prenošenje duži šestarom vežbano je pri konstrukciji trougla."
+  },
+  {
+    "topic": "mat-centralna-simetrija-i-translacija",
+    "requires": "mat-crtanje-figura-na-mrezi",
+    "strength": "soft",
+    "reason": "Preslikavanje figure prvo se vežba na mreži."
+  },
+  {
+    "topic": "mat-susedni-uporedni-unakrsni-uglovi",
+    "requires": "mat-paralelne-i-normalne-prave",
+    "strength": "soft",
+    "reason": "Jednakost uporednih i unakrsnih uglova važi samo kad su prave paralelne, pa pojam paralelnih prava pomaže, ali zadaci traže samo osnovni pojam paralelnosti."
+  },
+  {
+    "topic": "mat-merenje-ugla-i-crtanje-ugla",
+    "requires": "mat-ugao-i-vrste-uglova",
+    "strength": "hard",
+    "reason": "Meri se i crta ugao koji učenik ume da prepozna, s vrhom i krakovima."
+  },
+  {
+    "topic": "mat-sabiranje-i-oduzimanje-uglova",
+    "requires": "mat-merenje-ugla-i-crtanje-ugla",
+    "strength": "soft",
+    "reason": "Zbir i razlika uglova crta se merenjem i crtanjem ugla zadate mere, ali zadaci traže samo merenje ugla sa slike i obično računanje."
+  },
+  {
+    "topic": "mat-sabiranje-i-oduzimanje-uglova",
+    "requires": "mat-sabiranje-i-oduzimanje-duzi",
+    "strength": "soft",
+    "reason": "Ugao se prenosi šestarom istim postupkom kojim se nadovezuju duži."
+  },
+  {
+    "topic": "mat-paralelogram-osobine",
+    "requires": "mat-susedni-uporedni-unakrsni-uglovi",
+    "strength": "soft",
+    "reason": "Jednakost naspramnih uglova paralelograma objašnjava se jednakošću unakrsnih uglova koje dijagonal zaklapa s paralelnim stranicama, ali standardni zadaci računaju samo stranice i obim."
+  },
+  {
+    "topic": "mat-paralelogram-osobine",
+    "requires": "mat-elementi-figura",
+    "strength": "soft",
+    "reason": "Stranice, uglovi i vrhovi paralelograma imenuju se kao elementi figure, ali zadaci traže samo prepoznavanje naspramnih stranica, a ne brojanje elemenata."
+  },
+  {
+    "topic": "mat-razlomak-oblika-a-preko-b",
+    "requires": "mat-razlomci-oblika-m-preko-n",
+    "strength": "soft",
+    "reason": "Razlomak $\\frac{a}{b}$ proširuje razlomke iz trećeg razreda i na brojilac veći od imenioca, ali se u zadacima deo celine samo zapisuje razlomkom iz teksta ili očitava s poluprave, bez računanja s komadima."
+  },
+  {
+    "topic": "mat-mesoviti-broj",
+    "requires": "mat-razlomak-oblika-a-preko-b",
+    "strength": "soft",
+    "reason": "Mešoviti broj zapisuje razlomak čiji je brojilac veći od imenioca, ali se zadaci čitaju direktno s poluprave ili iz teksta, bez razlomka s velikim brojiocem."
+  },
+  {
+    "topic": "mat-mesoviti-broj",
+    "requires": "mat-deljenje-sa-ostatkom",
+    "strength": "soft",
+    "reason": "Ceo deo i ostatak deljenja brojioca imeniocem daju mešoviti broj, ali zadaci traže samo količnik i ostatak pri deljenju malih brojeva ($27 : 8$ i $12 : 5$), a ne broj potpunih grupa niti proveru deljenja."
+  },
+  {
+    "topic": "mat-prosirivanje-i-skracivanje-razlomka",
+    "requires": "mat-jednakost-razlomaka",
+    "strength": "soft",
+    "reason": "Proširivanje i skraćivanje daju razlomke koji su jednaki, ali zadaci koriste samo osnovno prepoznavanje jednakosti razlomaka."
+  },
+  {
+    "topic": "mat-uporedjivanje-razlomaka-razliciti-imenioci",
+    "requires": "mat-prosirivanje-i-skracivanje-razlomka",
+    "strength": "soft",
+    "reason": "Zajednički imenilac nalazi se proširivanjem oba razlomka, ali za to dostače osnovne veštine proširivanja i skraćivanja."
+  },
+  {
+    "topic": "mat-uporedjivanje-razlomaka-razliciti-imenioci",
+    "requires": "mat-uporedjivanje-razlomaka-po-brojiocu",
+    "strength": "soft",
+    "reason": "Poređenje razlomaka s jednakim brojiocima priprema učenika za poređenje posle proširivanja, ali se u zadacima porede samo razlomci s istim imeniocem."
+  },
+  {
+    "topic": "mat-decimalni-zapis-razlomka",
+    "requires": "mat-prosirivanje-i-skracivanje-razlomka",
+    "strength": "soft",
+    "reason": "Decimalni zapis traži proširivanje razlomka na imenilac $10$, $100$ ili $1000$, ali zadaci koriste samo osnovno proširivanje gotovih razlomaka."
+  },
+  {
+    "topic": "mat-decimalni-zapis-razlomka",
+    "requires": "mat-decimalni-zapis-dve-decimale",
+    "strength": "soft",
+    "reason": "Decimalni zapis s dve decimale pomaže pri zapisu razlomka, ali se zadaci rešavaju i bez čitanja lenjira i poređenja duži u različitim zapisima."
+  },
+  {
+    "topic": "mat-mesna-vrednost-u-decimalnom-zapisu",
+    "requires": "mat-decimalni-zapis-dve-decimale",
+    "strength": "soft",
+    "reason": "Mesta desno od zareza dodaju se na zapis s dve decimale, ali zadaci koriste samo osnovno zapisivanje dužine s dve decimale."
+  },
+  {
+    "topic": "mat-mesna-vrednost-u-decimalnom-zapisu",
+    "requires": "mat-mesna-vrednost-cifre",
+    "strength": "soft",
+    "reason": "Vrednost cifre u decimalnom zapisu jeste mesna vrednost cifre, ali prvi standardni zadatak traži samo osnovno značenje mesta cifre i poređenje brojeva koji se razlikuju u celom delu, a ne u bliskim ciframa."
+  },
+  {
+    "topic": "mat-zaokruzivanje-i-greska",
+    "requires": "mat-mesna-vrednost-u-decimalnom-zapisu",
+    "strength": "soft",
+    "reason": "Na koju se jedinicu broj zaokružuje određuje se po mesnoj vrednosti cifre, ali zadaci traže samo prepoznavanje mesta desetine i stotine."
+  },
+  {
+    "topic": "mat-zaokruzivanje-i-greska",
+    "requires": "mat-visestruke-dekadne-jedinice",
+    "strength": "soft",
+    "reason": "Zaokruživanje na desetinu ili stotinu nastavlja zaokruživanje iz 4. razreda, ali zadaci koriste samo osnovno pravilo najbliže jedinice."
+  },
+  {
+    "topic": "mat-procenat-velicine",
+    "requires": "mat-decimalni-zapis-razlomka",
+    "strength": "soft",
+    "reason": "Pretvaranje razlomka u decimalni broj pomaže jer je $\\frac{3}{5}$ sata $0{,}6$ sata, a $1\\frac{1}{2}$ kilograma $1{,}5$ kilograma, ali se oba standardna zadatka rešavaju i preko samih razlomaka, bez decimala."
+  },
+  {
+    "topic": "mat-razmera",
+    "requires": "mat-tablicno-deljenje",
+    "strength": "hard",
+    "reason": "Razmera se skraćuje deljenjem oba člana istim brojem."
+  },
+  {
+    "topic": "mat-aritmeticka-sredina",
+    "requires": "mat-pismeno-deljenje",
+    "strength": "hard",
+    "reason": "Sredina je količnik zbira i broju brojeva, a zbir nije uvek u tablici."
+  },
+  {
+    "topic": "mat-tabela-i-kruzni-dijagram",
+    "requires": "mat-prikaz-podataka",
+    "strength": "soft",
+    "reason": "Čitanje podataka iz tabele i stubičastog dijagrama, naučeno u drugom razredu, pomaže u oba standardna zadatka, ali se procenat i broj stepeni isečka računaju onim što ova tema uči."
+  },
+  {
+    "topic": "mat-tabela-i-kruzni-dijagram",
+    "requires": "mat-procenat-velicine",
+    "strength": "soft",
+    "reason": "Udeli u kružnom dijagramu najčešće su izraženi procentima."
+  },
+  {
+    "topic": "mat-osnosimetricna-figura-i-osa",
+    "requires": "mat-dopunjavanje-simetricne-figure",
+    "strength": "soft",
+    "reason": "Osu simetrije treba naći, a ne samo dopuniti figuru na mreži, ali jedan standardni zadatak traži samo odraz polja preko date ose."
+  },
+  {
+    "topic": "mat-osna-simetrija",
+    "requires": "mat-osnosimetricna-figura-i-osa",
+    "strength": "soft",
+    "reason": "Preslikavanje u osnoj simetriji crta upravo ono što čini figuru osnosimetričnom, ali zadaci traže samo osnovni pojam osne simetrije."
+  },
+  {
+    "topic": "mat-simetrala-duzi-i-simetrala-ugla",
+    "requires": "mat-osna-simetrija",
+    "strength": "soft",
+    "reason": "Simetrala duži je osa simetrije te duži, pa se njena svojstva objašnjavaju osnom simetrijom, ali zadaci koriste samo osnovno svojstvo slike tačke."
+  },
+  {
+    "topic": "mat-simetrala-duzi-i-simetrala-ugla",
+    "requires": "mat-normala-na-pravu",
+    "strength": "soft",
+    "reason": "Simetrala duži jeste prava normalna na duž u njenoj sredini, ali zadaci koriste samo definiciju simetrale, a ne proveru normalnosti trouglom."
+  }
+]

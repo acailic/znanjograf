@@ -1,0 +1,2229 @@
+[
+  {
+    "id": "mat-deljivost-po-poslednjim-ciframa-q1",
+    "topic": "mat-deljivost-po-poslednjim-ciframa",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Koji je najveći od brojeva $3485$, $7060$, $2914$ i $5527$ koji je deljiv sa $5$? Upiši taj broj.",
+    "answer": "7060",
+    "check": "(max 3485 7060)",
+    "explanation": "Broj je deljiv sa $5$ ako mu je poslednja cifra $0$ ili $5$. Poslednje cifre su $5$, $0$, $4$ i $7$, pa su $3485$ i $7060$ deljivi sa $5$. Veći od ta dva je $7060$."
+  },
+  {
+    "id": "mat-deljivost-po-poslednjim-ciframa-q2",
+    "topic": "mat-deljivost-po-poslednjim-ciframa",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Koji od ovih brojeva je deljiv sa $4$?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "$7134$"
+      },
+      {
+        "id": "b",
+        "text": "$7130$"
+      },
+      {
+        "id": "c",
+        "text": "$7138$"
+      },
+      {
+        "id": "d",
+        "text": "$7136$"
+      }
+    ],
+    "answer": "d",
+    "check": "7136",
+    "explanation": "Kod deljivosti sa $4$ gledaju se poslednje dve cifre. U broju $7136$ one čine broj $36$, a $36 : 4 = 9$. U ostalim brojevima poslednje dve cifre čine $34$, $30$ i $38$, a ti se brojevi ne dele sa $4$."
+  },
+  {
+    "id": "mat-deljivost-po-poslednjim-ciframa-q3",
+    "topic": "mat-deljivost-po-poslednjim-ciframa",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Na školskom vašaru srećka čiji je broj paran i deljiv sa $25$ donosi slatkiš. Mila ima srećke s brojevima $3450$, $4625$, $5075$ i $6800$. Koliko slatkiša dobija? Upiši broj.",
+    "answer": "2",
+    "check": "(+ (- 1 (min 1 (mod 3450 50))) (- 1 (min 1 (mod 4625 50))) (- 1 (min 1 (mod 5075 50))) (- 1 (min 1 (mod 6800 50))))",
+    "explanation": "Broj je deljiv sa $25$ ako su mu poslednje dve cifre $00$, $25$, $50$ ili $75$, a paran je ako mu je poslednja cifra parna. Uslov ispunjavaju $3450$ i $6800$. Mila dobija $2$ slatkiša."
+  },
+  {
+    "id": "mat-deljivost-po-poslednjim-ciframa-q4",
+    "topic": "mat-deljivost-po-poslednjim-ciframa",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Koji je najmanji broj veći od $3507$ koji je paran i deljiv sa $25$? Upiši taj broj.",
+    "answer": "3550",
+    "check": "(* 25 142)",
+    "explanation": "Brojevi deljivi sa $25$ imaju na kraju $00$, $25$, $50$ ili $75$. Prvi takav broj veći od $3507$ je $3525$, ali je on neparan. Sledeći je $3550$, a on je paran."
+  },
+  {
+    "id": "mat-deljivost-po-zbiru-cifara-q1",
+    "topic": "mat-deljivost-po-zbiru-cifara",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Koliko od brojeva $2358$, $4706$, $6312$ i $8942$ je deljivo sa $3$? Upiši taj broj.",
+    "answer": "2",
+    "check": "(+ (- 1 (min 1 (mod 2358 3))) (- 1 (min 1 (mod 4706 3))) (- 1 (min 1 (mod 6312 3))) (- 1 (min 1 (mod 8942 3))))",
+    "explanation": "Broj je deljiv sa $3$ ako je zbir njegovih cifara deljiv sa $3$. Zbirovi cifara su $18$, $17$, $12$ i $23$. Deljivi sa $3$ su $18$ i $12$, pa su $2358$ i $6312$ deljivi sa $3$."
+  },
+  {
+    "id": "mat-deljivost-po-zbiru-cifara-q2",
+    "topic": "mat-deljivost-po-zbiru-cifara",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Koji od ovih brojeva je deljiv sa $9$?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "$2316$"
+      },
+      {
+        "id": "b",
+        "text": "$2412$"
+      },
+      {
+        "id": "c",
+        "text": "$1455$"
+      },
+      {
+        "id": "d",
+        "text": "$2419$"
+      }
+    ],
+    "answer": "b",
+    "check": "2412",
+    "explanation": "Broj je deljiv sa $9$ ako je zbir cifara deljiv sa $9$. Zbir cifara broja $2412$ je $2 + 4 + 1 + 2 = 9$, pa je $2412$ deljiv sa $9$. Zbirovi $12$, $15$ i $16$ nisu deljivi sa $9$."
+  },
+  {
+    "id": "mat-deljivost-po-zbiru-cifara-q3",
+    "topic": "mat-deljivost-po-zbiru-cifara",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Na jednu stranicu albuma staje $9$ sličica. Mila ima $425$ sličica, Pera $450$, Ana $449$, a Nikola $495$. Koliko od njih može da popuni svaku stranicu potpuno, a da nijedna sličica ne ostane? Upiši broj.",
+    "answer": "2",
+    "check": "(+ (- 1 (min 1 (mod 425 9))) (- 1 (min 1 (mod 450 9))) (- 1 (min 1 (mod 449 9))) (- 1 (min 1 (mod 495 9))))",
+    "explanation": "Broj je deljiv sa $9$ ako je zbir cifara deljiv sa $9$. Zbirovi cifara su $11$, $9$, $17$ i $18$, pa su samo $450$ i $495$ deljivi sa $9$. Stranice mogu da popune Pera i Nikola, dakle $2$ učenika."
+  },
+  {
+    "id": "mat-deljivost-po-zbiru-cifara-q4",
+    "topic": "mat-deljivost-po-zbiru-cifara",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Pera je na papiru napisao cifre $5$, $2$ i $7$. Hoće da dopiše još jednu cifru na kraju, tako da novi četvorocifren broj bude deljiv sa $9$. Koju cifru treba da dopiše? Upiši tu cifru.",
+    "answer": "4",
+    "check": "(- 18 (+ 5 2 7))",
+    "explanation": "Zbir cifara $5$, $2$ i $7$ je $14$. Da bi zbir svih četiri cifara bio deljiv sa $9$, on mora biti $18$, jer je $18 = 9 \\cdot 2$. Pera treba da dopiše cifru $18 - 14 = 4$."
+  },
+  {
+    "id": "mat-prosti-i-slozeni-brojevi-q1",
+    "topic": "mat-prosti-i-slozeni-brojevi",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Tačno jedan od brojeva $11$, $13$, $15$ i $19$ je složen. Koji? Upiši taj broj.",
+    "answer": "15",
+    "check": "(* 3 5)",
+    "explanation": "Prost broj ima tačno dva delioca, a složen ih ima više. Brojevi $11$, $13$ i $19$ imaju samo dva delioca, a $15 = 3 \\cdot 5$, pa ima delioce $1$, $3$, $5$ i $15$. Složen je broj $15$."
+  },
+  {
+    "id": "mat-prosti-i-slozeni-brojevi-q2",
+    "topic": "mat-prosti-i-slozeni-brojevi",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Koji od ovih brojeva je prost?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "$21$"
+      },
+      {
+        "id": "b",
+        "text": "$25$"
+      },
+      {
+        "id": "c",
+        "text": "$27$"
+      },
+      {
+        "id": "d",
+        "text": "$29$"
+      }
+    ],
+    "answer": "d",
+    "check": "29",
+    "explanation": "Prost broj ima tačno dva delioca. Brojevi $21 = 3 \\cdot 7$, $25 = 5 \\cdot 5$ i $27 = 3 \\cdot 9$ imaju još delilaca osim $1$ i samih sebe, pa su složeni. Broj $29$ je deljiv samo sa $1$ i sa $29$, pa je prost."
+  },
+  {
+    "id": "mat-prosti-i-slozeni-brojevi-q3",
+    "topic": "mat-prosti-i-slozeni-brojevi",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "U društvenoj igri polja nose sve brojeve od $71$ do $100$, uključujući $71$ i $100$. Ko stane na polje sa prostim brojem, dobija dodatni potez. Eratostenovim sitom proveri sve te brojeve. Koliko polja donosi dodatni potez? Upiši broj.",
+    "answer": "6",
+    "check": "(+ 1 1 1 1 1 1)",
+    "explanation": "Precrtaj sve brojeve deljive sa $2$, $3$, $5$ i $7$. Pazi na $77 = 7 \\cdot 11$ i $91 = 7 \\cdot 13$: i oni su složeni. Ostaju $71$, $73$, $79$, $83$, $89$ i $97$, pa dodatni potez donosi $6$ polja."
+  },
+  {
+    "id": "mat-prosti-i-slozeni-brojevi-q4",
+    "topic": "mat-prosti-i-slozeni-brojevi",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Pera je zamislio dva prosta broja. Njihov proizvod je $91$. Koliki je zbir tih brojeva? Upiši broj.",
+    "answer": "20",
+    "check": "(+ 7 13)",
+    "explanation": "Tražimo dva prosta broja čiji je proizvod $91$. Broj $91$ nije deljiv ni sa $2$, ni sa $3$, ni sa $5$, a $91 = 7 \\cdot 13$. Brojevi $7$ i $13$ su prosti, pa je njihov zbir $7 + 13 = 20$."
+  },
+  {
+    "id": "mat-rastavljanje-na-proste-cinioce-q1",
+    "topic": "mat-rastavljanje-na-proste-cinioce",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Rastavi broj $24$ na proste činioce i saberi sve činioce iz tog zapisa. Upiši zbir.",
+    "answer": "9",
+    "check": "(+ 2 2 2 3)",
+    "explanation": "$24 = 2 \\cdot 12 = 2 \\cdot 2 \\cdot 6 = 2 \\cdot 2 \\cdot 2 \\cdot 3$. Zbir prostih činilaca je $2 + 2 + 2 + 3 = 9$."
+  },
+  {
+    "id": "mat-rastavljanje-na-proste-cinioce-q2",
+    "topic": "mat-rastavljanje-na-proste-cinioce",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Koji je tačan zapis broja $36$ u obliku proizvoda prostih činilaca?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "$4 \\cdot 9$"
+      },
+      {
+        "id": "b",
+        "text": "$2 \\cdot 3 \\cdot 6$"
+      },
+      {
+        "id": "c",
+        "text": "$2 \\cdot 2 \\cdot 3 \\cdot 3$"
+      },
+      {
+        "id": "d",
+        "text": "$1 \\cdot 2 \\cdot 2 \\cdot 3 \\cdot 3$"
+      }
+    ],
+    "answer": "c",
+    "check": "2 \\cdot 2 \\cdot 3 \\cdot 3",
+    "explanation": "Svi činioci u zapisu moraju biti prosti brojevi. U zapisima $4 \\cdot 9$, $2 \\cdot 3 \\cdot 6$ i $1 \\cdot 2 \\cdot 2 \\cdot 3 \\cdot 3$ pojavljuju se $4$, $9$, $6$ i $1$, koji nisu prosti. Tačan je zapis $36 = 2 \\cdot 2 \\cdot 3 \\cdot 3$."
+  },
+  {
+    "id": "mat-rastavljanje-na-proste-cinioce-q3",
+    "topic": "mat-rastavljanje-na-proste-cinioce",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "U igrici je Mila osvojila $63$ zvezdice. Rastavi $63$ na proste činioce. Koji je njegov najveći prost činilac? Upiši broj.",
+    "answer": "7",
+    "check": "(max 3 3 7)",
+    "explanation": "$63 = 3 \\cdot 21 = 3 \\cdot 3 \\cdot 7$. Prosti činioci su $3$, $3$ i $7$, a najveći je $7$."
+  },
+  {
+    "id": "mat-rastavljanje-na-proste-cinioce-q4",
+    "topic": "mat-rastavljanje-na-proste-cinioce",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Mila je prošla $5$ nivoa igre i za svaki nivo dobila $12$ zvezdica. Rastavi ukupan broj zvezdica na proste činioce i zapiši ga kao proizvod u kome se svaki činilac piše posebno. Koliko je činilaca u tom proizvodu? Upiši broj.",
+    "answer": "4",
+    "check": "(+ 2 1 1)",
+    "explanation": "Ukupno je $5 \\cdot 12 = 60$ zvezdica. Rastavi: $60 = 2 \\cdot 30 = 2 \\cdot 2 \\cdot 15 = 2 \\cdot 2 \\cdot 3 \\cdot 5$. U zapisu $60 = 2 \\cdot 2 \\cdot 3 \\cdot 5$ nalaze se $4$ činioca."
+  },
+  {
+    "id": "mat-nzss-i-nzd-q1",
+    "topic": "mat-nzss-i-nzd",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Nađi najveći zajednički delilac brojeva $28$ i $42$. Upiši broj.",
+    "answer": "14",
+    "check": "(gcd 28 42)",
+    "explanation": "$28 = 2 \\cdot 2 \\cdot 7$ i $42 = 2 \\cdot 3 \\cdot 7$. Zajednički prosti činioci su $2$ i $7$, pa je najveći zajednički delilac $2 \\cdot 7 = 14$."
+  },
+  {
+    "id": "mat-nzss-i-nzd-q2",
+    "topic": "mat-nzss-i-nzd",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Nađi najmanji zajednički sadržalac brojeva $18$ i $30$. Upiši broj.",
+    "answer": "90",
+    "check": "(lcm 18 30)",
+    "explanation": "$18 = 2 \\cdot 3 \\cdot 3$ i $30 = 2 \\cdot 3 \\cdot 5$. Najmanji zajednički sadržalac ima sve proste činioce oba broja: $2 \\cdot 3 \\cdot 3 \\cdot 5 = 90$."
+  },
+  {
+    "id": "mat-nzss-i-nzd-q3",
+    "topic": "mat-nzss-i-nzd",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Za školski izlet majke su spakvale $80$ jabuka i $96$ kiflica. Prave se potpuno jednaki paketići: u svakom je isti broj jabuka i isti broj kiflica, a ništa ne ostaje. Koliko najviše paketića može da se napravi? Upiši broj.",
+    "answer": "16",
+    "check": "(gcd 80 96)",
+    "explanation": "Rastavi oba broja na proste činioce: $80 = 2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 5$ i $96 = 2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 3$. Zajednički prosti činioci su $2 \\cdot 2 \\cdot 2 \\cdot 2$, pa je najveći zajednički delilac $16$. U svakom paketiću je $5$ jabuka i $6$ kiflica."
+  },
+  {
+    "id": "mat-nzss-i-nzd-q4",
+    "topic": "mat-nzss-i-nzd",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Na kružnoj stazi stariji brat obiđe jedan krug za $84$ sekunde, a mlađi za $90$ sekundi. Krenuli su u isto vreme sa starta. Posle koliko krugova stariji brat prvi put stigne na start u istom trenutku kad i mlađi? Upiši broj krugova.",
+    "answer": "15",
+    "check": "(/ (lcm 84 90) 84)",
+    "explanation": "$84 = 2 \\cdot 2 \\cdot 3 \\cdot 7$ i $90 = 2 \\cdot 3 \\cdot 3 \\cdot 5$. Najmanji zajednički sadržalac je $2 \\cdot 2 \\cdot 3 \\cdot 3 \\cdot 5 \\cdot 7 = 1260$, pa se braća sastaju na startu posle $1260$ sekundi. Stariji brat do tada obiđe $1260 : 84 = 15$ krugova."
+  },
+  {
+    "id": "mat-skupovi-unija-presek-razlika-q1",
+    "topic": "mat-skupovi-unija-presek-razlika",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Dati su skupovi $A = \\{2, 4, 6, 8\\}$ i $B = \\{4, 8, 12\\}$. Koji skup je unija $A \\cup B$?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "$\\{2, 6\\}$"
+      },
+      {
+        "id": "b",
+        "text": "$\\{2, 4, 6, 8, 12\\}$"
+      },
+      {
+        "id": "c",
+        "text": "$\\{4, 8\\}$"
+      },
+      {
+        "id": "d",
+        "text": "$\\{12\\}$"
+      }
+    ],
+    "answer": "b",
+    "check": "\\{2, 4, 6, 8, 12\\}",
+    "explanation": "Unija $A \\cup B$ ima sve elemente skupa $A$ i skupa $B$, a zajednički elementi se navode samo jednom. To su $2$, $4$, $6$, $8$ i $12$, pa je $A \\cup B = \\{2, 4, 6, 8, 12\\}$."
+  },
+  {
+    "id": "mat-skupovi-unija-presek-razlika-q2",
+    "topic": "mat-skupovi-unija-presek-razlika",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Dati su skupovi $A = \\{1, 3, 5, 7, 9\\}$ i $B = \\{2, 3, 4, 5\\}$. Koji skup je presek $A \\cap B$?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "$\\{1, 7, 9\\}$"
+      },
+      {
+        "id": "b",
+        "text": "$\\{2, 4\\}$"
+      },
+      {
+        "id": "c",
+        "text": "$\\{1, 2, 3, 4, 5, 7, 9\\}$"
+      },
+      {
+        "id": "d",
+        "text": "$\\{3, 5\\}$"
+      }
+    ],
+    "answer": "d",
+    "check": "\\{3, 5\\}",
+    "explanation": "Presek $A \\cap B$ ima samo elemente koji su u oba skupa. U oba skupa su $3$ i $5$, pa je $A \\cap B = \\{3, 5\\}$."
+  },
+  {
+    "id": "mat-skupovi-unija-presek-razlika-q3",
+    "topic": "mat-skupovi-unija-presek-razlika",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "U školskom fudbalskom klubu treniraju Lana, Bojan, Goca, Dejan, Mila i Stefan. U košarkaškom klubu treniraju Goca, Mila, Nikola i Pera. Koliko učenika trenira fudbal, a ne trenira košarku? Upiši broj.",
+    "answer": "4",
+    "check": "(- 6 2)",
+    "explanation": "Neka je $A$ skup učenika koji treniraju fudbal, a $B$ skup učenika koji treniraju košarku. Tražimo razliku $A \\setminus B$. U oba kluba treniraju Goca i Mila, pa od šest učenika ostaje $6 - 2 = 4$ učenika."
+  },
+  {
+    "id": "mat-skupovi-unija-presek-razlika-q4",
+    "topic": "mat-skupovi-unija-presek-razlika",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "U odeljenju je $28$ učenika. $15$ učenika ima psa, $11$ ima mačku, a $6$ ih ima i psa i mačku. Neka je $A$ skup učenika sa psom, a $B$ skup učenika sa mačkom. Koliko učenika nije ni u skupu $A$ ni u skupu $B$? Upiši broj.",
+    "answer": "8",
+    "check": "(- 28 (- (+ 15 11) 6))",
+    "explanation": "U skupu $A$ ili u skupu $B$ je $15 + 11 - 6 = 20$ učenika, jer se učenici sa psom i mačkom ne računaju dvaput. Od $28$ učenika ostaje $28 - 20 = 8$ učenika koji nisu ni u jednom skupu."
+  },
+  {
+    "id": "mat-reci-i-ili-ne-svaki-q1",
+    "topic": "mat-reci-i-ili-ne-svaki",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Proveri da li važe iskazi: $18$ je paran i deljiv je sa $3$; $20$ je paran i deljiv je sa $3$; $27$ nije deljiv sa $2$; $16$ nije deljiv sa $8$. Koliko iskaza važi? Upiši broj.",
+    "answer": "2",
+    "check": "(+ 1 1)",
+    "explanation": "Reč „i“ traži da važe oba dela iskaza. Kod $18$ važe oba, a kod $20$ broj nije deljiv sa $3$. Reč „ne“ obrće iskaz: $27$ zaista nije deljiv sa $2$, ali je $16$ deljiv sa $8$. Važe dva iskaza."
+  },
+  {
+    "id": "mat-reci-i-ili-ne-svaki-q2",
+    "topic": "mat-reci-i-ili-ne-svaki",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Samo jedan od ova četiri iskaza važi. Koji?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "$15$ je neparan i deljiv je sa $6$."
+      },
+      {
+        "id": "b",
+        "text": "$26$ je paran i deljiv je sa $6$."
+      },
+      {
+        "id": "c",
+        "text": "$12$ je deljiv sa $3$ ili deljiv je sa $4$."
+      },
+      {
+        "id": "d",
+        "text": "$35$ nije deljiv ni sa $5$ ni sa $7$."
+      }
+    ],
+    "answer": "c",
+    "check": "$12$ je deljiv sa $3$ ili deljiv je sa $4$.",
+    "explanation": "Kod reči „ili“ treba da važi bar jedan deo iskaza, a za broj $12$ važe oba. Kod $15$ i $26$ ne važu oba dela, jer $15$ nije deljiv sa $6$, a ni $26$ nije deljiv sa $6$. Broj $35$ je deljiv i sa $5$ i sa $7$, pa zadnji iskaz ne važi."
+  },
+  {
+    "id": "mat-reci-i-ili-ne-svaki-q3",
+    "topic": "mat-reci-i-ili-ne-svaki",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Na školskoj priredbi nastupaju učenici koji pevaju u horu ili igraju u folkloru. Lana i Pera i pevaju i igraju. Goca samo igra. Mila samo peva. Nikola ne peva ni ne igra. Koliko od te petoro učenika nastupa na priredbi? Upiši broj.",
+    "answer": "4",
+    "check": "(+ 1 1 1 1)",
+    "explanation": "Reč „ili“ u matematici znači da važi bar jedan od uslova. Lana i Pera ispunjavaju oba, Goca jedan i Mila jedan. Samo Nikola ne ispunjava nijedan, pa nastupaju $4$ učenika."
+  },
+  {
+    "id": "mat-reci-i-ili-ne-svaki-q4",
+    "topic": "mat-reci-i-ili-ne-svaki",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Pera tvrdi: „Svaki dvocifren broj deljiv sa $3$ deljiv je i sa $9$.“ Nađi najmanji dvocifren broj koji je protivprimer za Perin iskaz. Upiši taj broj.",
+    "answer": "12",
+    "check": "12",
+    "explanation": "Protivprimer je broj zbog koga iskaz ne važi: deljiv je sa $3$, a nije sa $9$. Najmanji dvocifren broj deljiv sa $3$ je $12$. Zbir cifara broja $12$ je $3$, pa $12$ nije deljiv sa $9$."
+  },
+  {
+    "id": "mat-linearna-jednacina-i-nejednacina-q1",
+    "topic": "mat-linearna-jednacina-i-nejednacina",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Reši jednačinu u skupu prirodnih brojeva: $3 \\cdot x + 4 = 19$. Upiši $x$.",
+    "answer": "5",
+    "check": "(/ (- 19 4) 3)",
+    "explanation": "$3 \\cdot x$ je nepoznati sabirak: $3 \\cdot x = 19 - 4 = 15$. Nepoznati činilac nađi deljenjem: $x = 15 : 3 = 5$. Provera: $3 \\cdot 5 + 4 = 19$."
+  },
+  {
+    "id": "mat-linearna-jednacina-i-nejednacina-q2",
+    "topic": "mat-linearna-jednacina-i-nejednacina",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Nađi najveći prirodan broj koji ispunjava nejednačinu $5 \\cdot x + 3 \\le 48$. Upiši taj broj.",
+    "answer": "9",
+    "check": "(/ (- 48 3) 5)",
+    "explanation": "$5 \\cdot x$ je nepoznati sabirak: $5 \\cdot x \\le 48 - 3 = 45$. Nepoznati činilac: $x \\le 45 : 5 = 9$. Najveći prirodan broj koji to ispunjava je $9$."
+  },
+  {
+    "id": "mat-linearna-jednacina-i-nejednacina-q3",
+    "topic": "mat-linearna-jednacina-i-nejednacina",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Mila je u kiosku kupila $3$ iste sveske i pribor za crtanje od $45$ dinara. Ukupno je platila $135$ dinara. Koliko košta jedna sveska? Upiši broj dinara.",
+    "answer": "30",
+    "check": "(/ (- 135 45) 3)",
+    "explanation": "Neka je $x$ cena jedne sveske. Jednačina glasi $3 \\cdot x + 45 = 135$. Zato je $3 \\cdot x = 135 - 45 = 90$, pa je $x = 90 : 3 = 30$. Provera: $3 \\cdot 30 + 45 = 135$."
+  },
+  {
+    "id": "mat-linearna-jednacina-i-nejednacina-q4",
+    "topic": "mat-linearna-jednacina-i-nejednacina",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Prirodan broj $x$ ispunjava nejednačinu $4 \\cdot x + 9 \\le 33$. Kolika je tada najveća moguća vrednost izraza $2 \\cdot x + 5$? Upiši broj.",
+    "answer": "17",
+    "check": "(+ (* 2 (/ (- 33 9) 4)) 5)",
+    "explanation": "$4 \\cdot x$ je nepoznati sabirak: $4 \\cdot x \\le 33 - 9 = 24$, pa je $x \\le 24 : 4 = 6$. Najveći prirodan broj koji ispunjava nejednačinu je $6$. Vrednost izraza $2 \\cdot x + 5$ tada je $2 \\cdot 6 + 5 = 17$."
+  },
+  {
+    "id": "mat-zadaci-jednacinom-ili-nejednacinom-q1",
+    "topic": "mat-zadaci-jednacinom-ili-nejednacinom",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Zamisli broj. Pomnoži ga sa $4$, a zatim dodaj $7$. Dobiješ $35$. Koji broj si zamislio? Upiši ga.",
+    "answer": "7",
+    "check": "(/ (- 35 7) 4)",
+    "explanation": "Neka je $x$ zamišljeni broj. Jednačina glasi $4 \\cdot x + 7 = 35$. Zato je $4 \\cdot x = 35 - 7 = 28$, pa je $x = 28 : 4 = 7$."
+  },
+  {
+    "id": "mat-zadaci-jednacinom-ili-nejednacinom-q2",
+    "topic": "mat-zadaci-jednacinom-ili-nejednacinom",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Mila je kupila nekoliko jednakih sličica i jedan album od $120$ dinara. Sličica košta $15$ dinara, a Mila je ukupno platila $195$ dinara. Zadatak je rešen jednačinom $15 \\cdot x + 120 = 195$, čije je rešenje $x = 5$. Šta u zadatku odgovara broju $5$?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Mila je kupila $5$ sličica."
+      },
+      {
+        "id": "b",
+        "text": "Jedna sličica košta $5$ dinara."
+      },
+      {
+        "id": "c",
+        "text": "Mila je za sličice platila $5$ dinara."
+      },
+      {
+        "id": "d",
+        "text": "Album košta $5$ dinara."
+      }
+    ],
+    "answer": "a",
+    "check": "Mila je kupila $5$ sličica.",
+    "explanation": "U jednačini se $15$, cena jedne sličice, množi sa $x$, pa $x$ označava broj sličica koje Mila kupuje. Rešenje $x = 5$ znači da je Mila kupila $5$ sličica, a provera je $15 \\cdot 5 + 120 = 195$."
+  },
+  {
+    "id": "mat-zadaci-jednacinom-ili-nejednacinom-q3",
+    "topic": "mat-zadaci-jednacinom-ili-nejednacinom",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Za rođendan Mila je napunila $7$ kesica sa jednakim brojem bombona, a $15$ bombona joj je ostalo u vrećici. Ukupno je imala $99$ bombona. Koliko je bombona stavila u jednu kesicu? Upiši broj.",
+    "answer": "12",
+    "check": "(/ (- 99 15) 7)",
+    "explanation": "Neka je $x$ broj bombona u jednoj kesici. Jednačina glasi $7 \\cdot x + 15 = 99$. Zato je $7 \\cdot x = 99 - 15 = 84$, pa je $x = 84 : 7 = 12$. Provera: $7 \\cdot 12 + 15 = 99$."
+  },
+  {
+    "id": "mat-zadaci-jednacinom-ili-nejednacinom-q4",
+    "topic": "mat-zadaci-jednacinom-ili-nejednacinom",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Pera ima $320$ dinara za dan na vašaru. Želi da plati ulaznicu od $120$ dinara i da se što više puta provoza na ringišpilu. Jedna vožnja košta $45$ dinara. Koliko dinara će mu ostati? Upiši broj dinara.",
+    "answer": "20",
+    "check": "(- 320 120 (* 45 4))",
+    "explanation": "Neka je $x$ broj vožnji: mora da važi $45 \\cdot x + 120 \\le 320$, pa je $45 \\cdot x \\le 200$. Zato što je $45 \\cdot 4 = 180$, a $45 \\cdot 5 = 225$, Pera se može provozati $4$ puta. Od $320$ dinara ostaje $320 - 120 - 180 = 20$ dinara."
+  },
+  {
+    "id": "mat-odnosi-medju-objektima-q1",
+    "topic": "mat-odnosi-medju-objektima",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Tačka $A$ leži na pravoj $p$. Koji zapis to kazuje?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "$p \\in A$"
+      },
+      {
+        "id": "b",
+        "text": "$A \\perp p$"
+      },
+      {
+        "id": "c",
+        "text": "$A \\in p$"
+      }
+    ],
+    "answer": "c",
+    "check": "A \\in p",
+    "explanation": "Zapis $A \\in p$ čita se: tačka $A$ pripada pravoj $p$."
+  },
+  {
+    "id": "mat-odnosi-medju-objektima-q2",
+    "topic": "mat-odnosi-medju-objektima",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Pročitaj zapis $a \\parallel b$. Šta on kazuje?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Prave $a$ i $b$ su paralelne."
+      },
+      {
+        "id": "b",
+        "text": "Prave $a$ i $b$ su normalne."
+      },
+      {
+        "id": "c",
+        "text": "Prave $a$ i $b$ se seku pod oštrim uglom."
+      }
+    ],
+    "answer": "a",
+    "check": "Prave $a$ i $b$ su paralelne.",
+    "explanation": "Znak $\\parallel$ znači paralelne. Zapis $a \\parallel b$ čita se: prava $a$ je paralelna s pravom $b$."
+  },
+  {
+    "id": "mat-odnosi-medju-objektima-q3",
+    "topic": "mat-odnosi-medju-objektima",
+    "level": "standard",
+    "type": "choice",
+    "prompt": "Na tramvajskoj pruzi šine su prave $a$ i $b$, a prag je prava $c$. Šine se nikada ne seku, a prag seče šinu $a$ pod pravim uglom. Koji zapis je tačan?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "$a \\perp b$ i $a \\parallel c$"
+      },
+      {
+        "id": "b",
+        "text": "$a \\parallel b$ i $a \\perp c$"
+      },
+      {
+        "id": "c",
+        "text": "$a \\parallel c$ i $b \\parallel c$"
+      }
+    ],
+    "answer": "b",
+    "check": "$a \\parallel b$ i $a \\perp c$",
+    "explanation": "Prave koje se nikada ne seku su paralelne: $a \\parallel b$. Prave koje se seku pod pravim uglom su normalne: $a \\perp c$."
+  },
+  {
+    "id": "mat-odnosi-medju-objektima-q4",
+    "topic": "mat-odnosi-medju-objektima",
+    "level": "standard",
+    "type": "choice",
+    "prompt": "Na planu grada dve ulice su prave $a$ i $b$. Zapisano je: $T \\in a$, $T \\in b$ i $a \\perp b$. Koja rečenica je tačna?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Ulice su paralelne i nemaju zajedničkih tačaka."
+      },
+      {
+        "id": "b",
+        "text": "Ulice se seku u tački $T$ pod oštrim uglom."
+      },
+      {
+        "id": "c",
+        "text": "Ulice se seku, ali ne u tački $T$."
+      },
+      {
+        "id": "d",
+        "text": "Ulice se seku u tački $T$ pod pravim uglom."
+      }
+    ],
+    "answer": "d",
+    "check": "Ulice se seku u tački $T$ pod pravim uglom.",
+    "explanation": "$T \\in a$ i $T \\in b$ kazuje da kroz tačku $T$ prolaze obe prave, pa se u njoj seku. Znak $\\perp$ kazuje da se seku pod pravim uglom."
+  },
+  {
+    "id": "mat-krug-tangenta-i-tetiva-q1",
+    "topic": "mat-krug-tangenta-i-tetiva",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Na kružnici $k$ obeležene su tačke $A$ i $B$ i spojene duži. Kako se zove duž $AB$?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "poluprečnik"
+      },
+      {
+        "id": "b",
+        "text": "tetiva"
+      },
+      {
+        "id": "c",
+        "text": "tangenta"
+      }
+    ],
+    "answer": "b",
+    "check": "tetiva",
+    "explanation": "Duž čiji su oba kraja na kružnici zove se tetiva. Krajevi duži $AB$ su tačke $A$ i $B$, a obe su na kružnici $k$."
+  },
+  {
+    "id": "mat-krug-tangenta-i-tetiva-q2",
+    "topic": "mat-krug-tangenta-i-tetiva",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Kružnica $k$ ima centar $O$ i poluprečnik od $3\\text{ cm}$. Tačka $A$ udaljena je $5\\text{ cm}$ od centra $O$. Gde se nalazi tačka $A$?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "van kruga"
+      },
+      {
+        "id": "b",
+        "text": "na kružnici"
+      },
+      {
+        "id": "c",
+        "text": "u krugu"
+      }
+    ],
+    "answer": "a",
+    "check": "van kruga",
+    "explanation": "Tačke kružnice su od centra udaljene jedan poluprečnik, $3\\text{ cm}$. Tačka $A$ je dalje, pa je van kruga."
+  },
+  {
+    "id": "mat-krug-tangenta-i-tetiva-q3",
+    "topic": "mat-krug-tangenta-i-tetiva",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Rođendanska torta ima oblik kruga. Njena ivica je kružnica sa centrom $O$ i poluprečnikom od $12\\text{ cm}$. Prvi rez ide od ivice do ivice kroz centar $O$, pa je to tetiva. Kolika je dužina tog reza? Upiši broj u centimetrima.",
+    "answer": "24",
+    "check": "(+ 12 12)",
+    "explanation": "Svaki kraj reza je na kružnici, pa je od centra $O$ udaljen jedan poluprečnik, $12\\text{ cm}$. Rez se sastoji od dva poluprečnika: $12 + 12 = 24\\text{ cm}$."
+  },
+  {
+    "id": "mat-krug-tangenta-i-tetiva-q4",
+    "topic": "mat-krug-tangenta-i-tetiva",
+    "level": "standard",
+    "type": "choice",
+    "prompt": "Okrugli pesak na igralištu ima ivicu koja je kružnica $k$ sa centrom $O$ i poluprečnikom od $3\\text{ m}$. Prava staza $p$ prolazi pored peska i ima samo jednu zajedničku tačku s kružnicom $k$. Lopta $A$ je $2\\text{ m}$ od $O$, lopta $B$ je $4\\text{ m}$ od $O$, a lopta $C$ je $3\\text{ m}$ od $O$. Koja rečenica je tačna?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Lopta $B$ je na ivici peska, a staza $p$ je tangenta na kružnicu $k$."
+      },
+      {
+        "id": "b",
+        "text": "Lopta $C$ je na ivici peska, a staza $p$ promašuje kružnicu $k$."
+      },
+      {
+        "id": "c",
+        "text": "Lopta $C$ je na ivici peska, a staza $p$ je tangenta na kružnicu $k$."
+      },
+      {
+        "id": "d",
+        "text": "Lopta $A$ je van peska, a staza $p$ seče kružnicu $k$."
+      }
+    ],
+    "answer": "c",
+    "check": "Lopta $C$ je na ivici peska, a staza $p$ je tangenta na kružnicu $k$.",
+    "explanation": "Poluprečnik je $3\\text{ m}$, pa je lopta $C$, koja je $3\\text{ m}$ od centra, na ivici. Staza $p$ ima samo jednu zajedničku tačku s kružnicom, pa je tangenta."
+  },
+  {
+    "id": "mat-paralelna-prava-konstrukcija-q1",
+    "topic": "mat-paralelna-prava-konstrukcija",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Zadate su prava $p$ i tačka $T$ van nje. Pravu kroz $T$ paralelnu s $p$ crtaš lenjirom i pravouglim trouglom. Kako?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Kraću ivicu trougla postavim uz pravu $p$, a lenjir uz dužu ivicu trougla. Držeći lenjir, pomerim trougao duž njega dok kraća ivica ne dođe do tačke $T$, pa uz nju povučem pravu."
+      },
+      {
+        "id": "b",
+        "text": "Dužu ivicu trougla postavim uz pravu $p$ i povučem pravu uz kraću ivicu trougla, bez lenjira."
+      },
+      {
+        "id": "c",
+        "text": "Vrh pravog ugla trougla postavim u tačku $T$ i povučem pravu uz dužu ivicu trougla."
+      }
+    ],
+    "answer": "a",
+    "check": "Kraću ivicu trougla postavim uz pravu $p$, a lenjir uz dužu ivicu trougla. Držeći lenjir, pomerim trougao duž njega dok kraća ivica ne dođe do tačke $T$, pa uz nju povučem pravu.",
+    "explanation": "Lenjir uz dužu ivicu trougla vodi trougao dok se pomera, pa kraća ivica ostaje paralelna s pravom $p$. Kad dođe do tačke $T$, uz nju se povlači prava paralelna s $p$."
+  },
+  {
+    "id": "mat-paralelna-prava-konstrukcija-q2",
+    "topic": "mat-paralelna-prava-konstrukcija",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Prislonio si jednu stranicu trougla uz pravu $p$, a lenjir uz drugu stranicu trougla. Pomeriš trougao po lenjiru. Kakva je sada stranica trougla koja je bila uz $p$ u odnosu na $p$?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "paralelna s $p$"
+      },
+      {
+        "id": "b",
+        "text": "normalna na $p$"
+      },
+      {
+        "id": "c",
+        "text": "poklapa se s $p$"
+      }
+    ],
+    "answer": "a",
+    "check": "paralelna s $p$",
+    "explanation": "Trougao se pomerio po lenjiru, ali se nije okrenuo, pa njegova stranica nije promenila pravac. Zato je ona sada paralelna s pravom $p$."
+  },
+  {
+    "id": "mat-paralelna-prava-konstrukcija-q3",
+    "topic": "mat-paralelna-prava-konstrukcija",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Lena je za poster nacrtala traku široku $6\\text{ cm}$. Njene dve ivice su paralelne prave. Lenjirom i trouglom nacrta još jednu pravu paralelnu s ivicama, unutar trake, na $2\\text{ cm}$ od gornje ivice. Na kom je rastojanju ta prava od donje ivice? Upiši broj u centimetrima.",
+    "answer": "4",
+    "check": "(- 6 2)",
+    "explanation": "Nova prava je paralelna s obe ivice, pa deli širinu trake na dva dela. Jedan deo je širok $2\\text{ cm}$, pa je drugi širok $6 - 2 = 4\\text{ cm}$."
+  },
+  {
+    "id": "mat-paralelna-prava-konstrukcija-q4",
+    "topic": "mat-paralelna-prava-konstrukcija",
+    "level": "standard",
+    "type": "choice",
+    "prompt": "Ivan proverava lenjirom i trouglom ivice okvira za sliku. Prislonio je stranicu trougla uz gornju ivicu, a lenjir uz drugu stranicu trougla, pa pomerio trougao. Ista stranica poklopila se i s donjom ivicom. Istim postupkom je proverio levu i desnu ivicu: stranica trougla poklopila se s obe. Šta je Ivan proverio?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Gornja i donja ivica su paralelne, a leva i desna nisu."
+      },
+      {
+        "id": "b",
+        "text": "Sve ivice okvira su paralelne."
+      },
+      {
+        "id": "c",
+        "text": "Paralelne su gornja s donjom i leva s desnom ivicom."
+      },
+      {
+        "id": "d",
+        "text": "Nijedne dve ivice nisu paralelne."
+      }
+    ],
+    "answer": "c",
+    "check": "Paralelne su gornja s donjom i leva s desnom ivicom.",
+    "explanation": "Kad se ista stranica trougla poklopi s obe prave, prave su paralelne. To se desilo s gornjom i donjom ivicom i s levom i desnom ivicom."
+  },
+  {
+    "id": "mat-normala-na-pravu-q1",
+    "topic": "mat-normala-na-pravu",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Nacrtao si pravu $p$ i tačku $T$ van nje. Hoćeš lenjirom i trouglom da nacrtaš pravu kroz $T$ normalnu na $p$. Koju stranicu trougla prisloniš uz pravu $p$?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Najdužu stranicu trougla."
+      },
+      {
+        "id": "b",
+        "text": "Jednu od dve stranice trougla koje obrazuju pravi ugao."
+      },
+      {
+        "id": "c",
+        "text": "Bilo koju stranicu trougla."
+      }
+    ],
+    "answer": "b",
+    "check": "Jednu od dve stranice trougla koje obrazuju pravi ugao.",
+    "explanation": "Uz pravu $p$ prisloni se stranica trougla koja obrazuje pravi ugao s drugom stranicom. Onda se druga stranica prevuče kroz tačku $T$."
+  },
+  {
+    "id": "mat-normala-na-pravu-q2",
+    "topic": "mat-normala-na-pravu",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Nacrtao si pravu $p$ i kroz tačku $T$ na njoj pravu $n$ normalnu na $p$. Koliko stepeni ima ugao koji zaklapaju $n$ i $p$? Upiši broj.",
+    "answer": "90",
+    "check": "90",
+    "explanation": "Prave koje su normalne seku se pod pravim uglom. Pravi ugao ima $90$ stepeni."
+  },
+  {
+    "id": "mat-normala-na-pravu-q3",
+    "topic": "mat-normala-na-pravu",
+    "level": "standard",
+    "type": "choice",
+    "prompt": "U kupatilu Milan proverava da li su dve susedne ivice jedne pločice normalne. Prislonio je pravi ugao trougla na ugao pločice, pa su se obe stranice trougla poklopile s obe ivice. Šta je Milan utvrdio?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Te dve ivice pločice su paralelne."
+      },
+      {
+        "id": "b",
+        "text": "Te dve ivice pločice su normalne."
+      },
+      {
+        "id": "c",
+        "text": "Te dve ivice pločice se seku pod oštrim uglom."
+      }
+    ],
+    "answer": "b",
+    "check": "Te dve ivice pločice su normalne.",
+    "explanation": "Pravi ugao trougla poklopio se s uglom pločice, pa je i ugao pločice pravi. Dve prave koje se seku pod pravim uglom su normalne."
+  },
+  {
+    "id": "mat-normala-na-pravu-q4",
+    "topic": "mat-normala-na-pravu",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Vrata se okreću oko šarki u tački $A$ na zidu. Zid je prava $p$. Kad su vrata potpuno otvorena pod pravim uglom, leže uz pravu $n$, koja je kroz $A$ normalna na $p$. Marko je otvorio vrata samo malo, pa ona zaklapaju sa zidom ugao od $30^\\circ$. Koliki manji ugao zaklapaju vrata tada s pravom $n$? Upiši broj stepeni.",
+    "answer": "60",
+    "check": "(- 90 30)",
+    "explanation": "Prava $n$ je normalna na zid, pa zaklapa sa zidom ugao od $90^\\circ$. Taj ugao čine ugao od $30^\\circ$ i traženi ugao: $90 - 30 = 60$ stepeni."
+  },
+  {
+    "id": "mat-sabiranje-i-oduzimanje-duzi-q1",
+    "topic": "mat-sabiranje-i-oduzimanje-duzi",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Duž $AB$ duga je $5\\text{ cm}$, a duž $CD$ duga je $4\\text{ cm}$. Šestarom nadoveži duži kraj uz kraj. Koliko je duga duž koju dobiješ? Upiši broj u centimetrima.",
+    "answer": "9",
+    "check": "(+ 5 4)",
+    "explanation": "Nadovezivanjem duži njihove dužine se sabiraju: $5 + 4 = 9\\text{ cm}$."
+  },
+  {
+    "id": "mat-sabiranje-i-oduzimanje-duzi-q2",
+    "topic": "mat-sabiranje-i-oduzimanje-duzi",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Duž $AB$ duga je $8\\text{ cm}$. Šestarom od duži $AB$ oduzmi duž $CD$, koja je duga $3\\text{ cm}$. Koliko je duga duž koja ostane? Upiši broj u centimetrima.",
+    "answer": "5",
+    "check": "(- 8 3)",
+    "explanation": "Oduzimanje duži je nadovezivanje u suprotnom smeru, pa se dužine oduzimaju: $8 - 3 = 5\\text{ cm}$."
+  },
+  {
+    "id": "mat-sabiranje-i-oduzimanje-duzi-q3",
+    "topic": "mat-sabiranje-i-oduzimanje-duzi",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Lena seče dve trake od papira i lepi ih kraj uz kraj u jednu dužu traku. Na lenjiru prva traka počinje kod oznake $2\\text{ cm}$, a završava se kod oznake $7\\text{ cm}$. Druga počinje kod oznake $1\\text{ cm}$, a završava se kod oznake $6\\text{ cm}$ i $5\\text{ mm}$. Koliko milimetara je dugačka nova traka? Upiši samo broj.",
+    "answer": "105",
+    "check": "(+ (* (- 7 2) 10) (- 65 10))",
+    "explanation": "Prva traka je duga $7 - 2 = 5\\text{ cm}$, to jest $50\\text{ mm}$. Druga traka ide od $10\\text{ mm}$ do $65\\text{ mm}$, pa je duga $65 - 10 = 55\\text{ mm}$. Zbir je $50 + 55 = 105\\text{ mm}$."
+  },
+  {
+    "id": "mat-sabiranje-i-oduzimanje-duzi-q4",
+    "topic": "mat-sabiranje-i-oduzimanje-duzi",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Marko za zmaj pravi jednu dugu letvicu od dve kraće. Prislonio ju je na lenjir: počinje kod oznake $1\\text{ cm}$, a završava se kod oznake $27\\text{ cm}$ i $5\\text{ mm}$. Jedna od te dve kraće letvice duga je $13\\text{ cm}$ i $5\\text{ mm}$. Koliko je dugačka druga kraća letvica? Upiši broj u milimetrima.",
+    "answer": "130",
+    "check": "(- (- 275 10) 135)",
+    "explanation": "Duga letvica je duga $275 - 10 = 265\\text{ mm}$. Ona je zbir dve kraće letvice, pa je druga kraća letvica duga $265 - 135 = 130\\text{ mm}$."
+  },
+  {
+    "id": "mat-centralna-simetrija-i-translacija-q1",
+    "topic": "mat-centralna-simetrija-i-translacija",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Na mreži je obeležen centar $O$. Tačka $A$ je $2$ polja desno i $3$ polja gore od centra $O$. Centralnom simetrijom s centrom $O$ tačka $A$ preslikava se u tačku $B$. Gde se nalazi tačka $B$?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "$2$ polja levo i $3$ polja dole od $O$"
+      },
+      {
+        "id": "b",
+        "text": "$2$ polja desno i $3$ polja dole od $O$"
+      },
+      {
+        "id": "c",
+        "text": "$2$ polja levo i $3$ polja gore od $O$"
+      }
+    ],
+    "answer": "a",
+    "check": "$2$ polja levo i $3$ polja dole od $O$",
+    "explanation": "Pri centralnoj simetriji slika tačke biva s druge strane centra, na istom rastojanju od njega. Zato je tačka $B$ $2$ polja levo i $3$ polja dole od centra $O$."
+  },
+  {
+    "id": "mat-centralna-simetrija-i-translacija-q2",
+    "topic": "mat-centralna-simetrija-i-translacija",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Duž $AB$ duga je $4\\text{ cm}$. Translacijom se ona pomera za $6\\text{ cm}$ udesno i dobija se duž $CD$. Koliko je duga duž $CD$? Upiši broj u centimetrima.",
+    "answer": "4",
+    "check": "4",
+    "explanation": "Translacijom svaka tačka prelazi isti put u istom smeru, pa duž menja mesto, ali ne i dužinu. Duž $CD$ je duga $4\\text{ cm}$, kao i duž $AB$."
+  },
+  {
+    "id": "mat-centralna-simetrija-i-translacija-q3",
+    "topic": "mat-centralna-simetrija-i-translacija",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Na rođendanu deca sede oko okruglog stola. Lena sedi $75\\text{ cm}$ od centra $O$ stola, a Luka sedi tačno naspram nje, s druge strane centra, na istom rastojanju. Njihova mesta su simetrična u odnosu na centar $O$. Koliko je Luka udaljen od Lene? Upiši broj u centimetrima.",
+    "answer": "150",
+    "check": "(* 2 75)",
+    "explanation": "Lukino mesto je slika Leninog mesta pri centralnoj simetriji s centrom $O$. Od Lene do centra ima $75\\text{ cm}$ i od centra do Luke još $75\\text{ cm}$: $75 + 75 = 150\\text{ cm}$."
+  },
+  {
+    "id": "mat-centralna-simetrija-i-translacija-q4",
+    "topic": "mat-centralna-simetrija-i-translacija",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Autić stoji na stazi tako da mu je zadnji točak u tački $A$, a prednji u tački $B$. Duž $AB$ duga je $3\\text{ cm}$. Naomi pomera autić ravno napred za $5\\text{ cm}$. Zadnji točak je sada u tački $C$, a prednji u tački $D$. Kolika je dužina duži $AD$? Upiši broj u centimetrima.",
+    "answer": "8",
+    "check": "(+ 5 3)",
+    "explanation": "Autić se pomera translacijom, pa je duž $CD$ duga $3\\text{ cm}$, kao i duž $AB$. Od $A$ do $D$ ima $5 + 3 = 8\\text{ cm}$."
+  },
+  {
+    "id": "mat-susedni-uporedni-unakrsni-uglovi-q1",
+    "topic": "mat-susedni-uporedni-unakrsni-uglovi",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Prave $a$ i $b$ su paralelne, a prava $c$ seče obe te prave. Dva unakrsna ugla koja pritom nastaju obeležena su brojevima $1$ i $2$, a ugao $1$ iznosi $65^\\circ$. Koliko stepeni iznosi ugao $2$?",
+    "answer": "65",
+    "check": "65",
+    "explanation": "Kad paralelne prave seče treća prava, unakrsni uglovi su jednaki. Zato je i ugao $2$ jednak uglu $1$: $65^\\circ$."
+  },
+  {
+    "id": "mat-susedni-uporedni-unakrsni-uglovi-q2",
+    "topic": "mat-susedni-uporedni-unakrsni-uglovi",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Uglovi $AOB$ i $BOC$ imaju zajednički vrh $O$ i zajednički krak, a njihova druga dva kraka zajedno čine pravu, pa su susedni uglovi. Ugao $AOB$ iznosi $110^\\circ$. Koliko iznosi ugao $BOC$?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "$70^\\circ$"
+      },
+      {
+        "id": "b",
+        "text": "$110^\\circ$"
+      },
+      {
+        "id": "c",
+        "text": "$55^\\circ$"
+      }
+    ],
+    "answer": "a",
+    "check": "70^\\circ",
+    "explanation": "Susedni uglovi zajedno čine ispružen ugao od $180^\\circ$. Zato je $180^\\circ - 110^\\circ = 70^\\circ$."
+  },
+  {
+    "id": "mat-susedni-uporedni-unakrsni-uglovi-q3",
+    "topic": "mat-susedni-uporedni-unakrsni-uglovi",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Dve šine na pruzi su paralelne prave. Prava staza preko pruge seče levu šinu pod uglom od $65^\\circ$. Koliko stepeni iznosi tupi ugao koji staza zaklapa s desnom šinom?",
+    "answer": "115",
+    "check": "(- 180 65)",
+    "explanation": "Šine su paralelne, pa staza zaklapa i s desnom šinom oštar ugao od $65^\\circ$. Tupi ugao uz njega je susedan, pa iznosi $180^\\circ - 65^\\circ = 115^\\circ$."
+  },
+  {
+    "id": "mat-susedni-uporedni-unakrsni-uglovi-q4",
+    "topic": "mat-susedni-uporedni-unakrsni-uglovi",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Prave $a$ i $b$ su paralelne. Prava $c$ je normalna na pravu $a$ i seče pravu $b$ u tački $O$. Kroz $O$ prolazi još prava $d$, koja zaklapa s pravom $c$ oštar ugao od $30^\\circ$. Koliko stepeni iznosi oštar ugao koji prava $d$ zaklapa s pravom $b$?",
+    "answer": "60",
+    "check": "(- 90 30)",
+    "explanation": "Prava $c$ je normalna na $a$, a $b$ je paralelna s $a$, pa je $c$ normalna i na $b$: zajedno zaklapaju prav ugao od $90^\\circ$. Prava $d$ deli taj pravi ugao na $30^\\circ$ i $90^\\circ - 30^\\circ = 60^\\circ$, pa je oštar ugao $60^\\circ$."
+  },
+  {
+    "id": "mat-merenje-ugla-i-crtanje-ugla-q1",
+    "topic": "mat-merenje-ugla-i-crtanje-ugla",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Na slici je ugao koji je Mila nacrtala za ukras na prozorskom staklu. Izmeri ga ugaonim merilom (transporterom). Koliko stepeni iznosi? Upiši samo broj.",
+    "figure": {
+      "kind": "angle",
+      "degrees": 55,
+      "alt": "Ugao čija dva kraka polaze iz istog temena. Ugao ima 55 stepeni i uži je od pravog ugla."
+    },
+    "answer": "55",
+    "check": "55",
+    "explanation": "Vrh ugla poklopi sa sredinom ugaonog merila, a jedan krak s nultom crticom. Drugi krak pokazuje na broj $55$, pa ugao ima $55^\\circ$."
+  },
+  {
+    "id": "mat-merenje-ugla-i-crtanje-ugla-q2",
+    "topic": "mat-merenje-ugla-i-crtanje-ugla",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Zadat je jedan krak ugla i na njemu je obeležen vrh $O$. Treba nacrtati ugao od $60^\\circ$ s tim vrhom i tim krakom, ugaonim merilom (transporterom). Kako nastavljaš?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Postavim merilo da mu sredina bude na $O$, a nulta crtica na kraku, pa obeležim $60^\\circ$ i spojim tu tačku s $O$."
+      },
+      {
+        "id": "b",
+        "text": "Postavim merilo kako treba, ali očitam broj na drugoj skali, pa obeležim $120^\\circ$."
+      },
+      {
+        "id": "c",
+        "text": "Šestarom opišem oko $O$ krug i spojim $O$ s bilo kojom tačkom na tom krugu."
+      }
+    ],
+    "answer": "a",
+    "check": "Postavim merilo da mu sredina bude na $O$, a nulta crtica na kraku, pa obeležim $60^\\circ$ i spojim tu tačku s $O$.",
+    "explanation": "Sredina merila ide na vrh $O$, a nulta crtica na krak. Uz oznaku $60$ obeleži se tačka i lenjirom spoji s tačkom $O$.",
+    "points_to": {
+      "b": "mat-ugao-i-vrste-uglova"
+    }
+  },
+  {
+    "id": "mat-merenje-ugla-i-crtanje-ugla-q3",
+    "topic": "mat-merenje-ugla-i-crtanje-ugla",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Merdevine su naslonjene uza zid. Pod i zid zaklapaju prav ugao. Merdevine zaklapaju sa zidom ugao od $20^\\circ$. Koliko stepeni iznosi ugao koji merdevine zaklapaju s podom? Upiši samo broj.",
+    "answer": "70",
+    "check": "(- 90 20)",
+    "explanation": "Pod i zid zaklapaju prav ugao od $90^\\circ$. Merdevine ga dele na ugao od $20^\\circ$ i ugao od $90^\\circ - 20^\\circ = 70^\\circ$."
+  },
+  {
+    "id": "mat-merenje-ugla-i-crtanje-ugla-q4",
+    "topic": "mat-merenje-ugla-i-crtanje-ugla",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Za ukras na čestitki Lena je transporterom nacrtala ugao koji je na slici. Želi da ga uveća tako da bude prav ugao. Izmeri ugao i izračunaj za koliko stepeni treba da ga uveća.",
+    "figure": {
+      "kind": "angle",
+      "degrees": 65,
+      "alt": "Ugao čija dva kraka polaze iz istog temena. Ugao ima 65 stepeni i uži je od pravog ugla."
+    },
+    "answer": "25",
+    "check": "(- 90 65)",
+    "explanation": "Ugao na slici ima $65^\\circ$, a prav ugao ima $90^\\circ$. Treba ga uvećati za $90^\\circ - 65^\\circ = 25^\\circ$."
+  },
+  {
+    "id": "mat-sabiranje-i-oduzimanje-uglova-q1",
+    "topic": "mat-sabiranje-i-oduzimanje-uglova",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Jedan ugao iznosi $35^\\circ$, a drugi $40^\\circ$. Izračunaj njihov zbir. Koliko stepeni iznosi? Upiši samo broj.",
+    "answer": "75",
+    "check": "(+ 35 40)",
+    "explanation": "Saberi mere kao obične brojeve: $35 + 40 = 75$. Zato je $35^\\circ + 40^\\circ = 75^\\circ$."
+  },
+  {
+    "id": "mat-sabiranje-i-oduzimanje-uglova-q2",
+    "topic": "mat-sabiranje-i-oduzimanje-uglova",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Izračunaj razliku uglova: $110^\\circ - 45^\\circ$.",
+    "choices": [
+      {
+        "id": "a",
+        "text": "$155^\\circ$"
+      },
+      {
+        "id": "b",
+        "text": "$75^\\circ$"
+      },
+      {
+        "id": "c",
+        "text": "$65^\\circ$"
+      }
+    ],
+    "answer": "c",
+    "check": "65^\\circ",
+    "explanation": "Oduzmi mere kao obične brojeve: $110 - 45 = 65$. Zato je $110^\\circ - 45^\\circ = 65^\\circ$."
+  },
+  {
+    "id": "mat-sabiranje-i-oduzimanje-uglova-q3",
+    "topic": "mat-sabiranje-i-oduzimanje-uglova",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Za školski list o uglovima Mila je transporterom nacrtala ugao koji je na slici, pa je transporterom nacrtala i ugao od $40^\\circ$ i nadovezala ga na prvi. Koliko stepeni iznosi ugao koji je tako dobila?",
+    "figure": {
+      "kind": "angle",
+      "degrees": 55,
+      "alt": "Ugao čija dva kraka polaze iz istog temena. Ugao ima 55 stepeni i uži je od pravog ugla."
+    },
+    "answer": "95",
+    "check": "(+ 55 40)",
+    "explanation": "Ugao sa slike ima $55^\\circ$. Kad se ugao od $40^\\circ$ nadoveže, mere se saberu: $55^\\circ + 40^\\circ = 95^\\circ$."
+  },
+  {
+    "id": "mat-sabiranje-i-oduzimanje-uglova-q4",
+    "topic": "mat-sabiranje-i-oduzimanje-uglova",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Za model zmaja od kartona Pera je transporterom nacrtao ugao koji je na slici. Šestarom je od ugla sa slike oduzeo ugao od $30^\\circ$, a zatim je na ostatak nadovezao ugao od $60^\\circ$. Koliko stepeni iznosi ugao koji je na kraju dobio?",
+    "figure": {
+      "kind": "angle",
+      "degrees": 75,
+      "alt": "Ugao čija dva kraka polaze iz istog temena. Ugao ima 75 stepeni i uži je od pravog ugla."
+    },
+    "answer": "105",
+    "check": "(- (+ 75 60) 30)",
+    "explanation": "Ugao sa slike ima $75^\\circ$. Posle oduzimanja ugla od $30^\\circ$ ostane $75^\\circ - 30^\\circ = 45^\\circ$, a kad se ugao od $60^\\circ$ nadoveže, bude $45^\\circ + 60^\\circ = 105^\\circ$."
+  },
+  {
+    "id": "mat-paralelogram-osobine-q1",
+    "topic": "mat-paralelogram-osobine",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "U paralelogramu $ABCD$ stranica $AB$ je dugačka $7$ cm. Kolika je dužina stranice $CD$? Upiši samo broj.",
+    "answer": "7",
+    "check": "7",
+    "explanation": "U paralelogramu su naspravne stranice jednake. Stranica $CD$ je naspram stranice $AB$, pa je i ona dugačka $7$ cm."
+  },
+  {
+    "id": "mat-paralelogram-osobine-q2",
+    "topic": "mat-paralelogram-osobine",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "U paralelogramu $ABCD$ ugao kod temena $A$ iznosi $70^\\circ$. Koliko iznosi ugao kod temena $C$?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "$110^\\circ$"
+      },
+      {
+        "id": "b",
+        "text": "$70^\\circ$"
+      },
+      {
+        "id": "c",
+        "text": "$35^\\circ$"
+      }
+    ],
+    "answer": "b",
+    "check": "70^\\circ",
+    "explanation": "U paralelogramu su naspravni uglovi jednaki. Teme $C$ je naspram temena $A$, pa je ugao kod temena $C$ takođe $70^\\circ$."
+  },
+  {
+    "id": "mat-paralelogram-osobine-q3",
+    "topic": "mat-paralelogram-osobine",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Ploča na kapiji ima oblik paralelograma $ABCD$. Stranica $AB$ je dugačka $45$ cm, a stranica $BC$ je dugačka $30$ cm. Koliko centimetara iznosi obim ploče? Upiši samo broj.",
+    "answer": "150",
+    "check": "(* 2 (+ 45 30))",
+    "explanation": "Naspravne stranice paralelograma jednake su: $CD = AB = 45$ cm i $DA = BC = 30$ cm. Obim je $45 + 30 + 45 + 30 = 150$ cm."
+  },
+  {
+    "id": "mat-paralelogram-osobine-q4",
+    "topic": "mat-paralelogram-osobine",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Okvir slike ima oblik paralelograma $ABCD$ i obim $36$ cm. Stranica $AB$ je dugačka $11$ cm. Koliko centimetara iznosi stranica $BC$? Upiši samo broj.",
+    "answer": "7",
+    "check": "(/ (- 36 (* 2 11)) 2)",
+    "explanation": "Stranica $CD$ naspramna je stranici $AB$, pa je i ona dugačka $11$ cm. Na obe preostale stranice ostaje $36 - 11 - 11 = 14$ cm, a one su jednake, pa je $BC$ dugačka $14 : 2 = 7$ cm."
+  },
+  {
+    "id": "mat-razlomak-oblika-a-preko-b-q1",
+    "topic": "mat-razlomak-oblika-a-preko-b",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Kolač na slici je podeljen na jednake delove. Koji deo kolača je obojen? Upiši razlomak čiji je imenilac $8$.",
+    "figure": {
+      "kind": "pie",
+      "parts": 8,
+      "shaded": 5,
+      "alt": "Kolač u obliku kruga ima 8 jednakih delova. Obojeno je 5 delova, a 3 dela nisu obojena."
+    },
+    "answer": "5/8",
+    "check": "(/ 5 8)",
+    "explanation": "Kolač je podeljen na $8$ jednakih delova, a obojena su $5$ takvih delova. Obojeni deo je razlomak $\\frac{5}{8}$."
+  },
+  {
+    "id": "mat-razlomak-oblika-a-preko-b-q2",
+    "topic": "mat-razlomak-oblika-a-preko-b",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Deo brojevne poluprave od $0$ do $1$ podeljen je na četiri jednaka dela. Koji razlomak označava tačka na slici? Upiši razlomak čiji je imenilac $4$.",
+    "figure": {
+      "kind": "numberline",
+      "min": 0,
+      "max": 1,
+      "marks": [
+        0.75
+      ],
+      "alt": "Deo brojevne poluprave od broja 0 do broja 1, podeljen crticama na četiri jednaka dela. Tačka stoji na trećoj crtici od broja 0.",
+      "subticks": 4
+    },
+    "answer": "3/4",
+    "check": "(/ 3 4)",
+    "explanation": "Svaki od četiri dela je $\\frac{1}{4}$. Tačka stoji iznad kraja trećeg dela, pa označava tri četvrtine, to jest $\\frac{3}{4}$."
+  },
+  {
+    "id": "mat-razlomak-oblika-a-preko-b-q3",
+    "topic": "mat-razlomak-oblika-a-preko-b",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "U razredu ima $28$ učenika. $17$ učenika svaki dan ide u školu biciklom. Koji deo razreda ide u školu biciklom? Upiši razlomak čiji je imenilac $28$.",
+    "answer": "17/28",
+    "check": "(/ 17 28)",
+    "explanation": "Razred čini $28$ učenika, a biciklom ide $17$ od njih. To je $\\frac{17}{28}$ razreda."
+  },
+  {
+    "id": "mat-razlomak-oblika-a-preko-b-q4",
+    "topic": "mat-razlomak-oblika-a-preko-b",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Lena je nacrtala deo brojevne poluprave od $0$ do $3$ i svaki ceo deo podeljila na četiri jednaka dela. Njena tačka označava jedan razlomak. Koji je to razlomak? Upiši razlomak čiji je imenilac $4$.",
+    "figure": {
+      "kind": "numberline",
+      "min": 0,
+      "max": 3,
+      "marks": [
+        1.75
+      ],
+      "alt": "Deo brojevne poluprave sa brojevima 0, 1, 2 i 3, sa crticama na svaku četvrtinu. Tačka stoji na trećoj crtici posle broja 1.",
+      "subticks": 4
+    },
+    "answer": "7/4",
+    "check": "(/ 7 4)",
+    "explanation": "Od $0$ do $1$ ima četiri četvrtine, to jest $\\frac{4}{4}$. Od $1$ do tačke ima još tri četvrtine. Zajedno je to $\\frac{7}{4}$."
+  },
+  {
+    "id": "mat-mesoviti-broj-q1",
+    "topic": "mat-mesoviti-broj",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Koji mešoviti broj je jednak razlomku $\\frac{11}{4}$?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "$3\\frac{2}{4}$"
+      },
+      {
+        "id": "b",
+        "text": "$2\\frac{3}{4}$"
+      },
+      {
+        "id": "c",
+        "text": "$2\\frac{1}{4}$"
+      }
+    ],
+    "answer": "b",
+    "check": "2\\frac{3}{4}",
+    "explanation": "$11 : 4 = 2$ i ostatak $3$. Celog dela ima $2$, a ostaju još $3$ četvrtine. Razlomak $\\frac{11}{4}$ jednak je mešovitom broju $2\\frac{3}{4}$."
+  },
+  {
+    "id": "mat-mesoviti-broj-q2",
+    "topic": "mat-mesoviti-broj",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Pretvori mešoviti broj $3\\frac{2}{5}$ u razlomak. Koliki je brojilac tog razlomka? Upiši broj.",
+    "answer": "17",
+    "check": "(+ (* 3 5) 2)",
+    "explanation": "Jedan ceo deo ima $5$ petina, pa tri cela dela imaju $3 \\cdot 5 = 15$ petina. Dodaj još $2$ petine: $15 + 2 = 17$. Dobija se $\\frac{17}{5}$, čiji je brojilac $17$."
+  },
+  {
+    "id": "mat-mesoviti-broj-q3",
+    "topic": "mat-mesoviti-broj",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Na žurki je svaka pica isečena na $8$ jednakih komada. Deca su zajedno pojela $3\\frac{3}{8}$ pice. Koliko su komada pojeli? Upiši broj.",
+    "answer": "27",
+    "check": "(+ (* 3 8) 3)",
+    "explanation": "Cela pica ima $8$ komada, pa tri cele pice imaju $3 \\cdot 8 = 24$ komada. Još $\\frac{3}{8}$ pice je $3$ komada, a to je ukupno $24 + 3 = 27$ komada."
+  },
+  {
+    "id": "mat-mesoviti-broj-q4",
+    "topic": "mat-mesoviti-broj",
+    "level": "standard",
+    "type": "choice",
+    "prompt": "Na slici je deo brojevne poluprave u kome je svaki ceo deo podeljen na pet jednakih delova. Tačka označava jedan razlomak. Koji mešoviti broj je jednak tom razlomku?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "$2\\frac{1}{5}$"
+      },
+      {
+        "id": "b",
+        "text": "$2\\frac{3}{5}$"
+      },
+      {
+        "id": "c",
+        "text": "$2\\frac{2}{5}$"
+      },
+      {
+        "id": "d",
+        "text": "$1\\frac{2}{5}$"
+      }
+    ],
+    "answer": "c",
+    "check": "2\\frac{2}{5}",
+    "explanation": "Od $0$ do $2$ ima $10$ petina, a do tačke još $2$, pa tačka označava $\\frac{12}{5}$. $12 : 5 = 2$ i ostatak $2$, pa je $\\frac{12}{5} = 2\\frac{2}{5}$.",
+    "figure": {
+      "kind": "numberline",
+      "min": 0,
+      "max": 3,
+      "marks": [
+        2.4
+      ],
+      "alt": "Deo brojevne poluprave sa brojevima 0, 1, 2 i 3, sa crticama na svaku petinu. Tačka stoji na drugoj crtici posle broja 2.",
+      "subticks": 5
+    }
+  },
+  {
+    "id": "mat-prosirivanje-i-skracivanje-razlomka-q1",
+    "topic": "mat-prosirivanje-i-skracivanje-razlomka",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Proširi razlomak $\\frac{7}{12}$ na imenilac $60$. Koliki je tada brojilac? Upiši broj.",
+    "answer": "35",
+    "check": "(* 7 5)",
+    "explanation": "Imenilac $12$ pomnožen je sa $5$: $12 \\cdot 5 = 60$. I brojilac pomnoži sa $5$: $7 \\cdot 5 = 35$. Dobija se $\\frac{35}{60}$, čiji je brojilac $35$."
+  },
+  {
+    "id": "mat-prosirivanje-i-skracivanje-razlomka-q2",
+    "topic": "mat-prosirivanje-i-skracivanje-razlomka",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Skrati razlomak $\\frac{36}{48}$ najvećim zajedničkim deliocem. Koliki je zbir brojioca i imenioca razlomka koji si dobio? Upiši broj.",
+    "answer": "7",
+    "check": "(+ 3 4)",
+    "explanation": "Najveći zajednički delilac brojeva $36$ i $48$ je $12$. Podeli brojilac i imenilac sa $12$: $36 : 12 = 3$ i $48 : 12 = 4$. Dobija se $\\frac{3}{4}$, a zbir brojioca i imenioca je $3 + 4 = 7$."
+  },
+  {
+    "id": "mat-prosirivanje-i-skracivanje-razlomka-q3",
+    "topic": "mat-prosirivanje-i-skracivanje-razlomka",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "U razredu ima $24$ učenika, a $16$ njih je bilo na izletu. Koji deo razreda je bio na izletu? Skrati razlomak najvećim zajedničkim deliocem i upiši zbir njegovog brojioca i imenioca.",
+    "answer": "5",
+    "check": "(+ 2 3)",
+    "explanation": "Na izletu je bilo $\\frac{16}{24}$ razreda. Najveći zajednički delilac brojeva $16$ i $24$ je $8$: $16 : 8 = 2$ i $24 : 8 = 3$. Na izletu je bilo $\\frac{2}{3}$ razreda, a zbir brojioca i imenioca je $2 + 3 = 5$."
+  },
+  {
+    "id": "mat-prosirivanje-i-skracivanje-razlomka-q4",
+    "topic": "mat-prosirivanje-i-skracivanje-razlomka",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Na prvom kontrolnom zadatku Lena je rešila $12$ od $18$ zadataka. Na drugom kontrolnom zadatku rešila je isti deo zadataka, a tamo je bilo $15$ zadataka. Koliko je zadataka rešila na drugom kontrolnom zadatku?",
+    "answer": "10",
+    "check": "(* (/ 12 18) 15)",
+    "explanation": "Na prvom kontrolnom zadatku Lena je rešila $\\frac{12}{18}$ zadataka, a to je skraćeno $\\frac{2}{3}$. Proširi $\\frac{2}{3}$ na imenilac $15$: $\\frac{2}{3} = \\frac{10}{15}$. Na drugom je rešila $10$ zadataka."
+  },
+  {
+    "id": "mat-uporedjivanje-razlomaka-razliciti-imenioci-q1",
+    "topic": "mat-uporedjivanje-razlomaka-razliciti-imenioci",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Uporedi razlomke $\\frac{3}{4}$ i $\\frac{5}{6}$. Upiši veći od njih kao razlomak čiji je imenilac $12$.",
+    "answer": "10/12",
+    "check": "(/ 10 12)",
+    "explanation": "Proširi oba razlomka na imenilac $12$: $\\frac{3}{4} = \\frac{9}{12}$ i $\\frac{5}{6} = \\frac{10}{12}$. Pošto je $10 > 9$, veći je $\\frac{10}{12}$."
+  },
+  {
+    "id": "mat-uporedjivanje-razlomaka-razliciti-imenioci-q2",
+    "topic": "mat-uporedjivanje-razlomaka-razliciti-imenioci",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Poredaj razlomke $\\frac{2}{3}$, $\\frac{5}{6}$ i $\\frac{7}{12}$ od najmanjeg do najvećeg.",
+    "choices": [
+      {
+        "id": "a",
+        "text": "$\\frac{7}{12}$, $\\frac{5}{6}$, $\\frac{2}{3}$"
+      },
+      {
+        "id": "b",
+        "text": "$\\frac{5}{6}$, $\\frac{2}{3}$, $\\frac{7}{12}$"
+      },
+      {
+        "id": "c",
+        "text": "$\\frac{2}{3}$, $\\frac{5}{6}$, $\\frac{7}{12}$"
+      },
+      {
+        "id": "d",
+        "text": "$\\frac{7}{12}$, $\\frac{2}{3}$, $\\frac{5}{6}$"
+      }
+    ],
+    "answer": "d",
+    "check": "$\\frac{7}{12}$, $\\frac{2}{3}$, $\\frac{5}{6}$",
+    "explanation": "Proširi sve razlomke na imenilac $12$: $\\frac{2}{3} = \\frac{8}{12}$ i $\\frac{5}{6} = \\frac{10}{12}$, a $\\frac{7}{12}$ se ne menja. Pošto je $7 < 8 < 10$, redosled je $\\frac{7}{12}$, $\\frac{2}{3}$, $\\frac{5}{6}$."
+  },
+  {
+    "id": "mat-uporedjivanje-razlomaka-razliciti-imenioci-q3",
+    "topic": "mat-uporedjivanje-razlomaka-razliciti-imenioci",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Mila je pojela $12$ od $16$ kockica svoje čokolade. Luka je pojeo $\\frac{7}{12}$ svoje čokolade. Koji je veći: Milin deo čokolade ili Lukin? Odgovori razlomkom čiji je imenilac $12$.",
+    "answer": "9/12",
+    "check": "(/ 9 12)",
+    "explanation": "Mila je pojela $\\frac{12}{16}$ čokolade. Skrati: $\\frac{12}{16} = \\frac{3}{4}$. Proširi na dvanaestine: $\\frac{3}{4} = \\frac{9}{12}$. Pošto je $9 > 7$, Mila je pojela veći deo: $\\frac{9}{12}$ čokolade."
+  },
+  {
+    "id": "mat-uporedjivanje-razlomaka-razliciti-imenioci-q4",
+    "topic": "mat-uporedjivanje-razlomaka-razliciti-imenioci",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Tri učenika su trčala istu stazu. Mila je pretrčala $\\frac{12}{16}$ staze, Luka $\\frac{2}{3}$ staze, a Ana $\\frac{7}{12}$ staze. Koliki deo staze je preostao učeniku koji je pretrčao najmanje? Upiši razlomak čiji je imenilac $12$.",
+    "answer": "5/12",
+    "check": "(- 1 (/ 7 12))",
+    "explanation": "Mila je pretrčala $\\frac{12}{16} = \\frac{3}{4}$ staze. Na imenilac $24$: $\\frac{3}{4} = \\frac{18}{24}$, $\\frac{2}{3} = \\frac{16}{24}$ i $\\frac{7}{12} = \\frac{14}{24}$. Najmanje je pretrčala Ana, pa joj je ostalo $\\frac{12}{12} - \\frac{7}{12} = \\frac{5}{12}$ staze."
+  },
+  {
+    "id": "mat-decimalni-zapis-razlomka-q1",
+    "topic": "mat-decimalni-zapis-razlomka",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Koji decimalni broj je jednak razlomku $\\frac{3}{4}$?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "$0{,}34$"
+      },
+      {
+        "id": "b",
+        "text": "$0{,}43$"
+      },
+      {
+        "id": "c",
+        "text": "$3{,}4$"
+      },
+      {
+        "id": "d",
+        "text": "$0{,}75$"
+      }
+    ],
+    "answer": "d",
+    "check": "0.75",
+    "explanation": "Proširi razlomak na imenilac $100$: $\\frac{3}{4} = \\frac{75}{100}$. Sedamdeset pet stotina je $0{,}75$."
+  },
+  {
+    "id": "mat-decimalni-zapis-razlomka-q2",
+    "topic": "mat-decimalni-zapis-razlomka",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Koji razlomak je jednak decimalnom broju $2{,}5$?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "$\\frac{25}{100}$"
+      },
+      {
+        "id": "b",
+        "text": "$\\frac{5}{2}$"
+      },
+      {
+        "id": "c",
+        "text": "$\\frac{2}{5}$"
+      }
+    ],
+    "answer": "b",
+    "check": "\\frac{5}{2}",
+    "explanation": "$2{,}5$ je $2$ cela i $5$ desetina, to jest $\\frac{25}{10}$. Skrati: $\\frac{25}{10} = \\frac{5}{2}$."
+  },
+  {
+    "id": "mat-decimalni-zapis-razlomka-q3",
+    "topic": "mat-decimalni-zapis-razlomka",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Luka je lenjirom merio duž olovke. Razmak između susednih brojeva na lenjiru je $1\\text{ cm}$ i podeljen je na osam jednakih delova. Olovka počinje kod broja $0$, a završava se kod sedme crtice posle broja $2$. Koliko je centimetara dugačka olovka? Odgovori decimalnim brojem s tri decimale.",
+    "figure": {
+      "kind": "numberline",
+      "min": 0,
+      "max": 6,
+      "marks": [
+        0,
+        2.875
+      ],
+      "alt": "Lenjir sa brojevima od 0 do 6 i sa crticama na svaku osminu centimetra. Jedna tačka stoji iznad broja 0, a druga na sedmoj crtici posle broja 2.",
+      "subticks": 8
+    },
+    "answer": "2.875",
+    "check": "(+ 2 (/ 7 8))",
+    "explanation": "Sedma crtica posle broja $2$ je na sedam osmina centimetra od njega, a to je $\\frac{7}{8} = 0{,}875$ cm. Kraj olovke je na $2{,}875$ cm, pa je olovka dugačka $2{,}875$ cm."
+  },
+  {
+    "id": "mat-decimalni-zapis-razlomka-q4",
+    "topic": "mat-decimalni-zapis-razlomka",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Mila je kupila $\\frac{3}{4}$ kilograma brašna i $0{,}6$ kilograma šećera. Koliko kilograma brašna i šećera je kupila zajedno? Odgovori decimalnim brojem s dve decimale.",
+    "answer": "1.35",
+    "check": "(+ (/ 3 4) 0.6)",
+    "explanation": "$\\frac{3}{4}$ kilograma je $0{,}75$ kilograma. Saberi: $0{,}75 + 0{,}60 = 1{,}35$. Mila je kupila $1{,}35$ kilograma brašna i šećera."
+  },
+  {
+    "id": "mat-mesna-vrednost-u-decimalnom-zapisu-q1",
+    "topic": "mat-mesna-vrednost-u-decimalnom-zapisu",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Koliko vredi cifra $7$ u broju $5{,}076$? Odgovori decimalnim brojem.",
+    "answer": "0.07",
+    "check": "(/ 7 100)",
+    "explanation": "U broju $5{,}076$ cifra $7$ stoji na mestu stotina. Zato vredi $7$ stotina, to jest $0{,}07$."
+  },
+  {
+    "id": "mat-mesna-vrednost-u-decimalnom-zapisu-q2",
+    "topic": "mat-mesna-vrednost-u-decimalnom-zapisu",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Koji zbir je jednak broju $3{,}45$?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "$3 + 4 + 5$"
+      },
+      {
+        "id": "b",
+        "text": "$3 + 0{,}4 + 0{,}5$"
+      },
+      {
+        "id": "c",
+        "text": "$3 + 0{,}4 + 0{,}05$"
+      },
+      {
+        "id": "d",
+        "text": "$3 + 0{,}04 + 0{,}05$"
+      }
+    ],
+    "answer": "c",
+    "check": "3 + 0{,}4 + 0{,}05",
+    "explanation": "U broju $3{,}45$ cifra $3$ vredi $3$, cifra $4$ vredi $4$ desetine, to jest $0{,}4$, a cifra $5$ vredi $5$ stotina, to jest $0{,}05$. Zbir je $3 + 0{,}4 + 0{,}05$."
+  },
+  {
+    "id": "mat-mesna-vrednost-u-decimalnom-zapisu-q3",
+    "topic": "mat-mesna-vrednost-u-decimalnom-zapisu",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Tri dečaka su bacala kuglu. Pera je bacio $7\\text{ m}$ i $85\\text{ cm}$, Luka $7{,}58\\text{ m}$, a Marko $8\\text{ m}$ i $50\\text{ cm}$. Koliko vredi cifra $5$ u zapisu najdužeg bacanja u metrima? Odgovori decimalnim brojem.",
+    "answer": "0.5",
+    "check": "(/ 5 10)",
+    "explanation": "Najduže je bacio Marko: $8\\text{ m}$ i $50\\text{ cm}$ je $8{,}5\\text{ m}$. U broju $8{,}5$ cifra $5$ stoji na mestu desetina, pa vredi $0{,}5$."
+  },
+  {
+    "id": "mat-mesna-vrednost-u-decimalnom-zapisu-q4",
+    "topic": "mat-mesna-vrednost-u-decimalnom-zapisu",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Od cifara $1$, $3$, $0$ i $7$ sastavi najmanji broj koji ima dve cifre ispred zareza i dve decimale, a svaku cifru upotrebi samo jednom. Cifra $7$ vredi $0{,}07$. Upiši ga decimalnim brojem.",
+    "answer": "10.37",
+    "check": "(+ 10 (/ 37 100))",
+    "explanation": "Cifra $7$ mora stajati na mestu stotina. Levo od zareza su dve cifre, a na prvom mestu ne sme biti $0$, pa ide $1$, a zatim $0$. Na mestu desetina ostaje $3$. Taj broj je $10{,}37$."
+  },
+  {
+    "id": "mat-zaokruzivanje-i-greska-q1",
+    "topic": "mat-zaokruzivanje-i-greska",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Zaokruži broj $12{,}467$ na stotinke. Odgovori decimalnim brojem s dve decimale.",
+    "answer": "12.47",
+    "check": "(round 12.467 2)",
+    "explanation": "Cifra hiljaditog dela je $7$. Pošto je $7 \\ge 5$, broj stotinki se uvećava za $1$: $6$ postaje $7$. Zaokruženi broj je $12{,}47$."
+  },
+  {
+    "id": "mat-zaokruzivanje-i-greska-q2",
+    "topic": "mat-zaokruzivanje-i-greska",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Broj $5{,}284$ je zaokružen na stotinke i dobijeno je $5{,}28$. Kolika je greška zaokruživanja?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "$0{,}004$"
+      },
+      {
+        "id": "b",
+        "text": "$0{,}04$"
+      },
+      {
+        "id": "c",
+        "text": "$0{,}4$"
+      }
+    ],
+    "answer": "a",
+    "check": "(- 5.284 5.28)",
+    "explanation": "Greška zaokruživanja je razlika tačnog i zaokruženog broja: $5{,}284 - 5{,}28 = 0{,}004$."
+  },
+  {
+    "id": "mat-zaokruzivanje-i-greska-q3",
+    "topic": "mat-zaokruzivanje-i-greska",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Rezultat Milinog skoka u dalj je $1\\text{ m}$, $46\\text{ cm}$ i $8\\text{ mm}$. Sudija ga upisuje u metrima, zaokruženog na centimetre. Koliko metara upisuje? Odgovori decimalnim brojem s dve decimale.",
+    "answer": "1.47",
+    "check": "(round 1.468 2)",
+    "explanation": "U metrima je skok dugačak $1{,}468\\text{ m}$. Centimetar je stoti deo metra, pa se zaokružuje na stotine. Cifra hiljaditog dela je $8$, pa $6$ stotina postaje $7$: $1{,}47\\text{ m}$."
+  },
+  {
+    "id": "mat-zaokruzivanje-i-greska-q4",
+    "topic": "mat-zaokruzivanje-i-greska",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Izmereno je da je staza u parku dugačka $248{,}75$ metra. Na plan staze dužina se upisuje zaokružena na desetine metra (na jednu decimalu). Kolika je greška zaokruživanja? Odgovori decimalnim brojem.",
+    "answer": "0.05",
+    "check": "(- 248.8 248.75)",
+    "explanation": "Broj $248{,}75$ zaokružen na desetine metara je $248{,}8$. Greška zaokruživanja je $248{,}8 - 248{,}75 = 0{,}05\\text{ m}$."
+  },
+  {
+    "id": "mat-procenat-velicine-q1",
+    "topic": "mat-procenat-velicine",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Izračunaj: $20\\,\\%$ od $150$.",
+    "answer": "30",
+    "check": "(percent 20 150)",
+    "explanation": "$20\\,\\%$ je $\\frac{20}{100}$, to jest $\\frac{1}{5}$. $\\frac{1}{5}$ od $150$ je $150 : 5 = 30$."
+  },
+  {
+    "id": "mat-procenat-velicine-q2",
+    "topic": "mat-procenat-velicine",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Izračunaj: $5\\,\\%$ od $40$.",
+    "choices": [
+      {
+        "id": "a",
+        "text": "$200$"
+      },
+      {
+        "id": "b",
+        "text": "$20$"
+      },
+      {
+        "id": "c",
+        "text": "$8$"
+      },
+      {
+        "id": "d",
+        "text": "$2$"
+      }
+    ],
+    "answer": "d",
+    "check": "(percent 5 40)",
+    "explanation": "$10\\,\\%$ od $40$ je $4$. $5\\,\\%$ je polovina od $10\\,\\%$, pa je $4 : 2 = 2$."
+  },
+  {
+    "id": "mat-procenat-velicine-q3",
+    "topic": "mat-procenat-velicine",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Trening plivanja traje $\\frac{3}{5}$ sata. Zagrevanje traje $25\\,\\%$ treninga. Koliko minuta traje zagrevanje?",
+    "answer": "9",
+    "check": "(percent 25 (* (/ 3 5) 60))",
+    "explanation": "Peti deo sata je $60 : 5 = 12$ minuta, pa je $\\frac{3}{5}$ sata $3 \\cdot 12 = 36$ minuta. $25\\,\\%$ je jedna četvrtina, a četvrtina od $36$ je $9$. Zagrevanje traje $9$ minuta."
+  },
+  {
+    "id": "mat-procenat-velicine-q4",
+    "topic": "mat-procenat-velicine",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Mama je kupila $1\\frac{1}{2}$ kilograma brašna. Za kolače je upotrebila $30\\,\\%$ brašna. Koliko grama brašna joj je ostalo?",
+    "answer": "1050",
+    "check": "(- (* (+ 1 (/ 1 2)) 1000) (percent 30 (* (+ 1 (/ 1 2)) 1000)))",
+    "explanation": "$1\\frac{1}{2}$ kilograma je $1500$ grama. $10\\,\\%$ od $1500$ grama je $150$ grama, a $30\\,\\%$ je tri tolike količine: $3 \\cdot 150 = 450$ grama. Ostalo joj je $1500 - 450 = 1050$ grama brašna."
+  },
+  {
+    "id": "mat-razmera-q1",
+    "topic": "mat-razmera",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Skrati razmeru $12 : 18$ do kraja, tako da oba broja budu najmanja moguća. Koju razmeru dobijaš?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "$6 : 9$"
+      },
+      {
+        "id": "b",
+        "text": "$2 : 3$"
+      },
+      {
+        "id": "c",
+        "text": "$2 : 8$"
+      },
+      {
+        "id": "d",
+        "text": "$4 : 6$"
+      }
+    ],
+    "answer": "b",
+    "check": "2 : 3",
+    "explanation": "I $12$ i $18$ dele se sa $6$: $12 : 6 = 2$ i $18 : 6 = 3$. Skraćena razmera je $2 : 3$."
+  },
+  {
+    "id": "mat-razmera-q2",
+    "topic": "mat-razmera",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Podeli $28$ u razmeri $3 : 4$. Koliko iznosi veći deo?",
+    "answer": "16",
+    "check": "(* 4 (/ 28 (+ 3 4)))",
+    "explanation": "Razmera $3 : 4$ ima $3 + 4 = 7$ jednakih delova. Jedan deo iznosi $28 : 7 = 4$, a veći deo čine $4$ takva dela: $4 \\cdot 4 = 16$."
+  },
+  {
+    "id": "mat-razmera-q3",
+    "topic": "mat-razmera",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Ana i Luka imaju $54$ sličice i dele ih u razmeri $5 : 4$ (Ana dobija $5$ delova, a Luka $4$). Koliko sličica dobija Luka?",
+    "answer": "24",
+    "check": "(* 4 (/ 54 (+ 5 4)))",
+    "explanation": "Ukupno ima $5 + 4 = 9$ delova, pa jedan deo broji $54 : 9 = 6$ sličica. Luka dobija $4$ dela: $4 \\cdot 6 = 24$ sličice."
+  },
+  {
+    "id": "mat-razmera-q4",
+    "topic": "mat-razmera",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Stefan i Mila dele sličice u razmeri $7 : 2$ (Stefan dobija $7$ delova, a Mila $2$). Stefan je dobio $56$ sličica. Koliko sličica su ukupno podelili?",
+    "answer": "72",
+    "check": "(* (/ 56 7) (+ 7 2))",
+    "explanation": "Stefanovih $7$ delova vredi $56$ sličica, pa jedan deo broji $56 : 7 = 8$ sličica. Ukupno je $7 + 2 = 9$ delova, pa su podelili $9 \\cdot 8 = 72$ sličice."
+  },
+  {
+    "id": "mat-aritmeticka-sredina-q1",
+    "topic": "mat-aritmeticka-sredina",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Izračunaj aritmetičku sredinu brojeva $6$, $11$ i $13$.",
+    "answer": "10",
+    "check": "(mean 6 11 13)",
+    "explanation": "Zbir brojeva je $6 + 11 + 13 = 30$. Brojeva ima $3$, pa je aritmetička sredina $30 : 3 = 10$."
+  },
+  {
+    "id": "mat-aritmeticka-sredina-q2",
+    "topic": "mat-aritmeticka-sredina",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Pet učenika je na kvizu osvojilo $8$, $6$, $10$, $6$ i $15$ poena. Kolika je aritmetička sredina tih poena?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "$45$"
+      },
+      {
+        "id": "b",
+        "text": "$8$"
+      },
+      {
+        "id": "c",
+        "text": "$9$"
+      }
+    ],
+    "answer": "c",
+    "check": "(mean 8 6 10 6 15)",
+    "explanation": "Zbir poena je $8 + 6 + 10 + 6 + 15 = 45$. Učenika ima $5$, pa je aritmetička sredina $45 : 5 = 9$ poena."
+  },
+  {
+    "id": "mat-aritmeticka-sredina-q3",
+    "topic": "mat-aritmeticka-sredina",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Za humanitarnu akciju učenici jednog odeljenja sakupili su $1288$ čepova. U odeljenju je $23$ učenika. Nađi aritmetičku sredinu: koliko čepova je u proseku sakupio jedan učenik?",
+    "answer": "56",
+    "check": "(/ 1288 23)",
+    "explanation": "Aritmetička sredina je zbir svih vrednosti podeljen brojem vrednosti. Zbir je $1288$ čepova, a učenika je $23$, pa je $1288 : 23 = 56$. Jedan učenik je u proseku sakupio $56$ čepova."
+  },
+  {
+    "id": "mat-aritmeticka-sredina-q4",
+    "topic": "mat-aritmeticka-sredina",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Luka je prvih $12$ dana pravio u proseku $1240$ koraka dnevno, a trinaestog dana $1292$ koraka. Kolika je aritmetička sredina broja koraka za svih $13$ dana?",
+    "answer": "1244",
+    "check": "(/ (+ (* 12 1240) 1292) 13)",
+    "explanation": "Prvih $12$ dana Luka je ukupno napravio $12 \\cdot 1240 = 14880$ koraka. Sa trinaestim danom je to $14880 + 1292 = 16172$ koraka za $13$ dana, pa je aritmetička sredina $16172 : 13 = 1244$ koraka."
+  },
+  {
+    "id": "mat-tabela-i-kruzni-dijagram-q1",
+    "topic": "mat-tabela-i-kruzni-dijagram",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Kružni dijagram je podeljen na $5$ jednakih delova, a $3$ dela su obojena. Koliko procenata kruga zauzima obojeni deo? Upiši broj.",
+    "figure": {
+      "kind": "pie",
+      "parts": 5,
+      "shaded": 3,
+      "alt": "Kružni dijagram: krug je podeljen na 5 jednakih isečaka, a 3 isečka su obojena."
+    },
+    "answer": "60",
+    "check": "(* (/ 3 5) 100)",
+    "explanation": "Ceo krug iznosi $100\\,\\%$, pa jedan od $5$ jednakih delova iznosi $100 : 5 = 20\\,\\%$. Obojena su $3$ dela: $3 \\cdot 20 = 60$, što je $60\\,\\%$."
+  },
+  {
+    "id": "mat-tabela-i-kruzni-dijagram-q2",
+    "topic": "mat-tabela-i-kruzni-dijagram",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Ceo krug ima $360$ stepeni. Koliko stepeni zauzima isečak kružnog dijagrama koji predstavlja $20\\,\\%$ kruga? Upiši broj.",
+    "answer": "72",
+    "check": "(percent 20 360)",
+    "explanation": "$20\\,\\%$ je peti deo kruga, jer je $5 \\cdot 20 = 100$. Peti deo kruga iznosi $360 : 5 = 72$ stepena."
+  },
+  {
+    "id": "mat-tabela-i-kruzni-dijagram-q3",
+    "topic": "mat-tabela-i-kruzni-dijagram",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Svaki učenik jednog odeljenja izabrao je jedan omiljeni sport. Odgovori su prikazani stubičastim dijagramom. Koliko procenata učenika je izabralo odbojku? Upiši broj.",
+    "figure": {
+      "kind": "bars",
+      "title": "Omiljeni sport",
+      "categories": [
+        "fudbal",
+        "košarka",
+        "odbojka",
+        "rukomet"
+      ],
+      "values": [
+        16,
+        12,
+        8,
+        4
+      ],
+      "alt": "Stubičasti dijagram sa naslovom Omiljeni sport ima četiri stubića: fudbal 16, košarka 12, odbojka 8 i rukomet 4 učenika."
+    },
+    "answer": "20",
+    "check": "(* (/ 8 (+ 16 12 8 4)) 100)",
+    "explanation": "Ukupno je $16 + 12 + 8 + 4 = 40$ učenika, a to je celih $100\\,\\%$. Za odbojku je $8$ učenika, a $8 : 40 = \\frac{1}{5}$, pa je odbojku izabralo $20\\,\\%$ učenika."
+  },
+  {
+    "id": "mat-tabela-i-kruzni-dijagram-q4",
+    "topic": "mat-tabela-i-kruzni-dijagram",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "U odeljenju je $40$ učenika. Na pitanje koje voće najviše vole odgovorili su svi, a Pera je odgovore upisao u tabelu, ali je jedno polje ostavio prazno (tu stoji upitnik). Ceo krug ima $360$ stepeni. Koliko stepeni zauzima isečak kružnog dijagrama za voće čiji broj nedostaje u tabeli? Upiši broj.",
+    "figure": {
+      "kind": "table",
+      "columns": [
+        "Voće",
+        "Broj učenika"
+      ],
+      "rows": [
+        [
+          "jabuka",
+          "12"
+        ],
+        [
+          "banana",
+          "?"
+        ],
+        [
+          "kruška",
+          "8"
+        ],
+        [
+          "višnja",
+          "10"
+        ],
+        [
+          "Ukupno",
+          "40"
+        ]
+      ],
+      "alt": "Tabela ima dve kolone, Voće i Broj učenika, i pet redova: jabuka 12, banana sa upitnikom umesto broja, kruška 8, višnja 10, ukupno 40."
+    },
+    "answer": "90",
+    "check": "(* (/ (- 40 12 8 10) 40) 360)",
+    "explanation": "U tabeli nedostaje broj za banane: $40 - (12 + 8 + 10) = 10$ učenika. To je četvrtina odeljenja, jer je $10 : 40 = \\frac{1}{4}$, pa isečak za banane zauzima $360 : 4 = 90$ stepeni."
+  },
+  {
+    "id": "mat-osnosimetricna-figura-i-osa-q1",
+    "topic": "mat-osnosimetricna-figura-i-osa",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Koliko osa simetrije ima kvadrat? Upiši samo broj.",
+    "answer": "4",
+    "check": "4",
+    "explanation": "Kvadrat se preklapanjem preko dve srednje linije i preko obe linije koje spajaju naspramna temena poklapa sam sa sobom. Zato ima $4$ ose simetrije."
+  },
+  {
+    "id": "mat-osnosimetricna-figura-i-osa-q2",
+    "topic": "mat-osnosimetricna-figura-i-osa",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Pogledaj figuru na slici. Da li je ona osnosimetrična?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Jeste, ima jednu osu simetrije."
+      },
+      {
+        "id": "b",
+        "text": "Jeste, ima dve ose simetrije."
+      },
+      {
+        "id": "c",
+        "text": "Nije, nema nijednu osu simetrije."
+      }
+    ],
+    "answer": "c",
+    "check": "Nije, nema nijednu osu simetrije.",
+    "explanation": "Figura nema pravu preko koje bi se, kad se preklopi, poklopila sama sa sobom. Zato nije osnosimetrična.",
+    "figure": {
+      "kind": "polygon",
+      "vertices": [
+        [
+          1,
+          0
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "alt": "Petougao sa pet temena i pet stranica različitih dužina: donja stranica je najduža, desna donja je najkraća, a ostale tri su između njih."
+    }
+  },
+  {
+    "id": "mat-osnosimetricna-figura-i-osa-q3",
+    "topic": "mat-osnosimetricna-figura-i-osa",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Mila na mreži boji srce za čestitku. Obojila je levu polovinu, a osa simetrije srca je uspravna prava između treće i četvrte kolone mreže. Dopuni srce da bude osnosimetrično. Polje u 2. redu od gore i 1. koloni s leva ima svoj par s druge strane ose. Upiši redni broj kolone, brojeći kolone s leva, u kome se nalazi taj par.",
+    "figure": {
+      "kind": "grid",
+      "cols": 6,
+      "rows": 5,
+      "cells": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "alt": "Mreža ima 6 kolona i 5 redova. Obojena su polja u levoj polovini: u 1. redu od gore drugo i treće polje s leva; u 2. redu prvo, drugo i treće polje; u 3. redu drugo i treće polje; u 4. redu treće polje; u 5. redu treće polje. Desna tri polja u svakom redu su prazna."
+    },
+    "answer": "6",
+    "check": "(- 7 1)",
+    "explanation": "Par svakog obojenog polja je u istom redu, s druge strane ose, na istom rastojanju od nje. Od ose do 1. kolone su još dve kolone, pa je par tog polja u 6. koloni mreže."
+  },
+  {
+    "id": "mat-osnosimetricna-figura-i-osa-q4",
+    "topic": "mat-osnosimetricna-figura-i-osa",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Uzorak od pločica iznad vrata treba da bude osnosimetričan s obzirom na uspravnu pravu kroz sredinu četvrte kolone mreže. Majstor je počeo da postavlja pločice. Ne sme da skida postavljene pločice, nego samo da dodaje nove. Koliko pločica će ceo uzorak imati kad ga dopuni da bude osnosimetričan? Upiši samo broj.",
+    "answer": "22",
+    "check": "(+ 16 1 2 2 1)",
+    "explanation": "Svaka pločica mora imati par u istom redu, s druge strane ose, na istom rastojanju od nje. U 1. redu od gore fali pločica u 3. koloni, u 3. redu u 5. i 6. koloni, u 5. redu u 2. i 5. koloni, a u 6. redu u 5. koloni. Majstor doda $1 + 2 + 2 + 1 = 6$ pločica, pa uzorak s pločicama koje već stoje ($16$) ima $16 + 6 = 22$ pločice.",
+    "figure": {
+      "kind": "grid",
+      "cols": 7,
+      "rows": 6,
+      "cells": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "alt": "Mreža ima 7 kolona i 6 redova. Obojena su polja: u 1. redu od gore četvrto i peto polje s leva; u 2. redu treće, četvrto i peto polje; u 3. redu drugo, treće i četvrto polje; u 4. redu treće, četvrto i peto polje; u 5. redu treće, četvrto i šesto polje; u 6. redu treće i četvrto polje."
+    }
+  },
+  {
+    "id": "mat-osna-simetrija-q1",
+    "topic": "mat-osna-simetrija",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Tačka $A$ udaljena je $4$ cm od ose simetrije $s$. Koliko centimetara je od ose $s$ udaljena slika $A'$ tačke $A$ u osnoj simetriji s obzirom na $s$? Upiši samo broj.",
+    "answer": "4",
+    "check": "4",
+    "explanation": "Slika tačke u osnoj simetriji leži s druge strane ose, na istom rastojanju od nje. Zato je i $A'$ udaljena $4$ cm od ose $s$."
+  },
+  {
+    "id": "mat-osna-simetrija-q2",
+    "topic": "mat-osna-simetrija",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Tačka $M$ je udaljena $3$ cm od ose simetrije. Koliko je udaljena od svoje slike $M'$ u osnoj simetriji? Upiši samo broj.",
+    "answer": "6",
+    "check": "(* 2 3)",
+    "explanation": "Slika $M'$ je s druge strane ose, na istom rastojanju od nje: $3$ cm. Zato je $M$ udaljena od $M'$ za $3 + 3 = 6$ cm."
+  },
+  {
+    "id": "mat-osna-simetrija-q3",
+    "topic": "mat-osna-simetrija",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Strelica na pločici hodnika nacrtana je na mreži sa slike. Ona ima jednu osu simetrije. Tačka $A$ je središte polja u 1. redu od gore i u 4. koloni s leva. Njena slika u osnoj simetriji s obzirom na osu strelice je tačka $A'$. Koliko polja u koloni tačke $A$ leži između polja tačke $A$ i polja tačke $A'$, ne računajući ta dva polja?",
+    "figure": {
+      "kind": "grid",
+      "cols": 7,
+      "rows": 5,
+      "cells": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "alt": "Mreža ima 7 kolona i 5 redova. Obojena su polja u obliku strelice koja pokazuje udesno: u 1. redu od gore četvrto polje s leva; u 2. redu četvrto i peto polje; u 3. redu prvo do šestog polja; u 4. redu četvrto i peto polje; u 5. redu četvrto polje. Sedma kolona je prazna."
+    },
+    "answer": "3",
+    "check": "(- (- 5 1) 1)",
+    "explanation": "Osa strelice je vodoravna prava kroz sredinu trećeg reda. Slika tačke $A$ je s druge strane ose na istom rastojanju, pa je u 5. redu i 4. koloni. Između 1. i 5. reda u toj koloni su 2., 3. i 4. red, to jest $3$ polja."
+  },
+  {
+    "id": "mat-osna-simetrija-q4",
+    "topic": "mat-osna-simetrija",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Duž $AB$ dugačka je $5$ cm, paralelna je s osom simetrije $s$ i udaljena je $2$ cm od nje. Slika duži $AB$ u osnoj simetriji s obzirom na $s$ je duž $A'B'$: slika tačke $A$ je $A'$, a slika tačke $B$ je $B'$. Tačke $A$, $B$, $B'$ i $A'$ redom su temena jednog četvorougla. Koliki je obim tog četvorougla? Upiši broj centimetara.",
+    "answer": "18",
+    "check": "(* 2 (+ 5 (* 2 2)))",
+    "explanation": "Slika duži jednaka je duži $AB$, pa je $A'B'$ dugačka $5$ cm. Duž $AA'$ spaja tačku i njenu sliku, a osa $s$ je na njoj normalna i polovi je, pa je $AA'$ dugačka $2 + 2 = 4$ cm. Četvorougao $ABB'A'$ je pravougaonik sa stranicama $5$ cm i $4$ cm, pa mu je obim $2 \\cdot (5 + 4) = 18$ cm."
+  },
+  {
+    "id": "mat-simetrala-duzi-i-simetrala-ugla-q1",
+    "topic": "mat-simetrala-duzi-i-simetrala-ugla",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Simetrala ugla od $80^\\circ$ deli taj ugao na dva jednaka ugla. Koliko stepeni iznosi svaki od njih? Upiši samo broj.",
+    "answer": "40",
+    "check": "(/ 80 2)",
+    "explanation": "Simetrala ugla polovi ugao. Zato je svaki od dva dela jednak $80^\\circ : 2 = 40^\\circ$."
+  },
+  {
+    "id": "mat-simetrala-duzi-i-simetrala-ugla-q2",
+    "topic": "mat-simetrala-duzi-i-simetrala-ugla",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Nacrtao si duž $AB$. Kako lenjirom i šestarom konstruišeš njenu simetralu?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Šestarom opišem jednake lukove sa centrima u $A$ i u $B$, pa lenjirom spojim njihove presečne tačke."
+      },
+      {
+        "id": "b",
+        "text": "Lenjirom nađem sredinu duži i kroz nju povučem bilo koju pravu."
+      },
+      {
+        "id": "c",
+        "text": "Šestarom opišem krug sa centrom u $A$ i obeležim gde on seče duž $AB$."
+      }
+    ],
+    "answer": "a",
+    "check": "Šestarom opišem jednake lukove sa centrima u $A$ i u $B$, pa lenjirom spojim njihove presečne tačke.",
+    "explanation": "Sa centrima u krajevima duži opišu se jednaki lukovi, širi od polovine duži. Lenjirom se spoje njihove dve presečne tačke i to je simetrala duži."
+  },
+  {
+    "id": "mat-simetrala-duzi-i-simetrala-ugla-q3",
+    "topic": "mat-simetrala-duzi-i-simetrala-ugla",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Za školski list Pera je nacrtao duž $AB$ i njenu simetralu $s$, koja seče duž u tački $S$. Na simetrali je obeležio tačku $K$ koja je $4$ cm od tačke $S$, pa je nacrtao sliku tačke $K$ u osnoj simetriji s obzirom na pravu $AB$. Koliko je tačka $K$ udaljena od svoje slike? Upiši samo broj.",
+    "answer": "8",
+    "check": "(* 2 4)",
+    "explanation": "Simetrala je normalna na duž u njenoj sredini, pa je duž $SK$ normala iz $K$ na pravu $AB$ i meri $4$ cm. Slika tačke $K$ leži na toj normali, s druge strane prave $AB$, na istom rastojanju. Zato je udaljena $4 + 4 = 8$ cm."
+  },
+  {
+    "id": "mat-simetrala-duzi-i-simetrala-ugla-q4",
+    "topic": "mat-simetrala-duzi-i-simetrala-ugla",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Mila je na prozirnom papiru nacrtala ugao od $120^\\circ$ i njegovu simetralu. Iz vrha ugla povukla je normalu na jedan krak, tako da normala bude unutar ugla, pa je presavila papir po simetrali. Normala se otisnula s druge strane. Koliko stepeni iznosi ugao koji normala zaklapa sa svojim otiskom?",
+    "answer": "60",
+    "check": "(* 2 (- 90 (/ 120 2)))",
+    "explanation": "Simetrala deli ugao od $120^\\circ$ na dva dela po $60^\\circ$, pa normala zaklapa sa simetralom $90^\\circ - 60^\\circ = 30^\\circ$. Otisak je slika normale u osnoj simetriji, pa je i on $30^\\circ$ od simetrale, s druge strane. Zajedno zaklapaju $30^\\circ + 30^\\circ = 60^\\circ$."
+  }
+]

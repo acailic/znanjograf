@@ -325,8 +325,10 @@ def _has_diacritic(word: str) -> bool:
 
 # Words that are right as they stand although another word folds to the same letters: the table and the
 # hundred are ``sto``, not ``što`` without its diacritic, ``mesa`` (of meat) is not ``meša``, ``zapisu``
-# (of a notation) is not ``zapišu``, and ``suma`` (a sum) is not ``šuma`` (a forest).
-_LEGITIMATE = frozenset({"sto", "mesa", "zapisu", "suma", "sume"})
+# (of a notation) is not ``zapišu``, ``suma`` and ``sume`` (a sum, of sums) are not ``šuma`` and ``šume`` (a
+# forest, of forests), ``kraci`` (the legs of a trapezoid) is not ``kraći`` (shorter), ``reci`` (say!) is not
+# ``reči`` (words), and ``niza`` (of a sequence) is not ``niža`` (lower).
+_LEGITIMATE = frozenset({"sto", "mesa", "zapisu", "suma", "sume", "kraci", "reci", "niza"})
 
 
 def _is_cyrillic(char: str) -> bool:

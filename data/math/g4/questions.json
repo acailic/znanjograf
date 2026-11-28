@@ -734,6 +734,7 @@
       "kind": "numberline",
       "min": 0,
       "max": 6,
+      "subticks": 4,
       "marks": [
         0,
         2.25

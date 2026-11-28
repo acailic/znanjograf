@@ -22,6 +22,7 @@ MIN_ALT = 20  # characters, after stripping
 SIDE_TOLERANCE = 0.01  # a side label may differ from the length of its side by this share
 MAX_TICKS = 60  # a longer number line is more than site/js/figure.js draws
 MAX_PARTS = 120  # equal parts (``subticks``) a number line may be cut into: the renderer keeps them 12 px apart
+MAX_LINES = 2  # straight lines (``lines``) drawn in a coordinate system: the second is dashed, there is no third style
 
 KIND_CODE, ALT_CODE, PARAM_CODE, GEOMETRY_CODE = (
     "V9-figure-kind", "V9-figure-alt", "V9-figure-param", "V9-figure-geometry",
@@ -84,6 +85,7 @@ PARAMS = {
     "axes": {
         "xmin": (ANY_NUMBER, True), "xmax": (ANY_NUMBER, True), "ymin": (ANY_NUMBER, True), "ymax": (ANY_NUMBER, True),
         "points": (("records", {"x": ANY_NUMBER, "y": ANY_NUMBER, "label": TEXT}), False),
+        "lines": (("records", {"k": ANY_NUMBER, "n": ANY_NUMBER}), False),
     },
     "clock": {"hour": (_int(1, 12), True), "minute": (_int(0, 59), True)},
     "table": {"columns": (("list", TEXT), True), "rows": (("list", ("list", TEXT)), True)},
@@ -258,6 +260,9 @@ def _axes(spec: dict, out: list[str]) -> None:
     for index, point in enumerate(spec.get("points", [])):
         if not (spec["xmin"] <= point["x"] <= spec["xmax"] and spec["ymin"] <= point["y"] <= spec["ymax"]):
             out.append(f"tačka „points[{index}]“ mora biti unutar osa: x od {spec['xmin']} do {spec['xmax']}, y od {spec['ymin']} do {spec['ymax']}")
+    lines = spec.get("lines", [])
+    if len(lines) > MAX_LINES:
+        out.append(f"„lines“ može imati najviše {MAX_LINES} prave (ima {len(lines)})")
 
 
 def _table(spec: dict, out: list[str]) -> None:

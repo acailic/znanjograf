@@ -264,6 +264,113 @@ test("an angle stays inside its canvas whatever vertex and degrees are asked for
   assert.ok(Number(tilted.y2) < Number(tilted.y1) && Number(tilted.x2) > Number(tilted.x1));
 });
 
+/* The straight lines of an axes figure. The plot is the module's: its margins around a 320 × 280 canvas. */
+const PLOT = { left: 36, top: 16, right: 320 - 16, bottom: 280 - 28 };
+const SYSTEM = { kind: "axes", alt: "Koordinatni sistem od minus tri do tri na obe ose.", xmin: -3, xmax: 3, ymin: -3, ymax: 3 };
+
+/** Where the point (x, y) of a system from −3 to 3 on both axes lands in the SVG. */
+function spot(x, y) {
+  return [PLOT.left + ((x + 3) / 6) * (PLOT.right - PLOT.left), PLOT.bottom - ((y + 3) / 6) * (PLOT.bottom - PLOT.top)];
+}
+
+/** Two points of the SVG agree, to a hundredth of a pixel on every coordinate. */
+function sameSpot([ax, ay], [bx, by]) {
+  return Math.abs(ax - bx) < 0.01 && Math.abs(ay - by) < 0.01;
+}
+
+/** Every straight line of the figure as [x1, y1, x2, y2] in px. */
+function drawnLines(svg) {
+  return withClass(tags(svg, "line"), "zg-line").map((tag) => ["x1", "y1", "x2", "y2"].map((name) => Number(attrs(tag)[name])));
+}
+
+/** The line is drawn from one point of the system to another. */
+function assertRuns(line, from, to) {
+  assert.ok(sameSpot(line.slice(0, 2), from) && sameSpot(line.slice(2), to), `${line} does not run from ${from} to ${to}`);
+}
+
+/** One end of a line lies on the edge of the plot: on a side edge between top and bottom, or on the top or bottom between the sides. */
+function onPlotEdge([x, y]) {
+  const between = (value, low, high) => low - 0.01 <= value && value <= high + 0.01;
+  const near = (value, edge) => Math.abs(value - edge) < 0.01;
+  return (between(y, PLOT.top, PLOT.bottom) && (near(x, PLOT.left) || near(x, PLOT.right))) || (between(x, PLOT.left, PLOT.right) && (near(y, PLOT.top) || near(y, PLOT.bottom)));
+}
+
+test("a line of an axes figure runs from one edge of the plot to another", () => {
+  // y = 2x is below ymin and above ymax at xmin and xmax: it enters at x = −1.5 on the bottom edge and leaves at x = 1.5 on the top edge.
+  const { svg } = renderFigure({ ...SYSTEM, lines: [{ k: 2, n: 0 }] });
+  const lines = drawnLines(svg);
+  assert.equal(lines.length, 1);
+  const [line] = lines;
+  assertRuns(line, spot(-1.5, -3), spot(1.5, 3)); // from the bottom, left of the middle, up to the top, right of it
+  const middle = PLOT.left + (PLOT.right - PLOT.left) / 2;
+  assert.ok(line[0] < middle && line[2] > middle, "it rises from left to right");
+  assert.ok(onPlotEdge(line.slice(0, 2)) && onPlotEdge(line.slice(2)), "both ends lie on the edges of the plot");
+  assert.ok(!withClass(tags(svg, "line"), "zg-line")[0].includes("stroke-dasharray"), "a single line is solid");
+  assertWellFormed(svg);
+  assertThemed(svg);
+});
+
+test("a line is cut where it leaves the plot", () => {
+  // y = ½x stays between ymin and ymax from xmin to xmax: it is cut on the two side edges, at y = −1.5 and at y = 1.5.
+  const [gentle] = drawnLines(renderFigure({ ...SYSTEM, lines: [{ k: 0.5, n: 0 }] }).svg);
+  assertRuns(gentle, spot(-3, -1.5), spot(3, 1.5));
+  // y = x + 2 comes in on the left edge at y = −1 and goes out through the top edge at x = 1.
+  const [rising] = drawnLines(renderFigure({ ...SYSTEM, lines: [{ k: 1, n: 2 }] }).svg);
+  assertRuns(rising, spot(-3, -1), spot(1, 3));
+  // y = −x + 3 comes in through the top edge at x = 0 and goes out on the right edge at y = 0.
+  const [falling] = drawnLines(renderFigure({ ...SYSTEM, lines: [{ k: -1, n: 3 }] }).svg);
+  assertRuns(falling, spot(0, 3), spot(3, 0));
+  for (const line of [gentle, rising, falling]) {
+    assert.ok(onPlotEdge(line.slice(0, 2)) && onPlotEdge(line.slice(2)), `both ends of ${line} lie on the edges of the plot`);
+  }
+});
+
+test("a line that misses the plot draws nothing and is no error", () => {
+  const system = { ...SYSTEM, ymin: -10, ymax: 10 };
+  const bare = renderFigure(system).svg;
+  for (const line of [{ k: 0, n: 100 }, { k: 1, n: 100 }, { k: -3, n: -100 }]) {
+    const { svg } = renderFigure({ ...system, lines: [line] });
+    assert.deepEqual(drawnLines(svg), [], JSON.stringify(line));
+    assert.equal(svg, bare, JSON.stringify(line)); // nothing outside the plot either: the figure is the one without lines
+  }
+});
+
+test("points are drawn over the lines", () => {
+  const { svg } = renderFigure({ ...SYSTEM, points: [{ x: 1, y: 2, label: "A" }, { x: -2, y: 1 }], lines: [{ k: 2, n: 0 }] });
+  const points = withClass(tags(svg, "circle"), "zg-point");
+  assert.equal(points.length, 2);
+  assert.ok(texts(svg).includes("A"));
+  const [a] = points.map((tag) => [Number(attrs(tag).cx), Number(attrs(tag).cy)]);
+  assert.ok(sameSpot(a, spot(1, 2)), "the point A (1, 2), which lies on y = 2x");
+  const [line] = withClass(tags(svg, "line"), "zg-line");
+  assert.ok(line, "the line is drawn at all");
+  assert.ok(svg.indexOf(line) < svg.indexOf(points[0]), "the line comes first, so the points lie over it");
+});
+
+test("a horizontal line inside the plot runs across the whole width of the plot", () => {
+  const { svg } = renderFigure({ ...SYSTEM, lines: [{ k: 0, n: 1 }] });
+  const [line] = withClass(tags(svg, "line"), "zg-line");
+  assert.ok(line, "the line is drawn");
+  assert.equal(Number(attrs(line).y1), Number(attrs(line).y2), "the line is horizontal");
+  assert.ok(sameSpot([Number(attrs(line).x1), Number(attrs(line).y1)], spot(-3, 1)), "it starts where the plot begins");
+  assert.ok(sameSpot([Number(attrs(line).x2), Number(attrs(line).y2)], spot(3, 1)), "it ends where the plot ends");
+});
+
+test("of two lines the second is dashed, and both take the colour of the theme", () => {
+  const { svg } = renderFigure({ ...SYSTEM, lines: [{ k: 2, n: 0 }, { k: -1, n: 3 }] });
+  const [first, second] = withClass(tags(svg, "line"), "zg-line");
+  assert.ok(first && second, "both lines are drawn");
+  assert.ok(!first.includes("stroke-dasharray") && !first.includes("zg-line--dashed"), "the first line is solid");
+  assert.match(second, / class="zg-line zg-line--dashed" /);
+  assert.match(second, / stroke-dasharray="[^"]+" /);
+  for (const tag of [first, second]) assert.match(tag, / stroke="currentColor" /);
+  const [graph, other] = drawnLines(svg);
+  assertRuns(graph, spot(-1.5, -3), spot(1.5, 3));
+  assertRuns(other, spot(0, 3), spot(3, 0));
+  assertWellFormed(svg);
+  assertThemed(svg);
+});
+
 test("an unknown or malformed spec throws ZG_FIGURE", () => {
   const bad = [
     null,
@@ -302,6 +409,9 @@ test("an unknown or malformed spec throws ZG_FIGURE", () => {
     { kind: "angle", alt: "Ugao.", degrees: 361 },
     { kind: "axes", alt: "Koordinate.", xmin: 5, xmax: 5, ymin: 0, ymax: 5 },
     { kind: "axes", alt: "Koordinate.", xmin: 0, xmax: 5, ymin: 0, ymax: 5, points: [{ x: 9, y: 1 }] },
+    { kind: "axes", alt: "Koordinate.", xmin: 0, xmax: 5, ymin: 0, ymax: 5, lines: [{ k: 1 }] }, // a line without n
+    { kind: "axes", alt: "Koordinate.", xmin: 0, xmax: 5, ymin: 0, ymax: 5, lines: [{ k: 1, n: 0 }, { k: 2, n: 1 }, { k: 3, n: 2 }] }, // a third line
+    { kind: "axes", alt: "Koordinate.", xmin: 0, xmax: 5, ymin: 0, ymax: 5, lines: [{ k: "1", n: 0 }] },
     { kind: "clock", alt: "Sat.", hour: 13, minute: 0 },
     { kind: "clock", alt: "Sat.", hour: 3, minute: 60 },
     { kind: "clock", alt: "Sat.", minute: 30 },

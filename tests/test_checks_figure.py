@@ -77,6 +77,9 @@ BROKEN = [
     (fig("angle", degrees=30, vertex=[0]), "„vertex“"),
     (fig("axes", xmin=5, xmax=5, ymin=0, ymax=10), "„xmax“"),
     (fig("axes", xmin=0, xmax=10, ymin=0, ymax=10, points=[{"x": 11, "y": 3, "label": "A"}]), "points[0]"),
+    (fig("axes", xmin=-3, xmax=3, ymin=-3, ymax=3, lines=[{"k": 1, "n": 0}, {"k": 2, "n": 1}, {"k": 3, "n": 2}]), "„lines“"),  # a third line
+    (fig("axes", xmin=-3, xmax=3, ymin=-3, ymax=3, lines=[{"k": 1}]), "lines[0]"),  # a line without n
+    (fig("axes", xmin=-3, xmax=3, ymin=-3, ymax=3, lines=[{"k": "1", "n": 0}]), "lines[0].k"),
     (fig("clock", hour=0, minute=0), "„hour“"),
     (fig("clock", hour=12, minute=60), "„minute“"),
     (fig("clock", hour=True, minute=0), "„hour“"),  # a boolean is not a number
@@ -110,6 +113,8 @@ SOUND = [
     fig("angle", degrees=0),
     fig("angle", degrees=360, label="α", vertex=[1.5, -2]),
     fig("axes", xmin=-1, xmax=1, ymin=-1, ymax=1, points=[{"x": -1, "y": 1, "label": ""}]),
+    fig("axes", xmin=-3, xmax=3, ymin=-3, ymax=3, lines=[{"k": 2, "n": 0}]),  # one line: the graph of a linear function
+    fig("axes", xmin=-3, xmax=3, ymin=-3, ymax=3, points=[{"x": 1, "y": 2, "label": "A"}], lines=[{"k": 2, "n": 0}, {"k": -1, "n": 3}]),  # two lines: a system
     fig("clock", hour=1, minute=0),
     fig("clock", hour=12, minute=59),
     fig("table", columns=["a", "b", "c"], rows=[]),  # headers only: a table to fill in
@@ -230,6 +235,29 @@ class FigureParamTest(FigureCase):
     def test_every_kind_has_something_that_breaks_it_and_something_that_does_not(self):
         self.assertEqual({spec["kind"] for spec, _ in BROKEN}, set(figure.KINDS))
         self.assertEqual({spec["kind"] for spec in SOUND}, set(figure.KINDS))
+
+    def test_axes_lines(self):
+        system = {"xmin": -3, "xmax": 3, "ymin": -3, "ymax": 3}
+        lines = [{"k": 2, "n": 0}, {"k": -1, "n": 3}, {"k": 0.5, "n": -1}]
+        for count in (1, 2):  # one line is a graph, two a system to solve
+            with self.subTest(count):
+                self.assertEqual(figure.validate(fig("axes", **system, lines=lines[:count])), [])
+                self.assertEqual(self.check(fig("axes", **system, lines=lines[:count])), [])
+        # A third line is one message for the parameter, not one per line.
+        self.assertEqual(figure.validate(fig("axes", **system, lines=lines)), ["axes: „lines“ može imati najviše 2 prave (ima 3)"])
+        self.assertEqual(len(self.check(fig("axes", **system, lines=lines))), 1)
+        # An entry that is not a line y = kx + n is reported where the other parameters are.
+        self.assertEqual(
+            figure.validate(fig("axes", **system, lines=[{"k": 1, "b": 0}])),
+            [
+                "axes: parametar „lines[0]“ ima nepoznato polje „b“",
+                "axes: parametar „lines[0]“ nema polje „n“",
+            ],
+        )
+        self.assertEqual(
+            figure.validate(fig("axes", **system, lines=[{"k": True, "n": 0}])),
+            ["axes: parametar „lines[0].k“ mora biti broj, a jeste „true“"],  # a boolean is not a number
+        )
 
 
 class FigureGeometryTest(FigureCase):

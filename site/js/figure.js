@@ -341,9 +341,11 @@ function angle({ degrees, label, vertex = [0, 0] }) {
   return { width, height, body };
 }
 
-function axes({ xmin, xmax, ymin, ymax, points = [] }) {
+function axes({ xmin, xmax, ymin, ymax, points = [], lines }) {
   ensure(isNumber(xmin) && isNumber(xmax) && isNumber(ymin) && isNumber(ymax) && xmin < xmax && ymin < ymax);
   ensure(Array.isArray(points) && points.every((point) => isRecord(point) && isNumber(point.x) && isNumber(point.y) && xmin <= point.x && point.x <= xmax && ymin <= point.y && point.y <= ymax && (point.label === undefined || typeof point.label === "string")));
+  // `lines` are the straight lines y = k·x + n drawn in the plot: one is a graph, two a system to solve.
+  ensure(lines === undefined || (Array.isArray(lines) && lines.length <= 2 && lines.every((line) => isRecord(line) && isNumber(line.k) && isNumber(line.n))));
 
   const width = 320;
   const height = 280;
@@ -370,6 +372,14 @@ function axes({ xmin, xmax, ymin, ymax, points = [] }) {
     if (value !== axisY) body += text(x(axisX) + (yLeft ? -6 : 6), y(value) + 5, formatNumber(value), { anchor: yLeft ? "end" : "start" });
   }
   body = `<path class="zg-grid" d="${grid}" stroke="var(--zg-ink, currentColor)" stroke-opacity="0.15" fill="none"/>` + body;
+  for (const [index, { k, n }] of (lines ?? []).entries()) {
+    const span = lineSpan(k, n, xmin, xmax, ymin, ymax);
+    if (!span) continue; // a line that misses the plot is not drawn
+    const [[x1, y1], [x2, y2]] = span.map((at) => [x(at), y(clamp(k * at + n, ymin, ymax))]);
+    // Two lines are a system to solve: the second is dashed, to be told from the first.
+    const second = index === 1;
+    body += `<line class="zg-line${second ? " zg-line--dashed" : ""}" x1="${px(x1)}" y1="${px(y1)}" x2="${px(x2)}" y2="${px(y2)}"${second ? ' stroke-dasharray="6 4"' : ""} ${STROKE}/>`;
+  }
   for (const { x: px0, y: py0, label } of points) {
     body += `<circle class="zg-point" cx="${px(x(px0))}" cy="${px(y(py0))}" r="4.5" ${ACCENT} stroke="currentColor"/>`;
     if (label) body += text(x(px0) + 7, y(py0) - 6, label, { anchor: "start" });
@@ -475,6 +485,18 @@ function ticksBetween(min, max) {
   const values = [];
   for (let value = min; value <= max + step * 1e-9; value += step) values.push(Number(value.toPrecision(12)));
   return values;
+}
+
+/** The stretch of the line y = k·x + n inside the plot, as the x where it enters and where it leaves; null when the line misses the plot. */
+function lineSpan(k, n, xmin, xmax, ymin, ymax) {
+  let [from, to] = [xmin, xmax];
+  if (k !== 0) {
+    // The line is between ymin and ymax from the one of these to the other, whichever way it slopes.
+    const [low, high] = [(ymin - n) / k, (ymax - n) / k].sort((a, b) => a - b);
+    from = Math.max(from, low);
+    to = Math.min(to, high);
+  } else if (n < ymin || n > ymax) return null;
+  return from < to ? [from, to] : null;
 }
 
 /** Greedy word wrap at `limit` characters; a longer word is cut. */

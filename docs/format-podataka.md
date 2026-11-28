@@ -291,7 +291,7 @@ Obavezni parametri su podebljani; ostali mogu da izostanu. Kod `numberline` para
 | `grid` | **`cols`**, **`rows`** (celi brojevi od 1 do 15), `cells` (niz parova `[red, kolona]`) | svako polje u mreži; red i kolona se broje od nule |
 | `polygon` | **`vertices`** (niz parova `[x, y]`), `sides` (niz stavaka `{index, label}`), `labels` (niz stavaka `{text, x, y}`) | od 3 do 8 temena; `index` je redni broj temena; natpis strane s brojem mora odgovarati dužini te strane do 1 % (`V9-figure-geometry`) |
 | `angle` | **`degrees`** (broj od 0 do 360), `label` (tekst), `vertex` (par `[x, y]`) | |
-| `axes` | **`xmin`**, **`xmax`**, **`ymin`**, **`ymax`** (brojevi), `points` (niz stavaka `{x, y, label}`) | `xmax` veći od `xmin` i `ymax` veći od `ymin`; svaka tačka unutar osa |
+| `axes` | **`xmin`**, **`xmax`**, **`ymin`**, **`ymax`** (brojevi), `points` (niz stavaka `{x, y, label}`), `lines` (niz najviše dve stavke `{k, n}`, svaka crta pravu `y = kx + n` u polju koordinatnog sistema; druga je isprekidana; prava van polja se ne crta) | `xmax` veći od `xmin` i `ymax` veći od `ymin`; svaka tačka unutar osa; najviše dve prave u `lines` |
 | `clock` | **`hour`** (ceo broj od 1 do 12), **`minute`** (ceo broj od 0 do 59) | |
 | `table` | **`columns`** (niz tekstova), **`rows`** (niz nizova tekstova) | bar jedna kolona; svaki red ima onoliko ćelija koliko `columns` |
 

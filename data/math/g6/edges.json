@@ -213,7 +213,7 @@
     "topic": "mat-jednakokraki-i-jednakostranicni-trougao",
     "requires": "mat-vrste-trouglova",
     "strength": "soft",
-    "reason": "Jednakokraki i jednakostranični trougao poznati su već po stranicama iz 3. razreda, ali zadaci traže samo prepoznavanje trougla po stranicama."
+    "reason": "Poznavanjem krakova i osnovice jednakokrakog trougla, odnosno triju jednakih stranica jednakostraničnog trougla, učenik u zadatku o krovu nalazi dva jednaka ugla uz osnovicu pa iz njih računa treći ugao, a u zadatku o čestitkama računa obime koje poredi."
   },
   {
     "topic": "mat-visina-trougla",

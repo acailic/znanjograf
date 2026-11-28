@@ -6,6 +6,13 @@ Sadržaj pišu AI modeli po [autorskom vodiču](docs/autorski-vodic.md), a provo
 
 ## 2026-11-28
 
+**Zadaci čiji je odgovor već u tekstu** (popravka posle objave)
+
+- Alat poredi odgovor po vrednosti, pa je zadatak čiji je tačan odgovor broj koji već stoji u tekstu mogao da se prođe prepisivanjem. Sken 5–8. razreda našao je 20 ozbiljnih slučajeva (5. razred: 7, 6. razred: 11, 7. i 8. po jedan) i još 37 srednjih i sitnih.
+- Trinaest ih je u 5. i 6. razredu popravljeno (pojam čuva vrednost, pa zadatak sada traži jedan korak više istog nivoa: zbir, obim, drugi ugao) i dato novim rešavačima. U zadatku o krovu nastambe uklonjene su i stranice koje nisu davale dati ugao. Pet mekih grana 6. razreda pregledano je ponovo posle tih izmena; jedna rečenica razloga je prepisana.
+- Ostalih sedam ozbiljnih slučajeva bili su opisi slika, koje sajt više ne ispisuje ispod slike (`a6361fd`).
+- Sken 1–4. razreda i srednji i sitni nalazi za 5–8. razred još nisu obrađeni.
+
 **Sadržaj 7. razreda** (`816d232`)
 
 - Dodato: 30 tema, 48 grana (9 čvrstih, 39 mekih) i 120 zadataka. Sadržaj je time narastao na 210 tema, 364 grane i 840 zadataka (razredi 1–7). Svih 19 ishoda izdanja `g7-2026` pokriva po jedna tema.

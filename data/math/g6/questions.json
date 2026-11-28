@@ -275,10 +275,10 @@
     "topic": "mat-racionalni-brojevi",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Zapiši broj $0{,}75$ u obliku razlomka $\\frac{a}{b}$.",
-    "answer": "3/4",
-    "check": "(/ 3 4)",
-    "explanation": "$0{,}75$ je $75$ stotina: $0{,}75 = \\frac{75}{100}$. Skraćivanjem se dobija $\\frac{3}{4}$, jer je $75 : 25 = 3$ i $100 : 25 = 4$."
+    "prompt": "Broj $0{,}75$ zapisan je u obliku razlomka $\\frac{a}{b}$ koji se ne može skratiti. Koliki je zbir $a + b$? Upiši broj.",
+    "answer": "7",
+    "check": "(+ 3 4)",
+    "explanation": "$0{,}75$ je $75$ stotina: $0{,}75 = \\frac{75}{100}$. Skraćivanjem se dobija $\\frac{3}{4}$, jer je $75 : 25 = 3$ i $100 : 25 = 4$. Zbir brojioca i imenioca je $3 + 4 = 7$."
   },
   {
     "id": "mat-racionalni-brojevi-q2",
@@ -1213,9 +1213,13 @@
     "topic": "mat-jednakokraki-i-jednakostranicni-trougao",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Krov nastambe za psa čini trougao $ABC$ sa stranicama $AB = 90\\text{ cm}$, $BC = 90\\text{ cm}$ i $CA = 120\\text{ cm}$ (na slici su dužine u centimetrima). Ugao pri temenu $A$ iznosi $48^\\circ$. Koliki je ugao pri temenu $C$? Upiši broj stepeni.",
+    "prompt": "Krov nastambe za psa čini jednakokraki trougao $ABC$ s krakovima $AB$ i $BC$. Ugao pri temenu $A$ iznosi $48^\\circ$. Koliki je ugao pri temenu $B$? Upiši broj stepeni.",
+    "answer": "84",
+    "check": "(- 180 (* 2 48))",
+    "explanation": "Trougao je jednakokraki s krakovima $AB$ i $BC$, pa je stranica $CA$ osnovica. Uglovi uz osnovicu su jednaki, pa je i ugao pri temenu $C$ jednak $48^\\circ$. Zbir uglova trougla je $180^\\circ$, pa je ugao pri temenu $B$ jednak $180^\\circ - 48^\\circ - 48^\\circ = 84^\\circ$.",
     "figure": {
       "kind": "polygon",
+      "alt": "Jednakokraki trougao ABC s temenom B na vrhu, temenom A dole levo i temenom C dole desno. Osnovica je CA. Ugao pri temenu A iznosi 48 stepeni.",
       "vertices": [
         [
           -60,
@@ -1230,20 +1234,7 @@
           0
         ]
       ],
-      "sides": [
-        {
-          "index": 0,
-          "label": "90"
-        },
-        {
-          "index": 1,
-          "label": "90"
-        },
-        {
-          "index": 2,
-          "label": "120"
-        }
-      ],
+      "sides": [],
       "labels": [
         {
           "text": "A",
@@ -1265,12 +1256,8 @@
           "x": -36.248,
           "y": 10.575
         }
-      ],
-      "alt": "Trougao ABC. Stranica AB duga je 90 cm, stranica BC 90 cm, a stranica CA 120 cm. Ugao pri temenu A iznosi 48 stepeni."
-    },
-    "answer": "48",
-    "check": "48",
-    "explanation": "Dve stranice trougla su jednake, pa je trougao jednakokraki, a stranica $CA$ je osnovica. Uglovi uz osnovicu su jednaki, pa je i ugao pri temenu $C$ jednak $48^\\circ$."
+      ]
+    }
   },
   {
     "id": "mat-jednakokraki-i-jednakostranicni-trougao-q4",
@@ -1335,10 +1322,10 @@
     "topic": "mat-visina-trougla",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Mila je od daske isekla policu u obliku pravouglog trougla $ABC$ s pravim uglom pri temenu $C$. Stranica $BC$ duga je $5\\text{ cm}$, a stranica $AC$ duga je $12\\text{ cm}$. Kolika je visina tog trougla iz temena $B$? Upiši broj centimetara.",
-    "answer": "5",
-    "check": "5",
-    "explanation": "Visina iz temena $B$ mora biti normalna na stranicu $AC$. Stranica $BC$ već je normalna na $AC$, jer je ugao $C$ pravi. Zato je visina iz $B$ jednaka stranici $BC$ i duga je $5\\text{ cm}$."
+    "prompt": "Mila je od daske isekla policu u obliku pravouglog trougla $ABC$ s pravim uglom pri temenu $C$. Stranica $BC$ duga je $5\\text{ cm}$, a stranica $AC$ duga je $12\\text{ cm}$. Koliki je zbir dužina visina tog trougla iz temena $B$ i iz temena $A$? Upiši zbir u centimetrima.",
+    "answer": "17",
+    "check": "(+ 5 12)",
+    "explanation": "Visina iz temena $B$ mora biti normalna na stranicu $AC$, a stranica $BC$ već je normalna na $AC$, jer je ugao $C$ pravi. Zato je ta visina jednaka stranici $BC$, $5\\text{ cm}$. Istim razlogom je visina iz temena $A$ jednaka stranici $AC$, $12\\text{ cm}$, pa je zbir $5 + 12 = 17\\text{ cm}$."
   },
   {
     "id": "mat-uglovi-trougla-q1",
@@ -1634,10 +1621,10 @@
     "topic": "mat-konstrukcija-trougla-po-elementima",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Konstruišeš trougao $ABC$ iz tri stranice: $AB = 10\\text{ cm}$, $BC = 8\\text{ cm}$ i $CA = 6\\text{ cm}$. Nacrtaš duž $AB$ i iz temena $A$ opišeš luk poluprečnika $6\\text{ cm}$. Koliki poluprečnik treba da ima luk koji opišeš iz temena $B$? Upiši broj centimetara.",
-    "answer": "8",
-    "check": "8",
-    "explanation": "Luk iz temena $B$ mora sadržati teme $C$, a ono je od $B$ udaljeno koliko i stranica $BC$. Zato poluprečnik tog luka iznosi $8\\text{ cm}$."
+    "prompt": "Konstruišeš trougao $ABC$ iz tri stranice: $AB = 10\\text{ cm}$, $BC = 8\\text{ cm}$ i $CA = 6\\text{ cm}$. Nacrtaš duž $AB$ i iz temena $A$ opišeš luk poluprečnika $6\\text{ cm}$. Koliki je zbir poluprečnika oba lukova, onog iz $A$ i onog iz $B$? Upiši broj centimetara.",
+    "answer": "14",
+    "check": "(+ 6 8)",
+    "explanation": "Luk iz temena $B$ mora sadržati teme $C$, a ono je od $B$ udaljeno koliko i stranica $BC$. Zato poluprečnik tog luka iznosi $8\\text{ cm}$, a zbir poluprečnika oba lukova je $6 + 8 = 14\\text{ cm}$."
   },
   {
     "id": "mat-konstrukcija-trougla-po-elementima-q2",
@@ -1724,10 +1711,10 @@
     "topic": "mat-podudarnost-trouglova",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Trouglovi $ABC$ i $DEF$ su podudarni. Stranice prvog trougla dugačke su $5\\text{ cm}$, $7\\text{ cm}$ i $9\\text{ cm}$. U drugom trouglu poznate su stranice $DE = 5\\text{ cm}$ i $EF = 7\\text{ cm}$. Kolika je stranica $DF$? Upiši broj centimetara.",
-    "answer": "9",
-    "check": "(- (+ 5 7 9) 5 7)",
-    "explanation": "Podudarni trouglovi imaju jednake odgovarajuće stranice, pa im je i obim isti. Obim prvog trougla je $5 + 7 + 9 = 21\\text{ cm}$, pa je $DF = 21 - 5 - 7 = 9\\text{ cm}$."
+    "prompt": "Trouglovi $ABC$ i $DEF$ su podudarni. Stranice prvog trougla dugačke su $5\\text{ cm}$, $7\\text{ cm}$ i $9\\text{ cm}$. U drugom trouglu poznate su stranice $DE = 5\\text{ cm}$ i $EF = 7\\text{ cm}$. Koliki je obim drugog trougla? Upiši broj centimetara.",
+    "answer": "21",
+    "check": "(+ 5 7 9)",
+    "explanation": "Podudarni trouglovi imaju jednake odgovarajuće stranice, pa je $DF$ jednaka trećoj stranici prvog trougla, $9\\text{ cm}$. Obim drugog trougla je $5 + 7 + 9 = 21\\text{ cm}$."
   },
   {
     "id": "mat-podudarnost-trouglova-q2",
@@ -1762,10 +1749,10 @@
     "topic": "mat-podudarnost-trouglova",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Ana je na crvenom i plavom papiru precrtala isti trouglasti šablon za dve zastavice, a zatim je plavi trougao prevrnula na drugu stranu. Stranice crvenog trougla dugačke su $7\\text{ cm}$, $9\\text{ cm}$ i $11\\text{ cm}$. Na plavom trouglu Ana je izmerila dve stranice: $9\\text{ cm}$ i $11\\text{ cm}$. Kolika je treća stranica plavog trougla? Upiši broj centimetara.",
-    "answer": "7",
-    "check": "(- (+ 7 9 11) 9 11)",
-    "explanation": "Oba trougla nastala su iz istog šablona i poklapaju se kad se jedan prevrne, pa su podudarni. Obim crvenog trougla je $7 + 9 + 11 = 27\\text{ cm}$, a podudarni trouglovi imaju jednake odgovarajuće stranice, pa je treća stranica plavog trougla $27 - 9 - 11 = 7\\text{ cm}$."
+    "prompt": "Ana je na crvenom i plavom papiru precrtala isti trouglasti šablon za dve zastavice, a zatim je plavi trougao prevrnula na drugu stranu. Stranice crvenog trougla dugačke su $7\\text{ cm}$, $9\\text{ cm}$ i $11\\text{ cm}$. Na plavom trouglu Ana je izmerila dve stranice: $9\\text{ cm}$ i $11\\text{ cm}$. Koliki je obim plavog trougla? Upiši broj centimetara.",
+    "answer": "27",
+    "check": "(+ 7 9 11)",
+    "explanation": "Oba trougla nastala su iz istog šablona i poklapaju se kad se jedan prevrne, pa su podudarni. Podudarni trouglovi imaju jednake odgovarajuće stranice, pa je treća stranica plavog trougla $7\\text{ cm}$. Obim plavog trougla je $7 + 9 + 11 = 27\\text{ cm}$."
   },
   {
     "id": "mat-podudarnost-trouglova-q4",
@@ -1824,10 +1811,10 @@
     "topic": "mat-centar-opisane-i-upisane-kruznice",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Centar upisane kružnice trougla $ABC$ udaljen je $2\\text{ cm}$ od stranice $AB$. Koliko je udaljen od stranice $BC$? Upiši broj centimetara.",
-    "answer": "2",
-    "check": "2",
-    "explanation": "Upisana kružnica dodiruje sve tri stranice trougla, pa je njen centar jednako udaljen od svake stranice. To rastojanje je poluprečnik kružnice, pa iznosi $2\\text{ cm}$."
+    "prompt": "Centar upisane kružnice trougla $ABC$ udaljen je $2\\text{ cm}$ od stranice $AB$. Koliki je zbir udaljenosti centra od sve tri stranice trougla? Upiši broj centimetara.",
+    "answer": "6",
+    "check": "(* 3 2)",
+    "explanation": "Upisana kružnica dodiruje sve tri stranice trougla, pa je njen centar jednako udaljen od svake stranice. To rastojanje je poluprečnik kružnice, $2\\text{ cm}$, pa je zbir udaljenosti od sve tri stranice $2 + 2 + 2 = 6\\text{ cm}$."
   },
   {
     "id": "mat-centar-opisane-i-upisane-kruznice-q3",
@@ -2195,7 +2182,10 @@
     "topic": "mat-konstrukcija-paralelograma-i-trapeza",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Konstruišeš paralelogram $ABCD$ iz stranica $AB = 7\\text{ cm}$ i $BC = 4\\text{ cm}$ i ugla $\\angle ABC = 65^\\circ$, kao na slici. Kakva će stranica $CD$ biti dugačka kad završiš crtež? Upiši broj centimetara.",
+    "prompt": "Konstruišeš paralelogram $ABCD$ iz stranica $AB = 7\\text{ cm}$ i $BC = 4\\text{ cm}$ i ugla $\\angle ABC = 65^\\circ$, kao na slici. Koliki će obim paralelograma biti kad završiš crtež? Upiši broj centimetara.",
+    "answer": "22",
+    "check": "(* 2 (+ 7 4))",
+    "explanation": "Kad se crtež završi, $ABCD$ je paralelogram, a u paralelogramu su naspravne stranice jednake. Zato je $CD = AB = 7\\text{ cm}$ i $DA = BC = 4\\text{ cm}$, pa je obim $2 \\cdot (7 + 4) = 22\\text{ cm}$.",
     "figure": {
       "kind": "polygon",
       "vertices": [
@@ -2254,10 +2244,7 @@
         }
       ],
       "alt": "Paralelogram ABCD. Teme A je dole, B dole desno, C gore desno, D gore levo, levo od temena A. Stranice AB i CD su vodoravne. Stranica AB dugačka je 7 cm, a stranica BC 4 cm. Ugao uz teme B je 65 stepeni. Stranice CD i DA nisu označene, a ni ostali uglovi."
-    },
-    "answer": "7",
-    "check": "7",
-    "explanation": "Kad se crtež završi, $ABCD$ je paralelogram, a u paralelogramu su naspramne stranice jednake. Zato je $CD = AB = 7\\text{ cm}$."
+    }
   },
   {
     "id": "mat-konstrukcija-paralelograma-i-trapeza-q2",

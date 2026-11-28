@@ -912,10 +912,10 @@
     "topic": "mat-centralna-simetrija-i-translacija",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Duž $AB$ duga je $4\\text{ cm}$. Translacijom se ona pomera za $6\\text{ cm}$ udesno i dobija se duž $CD$. Koliko je duga duž $CD$? Upiši broj u centimetrima.",
-    "answer": "4",
-    "check": "4",
-    "explanation": "Translacijom svaka tačka prelazi isti put u istom smeru, pa duž menja mesto, ali ne i dužinu. Duž $CD$ je duga $4\\text{ cm}$, kao i duž $AB$."
+    "prompt": "Duž $AB$ duga je $4\\text{ cm}$. Translacijom se ona pomera za $6\\text{ cm}$ udesno i dobija se duž $CD$. Koliko su zajedno dugačke duži $AB$ i $CD$? Upiši broj u centimetrima.",
+    "answer": "8",
+    "check": "(+ 4 4)",
+    "explanation": "Translacijom svaka tačka prelazi isti put u istom smeru, pa duž menja mesto, ali ne i dužinu. Duž $CD$ je duga $4\\text{ cm}$ kao i duž $AB$, pa su zajedno dugačke $4 + 4 = 8\\text{ cm}$."
   },
   {
     "id": "mat-centralna-simetrija-i-translacija-q3",
@@ -942,10 +942,10 @@
     "topic": "mat-susedni-uporedni-unakrsni-uglovi",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Prave $a$ i $b$ su paralelne, a prava $c$ seče obe te prave. Dva unakrsna ugla koja pritom nastaju obeležena su brojevima $1$ i $2$, a ugao $1$ iznosi $65^\\circ$. Koliko stepeni iznosi ugao $2$?",
-    "answer": "65",
-    "check": "65",
-    "explanation": "Kad paralelne prave seče treća prava, unakrsni uglovi su jednaki. Zato je i ugao $2$ jednak uglu $1$: $65^\\circ$."
+    "prompt": "Prave $a$ i $b$ su paralelne, a prava $c$ seče obe te prave. Dva unakrsna ugla koja pritom nastaju obeležena su brojevima $1$ i $2$, a ugao $1$ iznosi $65^\\circ$. Koliko stepeni iznose uglovi $1$ i $2$ zajedno? Upiši broj stepeni.",
+    "answer": "130",
+    "check": "(* 2 65)",
+    "explanation": "Kad paralelne prave seče treća prava, unakrsni uglovi su jednaki. Zato je i ugao $2$ jednak uglu $1$, $65^\\circ$, pa oba zajedno iznose $65^\\circ + 65^\\circ = 130^\\circ$."
   },
   {
     "id": "mat-susedni-uporedni-unakrsni-uglovi-q2",
@@ -1127,10 +1127,10 @@
     "topic": "mat-paralelogram-osobine",
     "level": "basic",
     "type": "numeric",
-    "prompt": "U paralelogramu $ABCD$ stranica $AB$ je dugačka $7$ cm. Kolika je dužina stranice $CD$? Upiši samo broj.",
-    "answer": "7",
-    "check": "7",
-    "explanation": "U paralelogramu su naspravne stranice jednake. Stranica $CD$ je naspram stranice $AB$, pa je i ona dugačka $7$ cm."
+    "prompt": "U paralelogramu $ABCD$ stranica $AB$ je dugačka $7\\text{ cm}$. Koliko centimetara iznose stranice $AB$ i $CD$ zajedno? Upiši samo broj.",
+    "answer": "14",
+    "check": "(* 2 7)",
+    "explanation": "U paralelogramu su naspravne stranice jednake. Stranica $CD$ je naspram stranice $AB$, pa je i ona dugačka $7\\text{ cm}$. Zajedno iznose $14\\text{ cm}$."
   },
   {
     "id": "mat-paralelogram-osobine-q2",
@@ -1369,10 +1369,10 @@
     "topic": "mat-uporedjivanje-razlomaka-razliciti-imenioci",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Uporedi razlomke $\\frac{3}{4}$ i $\\frac{5}{6}$. Upiši veći od njih kao razlomak čiji je imenilac $12$.",
-    "answer": "10/12",
-    "check": "(/ 10 12)",
-    "explanation": "Proširi oba razlomka na imenilac $12$: $\\frac{3}{4} = \\frac{9}{12}$ i $\\frac{5}{6} = \\frac{10}{12}$. Pošto je $10 > 9$, veći je $\\frac{10}{12}$."
+    "prompt": "Uporedi razlomke $\\frac{3}{4}$ i $\\frac{5}{6}$. Za koliko je veći od njih veći od manjeg? Odgovor upiši kao razlomak čiji je imenilac $12$.",
+    "answer": "1/12",
+    "check": "(- (/ 5 6) (/ 3 4))",
+    "explanation": "Proširi oba razlomka na imenilac $12$: $\\frac{3}{4} = \\frac{9}{12}$ i $\\frac{5}{6} = \\frac{10}{12}$. Pošto je $10 > 9$, veći je $\\frac{5}{6}$, a razlika je $\\frac{10}{12} - \\frac{9}{12} = \\frac{1}{12}$."
   },
   {
     "id": "mat-uporedjivanje-razlomaka-razliciti-imenioci-q2",
@@ -2081,10 +2081,10 @@
     "topic": "mat-osna-simetrija",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Tačka $A$ udaljena je $4$ cm od ose simetrije $s$. Koliko centimetara je od ose $s$ udaljena slika $A'$ tačke $A$ u osnoj simetriji s obzirom na $s$? Upiši samo broj.",
-    "answer": "4",
-    "check": "4",
-    "explanation": "Slika tačke u osnoj simetriji leži s druge strane ose, na istom rastojanju od nje. Zato je i $A'$ udaljena $4$ cm od ose $s$."
+    "prompt": "Tačke $A$ i $B$ udaljene su $4\\text{ cm}$, odnosno $7\\text{ cm}$ od ose simetrije $s$. Njihove slike u osnoj simetriji s obzirom na $s$ su $A'$ i $B'$. Koliko centimetara iznose duži $AA'$ i $BB'$ zajedno? Upiši samo broj.",
+    "answer": "22",
+    "check": "(+ (* 2 4) (* 2 7))",
+    "explanation": "Slika tačke u osnoj simetriji leži s druge strane ose, na istom rastojanju od nje. Zato je $AA' = 8\\text{ cm}$, a $BB' = 14\\text{ cm}$, pa zajedno iznose $22\\text{ cm}$."
   },
   {
     "id": "mat-osna-simetrija-q2",

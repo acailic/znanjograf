@@ -67,8 +67,20 @@ class SheetTest(unittest.TestCase):
 
     def test_sheet_holds_only_choice_questions_in_the_grade(self):
         sheet = cueing.make_sheet(self.corpus, 2, script="lat", seed=3)
-        self.assertEqual([item["id"] for item in sheet["items"]], ["mat-poredjenje-do-100-q3"])
+        self.assertEqual([item["id"] for item in sheet["items"]], ["q001"])  # opaque: the id never names the topic
         self.assertEqual(len(sheet["items"][0]["choices"]), 3)
+
+    def test_key_maps_opaque_ids_and_judge_translates(self):
+        key = cueing.make_key(self.corpus, 1, seed=3)
+        self.assertEqual(sorted(key), [f"q{i:03d}" for i in range(1, 6)])
+        self.assertEqual(sorted(key.values()), sorted(q["id"] for q in choice_questions(self.corpus, 1)))
+        real = right_answers(self.corpus, 1)
+        inverse = {rid: opaque for opaque, rid in key.items()}
+        opaque = {inverse[rid]: option for rid, option in real.items()}
+        result = cueing.judge(self.corpus, 1, opaque, key=key)
+        self.assertEqual((result["n"], result["hits"]), (5, 5))
+        self.assertEqual(sorted(result["guessed"]), sorted(real))  # real ids come back, for the rework list
+        self.assertEqual(cueing.judge(self.corpus, 1, opaque)["hits"], 0)  # without the key nothing is hit
 
     def test_option_order_follows_the_seed_and_keeps_ids(self):
         question = self.corpus.questions["mat-brojevi-do-10-q3"]
@@ -76,7 +88,9 @@ class SheetTest(unittest.TestCase):
         seen = set()
         for seed in range(12):
             sheet = cueing.make_sheet(self.corpus, 1, script="lat", seed=seed)
-            item = next(i for i in sheet["items"] if i["id"] == question["id"])
+            key = cueing.make_key(self.corpus, 1, seed=seed)
+            opaque = next(o for o, rid in key.items() if rid == question["id"])
+            item = next(i for i in sheet["items"] if i["id"] == opaque)
             self.assertEqual({c["id"]: c["text"] for c in item["choices"]}, texts)
             seen.add(tuple(c["id"] for c in item["choices"]))
         self.assertGreater(len(seen), 1, "the seed must shuffle the options")
@@ -169,14 +183,24 @@ class CliTest(unittest.TestCase):
         sheet = self.root / "sheet.json"
         code, out = self.run_cli("--root", str(self.root), "cueing", "sheet", "--grade", "1", "--script", "lat", "--out", str(sheet))
         self.assertEqual(code, 0, out)
-        self.assertEqual(len(json.loads(sheet.read_text(encoding="utf-8"))["items"]), 5)
+        loaded = json.loads(sheet.read_text(encoding="utf-8"))
+        self.assertEqual(len(loaded["items"]), 5)
+        self.assertTrue(all(item["id"].startswith("q") for item in loaded["items"]))
+        key_file = self.root / "sheet.key.json"
+        self.assertTrue(key_file.exists(), out)
+        key = json.loads(key_file.read_text(encoding="utf-8"))
+        inverse = {rid: opaque for opaque, rid in key.items()}
         answers = self.root / "answers.json"
-        answers.write_text(json.dumps(wrong_answers(self.corpus, 1)), encoding="utf-8")
-        code, out = self.run_cli("--root", str(self.root), "cueing", "diff", "--grade", "1", "--answers", str(answers))
+        answers.write_text(json.dumps({inverse[rid]: option for rid, option in wrong_answers(self.corpus, 1).items()}), encoding="utf-8")
+        code, out = self.run_cli("--root", str(self.root), "cueing", "diff", "--grade", "1", "--answers", str(answers), "--key", str(key_file))
         self.assertEqual(code, 0, out)
         self.assertIn("n = 5", out)
         self.assertIn("p = 1.0000", out)
         self.assertIn("OK", out)
+        code, out = self.run_cli("--root", str(self.root), "cueing", "diff", "--grade", "1", "--answers", str(answers))
+        self.assertEqual(code, 1)
+        self.assertIn("šifrovane", out)
+        self.assertIn("--key", out)
 
     def test_diff_fails_and_names_the_candidates(self):
         answers = self.root / "answers.json"

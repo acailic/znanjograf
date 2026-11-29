@@ -105,7 +105,31 @@ class SheetTest(unittest.TestCase):
         forbidden = {"answer", "check", "explanation", "level", "topic", "points_to", "round_to", "grade", "mastery", "curriculum", "root_reason"}
         self.assertFalse(all_keys(sheet["items"]) & forbidden, all_keys(sheet["items"]) & forbidden)
         self.assertEqual(all_keys(sheet["items"]), {"id", "prompt", "figure", "choices", "text"})
-        self.assertEqual({item["id"] for item in sheet["items"]}, {q["id"] for q in grade_questions(self.corpus, 1)})
+        self.assertEqual([item["id"] for item in sheet["items"]], [f"q{i:03d}" for i in range(1, 17)])  # opaque: the id never names the topic
+        self.assertFalse(any("mat-" in json.dumps(item) for item in sheet["items"]))
+
+    def test_key_maps_opaque_ids_in_sheet_order(self):
+        key = classify.make_key(self.corpus, 1, seed=1)
+        sheet = classify.make_sheet(self.corpus, 1, script="lat", seed=1)
+        self.assertEqual(set(key), {item["id"] for item in sheet["items"]})
+        self.assertEqual(sorted(key.values()), sorted(q["id"] for q in grade_questions(self.corpus, 1)))
+        other = classify.make_key(self.corpus, 1, seed=2)
+        self.assertEqual(sorted(other.values()), sorted(key.values()))
+        self.assertNotEqual(list(other.items()), list(key.items()))  # the shuffle moves the real ids around
+
+    def test_diff_translates_opaque_answers_through_the_key(self):
+        key = classify.make_key(self.corpus, 1, seed=1)
+        real = perfect_answers(self.corpus, 1)
+        inverse = {real_id: opaque for opaque, real_id in key.items()}
+        opaque = {inverse[rid]: entry for rid, entry in real.items()}
+        self.assertTrue(all(rid.startswith("q") for rid in opaque))
+        self.assertEqual(classify.diff(self.corpus, 1, opaque, key=key), [])
+        opaque["q999"] = {"topic": "mat-brojevi-do-10", "level": "basic", "grade": 1}
+        self.assertIn({"id": "q999", "reasons": ["unknown"]}, classify.diff(self.corpus, 1, opaque, key=key))
+        # without the key every real question is missing and every opaque id is unknown: the tool must not guess
+        failures = classify.diff(self.corpus, 1, opaque)
+        self.assertEqual(len(failures), 33)
+        self.assertEqual(sorted({r for f in failures for r in f["reasons"]}), ["missing", "unknown"])
 
     def test_catalog_holds_every_topic_up_to_the_grade(self):
         sheet = classify.make_sheet(self.corpus, 2, script="lat", seed=1)
@@ -152,18 +176,31 @@ class CliTest(unittest.TestCase):
 
     def test_sheet_then_diff_round_trip(self):
         sheet = self.root / "sheet.json"
-        code, out = self.run_cli("--root", str(self.root), "classify", "sheet", "--grade", "1", "--script", "lat", "--out", str(sheet))
+        code, out = self.run_cli("--root", str(self.root), "classify", "sheet", "--grade", "1", "--script", "lat", "--seed", "1", "--out", str(sheet))
         self.assertEqual(code, 0, out)
         loaded = json.loads(sheet.read_text(encoding="utf-8"))
         self.assertEqual(len(loaded["items"]), 16)
         self.assertEqual(len(loaded["catalog"]), 4)
+        self.assertTrue(all(item["id"].startswith("q") for item in loaded["items"]))
+        key_file = self.root / "sheet.key.json"
+        self.assertTrue(key_file.exists(), out)
+        self.assertIn("sheet.key.json", out)
+        key = json.loads(key_file.read_text(encoding="utf-8"))
+        self.assertEqual(len(key), 16)
         corpus = helpers.fixture_corpus()
-        answers = perfect_answers(corpus, 1)
+        real = perfect_answers(corpus, 1)
+        inverse = {rid: opaque for opaque, rid in key.items()}
+        answers = {inverse[rid]: entry for rid, entry in real.items()}
         file = self.root / "answers.json"
         file.write_text(json.dumps(answers), encoding="utf-8")
-        code, out = self.run_cli("--root", str(self.root), "classify", "diff", "--grade", "1", "--answers", str(file))
+        code, out = self.run_cli("--root", str(self.root), "classify", "diff", "--grade", "1", "--answers", str(file), "--key", str(key_file))
         self.assertEqual(code, 0, out)
         self.assertTrue(out.endswith("OK\n"), out)
+        # opaque answers without the key: every id is unknown and the tool says why
+        code, out = self.run_cli("--root", str(self.root), "classify", "diff", "--grade", "1", "--answers", str(file))
+        self.assertEqual(code, 1)
+        self.assertIn("šifrovane", out)
+        self.assertIn("--key", out)
 
     def test_diff_reports_every_reason_and_exits_one(self):
         answers = perfect_answers(helpers.fixture_corpus(), 1)

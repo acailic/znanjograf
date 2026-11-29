@@ -228,6 +228,38 @@ def run_blind(args: argparse.Namespace) -> int:
     return 1 if failures else 0
 
 
+def _write_blind_sheet(out: Path, sheet: dict, key: dict) -> None:
+    """Write a blind sheet and, beside it, the key that translates its opaque ids; print both paths.
+
+    The key is a separate file on purpose: the reader opens the sheet and nothing else, and the
+    tool that checks the answers opens the key.
+    """
+    key_file = out.with_suffix(".key.json")
+    out.write_text(json.dumps(sheet, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    jsonio.dump(key, key_file)
+    print(f"list upisan: {out}; ključ (ne otvarati): {key_file}")
+
+
+def _load_key(path: Path | None) -> tuple[dict | None, str]:
+    if path is None:
+        return None, ""
+    try:
+        key = jsonio.load(path)
+    except jsonio.JsonError as exc:
+        return None, str(exc)
+    if not isinstance(key, dict):
+        return None, f"{path}: ključ mora biti objekat „šifrovani id“ → id zadatka"
+    return key, ""
+
+
+def _opaque_without_key(answers: dict, corpus, key: dict | None) -> bool:
+    """True when the answers use the sheet's opaque ids and no key was given: nothing can match."""
+    return not key and bool(answers) and all(question_id not in corpus.questions for question_id in answers)
+
+
+OPAQUE_HINT = "odgovori koriste šifrovane id-ove (q001…); dodaj --key <list>.key.json"
+
+
 def run_classify(args: argparse.Namespace) -> int:
     """``classify sheet`` writes unlabelled questions and the topic catalogue; ``classify diff`` reads the labels."""
     classify = _load("zg.classify")
@@ -236,18 +268,24 @@ def run_classify(args: argparse.Namespace) -> int:
         return NOT_IMPLEMENTED
     corpus = corpus_module.Corpus.load(args.subject, root=args.root)
     if args.action == "sheet":
-        text = json.dumps(classify.make_sheet(corpus, args.grade, script=args.script, seed=args.seed), ensure_ascii=False, indent=2) + "\n"
+        sheet = classify.make_sheet(corpus, args.grade, script=args.script, seed=args.seed)
         if args.out is None:
-            print(text, end="")
-        else:
-            args.out.write_text(text, encoding="utf-8")
-            print(f"list upisan: {args.out}")
+            print(json.dumps(sheet, ensure_ascii=False, indent=2) + "\n", end="")  # for looking at, not for a blind pass: no key is written
+            return 0
+        _write_blind_sheet(args.out, sheet, classify.make_key(corpus, args.grade, seed=args.seed))
         return 0
     answers, error = _merge_answer_files(args.answers, "„id zadatka“ → {topic, level, grade}")
     if error:
         print(error)
         return 1
-    failures = classify.diff(corpus, args.grade, answers)
+    key, error = _load_key(args.key)
+    if error:
+        print(error)
+        return 1
+    if _opaque_without_key(answers, corpus, key):
+        print(OPAQUE_HINT)
+        return 1
+    failures = classify.diff(corpus, args.grade, answers, key=key)
     for failure in failures:
         print(f"{failure['id']}: {', '.join(failure['reasons'])}")
     print(issues_module._summary(len(failures)))
@@ -262,18 +300,24 @@ def run_cueing(args: argparse.Namespace) -> int:
         return NOT_IMPLEMENTED
     corpus = corpus_module.Corpus.load(args.subject, root=args.root)
     if args.action == "sheet":
-        text = json.dumps(cueing.make_sheet(corpus, args.grade, script=args.script, seed=args.seed), ensure_ascii=False, indent=2) + "\n"
+        sheet = cueing.make_sheet(corpus, args.grade, script=args.script, seed=args.seed)
         if args.out is None:
-            print(text, end="")
-        else:
-            args.out.write_text(text, encoding="utf-8")
-            print(f"list upisan: {args.out}")
+            print(json.dumps(sheet, ensure_ascii=False, indent=2) + "\n", end="")
+            return 0
+        _write_blind_sheet(args.out, sheet, cueing.make_key(corpus, args.grade, seed=args.seed))
         return 0
     answers, error = _merge_answer_files(args.answers, "„id zadatka“ → id ponude")
     if error:
         print(error)
         return 1
-    result = cueing.judge(corpus, args.grade, answers)
+    key, error = _load_key(args.key)
+    if error:
+        print(error)
+        return 1
+    if _opaque_without_key(answers, corpus, key):
+        print(OPAQUE_HINT)
+        return 1
+    result = cueing.judge(corpus, args.grade, answers, key=key)
     print(f"n = {result['n']}, pogodaka = {result['hits']}, p = {_decimal(result['p'])}")
     if result["n"] == 0:
         print("nema zadataka s ponudama u ovom razredu; nema šta da se testira")
@@ -415,6 +459,7 @@ def build_parser() -> argparse.ArgumentParser:
     classify_diff = classify_action.add_parser("diff", help="poredi etikete čitaoca s bankom")
     classify_diff.add_argument("--grade", type=int, required=True)
     classify_diff.add_argument("--answers", type=Path, required=True, nargs="+", help="jedan ili više fajlova; kasniji pobeđuje")
+    classify_diff.add_argument("--key", type=Path, default=None, help="ključ lista (<list>.key.json) kad su id-ovi šifrovani")
     cueing = sub.add_parser("cueing", help="test ponuda: samo ponude, pogađanje tačne i probit slučaja")
     cueing_action = cueing.add_subparsers(dest="action", required=True)
     cueing_sheet = cueing_action.add_parser("sheet", help="samo ponude, bez teksta zadatka")
@@ -425,6 +470,7 @@ def build_parser() -> argparse.ArgumentParser:
     cueing_diff = cueing_action.add_parser("diff", help="poredi pogođaje sa slučajem")
     cueing_diff.add_argument("--grade", type=int, required=True)
     cueing_diff.add_argument("--answers", type=Path, required=True, nargs="+", help="jedan ili više fajlova; kasniji pobeđuje")
+    cueing_diff.add_argument("--key", type=Path, default=None, help="ključ lista (<list>.key.json) kad su id-ovi šifrovani")
     unmapped = sub.add_parser("unmapped", help="spisak ishoda bez teme: pokaži razliku ili je upiši")
     unmapped.add_argument("--write", action="store_true", help="upiši spisak koji tačno odgovara korpusu")
     ledger = sub.add_parser("ledger", help="evidencija: zabeleži da je kapija prošla za jedan razred")

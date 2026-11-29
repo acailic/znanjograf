@@ -12,7 +12,9 @@ Naredba
 python3 -m zg cueing sheet --grade <R> --script lat --out _work/blind/g<R>-cueing.json
 ```
 
-upisuje list `_work/blind/g<R>-cueing.json`, JSON oblika `{"grade": <R>, "script": "lat", "items": [...]}`.
+upisuje list `_work/blind/g<R>-cueing.json`, JSON oblika `{"grade": <R>, "script": "lat", "items": [...]}`, i, pored njega, ključ `_work/blind/g<R>-cueing.key.json`.
+
+**Ključ ne otvaraj.** On prevodi šifrovane oznake zadataka (`q001`, …) u prave id-ove, u kojima je ime teme. Ključ koristi samo alat, na kraju.
 
 Svaka stavka niza `items` je jedan zadatak s ponudama:
 
@@ -23,7 +25,7 @@ Ne dobijaš tekst zadatka, sliku, odgovor, objašnjenje, nivo ni temu. To je poe
 
 ## Šta upisuješ
 
-Fajl `_work/blind/g<R>-cueing-answers.json` je JSON objekat: ključ je `id` zadatka, vrednost je `id` jedne ponude iz njegovog `choices`. Za svaki zadatak upiši jednu ponudu, onu koja ti najviše liči na tačan odgovor. Ako nijedna ne izdvaja, upiši bilo koju: i to je podatak.
+Fajl `_work/blind/g<R>-cueing-answers.json` je JSON objekat: ključ je `id` zadatka sa lista (`q001`, …), vrednost je `id` jedne ponude iz njegovog `choices`. Za svaki zadatak upiši jednu ponudu, onu koja ti najviše liči na tačan odgovor. Ako nijedna ne izdvaja, upiši bilo koju: i to je podatak.
 
 Nemoj pogađati po rasporedu (`b` za sve) niti po slovu: gledaj samo tekst ponuda.
 
@@ -34,7 +36,7 @@ Upiši fajl posle prvih nekoliko zadataka i dopunjuj ga kako radiš. Na kraju pr
 Zatim pokreni, iz korena repozitorijuma:
 
 ```
-python3 -m zg cueing diff --grade <R> --answers _work/blind/g<R>-cueing-answers.json
+python3 -m zg cueing diff --grade <R> --key _work/blind/g<R>-cueing.key.json --answers _work/blind/g<R>-cueing-answers.json
 ```
 
 Alat ispisuje koliko je zadataka bilo (`n`), koliko si pogodio (`pogodaka`) i kolika je tačna verovatnoća da si toliko pogodio slučajno (`p`). Ako je `p` ispod `1/20` (0.0500), ispisuje `p < 1/20: ponude odaju odgovor` i spisak zadataka koje si pogodio, kao kandidate za prepravku. Nema presude: svaki ispisani kandidat se prepravlja, dok alat ne izbaci `OK`.

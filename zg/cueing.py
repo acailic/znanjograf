@@ -23,21 +23,36 @@ def make_sheet(corpus: Corpus, grade: int, script: str = blind.CYRILLIC, seed=No
     """The options of every choice question of one grade, without the question, in ``script``.
 
     An item is ``{"id", "choices": [{"id", "text"}]}`` and nothing else: no prompt, figure, answer,
-    level or topic. The options of each item are shuffled by ``random.Random(seed)``, so a reader
-    cannot read the answer off its position.
+    level or topic. The ``id`` is opaque (``q001``, … in the shuffled order): a real id names the
+    topic. The options of each item are shuffled by ``random.Random(seed)``, so a reader cannot read
+    the answer off its position; ``make_key`` with the same ``seed`` gives the mapping the sheet withholds.
     """
     if script not in (blind.LATIN, blind.CYRILLIC):
         raise ValueError(f"nepoznato pismo: {script!r}")
+    items, _ = _renamed(corpus, grade, script, seed)
+    return {"grade": grade, "script": script, "items": items}
+
+
+def make_key(corpus: Corpus, grade: int, seed=None) -> dict:
+    """The opaque id of every item of ``make_sheet(corpus, grade, seed=seed)`` → the question's real id."""
+    _, key = _renamed(corpus, grade, blind.LATIN, seed)
+    return key
+
+
+def _renamed(corpus: Corpus, grade: int, script: str, seed) -> tuple[list[dict], dict[str, str]]:
     text = _cyrillic(corpus) if script == blind.CYRILLIC else blind._unchanged
     shuffler = random.Random(seed)
+    key = {}
     items = []
     for question in questions_of_grade(corpus, grade):
         if question.get("type") != "choice":
             continue
         choices = [{"id": choice.get("id"), "text": text(choice.get("text") or "")} for choice in question.get("choices") or []]
         shuffler.shuffle(choices)
-        items.append({"id": question.get("id"), "choices": choices})
-    return {"grade": grade, "script": script, "items": items}
+        opaque = f"q{len(items) + 1:03d}"
+        key[opaque] = question.get("id")
+        items.append({"id": opaque, "choices": choices})
+    return items, key
 
 
 def p_value(option_counts: list[int], hits: int) -> Fraction:
@@ -58,14 +73,17 @@ def p_value(option_counts: list[int], hits: int) -> Fraction:
     return sum(ways[hits:], Fraction(0))
 
 
-def judge(corpus: Corpus, grade: int, answers: dict) -> dict:
+def judge(corpus: Corpus, grade: int, answers: dict, key: dict | None = None) -> dict:
     """How many of the grade's choice questions a reader guessing from the options alone got right.
 
-    ``answers`` maps question id to option id. A question without an answer, or with an option id
+    ``answers`` maps question id to option id; with ``key`` (from ``make_key``) the ids are the
+    sheet's opaque ones and are translated first. A question without an answer, or with an option id
     that is not one of its options, is a miss. ``p`` is the exact probability of ``hits`` or more
-    by chance; ``passed`` is ``p >= ALPHA``; ``guessed`` lists the questions answered right, in
-    file order, as the candidates whose options give the answer away.
+    by chance; ``passed`` is ``p >= ALPHA``; ``guessed`` lists the questions answered right, with their
+    real ids, in file order: the candidates whose options give the answer away.
     """
+    if key:
+        answers = {key.get(question_id, question_id): option for question_id, option in answers.items()}
     questions = [question for question in questions_of_grade(corpus, grade) if question.get("type") == "choice"]
     guessed = []
     counts = []

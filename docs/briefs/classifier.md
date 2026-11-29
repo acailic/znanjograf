@@ -12,7 +12,9 @@ Naredba
 python3 -m zg classify sheet --grade <R> --script lat --out _work/blind/g<R>-classify.json
 ```
 
-upisuje list `_work/blind/g<R>-classify.json`, JSON oblika `{"grade": <R>, "script": "lat", "catalog": [...], "items": [...]}`.
+upisuje list `_work/blind/g<R>-classify.json`, JSON oblika `{"grade": <R>, "script": "lat", "catalog": [...], "items": [...]}`, i, pored njega, ključ `_work/blind/g<R>-classify.key.json`.
+
+**Ključ ne otvaraj.** On prevodi šifrovane oznake zadataka (`q001`, `q002`, …) u prave id-ove, u kojima je ime teme. Zato su oznake na listu šifrovane: ni iz oznake ne sme da se vidi tema. Ključ koristi samo alat, na kraju.
 
 `catalog` je katalog tema: za svaku temu do tog razreda (`id`, `grade`, `name`, `summary`). Temu imenuješ njenim `id`-om iz kataloga.
 
@@ -27,7 +29,7 @@ Ne dobijaš odgovor, objašnjenje, nivo ni temu. Poenta je upravo to: etiketa mo
 
 ## Šta upisuješ
 
-Fajl `_work/blind/g<R>-classify-answers.json` je JSON objekat: ključ je `id` zadatka, vrednost je objekat sa poljima:
+Fajl `_work/blind/g<R>-classify-answers.json` je JSON objekat: ključ je `id` zadatka sa lista (`q001`, …), vrednost je objekat sa poljima:
 
 - `topic` — `id` teme iz kataloga koju zadatak, po tvom čitanju, ispituje. Ako se dvoumiš između dve teme, upiši onu koju zadatak pre svega ispituje, a drugu pominji u `notes`.
 - `level` — `"basic"` ili `"standard"`. Osnovni zadatak traži jedan korak i poznati postupak; standardni traži povezivanje, više koraka ili tumačenje.
@@ -43,10 +45,10 @@ Upiši fajl posle prvih nekoliko zadataka i dopunjuj ga kako radiš. Ne čekaj k
 Zatim pokreni, iz korena repozitorijuma:
 
 ```
-python3 -m zg classify diff --grade <R> --answers _work/blind/g<R>-classify-answers.json
+python3 -m zg classify diff --grade <R> --key _work/blind/g<R>-classify.key.json --answers _work/blind/g<R>-classify-answers.json
 ```
 
-Alat ispisuje svaki zadatak koji nije prošao i razlog: `topic` (druka tema), `level` (druka nivo), `grade` (najniži razred viši od razreda teme, ili nije broj od 1 do 8), `missing` (nema odgovora) ili `unknown` (id koji nije zadatak ovog razreda). Nema presude: svaki ispisani zadatak se prepravlja, dok alat ne izbaci `OK`.
+Alat prevodi šifrovane oznake ključem i ispisuje svaki zadatak koji nije prošao, s pravim id-om i razlogom: `topic` (druka tema), `level` (druka nivo), `grade` (najniži razred viši od razreda teme, ili nije broj od 1 do 8), `missing` (nema odgovora) ili `unknown` (id koji nije zadatak ovog razreda). Nema presude: svaki ispisani zadatak se prepravlja, dok alat ne izbaci `OK`.
 
 ## Završni izveštaj (kratko)
 

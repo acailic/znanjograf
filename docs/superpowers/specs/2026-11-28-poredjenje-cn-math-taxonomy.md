@@ -1,47 +1,61 @@
 # Poređenje sa cn-math-taxonomy: šta Znanjografu nedostaje
 
-**Datum:** 2026-11-28 · **Izvor:** javni repozitorijum `xiaoyang111222/cn-math-taxonomy` na dan 28. 11. 2026 (podaci v2026.11.27): README, `docs/questions.md`, `docs/site-features.md`, `docs/edition-mappings.md`, `docs/standards-mapping.md`, CI i `package.json`. Pročitana su samo ta dokumenta i spisak fajlova; podaci nisu preuzimani.
+**Datum:** 2026-11-28, pregled ponovljen 2026-11-29. **Izvor:** javni repozitorijum `xiaoyang111222/cn-math-taxonomy` na komitu `5789080` (29. 11. 2026; poslednje izdanje podataka je i dalje v2026.11.27). Pročitani su README, `docs/questions.md`, `docs/site-features.md`, `docs/edition-mappings.md`, `docs/standards-mapping.md`, CI, `package.json`, poruke komita od 28. do 29. 11. i prijava #77. Podaci nisu preuzimani.
 
 Ovaj dokument beleži samo ideje i zapažanja. Iz tog repozitorijuma se ne prenosi ni tekst, ni podaci, ni kod (AGENTS.md).
 
 ## 1. Šta je cn-math-taxonomy danas
 
-- **Obim:** 11 predmeta, 4 231 tema, 6 700 grana, 17 092 zadatka i 1 039 stavki standarda. Samo matematika ima 880 tema za 1–12. razred (osnovna škola, srednja škola i gimnazija) i 3 667 zadataka.
-- **Od 25. 11. 2026. repozitorijum sadrži samo podatke i alat.** Sajt (math.pansgo.com: mapa, dijagnostika, profili dece, sveska grešaka, PWA, backend) prešao je u privatni repozitorijum. Licenca je CC BY-NC 4.0, a komercijalna upotreba se plaća.
-- **Podaci:** ravni fajlovi `topics.json`, `dependencies.json` i `questions.json` (uz isti sadržaj podeljen po predmetima). Uz njih idu stavke standarda sa ocenom pouzdanosti mapiranja (`exact`/`inferred`) i `data/mappings/`, gde su teme preslikane na udžbenike drugih izdavača.
-- **Provere:** `validate.py`; `verify_questions.py`, koji odgovore računa Python izrazom kroz `ast` beli spisak, sa tolerancijom za float; `check_figures.py`; `check_doc_numbers.py`, koji proverava da li brojevi u dokumentima odgovaraju podacima; „drugi prolaz“, odnosno slepo rešavanje. Odgovori slepih rešavača čuvaju se u `data/_second_pass/` kao dokaz.
-- **Izdanja:** GitHub Releases. Verzija je datum, a uz nju ide zip paket podataka i opis podataka.
+- **Obim (README, 29. 11.):** 11 predmeta, 4 234 teme, 6 671 grana i 17 104 zadatka. Prema tabeli u README-u, matematika ima 880 tema za 1–12. razred i 3 667 zadataka.
+- **Sajt i licenca:** od 25. 11. 2026. repozitorijum sadrži samo podatke i alat. Sajt (math.pansgo.com: mapa, dijagnostika s demo vezom, profili dece, sveska grešaka, PWA, backend) prešao je u privatni repozitorijum. Licenca je CC BY-NC 4.0, a komercijalna upotreba se plaća.
+- **Podaci:** ravni fajlovi `topics.json`, `dependencies.json` i `questions.json`, uz isti sadržaj podeljen po predmetima. Uz njih idu stavke standarda sa ocenom pouzdanosti mapiranja (`exact`/`inferred`) i `data/mappings/`, gde su teme preslikane na udžbenike drugih izdavača.
+- **Provere:** `validate.py`; `verify_questions.py`, koji odgovore računa Python izrazom kroz `ast` beli spisak, sa tolerancijom za float; `check_figures.py`; `check_doc_numbers.py`; „drugi prolaz“, odnosno slepo rešavanje. Odgovori slepih rešavača čuvaju se u `data/_second_pass/` kao dokaz.
+- **Izdanja:** GitHub Releases. Verzija je datum, a uz nju ide zip paket podataka i opis podataka. README kaže da `main` može biti noviji od poslednjeg izdanja.
+
+**Novo od 28. 11.:**
+- **Brojevi u dokumentima:** CI sada pokreće `check_doc_numbers.py`, a provera obuhvata i opis u `package.json`.
+- **Prijava #77:** četiri grane imale su isti šablonski razlog i nisu imale nastavnu vezu. Kao posledica, iz nauke je obrisano 35 grana, a 26 početnih tema dobilo je `root_reason`.
+- **Zbirne teme:** u tri knjige osnovne škole dodata je po jedna zbirna tema za celu knjigu (4 zadatka, 2 grane).
+- **Slike:** matematici osnovne škole dodato je 288 slika, od toga 12 slika u ponudama.
+- **Prijave sa sajta:** jedan zadatak je ispravljen posle prijave korisnika sajta.
+- **Novi podaci:** preslikavanja za šangajsko izdanje matematike u srednjoj školi (nacrt, 239 tema) i za englesko izdanje u osnovnoj školi.
 
 ## 2. Gde je Znanjograf već jači
 
 | Oblast | Znanjograf | cn-math-taxonomy |
 |---|---|---|
 | Provera odgovora | S-izraz računat u `Fraction`, bez `eval` | Python izraz kroz `ast` beli spisak, float s tolerancijom |
-| Slepi prolaz | svaki zadatak 1–6. razreda, s kapijom sumnje (`unique`, `assumptions`, branjive ponude) | samo deo zadataka; srednja škola nema slepi prolaz |
-| Grane | protivnički pregled u krugovima, strogi test | „hard/soft je AI procena, nepregledano“ |
+| Slepi prolaz | svaki zadatak 1–8. razreda, s kapijom sumnje (`unique`, `assumptions`, branjive ponude) | samo deo zadataka; srednja škola nema slepi prolaz |
+| Grane | protivnički pregled u krugovima, strogi test; svih 374 razloga su različiti | „hard/soft je AI procena, nepregledano“; šablonski razlozi uhvaćeni tek prijavom #77 |
+| Teme bez preduslova | `root_reason` je obavezan (V6) | dodaje se ručno, posle prijave |
+| Odgovor vidljiv u tekstu | sken 1–8. razreda i čitaoci u ulozi nastavnika (alat je van repozitorijuma, vidi §3, stavka 3) | nema |
 | Evidencija | `ledger.json` s hešom: izmena posle prolaza čini zapis zastarelim | statičan `verification_report.json` |
 | Pokrivenost programa | kapija V7 u oba smera, `unmapped.json` s razlogom | samo upozorenje (`STRICT_STANDARDS` opcija) |
+| Dijagnostika celine | po temi, po tematskoj celini i za ceo razred | dodaju zbirnu temu za celu knjigu |
 | Pisma i sajt | latinica i ćirilica; sajt je otvoren (MIT) | sajt zatvoren |
 | Licenca podataka | CC BY 4.0, dozvoljena i komercijalna upotreba | CC BY-NC 4.0 |
 
 ## 3. Šta nedostaje i vredi uraditi
 
-Stanje „kod nas“ je izmereno `python3 -m zg status` 28. 11. 2026.
+Stanje „kod nas“ je izmereno 29. 11. 2026. komandama `python3 -m zg status` i `python3 -m zg report` nad komitom `5f22266`. Nekomitovane izmene druge sesije ne ulaze u merenje: to je pregled svih čvrstih grana 5, 7. i 8. razreda, koji trenutno ostavlja 8 grana zastarelim.
+
+**Zatvoreno od 28. 11.:**
+- **Sadržaj 5–8. razreda:** sva tri prolaza (`verify`, `blind-solve`, `edges`) su zelena za 1–8. razred, nijedan zapis nije zastareo, a 8. razred ima 92 zadatka. Zatvorili su ga komiti `816d232`, `2f4c6a1`, `154956a` i `9b2f97c`.
 
 | # | Nedostatak | Kod cn | Kod nas | Prioritet | Plan |
 |---|---|---|---|---|---|
-| 1 | **Sadržaj 5–8. razreda nije prošao kapije.** 8. razred nema nijedan zadatak; u evidenciji su zastareli `verify` za 5–7. razred (132, 140 i 120), `blind-solve` (22, 20 i 120) i svih 209 grana 5–8. razreda; 1. razred ima 4 zastarele grane, a 3. i 4. razred po jedan zastareo `verify` | pun obim | 1–4. razred završen | P0 | [sadržaj](../plans/2026-11-28-content-5-8-and-2027.md) |
-| 2 | **Brojevi u dokumentima kucani ručno, i već netačni.** `docs/program.md:103` i `docs/poznata-ogranicenja.md:5` kažu „112 tema, 448 zadataka“, a u podacima je 233 i 840 | `check_doc_numbers.py` | proverava se samo tabela u README-u | P0 | [brojevi](../plans/2026-11-28-doc-counts.md) |
-| 3 | **Postupak pregleda živi van repozitorijuma.** Uputstva rešavačima i čitaocima grana (`SOLVER-`, `READER-`, `EDGE-REVIEW-BRIEF.md`) i skripte (`accept.py`, `partial-diff.py`, `edge_packet.py`) su u `_work/`, koji git ignoriše; odgovori rešavača se ne čuvaju | `scripts/second_pass.py`, odgovori u `data/_second_pass/` | nova sesija ne može da ponovi pregled | P0 | [kapije](../plans/2026-11-28-review-gates.md) |
-| 4 | **Slepi klasifikator i test ponuda nemaju komande** (`classify`, `cueing`: `never_run` u svakom razredu) | dnevnik izmena ometača | spec §9.6–9.7 propisuje, nije urađeno | P1 | [kapije](../plans/2026-11-28-review-gates.md) |
-| 5 | **Izdanja programa 2027/28. za 1. i 5. razred** (spec §3, faze 1, 3 i 4). Ti programi važe od septembra 2027. | usklađivanje s revizijom standarda 2025 (`moe2025-alignment.md`) | nije upisano | P1 | [sadržaj](../plans/2026-11-28-content-5-8-and-2027.md), deo B |
+| 1 | **Slepi klasifikator i test ponuda nemaju komande** (`classify`, `cueing`). U svih 8 razreda imaju `never_run`, i to su jedine kapije koje fale | dnevnik izmena ometača | spec §9.6–9.7 ih propisuje; nisu urađeni | P0 | [kapije](../plans/2026-11-28-review-gates.md), zadaci 4–5; [sadržaj](../plans/2026-11-28-content-5-8-and-2027.md), zadatak 1 |
+| 2 | **Brojevi u dokumentima kucani ručno.** U `HEAD` se slažu s podacima (`docs/program.md:103`: 233 teme, 932 zadatka; `docs/poznata-ogranicenja.md:5`: 374 grane), ali nekomitovani pregled grana već menja 374 u 373 | `check_doc_numbers.py`, od 29. 11. u CI | proverava se samo tabela u README-u | P0 | [brojevi](../plans/2026-11-28-doc-counts.md) |
+| 3 | **Postupak pregleda je van repozitorijuma, i taj deo raste.** U `_work/blind/` je 8 uputstava (rešavač, čitalac, pregled grana, drugi krug, svih čvrstih grana) i 40-ak skripti. Sken „odgovor u tekstu“ (`scan-g5-8.py`, `SCAN-BRIEF.md`) je u `../_work/`, potpuno izvan repozitorijuma, s apsolutnim putanjama. Posle tog skena popravljena su 54 zadatka (komiti `042c3c6`, `0968832`, `9b2f97c`) | `scripts/second_pass.py`, odgovori u `data/_second_pass/` | nova sesija ne može da ponovi nijedan od tih pregleda | P0 | [kapije](../plans/2026-11-28-review-gates.md), zadaci 1–3 i 6 |
+| 4 | **Izdanja programa 2027/28. za 1. i 5. razred** (spec §3, faze 1, 3 i 4). Ti programi važe od septembra 2027. | usklađivanje s revizijom standarda 2025 | nije upisano | P1 | [sadržaj](../plans/2026-11-28-content-5-8-and-2027.md), deo B |
+| 5 | **Verzionisano izdanje podataka:** zip s oba pisma i opisom podataka, verzija je datum | Releases `v2026.11.27`, zip, opis | nema taga ni izdanja (spec faza 8) | P1 | [izdanje](../plans/2026-11-28-data-release.md) |
 | 6 | **Nastavnički pregled:** nema lista za štampu ni komande za upis pregleda. Provera i prikaz za `review/teachers.json` postoje, ali fajl ne postoji | nema ni oni | spec §7, §9.9, §12.1 | P1 | [pregled](../plans/2026-11-28-teacher-review.md) |
-| 7 | **Verzionisano izdanje podataka:** zip s oba pisma i opisom podataka, verzija je datum | Releases `v2026.11.27` + zip + opis | nema taga ni izdanja (spec faza 8) | P1 | [izdanje](../plans/2026-11-28-data-release.md) |
-| 8 | **Preslikavanje na udžbenike izdavača.** Tema ostaje jedna, a preslikavanje kaže gde je u udžbeniku izdavača X | `data/mappings/` i `docs/edition-mappings.md` | teme su vezane za program, ne za udžbenik | P2 | posle odluke (§5) |
+| 7 | **Prijava greške iz dijagnostike.** Kod nas mapa ima vezu „prijavi“ s id-om teme (`site/js/pages/map.js:224`), a zadatak u dijagnostici i u rezultatu nema nijednu | ispravka zadatka po prijavi sa sajta (`a996e1a`) | učenik ili roditelj koji vidi grešku nema kuda da je pošalje | P2 | jedan komit: veza na `pogresan-zadatak.yml` s id-om zadatka u naslovu |
+| 8 | **Preslikavanje na udžbenike izdavača.** Tema ostaje jedna, a preslikavanje kaže gde je u udžbeniku izdavača X | `data/mappings/` (nova: šangajsko izdanje srednje škole, englesko izdanje) | teme su vezane za program, ne za udžbenik | P2 | posle odluke (§5) |
 | 9 | **Sajt, rezultat:** put popravke kao graf s označenim rupama; slika za deljenje; izbor dubine okoline na mapi (1, 2, 3 nivoa ili svi preci); demo veza „probaj odmah“ | sve postoji | put je lista, deljenje je veza | P2 | posle odluke (§5) |
-| 10 | **README:** snimci ekrana i demo veza; `README.en.md` (spec §4 ga navodi) | 7 snimaka, demo veza | nema | P2 | posle sadržaja |
-| 11 | **Zajednica:** `CODE_OF_CONDUCT.md`, šablon za PR, `ISSUE_TEMPLATE/config.yml` | sve postoji | samo issue šabloni | P3 | sitno, jedan komit |
-| 12 | **Tabela u README-u:** broj čvrstih i mekih grana po razredu | čvrste i meke po nivou | samo ukupan broj grana | P3 | [brojevi](../plans/2026-11-28-doc-counts.md), zadatak 3 |
+| 10 | **README:** snimci ekrana i demo veza; `README.en.md` (spec §4 ga navodi) | snimci, demo veza | nema | P2 | posle sadržaja |
+| 11 | **Zajednica:** `CODE_OF_CONDUCT.md`, šablon za PR, `ISSUE_TEMPLATE/config.yml` | sve postoji | samo 4 šablona za prijave | P3 | sitno, jedan komit |
+| 12 | **Tabela u README-u:** broj čvrstih i mekih grana po razredu (zbir postoji u `zg report`: 39 čvrstih, 335 mekih) | čvrste i meke po nivou | samo ukupan broj grana | P3 | [brojevi](../plans/2026-11-28-doc-counts.md), zadatak 3 |
 
 ## 4. Kod cn postoji, a Znanjograf to namerno nema (spec §15)
 
@@ -51,24 +65,26 @@ Stanje „kod nas“ je izmereno `python3 -m zg status` 28. 11. 2026.
 | Napredni nivo (`advanced`, `challenge`) | Ostaje van obima: dijagnostika traži osnovni i standardni nivo. |
 | Kratak tekstualni odgovor i samoprocena (`short`, `self`) | Ostaje van obima: mašinska provera svakog odgovora je prednost. |
 | Profili dece, sveska grešaka, PWA, backend, nalozi | Ostaje van obima: odgovori ne napuštaju pregledač. |
-| Ravan izvoz u jednom fajlu | `_site/podaci/index.lat.json` to već daje; izdanje (plan 7) ga pakuje. |
-| **4–5 zadataka po temi (kod nas tačno 4)** | **Razmotriti.** Sa 4 zadatka ponovni test brzo vraća iste zadatke. Peti i šesti zadatak dodati posle plana za sadržaj. |
-| **Višestruki numerički odgovor (`unordered`)** | **Za 8. razred pitati jednu nepoznatu** (npr. „koliko je $x$“). Polje dodati tek ako slepi prolaz pokaže potrebu. |
-| **Slike ponuda i slike tela** | 8. razred su većinom tela, a spec isključuje njihove slike. Zadaci se pišu tekstom (dozvoljeno); slike tela su posebna odluka posle 8. razreda. |
+| Ravan izvoz u jednom fajlu | `_site/podaci/index.lat.json` to već daje; izdanje (plan 5) ga pakuje. |
+| Zbirna tema za celu knjigu | Ne raditi. Dijagnostika celine i celog razreda daje isto bez veštačke teme, koja bi kvarila graf. |
+| **4–5 zadataka po temi (kod nas tačno 4)** | **Razmotriti.** Sa 4 zadatka ponovni test brzo vraća iste zadatke. Peti i šesti zadatak dodati posle stavke 1. |
+| **Višestruki numerički odgovor (`unordered`)** | U 8. razredu se pita jedna nepoznata (npr. „koliko je $x$“). Polje dodati tek ako slepi prolaz pokaže potrebu. |
+| **Slike u ponudama i slike tela** | Zadaci 8. razreda o telima pisani su tekstom. Slike tela i slike u ponudama su posebna odluka. |
 
-Jedna rupa nije iz cn nego naša: `points_to` se proverava, ali ga motor ne koristi. Pogrešna ponuda mogla bi da odvede dijagnostiku pravo na pretka na koga pokazuje. To je kandidat za posle plana za sadržaj.
+Jedna rupa nije iz cn nego naša: `points_to` se proverava, ali ga motor ne koristi. Pogrešna ponuda mogla bi da odvede dijagnostiku pravo na pretka na koga pokazuje. To je kandidat za posle stavke 1.
 
 ## 5. Odluke koje čekaju vlasnika
 
 1. **Udžbenici (#8):** kojih izdavača (Klett, Novi Logos, Zavod za udžbenike, BIGZ, Eduka, Gerundijum…) i šta se upisuje. Predlog: samo naziv poglavlja i strana, kao činjenica s uputom na izdanje, bez ikakvog teksta iz udžbenika.
 2. **Slika za deljenje (#9):** sa QR kodom ili bez njega. QR traži sopstveni koder (nijedan CDN, samo standardna biblioteka), a bez QR-a slika nosi samo adresu sajta.
-3. **Odgovori rešavača kao dokaz (#3):** da li se čuvaju u repozitorijumu (`evidence/`). Kod cn su javni, ali uvećavaju repozitorijum.
+3. **Odgovori pregledača kao dokaz (#3):** da li se čuvaju u repozitorijumu (`evidence/`). Kod cn su javni, ali uvećavaju repozitorijum.
+4. **Sken „odgovor u tekstu“ kao kapija (#3):** da li postaje šesta kapija u `ledger.GATES` (`scan`, ocena čitaoca po zadatku). Predlog: da. Bez toga izmena zadatka posle skena ne ostavlja trag u `zg status`. Traži dopunu spec-a §9.
 
 ## 6. Redosled
 
-1. [Brojevi u dokumentima](../plans/2026-11-28-doc-counts.md): mali posao, odmah ispravlja netačne dokumente.
-2. [Postupak i kapije pregleda](../plans/2026-11-28-review-gates.md): bez njih se 5–8. razred ne može pregledati ponovljivo.
-3. [Sadržaj 5–8. razreda i izdanja 2027/28](../plans/2026-11-28-content-5-8-and-2027.md): najveći deo posla.
-4. [Nastavnički pregled](../plans/2026-11-28-teacher-review.md).
-5. [Izdanje podataka](../plans/2026-11-28-data-release.md): kad je 1–8. razred zelen; to je faza 8 iz spec-a.
-6. Stavke 8–11 iz §3, posle odluka iz §5.
+1. [Brojevi u dokumentima](../plans/2026-11-28-doc-counts.md): mali posao, a nekomitovane izmene grana već kvare dva dokumenta.
+2. [Izdanje podataka](../plans/2026-11-28-data-release.md): pomereno napred. Sve kapije koje postoje su zelene za 1–8. razred, a `PODACI.md` pošteno kaže šta nije urađeno.
+3. [Postupak i kapije pregleda](../plans/2026-11-28-review-gates.md): uputstva i sken u repozitorijum, komande `classify` i `cueing`.
+4. [Klasifikator i test ponuda za 1–8. razred, izdanja 2027/28](../plans/2026-11-28-content-5-8-and-2027.md).
+5. [Nastavnički pregled](../plans/2026-11-28-teacher-review.md).
+6. Stavka 7 (prijava iz dijagnostike) u bilo kom trenutku; stavke 8–11 posle odluka iz §5.

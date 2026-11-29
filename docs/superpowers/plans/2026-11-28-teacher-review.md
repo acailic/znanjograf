@@ -22,7 +22,7 @@
 ## Review Focus
 
 1. `pregled/#razred=9` or `#razred=x`: a clear "no such grade" message and the grade list, not an empty page.
-2. A grade whose topics have no questions yet (as grade 8 today): topics are listed and each says "no questions yet"; printing still works.
+2. A grade whose topics have no questions yet (a grade or edition added later; every grade 1–8 has questions today): topics are listed and each says "no questions yet"; printing still works.
 3. Printing: one topic never splits across pages when it fits; navigation, the draft notice's colour and buttons are not printed; answers stay visible.
 4. A choice question prints every option with the right one marked in text (not only by colour), so a black-and-white printout still shows it.
 5. `review add` for a topic that already has a review: refused unless `--replace`, so a review is never overwritten silently.

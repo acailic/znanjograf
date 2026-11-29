@@ -2,13 +2,13 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Make every review pass reproducible from the repository alone: the blind-solve and edge-review procedure moves out of the ignored `_work/` into `zg` and `docs/briefs/`, and the two gates that never ran (`classify`, `cueing`, spec §9.6–9.7) get their commands.
+**Goal:** Make every review pass reproducible from the repository alone: the blind-solve, reader, edge-review and answer-in-text scan procedures move out of the ignored `_work/` (and the sibling `../_work/`) into `zg` and `docs/briefs/`, and the two gates that never ran (`classify`, `cueing`, spec §9.6–9.7) get their commands.
 
 **Architecture:** Each reviewer-facing pass is a pair of pure functions, a `sheet` that hides what the reviewer must not see and a `diff`/`judge` that compares the returned file with the bank. `__main__.py` exposes the pair as subcommands. Marking the ledger stays a separate, explicit `zg ledger mark`. Sheets and answers keep living in the ignored scratch dir `_work/blind/`; briefs (the instructions reviewers read) are tracked in `docs/briefs/`.
 
 **Tech Stack:** Python 3.12 standard library (`fractions`, `random`, `json`), `unittest`.
 
-**Spec:** `docs/superpowers/specs/2026-11-26-znanjograf-design.md` §9.4–9.8; `docs/superpowers/specs/2026-11-28-poredjenje-cn-math-taxonomy.md` §3 items 3 and 4.
+**Spec:** `docs/superpowers/specs/2026-11-26-znanjograf-design.md` §9.4–9.8; `docs/superpowers/specs/2026-11-28-poredjenje-cn-math-taxonomy.md` §3 items 1 and 3, §5.3–5.4.
 
 ## Global Constraints
 
@@ -32,10 +32,10 @@
 ### Task 1: Briefs in the repository
 
 **Files:**
-- Create: `docs/briefs/solver.md`, `docs/briefs/reader.md`, `docs/briefs/edge-review.md` (from `_work/blind/SOLVER-BRIEF.md`, `READER-BRIEF.md`, `EDGE-REVIEW-BRIEF.md`)
-- Modify: `docs/autorski-vodic.md` (one paragraph linking the three briefs from the section on review passes)
+- Create: `docs/briefs/solver.md` (from `_work/blind/SOLVER-BRIEF.md`), `docs/briefs/reader.md` (from `READER-BRIEF.md`: reading the questions as a teacher, answers in view), `docs/briefs/edge-review.md` with three sections: first round (`EDGE-REVIEW-BRIEF.md`), second round on one packet (`EDGE-REAUDIT-BRIEF.md`; the numbered variants `EDGE-REAUDIT6-`/`EDGE-REAUDIT16-` are round-specific and add nothing general), review of every hard edge (`HARD-REVIEW-BRIEF.md`; `HARD-REVIEW-WRITER-BRIEF.md` only adds "write the report after each edge", keep that as one sentence)
+- Modify: `docs/autorski-vodic.md` (one paragraph linking the briefs from the section on review passes)
 
-- [ ] **Step 1:** Copy the three briefs; replace the absolute repository path with „koren repozitorijuma“; keep `_work/blind/…` paths as the scratch location; replace references to `_work/blind/*.py` with the `zg` commands from Tasks 2–3 (`python3 -m zg blind sheet …`, `python3 -m zg edges packet …`).
+- [ ] **Step 1:** Copy the briefs; replace the absolute repository path with „koren repozitorijuma“; drop dates and round numbers from titles; keep `_work/blind/…` paths as the scratch location; replace references to `_work/blind/*.py` with the `zg` commands from Tasks 2–3 (`python3 -m zg blind sheet …`, `python3 -m zg edges packet …`). Take the latest copy at execution time: these files are still being edited by review sessions.
 - [ ] **Step 2:** `grep -rn "/Users/" docs/briefs` → no output.
 - [ ] **Step 3:** `python3 -m zg all` → `SVE PROŠLO` (lint does not read `docs/`, this is a guard against unrelated breakage).
 - [ ] **Step 4:** `git add docs/briefs docs/autorski-vodic.md && git commit -m "docs(briefs): uputstva za slepe pregledače u repozitorijumu"`
@@ -170,7 +170,59 @@ def test_all_right_fails_on_enough_questions(self):
 - [ ] **Step 4:** `python3 -m unittest discover -s tests -q && python3 -m zg all` → PASS.
 - [ ] **Step 5:** `git add zg/cueing.py zg/__main__.py docs/briefs/cueing.md docs/poznata-ogranicenja.md tests/test_cueing.py && git commit -m "feat(zg): test ponuda"`
 
-### Task 6 (only after the owner decides §5.3 of the comparison spec): Evidence
+### Task 6: Answer-in-text scan (`scan`)
+
+A question whose right answer is a number the pupil already sees can be passed by copying, and the engine then takes it as strong evidence. The scanner (`../_work/scan-g5-8.py`, run outside the repository with absolute paths) lists such candidates; a reader judges each one (`../_work/SCAN-BRIEF.md`). This task ports the candidate finder and the brief; the judgment stays with a reader.
+
+**Files:**
+- Create: `zg/answerscan.py`, `docs/briefs/scan.md` (from `../_work/SCAN-BRIEF.md`, same rewriting as Task 1)
+- Modify: `zg/__main__.py` (command `scan`)
+- Test: `tests/test_answerscan.py`
+
+**Interfaces:**
+- Produces:
+  - `numbers_in(text: str) -> list[Fraction]` — every number a reader sees, in reading order. Inside `$…$`: integer, decimal `2{,}5`, thousands `1\,500`, `\frac`/`\dfrac`/`\tfrac{a}{b}`, mixed `2\frac{1}{3}`, percent `15\,\%` (value 15), power `2^{3}` (its value 8, then base and exponent). Outside math: integers and decimals with a comma. A number is never split (`150` gives only 150).
+  - `candidates(corpus, grade: int, only: set[str] | None = None) -> list[dict]` → `{"id", "level", "where"}`, `where` ⊆ `["prompt", "figure"]`, file order. Numeric question: the value of its `check` (`dsl.parse` + `mathcheck.evaluate`) equals a number of `numbers_in` in the prompt, or in any string inside `figure` (alt text and labels). Choice question: the right option's text, whitespace-normalised, appears in the prompt.
+  - `make_sheet(corpus, grade, only=None) -> dict` → `{"grade", "items": [{"id", "level", "topic", "prompt", "figure", "choices", "answer", "check", "explanation", "where"}]}`. Not blind: the reader judges with the answer in view.
+- CLI: `scan --grade N [--stale] [--out FILE]` prints `kandidata: <n>` and writes the sheet (stdout without `--out`); `--stale` keeps the ids of `ledger.stale("blind-solve", …)`, i.e. questions changed since their last blind pass.
+- Not a ledger gate: adding `scan` to `ledger.GATES` waits for the owner's decision (comparison spec §5.4) and a spec §9 amendment.
+
+- [ ] **Step 1: Write the failing tests**
+
+```python
+def test_numbers_in(self):
+    F = Fraction
+    self.assertEqual(answerscan.numbers_in("Koliko je $8 + 7$?"), [8, 7])
+    self.assertEqual(answerscan.numbers_in("$150$ dinara"), [150])
+    self.assertEqual(answerscan.numbers_in("$1\\,500$ m"), [1500])
+    self.assertEqual(answerscan.numbers_in("$2{,}5$ kg"), [F(5, 2)])
+    self.assertEqual(answerscan.numbers_in("$\\frac{3}{4}$"), [F(3, 4)])
+    self.assertEqual(answerscan.numbers_in("$2\\frac{1}{3}$"), [F(7, 3)])
+    self.assertEqual(answerscan.numbers_in("$15\\,\\%$"), [15])
+    self.assertEqual(answerscan.numbers_in("Ima 12 jabuka."), [12])
+
+def test_answer_in_prompt_found(self):
+    raw = helpers.fixture_raw()
+    helpers.question(raw, "mat-sabiranje-do-20-q3")["prompt"] += " Na kraju ih ima $15$."  # check (+ 8 7)
+    corpus = self.load(raw)  # helpers.write_corpus into a temp root, then the loader used by tests/test_cli.py
+    found = {c["id"]: c["where"] for c in answerscan.candidates(corpus, 1)}
+    self.assertEqual(found["mat-sabiranje-do-20-q3"], ["prompt"])
+
+def test_larger_number_not_found(self):
+    raw = helpers.fixture_raw()
+    helpers.question(raw, "mat-sabiranje-do-20-q3")["prompt"] += " Kutija košta $150$ dinara."
+    ids = [c["id"] for c in answerscan.candidates(self.load(raw), 1)]
+    self.assertNotIn("mat-sabiranje-do-20-q3", ids)
+```
+
+Plus: a `figure` whose alt text holds the answer gives `where == ["figure"]`; `make_sheet` items carry `answer` and `check`; `scan --grade 1 --stale` on a temp root with every blind-solve id marked prints `kandidata: 0` and exits 0.
+
+- [ ] **Step 2:** `python3 -m unittest tests.test_answerscan -v` → FAIL.
+- [ ] **Step 3:** Implement. Port the token forms from `../_work/scan-g5-8.py` (`MATH_NUM`), not its file list or output paths.
+- [ ] **Step 4:** Cross-check on the real data: `python3 -m zg scan --grade 5 --out _work/blind/g5-scan.json`; every candidate id is in the old scanner's report `../_work/scan-g5-8-report.txt` or is explained by a form the old scanner did not read. `python3 -m unittest discover -s tests -q && python3 -m zg all` → PASS.
+- [ ] **Step 5:** `git add zg/answerscan.py zg/__main__.py docs/briefs/scan.md tests/test_answerscan.py && git commit -m "feat(zg): sken odgovora vidljivog u tekstu"`
+
+### Task 7 (only after the owner decides §5.3 of the comparison spec): Evidence
 
 **Files:**
 - Modify: `zg/__main__.py` (`--keep` on `blind diff`, `classify diff`, `cueing diff`)

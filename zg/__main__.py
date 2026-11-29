@@ -342,6 +342,34 @@ def run_ledger(args: argparse.Namespace) -> int:
     return 0
 
 
+def run_scan(args: argparse.Namespace) -> int:
+    """List the questions whose answer a reader can already see; a reader judges them, answer in view."""
+    answerscan = _load("zg.answerscan")
+    if answerscan is None:
+        print("nije implementirano: zg.answerscan")
+        return NOT_IMPLEMENTED
+    corpus = corpus_module.Corpus.load(args.subject, root=args.root)
+    only = None
+    if args.stale:
+        ledger = _load("zg.ledger")
+        report = _load("zg.report")
+        stale_ids = set(ledger.stale("blind-solve", corpus, report._ledger_path(corpus, None)))
+        grade_ids = {question.get("id") for question in report.questions_of_grade(corpus, args.grade)}
+        only = stale_ids & grade_ids
+        if not only:
+            print("nema zastarelih zadataka")
+    found = answerscan.candidates(corpus, args.grade, only=only)
+    print(f"kandidata: {len(found)}")
+    text = json.dumps(answerscan.make_sheet(corpus, args.grade, only=only), ensure_ascii=False, indent=2) + "\n"
+    if args.out is None:
+        print(text, end="")
+    else:
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        args.out.write_text(text, encoding="utf-8")
+        print(f"list upisan: {args.out}")
+    return 0
+
+
 def run_status(args: argparse.Namespace) -> int:
     report = _load("zg.report")
     if report is None:
@@ -432,6 +460,10 @@ def build_parser() -> argparse.ArgumentParser:
     mark = ledger_action.add_parser("mark")
     mark.add_argument("--gate", choices=("verify", "blind-solve", "classify", "cueing", "edges"), required=True)
     mark.add_argument("--grade", type=int, required=True)
+    scan = sub.add_parser("scan", help="sken odgovora vidljivog u tekstu: kandidate sudi čitalac s odgovorom pred sobom")
+    scan.add_argument("--grade", type=int, required=True)
+    scan.add_argument("--stale", action="store_true", help="samo zadaci promenjeni od poslednjeg slepog prolaza")
+    scan.add_argument("--out", type=Path, default=None, help="upiši list u fajl umesto na standardni izlaz")
     everything = sub.add_parser("all", help="sve kapije; jedina komanda koju pokreće CI")
     everything.add_argument("--skip-site", action="store_true", help="preskoči izveštaj i izgradnju (testovi)")
     return parser
@@ -442,6 +474,7 @@ def main(argv: list[str] | None = None) -> int:
     runners = {
         "build": run_build, "serve": run_serve, "report": run_report, "status": run_status, "all": run_all,
         "blind": run_blind, "ledger": run_ledger, "unmapped": run_unmapped, "classify": run_classify, "cueing": run_cueing,
+        "scan": run_scan,
     }
     if args.command in GATES:
         return run_gate(args.command, args)

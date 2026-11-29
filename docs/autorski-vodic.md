@@ -62,7 +62,7 @@ Test se čita tako strogo zato što tako radi dijagnostika: čim učenik tačno 
 
 `reason` je jednom rečenicom, ljudski: „Pisano sabiranje dvocifrenih brojeva koristi usmeno sabiranje do 20.“ Kod meke grane rečenica kaže čime prethodna tema pomaže, a ne samo da nije potrebna.
 
-Alat sam odbacuje suvišne grane. Čvrsta grana je suvišna ako postoji drugi put od A do B samo preko čvrstih grana; meka grana je suvišna ako postoji bilo koji put. Prethodna tema nikad nije iz višeg razreda od teme.
+Alat suvišnu granu prijavljuje kao grešku. Čvrsta grana je suvišna ako postoji drugi put od A do B samo preko čvrstih grana; meka grana je suvišna ako postoji bilo koji put. Prethodna tema nikad nije iz višeg razreda od teme, niti u istom razredu stoji posle nje.
 
 ## 4. Zadaci
 

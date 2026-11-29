@@ -74,7 +74,7 @@ Nijedno pravilo ne proverava polja ovog fajla. Alat čita samo `grades`, i to sa
 
 ## 3. `math/gN/topics.json`
 
-Niz tema. Redosled u fajlu je redosled iz programa i ujedno redosled učenja unutar razreda, pa se ne sme mesati.
+Niz tema. Redosled u fajlu je redosled iz programa i ujedno redosled učenja unutar razreda, pa se ne sme mesati. Grana ka temi istog razreda koja stoji kasnije je greška (`V5-forward-in-grade`), a prijavljuje se u fajlu grana.
 
 ```json
 {
@@ -156,6 +156,7 @@ Niz grana. Grana stoji u fajlu razreda **zavisne** teme, one u polju `topic`.
 - `hard` znači da se bez prethodne teme, u meri u kojoj je ona proverena, ne mogu uraditi standardni zadaci ove teme; `soft` da pomaže, a nije uslov. Protivnički test za `hard` grane stoji u [autorskom vodiču](autorski-vodic.md), odeljak 3.
 - Ista grana ne sme biti navedena dvaput (`V5-duplicate`), tema ne zahteva samu sebe (`V5-self-loop`), i ne sme postojati par `A → B` i `B → A` (`V5-reverse-pair`).
 - Razred teme u `requires` nije veći od razreda teme u `topic` (`V5-grade-order`).
+- Prethodna tema iz istog razreda stoji u `topics.json` pre teme koja je zahteva (`V5-forward-in-grade`): redosled tema je redosled učenja, pa grana ne sme da vodi unapred.
 - Suvišna grana je greška (`V5-redundant`): čvrsta je suvišna ako do `requires` već vodi drugi put samo preko čvrstih grana, a meka ako vodi bilo koji drugi put. Alat je ne odbacuje sam; sadržaj se mora ispraviti.
 - Graf mora biti bez ciklusa (`V6-cycle`).
 
@@ -623,6 +624,7 @@ Transliteracija bez rečnika čita svaki par kao jedno slovo, pa pogrešna klasi
 | `V5-duplicate` | ista grana je navedena više puta |
 | `V5-reverse-pair` | postoje grane `A → B` i `B → A` |
 | `V5-grade-order` | tema zahteva temu iz višeg razreda |
+| `V5-forward-in-grade` | prethodna tema iz istog razreda stoji posle teme |
 | `V5-redundant` | suvišna grana: do prethodne teme već vodi drugi put |
 | `V5-wrong-file` | grana stoji u `edges.json` drugog razreda |
 | `V6-cycle` | ciklus zavisnosti |

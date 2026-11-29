@@ -46,6 +46,10 @@ def _read_edges(corpus: Corpus, issues: Issues) -> _Graph:
         topic_id: record["grade"] for topic_id, record in topics.items()
         if isinstance(record.get("grade"), int) and not isinstance(record["grade"], bool)
     }
+    order: dict[str, int] = {}
+    for index, record in enumerate(corpus.topic_list):  # the first record of an id counts, as in ``topics``
+        if isinstance(record, dict) and isinstance(record.get("id"), str):
+            order.setdefault(record["id"], index)
     for index, (edge, where, path) in enumerate(iter_edges(corpus)):
         if not isinstance(edge, dict):
             continue
@@ -74,6 +78,8 @@ def _read_edges(corpus: Corpus, issues: Issues) -> _Graph:
         topic_grade, requires_grade = grades.get(topic), grades.get(requires)
         if topic_grade is not None and requires_grade is not None and requires_grade > topic_grade:
             issues.add(path, where, "V5-grade-order", f"tema je u {topic_grade}. razredu, a zahteva temu iz {requires_grade}. razreda")
+        if topic_grade is not None and topic_grade == requires_grade and order[requires] > order[topic]:
+            issues.add(path, where, "V5-forward-in-grade", f"grana vodi unapred u {topic_grade}. razredu: tema „{requires}“ stoji posle teme „{topic}“, a redosled tema je redosled učenja")
         file_grade = corpus.edge_grade[index] if index < len(corpus.edge_grade) else None
         if topic_grade is not None and file_grade is not None and file_grade != topic_grade:
             issues.add(path, where, "V5-wrong-file", f"grana stoji u fajlu za {file_grade}. razred, a tema „{topic}“ je u {topic_grade}. razredu")

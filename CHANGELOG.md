@@ -6,6 +6,11 @@ Sadržaj pišu AI modeli po [autorskom vodiču](docs/autorski-vodic.md), a provo
 
 ## 2026-11-29
 
+**Alat i sajt**
+
+- Novo pravilo provere `V5-forward-in-grade`: prethodna tema iz istog razreda mora da stoji u `topics.json` pre teme koja je zahteva, jer je redosled tema ujedno i redosled učenja unutar razreda. Do sada se takva grana mogla naći samo pomoćnom skriptom; njome je u objavljenim podacima nađeno pet, a sve su do prethodnog komita uklonjene, pa provera odmah prolazi. Suprotni par grana u istom razredu sada nosi i ovaj kod pored `V5-reverse-pair` i `V6-cycle`, jer obrnuta grana nužno vodi unapred.
+- U autorskom vodiču ispravljena je rečenica koja je govorila da alat sam odbacuje suvišnu granu: on je prijavljuje kao grešku, kako već stoji u opisu formata.
+
 **Zadaci 1–4. razreda posle skena odgovora u tekstu i čitalaca u ulozi nastavnika**
 
 - Sken odgovora u tekstu: 39 nalaza na isto toliko zadataka 1–4. razreda (1. razred 15, 2. 10, 3. 8, 4. 6): kod 28 je odgovor doslovno u pitanju, kod 9 je graničan slučaj, kod 1 je odgovor na slici i kod 1 je deo odgovora u tekstu. Popravljeno je 30 zadataka s ozbiljnim i srednjim nalazom (1. razred 12, 2. 9, 3. 4, 4. 5): svaki sada traži deo odgovora koji tekst ne imenuje ili nudi izbor. 9 sitnih nalaza nije menjano.

@@ -76,12 +76,29 @@ class GraphTest(unittest.TestCase):
 
     def test_reverse_pair(self):
         helpers.add_edge(self.raw, SUM10, SUM20, "hard")  # the reverse of mat-sabiranje-do-20 → mat-sabiranje-do-10
-        self.assertEqual(self.codes(), {"V5-reverse-pair", "V6-cycle"})
+        # Both topics stand in grade 1, the second after the first, so the new edge leads forward as well.
+        self.assertEqual(self.codes(), {"V5-reverse-pair", "V5-forward-in-grade", "V6-cycle"})
 
     def test_grade_order(self):
         del helpers.topic(self.raw, SHAPES)["root_reason"]  # it is about to get an edge of its own
         helpers.add_edge(self.raw, SHAPES, "mat-zadaci-sa-sabiranjem", "hard")  # grade 1 requires grade 2
         self.assertEqual(self.codes(), {"V5-grade-order"})
+
+    def test_edge_forward_inside_a_grade(self):
+        # mat-geometrijski-oblici stands last in grade 1: a topic before it cannot require it, whatever the strength.
+        for strength in ("hard", "soft"):
+            with self.subTest(strength=strength):
+                self.raw = helpers.fixture_raw()
+                helpers.add_edge(self.raw, SUM20, SHAPES, strength)
+                issues = run_graph(self.raw)
+                self.assertEqual(issues.codes(), {"V5-forward-in-grade"}, issues)
+                self.assertEqual((issues[0].path, issues[0].where), ("data/math/g1/edges.json", f"{SUM20}>{SHAPES}"))
+
+    def test_later_copy_of_a_topic_does_not_turn_its_edges_forward(self):
+        # The schema reports the doubled id (V3-id-duplicate). The copy stands at the end of grade 2 and must not
+        # pass for the place of the topic: its own edges lead backwards and stay so.
+        self.raw.topics[2].append(dict(helpers.topic(self.raw, ROOT)))
+        self.assertEqual(self.of("V5-forward-in-grade"), [])
 
     def test_soft_edge_redundant_behind_a_mixed_path(self):
         # mat-poredjenje-do-100 → mat-sabiranje-do-10 is soft; the new edge opens a way over

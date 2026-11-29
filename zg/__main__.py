@@ -227,6 +227,46 @@ def run_blind(args: argparse.Namespace) -> int:
     return 1 if failures else 0
 
 
+def run_classify(args: argparse.Namespace) -> int:
+    """``classify sheet`` writes unlabelled questions and the topic catalogue; ``classify diff`` reads the labels."""
+    classify = _load("zg.classify")
+    if classify is None:
+        print("nije implementirano: zg.classify")
+        return NOT_IMPLEMENTED
+    corpus = corpus_module.Corpus.load(args.subject, root=args.root)
+    if args.action == "sheet":
+        text = json.dumps(classify.make_sheet(corpus, args.grade, script=args.script, seed=args.seed), ensure_ascii=False, indent=2) + "\n"
+        if args.out is None:
+            print(text, end="")
+        else:
+            args.out.write_text(text, encoding="utf-8")
+            print(f"list upisan: {args.out}")
+        return 0
+    answers, error = _merge_answer_files(args.answers, "„id zadatka“ → {topic, level, grade}")
+    if error:
+        print(error)
+        return 1
+    failures = classify.diff(corpus, args.grade, answers)
+    for failure in failures:
+        print(f"{failure['id']}: {', '.join(failure['reasons'])}")
+    print(issues_module._summary(len(failures)))
+    return 1 if failures else 0
+
+
+def _merge_answer_files(paths: list[Path], shape: str) -> tuple[dict, str]:
+    """Every file read as one object, merged in order so a later file wins; ``({}, message)`` when one is unusable."""
+    merged: dict = {}
+    for path in paths:
+        try:
+            loaded = jsonio.load(path)
+        except jsonio.JsonError as exc:
+            return {}, str(exc)
+        if not isinstance(loaded, dict):
+            return {}, f"{path}: sadržaj mora biti objekat {shape}"
+        merged.update(loaded)
+    return merged, ""
+
+
 def run_ledger(args: argparse.Namespace) -> int:
     """Record that a gate passed for one grade. ``verify`` is re-run first and must be clean."""
     ledger = _load("zg.ledger")
@@ -326,6 +366,16 @@ def build_parser() -> argparse.ArgumentParser:
     difference = blind_action.add_parser("diff", help="poredi odgovore rešavača s bankom")
     difference.add_argument("--grade", type=int, required=True)
     difference.add_argument("--answers", type=Path, required=True)
+    classify = sub.add_parser("classify", help="slepi klasifikator: list bez etiketa i poređenje dato etiketa")
+    classify_action = classify.add_subparsers(dest="action", required=True)
+    classify_sheet = classify_action.add_parser("sheet", help="samo tekstovi i katalog tema, bez etiketa")
+    classify_sheet.add_argument("--grade", type=int, required=True)
+    classify_sheet.add_argument("--script", choices=("cyr", "lat"), default="cyr")
+    classify_sheet.add_argument("--seed", type=int, default=None)
+    classify_sheet.add_argument("--out", type=Path, default=None, help="upiši list u fajl umesto na standardni izlaz")
+    classify_diff = classify_action.add_parser("diff", help="poredi etikete čitaoca s bankom")
+    classify_diff.add_argument("--grade", type=int, required=True)
+    classify_diff.add_argument("--answers", type=Path, required=True, nargs="+", help="jedan ili više fajlova; kasniji pobeđuje")
     unmapped = sub.add_parser("unmapped", help="spisak ishoda bez teme: pokaži razliku ili je upiši")
     unmapped.add_argument("--write", action="store_true", help="upiši spisak koji tačno odgovara korpusu")
     ledger = sub.add_parser("ledger", help="evidencija: zabeleži da je kapija prošla za jedan razred")
@@ -342,7 +392,7 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     runners = {
         "build": run_build, "serve": run_serve, "report": run_report, "status": run_status, "all": run_all,
-        "blind": run_blind, "ledger": run_ledger, "unmapped": run_unmapped,
+        "blind": run_blind, "ledger": run_ledger, "unmapped": run_unmapped, "classify": run_classify,
     }
     if args.command in GATES:
         return run_gate(args.command, args)

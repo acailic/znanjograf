@@ -44,7 +44,7 @@ Stanje „kod nas“ je izmereno 29. 11. 2026. komandama `python3 -m zg status` 
 
 | # | Nedostatak | Kod cn | Kod nas | Prioritet | Plan |
 |---|---|---|---|---|---|
-| 1 | **Slepi klasifikator i test ponuda nemaju komande** (`classify`, `cueing`). U svih 8 razreda imaju `never_run`, i to su jedine kapije koje fale | dnevnik izmena ometača | spec §9.6–9.7 ih propisuje; nisu urađeni | P0 | [kapije](../plans/2026-11-28-review-gates.md), zadaci 4–5; [sadržaj](../plans/2026-11-28-content-5-8-and-2027.md), zadatak 1 |
+| 1 | **Slepi klasifikator i test ponuda: prolazi nisu sprovedeni.** Komande postoje od 29. 11. (`zg classify`, `zg cueing`, komiti `b5b6daa` i `23cdf41`; uputstva u `docs/briefs/`), ali u svih 8 razreda i dalje imaju `never_run`, i to su jedine kapije koje fale | dnevnik izmena ometača | spec §9.6–9.7 ih propisuje; nisu urađeni | P0 | [kapije](../plans/2026-11-28-review-gates.md), zadaci 4–5; [sadržaj](../plans/2026-11-28-content-5-8-and-2027.md), zadatak 1 |
 | 2 | **Brojevi u dokumentima kucani ručno.** U `HEAD` se slažu s podacima (`docs/program.md:103`: 233 teme, 932 zadatka; `docs/poznata-ogranicenja.md:5`: 374 grane), ali nekomitovani pregled grana već menja 374 u 373 | `check_doc_numbers.py`, od 29. 11. u CI | proverava se samo tabela u README-u | P0 | [brojevi](../plans/2026-11-28-doc-counts.md) |
 | 3 | **Postupak pregleda je van repozitorijuma, i taj deo raste.** U `_work/blind/` je 8 uputstava (rešavač, čitalac, pregled grana, drugi krug, svih čvrstih grana) i 40-ak skripti. Sken „odgovor u tekstu“ (`scan-g5-8.py`, `SCAN-BRIEF.md`) je u `../_work/`, potpuno izvan repozitorijuma, s apsolutnim putanjama. Posle tog skena popravljena su 54 zadatka (komiti `042c3c6`, `0968832`, `9b2f97c`) | `scripts/second_pass.py`, odgovori u `data/_second_pass/` | nova sesija ne može da ponovi nijedan od tih pregleda | P0 | [kapije](../plans/2026-11-28-review-gates.md), zadaci 1–3 i 6 |
 | 4 | **Izdanja programa 2027/28. za 1. i 5. razred** (spec §3, faze 1, 3 i 4). Ti programi važe od septembra 2027. | usklađivanje s revizijom standarda 2025 | nije upisano | P1 | [sadržaj](../plans/2026-11-28-content-5-8-and-2027.md), deo B |
@@ -84,7 +84,7 @@ Jedna rupa nije iz cn nego naša: `points_to` se proverava, ali ga motor ne kori
 
 1. [Brojevi u dokumentima](../plans/2026-11-28-doc-counts.md): mali posao, a nekomitovane izmene grana već kvare dva dokumenta.
 2. [Izdanje podataka](../plans/2026-11-28-data-release.md): pomereno napred. Sve kapije koje postoje su zelene za 1–8. razred, a `PODACI.md` pošteno kaže šta nije urađeno.
-3. [Postupak i kapije pregleda](../plans/2026-11-28-review-gates.md): uputstva i sken u repozitorijum, komande `classify` i `cueing`.
+3. [Postupak i kapije pregleda](../plans/2026-11-28-review-gates.md): uputstva i sken u repozitorijum; komande `classify` i `cueing` su od 29. 11. gotove, pa ostaju uputstva, paketi grana, sken i sami prolazi.
 4. [Klasifikator i test ponuda za 1–8. razred, izdanja 2027/28](../plans/2026-11-28-content-5-8-and-2027.md).
 5. [Nastavnički pregled](../plans/2026-11-28-teacher-review.md).
 6. Stavka 7 (prijava iz dijagnostike) u bilo kom trenutku; stavke 8–11 posle odluka iz §5.

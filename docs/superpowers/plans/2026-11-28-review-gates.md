@@ -123,11 +123,13 @@ def test_unknown_id_reported(self):
 - CLI: `classify sheet --grade N [--script cyr|lat] [--seed S] [--out FILE]`; `classify diff --grade N --answers FILE [FILE …]`.
 - Brief: what the classifier sees and must return, and that it must not open any file but its sheet (same shape as `docs/briefs/solver.md`).
 
-- [ ] **Step 1: Write the failing tests:** a perfect answer set gives `[]`; wrong topic → `["topic"]`; level swapped → `["level"]`; `grade` = topic grade + 1 → `["grade"]`; `grade` = `"3"` (string) → `["grade"]`; nonexistent topic id → `["topic"]`; the sheet has no key `level`, `topic`, `answer` anywhere (walk the JSON); catalog of grade 1 has only grade-1 topics.
-- [ ] **Step 2:** `python3 -m unittest tests.test_classify -v` → FAIL.
-- [ ] **Step 3:** Implement; CLI `classify diff` prints failures by reason and exits 1 when any.
-- [ ] **Step 4:** `python3 -m unittest discover -s tests -q && python3 -m zg all` → PASS.
-- [ ] **Step 5:** `git add zg/classify.py zg/__main__.py docs/briefs/classifier.md docs/poznata-ogranicenja.md tests/test_classify.py && git commit -m "feat(zg): slepi klasifikator zadataka"`
+- [x] **Step 1: Write the failing tests:** a perfect answer set gives `[]`; wrong topic → `["topic"]`; level swapped → `["level"]`; `grade` = topic grade + 1 → `["grade"]`; `grade` = `"3"` (string) → `["grade"]`; nonexistent topic id → `["topic"]`; the sheet has no key `level`, `topic`, `answer` anywhere (walk the JSON); catalog of grade 1 has only grade-1 topics.
+- [x] **Step 2:** `python3 -m unittest tests.test_classify -v` → FAIL.
+- [x] **Step 3:** Implement; CLI `classify diff` prints failures by reason and exits 1 when any.
+- [x] **Step 4:** `python3 -m unittest discover -s tests -q && python3 -m zg all` → PASS.
+- [x] **Step 5:** `git add zg/classify.py zg/__main__.py docs/briefs/classifier.md docs/poznata-ogranicenja.md tests/test_classify.py && git commit -m "feat(zg): slepi klasifikator zadataka"`
+
+Done in `b5b6daa` (29. 11. 2026), with the brief at `docs/briefs/`.
 
 ### Task 5: Option cueing test (`cueing`)
 
@@ -144,7 +146,7 @@ def test_unknown_id_reported(self):
   - `judge(corpus, grade, answers: dict[str, str]) -> dict` → `{"n": int, "hits": int, "p": Fraction, "passed": bool, "guessed": [ids answered right, file order]}`; `passed = p >= ALPHA`; an unanswered question counts as a miss.
 - CLI: `cueing sheet --grade N [--script cyr|lat] [--seed S] [--out FILE]`; `cueing diff --grade N --answers FILE` (answers: `{question id: option id}`). `cueing diff` prints `n`, `hits`, `p` as a decimal with 4 places and, when not passed, the guessed ids as candidates to rewrite; exit 1 when not passed.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```python
 def test_p_value_exact(self):
@@ -165,10 +167,12 @@ def test_all_right_fails_on_enough_questions(self):
     self.assertEqual(result["passed"], result["p"] >= cueing.ALPHA)
 ```
 
-- [ ] **Step 2:** `python3 -m unittest tests.test_cueing -v` → FAIL.
-- [ ] **Step 3:** Implement.
-- [ ] **Step 4:** `python3 -m unittest discover -s tests -q && python3 -m zg all` → PASS.
-- [ ] **Step 5:** `git add zg/cueing.py zg/__main__.py docs/briefs/cueing.md docs/poznata-ogranicenja.md tests/test_cueing.py && git commit -m "feat(zg): test ponuda"`
+- [x] **Step 2:** `python3 -m unittest tests.test_cueing -v` → FAIL.
+- [x] **Step 3:** Implement.
+- [x] **Step 4:** `python3 -m unittest discover -s tests -q && python3 -m zg all` → PASS.
+- [x] **Step 5:** `git add zg/cueing.py zg/__main__.py docs/briefs/cueing.md docs/poznata-ogranicenja.md tests/test_cueing.py && git commit -m "feat(zg): test ponuda"`
+
+Done in `23cdf41` (29. 11. 2026), with the brief at `docs/briefs/`.
 
 ### Task 6: Answer-in-text scan (`scan`)
 

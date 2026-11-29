@@ -100,6 +100,26 @@
     ]
   },
   {
+    "id": "mat-stepen-s-prirodnim-izloziocem",
+    "grade": 7,
+    "area": "numbers",
+    "unit": "Realni brojevi",
+    "kind": "procedure",
+    "name": "Stepen s prirodnim izložiocem",
+    "summary": "Stepen $a^n$ je proizvod $n$ jednakih činilaca $a$. Pri množenju stepeni istog osnova izložioci se sabiraju, pri deljenju oduzimaju, a stepen stepena ima proizvod izložilaca: $a^m \\cdot a^n = a^{m+n}$, $(a^m)^n = a^{mn}$.",
+    "mastery": [
+      "izračuna stepen realnog broja s prirodnim izložiocem",
+      "pojednostavi izraz sa stepenima pomoću svojstava"
+    ],
+    "curriculum": [
+      {
+        "edition": "g7-2026",
+        "outcome": "g7-2026-001",
+        "match": "partial"
+      }
+    ]
+  },
+  {
     "id": "mat-izraz-sa-realnim-brojevima",
     "grade": 7,
     "area": "numbers",
@@ -245,26 +265,6 @@
       {
         "edition": "g7-2026",
         "outcome": "g7-2026-007",
-        "match": "partial"
-      }
-    ]
-  },
-  {
-    "id": "mat-stepen-s-prirodnim-izloziocem",
-    "grade": 7,
-    "area": "numbers",
-    "unit": "Celi algebarski izrazi",
-    "kind": "procedure",
-    "name": "Stepen s prirodnim izložiocem",
-    "summary": "Stepen $a^n$ je proizvod $n$ jednakih činilaca $a$. Pri množenju stepeni istog osnova izložioci se sabiraju, pri deljenju oduzimaju, a stepen stepena ima proizvod izložilaca: $a^m \\cdot a^n = a^{m+n}$, $(a^m)^n = a^{mn}$.",
-    "mastery": [
-      "izračuna stepen realnog broja s prirodnim izložiocem",
-      "pojednostavi izraz sa stepenima pomoću svojstava"
-    ],
-    "curriculum": [
-      {
-        "edition": "g7-2026",
-        "outcome": "g7-2026-001",
         "match": "partial"
       }
     ]

@@ -35,9 +35,9 @@ Ovu tabelu ispisuje alat (`python3 -m zg report --write`); brojevi u njoj su ono
 | 4. razred | 23 | 22 | 36 | 88 |
 | 5. razred | 31 | 33 | 46 | 132 |
 | 6. razred | 17 | 35 | 67 | 140 |
-| 7. razred | 19 | 30 | 48 | 120 |
+| 7. razred | 19 | 30 | 47 | 120 |
 | 8. razred | 11 | 23 | 42 | 92 |
-| Ukupno | 174 | 233 | 406 | 932 |
+| Ukupno | 174 | 233 | 405 | 932 |
 <!-- /zg:stats -->
 
 „Ishodi programa“ su ishodi nastavnog programa upisani u repozitorijum. Tema sme da stoji samo s bar dva osnovna i dva standardna zadatka, a odgovor svakog zadatka alat posebno izračuna i poredi s upisanim; ako se ne poklapa, provera pada.

@@ -225,7 +225,7 @@
     "topic": "mat-tezisna-duz-ortocentar-i-teziste",
     "requires": "mat-visina-trougla",
     "strength": "soft",
-    "reason": "Ortocentar je presek visina, pa zadatak o tupouglom trouglu traži šestarsko crtanje visina i određivanje koliko njih pada van trougla na produžetke stranica, kao standardni zadatak te teme, a zadatak o uglu BHC samo definiciju visine."
+    "reason": "Ortocentar je presek visina, pa zadatak o uglu $AHC$ u tupouglom trouglu traži da se zna da se visine iz $A$ i $C$ seku van trougla, na produžecima stranica, kao standardni zadaci te teme, a zadatak o uglu $BHC$ samo definiciju visine."
   },
   {
     "topic": "mat-primena-podudarnosti-u-dokazima",
@@ -268,12 +268,6 @@
     "requires": "mat-centralna-simetrija-i-translacija",
     "strength": "hard",
     "reason": "Rotacija za 180° je centralna simetrija, a pomeraj lika pre rotacije je translacija, pa se rastojanje slike od polazne tačke računa po svojstvima ta dva preslikavanja."
-  },
-  {
-    "topic": "mat-rotacija",
-    "requires": "mat-merenje-ugla-i-crtanje-ugla",
-    "strength": "soft",
-    "reason": "Ugao rotacije sa slike meri se transporterom i sabira s datim uglom, ali zadaci rotacije ne traže crtanje ugla ni dopunu do pravog ugla, koje proveravaju ostali zadaci te teme."
   },
   {
     "topic": "mat-srednja-vrednost-medijana-i-mod",

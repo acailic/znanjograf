@@ -86,7 +86,7 @@
     "topic": "mat-jednacina-x2-jednako-a",
     "level": "basic",
     "type": "choice",
-    "prompt": "Za koju vrednost broja $a$ jednačina $x^2 = a$ nema rešenje među racionalnim brojevima?",
+    "prompt": "Za koju vrednost broja $a$ jednačina $x^2 = a$ nema rešenja među racionalnim brojevima?",
     "choices": [
       {
         "id": "a",
@@ -160,7 +160,7 @@
     ],
     "answer": "c",
     "check": "\\sqrt{29}",
-    "explanation": "Broj $\\sqrt{29}$ nije kvadrat nijednog racionalnog broja, jer je $5^2 = 25$, a $6^2 = 36$, pa je iracionalan. Od ostalih ponuđenih brojeva racionalni su $\\sqrt{36} = 6$, $\\frac{22}{7}$ i $\\sqrt{100} = 10$."
+    "explanation": "$5^2 = 25$, a $6^2 = 36$, pa $29$ nije kvadrat nijednog prirodnog broja. Kvadratni koren prirodnog broja koji nije kvadrat prirodnog broja nije racionalan, pa je $\\sqrt{29}$ iracionalan. Racionalni su $\\sqrt{36} = 6$, $\\frac{22}{7}$ i $\\sqrt{100} = 10$."
   },
   {
     "id": "mat-realni-brojevi-q2",
@@ -353,6 +353,60 @@
     "explanation": "Greška najviše $0{,}005$ zahteva dve decimale. $2{,}23^2 = 4{,}9729$, a $2{,}24^2 = 5{,}0176$; pošto je $2{,}235^2 = 4{,}995225 < 5$, broj $\\sqrt{5}$ je veći od $2{,}235$, pa se upisuje $2{,}24$ m."
   },
   {
+    "id": "mat-stepen-s-prirodnim-izloziocem-q1",
+    "topic": "mat-stepen-s-prirodnim-izloziocem",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Izračunaj: $(-2)^5$.",
+    "answer": "-32",
+    "check": "(pow -2 5)",
+    "explanation": "$(-2)^2 = 4$ i $(-2)^3 = -8$, pa je $(-2)^5 = (-2)^2 \\cdot (-2)^3 = 4 \\cdot (-8) = -32$."
+  },
+  {
+    "id": "mat-stepen-s-prirodnim-izloziocem-q2",
+    "topic": "mat-stepen-s-prirodnim-izloziocem",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Pojednostavi izraz: $\\left(a^2\\right)^3$.",
+    "choices": [
+      {
+        "id": "a",
+        "text": "$a^{5}$"
+      },
+      {
+        "id": "b",
+        "text": "$a^{8}$"
+      },
+      {
+        "id": "c",
+        "text": "$a^{6}$"
+      }
+    ],
+    "answer": "c",
+    "check": "a^{6}",
+    "explanation": "Stepen stepena ima izložilac jednak proizvodu izložilaca: $\\left(a^2\\right)^3 = a^{2 \\cdot 3} = a^6$."
+  },
+  {
+    "id": "mat-stepen-s-prirodnim-izloziocem-q3",
+    "topic": "mat-stepen-s-prirodnim-izloziocem",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Mila je od plastelina oblikovala kocku. Svaka stranica te kocke je kvadrat površine $\\frac{9}{16}\\text{ dm}^2$. Kolika je zapremina kocke? Upiši razlomak u kubnim decimetrima.",
+    "answer": "27/64",
+    "check": "(pow (sqrt (/ 9 16)) 3)",
+    "explanation": "Ivica kocke je $\\sqrt{\\frac{9}{16}} = \\frac{3}{4}$ dm, jer je $\\left(\\frac{3}{4}\\right)^2 = \\frac{9}{16}$. Zapremina je ivica na treći: $\\left(\\frac{3}{4}\\right)^3 = \\frac{9}{16} \\cdot \\frac{3}{4} = \\frac{27}{64}\\text{ dm}^3$."
+  },
+  {
+    "id": "mat-stepen-s-prirodnim-izloziocem-q4",
+    "topic": "mat-stepen-s-prirodnim-izloziocem",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Kutija za igračke ima oblik kocke. Površina sveg kartona od kog je napravljena, svih šest stranica, iznosi $1{,}5\\text{ m}^2$. Kolika je zapremina kutije? Upiši broj u kubnim metrima.",
+    "answer": "0.125",
+    "check": "(pow (sqrt (/ 1.5 6)) 3)",
+    "explanation": "Jedna stranica ima površinu $1{,}5 : 6 = 0{,}25\\text{ m}^2$, pa je ivica kutije $\\sqrt{0{,}25} = 0{,}5$ m, jer je $0{,}5^2 = 0{,}25$. Zapremina je $0{,}5^3 = 0{,}25 \\cdot 0{,}5 = 0{,}125\\text{ m}^3$."
+  },
+  {
     "id": "mat-izraz-sa-realnim-brojevima-q1",
     "topic": "mat-izraz-sa-realnim-brojevima",
     "level": "basic",
@@ -481,7 +535,7 @@
     "answer": "134",
     "check": "(round (* 30 (sqrt 20)) 0)",
     "round_to": 0,
-    "explanation": "Ivica kocke je $\\sqrt{20}$ dm, pa je njena zapremina $\\left(\\sqrt{20}\\right)^3 = 20 \\cdot \\sqrt{20}\\text{ dm}^3$. Visina drugog akvarijuma je $\\frac{\\sqrt{20}}{2}$ dm, pa je njegova zapremina $20 \\cdot \\frac{\\sqrt{20}}{2} = 10\\sqrt{20}\\text{ dm}^3$. Zajedno je to $30\\sqrt{20} \\approx 134{,}2\\text{ dm}^3$, to jest približno $134$ litre."
+    "explanation": "Ivica kocke je $\\sqrt{20}$ dm, pa je njena zapremina $\\sqrt{20} \\cdot \\sqrt{20} \\cdot \\sqrt{20} = 20 \\cdot \\sqrt{20}\\text{ dm}^3$. Visina drugog akvarijuma je $\\frac{\\sqrt{20}}{2}$ dm, pa je njegova zapremina $20 \\cdot \\frac{\\sqrt{20}}{2} = 10\\sqrt{20}\\text{ dm}^3$. Zajedno je to $30\\sqrt{20} \\approx 30 \\cdot 4{,}47 = 134{,}1\\text{ dm}^3$, to jest približno $134$ litre."
   },
   {
     "id": "mat-grafik-funkcije-y-kx-q1",
@@ -842,7 +896,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Stranica od nule do $B$ duga je $\\sqrt{20}\\text{ cm}$, a ugao pri temenu $B$ iznosi $34^\\circ$."
+        "text": "Stranica od nule do $B$ duga je $5\\text{ cm}$, a ugao pri temenu $B$ iznosi $34^\\circ$."
       },
       {
         "id": "b",
@@ -854,7 +908,7 @@
       },
       {
         "id": "d",
-        "text": "Stranica od nule do $B$ duga je $\\sqrt{20}\\text{ cm}$, a ugao pri temenu $B$ iznosi $56^\\circ$."
+        "text": "Stranica od nule do $B$ duga je $\\sqrt{8}\\text{ cm}$, a ugao pri temenu $B$ iznosi $56^\\circ$."
       }
     ],
     "answer": "b",
@@ -951,60 +1005,6 @@
     "check": "(round (sqrt (+ (pow (- 2 -3) 2) (pow (- 3 -1) 2))) 1)",
     "round_to": 1,
     "explanation": "Stranica $AB$ je duga $1 - (-3) = 4$ m. Stranica $BC$ je duga $\\sqrt{1^2 + 4^2} = \\sqrt{17}$ m, a stranica $AC$ je duga $\\sqrt{5^2 + 4^2} = \\sqrt{41}$ m. Kako je $16 < 41$ i $17 < 41$, najduža je $AC$, duga približno $6{,}4$ m."
-  },
-  {
-    "id": "mat-stepen-s-prirodnim-izloziocem-q1",
-    "topic": "mat-stepen-s-prirodnim-izloziocem",
-    "level": "basic",
-    "type": "numeric",
-    "prompt": "Izračunaj: $(-2)^5$.",
-    "answer": "-32",
-    "check": "(pow -2 5)",
-    "explanation": "$(-2)^2 = 4$ i $(-2)^3 = -8$, pa je $(-2)^5 = (-2)^2 \\cdot (-2)^3 = 4 \\cdot (-8) = -32$."
-  },
-  {
-    "id": "mat-stepen-s-prirodnim-izloziocem-q2",
-    "topic": "mat-stepen-s-prirodnim-izloziocem",
-    "level": "basic",
-    "type": "choice",
-    "prompt": "Pojednostavi izraz: $\\left(a^2\\right)^3$.",
-    "choices": [
-      {
-        "id": "a",
-        "text": "$a^{5}$"
-      },
-      {
-        "id": "b",
-        "text": "$a^{8}$"
-      },
-      {
-        "id": "c",
-        "text": "$a^{6}$"
-      }
-    ],
-    "answer": "c",
-    "check": "a^{6}",
-    "explanation": "Stepen stepena ima izložilac jednak proizvodu izložilaca: $\\left(a^2\\right)^3 = a^{2 \\cdot 3} = a^6$."
-  },
-  {
-    "id": "mat-stepen-s-prirodnim-izloziocem-q3",
-    "topic": "mat-stepen-s-prirodnim-izloziocem",
-    "level": "standard",
-    "type": "numeric",
-    "prompt": "Mila je od plastelina oblikovala kocku. Svaka stranica te kocke je kvadrat površine $\\frac{9}{16}\\text{ dm}^2$. Kolika je zapremina kocke? Upiši razlomak u kubnim decimetrima.",
-    "answer": "27/64",
-    "check": "(pow (sqrt (/ 9 16)) 3)",
-    "explanation": "Ivica kocke je $\\sqrt{\\frac{9}{16}} = \\frac{3}{4}$ dm, jer je $\\left(\\frac{3}{4}\\right)^2 = \\frac{9}{16}$. Zapremina je ivica na treći: $\\left(\\frac{3}{4}\\right)^3 = \\frac{9}{16} \\cdot \\frac{3}{4} = \\frac{27}{64}\\text{ dm}^3$."
-  },
-  {
-    "id": "mat-stepen-s-prirodnim-izloziocem-q4",
-    "topic": "mat-stepen-s-prirodnim-izloziocem",
-    "level": "standard",
-    "type": "numeric",
-    "prompt": "Kutija za igračke ima oblik kocke. Površina sveg kartona od kog je napravljena, svih šest stranica, iznosi $1{,}5\\text{ m}^2$. Kolika je zapremina kutije? Upiši broj u kubnim metrima.",
-    "answer": "0.125",
-    "check": "(pow (sqrt (/ 1.5 6)) 3)",
-    "explanation": "Jedna stranica ima površinu $1{,}5 : 6 = 0{,}25\\text{ m}^2$, pa je ivica kutije $\\sqrt{0{,}25} = 0{,}5$ m, jer je $0{,}5^2 = 0{,}25$. Zapremina je $0{,}5^3 = 0{,}25 \\cdot 0{,}5 = 0{,}125\\text{ m}^3$."
   },
   {
     "id": "mat-stepen-dekadne-jedinice-q1",
@@ -1336,7 +1336,7 @@
     "prompt": "Reši jednačinu: $(x - 3)(x + 2) = x^2 + 4$. Upiši rešenje.",
     "answer": "-10",
     "check": "(- (+ 4 6))",
-    "explanation": "Oslobodi se zagrada levo: $x^2 + 2x - 3x - 6 = x^2 - x - 6$. Jednačina glasi $x^2 - x - 6 = x^2 + 4$; kada se $x^2$ odbaci sa obe strane, ostaje $-x - 6 = 4$, pa je $-x = 10$ i $x = -10$."
+    "explanation": "Oslobodi se zagrada levo: $x^2 + 2x - 3x - 6 = x^2 - x - 6$. Jednačina glasi $x^2 - x - 6 = x^2 + 4$; oduzmi $x^2$ sa obe strane: $-x - 6 = 4$, pa je $-x = 10$ i $x = -10$."
   },
   {
     "id": "mat-jednacine-preobrazavanjem-polinoma-q2",
@@ -1370,7 +1370,7 @@
     "prompt": "Lena i Marko su rešili istu jednačinu: $\\frac{1}{2}\\left(x^2 - 2x + 1\\right) = \\frac{2}{3}x - \\frac{2}{3}$. Lena je našla dva rešenja, a Marko samo jedno. Koji je zbir oba rešenja? Upiši razlomak.",
     "answer": "10/3",
     "check": "(+ 1 (/ 7 3))",
-    "explanation": "$x^2 - 2x + 1 = (x - 1)^2$, a $\\frac{2}{3}x - \\frac{2}{3} = \\frac{2}{3}(x - 1)$. Pomnoži obe strane sa $6$ i prebaci sve levo: $3(x - 1)^2 - 4(x - 1) = (x - 1)(3x - 7) = 0$, pa je $x = 1$ ili $x = \\frac{7}{3}$. Zbir rešenja je $1 + \\frac{7}{3} = \\frac{10}{3}$."
+    "explanation": "$x^2 - 2x + 1 = (x - 1)^2$, a $\\frac{2}{3}x - \\frac{2}{3} = \\frac{2}{3}(x - 1)$. Pomnoži obe strane sa $6$ i prebaci sve levo: $3(x - 1)^2 - 4(x - 1) = 0$. Iznesi $x - 1$ ispred zagrade: $(x - 1)(3(x - 1) - 4) = (x - 1)(3x - 7) = 0$, pa je $x = 1$ ili $x = \\frac{7}{3}$. Zbir rešenja je $1 + \\frac{7}{3} = \\frac{10}{3}$."
   },
   {
     "id": "mat-jednacine-preobrazavanjem-polinoma-q4",
@@ -1422,6 +1422,9 @@
     "level": "standard",
     "type": "numeric",
     "prompt": "Luka je za školski list o srednjem veku nacrtao vrh strelice u obliku nekonveksnog četvorougla $ABCD$ s udubljenjem pri temenu $C$, kao na slici. Uglovi pri temenima $A$, $B$ i $D$ iznose $40^\\circ$, $30^\\circ$ i $30^\\circ$. Koliki je unutrašnji ugao pri temenu $C$, onaj u udubljenju? Upiši broj stepeni.",
+    "answer": "260",
+    "check": "(- 360 40 30 30)",
+    "explanation": "Dijagonala $AC$ deli i nekonveksan četvorougao na dva trougla, pa je zbir njegovih uglova, uključujući onaj u udubljenju, $2 \\cdot 180^\\circ = 360^\\circ$. Ugao u udubljenju iznosi $360^\\circ - 40^\\circ - 30^\\circ - 30^\\circ = 260^\\circ$; veći je od $180^\\circ$, pa je četvorougao zaista nekonveksan.",
     "figure": {
       "kind": "polygon",
       "vertices": [
@@ -1485,10 +1488,7 @@
           "y": -2.3941
         }
       ]
-    },
-    "answer": "260",
-    "check": "(- 360 40 30 30)",
-    "explanation": "Dijagonala $BD$ deli i nekonveksan četvorougao na dva trougla, pa je zbir njegovih uglova $2 \\cdot 180^\\circ = 360^\\circ$. Ugao u udubljenju iznosi $360^\\circ - 40^\\circ - 30^\\circ - 30^\\circ = 260^\\circ$; veći je od $180^\\circ$, pa je četvorougao zaista nekonveksan."
+    }
   },
   {
     "id": "mat-mnogougao-i-vrste-q4",
@@ -1856,6 +1856,9 @@
     "level": "standard",
     "type": "numeric",
     "prompt": "Nika je za znak isekla ploču u obliku šestougla kao na slici. Ploča je nastala od pravougaonika čija su gornja dva temena odsečena ravnim rezovima koji zaklapaju sa ivicama ugao od $45^\\circ$. Kolika je površina ploče? Upiši broj kvadratnih centimetara.",
+    "answer": "144",
+    "check": "(- (* 20 8) (* 2 (/ (* 4 4) 2)))",
+    "explanation": "Odsečeni trouglovi su pravougli s uglom od $45^\\circ$, pa su im katete jednake: kateta na gornjoj ivici je $(20 - 12) : 2 = 4\\text{ cm}$, pa je i kateta na bočnoj ivici $4\\text{ cm}$, a visina ploče $4 + 4 = 8\\text{ cm}$. Površina pravougaonika je $20 \\cdot 8 = 160\\text{ cm}^2$, od toga se oduzmu dva trougla površine $\\frac{4 \\cdot 4}{2} = 8\\text{ cm}^2$: $160 - 2 \\cdot 8 = 144\\text{ cm}^2$.",
     "figure": {
       "kind": "polygon",
       "vertices": [
@@ -1903,10 +1906,7 @@
           "label": "4 cm"
         }
       ]
-    },
-    "answer": "144",
-    "check": "(- (* 20 8) (* 2 (/ (* 4 4) 2)))",
-    "explanation": "Odsečeni trouglovi su pravougli s uglom od $45^\\circ$, pa su im katete jednake: kateta na gornjoj ivici je $(20 - 12) : 2 = 4\\text{ cm}$, pa je i kateta na bočnoj ivici $4\\text{ cm}$, a širina ploče $4 + 4 = 8\\text{ cm}$. Površina pravougaonika je $20 \\cdot 8 = 160\\text{ cm}^2$, od toga se oduzmu dva trougla površine $\\frac{4 \\cdot 4}{2} = 8\\text{ cm}^2$: $160 - 2 \\cdot 8 = 144\\text{ cm}^2$."
+    }
   },
   {
     "id": "mat-tezisna-duz-ortocentar-i-teziste-q1",
@@ -1947,7 +1947,10 @@
     "topic": "mat-tezisna-duz-ortocentar-i-teziste",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Luka je za šablon repa papiranog zmaja nacrtao tupougli trougao $ABC$ s tupim uglom pri temenu $B$, kao na slici. Treba da šestarom konstruiše ortocentar tog trougla, pa da nacrta sve tri visine. Koliko visina će nacrtati van trougla, na produžetke stranica? Upiši broj.",
+    "prompt": "Luka je za šablon repa papiranog zmaja nacrtao tupougli trougao $ABC$ s tupim uglom pri temenu $B$, kao na slici. Šestarom je konstruisao ortocentar $H$, presek visina iz $A$ i $C$. Koliki je ugao $\\angle AHC$? Upiši broj stepeni.",
+    "answer": "62",
+    "check": "(- 180 118)",
+    "explanation": "Visine iz $A$ i $C$ seku produžetke $CB$ i $AB$ u tačkama $F$ i $E$ i seku se van trougla, u ortocentru $H$. U četvorouglu $BEHF$ uglovi pri $E$ i $F$ su pravi, a ugao pri $B$ je naspraman uglu $ABC = 118^\\circ$, pa je $\\angle EHF = 62^\\circ$. Zrak $HA$ prolazi kroz $F$, a zrak $HC$ kroz $E$, pa je $\\angle AHC = 62^\\circ$.",
     "figure": {
       "kind": "polygon",
       "vertices": [
@@ -1997,10 +2000,7 @@
           "y": 0
         }
       ]
-    },
-    "answer": "2",
-    "check": "(- 3 1)",
-    "explanation": "Ortocentar je presek visina, pa Luka crta visine iz sva tri temena. Visina iz tupog temena $B$ pada na stranicu $AC$, a visine iz $A$ i $C$ padaju van trougla, na produžetke stranica $CB$ i $BA$. Van trougla su dve visine."
+    }
   },
   {
     "id": "mat-tezisna-duz-ortocentar-i-teziste-q4",
@@ -2089,7 +2089,7 @@
     "topic": "mat-primena-podudarnosti-u-dokazima",
     "level": "standard",
     "type": "choice",
-    "prompt": "Za školski list Mila je šestarom konstruisala simetralu ugla $A$ i na njoj uzela tačku $P$. Iz $P$ je spustila normale na krakove $AB$ i $AC$, koje ih seku u tačkama $H$ i $K$. Po čemu, bez merenja, Mila zna da su $PH$ i $PK$ jednake?",
+    "prompt": "Za školski list Mila je šestarom konstruisala simetralu ugla $A$ i na njoj uzela tačku $P$. Iz $P$ je spustila normale na krakove $AB$ i $AC$, koje ih seku u tačkama $H$ i $K$. Kojim stavom podudarnosti Mila, bez merenja, dokazuje da su $PH$ i $PK$ jednake?",
     "choices": [
       {
         "id": "a",
@@ -2150,7 +2150,7 @@
     "prompt": "Zidni sat u holu škole ima oblik kruga. Mila je na ivici sata obeležila tačke $A$, $B$ i $D$ i spojila ih u trougao $ABD$. Tetiva $AD$ dugačka je $70$ cm, ugao $BAD$ iznosi $34^\\circ$, a ugao $ADE$ iznosi $124^\\circ$, gde je tačka $E$ na produžetku stranice $BD$ preko tačke $D$. Koliki je poluprečnik sata? Upiši broj centimetara.",
     "answer": "35",
     "check": "(/ 70 2)",
-    "explanation": "Ugao $ADB$ je susedan uglu $ADE$, pa iznosi $180^\\circ - 124^\\circ = 56^\\circ$, a u trouglu $ABD$ je onda $ABD = 180^\\circ - 34^\\circ - 56^\\circ = 90^\\circ$. To je periferijski ugao nad tetivom $AD$, pa je centralni ugao nad istim lukom $180^\\circ$ i tetiva $AD$ je prečnik, dug $70$ cm. Poluprečnik sata je $70 : 2 = 35$ cm."
+    "explanation": "Ugao $ADB$ je susedan uglu $ADE$, pa iznosi $180^\\circ - 124^\\circ = 56^\\circ$, a u trouglu $ABD$ je onda ugao $ABD = 180^\\circ - 34^\\circ - 56^\\circ = 90^\\circ$. To je periferijski ugao nad tetivom $AD$, pa je centralni ugao nad istim lukom $180^\\circ$ i tetiva $AD$ je prečnik, dug $70$ cm. Poluprečnik sata je $70 : 2 = 35$ cm."
   },
   {
     "id": "mat-centralni-i-periferijski-ugao-q4",
@@ -2160,7 +2160,7 @@
     "prompt": "Lena na ivici okruglog kartona poluprečnika $12$ cm obeležava tačke $A$, $B$, $C$ i $D$, redom $A$, $B$, $C$, $D$, pa ih spaja u četvorougao $ABCD$ i povlači dijagonale $AC$ i $BD$. Dijagonala $AC$ dugačka je $24$ cm. Dijagonala $DB$ produžena je preko temena $B$ do tačke $E$, pa ugao $ABE$ iznosi $125^\\circ$. Koliki je ugao $CAD$? Upiši broj stepeni.",
     "answer": "35",
     "check": "(- 180 90 (- 180 125))",
-    "explanation": "Tetiva $AC$ dugačka je $2 \\cdot 12 = 24$ cm, pa prolazi kroz centar i prečnik je, a zato je ugao $ADC = 90^\\circ$. Ugao $ABD$ je susedan uglu $ABE$, pa iznosi $180^\\circ - 125^\\circ = 55^\\circ$, a ugao $ACD$ je njemu jednak, jer su oba periferijski nad istim lukom $AD$. U trouglu $ACD$ je $CAD = 180^\\circ - 90^\\circ - 55^\\circ = 35^\\circ$."
+    "explanation": "Tetiva $AC$ dugačka je $2 \\cdot 12 = 24$ cm, pa prolazi kroz centar i prečnik je, a zato je ugao $ADC = 90^\\circ$. Ugao $ABD$ je susedan uglu $ABE$, pa iznosi $180^\\circ - 125^\\circ = 55^\\circ$, a ugao $ACD$ je njemu jednak, jer su oba periferijski nad istim lukom $AD$. U trouglu $ACD$ je ugao $CAD = 180^\\circ - 90^\\circ - 55^\\circ = 35^\\circ$."
   },
   {
     "id": "mat-obim-kruga-i-duzina-luka-q1",
@@ -2255,7 +2255,7 @@
     "topic": "mat-povrsina-kruga-isecka-i-prstena",
     "level": "standard",
     "type": "choice",
-    "prompt": "Staza je deo prstena između dve kružnice sa centrom $O$; unutrašnja ima poluprečnik $12$ m. Ravne ivice staze idu duž $OA$ i $OB$ do spoljašnje kružnice, a trougao $OAB$ ima površinu $200\\text{ m}^2$. Sa tačke $C$ na spoljašnjoj kružnici $A$ i $B$ se vide pod uglom od $135^\\circ$, a staza ide duž luka $AB$ kroz $C$. Kolika je dužina ograde i površina staze? (Uzmi $\\pi \\approx 3{,}14$.)",
+    "prompt": "Staza je deo prstena između dve kružnice sa centrom $O$; unutrašnja ima poluprečnik $12$ m. Ravne ivice staze idu duž $OA$ i $OB$ do spoljašnje kružnice, a trougao $OAB$ ima površinu $200\\text{ m}^2$. Iz tačke $C$ na spoljašnjoj kružnici $A$ i $B$ se vide pod uglom od $135^\\circ$, a staza ide duž luka $AB$ kroz $C$. Kolika je dužina ograde oko staze i površina staze? (Uzmi $\\pi \\approx 3{,}14$.)",
     "choices": [
       {
         "id": "a",
@@ -2356,30 +2356,30 @@
     "topic": "mat-rotacija",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Na trpezi je okretni pladanj koji se okreće oko centra $O$, a komad torte stoji $15$ cm od centra. Mila okreće pladanj u smeru kazaljke na satu prvo za ugao prikazan na slici (izmeri ga transporterom), a zatim u istom smeru još za $110^\\circ$. Na koliko je mesto na kome komad sada stoji udaljeno u pravoj liniji od mesta na kome je stajao na početku? Upiši broj centimetara.",
+    "prompt": "Na trpezi je okretni pladanj koji se okreće oko centra $O$, a komad torte stoji $15$ cm od centra. Mila okreće pladanj u smeru kazaljke na satu prvo za ugao od $70^\\circ$ prikazan na slici, a zatim u istom smeru još za $110^\\circ$. Na koliko je mesto na kome komad sada stoji udaljeno u pravoj liniji od mesta na kome je stajao na početku? Upiši broj centimetara.",
+    "answer": "30",
+    "check": "(* 2 15)",
+    "explanation": "Ugao sa slike ima $70^\\circ$, pa je pladanj ukupno okrenut za $70^\\circ + 110^\\circ = 180^\\circ$. Posle okreta za $180^\\circ$ svaka tačka je na drugoj strani centra, na istom rastojanju od njega kao na početku. Zato je novo mesto komada udaljeno $15 + 15 = 30$ cm od početnog.",
     "figure": {
       "kind": "angle",
       "degrees": 70,
       "alt": "Ugao čija dva kraka polaze iz istog temena. Ugao ima 70 stepeni i uži je od pravog ugla."
-    },
-    "answer": "30",
-    "check": "(* 2 15)",
-    "explanation": "Ugao sa slike ima $70^\\circ$, pa je pladanj ukupno okrenut za $70^\\circ + 110^\\circ = 180^\\circ$. Posle okreta za $180^\\circ$ svaka tačka je na drugoj strani centra, na istom rastojanju od njega kao na početku. Zato je novo mesto komada udaljeno $15 + 15 = 30$ cm od početnog."
+    }
   },
   {
     "id": "mat-rotacija-q4",
     "topic": "mat-rotacija",
     "level": "standard",
     "type": "numeric",
-    "prompt": "U igrici za crtanje Lena pomera lik translacijom za $4$ polja udesno, pa ga rotira oko centra $O$, koji se ne pomera, u smeru kazaljke na satu: prvo za ugao sa slike (izmeri ga transporterom), zatim u istom smeru još za $105^\\circ$. Pre pomeranja tačka $A$ lika bila je $3$ polja desno od $O$, na istoj vodoravnoj pravi. Na koliko polja je slika te tačke sada udaljena od polaznog mesta tačke $A$?",
+    "prompt": "U igrici za crtanje Lena pomera lik translacijom za $4$ polja udesno, pa ga rotira oko centra $O$, koji se ne pomera, u smeru kazaljke na satu: prvo za ugao od $75^\\circ$ prikazan na slici, zatim u istom smeru još za $105^\\circ$. Pre pomeranja tačka $A$ lika bila je $3$ polja desno od $O$, na istoj vodoravnoj pravi. Upiši, u poljima, rastojanje slike te tačke od njenog polaznog mesta.",
+    "answer": "10",
+    "check": "(+ 3 (+ 3 4))",
+    "explanation": "Posle translacije tačka je $3 + 4 = 7$ polja desno od $O$. Ugao sa slike ima $75^\\circ$, pa je ukupna rotacija $75^\\circ + 105^\\circ = 180^\\circ$ i slika tačke je sada $7$ polja levo od $O$. Od tačke $A$ je udaljena $3 + 7 = 10$ polja.",
     "figure": {
       "kind": "angle",
       "degrees": 75,
       "alt": "Ugao čija dva kraka polaze iz istog temena. Ugao ima 75 stepeni i uži je od pravog ugla."
-    },
-    "answer": "10",
-    "check": "(+ 3 (+ 3 4))",
-    "explanation": "Posle translacije tačka je $3 + 4 = 7$ polja desno od $O$. Ugao sa slike ima $75^\\circ$, pa je ukupna rotacija $75^\\circ + 105^\\circ = 180^\\circ$ i slika tačke je sada $7$ polja levo od $O$. Od tačke $A$ je udaljena $3 + 7 = 10$ polja."
+    }
   },
   {
     "id": "mat-srednja-vrednost-medijana-i-mod-q1",

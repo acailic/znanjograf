@@ -549,7 +549,7 @@
     ],
     "answer": "a",
     "check": "Prave $a$ i $b$ su paralelne.",
-    "explanation": "Znak $\\parallel$ znači paralelne. Zapis $a \\parallel b$ čita se: prava $a$ je paralelna s pravom $b$."
+    "explanation": "Znak $\\parallel$ kazuje da su prave paralelne. Zapis $a \\parallel b$ čita se: prava $a$ je paralelna s pravom $b$."
   },
   {
     "id": "mat-odnosi-medju-objektima-q3",
@@ -694,24 +694,24 @@
     "topic": "mat-paralelna-prava-konstrukcija",
     "level": "basic",
     "type": "choice",
-    "prompt": "Zadate su prava $p$ i tačka $T$ van nje. Pravu kroz $T$ paralelnu s $p$ crtaš lenjirom i pravouglim trouglom. Kako?",
+    "prompt": "Data je prava $p$ i tačka $T$ van nje. Pravu kroz $T$ paralelnu s $p$ crtaš lenjirom i pravouglim trouglom. Kako?",
     "choices": [
       {
         "id": "a",
-        "text": "Kraću ivicu trougla postavim uz pravu $p$, a lenjir uz dužu ivicu trougla. Držeći lenjir, pomerim trougao duž njega dok kraća ivica ne dođe do tačke $T$, pa uz nju povučem pravu."
+        "text": "Kraću stranicu trougla postavim uz pravu $p$, a lenjir uz dužu stranicu trougla. Držeći lenjir, pomerim trougao duž njega dok kraća stranica ne dođe do tačke $T$, pa uz nju povučem pravu."
       },
       {
         "id": "b",
-        "text": "Dužu ivicu trougla postavim uz pravu $p$ i povučem pravu uz kraću ivicu trougla, bez lenjira."
+        "text": "Kraću stranicu trougla postavim uz pravu $p$, a lenjir uz dužu stranicu trougla. Držeći lenjir, pomerim trougao duž njega dok kraća stranica ne dođe do tačke $T$, pa povučem pravu uz dužu stranicu trougla."
       },
       {
         "id": "c",
-        "text": "Vrh pravog ugla trougla postavim u tačku $T$ i povučem pravu uz dužu ivicu trougla."
+        "text": "Vrh pravog ugla trougla postavim u tačku $T$, a lenjir prislonim uz dužu stranicu trougla. Povučem pravu uz dužu stranicu trougla, bez pomeranja trougla po lenjiru."
       }
     ],
     "answer": "a",
-    "check": "Kraću ivicu trougla postavim uz pravu $p$, a lenjir uz dužu ivicu trougla. Držeći lenjir, pomerim trougao duž njega dok kraća ivica ne dođe do tačke $T$, pa uz nju povučem pravu.",
-    "explanation": "Lenjir uz dužu ivicu trougla vodi trougao dok se pomera, pa kraća ivica ostaje paralelna s pravom $p$. Kad dođe do tačke $T$, uz nju se povlači prava paralelna s $p$."
+    "check": "Kraću stranicu trougla postavim uz pravu $p$, a lenjir uz dužu stranicu trougla. Držeći lenjir, pomerim trougao duž njega dok kraća stranica ne dođe do tačke $T$, pa uz nju povučem pravu.",
+    "explanation": "Lenjir uz dužu stranicu trougla vodi trougao dok se pomera, pa kraća stranica ostaje paralelna s pravom $p$. Kad dođe do tačke $T$, uz nju se povlači prava paralelna s $p$."
   },
   {
     "id": "mat-paralelna-prava-konstrukcija-q2",
@@ -780,11 +780,11 @@
     "topic": "mat-normala-na-pravu",
     "level": "basic",
     "type": "choice",
-    "prompt": "Nacrtao si pravu $p$ i tačku $T$ van nje. Hoćeš lenjirom i trouglom da nacrtaš pravu kroz $T$ normalnu na $p$. Koju stranicu trougla prisloniš uz pravu $p$?",
+    "prompt": "Nacrtao si pravu $p$ i tačku $T$ van nje. Hoćeš lenjirom i pravouglim trouglom da nacrtaš pravu kroz $T$ normalnu na $p$. Koju stranicu trougla prisloniš uz pravu $p$?",
     "choices": [
       {
         "id": "a",
-        "text": "Najdužu stranicu trougla."
+        "text": "Najdužu stranicu trougla, onu koja leži naspram pravog ugla."
       },
       {
         "id": "b",
@@ -792,7 +792,7 @@
       },
       {
         "id": "c",
-        "text": "Bilo koju stranicu trougla."
+        "text": "Bilo koju stranicu trougla, jer trougao ima pravi ugao."
       }
     ],
     "answer": "b",
@@ -969,7 +969,7 @@
     ],
     "answer": "a",
     "check": "70^\\circ",
-    "explanation": "Susedni uglovi zajedno čine ispružen ugao od $180^\\circ$. Zato je $180^\\circ - 110^\\circ = 70^\\circ$."
+    "explanation": "Susedni uglovi zajedno čine pravu, pa je zbir njihovih mera $180^\\circ$. Zato je $180^\\circ - 110^\\circ = 70^\\circ$."
   },
   {
     "id": "mat-susedni-uporedni-unakrsni-uglovi-q3",
@@ -995,16 +995,29 @@
     "id": "mat-merenje-ugla-i-crtanje-ugla-q1",
     "topic": "mat-merenje-ugla-i-crtanje-ugla",
     "level": "basic",
-    "type": "numeric",
-    "prompt": "Na slici je ugao koji je Mila nacrtala za ukras na prozorskom staklu. Izmeri ga ugaonim merilom (transporterom). Koliko stepeni iznosi? Upiši samo broj.",
-    "figure": {
-      "kind": "angle",
-      "degrees": 55,
-      "alt": "Ugao čija dva kraka polaze iz istog temena. Ugao ima 55 stepeni i uži je od pravog ugla."
-    },
-    "answer": "55",
-    "check": "55",
-    "explanation": "Vrh ugla poklopi sa sredinom ugaonog merila, a jedan krak s nultom crticom. Drugi krak pokazuje na broj $55$, pa ugao ima $55^\\circ$."
+    "type": "choice",
+    "prompt": "Ugaono merilo (transporter) ima dve skale. Kad se ispravno postavi da izmeri ugao, sredina merila je na vrhu ugla, a jedan krak je na nulti crtici. Tada drugi krak pokazuje na $40$ na jednoj skali i na $140$ na drugoj. Ugao je oštar. Kolika je mera tog ugla?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "$140^\\circ$"
+      },
+      {
+        "id": "b",
+        "text": "$90^\\circ$"
+      },
+      {
+        "id": "c",
+        "text": "$180^\\circ$"
+      },
+      {
+        "id": "d",
+        "text": "$40^\\circ$"
+      }
+    ],
+    "answer": "d",
+    "check": "$40^\\circ$",
+    "explanation": "Oštar ugao manji je od pravog ugla. Od brojeva $40$ i $140$ samo je $40$ manji od $90$, pa je mera ugla $40^\\circ$."
   },
   {
     "id": "mat-merenje-ugla-i-crtanje-ugla-q2",
@@ -1028,35 +1041,27 @@
     ],
     "answer": "a",
     "check": "Postavim merilo da mu sredina bude na $O$, a nulta crtica na kraku, pa obeležim $60^\\circ$ i spojim tu tačku s $O$.",
-    "explanation": "Sredina merila ide na vrh $O$, a nulta crtica na krak. Uz oznaku $60$ obeleži se tačka i lenjirom spoji s tačkom $O$.",
-    "points_to": {
-      "b": "mat-ugao-i-vrste-uglova"
-    }
+    "explanation": "Sredina merila ide na vrh $O$, a nulta crtica na krak. Uz oznaku $60$ obeleži se tačka i lenjirom spoji s tačkom $O$."
   },
   {
     "id": "mat-merenje-ugla-i-crtanje-ugla-q3",
     "topic": "mat-merenje-ugla-i-crtanje-ugla",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Merdevine su naslonjene uza zid. Pod i zid zaklapaju prav ugao. Merdevine zaklapaju sa zidom ugao od $20^\\circ$. Koliko stepeni iznosi ugao koji merdevine zaklapaju s podom? Upiši samo broj.",
-    "answer": "70",
-    "check": "(- 90 20)",
-    "explanation": "Pod i zid zaklapaju prav ugao od $90^\\circ$. Merdevine ga dele na ugao od $20^\\circ$ i ugao od $90^\\circ - 20^\\circ = 70^\\circ$."
+    "prompt": "Za školski list Pera je ispravno postavio transporter da izmeri ugao na crtežu: sredina merila je na vrhu ugla, a jedan krak je na nulti crtici. Drugi krak pokazuje na $130$ na jednoj skali i na $50$ na drugoj. Pera je upisao da ugao iznosi $130^\\circ$, a ugao na crtežu je oštar. Za koliko stepeni je Pera pogrešio? Upiši samo broj.",
+    "answer": "80",
+    "check": "(- 130 50)",
+    "explanation": "Ugao je oštar, pa je manji od pravog ugla: od očitavanja $130$ i $50$ samo je $50$ manje od $90$, pa ugao iznosi $50^\\circ$. Pera je pogrešio za $130^\\circ - 50^\\circ = 80^\\circ$."
   },
   {
     "id": "mat-merenje-ugla-i-crtanje-ugla-q4",
     "topic": "mat-merenje-ugla-i-crtanje-ugla",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Za ukras na čestitki Lena je transporterom nacrtala ugao koji je na slici. Želi da ga uveća tako da bude prav ugao. Izmeri ugao i izračunaj za koliko stepeni treba da ga uveća.",
-    "figure": {
-      "kind": "angle",
-      "degrees": 65,
-      "alt": "Ugao čija dva kraka polaze iz istog temena. Ugao ima 65 stepeni i uži je od pravog ugla."
-    },
-    "answer": "25",
-    "check": "(- 90 65)",
-    "explanation": "Ugao na slici ima $65^\\circ$, a prav ugao ima $90^\\circ$. Treba ga uvećati za $90^\\circ - 65^\\circ = 25^\\circ$."
+    "prompt": "Za ukras na čestitki Lena je transporterom htela da nacrta ugao od $60^\\circ$ s vrhom $O$. Sredinu merila je stavila na $O$, a nultu crticu na krak, ali je tačku obeležila kod broja $60$ na drugoj skali, onoj čija nula nije bila na kraku. Dva broja koja na transporteru stoje jedan iznad drugog imaju zbir $180$. Koliko stepeni iznosi ugao koji je Lena nacrtala? Upiši samo broj.",
+    "answer": "120",
+    "check": "(- 180 60)",
+    "explanation": "Nula te skale je na drugom kraju polukruga merila, pa od nje do obeležene tačke ima $180 - 60 = 120$ stepeni. Zato je Lena nacrtala tup ugao od $120^\\circ$."
   },
   {
     "id": "mat-sabiranje-i-oduzimanje-uglova-q1",
@@ -1097,30 +1102,20 @@
     "topic": "mat-sabiranje-i-oduzimanje-uglova",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Za školski list o uglovima Mila je transporterom nacrtala ugao koji je na slici, pa je transporterom nacrtala i ugao od $40^\\circ$ i nadovezala ga na prvi. Koliko stepeni iznosi ugao koji je tako dobila?",
-    "figure": {
-      "kind": "angle",
-      "degrees": 55,
-      "alt": "Ugao čija dva kraka polaze iz istog temena. Ugao ima 55 stepeni i uži je od pravog ugla."
-    },
+    "prompt": "Za školski list o uglovima Mila je transporterom nacrtala ugao od $55^\\circ$, pa je nacrtala i ugao od $40^\\circ$ i nadovezala ga na prvi. Koliko stepeni iznosi ugao koji je tako dobila?",
     "answer": "95",
     "check": "(+ 55 40)",
-    "explanation": "Ugao sa slike ima $55^\\circ$. Kad se ugao od $40^\\circ$ nadoveže, mere se saberu: $55^\\circ + 40^\\circ = 95^\\circ$."
+    "explanation": "Kad se ugao od $40^\\circ$ nadoveže na ugao od $55^\\circ$, mere se saberu: $55^\\circ + 40^\\circ = 95^\\circ$."
   },
   {
     "id": "mat-sabiranje-i-oduzimanje-uglova-q4",
     "topic": "mat-sabiranje-i-oduzimanje-uglova",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Za model zmaja od kartona Pera je transporterom nacrtao ugao koji je na slici. Šestarom je od ugla sa slike oduzeo ugao od $30^\\circ$, a zatim je na ostatak nadovezao ugao od $60^\\circ$. Koliko stepeni iznosi ugao koji je na kraju dobio?",
-    "figure": {
-      "kind": "angle",
-      "degrees": 75,
-      "alt": "Ugao čija dva kraka polaze iz istog temena. Ugao ima 75 stepeni i uži je od pravog ugla."
-    },
+    "prompt": "Za model zmaja od kartona Pera je transporterom nacrtao ugao od $75^\\circ$. Šestarom je od njega oduzeo ugao od $30^\\circ$, a zatim je na ostatak nadovezao ugao od $60^\\circ$. Koliko stepeni iznosi ugao koji je na kraju dobio?",
     "answer": "105",
     "check": "(- (+ 75 60) 30)",
-    "explanation": "Ugao sa slike ima $75^\\circ$. Posle oduzimanja ugla od $30^\\circ$ ostane $75^\\circ - 30^\\circ = 45^\\circ$, a kad se ugao od $60^\\circ$ nadoveže, bude $45^\\circ + 60^\\circ = 105^\\circ$."
+    "explanation": "Posle oduzimanja ugla od $30^\\circ$ ostane $75^\\circ - 30^\\circ = 45^\\circ$, a kad se ugao od $60^\\circ$ nadoveže, bude $45^\\circ + 60^\\circ = 105^\\circ$."
   },
   {
     "id": "mat-paralelogram-osobine-q1",
@@ -1845,7 +1840,10 @@
     "topic": "mat-tabela-i-kruzni-dijagram",
     "level": "standard",
     "type": "numeric",
-    "prompt": "U odeljenju je $40$ učenika. Na pitanje koje voće najviše vole odgovorili su svi, a Pera je odgovore upisao u tabelu, ali je jedno polje ostavio prazno (tu stoji upitnik). Ceo krug ima $360$ stepeni. Koliko stepeni zauzima isečak kružnog dijagrama za voće čiji broj nedostaje u tabeli? Upiši broj.",
+    "prompt": "U odeljenju je $40$ učenika. Na pitanje koje voće najviše vole, odgovorili su svi, a Pera je odgovore upisao u tabelu, ali je jedno polje ostavio prazno (tu stoji upitnik). Ceo krug ima $360$ stepeni. Koliko stepeni zauzima isečak kružnog dijagrama za voće čiji broj nedostaje u tabeli? Upiši broj.",
+    "answer": "90",
+    "check": "(* (/ (- 40 12 8 10) 40) 360)",
+    "explanation": "U tabeli nedostaje broj za banane: $40 - (12 + 8 + 10) = 10$ učenika. To je četvrtina odeljenja, jer je $10 : 40 = \\frac{1}{4}$, pa isečak za banane zauzima $360 : 4 = 90$ stepeni.",
     "figure": {
       "kind": "table",
       "columns": [
@@ -1875,10 +1873,7 @@
         ]
       ],
       "alt": "Tabela ima dve kolone, Voće i Broj učenika, i pet redova: jabuka 12, banana sa upitnikom umesto broja, kruška 8, višnja 10, ukupno 40."
-    },
-    "answer": "90",
-    "check": "(* (/ (- 40 12 8 10) 40) 360)",
-    "explanation": "U tabeli nedostaje broj za banane: $40 - (12 + 8 + 10) = 10$ učenika. To je četvrtina odeljenja, jer je $10 : 40 = \\frac{1}{4}$, pa isečak za banane zauzima $360 : 4 = 90$ stepeni."
+    }
   },
   {
     "id": "mat-osnosimetricna-figura-i-osa-q1",
@@ -1945,7 +1940,10 @@
     "topic": "mat-osnosimetricna-figura-i-osa",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Mila na mreži boji srce za čestitku. Obojila je levu polovinu, a osa simetrije srca je uspravna prava između treće i četvrte kolone mreže. Dopuni srce da bude osnosimetrično. Polje u 2. redu od gore i 1. koloni s leva ima svoj par s druge strane ose. Upiši redni broj kolone, brojeći kolone s leva, u kome se nalazi taj par.",
+    "prompt": "Mila na mreži boji srce za čestitku. Obojila je levu polovinu, a osa simetrije srca je uspravna prava između treće i četvrte kolone mreže. Da bi srce bilo osnosimetrično, svako obojeno polje treba da ima par s druge strane ose. Polje u 2. redu od gore i 2. koloni s leva ima svoj par s druge strane ose. Upiši redni broj kolone, brojeći kolone s leva, u kome se nalazi taj par.",
+    "answer": "5",
+    "check": "(- 7 2)",
+    "explanation": "Par svakog obojenog polja je u istom redu, s druge strane ose, na istom rastojanju od nje. Od ose do 2. kolone je još jedna kolona, pa je par tog polja u 5. koloni mreže.",
     "figure": {
       "kind": "grid",
       "cols": 6,
@@ -1989,10 +1987,7 @@
         ]
       ],
       "alt": "Mreža ima 6 kolona i 5 redova. Obojena su polja u levoj polovini: u 1. redu od gore drugo i treće polje s leva; u 2. redu prvo, drugo i treće polje; u 3. redu drugo i treće polje; u 4. redu treće polje; u 5. redu treće polje. Desna tri polja u svakom redu su prazna."
-    },
-    "answer": "6",
-    "check": "(- 7 1)",
-    "explanation": "Par svakog obojenog polja je u istom redu, s druge strane ose, na istom rastojanju od nje. Od ose do 1. kolone su još dve kolone, pa je par tog polja u 6. koloni mreže."
+    }
   },
   {
     "id": "mat-osnosimetricna-figura-i-osa-q4",

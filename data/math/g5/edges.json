@@ -122,14 +122,14 @@
   {
     "topic": "mat-merenje-ugla-i-crtanje-ugla",
     "requires": "mat-ugao-i-vrste-uglova",
-    "strength": "hard",
-    "reason": "Meri se i crta ugao koji učenik ume da prepozna, s vrhom i krakovima."
+    "strength": "soft",
+    "reason": "Vrsta ugla pomaže u zadatku o dveju skalama transportera, jer oštar ugao mora biti manji od pravog, ali je u zadatku o nacrtanoj meri zbir dveju očitavanja dat u tekstu, pa prepoznavanje pravog ugla na časovniku i polovine pravog ugla iz standardnih zadataka teme o vrstama uglova nije potrebno."
   },
   {
     "topic": "mat-sabiranje-i-oduzimanje-uglova",
     "requires": "mat-merenje-ugla-i-crtanje-ugla",
     "strength": "soft",
-    "reason": "Zbir i razlika uglova crta se merenjem i crtanjem ugla zadate mere, ali zadaci traže samo merenje ugla sa slike i obično računanje."
+    "reason": "Crtanje ugla zadate mere transporterom pomaže kad se uglovi crtaju da bi se šestarom nadovezivali i oduzimali, ali zadaci daju sve mere u tekstu i traže samo obično računanje, pa merenje i crtanje ugla nije potrebno."
   },
   {
     "topic": "mat-sabiranje-i-oduzimanje-uglova",

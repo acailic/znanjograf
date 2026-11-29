@@ -306,6 +306,44 @@ def _merge_answer_files(paths: list[Path], shape: str) -> tuple[dict, str]:
     return merged, ""
 
 
+def run_edges(args: argparse.Namespace) -> int:
+    """``edges packet`` writes the packets an adversarial reviewer of the prerequisite edges reads."""
+    edgereview = _load("zg.edgereview")
+    if edgereview is None:
+        print("nije implementirano: zg.edgereview")
+        return NOT_IMPLEMENTED
+    if args.size < 1:
+        print(f"edges packet: --size mora biti najmanje 1; dato je {args.size}")
+        return 1
+    corpus = corpus_module.Corpus.load(args.subject, root=args.root)
+    only = None
+    if args.stale:
+        ledger = _load("zg.ledger")
+        if ledger is None:
+            print("nije implementirano: zg.ledger")
+            return NOT_IMPLEMENTED
+
+        def grade_of(topic_id) -> object:
+            return corpus.topics.get(topic_id, {}).get("grade") if isinstance(topic_id, str) else None
+
+        # the ledger that belongs to this corpus, as zg/report.py::_ledger_path
+        path = corpus.root / "data" / "ledger.json"
+        grade_ids = {ledger.edge_id(edge) for edge in corpus.edge_list if grade_of(edge.get("topic")) == args.grade}
+        only = {record_id for record_id in ledger.stale("edges", corpus, path) if record_id in grade_ids}
+        if not only:
+            print("nema zastarelih grana")
+            return 0
+    parts = edgereview.packets(corpus, args.grade, size=args.size, only=only, script=args.script)
+    if not parts:
+        print(f"nema grana u {args.grade}. razredu")
+        return 0
+    for number, items in enumerate(parts, 1):
+        path = args.out_dir / f"g{args.grade}-edges-{number}.json"
+        jsonio.dump({"grade": args.grade, "script": args.script, "packet": number, "of": len(parts), "items": items}, path)
+        print(f"paket upisan: {path}")
+    return 0
+
+
 def run_ledger(args: argparse.Namespace) -> int:
     """Record that a gate passed for one grade. ``verify`` is re-run first and must be clean."""
     ledger = _load("zg.ledger")
@@ -425,6 +463,14 @@ def build_parser() -> argparse.ArgumentParser:
     cueing_diff = cueing_action.add_parser("diff", help="poredi pogođaje sa slučajem")
     cueing_diff.add_argument("--grade", type=int, required=True)
     cueing_diff.add_argument("--answers", type=Path, required=True, nargs="+", help="jedan ili više fajlova; kasniji pobeđuje")
+    edges = sub.add_parser("edges", help="pregled grana: paketi za protivnički pregled preduslova jednog razreda")
+    edges_action = edges.add_subparsers(dest="action", required=True)
+    edges_packet = edges_action.add_parser("packet", help="upiši pakete grana razreda za protivnički pregled")
+    edges_packet.add_argument("--grade", type=int, required=True)
+    edges_packet.add_argument("--size", type=int, default=24, help="najveći broj grana po paketu")
+    edges_packet.add_argument("--stale", action="store_true", help="samo grane promenjene od poslednjeg pregleda")
+    edges_packet.add_argument("--out-dir", type=Path, default=Path("_work/blind"), help="gde se paketi upisuju (podrazumevano _work/blind)")
+    edges_packet.add_argument("--script", choices=("cyr", "lat"), default="cyr")
     unmapped = sub.add_parser("unmapped", help="spisak ishoda bez teme: pokaži razliku ili je upiši")
     unmapped.add_argument("--write", action="store_true", help="upiši spisak koji tačno odgovara korpusu")
     ledger = sub.add_parser("ledger", help="evidencija: zabeleži da je kapija prošla za jedan razred")
@@ -442,6 +488,7 @@ def main(argv: list[str] | None = None) -> int:
     runners = {
         "build": run_build, "serve": run_serve, "report": run_report, "status": run_status, "all": run_all,
         "blind": run_blind, "ledger": run_ledger, "unmapped": run_unmapped, "classify": run_classify, "cueing": run_cueing,
+        "edges": run_edges,
     }
     if args.command in GATES:
         return run_gate(args.command, args)

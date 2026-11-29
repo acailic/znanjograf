@@ -4,10 +4,10 @@
     "topic": "mat-deljivost-po-poslednjim-ciframa",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Koji je najveći od brojeva $3485$, $7060$, $2914$ i $5527$ koji je deljiv sa $5$? Upiši taj broj.",
+    "prompt": "Koji je najveći od brojeva $3485$, $7060$, $8527$ i $9314$ koji je deljiv sa $5$? Upiši taj broj.",
     "answer": "7060",
     "check": "(max 3485 7060)",
-    "explanation": "Broj je deljiv sa $5$ ako mu je poslednja cifra $0$ ili $5$. Poslednje cifre su $5$, $0$, $4$ i $7$, pa su $3485$ i $7060$ deljivi sa $5$. Veći od ta dva je $7060$."
+    "explanation": "Broj je deljiv sa $5$ ako mu je poslednja cifra $0$ ili $5$. Poslednje cifre su $5$, $0$, $7$ i $4$, pa su $3485$ i $7060$ deljivi sa $5$. Veći od ta dva je $7060$."
   },
   {
     "id": "mat-deljivost-po-poslednjim-ciframa-q2",
@@ -1217,10 +1217,10 @@
     "topic": "mat-razlomak-oblika-a-preko-b",
     "level": "standard",
     "type": "numeric",
-    "prompt": "U razredu ima $28$ učenika. $17$ učenika svaki dan ide u školu biciklom. Koji deo razreda ide u školu biciklom? Upiši razlomak čiji je imenilac $28$.",
-    "answer": "17/28",
-    "check": "(/ 17 28)",
-    "explanation": "Razred čini $28$ učenika, a biciklom ide $17$ od njih. To je $\\frac{17}{28}$ razreda."
+    "prompt": "U razredu ima $28$ učenika. $17$ učenika svaki dan ide u školu biciklom. Koji deo razreda ne ide u školu biciklom? Upiši razlomak čiji je imenilac $28$.",
+    "answer": "11/28",
+    "check": "(/ (- 28 17) 28)",
+    "explanation": "Biciklom ne ide $28 - 17 = 11$ učenika, a razred čini $28$ učenika. To je $\\frac{11}{28}$ razreda."
   },
   {
     "id": "mat-razlomak-oblika-a-preko-b-q4",

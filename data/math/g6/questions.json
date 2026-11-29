@@ -90,20 +90,20 @@
     "topic": "mat-apsolutna-vrednost",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Izračunaj: $|-7|$.",
-    "answer": "7",
-    "check": "(abs -7)",
-    "explanation": "Apsolutna vrednost je rastojanje broja od nule. Broj $-7$ je $7$ mesta daleko od nule, pa je $|-7| = 7$."
+    "prompt": "Izračunaj: $|-7| + |4|$.",
+    "answer": "11",
+    "check": "(+ 7 4)",
+    "explanation": "Apsolutna vrednost je rastojanje broja od nule. Broj $-7$ je $7$ mesta daleko od nule, a broj $4$ je $4$ mesta, pa je $|-7| + |4| = 7 + 4 = 11$."
   },
   {
     "id": "mat-apsolutna-vrednost-q2",
     "topic": "mat-apsolutna-vrednost",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Koji je broj suprotan broju $-12$? Upiši ga.",
-    "answer": "12",
-    "check": "(- -12)",
-    "explanation": "Suprotni brojevi su jednako udaljeni od nule, a stoje sa dve njene strane. Broj $-12$ je $12$ mesta levo od nule, pa mu je suprotan broj $12$."
+    "prompt": "Koji je broj suprotan broju $-12$? Upiši zbir tog suprotnog broja i broja $30$.",
+    "answer": "42",
+    "check": "(+ (- -12) 30)",
+    "explanation": "Suprotni brojevi su jednako udaljeni od nule, a stoje sa dve njene strane. Broj $-12$ je $12$ mesta levo od nule, pa mu je suprotan broj $12$. Traženi zbir je $12 + 30 = 42$."
   },
   {
     "id": "mat-apsolutna-vrednost-q3",
@@ -302,9 +302,6 @@
     ],
     "answer": "b",
     "check": ">",
-    "points_to": {
-      "a": "mat-celi-brojevi"
-    },
     "explanation": "$0{,}5 = \\frac{1}{2} = \\frac{3}{6}$, a $\\frac{2}{3} = \\frac{4}{6}$. Od negativnih brojeva veći je onaj koji je bliži nuli, pa je $-0{,}5 > -\\frac{2}{3}$."
   },
   {
@@ -312,20 +309,20 @@
     "topic": "mat-racionalni-brojevi",
     "level": "standard",
     "type": "numeric",
-    "prompt": "U ponedeljak nivo vode u reci bio je $-\\frac{2}{3}$ metra u odnosu na uobičajeni nivo, a u utorak $-0{,}6$ metra. Koji je dan nivo vode bio niži? Upiši tadašnji nivo u metrima, kao razlomak.",
-    "answer": "-2/3",
-    "check": "(/ -2 3)",
-    "explanation": "$0{,}6 = \\frac{3}{5}$, a $\\frac{2}{3} = \\frac{10}{15} > \\frac{9}{15} = \\frac{3}{5}$. Od negativnih brojeva manji je onaj koji je dalje od nule, pa je $-\\frac{2}{3} < -0{,}6$. Niži nivo bio je u ponedeljak: $-\\frac{2}{3}$ metra."
+    "prompt": "U ponedeljak nivo vode u reci bio je $-\\frac{2}{3}$ metra u odnosu na uobičajeni nivo, a u utorak $-0{,}6$ metra. Za koliko metara je nivo od ponedeljka do utorka porastao? Upiši odgovor kao pozitivan razlomak.",
+    "answer": "1/15",
+    "check": "(- -0.6 (/ -2 3))",
+    "explanation": "$0{,}6 = \\frac{3}{5} = \\frac{9}{15}$, a $\\frac{2}{3} = \\frac{10}{15}$, pa je $-0{,}6 > -\\frac{2}{3}$: nivo je porastao. Porastao je za $\\frac{10}{15} - \\frac{9}{15} = \\frac{1}{15}$ metra."
   },
   {
     "id": "mat-racionalni-brojevi-q4",
     "topic": "mat-racionalni-brojevi",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Na karticama za igru pišu brojevi $-1$, $-0{,}8$ i $-\\frac{5}{6}$. Kartice treba poredati na brojevnoj pravoj od najmanjeg do najvećeg broja. Koji broj je na kartici u sredini? Upiši ga.",
-    "answer": "-5/6",
-    "check": "(/ -5 6)",
-    "explanation": "$0{,}8 = \\frac{4}{5}$, a $\\frac{5}{6} = \\frac{25}{30} > \\frac{24}{30} = \\frac{4}{5}$. Pošto je $1 > \\frac{5}{6} > \\frac{4}{5}$, redosled od najmanjeg je $-1$, $-\\frac{5}{6}$, $-0{,}8$. U sredini je $-\\frac{5}{6}$."
+    "prompt": "Na karticama za igru pišu brojevi $-1$, $-0{,}8$ i $-\\frac{5}{6}$. Kartice treba poredati na brojevnoj pravoj od najmanjeg do najvećeg broja. Kolika je razlika između najvećeg i najmanjeg od ta tri broja? Upiši je kao razlomak.",
+    "answer": "1/5",
+    "check": "(- -0.8 -1)",
+    "explanation": "$0{,}8 = \\frac{4}{5}$, a $\\frac{5}{6} = \\frac{25}{30} > \\frac{24}{30} = \\frac{4}{5}$. Pošto je $1 > \\frac{5}{6} > \\frac{4}{5}$, redosled od najmanjeg je $-1$, $-\\frac{5}{6}$, $-0{,}8$. Razlika najvećeg i najmanjeg je $-0{,}8 - (-1) = \\frac{1}{5}$."
   },
   {
     "id": "mat-sabiranje-i-oduzimanje-racionalnih-brojeva-q1",
@@ -412,10 +409,10 @@
     "topic": "mat-suprotan-broj-apsolutna-reciprocna",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Izračunaj: $\\left|-\\frac{5}{8}\\right|$.",
-    "answer": "5/8",
-    "check": "(abs (/ -5 8))",
-    "explanation": "Apsolutna vrednost je rastojanje broja od nule. Broj $-\\frac{5}{8}$ je $\\frac{5}{8}$ daleko od nule, pa je $\\left|-\\frac{5}{8}\\right| = \\frac{5}{8}$."
+    "prompt": "Izračunaj: $\\left|-\\frac{5}{8}\\right| + \\frac{1}{4}$.",
+    "answer": "7/8",
+    "check": "(+ (/ 5 8) (/ 1 4))",
+    "explanation": "Apsolutna vrednost je rastojanje broja od nule, pa je $\\left|-\\frac{5}{8}\\right| = \\frac{5}{8}$. Zato je $\\frac{5}{8} + \\frac{1}{4} = \\frac{5}{8} + \\frac{2}{8} = \\frac{7}{8}$."
   },
   {
     "id": "mat-suprotan-broj-apsolutna-reciprocna-q2",
@@ -1470,7 +1467,10 @@
     "topic": "mat-odnos-stranica-i-uglova",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Etiketa za poklon ima oblik trougla $ABC$. Njene ivice dugačke su $10\\text{ cm}$, $14\\text{ cm}$ i $16\\text{ cm}$. Uglovi pri temenima $A$ i $B$ iznose $38^\\circ$ i $60^\\circ$. Kolika je ivica koja leži naspram ugla od $60^\\circ$? Upiši broj centimetara.",
+    "prompt": "Etiketa za poklon ima oblik trougla $ABC$. Njene ivice dugačke su $10\\text{ cm}$, $14\\text{ cm}$ i $16\\text{ cm}$. Uglovi pri temenima $A$ i $B$ iznose $38^\\circ$ i $60^\\circ$. Kolika je ivica koja leži naspram ugla od $60^\\circ$? Upiši zbir te ivice i ivice koja leži naspram ugla od $38^\\circ$ u centimetrima.",
+    "answer": "24",
+    "check": "(+ 14 10)",
+    "explanation": "Treći ugao, pri temenu $C$, iznosi $180^\\circ - 38^\\circ - 60^\\circ = 82^\\circ$. Najmanjem uglu od $38^\\circ$ naspram je najkraća ivica, $10\\text{ cm}$, a uglu od $60^\\circ$, koji je srednji, ivica srednje dužine, $14\\text{ cm}$. Zbir je $10 + 14 = 24\\text{ cm}$.",
     "figure": {
       "kind": "polygon",
       "vertices": [
@@ -1515,10 +1515,7 @@
         }
       ],
       "alt": "Trougao ABC. Ugao pri temenu A je 38 stepeni, a ugao pri temenu B 60 stepeni."
-    },
-    "answer": "14",
-    "check": "14",
-    "explanation": "Treći ugao, pri temenu $C$, iznosi $180^\\circ - 38^\\circ - 60^\\circ = 82^\\circ$. Ugao od $60^\\circ$ je srednji po veličini, pa je naspram njega ivica srednje dužine: $14\\text{ cm}$."
+    }
   },
   {
     "id": "mat-odnos-stranica-i-uglova-q4",

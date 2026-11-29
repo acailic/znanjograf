@@ -38,8 +38,8 @@
   {
     "topic": "mat-racionalni-brojevi",
     "requires": "mat-celi-brojevi",
-    "strength": "hard",
-    "reason": "Celi brojevi su racionalni brojevi sa imeniocem $1$."
+    "strength": "soft",
+    "reason": "Negativni racionalni brojevi porede se pravilom za cele brojeve (od dva negativna veći je onaj bliži nuli), ali prvi standardni zadatak koristi samo to osnovno pravilo, a ne čitanje i ređanje više tačaka s brojevne prave iz standardnih zadataka te teme."
   },
   {
     "topic": "mat-racionalni-brojevi",
@@ -57,7 +57,7 @@
     "topic": "mat-racionalni-brojevi",
     "requires": "mat-decimalni-zapis-razlomka",
     "strength": "soft",
-    "reason": "Decimalni zapis je drugi način zapisa istog racionalnog broja."
+    "reason": "U zadacima se dati decimalni broj zapisuje u obliku razlomka ($-0{,}6 = -\\frac{3}{5}$, $-0{,}8 = -\\frac{4}{5}$) da bi se uporedio s razlomkom i izračunala njihova razlika, što je osnovni nivo te teme."
   },
   {
     "topic": "mat-sabiranje-i-oduzimanje-racionalnih-brojeva",

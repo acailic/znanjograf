@@ -4,9 +4,17 @@ Dnevnik beleži šta je promenjeno, koliko i kako je provereno, po danima, najno
 
 Sadržaj pišu AI modeli po [autorskom vodiču](docs/autorski-vodic.md), a provode ga programske kapije, slepi prolaz i protivnički pregled grana. Nijedan nastavnik ga do sada nije pregledao.
 
+## 2026-11-29
+
+**Drugi talas skena odgovora u tekstu** (5–7. razred)
+
+- Još jedanaest zadataka popravljeno je zato što je odgovor bio jedan od dva ili tri broja iz teksta, najveći navedeni broj ili srednji: sada traže zbir, razliku, rast ili drugi korak koji tekst ne imenuje. Svi su dati novim rešavačima.
+- Osam grana čija se tema promenila pregledano je ponovo: dve rečenice razloga su prepisane, a grana 6. razreda od racionalnih brojeva ka celim brojevima ocenjena je prejakom i omekšana, pa taj razred sada ima jednu čvrstu granu.
+- U objašnjenju jednog zadatka 7. razreda ostao je račun s oznakama lenjira koje tekst više ne navodi; ispravljen je.
+
 ## 2026-11-28
 
-**Zadaci čiji je odgovor već u tekstu** (popravka posle objave)
+**Zadaci čiji je odgovor već u tekstu** (`042c3c6`)
 
 - Alat poredi odgovor po vrednosti, pa je zadatak čiji je tačan odgovor broj koji već stoji u tekstu mogao da se prođe prepisivanjem. Sken 5–8. razreda našao je 20 ozbiljnih slučajeva (5. razred: 7, 6. razred: 11, 7. i 8. po jedan) i još 37 srednjih i sitnih.
 - Trinaest ih je u 5. i 6. razredu popravljeno (pojam čuva vrednost, pa zadatak sada traži jedan korak više istog nivoa: zbir, obim, drugi ugao) i dato novim rešavačima. U zadatku o krovu nastambe uklonjene su i stranice koje nisu davale dati ugao. Pet mekih grana 6. razreda pregledano je ponovo posle tih izmena; jedna rečenica razloga je prepisana.

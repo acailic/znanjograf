@@ -153,7 +153,7 @@
     "topic": "mat-razlomak-oblika-a-preko-b",
     "requires": "mat-razlomci-oblika-m-preko-n",
     "strength": "soft",
-    "reason": "Razlomak $\\frac{a}{b}$ proširuje razlomke iz trećeg razreda i na brojilac veći od imenioca, ali se u zadacima deo celine samo zapisuje razlomkom iz teksta ili očitava s poluprave, bez računanja s komadima."
+    "reason": "Razlomak $\\frac{a}{b}$ proširuje razlomke iz trećeg razreda i na brojilac veći od imenioca, a u zadacima deo celine zapisuje se razlomkom tako što se u tekstualnom zadatku broj delova celine prvo izračuna ($28 - 17$ učenika), a u zadatku s polupravom prebroje delovi od nule do tačke."
   },
   {
     "topic": "mat-mesoviti-broj",

@@ -429,10 +429,10 @@
     "topic": "mat-zadaci-izrazom-sa-realnim-brojevima",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Stranica kvadrata duga je $\\sqrt{3}$ cm. Kolika je površina tog kvadrata u kvadratnim centimetrima?",
-    "answer": "3",
-    "check": "3",
-    "explanation": "Površina kvadrata je $\\left(\\sqrt{3}\\right)^2$. Koren i kvadrat se poništavaju, pa je površina $3\\text{ cm}^2$."
+    "prompt": "Stranica kvadrata duga je $2\\sqrt{3}\\text{ cm}$. Kolika je površina tog kvadrata u kvadratnim centimetrima? Upiši broj kvadratnih centimetara.",
+    "answer": "12",
+    "check": "(* 4 3)",
+    "explanation": "Površina kvadrata je $a^2$, pa je $\\left(2\\sqrt{3}\\right)^2 = 2^2 \\cdot \\left(\\sqrt{3}\\right)^2$. Koren i kvadrat se poništavaju, pa je površina $4 \\cdot 3 = 12\\text{ cm}^2$."
   },
   {
     "id": "mat-zadaci-izrazom-sa-realnim-brojevima-q2",
@@ -790,10 +790,10 @@
     "topic": "mat-konstrukcija-kvadratnih-korena",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Iznad duži čiji su krajevi u tačkama $0$ i $1$ na brojevnoj pravoj nacrtan je kvadrat. Njegova dijagonala prenesena je šestarom na pravu nadesno od tačke $0$. Između koja dva uzastopna prirodna broja je nova tačka? Upiši manji od ta dva broja.",
-    "answer": "1",
-    "check": "(floor (sqrt 2))",
-    "explanation": "Dijagonala deli kvadrat na dva pravougla trougla s katetama $1$ i $1$, pa je duga $\\sqrt{1^2 + 1^2} = \\sqrt{2}$. Pošto je $1^2 < 2 < 2^2$, važi $1 < \\sqrt{2} < 2$, pa je nova tačka između $1$ i $2$."
+    "prompt": "Iznad duži čiji su krajevi u tačkama $0$ i $4$ na brojevnoj pravoj s jedinicom $1\\text{ cm}$ nacrtan je pravougaonik visine $5\\text{ cm}$, tako da je ta duž njegova donja stranica. Njegova dijagonala prenesena je šestarom s iglom u tački $0$ na pravu nadesno od te tačke. Između koja dva uzastopna prirodna broja je nova tačka? Upiši manji od ta dva broja.",
+    "answer": "6",
+    "check": "(floor (sqrt (+ (pow 4 2) (pow 5 2))))",
+    "explanation": "Dijagonala deli pravougaonik na dva pravougla trougla s katetama $4$ i $5$, pa je duga $\\sqrt{4^2 + 5^2} = \\sqrt{41}$. Pošto je $6^2 < 41 < 7^2$, važi $6 < \\sqrt{41} < 7$, pa je nova tačka između $6$ i $7$."
   },
   {
     "id": "mat-konstrukcija-kvadratnih-korena-q2",
@@ -828,10 +828,10 @@
     "topic": "mat-konstrukcija-kvadratnih-korena",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Teodor je na brojevnoj pravoj s jedinicom $1\\text{ cm}$ kroz tačku $1$ nacrtao pravu $n$ trouglom, tako da se pravi ugao trougla poklopio s uglom između $n$ i prave. Na $n$ je šestarom naneo duž od $2\\text{ cm}$, do tačke $B$, spojio $B$ s nulom i preneo tu duž šestarom na pravu nadesno od nule. Između koja dva uzastopna prirodna broja je nova tačka? Upiši manji.",
-    "answer": "2",
-    "check": "(floor (sqrt (+ (pow 1 2) (pow (- 3 1) 2))))",
-    "explanation": "Pravi ugao trougla poklopio se s uglom između $n$ i prave, pa je $n$ normala na pravu i trougao je pravougli. Nanesena duž je duga $3 - 1 = 2\\text{ cm}$. Hipotenuza je duga $\\sqrt{1^2 + 2^2} = \\sqrt{5}$, a pošto je $4 < 5 < 9$, nova tačka je između $2$ i $3$."
+    "prompt": "Teodor je na brojevnoj pravoj s jedinicom $1\\text{ cm}$ kroz tačku $6$ nacrtao pravu $n$ trouglom, tako da se pravi ugao trougla poklopio s uglom između $n$ i prave. Na $n$ je šestarom naneo duž od $5\\text{ cm}$, do tačke $B$, spojio $B$ s nulom i preneo tu duž šestarom na pravu nadesno od nule. Između koja dva uzastopna prirodna broja je nova tačka? Upiši manji.",
+    "answer": "7",
+    "check": "(floor (sqrt (+ (pow 6 2) (pow 5 2))))",
+    "explanation": "Pravi ugao trougla poklopio se s uglom između $n$ i prave, pa je $n$ normala na pravu i trougao je pravougli. Nanesena duž je duga $5\\text{ cm}$, a druga kateta $6\\text{ cm}$. Hipotenuza je duga $\\sqrt{6^2 + 5^2} = \\sqrt{61}$, a pošto je $49 < 61 < 64$, nova tačka je između $7$ i $8$."
   },
   {
     "id": "mat-konstrukcija-kvadratnih-korena-q4",
@@ -859,7 +859,7 @@
     ],
     "answer": "b",
     "check": "Stranica od nule do $B$ duga je $\\sqrt{13}\\text{ cm}$, a ugao pri temenu $B$ iznosi $34^\\circ$.",
-    "explanation": "Kateta od nule do tačke $2$ duga je $2\\text{ cm}$, a kateta uz normalu $(2 - 1) + (5 - 3) = 3\\text{ cm}$. Stranica od nule do $B$ je hipotenuza, duga $\\sqrt{2^2 + 3^2} = \\sqrt{13}\\text{ cm}$. Normala je pod pravim uglom na pravu, pa ugao pri temenu $B$ iznosi $180^\\circ - 90^\\circ - 56^\\circ = 34^\\circ$."
+    "explanation": "Kateta od nule do tačke $2$ duga je $2\\text{ cm}$, a kateta uz normalu $1 + 2 = 3\\text{ cm}$. Stranica od nule do $B$ je hipotenuza, duga $\\sqrt{2^2 + 3^2} = \\sqrt{13}\\text{ cm}$. Normala je pod pravim uglom na pravu, pa ugao pri temenu $B$ iznosi $180^\\circ - 90^\\circ - 56^\\circ = 34^\\circ$."
   },
   {
     "id": "mat-rastojanje-dveju-tacaka-q1",

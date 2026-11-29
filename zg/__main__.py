@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import importlib
 import json
+from fractions import Fraction
 from pathlib import Path
 
 from zg import corpus as corpus_module
@@ -253,6 +254,44 @@ def run_classify(args: argparse.Namespace) -> int:
     return 1 if failures else 0
 
 
+def run_cueing(args: argparse.Namespace) -> int:
+    """``cueing sheet`` writes only the options; ``cueing diff`` judges the guesses against chance."""
+    cueing = _load("zg.cueing")
+    if cueing is None:
+        print("nije implementirano: zg.cueing")
+        return NOT_IMPLEMENTED
+    corpus = corpus_module.Corpus.load(args.subject, root=args.root)
+    if args.action == "sheet":
+        text = json.dumps(cueing.make_sheet(corpus, args.grade, script=args.script, seed=args.seed), ensure_ascii=False, indent=2) + "\n"
+        if args.out is None:
+            print(text, end="")
+        else:
+            args.out.write_text(text, encoding="utf-8")
+            print(f"list upisan: {args.out}")
+        return 0
+    answers, error = _merge_answer_files(args.answers, "„id zadatka“ → id ponude")
+    if error:
+        print(error)
+        return 1
+    result = cueing.judge(corpus, args.grade, answers)
+    print(f"n = {result['n']}, pogodaka = {result['hits']}, p = {_decimal(result['p'])}")
+    if result["n"] == 0:
+        print("nema zadataka s ponudama u ovom razredu; nema šta da se testira")
+        return 0
+    if not result["passed"]:
+        print(f"p < 1/20: ponude odaju odgovor; kandidati za prepravku: {', '.join(result['guessed'])}")
+        return 1
+    print("OK")
+    return 0
+
+
+def _decimal(value: Fraction) -> str:
+    """A fraction with four decimal places, rounded half away from zero, never in scientific notation."""
+    scaled = value * 10_000
+    whole, fraction = divmod(abs(round(scaled)), 10_000)
+    return f"{'-' if scaled < 0 else ''}{whole}.{fraction:04d}"
+
+
 def _merge_answer_files(paths: list[Path], shape: str) -> tuple[dict, str]:
     """Every file read as one object, merged in order so a later file wins; ``({}, message)`` when one is unusable."""
     merged: dict = {}
@@ -376,6 +415,16 @@ def build_parser() -> argparse.ArgumentParser:
     classify_diff = classify_action.add_parser("diff", help="poredi etikete čitaoca s bankom")
     classify_diff.add_argument("--grade", type=int, required=True)
     classify_diff.add_argument("--answers", type=Path, required=True, nargs="+", help="jedan ili više fajlova; kasniji pobeđuje")
+    cueing = sub.add_parser("cueing", help="test ponuda: samo ponude, pogađanje tačne i probit slučaja")
+    cueing_action = cueing.add_subparsers(dest="action", required=True)
+    cueing_sheet = cueing_action.add_parser("sheet", help="samo ponude, bez teksta zadatka")
+    cueing_sheet.add_argument("--grade", type=int, required=True)
+    cueing_sheet.add_argument("--script", choices=("cyr", "lat"), default="cyr")
+    cueing_sheet.add_argument("--seed", type=int, default=None)
+    cueing_sheet.add_argument("--out", type=Path, default=None, help="upiši list u fajl umesto na standardni izlaz")
+    cueing_diff = cueing_action.add_parser("diff", help="poredi pogođaje sa slučajem")
+    cueing_diff.add_argument("--grade", type=int, required=True)
+    cueing_diff.add_argument("--answers", type=Path, required=True, nargs="+", help="jedan ili više fajlova; kasniji pobeđuje")
     unmapped = sub.add_parser("unmapped", help="spisak ishoda bez teme: pokaži razliku ili je upiši")
     unmapped.add_argument("--write", action="store_true", help="upiši spisak koji tačno odgovara korpusu")
     ledger = sub.add_parser("ledger", help="evidencija: zabeleži da je kapija prošla za jedan razred")
@@ -392,7 +441,7 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     runners = {
         "build": run_build, "serve": run_serve, "report": run_report, "status": run_status, "all": run_all,
-        "blind": run_blind, "ledger": run_ledger, "unmapped": run_unmapped, "classify": run_classify,
+        "blind": run_blind, "ledger": run_ledger, "unmapped": run_unmapped, "classify": run_classify, "cueing": run_cueing,
     }
     if args.command in GATES:
         return run_gate(args.command, args)

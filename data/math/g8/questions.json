@@ -1,0 +1,1749 @@
+[
+  {
+    "id": "mat-proporcionalne-velicine-q1",
+    "topic": "mat-proporcionalne-velicine",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Duži $a$, $b$, $c$ i $d$ su proporcionalne: $a : b = c : d$. Izračunaj $d$ ako je $a = 4\\text{ cm}$, $b = 6\\text{ cm}$ i $c = 10\\text{ cm}$. Odgovor upiši u centimetrima.",
+    "answer": "15",
+    "check": "(/ (* 6 10) 4)",
+    "explanation": "Iz proporcije je $d = (b \\cdot c) : a$. Zato je $d = (6 \\cdot 10) : 4 = 60 : 4 = 15$."
+  },
+  {
+    "id": "mat-proporcionalne-velicine-q2",
+    "topic": "mat-proporcionalne-velicine",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Koji par veličina je obrnuto proporcionalan?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "broj kifli koje Mila kupi i cena koju plati, kad svaka kifla košta jednako"
+      },
+      {
+        "id": "b",
+        "text": "broj učenika koji jednako podele $5\\,400$ dinara i novac koji dobije svaki učenik"
+      },
+      {
+        "id": "c",
+        "text": "dužina stranice kvadrata i njegov obim"
+      },
+      {
+        "id": "d",
+        "text": "starost učenika i broj knjiga koje je pročitao"
+      }
+    ],
+    "answer": "b",
+    "check": "broj učenika koji jednako podele $5\\,400$ dinara i novac koji dobije svaki učenik",
+    "explanation": "Kad ima više učenika, svaki dobija manje novca, a proizvod broja učenika i novca po učeniku uvek iznosi $5\\,400$. Zato su te dve veličine obrnuto proporcionalne."
+  },
+  {
+    "id": "mat-proporcionalne-velicine-q3",
+    "topic": "mat-proporcionalne-velicine",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Na planu školskog dvorišta ograda od $5$ cm na crtežu odgovara $20$ m u dvorištu. Deo ograde koji je na planu dug $9$ cm treba ofarbati. Koliko metara ograde treba ofarbati?",
+    "answer": "36",
+    "check": "(/ (* 20 9) 5)",
+    "explanation": "$5$ cm na planu odgovara $20$ m, pa $1$ cm odgovara $20 : 5 = 4$ m. Zato $9$ cm na planu odgovara $9 \\cdot 4 = 36$ metara ograde."
+  },
+  {
+    "id": "mat-proporcionalne-velicine-q4",
+    "topic": "mat-proporcionalne-velicine",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "U kiosku $3$ sličice koštaju $180$ dinara. Lazar ima $600$ dinara i kupi $6$ takvih sličica. Koliko dinara mu ostane?",
+    "answer": "240",
+    "check": "(- 600 (* 6 (/ 180 3)))",
+    "explanation": "Jedna sličica košta $180 : 3 = 60$ dinara. Šest sličica košta $6 \\cdot 60 = 360$ dinara, pa Lazaru ostane $600 - 360 = 240$ dinara."
+  },
+  {
+    "id": "mat-talesova-teorema-q1",
+    "topic": "mat-talesova-teorema",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Na slici je trougao $ABC$ i u njemu duž $DE$ paralelna stranici $BC$. Tačka $D$ leži na $AB$, a tačka $E$ na $AC$. Kolika je duž $EC$ u centimetrima, ako je $AE = 6$ cm?",
+    "figure": {
+      "kind": "polygon",
+      "vertices": [
+        [
+          -2.4,
+          4.8
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          5.076,
+          4.8
+        ],
+        [
+          12.689,
+          0
+        ],
+        [
+          -6,
+          0
+        ],
+        [
+          -2.4,
+          4.8
+        ],
+        [
+          5.076,
+          4.8
+        ]
+      ],
+      "sides": [
+        {
+          "index": 0,
+          "label": "4"
+        },
+        {
+          "index": 2,
+          "label": "x"
+        },
+        {
+          "index": 4,
+          "label": "6"
+        }
+      ],
+      "labels": [
+        {
+          "text": "A",
+          "x": 0,
+          "y": 8.7
+        },
+        {
+          "text": "D",
+          "x": -3.2,
+          "y": 4.8
+        },
+        {
+          "text": "E",
+          "x": 6,
+          "y": 4.8
+        },
+        {
+          "text": "C",
+          "x": 13.6,
+          "y": 0
+        },
+        {
+          "text": "B",
+          "x": -6.8,
+          "y": 0
+        }
+      ],
+      "alt": "Trougao ABC. Teme A je na vrhu, B je dole levo, a C je dole desno. Tačka D leži na strani AB, tačka E na strani AC, a duž DE je paralelna osnovici BC. Uz AD piše 4, uz DB piše 6, a uz EC piše x."
+    },
+    "answer": "9",
+    "check": "(/ (* 6 6) 4)",
+    "explanation": "Po Talesovoj teoremi je $AD : DB = AE : EC$. Zato je $4 : 6 = 6 : EC$, odakle je $EC = (6 \\cdot 6) : 4 = 9$."
+  },
+  {
+    "id": "mat-talesova-teorema-q2",
+    "topic": "mat-talesova-teorema",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Prave $p$, $q$ i $r$ su međusobno paralelne. Transverzala $t$ seče ih u tačkama $A$, $B$ i $C$, a transverzala $s$ u tačkama $D$, $E$ i $F$, tako da su $A$ i $D$ na $p$, $B$ i $E$ na $q$, a $C$ i $F$ na $r$. Izračunaj $EF$ ako je $AB = 6$ cm, $BC = 9$ cm i $DE = 8$ cm.",
+    "answer": "12",
+    "check": "(/ (* 9 8) 6)",
+    "explanation": "Po Talesovoj teoremi paralelne prave seku obe transverzale na proporcionalne delove: $AB : BC = DE : EF$. Zato je $6 : 9 = 8 : EF$, pa je $EF = (9 \\cdot 8) : 6 = 12$."
+  },
+  {
+    "id": "mat-talesova-teorema-q3",
+    "topic": "mat-talesova-teorema",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Mila pravi maketu mosta. Gornja letvica ima tačke $A$ i $B$, donja tačke $C$ i $D$, a letvice su paralelne. Ukrštene letvice $AD$ i $BC$ seku se u tački $O$. Dužine na crtežu izražene su u centimetrima. Kolika je duž $OD$? Odgovor upiši u centimetrima.",
+    "answer": "9",
+    "check": "(/ (* 6 12) 8)",
+    "explanation": "Letvice $AB$ i $CD$ su paralelne, pa po Talesovoj teoremi seku obe ukrštene letvice na proporcionalne delove: $OA : OD = OB : OC$. Zato je $6 : OD = 8 : 12$, pa je $OD = (6 \\cdot 12) : 8 = 9$.",
+    "figure": {
+      "kind": "polygon",
+      "alt": "Dve paralelne letvice: gornja sa tačkama A levo i B desno, donja sa tačkama C levo i D desno. Letvica od A do D i letvica od B do C seku se u tački O, koja nije središte nijedne od njih. Uz OA piše 6, uz OB piše 8, uz OC piše 12, a uz OD piše x.",
+      "vertices": [
+        [
+          -3.6,
+          4.8
+        ],
+        [
+          6.4,
+          4.8
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          -9.6,
+          -7.2
+        ],
+        [
+          5.4,
+          -7.2
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "sides": [
+        {
+          "index": 1,
+          "label": "8"
+        },
+        {
+          "index": 2,
+          "label": "12"
+        },
+        {
+          "index": 4,
+          "label": "x"
+        },
+        {
+          "index": 5,
+          "label": "6"
+        }
+      ],
+      "labels": [
+        {
+          "text": "A",
+          "x": -4.6,
+          "y": 5.1
+        },
+        {
+          "text": "B",
+          "x": 7.2,
+          "y": 5.1
+        },
+        {
+          "text": "O",
+          "x": 0.9,
+          "y": 0.4
+        },
+        {
+          "text": "C",
+          "x": -10.6,
+          "y": -7.6
+        },
+        {
+          "text": "D",
+          "x": 6.2,
+          "y": -7.6
+        }
+      ]
+    }
+  },
+  {
+    "id": "mat-talesova-teorema-q4",
+    "topic": "mat-talesova-teorema",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Mila je u trouglu $ABC$ povukla duž $DE$ tako da je $D$ na $AB$, a $E$ na $AC$. Ugao $BDE$ iznosi $115^\\circ$, a ugao $ABC$ iznosi $65^\\circ$. Ako je $AD = 4$ cm, $DB = 8$ cm i $EC = 12$ cm, kolika je duž $AE$ u centimetrima?",
+    "answer": "6",
+    "check": "(/ (* 4 12) 8)",
+    "explanation": "Uglovi $BDE$ i $ADE$ su susedni, pa je ugao $ADE = 180^\\circ - 115^\\circ = 65^\\circ$. On je jednak uglu $ABC$, a to su uporedni uglovi koje prave $DE$ i $BC$ obrazuju s transverzalom $AB$, pa je $DE$ paralelna $BC$. Po Talesovoj teoremi $AD : DB = AE : EC$, pa je $AE = (4 \\cdot 12) : 8 = 6$."
+  },
+  {
+    "id": "mat-slicnost-trouglova-q1",
+    "topic": "mat-slicnost-trouglova",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Trouglovi $ABC$ i $DEF$ slični su, pri čemu temenu $A$ odgovara teme $D$, temenu $B$ teme $E$, a temenu $C$ teme $F$. Ako je $AB = 6$ cm, $BC = 9$ cm i $DE = 10$ cm, kolika je stranica $EF$? Odgovor upiši u centimetrima.",
+    "answer": "15",
+    "check": "(/ (* 9 10) 6)",
+    "explanation": "Odgovarajuće stranice su $AB$ i $DE$ te $BC$ i $EF$. Njihovi odnosi su jednaki: $6 : 10 = 9 : EF$, pa je $EF = (9 \\cdot 10) : 6 = 15$."
+  },
+  {
+    "id": "mat-slicnost-trouglova-q2",
+    "topic": "mat-slicnost-trouglova",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Trouglovi $ABC$ i $A'B'C'$ slični su s odnosom sličnosti $3$ (trougao $A'B'C'$ prema trouglu $ABC$). Koliko puta je površina trougla $A'B'C'$ veća od površine trougla $ABC$?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "$3$"
+      },
+      {
+        "id": "b",
+        "text": "$6$"
+      },
+      {
+        "id": "c",
+        "text": "$9$"
+      },
+      {
+        "id": "d",
+        "text": "$27$"
+      }
+    ],
+    "answer": "c",
+    "check": "(pow 3 2)",
+    "explanation": "Odnos površina sličnih trouglova jednak je kvadratu odnosa sličnosti. Zato je površina trougla $A'B'C'$ veća $3^2 = 9$ puta."
+  },
+  {
+    "id": "mat-slicnost-trouglova-q3",
+    "topic": "mat-slicnost-trouglova",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Mila meri visinu drveta u dvorištu. Štap dug $1{,}2$ m stoji uspravno na tlu pored drveta i baca senku dugu $80$ cm. U istom trenutku drvo baca senku dugu $4$ m. Kolika je visina drveta? Odgovor upiši u metrima.",
+    "answer": "6",
+    "check": "(/ (* 1.2 4) 0.8)",
+    "explanation": "Štap i drvo normalni su na tlo, a zraci sunca su paralelni, pa su odgovarajući uglovi u oba pravougla trougla jednaka i trouglovi su slični. Odnos visine i senke jednak je za oba: $h : 4 = 1{,}2 : 0{,}8$, pa je $h = 6$ m."
+  },
+  {
+    "id": "mat-slicnost-trouglova-q4",
+    "topic": "mat-slicnost-trouglova",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Na slici je jednakokraki trougao $ABC$ s visinom $AD$ na osnovicu $BC$, a kroz $D$ povučena je duž $DE$ paralelna stranici $AB$, do tačke $E$ na stranici $AC$. Dužine na crtežu izražene su u centimetrima. Kolika je duž $DE$? Odgovor upiši u centimetrima.",
+    "answer": "5",
+    "check": "(/ 10 2)",
+    "explanation": "U jednakokrakom trouglu visina na osnovicu polovi osnovicu, pa je $CD$ polovina osnovice $CB$. Pošto je $DE \\parallel AB$, trougao $CDE$ sličan je trouglu $CBA$ s odnosom $1 : 2$, pa je $DE = 10 : 2 = 5$.",
+    "figure": {
+      "kind": "polygon",
+      "alt": "Jednakokraki trougao ABC s temenom A na vrhu, B dole levo i C dole desno. Iz A pada visina AD na osnovicu BC, a iz D ide duž DE paralelna stranici AB do tačke E na strani AC. Uz AB piše 10, uz AC piše 10, a uz DE piše x.",
+      "vertices": [
+        [
+          0,
+          8
+        ],
+        [
+          -6,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "sides": [
+        {
+          "index": 0,
+          "label": "10"
+        },
+        {
+          "index": 3,
+          "label": "10"
+        },
+        {
+          "index": 5,
+          "label": "x"
+        }
+      ],
+      "labels": [
+        {
+          "text": "A",
+          "x": 0,
+          "y": 8.7
+        },
+        {
+          "text": "B",
+          "x": -6.8,
+          "y": 0
+        },
+        {
+          "text": "D",
+          "x": -0.9,
+          "y": -0.6
+        },
+        {
+          "text": "C",
+          "x": 6.8,
+          "y": 0
+        },
+        {
+          "text": "E",
+          "x": 2.0,
+          "y": 4.1
+        }
+      ]
+    }
+  },
+  {
+    "id": "mat-odnosi-tacke-prave-i-ravni-q1",
+    "topic": "mat-odnosi-tacke-prave-i-ravni",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Prava $a$ leži u ravni $\\alpha$. Prava $b$ je paralelna pravi $a$ i ne leži u ravni $\\alpha$. Koliko zajedničkih tačaka imaju prava $b$ i ravan $\\alpha$?",
+    "answer": "0",
+    "check": "0",
+    "explanation": "Prava $b$ je paralelna pravoj $a$ koja leži u ravni $\\alpha$, a sama ne leži u toj ravni, pa je paralelna i ravni $\\alpha$. Zato prava $b$ i ravan $\\alpha$ nemaju zajedničkih tačaka."
+  },
+  {
+    "id": "mat-odnosi-tacke-prave-i-ravni-q2",
+    "topic": "mat-odnosi-tacke-prave-i-ravni",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Prava $n$ je normalna na ravan $\\alpha$, a prava $a$ leži u ravni $\\alpha$. Koji zapis je tačan?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "$n \\parallel a$"
+      },
+      {
+        "id": "b",
+        "text": "$a \\perp \\alpha$"
+      },
+      {
+        "id": "c",
+        "text": "$n \\perp a$"
+      },
+      {
+        "id": "d",
+        "text": "$n \\parallel \\alpha$"
+      }
+    ],
+    "answer": "c",
+    "check": "$n \\perp a$",
+    "explanation": "Prava normalna na ravan normalna je na svaku pravu u toj ravni. Zato je $n \\perp a$."
+  },
+  {
+    "id": "mat-odnosi-tacke-prave-i-ravni-q3",
+    "topic": "mat-odnosi-tacke-prave-i-ravni",
+    "level": "standard",
+    "type": "choice",
+    "prompt": "Uspravna ivica vrata u učionici je prava $a$, a vodoravna ivica poda ispod table je prava $b$. Prava $a$ seče pod u tački $P$ koja ne leži na pravoj $b$. Koji zapis opisuje odnos pravih $a$ i $b$?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "$a \\cap b = \\{P\\}$"
+      },
+      {
+        "id": "b",
+        "text": "$a \\parallel b$"
+      },
+      {
+        "id": "c",
+        "text": "$a \\cap b = \\emptyset$ i prave $a$ i $b$ nisu paralelne"
+      }
+    ],
+    "answer": "c",
+    "check": "$a \\cap b = \\emptyset$ i prave $a$ i $b$ nisu paralelne",
+    "explanation": "Prava $a$ je uspravna, a prava $b$ vodoravna, pa nisu paralelne. Pošto nemaju zajedničku tačku, one su mimoilazne: $a \\cap b = \\emptyset$."
+  },
+  {
+    "id": "mat-odnosi-tacke-prave-i-ravni-q4",
+    "topic": "mat-odnosi-tacke-prave-i-ravni",
+    "level": "standard",
+    "type": "choice",
+    "prompt": "Prave $a$ i $b$ seku se u tački $P$ i obe leže u ravni $\\alpha$. Prava $c$ ne leži u $\\alpha$ i prolazi kroz $P$. Ravan $\\beta$ sadrži prave $b$ i $c$. Šta je $\\alpha \\cap \\beta$?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "$c$"
+      },
+      {
+        "id": "b",
+        "text": "$P$"
+      },
+      {
+        "id": "c",
+        "text": "$b$"
+      },
+      {
+        "id": "d",
+        "text": "$\\emptyset$"
+      }
+    ],
+    "answer": "c",
+    "check": "$b$",
+    "explanation": "Prava $b$ leži i u ravni $\\alpha$ i u ravni $\\beta$, pa svaka njena tačka pripada preseku. Ravan $\\beta$ sadrži i pravu $c$, koja nije u $\\alpha$, pa su $\\alpha$ i $\\beta$ različite ravni, a njihov presek je prava: $\\alpha \\cap \\beta = b$."
+  },
+  {
+    "id": "mat-ortogonalna-projekcija-q1",
+    "topic": "mat-ortogonalna-projekcija",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Prava $n$ je normalna na ravan $\\alpha$. Koliki ugao zaklapa prava $n$ s ravanju $\\alpha$? Odgovor upiši u stepenima.",
+    "answer": "90",
+    "check": "90",
+    "explanation": "Ugao prave i ravni jeste ugao koji prava zaklapa sa svojom projekcijom na tu ravan. Prava $n$ je normalna na ravan $\\alpha$, pa se projektuje u jednu tačku i ugao je najveći mogući: $90^\\circ$."
+  },
+  {
+    "id": "mat-ortogonalna-projekcija-q2",
+    "topic": "mat-ortogonalna-projekcija",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Duž $AB$ duga $10$ cm ne leži u ravni $\\alpha$, nije paralelna s njom niti je normalna na nju. Koje tvrđenje važi za dužinu njene ortogonalne projekcije na ravan $\\alpha$?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "dužina projekcije jednaka je $10$ cm"
+      },
+      {
+        "id": "b",
+        "text": "dužina projekcije manja je od $10$ cm"
+      },
+      {
+        "id": "c",
+        "text": "dužina projekcije veća je od $10$ cm"
+      },
+      {
+        "id": "d",
+        "text": "projekcija je tačka, pa je dužina projekcije $0$ cm"
+      }
+    ],
+    "answer": "b",
+    "check": "dužina projekcije manja je od $10$ cm",
+    "explanation": "Duž koja je paralelna ravni projektuje se u duž iste dužine, a duž koja je normalna na ravan u tačku. Duž $AB$ nije ni jedno ni drugo, pa je njena projekcija duž kraća od nje."
+  },
+  {
+    "id": "mat-ortogonalna-projekcija-q3",
+    "topic": "mat-ortogonalna-projekcija",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "U dvorištu se gradi rampa za skateboard. Donji kraj rampe je tačka $A$ na tlu, a gornji kraj je tačka $B$ na visini $1{,}5$ m. Ortogonalna projekcija tačke $B$ na tlo je tačka $C$ i $AC = 1{,}5$ m. Koliki ugao zaklapa rampa s tlom? Odgovor upiši u stepenima.",
+    "answer": "45",
+    "check": "45",
+    "explanation": "Projekcija rampe $AB$ na tlo je duž $AC$, pa je ugao rampe s tlom ugao $BAC$. Duž $BC$ je normalna na tlo, pa je trougao $ABC$ pravougli kod $C$, a pošto je $BC = AC = 1{,}5$ m, on je i jednakokraki. Zato ugao $BAC$ iznosi $45^\\circ$."
+  },
+  {
+    "id": "mat-ortogonalna-projekcija-q4",
+    "topic": "mat-ortogonalna-projekcija",
+    "level": "standard",
+    "type": "choice",
+    "prompt": "Tačka $M$ ne leži u ravni $\\alpha$. Iz nje su povučene normala $MA$ i duž $MB$ koja nije normalna na tu ravan, pri čemu je $MA = 4$ cm i $MB = 5$ cm. Kolika je udaljenost tačke $M$ od ravni $\\alpha$?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "$5$"
+      },
+      {
+        "id": "b",
+        "text": "$4$"
+      },
+      {
+        "id": "c",
+        "text": "$9$"
+      },
+      {
+        "id": "d",
+        "text": "$1$"
+      }
+    ],
+    "answer": "b",
+    "check": "4",
+    "explanation": "Udaljenost tačke od ravni jednaka je dužini normale iz te tačke na ravan. Svaka druga duž iz te tačke do ravni duža je od normale, pa duž $MB$ od $5$ cm nije udaljenost. Zato je udaljenost $4$ cm."
+  },
+  {
+    "id": "mat-crtanje-odnosa-u-prostoru-q1",
+    "topic": "mat-crtanje-odnosa-u-prostoru",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Kako se na crtežu kocke u perspektivi crtaju ivice koje ne vidimo?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "punom tankom linijom"
+      },
+      {
+        "id": "b",
+        "text": "isprekidanom linijom"
+      },
+      {
+        "id": "c",
+        "text": "punom debljom linijom"
+      },
+      {
+        "id": "d",
+        "text": "ne crtamo ih uopšte"
+      }
+    ],
+    "answer": "b",
+    "check": "isprekidanom linijom",
+    "explanation": "Na crtežu u perspektivi vidljive ivice crtaju se punom linijom, a one koje ne vidimo isprekidano, da se zna da se nalaze iza tela."
+  },
+  {
+    "id": "mat-crtanje-odnosa-u-prostoru-q2",
+    "topic": "mat-crtanje-odnosa-u-prostoru",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Zamisli kocku $ABCDA'B'C'D'$ ivice $5\\text{ cm}$, u kojoj je teme $A'$ iznad temena $A$. Odredi zbir dužina ivice $A'B'$ gornje osnove i njene ortogonalne projekcije na donju osnovu $ABCD$. Odgovor upiši u centimetrima.",
+    "answer": "10",
+    "check": "(+ 5 5)",
+    "explanation": "Ivica $A'B'$ paralelna je donjoj osnovi, pa se projektuje u ivicu $AB$ iste dužine, $5\\text{ cm}$. Zbir dužine ivice i njene projekcije je $5 + 5 = 10\\text{ cm}$."
+  },
+  {
+    "id": "mat-crtanje-odnosa-u-prostoru-q3",
+    "topic": "mat-crtanje-odnosa-u-prostoru",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Mila pakuje poklon u kutiju u obliku kocke $ABCDA'B'C'D'$ ivice $8$ cm. Donja osnova je $ABCD$, a teme $A'$ je iznad temena $A$. Tačka $M$ je središte ivice $B'C'$ i od nje do temena $C$ ide traka. Kolika je dužina ortogonalne projekcije trake $MC$ na donju stranicu? Odgovor upiši u centimetrima.",
+    "answer": "4",
+    "check": "(/ 8 2)",
+    "explanation": "Duž iz tačke $M$ normalna je na donju stranicu i duga je koliko ivica kocke, pa je projekcija tačke $M$ središte $N$ ivice $BC$. Teme $C$ leži u toj stranici, pa je samo svoja projekcija. Projekcija trake $MC$ je duž $NC$, duga pola ivice: $8 : 2 = 4$ cm."
+  },
+  {
+    "id": "mat-crtanje-odnosa-u-prostoru-q4",
+    "topic": "mat-crtanje-odnosa-u-prostoru",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Mila pravi maketu od šibica u obliku kocke $ABCDA'B'C'D'$ ivice $6$ cm. Donja osnova je $ABCD$, a teme $A'$ je iznad temena $A$. Jednu dugu šibicu želi da zalepi od temena $A$ do temena $B'$, po stranici $ABB'A'$. Koji ugao ta šibica zaklapa s donjom ravni? Odgovor upiši u stepenima.",
+    "answer": "45",
+    "check": "45",
+    "explanation": "Teme $A$ leži u donjoj ravni, a $B'$ se projektuje u $B$, pa je projekcija šibice $AB'$ ivica $AB$. Stranica $ABB'A'$ je kvadrat, pa njegova dijagonala $AB'$ zaklapa ugao od $45^\\circ$ sa stranicom $AB$. To je ujedno ugao šibice s donjom ravni."
+  },
+  {
+    "id": "mat-poliedar-q1",
+    "topic": "mat-poliedar",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Poliedar ima $8$ temena i $12$ ivica. Koliko ima stranica? Upotrebi Ojlerovu formulu $v + f - e = 2$, gde je $v$ broj temena, $f$ broj stranica i $e$ broj ivica.",
+    "answer": "6",
+    "check": "(+ 2 (- 12 8))",
+    "explanation": "Iz Ojlerove formule je $f = 2 - v + e$. Zato je $f = 2 - 8 + 12 = 6$ stranica."
+  },
+  {
+    "id": "mat-poliedar-q2",
+    "topic": "mat-poliedar",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Koje od navedenih tela jeste poliedar?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "valjak"
+      },
+      {
+        "id": "b",
+        "text": "lopta"
+      },
+      {
+        "id": "c",
+        "text": "kocka"
+      },
+      {
+        "id": "d",
+        "text": "kupa"
+      }
+    ],
+    "answer": "c",
+    "check": "kocka",
+    "explanation": "Poliedar je telo oivičeno ravnim stranicama, mnogouglima. Kocka ima šest kvadratnih stranica, pa je poliedar, a valjak, lopta i kupa imaju zakrivljene površine."
+  },
+  {
+    "id": "mat-poliedar-q3",
+    "topic": "mat-poliedar",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Mila ima kutiju za cipele u obliku kvadra. Kutija je poliedar. Prebroj njena temena, ivice i stranice. Koliko kutija ukupno ima temena, ivica i stranica?",
+    "answer": "26",
+    "check": "(+ 8 12 6)",
+    "explanation": "Kvadar ima $8$ temena, $12$ ivica i $6$ stranica, ukupno $8 + 12 + 6 = 26$. Provera: $8 + 6 - 12 = 2$, kako kaže Ojlerova formula."
+  },
+  {
+    "id": "mat-poliedar-q4",
+    "topic": "mat-poliedar",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Mila je od kartona napravila kućicu za lutke: kutiju u obliku kvadra kojoj je gornja stranica kvadrat i, na toj celoj stranici, četvorougaonu piramidu kao krov. Prebroj elemente tog poliedra i odredi koliko on ima ivica.",
+    "answer": "16",
+    "check": "(+ 12 4)",
+    "explanation": "Kvadar ima $12$ ivica. Vrh krova treba spojiti s četiri temena gornje stranice kvadra, pa krov dodaje samo $4$ nove ivice. Kućica ima $12 + 4 = 16$ ivica, $9$ temena i $9$ stranica, pa je $9 + 9 - 16 = 2$."
+  },
+  {
+    "id": "mat-linearna-jednacina-sa-jednom-nepoznatom-q1",
+    "topic": "mat-linearna-jednacina-sa-jednom-nepoznatom",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Reši jednačinu: $\\frac{x - 1}{2} = \\frac{x}{3} + 1$. Upiši rešenje.",
+    "answer": "9",
+    "check": "(+ (* 3 1) (* 2 3))",
+    "explanation": "Pomnoži obe strane sa $6$: $3(x - 1) = 2x + 6$. Oslobodi se zagrada i prebaci članove: $3x - 2x = 6 + 3$, pa je $x = 9$."
+  },
+  {
+    "id": "mat-linearna-jednacina-sa-jednom-nepoznatom-q2",
+    "topic": "mat-linearna-jednacina-sa-jednom-nepoznatom",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Reši nejednačinu: $-2x + 3 > 7$. Koji je skup rešenja?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "$x > -2$"
+      },
+      {
+        "id": "b",
+        "text": "$x < -2$"
+      },
+      {
+        "id": "c",
+        "text": "$x > 2$"
+      },
+      {
+        "id": "d",
+        "text": "$x < -5$"
+      }
+    ],
+    "answer": "b",
+    "check": "$x < -2$",
+    "explanation": "Prebaci $3$ na desnu stranu: $-2x > 4$. Deljenje negativnim brojem menja smer nejednakosti, pa je $x < 4 : (-2)$, to jest $x < -2$."
+  },
+  {
+    "id": "mat-linearna-jednacina-sa-jednom-nepoznatom-q3",
+    "topic": "mat-linearna-jednacina-sa-jednom-nepoznatom",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "U buretu je bilo $x$ litara vode. Mila je zahvatila $4$ litre da zalije cveće, pa je kroz pukotinu na dnu istekla $\\frac{1}{3}$ preostale vode, a onda je u bure nalila još $\\frac{1}{2}$ litre. U buretu je sada $5$ litara. Koliko je litara vode bilo u buretu na početku? Odgovor upiši u litrima.",
+    "answer": "10.75",
+    "check": "(+ (* (/ 3 2) (- 5 (/ 1 2))) 4)",
+    "explanation": "Neka je posle zahvatanja u buretu bilo $p$ litara. Posle isticanja ostalo je $p - \\frac{p}{3} = \\frac{2p}{3}$, a posle nalivanja $\\frac{2p}{3} + \\frac{1}{2} = 5$, pa je $\\frac{2p}{3} = \\frac{9}{2}$ i $p = \\frac{9}{2} \\cdot \\frac{3}{2} = 6{,}75$. Na početku je bilo $x = 6{,}75 + 4 = 10{,}75$ litara."
+  },
+  {
+    "id": "mat-linearna-jednacina-sa-jednom-nepoznatom-q4",
+    "topic": "mat-linearna-jednacina-sa-jednom-nepoznatom",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Reši nejednačinu $\\frac{2x - 1}{3} - \\frac{x + 1}{2} < 1$. Koji je najveći prirodan broj koji je ispunjava?",
+    "answer": "10",
+    "check": "(- (+ 5 6) 1)",
+    "explanation": "Pomnoži obe strane sa $6$: $2(2x - 1) - 3(x + 1) < 6$. Oslobodi se zagrada i svedi: $4x - 2 - 3x - 3 < 6$, to jest $x - 5 < 6$, pa je $x < 11$. Najveći prirodan broj manji od $11$ je $10$."
+  },
+  {
+    "id": "mat-prizma-q1",
+    "topic": "mat-prizma",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Osnova prave prizme je pravougaonik $ABCD$ sa stranicama $9\\text{ cm}$ i $12\\text{ cm}$. Kolika je dužina dijagonale $AC$ te osnove? Upiši broj centimetara.",
+    "answer": "15",
+    "check": "(sqrt (+ (pow 9 2) (pow 12 2)))",
+    "explanation": "Stranice $AB$ i $BC$ zaklapaju pravi ugao, pa je trougao $ABC$ pravougli s hipotenuzom $AC$. Po Pitagorinoj teoremi je $AC = \\sqrt{9^2 + 12^2} = \\sqrt{225} = 15\\text{ cm}$."
+  },
+  {
+    "id": "mat-prizma-q2",
+    "topic": "mat-prizma",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Pera je od kartona napravio model prizme. Osnove su trouglovi sa stranicama $3\\text{ cm}$, $4\\text{ cm}$ i $5\\text{ cm}$, a bočne ivice dugačke su $6\\text{ cm}$ i normalne su na osnove. Koja je to prizma?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "kosa trostrana prizma"
+      },
+      {
+        "id": "b",
+        "text": "prava trostrana prizma"
+      },
+      {
+        "id": "c",
+        "text": "pravilna trostrana prizma"
+      },
+      {
+        "id": "d",
+        "text": "prava petostrana prizma"
+      }
+    ],
+    "answer": "b",
+    "check": "prava trostrana prizma",
+    "explanation": "Osnova je trougao, pa je prizma trostrana. Bočne ivice su normalne na osnove, pa je prava prizma. Osnova nije jednakostraničan trougao, pa prizma nije pravilna."
+  },
+  {
+    "id": "mat-prizma-q3",
+    "topic": "mat-prizma",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Za tehnički Pera je napravio model prizme: ivice su šibice, a temena kuglice gline. Upotrebio je $30$ šibica i $20$ kuglica. Koliko stranica od kartona treba da iseče za taj model? Upiši broj.",
+    "answer": "12",
+    "check": "(- (+ 2 30) 20)",
+    "explanation": "Prizma ima dve jednake osnove i bočne stranice. Trideset ivica i dvadeset temena odgovaraju prizmi s desetostranim mnogouglom za osnovu: ona ima $10$ bočnih ivica i $2 \\cdot 10 = 20$ temena, a bočnih stranica ima koliko i stranica osnove. Zato treba $2$ osnove i $10$ bočnih stranica, ukupno $12$ stranica. Provera po Ojlerovoj formuli: $20 + 12 - 30 = 2$."
+  },
+  {
+    "id": "mat-prizma-q4",
+    "topic": "mat-prizma",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Pera je za maketu napravio model prave prizme: osnova je pravougaonik $ABCD$ sa stranicama $3\\text{ cm}$ i $4\\text{ cm}$, visina je $12\\text{ cm}$, a teme $A'$ je iznad temena $A$. Kroz unutrašnjost modela, od temena $A$ do temena $C'$, provučena je žica. Kolika je dužina žice? Upiši broj centimetara.",
+    "answer": "13",
+    "check": "(sqrt (+ (pow 3 2) (pow 4 2) (pow 12 2)))",
+    "explanation": "Teme $C'$ je iznad naspramnog temena $C$, pa žica, dijagonala osnove $AC$ i bočna ivica $CC'$ zaklapaju pravougli trougao s pravim uglom kod $C$, jer je bočna ivica normalna na osnovu. Dijagonala osnove je $\\sqrt{3^2 + 4^2} = 5\\text{ cm}$, pa je žica duga $\\sqrt{5^2 + 12^2} = 13\\text{ cm}$."
+  },
+  {
+    "id": "mat-mreza-i-povrsina-prave-prizme-q1",
+    "topic": "mat-mreza-i-povrsina-prave-prizme",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Mreža prave prizme sastoji se od dve osnove i pravougaonika koji čine plohu. Prizma ima osnovu petougao obima $20\\text{ cm}$ i površine $18\\text{ cm}^2$, a visina joj je $6\\text{ cm}$. Kolika je površina prizme? Upiši broj kvadratnih centimetara.",
+    "answer": "156",
+    "check": "(+ (* 2 18) (* 20 6))",
+    "explanation": "Površina prizme jednaka je zbiru površina osnova i ploha: $P = 2P_{osn} + P_{pl}$. Ploha je pravougaonik širine jednake obimu osnove i visine jednake visini prizme, pa je $P_{pl} = 20 \\cdot 6 = 120$. Zato je $P = 2 \\cdot 18 + 120 = 156$ kvadratnih centimetara."
+  },
+  {
+    "id": "mat-mreza-i-povrsina-prave-prizme-q2",
+    "topic": "mat-mreza-i-povrsina-prave-prizme",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Površina prave prizme je $184\\text{ cm}^2$, a površina njene osnove $40\\text{ cm}^2$. Kolika je površina ploha te prizme? Upiši broj kvadratnih centimetara.",
+    "answer": "104",
+    "check": "(- 184 (* 2 40))",
+    "explanation": "Prizma ima dve jednake osnove površine $40\\text{ cm}^2$, pa zajedno daju $80\\text{ cm}^2$. Površina ploha je razlika: $184 - 80 = 104$ kvadratna centimetra."
+  },
+  {
+    "id": "mat-mreza-i-povrsina-prave-prizme-q3",
+    "topic": "mat-mreza-i-povrsina-prave-prizme",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Mila pravi kutiju za poklon u obliku prave prizme. Osnova je petougao sa slike, a bočne ivice dugačke su $10\\text{ cm}$. Koliko kartona treba za sve stranice kutije? Upiši broj kvadratnih centimetara.",
+    "answer": "312",
+    "check": "(+ (* 2 (+ (* 6 4) (/ (* 6 4) 2))) (* (+ 6 4 5 5 4) 10))",
+    "explanation": "Osnova se rastavlja na pravougaonik $6 \\cdot 4$ i trougao $\\frac{6 \\cdot 4}{2}$, pa je $P_{osn} = 24 + 12 = 36$. Obim osnove je $6 + 4 + 5 + 5 + 4 = 24$, pa je površina ploha $24 \\cdot 10 = 240$. Površina kutije je $2 \\cdot 36 + 240 = 312$ kvadratnih centimetara.",
+    "figure": {
+      "kind": "polygon",
+      "alt": "Petougao u obliku kućice: pravougaonik i trougao na njemu kao krov. Donja stranica dugačka je 6 cm, leve i desne stranice po 4 cm, a stranice krova po 5 cm. Visina krova dugačka je 4 cm.",
+      "vertices": [
+        [
+          6,
+          4
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          6,
+          0
+        ]
+      ],
+      "sides": [
+        {
+          "index": 0,
+          "label": "5 cm"
+        },
+        {
+          "index": 2,
+          "label": "4 cm"
+        },
+        {
+          "index": 3,
+          "label": "5 cm"
+        },
+        {
+          "index": 4,
+          "label": "4 cm"
+        },
+        {
+          "index": 5,
+          "label": "6 cm"
+        },
+        {
+          "index": 6,
+          "label": "4 cm"
+        }
+      ]
+    }
+  },
+  {
+    "id": "mat-mreza-i-povrsina-prave-prizme-q4",
+    "topic": "mat-mreza-i-povrsina-prave-prizme",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Pera je za maketu složio stepenik od dve kartonske kutije: veća ima osnovu $9\\text{ cm} \\times 4\\text{ cm}$ i visinu $2\\text{ cm}$, a manja, s osnovom $3\\text{ cm} \\times 4\\text{ cm}$ i visinom $3\\text{ cm}$, stoji na njoj uz levu ivicu, poravnata s prednjom i zadnjom stranicom. Kolika je površina stepenika? Upiši broj kvadratnih centimetara.",
+    "answer": "166",
+    "check": "(+ (* 2 (+ (* 9 2) (* 3 3))) (* 9 4) (* 3 4) (* (- 9 3) 4) (* 4 (+ 2 3)) (* 4 2) (* 4 3))",
+    "explanation": "Prednja i zadnja stranica su šestougao u obliku slova L površine $9 \\cdot 2 + 3 \\cdot 3 = 27$, pa daju $54$. Donja je $9 \\cdot 4 = 36$, gornja male kutije $3 \\cdot 4 = 12$, slobodan deo gornje velike kutije $6 \\cdot 4 = 24$, leva $4 \\cdot 5 = 20$, desna velike kutije $4 \\cdot 2 = 8$, desna male kutije $4 \\cdot 3 = 12$: ukupno $112$. Površina stepenika je $54 + 112 = 166$ kvadratnih centimetara.",
+    "figure": {
+      "kind": "polygon",
+      "alt": "Prednji pogled na stepenik od dve kutije. Niža kutija je pravougaonik širok 9 cm i visok 2 cm, a viša stoji na njoj uz levu ivicu: pravougaonik je širok 3 cm i visok 3 cm. Ukupna visina levog dela je 5 cm.",
+      "vertices": [
+        [
+          0,
+          0
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          9,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          0,
+          5
+        ]
+      ],
+      "sides": [
+        {
+          "index": 0,
+          "label": "9 cm"
+        },
+        {
+          "index": 1,
+          "label": "2 cm"
+        },
+        {
+          "index": 2,
+          "label": "6 cm"
+        },
+        {
+          "index": 3,
+          "label": "3 cm"
+        },
+        {
+          "index": 4,
+          "label": "3 cm"
+        },
+        {
+          "index": 5,
+          "label": "5 cm"
+        }
+      ]
+    }
+  },
+  {
+    "id": "mat-zapremina-prave-prizme-q1",
+    "topic": "mat-zapremina-prave-prizme",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Prava prizma ima osnovu trougao površine $18\\text{ cm}^2$ i visinu $7\\text{ cm}$. Kolika je zapremina prizme? Upiši broj kubnih centimetara.",
+    "answer": "126",
+    "check": "(* 18 7)",
+    "explanation": "Zapremina prave prizme jednaka je proizvodu površine osnove i visine: $V = P_{osn} \\cdot h$. Zato je $V = 18 \\cdot 7 = 126$ kubnih centimetara."
+  },
+  {
+    "id": "mat-zapremina-prave-prizme-q2",
+    "topic": "mat-zapremina-prave-prizme",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Zapremina prave prizme s osnovom pravougaonikom $8\\text{ cm} \\times 5\\text{ cm}$ je $240\\text{ cm}^3$. Kolika je visina prizme? Upiši broj centimetara.",
+    "answer": "6",
+    "check": "(/ 240 8 5)",
+    "explanation": "Površina osnove je $8 \\cdot 5 = 40\\text{ cm}^2$. Iz obrasca $V = P_{osn} \\cdot h$ je $h = V : P_{osn} = 240 : 40 = 6\\text{ cm}$."
+  },
+  {
+    "id": "mat-zapremina-prave-prizme-q3",
+    "topic": "mat-zapremina-prave-prizme",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "U školskom dvorištu Mila je napravila leju za povrće u obliku prave prizme. Osnova leje je šestougao u obliku slova L: nastao je od pravougaonika $9\\text{ dm} \\times 6\\text{ dm}$ kome je odsečen ugao, pravougaonik $3\\text{ dm} \\times 3\\text{ dm}$. Leja je duboka $4\\text{ dm}$ i napunjena je zemljom do vrha. Koliko litara zemlje stane u leju? Upiši broj litara.",
+    "answer": "180",
+    "check": "(* (- (* 9 6) (* 3 3)) 4)",
+    "explanation": "Površina osnove je $9 \\cdot 6 - 3 \\cdot 3 = 45\\text{ dm}^2$, a zapremina je $45 \\cdot 4 = 180\\text{ dm}^3$. Kubni decimetar i litar jednaki su, pa u leju stane $180$ litara zemlje."
+  },
+  {
+    "id": "mat-zapremina-prave-prizme-q4",
+    "topic": "mat-zapremina-prave-prizme",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Bazen u školskom dvorištu ima oblik prave prizme. Osnova bazena je osmougao u obliku slova T: pravougaonik $60\\text{ dm} \\times 10\\text{ dm}$ i, na sredini njegove gornje stranice, pravougaonik $20\\text{ dm} \\times 20\\text{ dm}$. U bazen stane $7500$ litara vode. Kolika je dubina bazena? Upiši broj centimetara.",
+    "answer": "75",
+    "check": "(/ (* 7500 10) (+ (* 60 10) (* 20 20)))",
+    "explanation": "Površina osnove je $60 \\cdot 10 + 20 \\cdot 20 = 1000\\text{ dm}^2$. Zapremina od $7500$ litara je $7500\\text{ dm}^3$, pa je dubina $7500 : 1000 = 7{,}5\\text{ dm}$, to jest $75\\text{ cm}$."
+  },
+  {
+    "id": "mat-piramida-q1",
+    "topic": "mat-piramida",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Pravilna četverostrana piramida ima osnovu kvadrat stranice $6\\text{ cm}$ i visinu $4\\text{ cm}$. Kolika je apotema piramide? Upiši broj centimetara.",
+    "answer": "5",
+    "check": "(sqrt (+ (pow 3 2) (pow 4 2)))",
+    "explanation": "Visina pravilne piramide normalna je na osnovu, pa je normalna i na duž od centra kvadrata do sredine stranice; ta duž je duga pola stranice, $3\\text{ cm}$. Ona, visina $4\\text{ cm}$ i apotema zaklapaju pravougli trougao s pravim uglom u centru, pa je apotema $\\sqrt{3^2 + 4^2} = 5\\text{ cm}$."
+  },
+  {
+    "id": "mat-piramida-q2",
+    "topic": "mat-piramida",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Luka je od kartona napravio model piramide: osnova je kvadrat stranice $5\\text{ cm}$, a visina iz temena pada u centar osnove. Koja je to piramida?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "nepravilna četverostrana piramida"
+      },
+      {
+        "id": "b",
+        "text": "pravilna četverostrana piramida"
+      },
+      {
+        "id": "c",
+        "text": "pravilna petostrana piramida"
+      }
+    ],
+    "answer": "b",
+    "check": "pravilna četverostrana piramida",
+    "explanation": "Osnova je kvadrat, pa je piramida četverostrana. Osnova je pravilan četvorougao, a visina iz temena pada u centar osnove, pa je piramida pravilna."
+  },
+  {
+    "id": "mat-piramida-q3",
+    "topic": "mat-piramida",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Luka je za tehnički napravio model pravilne piramide: temena su kuglice gline, a ivice šibice. Upotrebio je $7$ kuglica. Svako teme osnove udaljeno je $6\\text{ cm}$ od centra osnove, a visina piramide je $8\\text{ cm}$. Kolika je ukupna dužina šibica za bočne ivice? Upiši broj centimetara.",
+    "answer": "60",
+    "check": "(* (- 7 1) (sqrt (+ (pow 8 2) (pow 6 2))))",
+    "explanation": "Piramida ima jedno teme iznad osnove, pa osnova ima $7 - 1 = 6$ temena i isto toliko bočnih ivica. Bočna ivica, visina $8\\text{ cm}$ i rastojanje $6\\text{ cm}$ zaklapaju pravougli trougao, pa je bočna ivica $\\sqrt{8^2 + 6^2} = 10\\text{ cm}$. Ukupno je $6 \\cdot 10 = 60$ centimetara."
+  },
+  {
+    "id": "mat-piramida-q4",
+    "topic": "mat-piramida",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Mila pravi maketu kule: pravu prizmu s osnovom pravilnim šestouglom stranice $6\\text{ cm}$ i visinom $6\\text{ cm}$, a na njenu gornju osnovu zalepljuje krov u obliku pravilne šestostrane piramide. Svako teme gornje osnove udaljeno je $6\\text{ cm}$ od centra. Za sve ivice makete upotrebila je $168\\text{ cm}$ šibica. Kolika je visina krova? Upiši broj centimetara.",
+    "answer": "8",
+    "check": "(sqrt (- (pow (/ (- 168 108) 6) 2) (pow 6 2)))",
+    "explanation": "Prizma ima $18$ ivica po $6\\text{ cm}$, to jest $108\\text{ cm}$, a krov dodaje samo $6$ bočnih ivica, jer mu je osnova zajednička s gornjom osnovom prizme. Za njih je ostalo $168 - 108 = 60\\text{ cm}$, pa je svaka bočna ivica $10\\text{ cm}$. Visina, rastojanje $6\\text{ cm}$ i bočna ivica zaklapaju pravougli trougao: $h = \\sqrt{10^2 - 6^2} = 8\\text{ cm}$."
+  },
+  {
+    "id": "mat-mreza-i-povrsina-piramide-q1",
+    "topic": "mat-mreza-i-povrsina-piramide",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Pravilna četverostrana piramida ima osnovu kvadrat stranice $6\\text{ cm}$ i apotemu $5\\text{ cm}$. Kolika je površina piramide? Upiši broj kvadratnih centimetara.",
+    "answer": "96",
+    "check": "(+ (* 6 6) (/ (* 24 5) 2))",
+    "explanation": "Površina osnove je $6 \\cdot 6 = 36\\text{ cm}^2$. Četiri bočna trougla zajedno imaju površinu $\\frac{o \\cdot a}{2} = \\frac{24 \\cdot 5}{2} = 60\\text{ cm}^2$. Površina piramide je $36 + 60 = 96$ kvadratnih centimetara."
+  },
+  {
+    "id": "mat-mreza-i-povrsina-piramide-q2",
+    "topic": "mat-mreza-i-povrsina-piramide",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Obim osnove pravilne piramide je $36\\text{ cm}$, a apotema joj je $7\\text{ cm}$. Kolika je bočna površina piramide? Upiši broj kvadratnih centimetara.",
+    "answer": "126",
+    "check": "(/ (* 36 7) 2)",
+    "explanation": "Bočne strane pravilne piramide jesu jednaki jednakokraki trouglovi s osnovicama na osnovi piramide i visinom jednakom apotemi, pa je njihova ukupna površina $\\frac{o \\cdot a}{2} = \\frac{36 \\cdot 7}{2} = 126$ kvadratnih centimetara."
+  },
+  {
+    "id": "mat-mreza-i-povrsina-piramide-q3",
+    "topic": "mat-mreza-i-povrsina-piramide",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Pera je za tehnički napravio model pravilne piramide: temena su kuglice gline, a ivice šibice. Upotrebio je $5$ kuglica. Svaka ivica osnove dugačka je $12\\text{ cm}$, a svaka bočna ivica $10\\text{ cm}$. Stranice treba da obloži papirom. Koliko papira treba za sve stranice modela? Upiši broj kvadratnih centimetara.",
+    "answer": "336",
+    "check": "(+ (* 12 12) (/ (* (* 4 12) (sqrt (- (pow 10 2) (pow 6 2)))) 2))",
+    "explanation": "Piramida ima $5 - 1 = 4$ temena osnove, pa je osnova kvadrat stranice $12\\text{ cm}$ i površine $144\\text{ cm}^2$. Apotema, pola stranice $6\\text{ cm}$ i bočna ivica $10\\text{ cm}$ zaklapaju pravougli trougao, pa je apotema $8\\text{ cm}$. Bočna površina je $\\frac{48 \\cdot 8}{2} = 192$, a cela površina $144 + 192 = 336$ kvadratnih centimetara."
+  },
+  {
+    "id": "mat-mreza-i-povrsina-piramide-q4",
+    "topic": "mat-mreza-i-povrsina-piramide",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Mila je iz kvadratnog lista kartona čija je stranica $16\\text{ cm}$ izrezala, kao jedan komad, mrežu kutije u obliku pravilne četverostrane piramide. Osnova kutije je kvadrat stranice $6\\text{ cm}$, a bočne ivice dugačke su po $5\\text{ cm}$. Koliko kartona joj je ostalo? Upiši broj kvadratnih centimetara.",
+    "answer": "172",
+    "check": "(- (* 16 16) (+ (* 6 6) (/ (* (* 4 6) (sqrt (- (pow 5 2) (pow 3 2)))) 2)))",
+    "explanation": "U jednakokrakom bočnom trouglu apotema, pola osnovice $3\\text{ cm}$ i bočna ivica $5\\text{ cm}$ zaklapaju pravougli trougao, pa je apotema $\\sqrt{5^2 - 3^2} = 4\\text{ cm}$. Mreža ima površinu $6 \\cdot 6 + 4 \\cdot \\frac{6 \\cdot 4}{2} = 84\\text{ cm}^2$, a list $16 \\cdot 16 = 256\\text{ cm}^2$, pa je ostalo $172$ kvadratna centimetra."
+  },
+  {
+    "id": "mat-zapremina-piramide-q1",
+    "topic": "mat-zapremina-piramide",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Piramida ima osnovu kvadrat stranice $6\\text{ cm}$ i visinu $10\\text{ cm}$. Kolika je zapremina piramide? Upiši broj kubnih centimetara.",
+    "answer": "120",
+    "check": "(/ (* 6 6 10) 3)",
+    "explanation": "Zapremina piramide jeste trećina zapremine prizme s istom osnovom i visinom: $V = \\frac{1}{3} \\cdot P_{osn} \\cdot h$. Zato je $V = \\frac{1}{3} \\cdot 36 \\cdot 10 = 120$ kubnih centimetara."
+  },
+  {
+    "id": "mat-zapremina-piramide-q2",
+    "topic": "mat-zapremina-piramide",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Prizma i piramida imaju istu osnovu i istu visinu. Zapremina prizme je $150\\text{ cm}^3$. Kolika je zapremina piramide? Upiši broj kubnih centimetara.",
+    "answer": "50",
+    "check": "(/ 150 3)",
+    "explanation": "Piramida ima istu osnovu i visinu kao prizma, pa je njena zapremina trećina zapremine prizme: $150 : 3 = 50$ kubnih centimetara."
+  },
+  {
+    "id": "mat-zapremina-piramide-q3",
+    "topic": "mat-zapremina-piramide",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Mila je napravila kalup u obliku piramide. Osnova kalupa je petougao: pravougaonik $8\\text{ dm} \\times 6\\text{ dm}$ s trouglom visine $2\\text{ dm}$ na gornjoj stranici. Teme piramide je iznad tačke $O$ koja je od svakog temena osnove udaljena $5\\text{ dm}$, a svaka bočna ivica dugačka je $13\\text{ dm}$. Koliko litara vode stane u kalup? Upiši broj litara.",
+    "answer": "224",
+    "check": "(/ (* (+ (* 8 6) (/ (* 8 2) 2)) (sqrt (- (pow 13 2) (pow 5 2)))) 3)",
+    "explanation": "Površina osnove je $8 \\cdot 6 + \\frac{8 \\cdot 2}{2} = 56\\text{ dm}^2$. Visina kalupa, rastojanje $5\\text{ dm}$ i bočna ivica $13\\text{ dm}$ zaklapaju pravougli trougao, pa je visina $\\sqrt{13^2 - 5^2} = 12\\text{ dm}$. Zapremina je $\\frac{1}{3} \\cdot 56 \\cdot 12 = 224\\text{ dm}^3$, to jest $224$ litre."
+  },
+  {
+    "id": "mat-zapremina-piramide-q4",
+    "topic": "mat-zapremina-piramide",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Mila je u kalupu u obliku pravilne četverostrane piramide napravila voštanu figuru: osnova kalupa je kvadrat stranice $6\\text{ dm}$, a apotema $5\\text{ dm}$. Rastopljenu figuru sipala je u posudu u obliku prave prizme čija je osnova pravougaonik $100\\text{ cm} \\times 60\\text{ cm}$ kome je odsečen ugao $30\\text{ cm} \\times 40\\text{ cm}$. Kolika je visina sloja voska? Upiši broj centimetara.",
+    "answer": "10",
+    "check": "(/ (* (/ (* 6 6 (sqrt (- (pow 5 2) (pow 3 2)))) 3) 1000) (- (* 100 60) (* 30 40)))",
+    "explanation": "Visina piramide je $\\sqrt{5^2 - 3^2} = 4\\text{ dm}$, pa je zapremina figure $\\frac{1}{3} \\cdot 6 \\cdot 6 \\cdot 4 = 48\\text{ dm}^3$, to jest $48\\,000\\text{ cm}^3$. Osnova prizme ima površinu $100 \\cdot 60 - 30 \\cdot 40 = 4800\\text{ cm}^2$. Visina sloja je $48\\,000 : 4800 = 10\\text{ cm}$."
+  },
+  {
+    "id": "mat-linearna-funkcija-q1",
+    "topic": "mat-linearna-funkcija",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Data je funkcija $y = -\\frac{1}{2}x + 5$. Kolika je njena nula? Upiši je.",
+    "answer": "10",
+    "check": "(/ 5 (/ 1 2))",
+    "explanation": "Nula funkcije je ono $x$ za koje je $y = 0$: $-\\frac{1}{2}x + 5 = 0$, pa je $\\frac{1}{2}x = 5$ i $x = 10$."
+  },
+  {
+    "id": "mat-linearna-funkcija-q2",
+    "topic": "mat-linearna-funkcija",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Grafik linearne funkcije $y = kx + n$ prolazi kroz tačke $(0; 3)$ i $(2; 7)$. Koja je to funkcija?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "$y = 3x + 2$"
+      },
+      {
+        "id": "b",
+        "text": "$y = 2x - 3$"
+      },
+      {
+        "id": "c",
+        "text": "$y = 2x + 3$"
+      },
+      {
+        "id": "d",
+        "text": "$y = \\frac{1}{2}x + 3$"
+      }
+    ],
+    "answer": "c",
+    "check": "$y = 2x + 3$",
+    "explanation": "Grafik seče osu $y$ u tački $(0; 3)$, pa je $n = 3$. Kad $x$ poraste za $2$, $y$ poraste za $7 - 3 = 4$, pa je $k = 4 : 2 = 2$. Zato je $y = 2x + 3$."
+  },
+  {
+    "id": "mat-linearna-funkcija-q3",
+    "topic": "mat-linearna-funkcija",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Mila je upalila sveću. Na slici su označene tačke grafika linearne funkcije koja svakom vremenu $x$ u satima posle paljenja dodeljuje visinu sveće $y$ u centimetrima. Kroz koliko sati od paljenja sveća sasvim sagori? Odgovor upiši u satima.",
+    "answer": "21.5",
+    "check": "(+ 2 (/ 13 (- (/ (- 9 13) (- 8 2)))))",
+    "explanation": "Za $3$ sata visina opadne za $2$ cm, pa je $k = -\\frac{2}{3}$. Od tačke $(2; 13)$ do trenutka $x$ prođe $x - 2$ sati, pa je $y = 13 - \\frac{2}{3}(x - 2)$. Nula funkcije: $x - 2 = 13 \\cdot \\frac{3}{2} = 19{,}5$, pa je $x = 21{,}5$ sati.",
+    "figure": {
+      "kind": "axes",
+      "xmin": 0,
+      "xmax": 12,
+      "ymin": 6,
+      "ymax": 16,
+      "points": [
+        {
+          "x": 2,
+          "y": 13,
+          "label": "(2; 13)"
+        },
+        {
+          "x": 5,
+          "y": 11,
+          "label": "(5; 11)"
+        },
+        {
+          "x": 8,
+          "y": 9,
+          "label": "(8; 9)"
+        }
+      ],
+      "alt": "Koordinatni sistem sa osom x od 0 do 12 i osom y od 6 do 16. Označene su tri tačke grafika: (2; 13), (5; 11) i (8; 9)."
+    }
+  },
+  {
+    "id": "mat-linearna-funkcija-q4",
+    "topic": "mat-linearna-funkcija",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Lift kreće iz garaže ispod prizemlja. Na slici su označene tačke grafika linearne funkcije koja svakom vremenu $x$ u sekundama od polaska dodeljuje visinu lifta $y$ u metrima u odnosu na prizemlje (ispod prizemlja visina je negativna). Koji je najmanji cio broj sekundi $x$ za koji je $y > 0$? Upiši taj broj.",
+    "answer": "18",
+    "check": "(ceil (+ 4 (/ 8 (/ (- -2 -8) (- 14 4)))))",
+    "explanation": "Za $5$ sekundi visina poraste za $3$ metra, pa je $y = -8 + \\frac{3}{5}(x - 4)$. Nula funkcije je $x = 4 + 8 : \\frac{3}{5} = \\frac{52}{3}$, a kako $y$ raste, za $x > \\frac{52}{3}$ je $y > 0$. Najmanji cio broj veći od $\\frac{52}{3}$ je $18$.",
+    "figure": {
+      "kind": "axes",
+      "xmin": 0,
+      "xmax": 20,
+      "ymin": -10,
+      "ymax": 4,
+      "points": [
+        {
+          "x": 4,
+          "y": -8,
+          "label": "(4; -8)"
+        },
+        {
+          "x": 9,
+          "y": -5,
+          "label": "(9; -5)"
+        },
+        {
+          "x": 14,
+          "y": -2,
+          "label": "(14; -2)"
+        }
+      ],
+      "alt": "Koordinatni sistem sa osom x od 0 do 20 i osom y od -10 do 4. Označene su tri tačke grafika: (4; -8), (9; -5) i (14; -2)."
+    }
+  },
+  {
+    "id": "mat-grafik-linearne-funkcije-q1",
+    "topic": "mat-grafik-linearne-funkcije",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "U kojoj tački grafik funkcije $y = -3x + 12$ seče osu $x$? Upiši apscisu te tačke.",
+    "answer": "4",
+    "check": "(/ -12 -3)",
+    "explanation": "Na osi $x$ je $y = 0$: $-3x + 12 = 0$, pa je $x = 4$. Grafik seče osu $x$ u tački $(4; 0)$, čija je apscisa $4$."
+  },
+  {
+    "id": "mat-grafik-linearne-funkcije-q2",
+    "topic": "mat-grafik-linearne-funkcije",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Na slici su označene tačke grafika jedne linearne funkcije. Provedi pravu kroz njih i odredi koja je to funkcija.",
+    "choices": [
+      {
+        "id": "a",
+        "text": "$y = 3x - 2$"
+      },
+      {
+        "id": "b",
+        "text": "$y = -2x + 3$"
+      },
+      {
+        "id": "c",
+        "text": "$y = -\\frac{1}{3}x + 2$"
+      },
+      {
+        "id": "d",
+        "text": "$y = -3x + 2$"
+      }
+    ],
+    "answer": "d",
+    "check": "$y = -3x + 2$",
+    "explanation": "Prava seče osu $y$ u tački $(0; 2)$, pa je $n = 2$. Kad $x$ poraste za $1$, $y$ opadne za $3$, pa je $k = -3$. Zato je $y = -3x + 2$.",
+    "figure": {
+      "kind": "axes",
+      "xmin": -1,
+      "xmax": 4,
+      "ymin": -5,
+      "ymax": 5,
+      "points": [
+        {
+          "x": 0,
+          "y": 2,
+          "label": "(0; 2)"
+        },
+        {
+          "x": 1,
+          "y": -1,
+          "label": "(1; -1)"
+        },
+        {
+          "x": 2,
+          "y": -4,
+          "label": "(2; -4)"
+        }
+      ],
+      "alt": "Koordinatni sistem sa osom x od -1 do 4 i osom y od -5 do 5. Označene su tri tačke grafika: (0; 2), (1; -1) i (2; -4)."
+    }
+  },
+  {
+    "id": "mat-grafik-linearne-funkcije-q3",
+    "topic": "mat-grafik-linearne-funkcije",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Na slici su označene tačke grafika funkcije koja svakom vremenu $x$ u satima posle ponoći dodeljuje temperaturu vazduha $y$ u stepenima. Nacrtaj grafik i odredi kroz koliko minuta od ponoći temperatura iznosi $0$ stepeni. Odgovor upiši u minutama.",
+    "figure": {
+      "kind": "axes",
+      "xmin": 0,
+      "xmax": 14,
+      "ymin": -5,
+      "ymax": 4,
+      "points": [
+        {
+          "x": 1,
+          "y": -4,
+          "label": "(1; -4)"
+        },
+        {
+          "x": 6,
+          "y": -1,
+          "label": "(6; -1)"
+        },
+        {
+          "x": 11,
+          "y": 2,
+          "label": "(11; 2)"
+        }
+      ],
+      "alt": "Koordinatni sistem sa osom x od 0 do 14 i osom y od -5 do 4. Označene su tri tačke grafika: (1; -4), (6; -1) i (11; 2)."
+    },
+    "answer": "460",
+    "check": "(* 60 (+ 1 (/ 4 (/ (- 2 -4) (- 11 1)))))",
+    "explanation": "Kad $x$ poraste za $5$, $y$ poraste za $3$, pa je $k = \\frac{3}{5}$, a od tačke $(1; -4)$ do trenutka $x$ prođe $x - 1$ sati, pa je $y = -4 + \\frac{3}{5}(x - 1)$. Nula funkcije: $x - 1 = 4 \\cdot \\frac{5}{3} = \\frac{20}{3}$, pa je $x = \\frac{23}{3}$ sata. To je $\\frac{23}{3} \\cdot 60 = 460$ minuta."
+  },
+  {
+    "id": "mat-grafik-linearne-funkcije-q4",
+    "topic": "mat-grafik-linearne-funkcije",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Linearna funkcija data je jednačinom $2x + 5y = 15$. Izrazi $y$ u obliku $y = kx + n$ i odredi koji je najveći prirodan broj $x$ za koji je $y > 0$. Upiši taj broj.",
+    "answer": "7",
+    "check": "(floor (/ 3 (/ 2 5)))",
+    "explanation": "Iz jednačine je $5y = 15 - 2x$, pa je $y = 3 - \\frac{2}{5}x$. Nula funkcije je $x = 3 : \\frac{2}{5} = 7{,}5$, a kako je $k < 0$, za $x < 7{,}5$ je $y > 0$. Najveći prirodan broj manji od $7{,}5$ je $7$."
+  },
+  {
+    "id": "mat-linearna-jednacina-sa-dve-nepoznate-q1",
+    "topic": "mat-linearna-jednacina-sa-dve-nepoznate",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Pronađi rešenje jednačine $3x - y = 10$ u kome je $x = 4$. Koliko tada iznosi $y$? Upiši taj broj.",
+    "answer": "2",
+    "check": "(- (* 3 4) 10)",
+    "explanation": "Zameni $x = 4$: $3 \\cdot 4 - y = 10$, pa je $12 - y = 10$ i $y = 2$. Par $(4; 2)$ jeste rešenje jednačine."
+  },
+  {
+    "id": "mat-linearna-jednacina-sa-dve-nepoznate-q2",
+    "topic": "mat-linearna-jednacina-sa-dve-nepoznate",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Koji od ponuđenih uređenih parova jeste rešenje jednačine $2x + 3y = 13$?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "$(2; 3)$"
+      },
+      {
+        "id": "b",
+        "text": "$(3; 2)$"
+      },
+      {
+        "id": "c",
+        "text": "$(4; 3)$"
+      },
+      {
+        "id": "d",
+        "text": "$(8; 1)$"
+      }
+    ],
+    "answer": "a",
+    "check": "$(2; 3)$",
+    "explanation": "Zameni $x = 2$ i $y = 3$: $2 \\cdot 2 + 3 \\cdot 3 = 4 + 9 = 13$. Leva strana jednaka je desnoj, pa je $(2; 3)$ rešenje."
+  },
+  {
+    "id": "mat-linearna-jednacina-sa-dve-nepoznate-q3",
+    "topic": "mat-linearna-jednacina-sa-dve-nepoznate",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Mila na pijaci za $1500$ dinara želi da kupi $x$ kilograma jabuka i $y$ kilograma krušaka. Svi parovi $(x; y)$ za koje potroši ceo iznos ispunjavaju istu jednačinu s dve nepoznate; na slici su dve tačke prave tih rešenja (na horizontalnoj osi su jabuke, na vertikalnoj kruške). Koliko kilograma jabuka može da kupi ako ne kupi kruške? Odgovor upiši u kilogramima.",
+    "answer": "7.5",
+    "check": "(/ (- 0 5) (/ (- 1 3) (- 6 3)))",
+    "explanation": "Kad $x$ poraste za $3$, $y$ opadne za $2$, pa je $k = -\\frac{2}{3}$, a za tačku $(3; 3)$ je $3 = -\\frac{2}{3} \\cdot 3 + n$, pa je $n = 5$ i $y = 5 - \\frac{2}{3}x$. Ako Mila ne kupi kruške, $y = 0$: $5 - \\frac{2}{3}x = 0$, pa je $x = 5 : \\frac{2}{3} = 7{,}5$. Zato može da kupi $7{,}5$ kilograma jabuka.",
+    "figure": {
+      "kind": "axes",
+      "xmin": 0,
+      "xmax": 10,
+      "ymin": 0,
+      "ymax": 6,
+      "points": [
+        {
+          "x": 3,
+          "y": 3,
+          "label": "(3; 3)"
+        },
+        {
+          "x": 6,
+          "y": 1,
+          "label": "(6; 1)"
+        }
+      ],
+      "alt": "Koordinatni sistem sa osom x od 0 do 10 i osom y od 0 do 6. Označene su dve tačke prave: (3; 3) i (6; 1)."
+    }
+  },
+  {
+    "id": "mat-linearna-jednacina-sa-dve-nepoznate-q4",
+    "topic": "mat-linearna-jednacina-sa-dve-nepoznate",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Nacrtaj pravu koja predstavlja sva rešenja jednačine $3x - 5y = 20$. Odredi najveći prirodan broj $x$ za koji je $y < 0$.",
+    "answer": "6",
+    "check": "(floor (/ 20 3))",
+    "explanation": "Izrazi $y$: $5y = 3x - 20$, pa je $y = \\frac{3}{5}x - 4$. Nula je $x = 20 : 3 = \\frac{20}{3}$, a kako $y$ raste, za $x < \\frac{20}{3}$ je $y < 0$. Najveći prirodan broj manji od $\\frac{20}{3}$ je $6$."
+  },
+  {
+    "id": "mat-sistem-dve-linearne-jednacine-q1",
+    "topic": "mat-sistem-dve-linearne-jednacine",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Zadate su jednačine $y = 2x$ i $x + y = 12$ sa istim nepoznatim $x$ i $y$. Reši sistem ove dve jednačine zamenom i upiši $x$.",
+    "answer": "4",
+    "check": "(/ 12 (+ 2 1))",
+    "explanation": "Zameni $y$ sa $2x$ u drugoj jednačini: $x + 2x = 12$, pa je $3x = 12$ i $x = 4$. Tada je $y = 2 \\cdot 4 = 8$."
+  },
+  {
+    "id": "mat-sistem-dve-linearne-jednacine-q2",
+    "topic": "mat-sistem-dve-linearne-jednacine",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Reši sistem jednačina $x + y = 10$ i $2x + y = 14$. Koji uređeni par je rešenje sistema?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "$(6; 4)$"
+      },
+      {
+        "id": "b",
+        "text": "$(7; 3)$"
+      },
+      {
+        "id": "c",
+        "text": "$(4; 6)$"
+      },
+      {
+        "id": "d",
+        "text": "$(8; 2)$"
+      }
+    ],
+    "answer": "c",
+    "check": "$(4; 6)$",
+    "explanation": "Oduzmi prvu jednačinu od druge: $x = 4$. Zameni u prvoj jednačini: $4 + y = 10$, pa je $y = 6$. Rešenje je par $(4; 6)$."
+  },
+  {
+    "id": "mat-sistem-dve-linearne-jednacine-q3",
+    "topic": "mat-sistem-dve-linearne-jednacine",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Nivo vode u bazenu $A$ raste jednoliko, a u bazenu $B$ opada jednoliko; meri se u odnosu na oznaku na zidu. Posle $1$ minuta nivo u bazenu $A$ je $4$ cm ispod oznake, a u bazenu $B$ $2$ cm iznad oznake. Posle $6$ minuta nivo u bazenu $A$ je $1$ cm ispod oznake, a u bazenu $B$ $1$ cm iznad oznake. Posle koliko minuta od početka merenja nivoi u bazenima postaju jednaki? Odgovor upiši u minutama.",
+    "answer": "8.5",
+    "check": "(+ 1 (/ (- 2 -4) (- (/ (- -1 -4) (- 6 1)) (/ (- 1 2) (- 6 1)))))",
+    "explanation": "Neka je $x$ vreme u minutama, a $y$ nivo u centimetrima u odnosu na oznaku (ispod oznake je negativan). Za $5$ minuta nivo u $A$ poraste za $3$ cm, pa je $y = -4 + \\frac{3}{5}(x - 1)$, a u $B$ opadne za $1$ cm, pa je $y = 2 - \\frac{1}{5}(x - 1)$. Jednaki nivoi: $\\frac{4}{5}(x - 1) = 6$, pa je $x - 1 = 7{,}5$ i $x = 8{,}5$ minuta."
+  },
+  {
+    "id": "mat-sistem-dve-linearne-jednacine-q4",
+    "topic": "mat-sistem-dve-linearne-jednacine",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Sva rešenja jednačine $3x - 5y = 10$ leže na pravoj $p$, a sva rešenja jednačine $2x + 5y = 20$ na pravoj $q$. Reši sistem ove dve jednačine metodom suprotnih koeficijenata, nacrtaj prave i odredi koji je najmanji prirodan broj $x$ za koji prava $p$ leži iznad prave $q$.",
+    "answer": "7",
+    "check": "(+ (/ (+ 10 20) (+ 3 2)) 1)",
+    "explanation": "Saberi jednačine: $5x = 30$, pa je $x = 6$ i $y = (20 - 2 \\cdot 6) : 5 = \\frac{8}{5}$. Prave se seku u tački $(6; \\frac{8}{5})$; $p$ raste ($k = \\frac{3}{5}$), a $q$ opada ($k = -\\frac{2}{5}$), pa je $p$ iznad $q$ za $x > 6$. Najmanji prirodan broj veći od $6$ je $7$."
+  },
+  {
+    "id": "mat-zadaci-linearnom-jednacinom-ili-nejednacinom-q1",
+    "topic": "mat-zadaci-linearnom-jednacinom-ili-nejednacinom",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Leta kupuje sveske za školu. Svaka sveska košta $120$ dinara, a ona ne sme da potroši više od $700$ dinara. Koliko najviše sveski može da kupi? Upiši broj.",
+    "answer": "5",
+    "check": "(floor (/ 700 120))",
+    "explanation": "Označi broj sveski sa $n$: $120n \\le 700$, pa je $n \\le 700 : 120 \\approx 5{,}83$. Najveći ceo broj koji ispunjava nejednačinu je $5$."
+  },
+  {
+    "id": "mat-zadaci-linearnom-jednacinom-ili-nejednacinom-q2",
+    "topic": "mat-zadaci-linearnom-jednacinom-ili-nejednacinom",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "U kutiji za novac nalazi se nekoliko kovanica od $10$ dinara i $7$ kovanica od $20$ dinara, a sve zajedno vrede $330$ dinara. Koliko ima kovanica od $10$ dinara? Upiši broj.",
+    "answer": "19",
+    "check": "(/ (- 330 (* 7 20)) 10)",
+    "explanation": "Označi broj kovanica od $10$ dinara sa $x$: $10x + 7 \\cdot 20 = 330$, pa je $10x = 190$ i $x = 19$."
+  },
+  {
+    "id": "mat-zadaci-linearnom-jednacinom-ili-nejednacinom-q3",
+    "topic": "mat-zadaci-linearnom-jednacinom-ili-nejednacinom",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Na školskoj priredbi prodato je ukupno $90$ karata: karte za učenike po $200$ dinara i karte za roditelje po $500$ dinara. Ukupno je naplaćeno $28\\,500$ dinara. Koliko karata za roditelje je prodato? Upiši broj.",
+    "answer": "35",
+    "check": "(/ (- 28500 (* 200 90)) (- 500 200))",
+    "explanation": "Označi broj karata za učenike sa $x$, a za roditelje sa $y$: $x + y = 90$ i $200x + 500y = 28\\,500$. Iz prve jednačine je $x = 90 - y$, pa je $200(90 - y) + 500y = 28\\,500$, to jest $300y = 10\\,500$ i $y = 35$."
+  },
+  {
+    "id": "mat-zadaci-linearnom-jednacinom-ili-nejednacinom-q4",
+    "topic": "mat-zadaci-linearnom-jednacinom-ili-nejednacinom",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Pravougaoni plakat ima obim $46$ cm. Ako se dužina umanji za $3$ cm, a širina uveća za $2$ cm, dobija se kvadrat. Kolika je širina plakata? Upiši broj centimetara.",
+    "answer": "9",
+    "check": "(/ (- (/ 46 2) 5) 2)",
+    "explanation": "Označi dužinu sa $a$, a širinu sa $b$: $a + b = 23$ i $a - 3 = b + 2$, to jest $a - b = 5$. Sabiranjem jednačina dobija se $2a = 28$, pa je $a = 14$ i $b = 9$."
+  },
+  {
+    "id": "mat-valjak-q1",
+    "topic": "mat-valjak",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Pravi valjak ima poluprečnik osnove $5\\text{ cm}$ i visinu $10\\text{ cm}$. Kolika je zapremina valjka? Uzmi $\\pi \\approx 3{,}14$ i upiši broj kubnih centimetara.",
+    "answer": "785",
+    "check": "(* 25 3.14 10)",
+    "explanation": "Zapremina valjka jednaka je proizvodu površine osnove i visine: $V = r^2\\pi h$. Zato je $V = 5^2 \\cdot 3{,}14 \\cdot 10 = 785$ kubnih centimetara."
+  },
+  {
+    "id": "mat-valjak-q2",
+    "topic": "mat-valjak",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Mreža pravog valjka sastoji se od dva jednaka kruga i pravougaonika. Poluprečnik krugova je $5\\text{ cm}$, a pravougaonik je visok $10\\text{ cm}$. Kolika je površina valjka? Uzmi $\\pi \\approx 3{,}14$ i upiši broj kvadratnih centimetara.",
+    "answer": "471",
+    "check": "(+ (* 2 25 3.14) (* 2 5 3.14 10))",
+    "explanation": "Dva kruga imaju površinu $2 \\cdot 5^2 \\cdot 3{,}14 = 157$. Pravougaonik ima širinu jednaku obimu osnove, $2 \\cdot 5 \\cdot 3{,}14 = 31{,}4\\text{ cm}$, i visinu $10\\text{ cm}$, pa mu je površina $314$. Površina valjka je $157 + 314 = 471$ kvadratnih centimetara."
+  },
+  {
+    "id": "mat-valjak-q3",
+    "topic": "mat-valjak",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Mila je za izložbu o telima pripremila konzervu čiji je obim $31{,}4\\text{ cm}$, a visina $12\\text{ cm}$, zatim bateriju čiji je obim $6{,}28\\text{ cm}$, a visina $5\\text{ cm}$, pa kornet za sladoled i loptu. Kolika je ukupna zapremina predmeta oblika valjka? Uzmi $\\pi \\approx 3{,}14$ i upiši broj kubnih centimetara.",
+    "answer": "957.7",
+    "check": "(+ (* (pow (/ 31.4 6.28) 2) 3.14 12) (* (pow (/ 6.28 6.28) 2) 3.14 5))",
+    "explanation": "Oblik valjka imaju konzerva i baterija. Poluprečnik konzerve je $31{,}4 : (2 \\cdot 3{,}14) = 5\\text{ cm}$, pa joj je zapremina $5^2 \\cdot 3{,}14 \\cdot 12 = 942\\text{ cm}^3$. Baterija ima poluprečnik $1\\text{ cm}$ i zapreminu $15{,}7\\text{ cm}^3$. Zajedno je $957{,}7$ kubnih centimetara."
+  },
+  {
+    "id": "mat-valjak-q4",
+    "topic": "mat-valjak",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Pera je za projekat složio dve iste kartonske cevi, svaku obima $31{,}4\\text{ cm}$ i visine $12\\text{ cm}$, jednu na drugu, i zalepio im dno. Koliko mililitara vode stane u telo oblika valjka? Uzmi $\\pi \\approx 3{,}14$ i upiši broj mililitara.",
+    "answer": "1884",
+    "check": "(* (pow (/ 31.4 6.28) 2) 3.14 (* 2 12))",
+    "explanation": "Dve cevi jedna na drugoj čine jedan valjak visok $24\\text{ cm}$. Njegov poluprečnik je $31{,}4 : 6{,}28 = 5\\text{ cm}$, pa je zapremina $25 \\cdot 3{,}14 \\cdot 24 = 1884\\text{ cm}^3$. Kubni centimetar i mililitar jednaki su, pa stane $1884$ mililitara vode."
+  },
+  {
+    "id": "mat-kupa-q1",
+    "topic": "mat-kupa",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Prava kupa ima poluprečnik osnove $3\\text{ cm}$ i visinu $10\\text{ cm}$. Kolika je zapremina kupe? Uzmi $\\pi \\approx 3{,}14$ i upiši broj kubnih centimetara.",
+    "answer": "94.2",
+    "check": "(/ (* 9 3.14 10) 3)",
+    "explanation": "Zapremina kupe jeste trećina proizvoda površine osnove i visine, kao i kod piramide: $V = \\frac{1}{3} r^2\\pi h$. Zato je $V = \\frac{1}{3} \\cdot 3^2 \\cdot 3{,}14 \\cdot 10 = 94{,}2$ kubnih centimetara."
+  },
+  {
+    "id": "mat-kupa-q2",
+    "topic": "mat-kupa",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Prava kupa ima poluprečnik osnove $3\\text{ cm}$ i visinu $4\\text{ cm}$. Kolika je površina kupe? Uzmi $\\pi \\approx 3{,}14$ i upiši broj kvadratnih centimetara.",
+    "answer": "75.36",
+    "check": "(+ (* 9 3.14) (* 3 (sqrt (+ (pow 3 2) (pow 4 2))) 3.14))",
+    "explanation": "Izvodnica, poluprečnik $3\\text{ cm}$ i visina $4\\text{ cm}$ zaklapaju pravougli trougao, pa je izvodnica $\\sqrt{3^2 + 4^2} = 5\\text{ cm}$. Površina kupe je $P = r^2\\pi + rs\\pi = 28{,}26 + 47{,}1 = 75{,}36$ kvadratna centimetra."
+  },
+  {
+    "id": "mat-kupa-q3",
+    "topic": "mat-kupa",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Mila je nacrtala mrežu korneta za sladoled: dno je krug obima $37{,}68\\text{ cm}$, a bočna strana je kružni isečak površine $188{,}4\\text{ cm}^2$. Koliko mililitara sladoleda stane u kornet? Uzmi $\\pi \\approx 3{,}14$ i upiši broj mililitara.",
+    "answer": "301.44",
+    "check": "(/ (* (pow (/ 37.68 6.28) 2) 3.14 (sqrt (- (pow (/ 188.4 6 3.14) 2) (pow (/ 37.68 6.28) 2)))) 3)",
+    "explanation": "Poluprečnik osnove je $37{,}68 : 6{,}28 = 6\\text{ cm}$. Površina isečka, to jest bočne strane kupe, jeste $rs\\pi$, pa je $188{,}4 = 6 \\cdot s \\cdot 3{,}14$ i $s = 10\\text{ cm}$. Visina je $\\sqrt{10^2 - 6^2} = 8\\text{ cm}$, pa je zapremina $\\frac{1}{3} \\cdot 6^2 \\cdot 3{,}14 \\cdot 8 = 301{,}44\\text{ cm}^3$, to jest $301{,}44$ mililitara."
+  },
+  {
+    "id": "mat-kupa-q4",
+    "topic": "mat-kupa",
+    "level": "standard",
+    "type": "choice",
+    "prompt": "Za vašar Pera pravi kornete: od kruga poluprečnika $15\\text{ cm}$ odseče kružni isečak od $216^\\circ$, savije ga u kupu i zalepi joj dno u obliku kruga. Koliko kartona ukupno treba za jedan kornet i koliko sladoleda stane u njega? Uzmi $\\pi \\approx 3{,}14$.",
+    "choices": [
+      {
+        "id": "a",
+        "text": "kartona $423{,}9\\text{ cm}^2$, sladoleda $1017{,}36\\text{ cm}^3$"
+      },
+      {
+        "id": "b",
+        "text": "kartona $678{,}24\\text{ cm}^2$, sladoleda $1017{,}36\\text{ cm}^3$"
+      },
+      {
+        "id": "c",
+        "text": "kartona $678{,}24\\text{ cm}^2$, sladoleda $3052{,}08\\text{ cm}^3$"
+      },
+      {
+        "id": "d",
+        "text": "kartona $423{,}9\\text{ cm}^2$, sladoleda $1271{,}7\\text{ cm}^3$"
+      }
+    ],
+    "answer": "b",
+    "check": "kartona $678{,}24\\text{ cm}^2$, sladoleda $1017{,}36\\text{ cm}^3$",
+    "explanation": "Luk isečka postaje obim osnove: $\\frac{216}{360} \\cdot 2 \\cdot 15 \\cdot 3{,}14 = 56{,}52$, pa je poluprečnik osnove $56{,}52 : 6{,}28 = 9$. Poluprečnik isečka jednak je izvodnici, $s = 15$, pa je visina $\\sqrt{15^2 - 9^2} = 12$. Kartona treba $9^2 \\cdot 3{,}14 + 9 \\cdot 15 \\cdot 3{,}14 = 678{,}24\\text{ cm}^2$, a sladoleda $\\frac{1}{3} \\cdot 9^2 \\cdot 3{,}14 \\cdot 12 = 1017{,}36\\text{ cm}^3$."
+  },
+  {
+    "id": "mat-lopta-i-sfera-q1",
+    "topic": "mat-lopta-i-sfera",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Lopta ima poluprečnik $5\\text{ cm}$. Kolika je površina lopte? Uzmi $\\pi \\approx 3{,}14$ i upiši broj kvadratnih centimetara.",
+    "answer": "314",
+    "check": "(* 4 25 3.14)",
+    "explanation": "Površina lopte jednaka je četvorostrukoj površini velikog kruga: $P = 4R^2\\pi$. Zato je $P = 4 \\cdot 5^2 \\cdot 3{,}14 = 314$ kvadratnih centimetara."
+  },
+  {
+    "id": "mat-lopta-i-sfera-q2",
+    "topic": "mat-lopta-i-sfera",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Lopta ima poluprečnik $3\\text{ dm}$. Kolika je zapremina lopte? Uzmi $\\pi \\approx 3{,}14$ i upiši broj kubnih decimetara.",
+    "answer": "113.04",
+    "check": "(/ (* 4 27 3.14) 3)",
+    "explanation": "Zapremina lopte je $V = \\frac{4}{3} R^3\\pi$. Zato je $V = \\frac{4}{3} \\cdot 3^3 \\cdot 3{,}14 = 113{,}04$ kubna decimetra."
+  },
+  {
+    "id": "mat-lopta-i-sfera-q3",
+    "topic": "mat-lopta-i-sfera",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Mila je od sapuna napravila loptu čiji je prečnik $20\\text{ cm}$ i presekla je ravnim nožem tako da je presek udaljen $6\\text{ cm}$ od centra lopte. Kolika je površina preseka? Uzmi $\\pi \\approx 3{,}14$ i upiši broj kvadratnih centimetara.",
+    "answer": "200.96",
+    "check": "(* (- (pow 10 2) (pow 6 2)) 3.14)",
+    "explanation": "Poluprečnik lopte je polovina prečnika: $10\\text{ cm}$. Presek lopte ravni je krug, a njegov poluprečnik, rastojanje ravni od centra $6\\text{ cm}$ i poluprečnik lopte zaklapaju pravougli trougao, pa je $r = \\sqrt{10^2 - 6^2} = 8\\text{ cm}$. Površina preseka je $8^2 \\cdot 3{,}14 = 200{,}96$ kvadratna centimetra."
+  },
+  {
+    "id": "mat-lopta-i-sfera-q4",
+    "topic": "mat-lopta-i-sfera",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Za bojenje loptice poluprečnika $5\\text{ cm}$ Pera je potrošio $15{,}7$ grama boje. Koliko grama boje treba za loptu čiji je prečnik $20\\text{ cm}$, ako troši istu količinu boje po svakom kvadratnom centimetru? Uzmi $\\pi \\approx 3{,}14$ i upiši broj grama.",
+    "answer": "62.8",
+    "check": "(/ (* 4 100 3.14) (/ (* 4 25 3.14) 15.7))",
+    "explanation": "Površina male loptice je $4 \\cdot 5^2 \\cdot 3{,}14 = 314\\text{ cm}^2$, pa na $1\\text{ cm}^2$ ide $15{,}7 : 314 = 0{,}05$ grama boje. Prečnik velike lopte je $20\\text{ cm}$, pa joj je poluprečnik $10\\text{ cm}$ i površina $1256\\text{ cm}^2$. Treba $1256 \\cdot 0{,}05 = 62{,}8$ grama boje."
+  },
+  {
+    "id": "mat-zadaci-sa-telima-q1",
+    "topic": "mat-zadaci-sa-telima",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Soba je dugačka $5\\text{ m}$, široka $4\\text{ m}$ i visoka $3\\text{ m}$. Mila treba da ofarba sve njene zidove. Koliko kvadratnih metara treba da ofarba? Upiši broj kvadratnih metara.",
+    "answer": "54",
+    "check": "(* 2 (+ (* 5 3) (* 4 3)))",
+    "explanation": "Soba je prava prizma, a njeni zidovi su četiri bočne stranice: pravougaonici visoki $3\\text{ m}$ i široki $5\\text{ m}$, odnosno $4\\text{ m}$. Površina zidova je $2 \\cdot 5 \\cdot 3 + 2 \\cdot 4 \\cdot 3 = 54$ kvadratna metra."
+  },
+  {
+    "id": "mat-zadaci-sa-telima-q2",
+    "topic": "mat-zadaci-sa-telima",
+    "level": "basic",
+    "type": "choice",
+    "prompt": "Luka je izračunao površinu lopte čiji je poluprečnik $10\\text{ cm}$ i dobio broj $1256$. Koju jedinicu treba da napiše uz taj broj?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "centimetre"
+      },
+      {
+        "id": "b",
+        "text": "kvadratne centimetre"
+      },
+      {
+        "id": "c",
+        "text": "kubne centimetre"
+      }
+    ],
+    "answer": "b",
+    "check": "kvadratne centimetre",
+    "explanation": "Površina se meri kvadratnim jedinicama, jer se računa kao proizvod dveju dužina. Zato uz rezultat ide jedinica kvadratni centimetar, a ne centimetar ili kubni centimetar."
+  },
+  {
+    "id": "mat-zadaci-sa-telima-q3",
+    "topic": "mat-zadaci-sa-telima",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Mila pravi maketu dvorca. Delovi makete i njihove mere dati su u tabeli. Maketa stoji na podlozi. Koliko kartona treba za spoljašnju površinu makete? Uzmi $\\pi \\approx 3{,}14$ i upiši broj kvadratnih centimetara.",
+    "answer": "946.84",
+    "check": "(+ (* 4 6 10) (/ (* 24 5) 2) (* 31.4 12) (* (/ 31.4 6.28) 10 3.14) (* 4 9 3.14))",
+    "explanation": "Dno je na podlozi, a krovovi pokrivaju gornje osnove kula, pa se računaju samo bočne površine i površina lopte. Kula ima zidove $4 \\cdot 6 \\cdot 10 = 240$ i krov $\\frac{24 \\cdot 5}{2} = 60$; valjak ima $31{,}4 \\cdot 12 = 376{,}8$, a kupa, s $r = 31{,}4 : 6{,}28 = 5$, ima $5 \\cdot 10 \\cdot 3{,}14 = 157$; lopta ima $4 \\cdot 3^2 \\cdot 3{,}14 = 113{,}04$. Ukupno je $946{,}84$ kvadratna centimetra.",
+    "figure": {
+      "kind": "table",
+      "columns": [
+        "Deo makete",
+        "Telo",
+        "Mere"
+      ],
+      "rows": [
+        [
+          "kula",
+          "prava prizma",
+          "osnova kvadrat 6 cm × 6 cm, visina 10 cm"
+        ],
+        [
+          "krov kule",
+          "pravilna četverostrana piramida",
+          "apotema 5 cm"
+        ],
+        [
+          "okrugla kula",
+          "valjak",
+          "obim osnove 31,4 cm, visina 12 cm"
+        ],
+        [
+          "krov okrugle kule",
+          "kupa",
+          "izvodnica 10 cm"
+        ],
+        [
+          "lopta na vrhu",
+          "lopta",
+          "prečnik 6 cm"
+        ]
+      ],
+      "alt": "Tabela ima tri kolone: deo makete, telo i mere, i pet redova. Kula je prava prizma s osnovom kvadratom 6 cm × 6 cm i visinom 10 cm. Krov kule je pravilna četverostrana piramida s apotemom 5 cm. Okrugla kula je valjak obima osnove 31,4 cm i visine 12 cm. Njen krov je kupa s izvodnicom 10 cm. Lopta na vrhu ima prečnik 6 cm."
+    }
+  },
+  {
+    "id": "mat-zadaci-sa-telima-q4",
+    "topic": "mat-zadaci-sa-telima",
+    "level": "standard",
+    "type": "choice",
+    "prompt": "Pera pravi čokoladni zamak: pravu prizmu osnove $6\\text{ cm} \\times 6\\text{ cm}$ i visine $10\\text{ cm}$, s krovom u obliku pravilne četverostrane piramide s apotemom $5\\text{ cm}$; pored nje valjak obima osnove $31{,}4\\text{ cm}$ i visine $12\\text{ cm}$, s krovom u obliku kupe visine $12\\text{ cm}$; i loptu prečnika $6\\text{ cm}$ na vrhu. Koliko litara čokolade treba? Uzmi $\\pi \\approx 3{,}14$.",
+    "choices": [
+      {
+        "id": "a",
+        "text": "$1{,}77704$"
+      },
+      {
+        "id": "b",
+        "text": "$1777{,}04$"
+      },
+      {
+        "id": "c",
+        "text": "$177{,}704$"
+      },
+      {
+        "id": "d",
+        "text": "$17{,}7704$"
+      }
+    ],
+    "answer": "a",
+    "check": "(/ (+ 360 48 942 314 113.04) 1000)",
+    "explanation": "Prizma ima zapreminu $6 \\cdot 6 \\cdot 10 = 360$, a piramida visinu $\\sqrt{5^2 - 3^2} = 4$ i zapreminu $\\frac{1}{3} \\cdot 36 \\cdot 4 = 48$. Valjak ima $r = 31{,}4 : 6{,}28 = 5$ i zapreminu $5^2 \\cdot 3{,}14 \\cdot 12 = 942$, a kupa s istom osnovom i visinom trećinu toga, $314$; lopta ima $\\frac{4}{3} \\cdot 3^3 \\cdot 3{,}14 = 113{,}04$. Ukupno je $1777{,}04\\text{ cm}^3$, to jest $1{,}77704$ litre."
+  }
+]

@@ -1,0 +1,254 @@
+[
+  {
+    "topic": "mat-proporcionalne-velicine",
+    "requires": "mat-direktna-proporcionalnost",
+    "strength": "soft",
+    "reason": "Direktnom proporcionalnošću računa se jedinična vrednost (metar plana po centimetru, cena sličice), ali su u zadacima svi brojevi celi, pa dostače osnovni zadatak te teme, bez proporcija s razlomcima."
+  },
+  {
+    "topic": "mat-proporcionalne-velicine",
+    "requires": "mat-obrnuta-proporcionalnost",
+    "strength": "soft",
+    "reason": "Obrnuta proporcionalnost drugi je od dva slučaja proporcionalnih veličina."
+  },
+  {
+    "topic": "mat-talesova-teorema",
+    "requires": "mat-proporcionalne-velicine",
+    "strength": "soft",
+    "reason": "Paralelne prave seku transverzale na proporcionalne delove, pa se nepoznata duž nalazi kao četvrta srazmerna, ali su to četvrte srazmerne s malim celim brojevima, kao osnovni zadatak te teme."
+  },
+  {
+    "topic": "mat-talesova-teorema",
+    "requires": "mat-susedni-uporedni-unakrsni-uglovi",
+    "strength": "soft",
+    "reason": "Jednaki unakrsni uglovi paralelnih prava dokazuju Talesovu teoremu, ali u zadacima paralelnost daje tekst ili se zaključuje iz jednog susednog ugla, pa je za odgovor dovoljna srazmera duži, a traženje uglova koje transverzala zaklapa s paralelnim pravama iz standardnih zadataka te teme nije potrebno."
+  },
+  {
+    "topic": "mat-slicnost-trouglova",
+    "requires": "mat-proporcionalne-velicine",
+    "strength": "soft",
+    "reason": "Odgovarajuće stranice sličnih trouglova proporcionalne su, pa se nepoznata stranica nalazi četvrtom srazmernom, ali su to četvrte srazmerne s malim brojevima, kao osnovni zadatak te teme."
+  },
+  {
+    "topic": "mat-slicnost-trouglova",
+    "requires": "mat-podudarnost-trouglova",
+    "strength": "soft",
+    "reason": "Podudarnost je sličnost s odnosom $1$, pa pomaže razlikovanje tih pojmova, ali u zadacima nijedan stav podudarnosti nije potreban: sličnost se utvrđuje po uglovima i deli srazmerom."
+  },
+  {
+    "topic": "mat-slicnost-trouglova",
+    "requires": "mat-uglovi-trougla",
+    "strength": "soft",
+    "reason": "Sličnost trouglova utvrđuje se po uglovima (pravi ugao i ugao zraka sunca), ali se u zadacima nijedan ugao ne računa, pa zbir uglova trougla i dvokorakno traženje uglova nisu potrebni."
+  },
+  {
+    "topic": "mat-odnosi-tacke-prave-i-ravni",
+    "requires": "mat-odnosi-medju-objektima",
+    "strength": "soft",
+    "reason": "Odnosi pravih zapisuju se znacima za paralelnost i presek, a od te teme treba samo čitanje znaka $a \\parallel b$, koji je njen osnovni zadatak."
+  },
+  {
+    "topic": "mat-ortogonalna-projekcija",
+    "requires": "mat-odnosi-tacke-prave-i-ravni",
+    "strength": "soft",
+    "reason": "Normala na ravan normalna je i na svaku pravu u toj ravni, pa taj pojam pomaže u oba zadatka, ali nijedan ne traži prepoznavanje mimoilaznih pravih ni presek dveju ravni iz standardnih zadataka te teme."
+  },
+  {
+    "topic": "mat-ortogonalna-projekcija",
+    "requires": "mat-normala-na-pravu",
+    "strength": "soft",
+    "reason": "Podnožje normale jeste projekcija tačke, a normala daje pravi ugao od koga zavise trouglovi u zadacima, ali zadaci ne traže proveru normalnosti pravim uglom trougla ni računanje ugla s normalom, koje proveravaju standardni zadaci te teme."
+  },
+  {
+    "topic": "mat-crtanje-odnosa-u-prostoru",
+    "requires": "mat-ortogonalna-projekcija",
+    "strength": "soft",
+    "reason": "Ortogonalna projekcija pomaže u zadatku o uglu šibice s donjom ravni, jer se ugao prave s ravanju meri preko njene projekcije, ali se u zadatku o traci traži samo dužina projekcije, za koju dostači definicija s osnovnog nivoa, pa računanje udaljenosti tačke od ravni iz standardnih zadataka te teme nije potrebno."
+  },
+  {
+    "topic": "mat-poliedar",
+    "requires": "mat-mreze-kvadra-i-kocke",
+    "strength": "soft",
+    "reason": "Od mreža kvadra i kocke učenik zna da ta tela imaju po šest stranica, što mu pomaže pri prebrojavanju elemenata kutije, ali prepoznavanje mreže kocke na kvadratnoj mreži i brojanje kvadrata koje treba obrisati, koje traže standardni zadaci te teme, nisu potrebni."
+  },
+  {
+    "topic": "mat-linearna-jednacina-sa-jednom-nepoznatom",
+    "requires": "mat-jednacina-i-nejednacina-u-q",
+    "strength": "hard",
+    "reason": "Rešenje se traži u skupu racionalnih brojeva."
+  },
+  {
+    "topic": "mat-zadaci-linearnom-jednacinom-ili-nejednacinom",
+    "requires": "mat-sistem-dve-linearne-jednacine",
+    "strength": "soft",
+    "reason": "Zapisivanje uslova problema sistemom dve jednačine pomaže da se obe nepoznate imenuju, ali se oba standardna zadatka rešavaju i jednom jednačinom s jednom nepoznatom, pa standardni zadaci te teme o nivoima i pravama nisu potrebni."
+  },
+  {
+    "topic": "mat-prizma",
+    "requires": "mat-poliedar",
+    "strength": "soft",
+    "reason": "Pojam poliedra pomaže zadatku o broju stranica modela, jer se on može rešiti Ojlerovom formulom, što je osnovni zadatak te teme, ali prebrojavanje elemenata kutije i kućice iz njenih standardnih zadataka nije potrebno, a zadatak o prostornoj dijagonali ništa ne traži iz te teme."
+  },
+  {
+    "topic": "mat-prizma",
+    "requires": "mat-pitagorina-teorema",
+    "strength": "soft",
+    "reason": "Prostorna dijagonala prave prizme, dijagonala osnove i bočna ivica zaklapaju pravougli trougao, pa se dužina prostorne dijagonale nalazi Pitagorinom teoremom, ali je pravi ugao dat normalnošću bočne ivice na osnovu i dostači neposredna primena teoreme, bez dokazivanja pravog ugla iz uglova ni procene iracionalnog korena iz standardnih zadataka te teme."
+  },
+  {
+    "topic": "mat-mreza-i-povrsina-prave-prizme",
+    "requires": "mat-prizma",
+    "strength": "soft",
+    "reason": "Mreža i površina prave prizme računaju se po osnovi i bočnoj ivici, ali zadaci koriste samo osnovne pojmove prizme, a standardni zadaci te teme (broj stranica modela, prostorna dijagonala prave prizme) nijedan ne traži."
+  },
+  {
+    "topic": "mat-mreza-i-povrsina-prave-prizme",
+    "requires": "mat-povrsina-mnogougla",
+    "strength": "soft",
+    "reason": "Osnova prizme može biti mnogougao, pa se njegova površina rastavlja na pravougaonik i trougao, ali su u zadacima te rastave date opisom ili slikom s ucrtanom visinom, bez traženja ivica i uglova koje proveravaju standardni zadaci te teme."
+  },
+  {
+    "topic": "mat-zapremina-prave-prizme",
+    "requires": "mat-prizma",
+    "strength": "soft",
+    "reason": "Osnovni pojmovi prizme (osnova, visina i vrsta prizme) pomažu oba zadatka, jer se zapremina računa kao proizvod površine osnove i visine, ali standardni zadaci te teme (broj stranica modela, prostorna dijagonala prave prizme) nisu potrebni."
+  },
+  {
+    "topic": "mat-zapremina-prave-prizme",
+    "requires": "mat-povrsina-mnogougla",
+    "strength": "soft",
+    "reason": "Zapremina je proizvod površine osnove i visine, ali su osnove u zadacima rečima rastavljene na pravougaonike, pa se njihova površina računa na osnovnom nivou te teme, bez traženja ivica i uglova iz njenih standardnih zadataka."
+  },
+  {
+    "topic": "mat-zapremina-prave-prizme",
+    "requires": "mat-jedinice-zapremine-tela",
+    "strength": "soft",
+    "reason": "Zapremina se iskazuje kubnim jedinicama, a kubni decimetar jednak je litru, ali zadaci koriste samo tu istovetnost, kao osnovni zadatak te teme, bez pretvaranja u decilitre i flaše iz njenih standardnih zadataka."
+  },
+  {
+    "topic": "mat-piramida",
+    "requires": "mat-poliedar",
+    "strength": "soft",
+    "reason": "Piramida je poliedar, pa se iz broja njenih temena prepoznaje osnova i određuje broj bočnih ivica, ali se u zadatku s kuglicama ivice broje po definiciji piramide, pa prebrojavanje temena, ivica i stranica kutije i kućice od dva tela, koje traže standardni zadaci te teme, za taj zadatak nije potrebno."
+  },
+  {
+    "topic": "mat-piramida",
+    "requires": "mat-pitagorina-teorema",
+    "strength": "soft",
+    "reason": "U pravilnoj piramidi visina zaklapa prav ugao s rastojanjem od centra osnove do temena ili do sredine stranice, pa se bočna ivica i apotema nalaze Pitagorinom teoremom, ali je pravi ugao dat visinom piramide i dostači neposredna primena teoreme, bez dokazivanja pravog ugla iz uglova ni procene iracionalnog korena iz standardnih zadataka te teme."
+  },
+  {
+    "topic": "mat-mreza-i-povrsina-piramide",
+    "requires": "mat-piramida",
+    "strength": "soft",
+    "reason": "Mreža i površina piramide računaju se po elementima piramide (osnovica i visina bočne strane, stranica osnove), ali zadaci ne traže bočnu ivicu iz poluprečnika i visine ni visinu krova kule iz standardnih zadataka te teme."
+  },
+  {
+    "topic": "mat-mreza-i-povrsina-piramide",
+    "requires": "mat-povrsina-paralelograma-trougla-i-trapeza",
+    "strength": "soft",
+    "reason": "Bočne strane piramide jesu trouglovi, pa se njihova površina računa osnovnom formulom za trougao, ali zadaci ne traže složene likove od pravougaonika i trapeza iz standardnih zadataka te teme."
+  },
+  {
+    "topic": "mat-zapremina-piramide",
+    "requires": "mat-piramida",
+    "strength": "hard",
+    "reason": "Zapremina piramide računa se po njenim elementima."
+  },
+  {
+    "topic": "mat-zapremina-piramide",
+    "requires": "mat-zapremina-prave-prizme",
+    "strength": "hard",
+    "reason": "Zapremina piramide jeste trećina zapremine prizme s istom osnovom i visinom."
+  },
+  {
+    "topic": "mat-linearna-funkcija",
+    "requires": "mat-grafik-funkcije-y-kx",
+    "strength": "hard",
+    "reason": "Funkcija $y = kx + n$ nastaje od funkcije $y = kx$ pomerenjem za $n$."
+  },
+  {
+    "topic": "mat-linearna-funkcija",
+    "requires": "mat-linearna-jednacina-sa-jednom-nepoznatom",
+    "strength": "soft",
+    "reason": "Nula funkcije $y = kx + n$ rešenje je jednačine $kx + n = 0$, ali se u zadacima do nule dolazi čitanjem promene s grafa i običnim računom, bez jednačine s razlomcima iz standardnih zadataka te teme."
+  },
+  {
+    "topic": "mat-grafik-linearne-funkcije",
+    "requires": "mat-linearna-funkcija",
+    "strength": "soft",
+    "reason": "Nula i rast linearne funkcije $y = kx + n$ čitaju se iz koeficijenata, ali se četvrti zadatak svodi na nulu date funkcije, što je osnovni zadatak te teme."
+  },
+  {
+    "topic": "mat-linearna-jednacina-sa-dve-nepoznate",
+    "requires": "mat-grafik-linearne-funkcije",
+    "strength": "soft",
+    "reason": "Rešenja jednačine s dve nepoznate jesu tačke prave, pa grafik pomaže da se tačke protumače, ali se prvi standardni zadatak rešava iz smisla označenih tačaka običnim računom, bez crtanja prave."
+  },
+  {
+    "topic": "mat-sistem-dve-linearne-jednacine",
+    "requires": "mat-linearna-jednacina-sa-dve-nepoznate",
+    "strength": "soft",
+    "reason": "Sistem čine dve jednačine s dve nepoznate, pa njihovo rešavanje daje presek pravih, ali se traženi broj u oba zadatka dobija računom, pa za odgovor nije potrebno čitati pravu s crteža niti određivati za koje vrednosti jedne nepoznate druga ima zadati predznak, kako traže standardni zadaci te teme."
+  },
+  {
+    "topic": "mat-valjak",
+    "requires": "mat-obim-kruga-i-duzina-luka",
+    "strength": "soft",
+    "reason": "Obim osnove valjka jednak je obimu kruga, pa se iz njega nalazi poluprečnik, ali zadaci koriste samo osnovnu formulu obima kruga, bez računanja luka preko upisnog ugla iz standardnih zadataka te teme."
+  },
+  {
+    "topic": "mat-valjak",
+    "requires": "mat-zapremina-prave-prizme",
+    "strength": "soft",
+    "reason": "Zapremina valjka računa se kao proizvod površine osnove i visine, isto kao i zapremina prizme."
+  },
+  {
+    "topic": "mat-kupa",
+    "requires": "mat-zapremina-piramide",
+    "strength": "soft",
+    "reason": "Zapremina kupe jeste trećina proizvoda površine osnove i visine, kao i kod piramide, ali zadaci koriste samo tu osnovnu formulu s kružnom osnovom, bez složene osnove i traženja visine piramide iz apoteme ili bočne ivice, kao u standardnim zadacima te teme."
+  },
+  {
+    "topic": "mat-kupa",
+    "requires": "mat-povrsina-kruga-isecka-i-prstena",
+    "strength": "soft",
+    "reason": "Bočna površina kupe jeste kružni isečak, pa se računa površinom isečka i površinom kruga, ali su to osnovni zadaci te teme, bez upisnog ugla, odsečka i prstena iz njenih standardnih zadataka."
+  },
+  {
+    "topic": "mat-lopta-i-sfera",
+    "requires": "mat-krug-i-kruznica",
+    "strength": "soft",
+    "reason": "Presek lopte ravni jeste krug, pa se iz prečnika nalazi poluprečnik, ali zadaci koriste samo to osnovno znanje iz 3. razreda, bez crtanja kružnice šestarom iz standardnih zadataka te teme."
+  },
+  {
+    "topic": "mat-zadaci-sa-telima",
+    "requires": "mat-mreza-i-povrsina-prave-prizme",
+    "strength": "soft",
+    "reason": "U trećem zadatku prava prizma ulazi samo s plohom (obim osnove puta visina), a u četvrtom samo zapreminom po osnovnoj formuli, pa njeni standardni zadaci (petougao sa slike, stepenik sa skrivenim stranama) nisu potrebni."
+  },
+  {
+    "topic": "mat-zadaci-sa-telima",
+    "requires": "mat-mreza-i-povrsina-piramide",
+    "strength": "soft",
+    "reason": "U trećem zadatku piramida ulazi samo s bočnom površinom uz datu apotemu, što je osnovni zadatak te teme, a u četvrtom samo zapreminom, uz visinu koja se nalazi iz apoteme, ali se zapremina piramide u ovoj temi ne računa, pa njeni standardni zadaci (apotema iz bočne ivice, mreža izrezana iz lista) nisu potrebni."
+  },
+  {
+    "topic": "mat-zadaci-sa-telima",
+    "requires": "mat-valjak",
+    "strength": "soft",
+    "reason": "Valjak u sastavljenom telu ulazi s plohom i zapreminom po osnovnim formulama te teme, a da je deo valjak kaže tabela u jednom i tekst u drugom zadatku, pa njeni standardni zadaci (prepoznavanje valjka među predmetima, dve cevi jedna na drugoj) nisu potrebni."
+  },
+  {
+    "topic": "mat-zadaci-sa-telima",
+    "requires": "mat-kupa",
+    "strength": "soft",
+    "reason": "Kupa u sastavljenom telu ulazi s plohom uz datu izvodnicu i zapreminom uz datu visinu, što su osnovni zadaci te teme, a njeni standardni zadaci (mreža korneta, isečak od $216^\\circ$) nisu potrebni."
+  },
+  {
+    "topic": "mat-zadaci-sa-telima",
+    "requires": "mat-lopta-i-sfera",
+    "strength": "soft",
+    "reason": "Lopta u sastavljenom telu ulazi s površinom i zapreminom po osnovnim formulama te teme, a njeni standardni zadaci (površina preseka, boja srazmerna površini) nisu potrebni."
+  }
+]

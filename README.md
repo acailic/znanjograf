@@ -4,7 +4,7 @@ Dijagnostički graf znanja iz matematike za osnovnu školu u Srbiji (1–8. razr
 
 Sajt: <https://acailic.github.io/znanjograf/>, na latinici i na ćirilici. Isti tekst na ćirilici: [README na ćirilici](README.cir.md).
 
-> **Status: rana verzija, sadržaj se upisuje.** Alat, motor dijagnostike i sajt su napravljeni i provereni testovima. Sadržaj se upisuje razred po razred; tabela ispod pokazuje šta je upisano, a svaka stranica sajta nosi istu napomenu dok god neki razred nema teme s zadacima. Sadržaj pišu AI modeli i dok ga nastavnik ne pregleda, treba ga čitati kao nacrt.
+> **Status: rana verzija.** Alat, motor dijagnostike i sajt su napravljeni i provereni testovima. Teme s zadacima upisane su za 1–8. razred (tabela ispod). Sadržaj pišu AI modeli i dok ga nastavnik ne pregleda, treba ga čitati kao nacrt.
 
 ## Kako radi
 
@@ -36,8 +36,8 @@ Ovu tabelu ispisuje alat (`python3 -m zg report --write`); brojevi u njoj su ono
 | 5. razred | 31 | 33 | 46 | 132 |
 | 6. razred | 17 | 35 | 67 | 140 |
 | 7. razred | 19 | 30 | 48 | 120 |
-| 8. razred | 11 | 0 | 0 | 0 |
-| Ukupno | 174 | 210 | 364 | 840 |
+| 8. razred | 11 | 23 | 42 | 92 |
+| Ukupno | 174 | 233 | 406 | 932 |
 <!-- /zg:stats -->
 
 „Ishodi programa“ su ishodi nastavnog programa upisani u repozitorijum. Tema sme da stoji samo s bar dva osnovna i dva standardna zadatka, a odgovor svakog zadatka alat posebno izračuna i poredi s upisanim; ako se ne poklapa, provera pada.

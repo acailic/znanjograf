@@ -1,0 +1,477 @@
+[
+  {
+    "id": "mat-proporcionalne-velicine",
+    "grade": 8,
+    "area": "numbers",
+    "unit": "Sličnost",
+    "kind": "concept",
+    "name": "Proporcionalne veličine",
+    "summary": "Dve veličine proporcionalne su ako se njihov količnik (direktna) ili proizvod (obrnuta proporcionalnost) ne menja; razmera duži i razmera površina jesu takve veličine.",
+    "mastery": [
+      "prepozna da li su dve veličine direktno ili obrnuto proporcionalne",
+      "za proporcionalne duži nađe četvrtu duž"
+    ],
+    "curriculum": [
+      {
+        "edition": "g8-2026",
+        "outcome": "g8-2026-002",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-talesova-teorema",
+    "grade": 8,
+    "area": "geometry",
+    "unit": "Sličnost",
+    "kind": "reasoning",
+    "name": "Talesova teorema",
+    "summary": "Paralelne prave koje seku dve transverzale seku ih na proporcionalne delove; iz tri poznate duži nalazi se četvrta, u geometriji i u situacijama iz života (posredno merenje visine pomoću senke).",
+    "mastery": [
+      "u crtežu s paralelnim pravama nađe nepoznatu duž",
+      "reši zadatak iz života Talesovom teoremom"
+    ],
+    "curriculum": [
+      {
+        "edition": "g8-2026",
+        "outcome": "g8-2026-001",
+        "match": "exact"
+      }
+    ]
+  },
+  {
+    "id": "mat-slicnost-trouglova",
+    "grade": 8,
+    "area": "geometry",
+    "unit": "Sličnost",
+    "kind": "reasoning",
+    "name": "Sličnost trouglova",
+    "summary": "Slični trouglovi imaju jednake uglove i proporcionalne odgovarajuće stranice (kk, su, uu). Odnos sličnosti množi stranice, a njegov kvadrat površine.",
+    "mastery": [
+      "utvrdi da li su dva trougla slična i nađe odnos sličnosti",
+      "u sličnim trouglovima nađe nepoznatu stranicu i odnos površina"
+    ],
+    "curriculum": [
+      {
+        "edition": "g8-2026",
+        "outcome": "g8-2026-002",
+        "match": "exact"
+      }
+    ]
+  },
+  {
+    "id": "mat-odnosi-tacke-prave-i-ravni",
+    "grade": 8,
+    "area": "geometry",
+    "unit": "Tačka, prava i ravan",
+    "kind": "concept",
+    "name": "Tačka, prava i ravan u prostoru",
+    "summary": "Prava leži u ravni ako ima dve zajedničke tačke s njom, seče je u jednoj ili joj je paralelna. Dve prave u prostoru se seku, paralelne su ili mimoilazne. Prava je normalna na ravan ako je normalna na svaku pravu u toj ravni.",
+    "mastery": [
+      "odredi međusobni položaj tačaka, pravih i ravni i zapiše ga znakovima",
+      "prepozna mimoilazne prave i normalu na ravan"
+    ],
+    "curriculum": [
+      {
+        "edition": "g8-2026",
+        "outcome": "g8-2026-003",
+        "match": "exact"
+      },
+      {
+        "edition": "g8-2026",
+        "outcome": "g8-2026-005",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-ortogonalna-projekcija",
+    "grade": 8,
+    "area": "geometry",
+    "unit": "Tačka, prava i ravan",
+    "kind": "procedure",
+    "name": "Ortogonalna projekcija i ugao prave s ravanju",
+    "summary": "Ortogonalna projekcija tačke je podnožje normale iz te tačke na ravan; projekcija duži i prave sastoji se od projekcija njihovih tačaka. Ugao prave s ravanju je ugao između prave i njene projekcije.",
+    "mastery": [
+      "nacrta ortogonalnu projekciju tačke, duži i prave na datu ravan",
+      "odredi udaljenost tačke od ravni i ugao koji prava zaklapa s ravanju"
+    ],
+    "curriculum": [
+      {
+        "edition": "g8-2026",
+        "outcome": "g8-2026-003",
+        "match": "partial"
+      },
+      {
+        "edition": "g8-2026",
+        "outcome": "g8-2026-004",
+        "match": "partial"
+      },
+      {
+        "edition": "g8-2026",
+        "outcome": "g8-2026-005",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-crtanje-odnosa-u-prostoru",
+    "grade": 8,
+    "area": "geometry",
+    "unit": "Tačka, prava i ravan",
+    "kind": "procedure",
+    "name": "Crtež odnosa u ravni i u prostoru",
+    "summary": "Odnosi u prostoru prikazuju se crtežom u perspektivi, s kockom kao okvirom; ravan se crta kao paralelogram, a nevidljive ivice isprekidano. Na crtežu se u prostoru pronalazi pravougli trougao.",
+    "mastery": [
+      "crtežom prikaže dati odnos prave i ravni ili dveju pravih",
+      "upotrebi crtež da u prostoru nađe duž ili ugao"
+    ],
+    "curriculum": [
+      {
+        "edition": "g8-2026",
+        "outcome": "g8-2026-004",
+        "match": "exact"
+      }
+    ]
+  },
+  {
+    "id": "mat-poliedar",
+    "grade": 8,
+    "area": "geometry",
+    "unit": "Tačka, prava i ravan",
+    "kind": "concept",
+    "name": "Poliedar",
+    "summary": "Poliedar je telo oivičeno ravnim stranicama, mnogouglima; ima temena, ivice i stranice. Prizma i piramida su poliedri; važi Ojlerova formula $v + f - e = 2$.",
+    "mastery": [
+      "imenuje elemente poliedra i prepozna poliedar",
+      "proveri Ojlerovu formulu za dati poliedar"
+    ],
+    "curriculum": [
+      {
+        "edition": "g8-2026",
+        "outcome": "g8-2026-003",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-linearna-jednacina-sa-jednom-nepoznatom",
+    "grade": 8,
+    "area": "numbers",
+    "unit": "Linearne jednačine i nejednačine s jednom nepoznatom",
+    "kind": "procedure",
+    "name": "Linearna jednačina i nejednačina s jednom nepoznatom",
+    "summary": "Linearna jednačina $ax + b = 0$ rešava se prenošenjem članova i deljenjem koeficijentom; nejednačina isto, samo se pri deljenju negativnim brojem menja smer nejednakosti. Rešenje se proverava zamenom.",
+    "mastery": [
+      "reši linearnu jednačinu s razlomcima i zagradama",
+      "reši linearnu nejednačinu i zapiše skup rešenja"
+    ],
+    "curriculum": [
+      {
+        "edition": "g8-2026",
+        "outcome": "g8-2026-006",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-prizma",
+    "grade": 8,
+    "area": "geometry",
+    "unit": "Prizma",
+    "kind": "concept",
+    "name": "Prizma: pojam, vrste i elementi",
+    "summary": "Prizma je poliedar s dve jednake i paralelne osnove i paralelogramima za bočne strane; ima visinu, bočne ivice i dijagonale. Prava je ako su joj bočne ivice normalne na osnovu.",
+    "mastery": [
+      "imenuje elemente prizme i odredi njenu vrstu",
+      "u prizmi prepozna pravougle trouglove koje zaklapaju ivice i dijagonale"
+    ],
+    "curriculum": [
+      {
+        "edition": "g8-2026",
+        "outcome": "g8-2026-008",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-mreza-i-povrsina-prave-prizme",
+    "grade": 8,
+    "area": "geometry",
+    "unit": "Prizma",
+    "kind": "procedure",
+    "name": "Mreža i površina prave prizme",
+    "summary": "Mreža prave prizme sastoji se od osnova i pravougaonika za bočne strane. Površina je zbir površina osnova i ploha: $P = 2P_{osn} + P_{pl}$.",
+    "mastery": [
+      "nacrta mrežu prave prizme i izračuna njenu površinu",
+      "iz površine prizme i osnove nađe površinu ploha"
+    ],
+    "curriculum": [
+      {
+        "edition": "g8-2026",
+        "outcome": "g8-2026-008",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-zapremina-prave-prizme",
+    "grade": 8,
+    "area": "geometry",
+    "unit": "Prizma",
+    "kind": "procedure",
+    "name": "Zapremina prave prizme",
+    "summary": "Zapremina prizme je proizvod površine osnove i visine ($V = P_{osn} \\cdot h$), jer se u nju uklapa onoliko slojeva osnove kolika je visina.",
+    "mastery": [
+      "izračuna zapreminu prave prizme",
+      "iz zapremine i dveju mera nađe treću"
+    ],
+    "curriculum": [
+      {
+        "edition": "g8-2026",
+        "outcome": "g8-2026-008",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-piramida",
+    "grade": 8,
+    "area": "geometry",
+    "unit": "Piramida",
+    "kind": "concept",
+    "name": "Piramida: pojam, vrste i elementi",
+    "summary": "Piramida ima jednu osnovu i trouglove za bočne strane koji se seku u temenu. Pravilna je ako joj je osnova pravilan mnogougao, a visina iz temena pada u centar osnove.",
+    "mastery": [
+      "imenuje elemente piramide i odredi njenu vrstu",
+      "u pravilnoj piramidi nađe apotemu, visinu ili ivicu Pitagorinom teoremom"
+    ],
+    "curriculum": [
+      {
+        "edition": "g8-2026",
+        "outcome": "g8-2026-008",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-mreza-i-povrsina-piramide",
+    "grade": 8,
+    "area": "geometry",
+    "unit": "Piramida",
+    "kind": "procedure",
+    "name": "Mreža i površina piramide",
+    "summary": "Mreža piramide sastoji se od osnove i trouglova; kod pravilne piramide bočni trouglovi su jednaki jednakokraki, pa je površina $P = P_{osn} + \\frac{o \\cdot a}{2}$, gde je $a$ apotema.",
+    "mastery": [
+      "nacrta mrežu piramide i izračuna njenu površinu",
+      "izračuna bočnu površinu pravilne piramide iz obima osnove i apoteme"
+    ],
+    "curriculum": [
+      {
+        "edition": "g8-2026",
+        "outcome": "g8-2026-008",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-zapremina-piramide",
+    "grade": 8,
+    "area": "geometry",
+    "unit": "Piramida",
+    "kind": "procedure",
+    "name": "Zapremina piramide",
+    "summary": "Zapremina piramide je trećina zapremine prizme s istom osnovom i visinom: $V = \\frac{1}{3} \\cdot P_{osn} \\cdot h$.",
+    "mastery": [
+      "izračuna zapreminu piramide",
+      "uporedi zapremine piramide i prizme s istom osnovom i visinom"
+    ],
+    "curriculum": [
+      {
+        "edition": "g8-2026",
+        "outcome": "g8-2026-008",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-linearna-funkcija",
+    "grade": 8,
+    "area": "numbers",
+    "unit": "Linearna funkcija",
+    "kind": "concept",
+    "name": "Linearna funkcija y = kx + n",
+    "summary": "Linearna funkcija $y = kx + n$ svakom $x$ dodeljuje $kx + n$; koeficijent $k$ određuje nagib i monotonost, a $n$ presek s osom $y$. Nula funkcije rešenje je jednačine $kx + n = 0$.",
+    "mastery": [
+      "za datu funkciju nađe nulu i odredi znak na oba intervala",
+      "iz grafičkih podataka odredi $k$ i $n$ i zapiše funkciju"
+    ],
+    "curriculum": [
+      {
+        "edition": "g8-2026",
+        "outcome": "g8-2026-011",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-grafik-linearne-funkcije",
+    "grade": 8,
+    "area": "numbers",
+    "unit": "Linearna funkcija",
+    "kind": "procedure",
+    "name": "Crtanje i čitanje grafika linearne funkcije",
+    "summary": "Grafik linearne funkcije je prava; crta se kroz dve tačke, npr. presek s osom $y$ i nulu. Sa grafika se čitaju vrednosti, nula i znak; paralelne prave imaju isti $k$.",
+    "mastery": [
+      "nacrta grafik linearne funkcije zadate koeficijentima ili implicitno",
+      "sa grafika očita $k$, $n$, nulu i znak funkcije"
+    ],
+    "curriculum": [
+      {
+        "edition": "g8-2026",
+        "outcome": "g8-2026-011",
+        "match": "exact"
+      }
+    ]
+  },
+  {
+    "id": "mat-linearna-jednacina-sa-dve-nepoznate",
+    "grade": 8,
+    "area": "numbers",
+    "unit": "Sistemi linearnih jednačina s dve nepoznate",
+    "kind": "concept",
+    "name": "Linearna jednačina s dve nepoznate",
+    "summary": "Jednačina $ax + by = c$ ima beskonačno rešenja, uređenih parova $(x, y)$; sva ona su tačke jedne prave u koordinatnom sistemu.",
+    "mastery": [
+      "proveri da li je dati par rešenje jednačine s dve nepoznate",
+      "nacrta pravu koja predstavlja sva rešenja jednačine"
+    ],
+    "curriculum": [
+      {
+        "edition": "g8-2026",
+        "outcome": "g8-2026-006",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-sistem-dve-linearne-jednacine",
+    "grade": 8,
+    "area": "numbers",
+    "unit": "Sistemi linearnih jednačina s dve nepoznate",
+    "kind": "procedure",
+    "name": "Sistem dve linearne jednačine s dve nepoznate",
+    "summary": "Sistem se rešava zamenom (jedna nepoznata se izrazi i zameni) ili metodom suprotnih koeficijenata (jednačine se saberu). Rešenje je presečna tačka dve prave; paralelne prave znače da rešenja nema.",
+    "mastery": [
+      "reši sistem zamenom",
+      "reši sistem metodom suprotnih koeficijenata i objasni rešenje grafikom"
+    ],
+    "curriculum": [
+      {
+        "edition": "g8-2026",
+        "outcome": "g8-2026-006",
+        "match": "exact"
+      }
+    ]
+  },
+  {
+    "id": "mat-zadaci-linearnom-jednacinom-ili-nejednacinom",
+    "grade": 8,
+    "area": "numbers",
+    "unit": "Sistemi linearnih jednačina s dve nepoznate",
+    "kind": "problem",
+    "name": "Problemi linearnom jednačinom, nejednačinom ili sistemom",
+    "summary": "Problem iz života modeluje se jednačinom, nejednačinom ili sistemom dve jednačine: nepoznate se označe, uslovi se zapišu, rešenje se nađe i protumači.",
+    "mastery": [
+      "za problem iz života sastavi odgovarajući model i reši ga",
+      "protumači rešenje u kontekstu problema"
+    ],
+    "curriculum": [
+      {
+        "edition": "g8-2026",
+        "outcome": "g8-2026-007",
+        "match": "exact"
+      }
+    ]
+  },
+  {
+    "id": "mat-valjak",
+    "grade": 8,
+    "area": "geometry",
+    "unit": "Valjak, kupa i lopta",
+    "kind": "procedure",
+    "name": "Valjak",
+    "summary": "Pravi valjak nastaje rotacijom pravougaonika oko stranice; njegova mreža je pravougaonik i dva kruga. Površina je $P = 2r^2\\pi + 2r\\pi h$, a zapremina $V = r^2\\pi h$.",
+    "mastery": [
+      "izračuna površinu i zapreminu valjka iz poluprečnika i visine",
+      "reši zadatak u kome se valjak pojavljuje kao posuda ili cev"
+    ],
+    "curriculum": [
+      {
+        "edition": "g8-2026",
+        "outcome": "g8-2026-009",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-kupa",
+    "grade": 8,
+    "area": "geometry",
+    "unit": "Valjak, kupa i lopta",
+    "kind": "procedure",
+    "name": "Kupa",
+    "summary": "Prava kupa nastaje rotacijom pravouglog trougla oko katete; izvodnica $s$, poluprečnik $r$ i visina $h$ zadovoljavaju $r^2 + h^2 = s^2$. Površina je $P = r^2\\pi + rs\\pi$, a zapremina $V = \\frac{1}{3} r^2\\pi h$.",
+    "mastery": [
+      "izračuna površinu i zapreminu prave kupe",
+      "Pitagorinom teoremom nađe izvodnicu, visinu ili poluprečnik kupe"
+    ],
+    "curriculum": [
+      {
+        "edition": "g8-2026",
+        "outcome": "g8-2026-009",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-lopta-i-sfera",
+    "grade": 8,
+    "area": "geometry",
+    "unit": "Valjak, kupa i lopta",
+    "kind": "procedure",
+    "name": "Lopta i sfera",
+    "summary": "Lopta je skup tačaka čije je rastojanje od centra najviše poluprečnik, a sfera je njena površina. Svaki presek lopte ravni je krug, a najveći je veliki krug. Površina lopte je $P = 4R^2\\pi$, a zapremina $V = \\frac{4}{3} R^3\\pi$.",
+    "mastery": [
+      "izračuna površinu i zapreminu lopte",
+      "za presek lopte ravni nađe poluprečnik preseka"
+    ],
+    "curriculum": [
+      {
+        "edition": "g8-2026",
+        "outcome": "g8-2026-009",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-zadaci-sa-telima",
+    "grade": 8,
+    "area": "geometry",
+    "unit": "Valjak, kupa i lopta",
+    "kind": "problem",
+    "name": "Obrasci za površinu i zapreminu tela u situacijama iz života",
+    "summary": "U situacijama iz života (zidovi sobe, rezervoar, kutija, čadar) telo se prepozna, mere se odčitaju ili izračunaju, pa se primeni odgovarajući obrazac; rezultat se upiše s jedinicom.",
+    "mastery": [
+      "u situaciji iz života prepozna telo i izračuna traženu površinu ili zapreminu",
+      "protumači rezultat s jedinicom i proceni da li je razuman"
+    ],
+    "curriculum": [
+      {
+        "edition": "g8-2026",
+        "outcome": "g8-2026-010",
+        "match": "exact"
+      }
+    ]
+  }
+]

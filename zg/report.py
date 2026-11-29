@@ -12,7 +12,7 @@ from .corpus import Corpus
 
 START = "<!-- zg:stats -->"
 END = "<!-- /zg:stats -->"
-HEADER = "| Razred | Ishodi programa | Teme | Grane | Zadaci |"
+HEADER = "| Razred | Ishodi programa | Teme | Grane | Čvrste | Meke | Zadaci |"
 BLOCK_RE = re.compile(r"<!-- zg:([a-z][a-z-]*) -->(\r?\n)(.*?)(\r?\n)<!-- /zg:\1 -->", re.S)
 OPEN_RE = re.compile(r"<!-- zg:([a-z][a-z-]*) -->")
 
@@ -26,9 +26,12 @@ def stats(corpus: Corpus) -> dict:
     """Totals and, per grade, topics, edges, questions and outcomes of the curriculum editions."""
     by_grade = {}
     for grade in sorted(corpus.grades):
+        edges = _edges(corpus, grade)
         by_grade[str(grade)] = {
             "topics": len(_topics(corpus, grade)),
-            "edges": len(_edges(corpus, grade)),
+            "edges": len(edges),
+            "hard": sum(1 for edge in edges if edge.get("strength") == "hard"),
+            "soft": sum(1 for edge in edges if edge.get("strength") == "soft"),
             "questions": len(questions_of_grade(corpus, grade)),
             "outcomes": sum(len(edition.outcomes) for edition in corpus.editions.values() if edition.grade == grade),
         }
@@ -83,10 +86,12 @@ def status(corpus: Corpus, path: Path | str | None = None) -> dict:
 def readme_block(corpus: Corpus) -> str:
     """The Markdown table that goes between the two markers of the README."""
     counts = stats(corpus)
-    lines = [HEADER, "|---|---|---|---|---|"]
+    lines = [HEADER, "|---|---|---|---|---|---|---|"]
     for grade, row in counts["by_grade"].items():
-        lines.append(f"| {grade}. razred | {row['outcomes']} | {row['topics']} | {row['edges']} | {row['questions']} |")
-    lines.append(f"| Ukupno | {counts['outcomes']} | {counts['topics']} | {counts['edges']} | {counts['questions']} |")
+        lines.append(f"| {grade}. razred | {row['outcomes']} | {row['topics']} | {row['edges']} | {row['hard']} | {row['soft']} | {row['questions']} |")
+    lines.append(
+        f"| Ukupno | {counts['outcomes']} | {counts['topics']} | {counts['edges']} | {counts['hard']} | {counts['soft']} | {counts['questions']} |"
+    )
     return "\n".join(lines)
 
 

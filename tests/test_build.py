@@ -238,18 +238,6 @@ class DraftNoticeTest(unittest.TestCase):
         for page in self.pages():
             self.assertNotIn("zg-draft", page)
 
-    def test_grade_lists_are_written_as_a_reader_would(self):
-        every = [1, 2, 3, 4, 5, 6, 7, 8]
-        text = build._grades_text
-        self.assertEqual(text([1], every), "za 1. razred")
-        self.assertEqual(text([1, 5], every), "za 1. i 5. razred")
-        self.assertEqual(text([2, 3, 4, 5, 6, 7, 8], every), "za 2–8. razred")
-        self.assertEqual(text([1, 2, 4], every), "za 1., 2. i 4. razred")
-        self.assertEqual(text(every, every), "za sve razrede")
-        self.assertEqual(text([], every), "ni za jedan razred")
-        self.assertEqual(text([1, 2], every), "za 1. i 2. razred")
-        self.assertEqual(text([1, 2, 3, 5, 6, 7], every), "za 1–3. i 5–7. razred")
-
     def test_a_mark_that_is_not_on_a_line_of_its_own_is_replaced_too(self):
         (self.site / "o-projektu").mkdir()
         (self.site / "o-projektu" / "index.html").write_text(DRAFT_PAGE.replace("\n<!--zg:draft-->\n", "<!--zg:draft-->"), encoding="utf-8")

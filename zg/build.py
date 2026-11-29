@@ -16,7 +16,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from zg import corpus as corpus_module
-from zg import jsonio, paths
+from zg import jsonio, paths, wording
 from zg.mathcheck import parse_answer, rational
 from zg.translit import rules as translit
 
@@ -125,42 +125,15 @@ def draft_notice(corpus: corpus_module.Corpus) -> str | None:
         return None
     with_program = sorted({edition.grade for edition in corpus.editions.values()})
     if with_program:
-        program = f"Nastavni program je upisan {_grades_text(with_program, every)}"
+        program = f"Nastavni program je upisan {wording.grades_text(with_program, every)}"
     else:
         program = "Nastavni program nije još upisan ni za jedan razred"
     if asked:
         waiting = [grade for grade in every if grade not in asked]
-        content = f"teme i zadaci su upisani {_grades_text(asked, every)}, a {_grades_text(waiting, every)} su u pripremi"
+        content = f"teme i zadaci su upisani {wording.grades_text(asked, every)}, a {wording.grades_text(waiting, every)} su u pripremi"
     else:
         content = "teme i zadaci još nisu upisani ni za jedan razred, pa dijagnostika trenutno nema od čega da pita"
     return f"Sadržaj se još upisuje: ovo je rana javna verzija. {program}; {content}."
-
-
-def _grades_text(grades: list[int], every: list[int]) -> str:
-    """„za 1. razred“, „za 1. i 5. razred“, „za 2–4. razred“, „za sve razrede“ ili „ni za jedan razred“."""
-    if not grades:
-        return "ni za jedan razred"
-    if grades == every:
-        return "za sve razrede"
-    parts: list[str] = []
-    run: list[int] = []
-    for grade in grades:
-        if run and grade == run[-1] + 1:
-            run.append(grade)
-            continue
-        parts += _run_parts(run)
-        run = [grade]
-    parts += _run_parts(run)
-    if len(parts) == 1:
-        return f"za {parts[0]} razred"
-    return "za " + ", ".join(parts[:-1]) + " i " + parts[-1] + " razred"
-
-
-def _run_parts(run: list[int]) -> list[str]:
-    """Three or more grades in a row are a range; one or two are still named one by one."""
-    if len(run) > 2:
-        return [f"{run[0]}–{run[-1]}."]
-    return [f"{grade}." for grade in run]
 
 
 def _fill_draft(target: Path, notice: str | None) -> None:

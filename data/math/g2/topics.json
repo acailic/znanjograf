@@ -341,7 +341,7 @@
     "summary": "Dužina izlomljene linije zbir je dužina od kojih se sastoji; može se dobiti merenjem na crtežu ili sabiranjem dužina ($3\\text{ cm} + 4\\text{ cm} + 2\\text{ cm}$).",
     "mastery": [
       "sabere dužine delova i izračuna dužinu izlomljene linije",
-      "odredi dužinu izlomljene linije merenjem na crtežu"
+      "poredi dužine dve izlomljene linije"
     ],
     "curriculum": [
       {

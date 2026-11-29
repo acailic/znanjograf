@@ -58,7 +58,7 @@ Grana kaže da tema A zahteva temu B pre nego što se uči.
 
 **Protivnički test za `hard` grane.** Zamislite učenika koji nije savladao B, a zna sve ostale prethodne teme: ne ume da reši standardne zadatke teme B, a osnovne zadatke te teme može da zna. Može li da reši oba standardna zadatka teme A? Ako može, grana je `soft` ili je nema.
 
-Test se čita tako strogo zato što tako radi dijagnostika: čim učenik tačno reši standardni zadatak teme A čiji se odgovor ne može pogoditi, ona izvodi da zna sve što toj temi čvrsto prethodi, i ne ispituje to. Zaključak je tačan samo ako taj zadatak zaista traži znanje iz B na nivou na kom se B proverava, a ne samo osnovni nivo. Zato u višim razredima čvrstih grana ima manje nego što se na prvi pogled čini: površina kvadrata koristi množenje, ali samo ono osnovno, pa je grana ka pismenom množenju meka.
+Test se čita tako strogo zato što tako radi dijagnostika: čim učenik tačno reši standardni zadatak teme A čiji se odgovor ne može pogoditi, ona izvodi da zna sve što toj temi čvrsto prethodi, i ne ispituje to. Zaključak je tačan samo ako taj zadatak zaista traži znanje iz B na nivou na kom se B proverava, a ne samo osnovni nivo. Zato u svakom razredu čvrstih grana ima manje nego što se na prvi pogled čini: površina kvadrata koristi množenje, ali samo ono osnovno, pa je grana ka pismenom množenju meka.
 
 `reason` je jednom rečenicom, ljudski: „Pisano sabiranje dvocifrenih brojeva koristi usmeno sabiranje do 20.“ Kod meke grane rečenica kaže čime prethodna tema pomaže, a ne samo da nije potrebna.
 

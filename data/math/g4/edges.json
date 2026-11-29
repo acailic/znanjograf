@@ -8,8 +8,8 @@
   {
     "topic": "mat-mesna-vrednost-cifre",
     "requires": "mat-prirodni-brojevi-do-milion",
-    "strength": "hard",
-    "reason": "Mesna vrednost određuje se za cifre u zapisu brojeva do milion."
+    "strength": "soft",
+    "reason": "Poznavanje brojeva do milion pomaže pri sastavljanju najmanjeg broja od cifara s nulom u zadatku o ciframa, ali zadatak o koracima traži samo poređenje triju brojeva pisanih ciframa, pa poređenje s brojem zapisanim rečima iz standardnih zadataka te teme nije potrebno."
   },
   {
     "topic": "mat-pismeno-mnozenje",
@@ -20,8 +20,8 @@
   {
     "topic": "mat-pismeno-deljenje",
     "requires": "mat-deljenje-sa-ostatkom",
-    "strength": "hard",
-    "reason": "Pismeno deljenje je deljenje s ostatkom po stupcima."
+    "strength": "soft",
+    "reason": "Deljenje s ostatkom pomaže u zadatku o autobusima, gde ostatak pri $575 : 45$ pokazuje da treba još jedan autobus, ali u zadatku o kamionu $988 : 26$ nema ostatka, pa dostače osnovni zadaci te teme, a provera množenjem i sabiranjem iz njenih standardnih zadataka nije potrebna."
   },
   {
     "topic": "mat-pismeno-deljenje",
@@ -33,19 +33,19 @@
     "topic": "mat-pismeno-deljenje",
     "requires": "mat-pismeno-mnozenje",
     "strength": "soft",
-    "reason": "Količnik se procenjuje i proverava množenjem dvocifrenim deliocem (npr. $38 \\cdot 26$), ali se proizvodi potrebni za standardne zadatke mogu dobiti i bez pismenog množenja dvocifrenim brojem, pa grana ostaje meka."
+    "reason": "Količnik se procenjuje i proverava množenjem dvocifrenim deliocem (npr. $38 \\cdot 26$), ali se proizvodi potrebni za standardne zadatke mogu dobiti i bez pismenog množenja dvocifrenim brojem, pa pismeno množenje dvocifrenim brojem nije potrebno."
   },
   {
     "topic": "mat-svojstva-racunskih-operacija",
     "requires": "mat-osobine-mnozenja",
     "strength": "hard",
-    "reason": "Svojstva zapisana slovima su ista ona koja su u 2. razredu uočena na brojevima."
+    "reason": "Da bi dopunio jednakost $37 \\cdot 125 \\cdot 8 = 37 \\cdot \\square$, učenik mora da združi činioce $125$ i $8$, a združivanje činilaca vežbaju standardni zadaci te teme."
   },
   {
     "topic": "mat-izrazi-sa-promenljivom",
     "requires": "mat-izraz-sa-tri-operacije",
-    "strength": "hard",
-    "reason": "Vrednost izraza s promenljivom računa se po istom redosledu operacija."
+    "strength": "soft",
+    "reason": "Računanje izraza s tri operacije pomaže u zadatku o kutijama sličica, gde se za $a = 8$ izračuna $a \\cdot 25 \\cdot 4 - 45$, ali dostače osnovni zadaci te teme, a njeni standardni zadaci (zadatak rečima o Luki, ispravka Perinog izraza) nisu potrebni."
   },
   {
     "topic": "mat-izrazi-sa-promenljivom",
@@ -56,14 +56,14 @@
   {
     "topic": "mat-izrazi-sa-promenljivom",
     "requires": "mat-jednacine-do-1000",
-    "strength": "hard",
-    "reason": "Slovo u izrazu znači isto što i slovo u jednačini: broj koji treba naći."
+    "strength": "soft",
+    "reason": "Rešavanje jednačine pomaže u zadatku o obimu pravougaonika, gde izraz za obim daje $8 \\cdot a = 240$, pa je $a = 30$, ali u zadatku o kutijama sličica vrednost slova je data ($a = 8$), pa se samo zameni slovo brojem, bez traženja nepoznatog broja, pa za njega rešavanje jednačina nije potrebno."
   },
   {
     "topic": "mat-jednacine-i-nejednacine-u-n0",
     "requires": "mat-nejednacine-sa-sabiranjem-i-oduzimanjem",
-    "strength": "hard",
-    "reason": "Nejednačine u većem skupu brojeva rešavaju se istim postupkom."
+    "strength": "soft",
+    "reason": "Traženje najvećeg broja koji ispunjava nejednačinu, uvežbano u osnovnim zadacima, pomaže u zadatku o sličicama: nejednačina $35 \\cdot x \\le 500$ je data, pa se traži najveći $x$ koji ispunjava tu nejednačinu ($14$), ali standardni zadaci te teme (stroga nejednačina u zadatku o autobusu, provera broja $28$) za taj zadatak nisu potrebni."
   },
   {
     "topic": "mat-zadaci-izraz-jednacina-nejednacina",
@@ -75,7 +75,7 @@
     "topic": "mat-zadaci-izraz-jednacina-nejednacina",
     "requires": "mat-izrazi-sa-promenljivom",
     "strength": "soft",
-    "reason": "Da bi zapisao nejednačinu za zadatak, učenik najpre sastavlja izraz s promenljivom, ali to može i ako slovo doživljava samo kao nepoznat broj iz jednačina, pa grana ostaje meka."
+    "reason": "Da bi zapisao nejednačinu za zadatak, učenik najpre sastavlja izraz s promenljivom, ali to može i ako slovo doživljava samo kao nepoznat broj iz jednačina, pa sastavljanje izraza s promenljivom nije potrebno."
   },
   {
     "topic": "mat-visestruke-dekadne-jedinice",
@@ -92,14 +92,14 @@
   {
     "topic": "mat-uporedjivanje-razlomaka-po-brojiocu",
     "requires": "mat-uporedjivanje-razlomaka",
-    "strength": "hard",
-    "reason": "Upoređivanje po brojiocu dopunjuje upoređivanje po imeniocu iz 3. razreda."
+    "strength": "soft",
+    "reason": "Upoređivanje razlomaka s istim imeniocem pomaže u oba zadatka, jer se $\\frac{2}{5}$ poredi s $\\frac{1}{5}$, odnosno $\\frac{1}{6}$ s $\\frac{3}{6}$, ali za to dostače osnovni zadaci te teme (poređenje dva razlomka), a poredanje tri razlomka s istim imeniocem iz njenih standardnih zadataka nije potrebno."
   },
   {
     "topic": "mat-jednakost-razlomaka",
     "requires": "mat-razlomci-oblika-m-preko-n",
-    "strength": "hard",
-    "reason": "Jednakost razlomaka govori o istom delu celine koji pokazuju razlomci $\\frac{m}{n}$."
+    "strength": "soft",
+    "reason": "Čitanje obojenog dela slike kao razlomak $\\frac{m}{n}$ pomaže u zadatku o kolaču ($8$ od $12$ delova je $\\frac{8}{12}$, a to je $\\frac{2}{3}$), ali je to osnovni nivo te teme, a u zadatku o čokoladi treba zapisati deo čokolade opisan rečima kao u njenom standardnom zadatku o čokoladi ($4$ od $6$ kockica je $\\frac{4}{6}$, a to je $\\frac{8}{12}$), pa samo nalaženje dela od date količine iz njenih standardnih zadataka nije potrebno."
   },
   {
     "topic": "mat-sabiranje-razlomaka-jednaki-imenioci",
@@ -110,8 +110,8 @@
   {
     "topic": "mat-decimalni-zapis-dve-decimale",
     "requires": "mat-decimalni-zapis-jedne-decimale",
-    "strength": "hard",
-    "reason": "Druga decimala dodaje stotine na desetine iz 3. razreda."
+    "strength": "soft",
+    "reason": "Decimalni zapis s jednom decimalom pomaže u zadatku o olovci, jer se $2\\text{ cm}$, $2\\text{ mm}$ i pol zapišu kao $2{,}25\\text{ cm}$, i u zadatku o dveju dužima, ali za olovku čitanje s lenjira iz standardnih zadataka te teme nije potrebno, jer tekst kaže da je kraj na četvrtini puta od $2$ do $3$."
   },
   {
     "topic": "mat-sabiranje-decimalnih-brojeva",
@@ -135,7 +135,7 @@
     "topic": "mat-oduzimanje-decimalnih-brojeva",
     "requires": "mat-sabiranje-decimalnih-brojeva",
     "strength": "soft",
-    "reason": "Razlika se proverava sabiranjem."
+    "reason": "Sabiranje decimalnih brojeva pomaže učeniku da proveri razliku, ali je za to dovoljno obično sabiranje dva decimalna broja, a standardni zadaci sabiranja s novcem i dužinama nisu potrebni."
   },
   {
     "topic": "mat-kvadar-i-kocka",
@@ -152,20 +152,20 @@
   {
     "topic": "mat-mreze-kvadra-i-kocke",
     "requires": "mat-slaganje-figura",
-    "strength": "hard",
-    "reason": "Oba standardna zadatka traže da učenik prebroji kvadrate od kojih je nacrtana složena figura, a to je veština koju vežbaju standardni zadaci slaganja i rastavljanja figura."
+    "strength": "soft",
+    "reason": "Prebrojavanje kvadrata od kojih je sastavljen nacrtani oblik pomaže u oba zadatka, jer mreža kocke ima $6$ kvadrata, pa se od $8$ nacrtanih brišu $2$, ali standardni zadaci te teme (rastavljanje nacrtane figure na dve figure, presecanje kvadrata) nisu potrebni."
   },
   {
     "topic": "mat-pogled-na-telo",
     "requires": "mat-kvadar-i-kocka",
-    "strength": "hard",
-    "reason": "Da bi prebrojao strane koje se ne vide, učenik mora da zna da kocka ima šest strana."
+    "strength": "soft",
+    "reason": "Znanje da kocka ima šest strana pomaže u oba zadatka, jer se od šest, odnosno dvanaest strana oduzmu one koje se vide, ali je to osnovno znanje te teme, pa prebrojavanje stranica isečenih likova i temena iz njenih standardnih zadataka nije potrebno."
   },
   {
     "topic": "mat-jedinice-povrsine",
     "requires": "mat-jedinice-duzine-mm-i-km",
     "strength": "hard",
-    "reason": "Oba standardna zadatka počinju pretvaranjem stranice od pola kilometra u $500$ metara, što je standardni zadatak tema o jedinicama dužine."
+    "reason": "Oba standardna zadatka počinju pretvaranjem stranice od pola kilometra u $500$ metara, što je standardni zadatak iz tema o jedinicama dužine."
   },
   {
     "topic": "mat-jedinice-povrsine",
@@ -182,20 +182,14 @@
   {
     "topic": "mat-jedinice-zapremine-tela",
     "requires": "mat-jedinice-zapremine",
-    "strength": "hard",
-    "reason": "Kubni decimetar je isto što i litar."
-  },
-  {
-    "topic": "mat-jedinice-zapremine-tela",
-    "requires": "mat-kvadar-i-kocka",
     "strength": "soft",
-    "reason": "Kubna jedinica je kocka čija je ivica jedinica dužine, ali standardni zadaci traže zapreminu kocke, a ne prebrojavanje strana i temena."
+    "reason": "Pretvaranje litara u decilitre i mililitre, kao u osnovnim zadacima ($3\\text{ l}$ su $30\\text{ dl}$), pomaže u oba zadatka: $8\\text{ dm}^3$ vode je $80\\text{ dl}$, a $27\\text{ dm}^3$ napuni $54$ flaše od $500\\text{ ml}$, ali standardni zadaci te teme (pretvaranje hektolitara, koliko mililitara soka je ostalo) nisu potrebni."
   },
   {
     "topic": "mat-povrsina-kvadrata-i-pravougaonika",
     "requires": "mat-jedinice-povrsine",
-    "strength": "hard",
-    "reason": "U četvrtom zadatku učenik mora da pretvori $1\\text{ km}^2$ u $1000000\\text{ m}^2$ da bi izračunao razliku u odnosu na voćnjak u metrima."
+    "strength": "soft",
+    "reason": "Pretvaranje kvadratnih jedinica treba četvrtom zadatku ($1\\text{ km}^2$ u kvadratne metre), ali treći zadatak traži samo pretvaranje dužine u metre ($1\\text{ km}$ i $500\\text{ m}$ je $1500\\text{ m}$), pa su za njega standardni zadaci te teme nepotrebni."
   },
   {
     "topic": "mat-povrsina-kvadrata-i-pravougaonika",

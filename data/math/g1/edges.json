@@ -7,12 +7,6 @@
   },
   {
     "topic": "mat-grupisanje",
-    "requires": "mat-geometrijske-figure",
-    "strength": "soft",
-    "reason": "Grupisanje po obliku koristi nazive figura, ali predmete se može grupisati i po boji i po veličini."
-  },
-  {
-    "topic": "mat-grupisanje",
     "requires": "mat-uporedjivanje-po-velicini",
     "strength": "soft",
     "reason": "Grupisanje po veličini koristi poređenje predmeta, ali nije uslov za grupisanje po drugim osobinama."
@@ -22,12 +16,6 @@
     "requires": "mat-geometrijske-figure",
     "strength": "hard",
     "reason": "Da bi rastavio složenu figuru, učenik mora da imenuje kvadrat, trougao i pravougaonik."
-  },
-  {
-    "topic": "mat-prava-kriva-izlomljena",
-    "requires": "mat-geometrijske-figure",
-    "strength": "soft",
-    "reason": "Ivice figura su linije (kvadrat ima prave, trougao izlomljenu, a krug krivu), ali to znanje nije uslov."
   },
   {
     "topic": "mat-zatvorena-otvorena-linija",
@@ -50,14 +38,8 @@
   {
     "topic": "mat-brojevna-prava",
     "requires": "mat-brojevi-do-10",
-    "strength": "hard",
-    "reason": "Da bi našao broj na brojevnoj pravoj, učenik mora da poznaje brojeve do $10$ i njihov redosled."
-  },
-  {
-    "topic": "mat-poredjenje-do-10",
-    "requires": "mat-brojevi-do-10",
-    "strength": "hard",
-    "reason": "Brojeve do $10$ može da poredi samo onaj ko ih zna imenovati i zapisati."
+    "strength": "soft",
+    "reason": "Poznavanje brojeva do $10$ i njihov redosled pomaže učeniku da nađe broj na brojevnoj pravoj, ali je za to dovoljno brojanje unapred, a nije potrebno nalaženje preskočenog broja pri brojanju unazad niti ispravka brojanja kad je jedan predmet preskočen."
   },
   {
     "topic": "mat-poredjenje-do-10",
@@ -68,20 +50,14 @@
   {
     "topic": "mat-redni-brojevi",
     "requires": "mat-brojevi-do-10",
-    "strength": "hard",
-    "reason": "Redni broj se određuje brojanjem, pa učenik mora da zna brojeve do $10$."
+    "strength": "soft",
+    "reason": "Poznavanje brojeva do $10$ pomaže učeniku da odredi koji je predmet po redu i koliko ih je između dva predmeta, ali je za to dovoljno obično brojanje unapred, a nije potrebno nalaženje preskočenog broja pri brojanju unazad niti ispravka brojanja kad je jedan predmet preskočen."
   },
   {
     "topic": "mat-rastavljanje-na-sabirke",
     "requires": "mat-brojevi-do-10",
-    "strength": "hard",
-    "reason": "Broj se rastavlja na sabirke samo uz poznavanje brojeva do $10$ i njihov redosled."
-  },
-  {
-    "topic": "mat-sabiranje-do-10",
-    "requires": "mat-brojevi-do-10",
-    "strength": "hard",
-    "reason": "Sabiranje brojeva do $10$ zahteva poznavanje samih brojeva do $10$."
+    "strength": "soft",
+    "reason": "Poznavanje brojeva do $10$ pomaže pri rastavljanju broja na sabirke, ali je za standardne zadatke dovoljno brojanje unapred do $10$ (nedostajući sabirak $7$ nalazi se nastavljanjem brojanja od broja $2$ do broja $9$, a dva jednaka sabirka broja $10$ nalaze se probom uz brojanje), pa nalaženje preskočenog broja pri brojanju unazad i ispravka brojanja kad je jedan predmet preskočen nisu potrebni."
   },
   {
     "topic": "mat-sabiranje-do-10",
@@ -91,21 +67,9 @@
   },
   {
     "topic": "mat-oduzimanje-do-10",
-    "requires": "mat-brojevi-do-10",
-    "strength": "hard",
-    "reason": "Oduzimanje u okviru $10$ zahteva poznavanje brojeva do $10$ i njihov redosled."
-  },
-  {
-    "topic": "mat-oduzimanje-do-10",
     "requires": "mat-sabiranje-do-10",
     "strength": "soft",
     "reason": "Oduzimanje je suprotno sabiranju i njim se proverava, ali se može uraditi i brojanjem unazad."
-  },
-  {
-    "topic": "mat-nepoznati-broj-u-jednakosti",
-    "requires": "mat-rastavljanje-na-sabirke",
-    "strength": "hard",
-    "reason": "Nepoznati broj u jednakosti nalazi se tako što se poznati broj rastavi na sabirke."
   },
   {
     "topic": "mat-nepoznati-broj-u-jednakosti",
@@ -116,44 +80,26 @@
   {
     "topic": "mat-brojevi-do-20",
     "requires": "mat-brojevi-do-10",
-    "strength": "hard",
-    "reason": "Brojevi druge desetice obrazuju se od jedne desetice (broja $10$) i jedinica, pa učenik mora da poznaje brojeve do $10$."
+    "strength": "soft",
+    "reason": "Poznavanje brojeva do $10$ pomaže pri obrazovanju brojeva druge desetice od jedne desetice i jedinica, ali je za to dovoljno brojanje unapred, a nije potrebno nalaženje preskočenog broja pri brojanju unazad niti ispravka brojanja kad je jedan predmet preskočen."
   },
   {
     "topic": "mat-sabiranje-preko-desetice",
     "requires": "mat-sabiranje-do-10",
-    "strength": "hard",
-    "reason": "Prelaz preko desetice počinje dopunjavanjem do desetice, a to je sabiranje do $10$."
+    "strength": "soft",
+    "reason": "Sabiranje do $10$ pomaže sabiranju s prelaskom preko desetice jer se prvi sabirak dopunjuje do desetice ($9 + 1$ je $10$), ali se zadatak na brojevnoj pravoj ($8 + 6$) rešava običnim brojanjem koraka, pa su za taj zadatak tekstualni zadaci sabiranja do $10$ nepotrebni."
   },
   {
     "topic": "mat-sabiranje-preko-desetice",
     "requires": "mat-brojevi-do-20",
-    "strength": "hard",
-    "reason": "Zbir veći od $10$ je broj druge desetice, koji učenik mora da pročita i zapiše."
-  },
-  {
-    "topic": "mat-sabiranje-preko-desetice",
-    "requires": "mat-rastavljanje-na-sabirke",
-    "strength": "hard",
-    "reason": "Da bi dopunio do desetice, učenik drugi sabirak rastavlja na dva dela ($5$ na $2$ i $3$)."
+    "strength": "soft",
+    "reason": "Brojevi do $20$ pomažu sabiranju s prelaskom preko desetice jer je zbir broj druge desetice ($10 + 5$ je $15$), ali se zadatak na brojevnoj pravoj ($8 + 6$) rešava brojanjem koraka i čitanjem broja sa slike, pa su za taj zadatak standardni zadaci te teme nepotrebni."
   },
   {
     "topic": "mat-oduzimanje-preko-desetice",
     "requires": "mat-oduzimanje-do-10",
     "strength": "hard",
-    "reason": "Oduzimanje s prelaskom radi se u dva koraka, do desetice i od nje, a oba koraka traže oduzimanje koje učenik radi u okviru $10$ ($16 - 6 = 10$, pa $10 - 1 = 9$)."
-  },
-  {
-    "topic": "mat-oduzimanje-preko-desetice",
-    "requires": "mat-brojevi-do-20",
-    "strength": "hard",
-    "reason": "Umanjenik treba rastaviti na deseticu i jedinice ($13$ na $10$ i $3$)."
-  },
-  {
-    "topic": "mat-oduzimanje-preko-desetice",
-    "requires": "mat-rastavljanje-na-sabirke",
-    "strength": "hard",
-    "reason": "Umanjilac se rastavlja na dva dela ($6$ na $3$ i $3$), pa učenik mora da ume da rastavlja broj na sabirke."
+    "reason": "Da bi oduzeo s prelaskom preko desetice, učenik u drugom koraku oduzima u okviru $10$ ($16 - 6 = 10$, pa $10 - 1 = 9$), a rečeni zadatak je istog oblika kao standardni zadaci te teme."
   },
   {
     "topic": "mat-oduzimanje-preko-desetice",
@@ -164,8 +110,8 @@
   {
     "topic": "mat-osobine-sabiranja",
     "requires": "mat-sabiranje-do-10",
-    "strength": "hard",
-    "reason": "Osobine sabiranja se uočavaju i proveravaju na primerima sabiranja do $10$."
+    "strength": "soft",
+    "reason": "Sabiranje do $10$ pomaže osobinama sabiranja jer se sabirci združuju tako da prvo daju deseticu ($8 + 2$ je $10$), ali se zatim računa s brojevima do $20$, pa standardni zadaci sabiranja do $10$ nisu potrebni."
   },
   {
     "topic": "mat-osobine-sabiranja",
@@ -182,14 +128,14 @@
   {
     "topic": "mat-brojanje-unapred-unazad",
     "requires": "mat-brojevi-do-100",
-    "strength": "hard",
-    "reason": "Brojanje u okviru $100$ traži da učenik zna niz brojeva do $100$ i da ih zapiše."
+    "strength": "soft",
+    "reason": "Brojevi do $100$ pomažu brojanju unapred, unazad i sa preskokom jer učenik pri tome čita i zapisuje dvocifrene brojeve, ali se niz nastavlja po pravilu, a broj na brojevnoj pravoj očitava sa slike, pa standardni zadaci brojeva do $100$ nisu potrebni."
   },
   {
     "topic": "mat-desetice-i-jedinice",
     "requires": "mat-brojevi-do-100",
-    "strength": "hard",
-    "reason": "Da bi kazao koliko desetica ima broj, učenik mora da čita i zapisuje dvocifrene brojeve."
+    "strength": "soft",
+    "reason": "Brojevi do $100$ pomažu pri sastavljanju broja od desetica i jedinica, jer se pri tome čitaju i zapisuju dvocifreni brojevi, ali su u zadacima desetice i jedinice date ($6$ desetica i $4$ jedinice su $64$), pa prebrojavanje predmeta deseticama i zapisivanje broja izrečenog rečima iz standardnih zadataka te teme nisu potrebni."
   },
   {
     "topic": "mat-prethodnik-sledbenik",
@@ -205,27 +151,15 @@
   },
   {
     "topic": "mat-parni-neparni",
-    "requires": "mat-brojevi-do-100",
-    "strength": "hard",
-    "reason": "O parnosti dvocifrenog broja odlučuje cifra jedinica, pa učenik mora da čita dvocifrene brojeve."
-  },
-  {
-    "topic": "mat-parni-neparni",
     "requires": "mat-brojanje-unapred-unazad",
     "strength": "soft",
     "reason": "Niz parnih brojeva je niz sa preskokom za dva, što pomaže, ali parnost se određuje i bez toga."
   },
   {
     "topic": "mat-poredjenje-do-100",
-    "requires": "mat-brojevi-do-100",
-    "strength": "hard",
-    "reason": "Dvocifrene brojeve može da poredi samo onaj ko ih čita i zapisuje."
-  },
-  {
-    "topic": "mat-poredjenje-do-100",
     "requires": "mat-poredjenje-do-10",
-    "strength": "hard",
-    "reason": "Poređenje dvocifrenih brojeva svodi se na poređenje broja desetica i broja jedinica, a to su brojevi do $10$."
+    "strength": "soft",
+    "reason": "Poređenje brojeva do $10$ pomaže jer se dvocifreni brojevi porede po broju desetica, pa po broju jedinica, ali je za poređenje dva dvocifrena broja dovoljno uporediti dva broja do $10$, a uređivanje tri broja treba samo zadatku koji poreda tri dvocifrena broja."
   },
   {
     "topic": "mat-poredjenje-do-100",
@@ -236,56 +170,44 @@
   {
     "topic": "mat-sabiranje-do-100-bez-prelaska",
     "requires": "mat-sabiranje-do-10",
-    "strength": "hard",
-    "reason": "Sabiranje bez prelaska svodi se na sabiranje do $10$ ($23 + 4$ je $20$ i još $3 + 4$)."
+    "strength": "soft",
+    "reason": "Sabiranje do $10$ pomaže jer se jedinice sabiraju kao brojevi do $10$ ($52 + 36$ traži $2 + 6$), ali je za to dovoljno izračunati zbir u glavi, a zadatak na brojevnoj pravoj ($30 + 15$) rešava se i brojanjem, pa su za taj zadatak tekstualni zadaci sa zbirom do $10$ nepotrebni."
   },
   {
     "topic": "mat-sabiranje-do-100-bez-prelaska",
     "requires": "mat-desetice-i-jedinice",
-    "strength": "hard",
-    "reason": "Sabiranje bez prelaska traži da učenik broj rastavi na desetice i jedinice ($23$ na $20$ i $3$)."
+    "strength": "soft",
+    "reason": "Rastavljanje broja na desetice i jedinice pomaže jer se $52 + 36$ računa kao $50 + 30$ i $2 + 6$, ali je za to dovoljno rastaviti i sastaviti broj, pa zadatak s kockicama i zamenjivanje cifara nisu potrebni."
   },
   {
     "topic": "mat-oduzimanje-do-100-bez-prelaska",
     "requires": "mat-oduzimanje-do-10",
-    "strength": "hard",
-    "reason": "Oduzimanje bez prelaska svodi se na oduzimanje u okviru $10$."
+    "strength": "soft",
+    "reason": "Oduzimanje do $10$ pomaže jer se jedinice oduzimaju kao brojevi do $10$ ($68 - 35$ traži $8 - 5$), ali je za to dovoljno izračunati razliku u glavi, a zadatak na brojevnoj pravoj ($60 - 15$) rešava se i brojanjem, pa su za taj zadatak tekstualni zadaci u okviru $10$ nepotrebni."
   },
   {
     "topic": "mat-oduzimanje-do-100-bez-prelaska",
     "requires": "mat-desetice-i-jedinice",
-    "strength": "hard",
-    "reason": "Oduzimanje bez prelaska traži da učenik broj rastavi na desetice i jedinice ($47$ na $40$ i $7$)."
-  },
-  {
-    "topic": "mat-pravilo-u-nizu",
-    "requires": "mat-brojevi-do-10",
-    "strength": "hard",
-    "reason": "Svaki niz brojeva, makar i u okviru $10$, traži da učenik poznaje brojeve i njihov redosled."
+    "strength": "soft",
+    "reason": "Rastavljanje broja na desetice i jedinice pomaže jer se $68 - 35$ računa kao $60 - 30$ i $8 - 5$, ali je za to dovoljno rastaviti i sastaviti broj, pa zadatak s kockicama i zamenjivanje cifara nisu potrebni."
   },
   {
     "topic": "mat-pravilo-u-nizu",
     "requires": "mat-sabiranje-do-100-bez-prelaska",
     "strength": "soft",
-    "reason": "Sledeći član rastućeg niza nalazi se sabiranjem ($21 + 3$ je $24$), ali lakši nizovi ne traže dvocifrene brojeve."
+    "reason": "Sledeći član rastućeg niza nalazi se sabiranjem ($22 + 5$ je $27$), ali je za to dovoljno izračunati zbir u glavi, pa tekstualni zadaci i zadatak na brojevnoj pravoj iz standardnih zadataka te teme nisu potrebni."
   },
   {
     "topic": "mat-pravilo-u-nizu",
     "requires": "mat-oduzimanje-do-100-bez-prelaska",
     "strength": "soft",
-    "reason": "Pravilo i sledeći član opadajućeg niza nalaze se oduzimanjem ($40 - 2$ je $38$), ali lakši nizovi ne traže dvocifrene brojeve."
+    "reason": "Sledeći članovi opadajućeg niza nalaze se oduzimanjem ($22 - 3$ je $19$, a $16 - 3$ je $13$), ali je za to dovoljno izračunati razliku u glavi, pa tekstualni zadaci i zadatak na brojevnoj pravoj iz standardnih zadataka te teme nisu potrebni."
   },
   {
     "topic": "mat-pravilo-u-nizu",
     "requires": "mat-brojanje-unapred-unazad",
     "strength": "soft",
     "reason": "Brojanje sa preskokom pomaže da se pravilo niza brže uoči, ali nije uslov."
-  },
-  {
-    "topic": "mat-novac",
-    "requires": "mat-brojevi-do-100",
-    "strength": "hard",
-    "reason": "Vrednost svakog apoena do $100$ dinara je broj do $100$, koji učenik mora da čita i zapiše."
   },
   {
     "topic": "mat-novac",
@@ -301,15 +223,9 @@
   },
   {
     "topic": "mat-citanje-dijagrama-tabela",
-    "requires": "mat-brojevi-do-10",
-    "strength": "hard",
-    "reason": "Podatak na dijagramu ili u tabeli je broj koji treba pročitati, pa učenik mora da zna brojeve do $10$."
-  },
-  {
-    "topic": "mat-citanje-dijagrama-tabela",
     "requires": "mat-poredjenje-do-10",
     "strength": "soft",
-    "reason": "Poređenje brojeva pomaže kod pitanja čega ima više, a čega manje, ali samo čitanje podataka ga ne traži."
+    "reason": "Poređenje brojeva pomaže u zadatku koji traži dan s najviše bicikala, jer se tri očitana broja porede, ali zadatak o razlici traži samo oduzimanje dva očitana broja ($9 - 6$), pa standardni zadaci te teme nisu potrebni."
   },
   {
     "topic": "mat-citanje-dijagrama-tabela",
@@ -319,33 +235,15 @@
   },
   {
     "topic": "mat-zadaci-sa-sabiranjem",
-    "requires": "mat-sabiranje-do-10",
-    "strength": "hard",
-    "reason": "Svaki zadatak sa sabiranjem sadrži sabiranje dva jednocifrena broja, makar i unutar većih brojeva."
-  },
-  {
-    "topic": "mat-zadaci-sa-sabiranjem",
     "requires": "mat-sabiranje-preko-desetice",
     "strength": "soft",
-    "reason": "Zadaci u okviru $20$ traže sabiranje s prelaskom preko desetice, ali se lakši zadaci rešavaju i bez toga."
+    "reason": "Sabiranje s prelaskom preko desetice pomaže kod osnovnih zadataka u okviru $20$ ($7 + 5$), ali standardne zadatke učenik rešava i bez toga: u jednom nema prelaska ($15 + 13$), a u drugom se samo bira računanje ($8 + 3$)."
   },
   {
     "topic": "mat-zadaci-sa-sabiranjem",
     "requires": "mat-sabiranje-do-100-bez-prelaska",
     "strength": "soft",
     "reason": "Zadaci s dvocifrenim brojevima traže sabiranje do $100$, ali se lakši zadaci rešavaju i bez toga."
-  },
-  {
-    "topic": "mat-zadaci-sa-oduzimanjem",
-    "requires": "mat-oduzimanje-do-10",
-    "strength": "hard",
-    "reason": "Svaki zadatak s oduzimanjem sadrži oduzimanje u okviru $10$, makar i unutar većih brojeva."
-  },
-  {
-    "topic": "mat-zadaci-sa-oduzimanjem",
-    "requires": "mat-oduzimanje-preko-desetice",
-    "strength": "soft",
-    "reason": "Zadaci u okviru $20$ traže oduzimanje s prelaskom preko desetice, ali se lakši zadaci rešavaju i bez toga."
   },
   {
     "topic": "mat-zadaci-sa-oduzimanjem",
@@ -356,8 +254,8 @@
   {
     "topic": "mat-merenje-nestandardnom-jedinicom",
     "requires": "mat-brojevi-do-10",
-    "strength": "hard",
-    "reason": "Rezultat merenja je broj jedinica, pa učenik mora da prebroji do $10$."
+    "strength": "soft",
+    "reason": "Brojanje do $10$ pomaže jer je rezultat merenja broj jedinica, ali u zadacima se prebroji samo nekoliko traka, a jedan se rešava i bez brojanja, pa standardni zadaci te teme nisu potrebni."
   },
   {
     "topic": "mat-merenje-nestandardnom-jedinicom",
@@ -367,21 +265,9 @@
   },
   {
     "topic": "mat-kvadratna-mreza",
-    "requires": "mat-brojevi-do-10",
-    "strength": "hard",
-    "reason": "Uputstvo u mreži navodi red, kolonu i broj polja, pa učenik mora da broji do $10$."
-  },
-  {
-    "topic": "mat-kvadratna-mreza",
     "requires": "mat-polozaj-u-prostoru",
-    "strength": "hard",
-    "reason": "Uputstvo za precrtavanje koristi smerove: levo, desno, gore i dole."
-  },
-  {
-    "topic": "mat-kvadratna-mreza",
-    "requires": "mat-geometrijske-figure",
     "strength": "soft",
-    "reason": "Uz tačke se precrtavaju i figure, pa pomaže razlikovanje trougla, kvadrata i pravougaonika, ali nije uslov."
+    "reason": "Poznavanje smerova levo, desno, gore i dole pomaže pri čitanju uputstva za pomeranje u mreži, ali učenik polja samo prebrojava, pa zaključivanje o uzajamnom položaju osoba i predmeta iz standardnih zadataka te teme nije potrebno."
   },
   {
     "topic": "mat-kvadratna-mreza",
@@ -426,15 +312,9 @@
     "reason": "Merenje dužine polazi od poređenja po dužini, ali se duž može izmeriti i bez tog poređenja."
   },
   {
-    "topic": "mat-nepoznati-broj-u-jednakosti",
-    "requires": "mat-sabiranje-do-10",
-    "strength": "hard",
-    "reason": "Jednakost s jednom operacijom rešava se sabiranjem do $10$: ako je posle poklanjanja $3$ sličice ostalo $6$, bilo ih je $6 + 3 = 9$."
-  },
-  {
-    "topic": "mat-grupisanje",
-    "requires": "mat-brojevi-do-10",
-    "strength": "hard",
-    "reason": "Da bi odgovorio koliko igračaka ima u grupi, učenik prebrojava predmete i zapiše broj do $10$."
+    "topic": "mat-novac",
+    "requires": "mat-oduzimanje-do-100-bez-prelaska",
+    "strength": "soft",
+    "reason": "Oduzimanje do $100$ bez prelaska pomaže kod pitanja koliko novčanica vredi više od kovanice, ali nije uslov za raspoznavanje apoena."
   }
 ]

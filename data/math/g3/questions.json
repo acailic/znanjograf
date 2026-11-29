@@ -34,10 +34,10 @@
     "topic": "mat-brojevi-do-1000",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Mila, Pera i Ana sakupili su čepove za reciklažu. Mila ima $245$ čepova, Pera $254$, a Ana $225$. Ko ima najviše čepova? Upiši koliko ih ima.",
+    "prompt": "Mila, Pera i Ana sakupili su čepove za reciklažu. Mila ima $245$ čepova, Pera $2$ stotine, $5$ desetica i $4$ jedinice, a Ana $225$. Ko ima najviše čepova? Upiši koliko ih ima.",
     "answer": "254",
-    "check": "(max 245 254 225)",
-    "explanation": "Sva tri broja imaju $2$ stotine, pa uporedi desetice: $4$, $5$ i $2$. Najviše čepova, $254$, ima Pera."
+    "check": "(max 245 (+ (* 2 100) (* 5 10) 4) 225)",
+    "explanation": "Pera ima $2$ stotine, $5$ desetica i $4$ jedinice, a to je broj $254$. Sva tri broja imaju $2$ stotine, pa uporedi desetice: $4$, $5$ i $2$. Najviše čepova ima Pera: $254$."
   },
   {
     "id": "mat-brojevi-do-1000-q4",
@@ -121,7 +121,7 @@
     "prompt": "Izračunaj pismeno: $631 - 246$.",
     "answer": "385",
     "check": "(- 631 246)",
-    "explanation": "Od $1$ ne može se oduzeti $6$: pozajmi deseticu, pa je $11 - 6 = 5$. Od $2$ ne može se oduzeti $4$: pozajmi stotinu, pa je $12 - 4 = 8$. Stotine: $5 - 2 = 3$, pa je razlika $385$."
+    "explanation": "Od $1$ ne može se oduzeti $6$: pozajmi deseticu, pa je $11 - 6 = 5$. Od $3$ desetice ostaje $2$, a od $2$ ne može se oduzeti $4$: pozajmi stotinu, pa je $12 - 4 = 8$. Od $6$ stotina ostaje $5$, pa je $5 - 2 = 3$ i razlika je $385$."
   },
   {
     "id": "mat-pismeno-oduzimanje-q3",
@@ -189,10 +189,7 @@
     ],
     "answer": "a",
     "check": "(* 34 10)",
-    "explanation": "Kad se broj pomnoži sa $10$, na kraju mu se dopiše nula: $34 \\cdot 10 = 340$.",
-    "points_to": {
-      "c": "mat-brojevi-do-1000"
-    }
+    "explanation": "Kad se broj pomnoži sa $10$, na kraju mu se dopiše nula: $34 \\cdot 10 = 340$."
   },
   {
     "id": "mat-mnozenje-jednocifrenim-brojem-q3",
@@ -246,10 +243,7 @@
     ],
     "answer": "c",
     "check": "(mod 58 9)",
-    "explanation": "$9 \\cdot 6 = 54$, a $9 \\cdot 7 = 63$ je više od $58$. Ostatak je $58 - 54 = 4$.",
-    "points_to": {
-      "b": "mat-tablicno-deljenje"
-    }
+    "explanation": "$9 \\cdot 6 = 54$, a $9 \\cdot 7 = 63$ je više od $58$. Ostatak je $58 - 54 = 4$."
   },
   {
     "id": "mat-deljenje-sa-ostatkom-q3",
@@ -266,10 +260,10 @@
     "topic": "mat-deljenje-sa-ostatkom",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Pera je podelio: $65 : 8 = 8$ i ostatak $1$. Proveri rezultat: pomnoži količnik deliocem i rezultatu dodaj ostatak. Koji broj dobiješ?",
-    "answer": "65",
-    "check": "(+ (* 8 8) 1)",
-    "explanation": "$8 \\cdot 8 = 64$, pa još ostatak $1$: $65$. To je deljenik, pa je Pera dobro podelio."
+    "prompt": "Pera je podelio: $65 : 8 = 8$ i ostatak $2$. Proveri rezultat: pomnoži količnik deliocem i rezultatu dodaj ostatak. Koji broj dobiješ?",
+    "answer": "66",
+    "check": "(+ (* 8 8) 2)",
+    "explanation": "$8 \\cdot 8 = 64$, pa još ostatak $2$: $66$. Kad je deljenje tačno, provera daje deljenik. Ovde ispadne $66$, a ne $65$, pa Pera nije dobro podelio: ostatak je $1$, a ne $2$."
   },
   {
     "id": "mat-najbliza-desetica-i-stotina-q1",
@@ -330,10 +324,10 @@
     "topic": "mat-procena-vrednosti-izraza",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Zaokruži brojeve $48$ i $35$ na najbližu deseticu, pa ih saberi. Upiši rezultat.",
+    "prompt": "Zaokruži brojeve $48$ i $36$ na najbližu deseticu, pa ih saberi. Upiši rezultat.",
     "answer": "90",
     "check": "(+ 50 40)",
-    "explanation": "$48$ zaokruži na $50$, a $35$ na $40$. Procena zbira je $50 + 40 = 90$."
+    "explanation": "$48$ zaokruži na $50$, a $36$ na $40$. Procena zbira je $50 + 40 = 90$."
   },
   {
     "id": "mat-procena-vrednosti-izraza-q2",
@@ -414,24 +408,24 @@
     "topic": "mat-izraz-sa-tri-operacije",
     "level": "standard",
     "type": "choice",
-    "prompt": "Pera je izračunao $60 - 5 \\cdot 7$ i dobio $385$. Koliko zaista iznosi taj izraz?",
+    "prompt": "Pera je izračunao $60 - 5 \\cdot 7 + 18$ i dobio $403$. Koliko zaista iznosi taj izraz?",
     "choices": [
       {
         "id": "a",
-        "text": "$95$"
+        "text": "$113$"
       },
       {
         "id": "b",
-        "text": "$385$"
+        "text": "$403$"
       },
       {
         "id": "c",
-        "text": "$25$"
+        "text": "$43$"
       }
     ],
     "answer": "c",
-    "check": "(- 60 (* 5 7))",
-    "explanation": "Prvo se računa množenje: $5 \\cdot 7 = 35$. Zatim $60 - 35 = 25$. Pera je prvo oduzeo i dobio $55 \\cdot 7 = 385$."
+    "check": "(+ (- 60 (* 5 7)) 18)",
+    "explanation": "Prvo se računa množenje: $5 \\cdot 7 = 35$. Zatim $60 - 35 = 25$, pa $25 + 18 = 43$. Pera je prvo oduzeo: $55 \\cdot 7 = 385$, pa je dodao $18$ i dobio $403$."
   },
   {
     "id": "mat-jednacine-do-1000-q1",
@@ -458,10 +452,10 @@
     "topic": "mat-jednacine-do-1000",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Pera je pomislio broj $x$. Kad ga pomnoži sa $6$, dobije $474$. Koliko iznosi $x$?",
-    "answer": "79",
-    "check": "(/ 474 6)",
-    "explanation": "Jednačina je $x \\cdot 6 = 474$. Zato je $x = 474 : 6 = 79$. Provera: $79 \\cdot 6 = 474$."
+    "prompt": "Pera je pomislio broj $x$. Kad ga pomnoži sa $6$, dobije $420$. Koliko iznosi $x$?",
+    "answer": "70",
+    "check": "(/ 420 6)",
+    "explanation": "Jednačina je $x \\cdot 6 = 420$. Zato je $x = 420 : 6 = 70$. Provera: $70 \\cdot 6 = 420$."
   },
   {
     "id": "mat-jednacine-do-1000-q4",
@@ -478,7 +472,7 @@
     "topic": "mat-nejednacine-sa-sabiranjem-i-oduzimanjem",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Koji je najveći prirodan broj koji ispunjava nejednačinu $x + 7 < 20$?",
+    "prompt": "Koji je najveći broj koji ispunjava nejednačinu $x + 7 < 20$?",
     "answer": "12",
     "check": "(- (- 20 7) 1)",
     "explanation": "$20 - 7 = 13$, pa svaki broj manji od $13$ ispunjava nejednačinu. Najveći od njih je $12$."
@@ -488,7 +482,7 @@
     "topic": "mat-nejednacine-sa-sabiranjem-i-oduzimanjem",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Koji je najveći prirodan broj koji ispunjava nejednačinu $x - 15 < 40$?",
+    "prompt": "Koji je najveći broj koji ispunjava nejednačinu $x - 15 < 40$?",
     "answer": "54",
     "check": "(- (+ 40 15) 1)",
     "explanation": "$40 + 15 = 55$, pa svaki broj manji od $55$ ispunjava nejednačinu. Najveći od njih je $54$."
@@ -542,27 +536,27 @@
     "topic": "mat-zadaci-sa-izrazom-ili-jednacinom",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Luka je $156$ sličica rasporedio u $x$ kutija, u svaku po $6$ sličica. Koliko iznosi $x$?",
-    "answer": "26",
-    "check": "(/ 156 6)",
-    "explanation": "Jednačina je $156 : x = 6$. Zato je $x = 156 : 6 = 26$. Provera: $26 \\cdot 6 = 156$."
+    "prompt": "Luka je $96$ sličica rasporedio u $x$ kutija, u svaku po $6$ sličica. Koliko iznosi $x$?",
+    "answer": "16",
+    "check": "(/ 96 6)",
+    "explanation": "Jednačina je $96 : x = 6$. Zato je $x = 96 : 6 = 16$. Provera: $16 \\cdot 6 = 96$."
   },
   {
     "id": "mat-zadaci-sa-izrazom-ili-jednacinom-q3",
     "topic": "mat-zadaci-sa-izrazom-ili-jednacinom",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Na školskoj slavi svaki od $26$ učenika doneo je po $4$ kolača. Deca su pojela $58$ kolača. Koliko kolača je ostalo?",
-    "answer": "46",
-    "check": "(- (* 26 4) 58)",
-    "explanation": "Izraz je $26 \\cdot 4 - 58$. Bilo je $26 \\cdot 4 = 104$ kolača, a kad deca pojedu $58$, ostane $104 - 58 = 46$ kolača."
+    "prompt": "Na školskoj slavi svaki od $26$ učenika doneo je po $4$ kolača, a učiteljica je donela još $15$ kolača. Deca su pojela $58$ kolača. Koliko kolača je ostalo? Upiši broj kolača.",
+    "answer": "61",
+    "check": "(- (+ (* 26 4) 15) 58)",
+    "explanation": "Izraz je $26 \\cdot 4 + 15 - 58$. Učenici su doneli $26 \\cdot 4 = 104$ kolača, sa kolačima učiteljice bilo je $104 + 15 = 119$, a kad deca pojedu $58$, ostane $119 - 58 = 61$ kolač."
   },
   {
     "id": "mat-zadaci-sa-izrazom-ili-jednacinom-q4",
     "topic": "mat-zadaci-sa-izrazom-ili-jednacinom",
     "level": "standard",
     "type": "choice",
-    "prompt": "Mila je platila $3$ iste sveske i bojice od $50$ dinara. Ukupno je platila $200$ dinara. Koliko košta jedna sveska? Kojom jednačinom se zadatak rešava?",
+    "prompt": "Mila je platila $3$ iste sveske i bojice od $50$ dinara. Ukupno je platila $200$ dinara. Cenu jedne sveske označila je s $x$. Kojom jednačinom se zadatak rešava?",
     "choices": [
       {
         "id": "a",
@@ -672,10 +666,24 @@
     "id": "mat-uporedjivanje-razlomaka-q3",
     "topic": "mat-uporedjivanje-razlomaka",
     "level": "standard",
-    "type": "numeric",
-    "prompt": "Ana je pojela $\\frac{1}{8}$ čokolade, Luka $\\frac{3}{8}$ iste čokolade, a Mila $\\frac{2}{8}$. Koji je najveći pojedeni deo? Upiši razlomak čiji je imenilac $8$.",
-    "answer": "3/8",
-    "check": "(/ 3 8)",
+    "type": "choice",
+    "prompt": "Ana je pojela $\\frac{1}{8}$ čokolade, Luka $\\frac{3}{8}$ iste čokolade, a Mila $\\frac{2}{8}$. Ko je pojeo najviše čokolade?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Ana"
+      },
+      {
+        "id": "b",
+        "text": "Luka"
+      },
+      {
+        "id": "c",
+        "text": "Mila"
+      }
+    ],
+    "answer": "b",
+    "check": "Luka",
     "explanation": "Sva tri razlomka imaju imenilac $8$, pa se porede brojioci: $3 > 2 > 1$. Najviše je pojeo Luka, a to je $\\frac{3}{8}$ čokolade."
   },
   {
@@ -713,7 +721,7 @@
     "prompt": "Duž je dugačka $4\\text{ cm}$ i $5\\text{ mm}$. Koliko je centimetara dugačka? Odgovori decimalnim brojem.",
     "answer": "4.5",
     "check": "(+ 4 (/ 5 10))",
-    "explanation": "U $1\\text{ cm}$ ima $10\\text{ mm}$, pa je $5\\text{ mm}$ pola centimetra. Duž je dugačka $4{,}5\\text{ cm}$."
+    "explanation": "U $1\\text{ cm}$ ima $10\\text{ mm}$, pa je $5\\text{ mm}$ pet desetina centimetra, to jest $0{,}5\\text{ cm}$. Duž je dugačka $4{,}5\\text{ cm}$."
   },
   {
     "id": "mat-decimalni-zapis-jedne-decimale-q2",
@@ -997,15 +1005,15 @@
     "level": "standard",
     "type": "numeric",
     "prompt": "Pogledaj časovnik na slici. Mala kazaljka pokazuje na broj $3$, a velika kazaljka na broj $12$. One obrazuju ugao. Koliko stepeni ima taj ugao?",
+    "answer": "90",
+    "check": "90",
+    "explanation": "Od broja 12 do broja 3 na časovniku je jedna četvrtina kruga. Zato mala i velika kazaljka obrazuju pravi ugao, a pravi ugao ima $90$ stepeni.",
     "figure": {
       "kind": "clock",
       "hour": 3,
       "minute": 0,
       "alt": "Časovnik na kojem velika kazaljka pokazuje na broj 12, a mala kazaljka na broj 3."
-    },
-    "answer": "90",
-    "check": "90",
-    "explanation": "Od broja 12 do broja 3 na časovniku jeste jedna četvrtina kruga. Zato mala i velika kazaljka obrazuju pravi ugao, a pravi ugao ima $90$ stepeni."
+    }
   },
   {
     "id": "mat-ugao-i-vrste-uglova-q4",
@@ -1063,7 +1071,7 @@
     ],
     "answer": "b",
     "check": "teme ugla",
-    "explanation": "Poluprave koje obrazuju ugao zovu se krakovi, a njihov zajednički početak jeste teme ugla."
+    "explanation": "Poluprave koje obrazuju ugao zovu se krakovi, a njihov zajednički početak je teme ugla."
   },
   {
     "id": "mat-elementi-figura-q3",
@@ -1083,7 +1091,7 @@
     "prompt": "Mila je nacrtala četvorougao. Povukla je sve njegove stranice i sve dijagonale. Koliko je duži ukupno nacrtala?",
     "answer": "6",
     "check": "(+ 4 2)",
-    "explanation": "Četvorougao ima $4$ stranice i $2$ dijagonale, od $A$ do $C$ i od $B$ do $D$. Ukupno je nacrtala $4 + 2 = 6$ duži."
+    "explanation": "Četvorougao ima $4$ stranice i $2$ dijagonale, koje spajaju naspramna temena. Ukupno je nacrtala $4 + 2 = 6$ duži."
   },
   {
     "id": "mat-vrste-trouglova-q1",
@@ -1215,7 +1223,7 @@
     ],
     "answer": "c",
     "check": "pravougli",
-    "explanation": "U svakom od ta dva trougla ostao je ceo jedan ugao kvadrata, a to je pravi ugao. Trougao koji ima jedan pravi ugao jeste pravougli."
+    "explanation": "U svakom od ta dva trougla ostao je ceo jedan ugao kvadrata, a to je pravi ugao. Trougao koji ima jedan pravi ugao je pravougli."
   },
   {
     "id": "mat-krug-i-kruznica-q1",
@@ -1276,10 +1284,10 @@
     "topic": "mat-krug-i-kruznica",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Luka je šestarom nacrtao kružnicu. Pre crtanja je rastojanje između igle i olovke šestara podesio na $5\\text{ cm}$. Koliki je poluprečnik te kružnice?",
-    "answer": "5",
-    "check": "5",
-    "explanation": "Rastojanje između igle i olovke jednako je rastojanju od centra do kružnice, a to je poluprečnik. On je $5\\text{ cm}$."
+    "prompt": "Luka je šestarom nacrtao kružnicu. Pre crtanja je rastojanje između igle i olovke šestara podesio na $5\\text{ cm}$. Kružnica mu je bila premala, pa je rastojanje povećao za $2\\text{ cm}$ i nacrtao novu kružnicu. Koliki je poluprečnik nove kružnice?",
+    "answer": "7",
+    "check": "(+ 5 2)",
+    "explanation": "Rastojanje između igle i olovke jednako je rastojanju od centra do kružnice, a to je poluprečnik. Za novu kružnicu to rastojanje je $5 + 2 = 7\\text{ cm}$, pa je poluprečnik $7\\text{ cm}$."
   },
   {
     "id": "mat-krug-i-kruznica-q4",
@@ -1352,7 +1360,7 @@
           "label": "4"
         }
       ],
-      "alt": "Pravougaonik kojem su dve naspramne stranice dugačke po 7, a druge dve naspramne stranice dugačke po 4. Pored stranica su upisani brojevi 7, 4, 7 i 4."
+      "alt": "Pravougaonik čija su gornja i donja stranica dugačke po 7, a leva i desna po 4. Pored stranica su upisani brojevi 7, 4, 7 i 4."
     }
   },
   {
@@ -1387,7 +1395,7 @@
     "prompt": "Luka pravi okvir za sliku u obliku kvadrata. Jedna stranica okvira dugačka je $8\\text{ cm}$. Koliko centimetara imaju dve naspramne stranice okvira zajedno?",
     "answer": "16",
     "check": "(* 2 8)",
-    "explanation": "Kvadrat ima sve stranice jednake, pa je i naspramna strana duga $8\\text{ cm}$. Zajedno te dve strane imaju $8 + 8 = 16\\text{ cm}$."
+    "explanation": "Kvadrat ima sve stranice jednake, pa je i naspramna stranica dugačka $8\\text{ cm}$. Zajedno te dve stranice imaju $8 + 8 = 16\\text{ cm}$."
   },
   {
     "id": "mat-osobine-pravougaonika-i-kvadrata-q4",
@@ -1493,7 +1501,7 @@
     ],
     "answer": "b",
     "check": "lenjirom i šestarom",
-    "explanation": "Stranice meri lenjirom, a dužine prenosi šestarom. Nacrta jednu stranicu, pa iz njenih krajeva šestarom opiši lukove."
+    "explanation": "Stranice meri lenjirom, a dužine prenosi šestarom. Nacrtaj jednu stranicu, pa iz njenih krajeva šestarom opiši lukove."
   },
   {
     "id": "mat-konstrukcija-trougla-q2",
@@ -1524,10 +1532,10 @@
     "topic": "mat-konstrukcija-trougla",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Pera hoće da od tri štapića dugačka $4\\text{ cm}$, $7\\text{ cm}$ i $10\\text{ cm}$ složi trougao. Da to proveri, sabraće dužine dva kraća štapića. Koliki zbir će dobiti? Upiši broj centimetara.",
-    "answer": "11",
-    "check": "(+ 4 7)",
-    "explanation": "Kraći štapići su $4\\text{ cm}$ i $7\\text{ cm}$: $4 + 7 = 11$. Kako je $11$ više od $10$, trougao se može složiti."
+    "prompt": "Pera hoće da složi trougao od štapića dugačkih $4\\text{ cm}$, $7\\text{ cm}$ i $10\\text{ cm}$, a Mila od štapića dugačkih $3\\text{ cm}$, $5\\text{ cm}$ i $9\\text{ cm}$. Koliko od njih dvoje može da složi trougao? Upiši broj.",
+    "answer": "1",
+    "check": "(- 2 1)",
+    "explanation": "Trougao se može složiti samo ako je zbir dve kraće stranice veći od treće. Kod Pere je $4 + 7 = 11$, a $11$ je više od $10$, pa on može da složi trougao. Kod Mile je $3 + 5 = 8$, a $8$ je manje od $9$, pa trougao može da složi samo $1$ dete."
   },
   {
     "id": "mat-konstrukcija-trougla-q4",
@@ -1660,10 +1668,10 @@
     "topic": "mat-jedinice-duzine-mm-i-km",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Pera je nacrtao crtu od $5\\text{ cm}$, a Mila crtu od $60\\text{ mm}$. Za koliko milimetara je duža Milina crta? Upiši broj milimetara.",
+    "prompt": "Pera je nacrtao duž od $5\\text{ cm}$, a Mila duž od $60\\text{ mm}$. Za koliko milimetara je Milina duž duža od Perine? Upiši broj milimetara.",
     "answer": "10",
     "check": "(- 60 (* 5 10))",
-    "explanation": "$5\\text{ cm}$ je $50\\text{ mm}$. $60 - 50 = 10$, pa je Milina crta duža $10$ milimetara."
+    "explanation": "$5\\text{ cm}$ je $50\\text{ mm}$. $60 - 50 = 10$, pa je Milina duž duža $10$ milimetara."
   },
   {
     "id": "mat-jedinice-zapremine-q1",
@@ -2055,7 +2063,7 @@
           8
         ]
       ],
-      "alt": "Mreža ima 9 kolona i 3 reda. Levi mozaik je pravougaonik od 12 obojenih polja: 4 kolone i 3 redovi, uz levu ivicu. Peta kolona s leva je prazna. Desni mozaik je pravougaonik od 8 obojenih polja: 4 kolone i 2 gornja reda, uz desnu ivicu."
+      "alt": "Mreža ima 9 kolona i 3 reda. Levi mozaik je pravougaonik uz levu ivicu, širok 4 polja i visok sva 3 reda. Peta kolona s leva je prazna. Desni mozaik je pravougaonik uz desnu ivicu, širok 4 polja i visok 2 polja, u gornja dva reda."
     },
     "answer": "12",
     "check": "(max (* 4 3) (* 4 2))",

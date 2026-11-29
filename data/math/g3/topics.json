@@ -297,7 +297,7 @@
     "unit": "Brojevi",
     "kind": "concept",
     "name": "Decimalni zapis s jednom decimalom",
-    "summary": "Dužina od $3$ celih centimetara i $5$ milimetara zapisuje se kao $3{,}5$ centimetra: decimalni zapis pokazuje jedan deo od deset.",
+    "summary": "U $1$ centimetru ima $10$ milimetara, pa se dužina od $3$ cela centimetra i $5$ milimetara zapisuje kao $3{,}5$ centimetra: decimalni zapis pokazuje jedan deo od deset.",
     "mastery": [
       "dužinu izraženu u celim centimetrima i milimetrima zapiše decimalno s jednom decimalom",
       "pročita decimalni broj s jednom decimalom i kaže koliko ima celih i koliko desetina"

@@ -34,10 +34,10 @@
     "topic": "mat-prirodni-brojevi-do-milion",
     "level": "standard",
     "type": "numeric",
-    "prompt": "U salonu polovnih automobila brojači tri auta pokazuju $134528$ km, $134852$ km i $134582$ km. Koliko kilometara pokazuje brojač auta koji je najmanje vozio? Upiši taj broj.",
+    "prompt": "U salonu polovnih automobila brojači dva auta pokazuju $134852$ km i $134582$ km, a u oglasu za treći piše da je prešao $134$ hiljade $528$ kilometara. Koliko je kilometara prešao auto koji je najmanje vozio? Upiši taj broj ciframa.",
     "answer": "134528",
-    "check": "(min 134528 134852 134582)",
-    "explanation": "Sva tri broja imaju $134$ hiljade, pa uporedi ostatak: $528$ je manje od $582$ i od $852$. Najmanje je vozio auto čiji brojač pokazuje $134528$ kilometara."
+    "check": "(min 134852 134582 (+ (* 134 1000) 528))",
+    "explanation": "U oglasu piše $134$ hiljade $528$ kilometara, a to je $134528$ km. Sva tri broja imaju $134$ hiljade, pa uporedi ostatak: $528$ je manje od $582$ i od $852$. Najmanje je vozio auto koji je prešao $134528$ kilometara."
   },
   {
     "id": "mat-prirodni-brojevi-do-milion-q4",
@@ -228,7 +228,7 @@
       },
       {
         "id": "c",
-        "text": "udruživanje množenja"
+        "text": "združivanje množenja"
       }
     ],
     "answer": "b",
@@ -244,7 +244,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "zamenjivost i udruživanje množenja"
+        "text": "zamenjivost i združivanje množenja"
       },
       {
         "id": "b",
@@ -256,8 +256,8 @@
       }
     ],
     "answer": "a",
-    "check": "zamenjivost i udruživanje množenja",
-    "explanation": "Pera je zamenio mesta činiocima $37$ i $4$, pa je združio $25 \\cdot 4 = 100$. To su zamenjivost i udruživanje množenja.",
+    "check": "zamenjivost i združivanje množenja",
+    "explanation": "Pera je zamenio mesta činiocima $37$ i $4$, pa je združio $25 \\cdot 4 = 100$. To su zamenjivost i združivanje množenja.",
     "points_to": {
       "b": "mat-osobine-mnozenja",
       "c": "mat-osobine-mnozenja"
@@ -312,10 +312,10 @@
     "topic": "mat-izrazi-sa-promenljivom",
     "level": "standard",
     "type": "numeric",
-    "prompt": "U prodavnici je $a$ kutija sličica. U svakoj kutiji je $25$ paketa, a u svakom paketu $4$ sličice. Prodato je $45$ sličica i ostalo je $755$ sličica. Koliko kutija je u prodavnici?",
-    "answer": "8",
-    "check": "(/ (+ 755 45) 25 4)",
-    "explanation": "Izraz je $a \\cdot 25 \\cdot 4 - 45$, a njegova vrednost je $755$. Združi $25 \\cdot 4 = 100$, pa je $a \\cdot 100 - 45 = 755$, odnosno $a \\cdot 100 = 800$ i $a = 8$. Provera: $8 \\cdot 25 \\cdot 4 - 45 = 755$."
+    "prompt": "U prodavnici je $a$ kutija sličica. U svakoj kutiji je $25$ paketa, a u svakom paketu $4$ sličice. Prodato je $45$ sličica. Koliko sličica je ostalo? Zapiši izraz i izračunaj njegovu vrednost za $a = 8$. Upiši broj sličica.",
+    "answer": "755",
+    "check": "(- (* 8 25 4) 45)",
+    "explanation": "Izraz je $a \\cdot 25 \\cdot 4 - 45$. Združi $25 \\cdot 4 = 100$, pa za $a = 8$ dobija se $8 \\cdot 100 - 45 = 800 - 45 = 755$. Ostalo je $755$ sličica."
   },
   {
     "id": "mat-izrazi-sa-promenljivom-q4",
@@ -355,7 +355,7 @@
     "prompt": "Mila za priredbu kupuje sličice po $35$ dinara. Ima $500$ dinara, pa mora da važi $35 \\cdot x \\le 500$. Koliko najviše sličica može da kupi? Upiši $x$.",
     "answer": "14",
     "check": "(floor (/ 500 35))",
-    "explanation": "$35 \\cdot 14 = 490$, pa je to najviše $500$, i ostaje $500 - 490 = 10$. Ako uzme $15$ sličica, plati $35 \\cdot 15 = 525$, što je više od $500$. Zato je najveće rešenje $x = 14$."
+    "explanation": "Podeli $500$ sa $35$: stane $14$ puta, jer je $35 \\cdot 14 = 490$, i ostaje $10$ dinara. Za $15$ sličica treba $35 \\cdot 15 = 525$ dinara, a to je više od $500$. Zato je najveće rešenje $x = 14$."
   },
   {
     "id": "mat-jednacine-i-nejednacine-u-n0-q4",
@@ -383,11 +383,7 @@
     ],
     "answer": "b",
     "check": "x + 5 < 5",
-    "explanation": "Proveri sa $0$: $0 + 5 = 5$, pa nije manje od $5$, a svaki veći broj daje još više. Zato $x + 5 < 5$ nema rešenje. U ostalim nejednačinama bar jedan broj jeste rešenje: $1 + 5 > 5$, $0 \\cdot 5 < 5$ i $5 - 1 < 5$.",
-    "points_to": {
-      "a": "mat-nejednacine-sa-sabiranjem-i-oduzimanjem",
-      "d": "mat-nejednacine-sa-sabiranjem-i-oduzimanjem"
-    }
+    "explanation": "Proveri sa $0$: $0 + 5 = 5$, pa nije manje od $5$, a svaki veći broj daje još više. Zato $x + 5 < 5$ nema rešenje. U ostalim nejednačinama bar jedan broj jeste rešenje: $1 + 5 > 5$, $0 \\cdot 5 < 5$ i $5 - 1 < 5$."
   },
   {
     "id": "mat-zadaci-izraz-jednacina-nejednacina-q1",
@@ -567,10 +563,24 @@
     "id": "mat-uporedjivanje-razlomaka-po-brojiocu-q3",
     "topic": "mat-uporedjivanje-razlomaka-po-brojiocu",
     "level": "standard",
-    "type": "numeric",
-    "prompt": "Ana, Luka i Mila imaju tri jednake čokolade. Ana je pojela $\\frac{2}{8}$ svoje, Luka $\\frac{2}{5}$ svoje, a Mila $\\frac{1}{5}$ svoje. Ko je pojeo najviše čokolade? Upiši razlomak čiji je imenilac $5$.",
-    "answer": "2/5",
-    "check": "(/ 2 5)",
+    "type": "choice",
+    "prompt": "Ana, Luka i Mila imaju tri jednake čokolade. Ana je pojela $\\frac{2}{8}$ svoje, Luka $\\frac{2}{5}$ svoje, a Mila $\\frac{1}{5}$ svoje. Ko je pojeo najviše čokolade?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Ana"
+      },
+      {
+        "id": "b",
+        "text": "Luka"
+      },
+      {
+        "id": "c",
+        "text": "Mila"
+      }
+    ],
+    "answer": "b",
+    "check": "Luka",
     "explanation": "Luka i Mila imaju isti imenilac $5$, a $2 > 1$, pa je Luka pojeo više od Mile. Luka i Ana imaju isti brojilac $2$, a $5 < 8$, pa je Luka pojeo više i od Ane. Najviše čokolade pojeo je Luka: $\\frac{2}{5}$."
   },
   {
@@ -599,10 +609,7 @@
     ],
     "answer": "c",
     "check": "$\\frac{1}{6}$, $\\frac{3}{6}$, $\\frac{3}{4}$",
-    "explanation": "Od $\\frac{1}{6}$ i $\\frac{3}{6}$ veći je $\\frac{3}{6}$, jer su im imenioci jednaki. Od $\\frac{3}{6}$ i $\\frac{3}{4}$ veći je $\\frac{3}{4}$, jer su im brojioci jednaki. Redosled je $\\frac{1}{6}$, $\\frac{3}{6}$, $\\frac{3}{4}$.",
-    "points_to": {
-      "b": "mat-uporedjivanje-razlomaka"
-    }
+    "explanation": "Od $\\frac{1}{6}$ i $\\frac{3}{6}$ veći je $\\frac{3}{6}$, jer su im imenioci jednaki. Od $\\frac{3}{6}$ i $\\frac{3}{4}$ veći je $\\frac{3}{4}$, jer su im brojioci jednaki. Redosled je $\\frac{1}{6}$, $\\frac{3}{6}$, $\\frac{3}{4}$."
   },
   {
     "id": "mat-jednakost-razlomaka-q1",
@@ -633,36 +640,36 @@
     "topic": "mat-jednakost-razlomaka",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Proširi razlomak $\\frac{2}{3}$ tako da mu imenilac bude $12$. Upiši razlomak čiji je imenilac $12$.",
-    "answer": "8/12",
-    "check": "(/ 8 12)",
-    "explanation": "Imenilac $3$ pomnožen je sa $4$: $3 \\cdot 4 = 12$. I brojilac pomnoži sa $4$: $2 \\cdot 4 = 8$. Dobija se $\\frac{8}{12}$."
+    "prompt": "Proširi razlomak $\\frac{2}{3}$ tako da mu imenilac bude $12$. Koliki je tada njegov brojilac? Upiši broj.",
+    "answer": "8",
+    "check": "(* 2 4)",
+    "explanation": "Imenilac $3$ pomnožen je sa $4$: $3 \\cdot 4 = 12$. I brojilac pomnoži sa $4$: $2 \\cdot 4 = 8$. Razlomak je $\\frac{8}{12}$, pa je brojilac $8$."
   },
   {
     "id": "mat-jednakost-razlomaka-q3",
     "topic": "mat-jednakost-razlomaka",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Mama je kolač isekla na $12$ jednakih komada. Deca su pojela obojeni deo kolača na slici. Kojim razlomkom se zapisuje pojedeni deo kolača? Upiši razlomak čiji je imenilac $4$.",
+    "prompt": "Mama je kolač isekla na $12$ jednakih komada. Deca su pojela obojeni deo kolača na slici. Taj deo zapisuje se razlomkom čiji je imenilac $3$. Koliki je njegov brojilac? Upiši broj.",
+    "answer": "2",
+    "check": "(/ 8 4)",
+    "explanation": "Kolač ima $12$ jednakih komada, a pojelo se $8$: to je $\\frac{8}{12}$ kolača. Jedna trećina kolača ima $4$ komada, a $8$ komada su dve trećine. Taj deo je $\\frac{2}{3}$ kolača, pa je brojilac $2$.",
     "figure": {
       "kind": "pie",
       "parts": 12,
-      "shaded": 9,
-      "alt": "Kolač u obliku kruga ima 12 jednakih delova. Obojeno je 9 delova, a 3 dela nisu obojena."
-    },
-    "answer": "3/4",
-    "check": "(/ 3 4)",
-    "explanation": "Kolač ima $12$ jednakih komada, a pojelo se $9$: to je $\\frac{9}{12}$ kolača. Svaka četvrtina kolača ima $3$ komada, a $9$ komada su $3$ četvrtine. Pojelo se $\\frac{3}{4}$ kolača."
+      "shaded": 8,
+      "alt": "Kolač u obliku kruga ima 12 jednakih delova. Obojeno je 8 delova, a 4 dela nisu obojena."
+    }
   },
   {
     "id": "mat-jednakost-razlomaka-q4",
     "topic": "mat-jednakost-razlomaka",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Luka je imao čokoladu od $6$ jednakih kockica. Pojeo je $2$ kockice, a $1$ kockicu je dao sestri. Koji deo čokolade više nema? Upiši razlomak čiji je imenilac $12$.",
-    "answer": "6/12",
-    "check": "(/ (* (+ 2 1) 2) (* 6 2))",
-    "explanation": "Luka više nema $2 + 1 = 3$ kockice od $6$, to jest $\\frac{3}{6}$ čokolade. Brojilac i imenilac pomnoži sa $2$: $3 \\cdot 2 = 6$ i $6 \\cdot 2 = 12$. Traženi razlomak je $\\frac{6}{12}$."
+    "prompt": "Luka je imao čokoladu od $6$ jednakih kockica. Pojeo je $3$ kockice, a $1$ kockicu je dao sestri. Koji deo čokolade više nema? Zapiši ga razlomkom čiji je imenilac $12$. Koliki je brojilac tog razlomka? Upiši broj.",
+    "answer": "8",
+    "check": "(* (+ 3 1) 2)",
+    "explanation": "Luka više nema $3 + 1 = 4$ kockice od $6$, to jest $\\frac{4}{6}$ čokolade. Brojilac i imenilac pomnoži sa $2$: $4 \\cdot 2 = 8$ i $6 \\cdot 2 = 12$. Razlomak je $\\frac{8}{12}$, pa je brojilac $8$."
   },
   {
     "id": "mat-sabiranje-razlomaka-jednaki-imenioci-q1",
@@ -719,7 +726,7 @@
     "topic": "mat-decimalni-zapis-dve-decimale",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Koliko para ima $3{,}45$ dinara?",
+    "prompt": "U $1$ dinaru ima $100$ para. Koliko para ima $3{,}45$ dinara?",
     "answer": "345",
     "check": "(+ (* 3 100) 45)",
     "explanation": "U $1$ dinaru ima $100$ para. Tri cela dinara su $300$ para, a $45$ stotina dinara je $45$ para. Zajedno je $345$ para."
@@ -729,7 +736,10 @@
     "topic": "mat-decimalni-zapis-dve-decimale",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Mila je stavila lenjir pored olovke. Razmak između susednih brojeva je $1\\text{ cm}$, to jest $10\\text{ mm}$. Prva tačka pokazuje početak olovke, a druga njen kraj, na četvrtini puta između brojeva $2$ i $3$. Koliko je centimetara dugačka olovka? Odgovori decimalnim brojem s dve decimale.",
+    "prompt": "Mila je stavila lenjir pored olovke. Razmak između susednih brojeva je $1\\text{ cm}$, to jest $10\\text{ mm}$. Prva tačka pokazuje početak olovke, a druga njen kraj, na četvrtini puta od broja $2$ ka broju $3$. Koliko je centimetara dugačka olovka? Odgovori decimalnim brojem s dve decimale.",
+    "answer": "2.25",
+    "check": "2.25",
+    "explanation": "Četvrtina puta između $2$ i $3$ je $2\\text{ mm}$ i pol, to jest $0{,}25\\text{ cm}$. Olovka je dugačka $2{,}25\\text{ cm}$.",
     "figure": {
       "kind": "numberline",
       "min": 0,
@@ -739,11 +749,8 @@
         0,
         2.25
       ],
-      "alt": "Lenjir sa brojevima od 0 do 6. Jedna tačka stoji iznad broja 0, a druga tačka stoji na četvrtini puta između brojeva 2 i 3."
-    },
-    "answer": "2.25",
-    "check": "2.25",
-    "explanation": "Četvrtina puta između $2$ i $3$ je $2\\text{ mm}$ i pol, to jest $0{,}25\\text{ cm}$. Olovka je dugačka $2{,}25\\text{ cm}$."
+      "alt": "Lenjir sa brojevima od 0 do 6. Jedna tačka stoji iznad broja 0, a druga tačka stoji na četvrtini puta od broja 2 ka broju 3."
+    }
   },
   {
     "id": "mat-decimalni-zapis-dve-decimale-q4",
@@ -782,7 +789,7 @@
       },
       {
         "id": "c",
-        "text": "$1{,}90$"
+        "text": "$2{,}80$"
       }
     ],
     "answer": "a",
@@ -1223,7 +1230,7 @@
     "prompt": "Na geografskoj karti svako polje mreže je kvadrat čija je stranica pola kilometra. Jezero zauzima obojena polja na slici. Koliko kvadratnih metara površine ima jezero? Upiši broj.",
     "answer": "750000",
     "check": "(* 3 500 500)",
-    "explanation": "Jezero zauzima $3$ polja. Pola kilometra je $500\\text{ m}$, pa se svako polje može prekriti sa $500 \\cdot 500 = 250000$ kvadrata od $1\\text{ m}^2$. $3 \\cdot 250000 = 750000$, pa jezero ima $750000\\text{ m}^2$.",
+    "explanation": "Jezero zauzima $3$ polja. Pola kilometra je $500\\text{ m}$, pa u svako polje stane $500 \\cdot 500 = 250000$ kvadrata od $1\\text{ m}^2$. $3 \\cdot 250000 = 750000$, pa jezero ima $750000\\text{ m}^2$.",
     "figure": {
       "kind": "grid",
       "cols": 3,
@@ -1307,30 +1314,27 @@
     ],
     "answer": "a",
     "check": "1",
-    "explanation": "Kocka ivice $1\\text{ dm}$ ima zapreminu $1\\text{ dm}^3$. Kubni decimetar i litar su jednaki: $1\\text{ dm}^3 = 1\\text{ l}$, pa u kocku stane $1$ litar vode.",
-    "points_to": {
-      "c": "mat-jedinice-zapremine"
-    }
+    "explanation": "Kocka ivice $1\\text{ dm}$ ima zapreminu $1\\text{ dm}^3$. Kubni decimetar i litar su jednaki: $1\\text{ dm}^3 = 1\\text{ l}$, pa u kocku stane $1$ litar vode."
   },
   {
     "id": "mat-jedinice-zapremine-tela-q3",
     "topic": "mat-jedinice-zapremine-tela",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Mila je u kockastu posudu čija je ivica dugačka $2\\text{ dm}$ sipala vodu do vrha. Koliko decilitara vode stalo je u posudu? Upiši broj decilitara.",
+    "prompt": "Mila je u posudu zapremine $8\\text{ dm}^3$ sipala vodu do vrha. Koliko je decilitara vode stalo u posudu? Upiši broj decilitara.",
     "answer": "80",
-    "check": "(* 2 2 2 10)",
-    "explanation": "U jednom sloju posude stane $2 \\cdot 2 = 4$ kockice ivice $1\\text{ dm}$, a slojeva ima $2$, pa je zapremina $8\\text{ dm}^3$. To je $8$ litara, a $8 \\cdot 10 = 80$, pa u posudu stane $80$ decilitara vode."
+    "check": "(* 8 10)",
+    "explanation": "Kubni decimetar je litar, pa u posudi ima $8$ litara vode. U $1\\text{ l}$ ima $10\\text{ dl}$, pa je $8 \\cdot 10 = 80$, to jest $80$ decilitara vode."
   },
   {
     "id": "mat-jedinice-zapremine-tela-q4",
     "topic": "mat-jedinice-zapremine-tela",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Pera je napunio kockasti akvarijum čija je ivica dugačka $3\\text{ dm}$, pa je svu vodu sipao u flaše od $500\\text{ ml}$. Koliko je flaša napunio? Upiši broj.",
+    "prompt": "Pera je napunio akvarijum zapremine $27\\text{ dm}^3$, pa je svu vodu sipao u flaše od $500\\text{ ml}$. Koliko je flaša napunio? Upiši broj.",
     "answer": "54",
-    "check": "(/ (* 3 3 3 1000) 500)",
-    "explanation": "Akvarijum ima zapreminu $3 \\cdot 3 \\cdot 3 = 27\\text{ dm}^3$, što je $27$ litara. $27\\text{ l}$ je $27000\\text{ ml}$, a $27000 : 500 = 54$, pa je Pera napunio $54$ flaše."
+    "check": "(/ (* 27 1000) 500)",
+    "explanation": "Kubni decimetar je litar, pa u akvarijumu ima $27$ litara vode. $27\\text{ l}$ je $27000\\text{ ml}$, a $27000 : 500 = 54$, pa je Pera napunio $54$ flaše."
   },
   {
     "id": "mat-povrsina-kvadrata-i-pravougaonika-q1",

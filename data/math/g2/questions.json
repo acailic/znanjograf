@@ -24,7 +24,7 @@
     "topic": "mat-najbliza-desetica",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Na brojevnoj pravoj označen je broj $86$. Koja mu je desetica najbliža?",
+    "prompt": "Na brojevnoj pravoj označena je tačka. Koja joj je desetica najbliža? Upiši broj.",
     "answer": "90",
     "check": "90",
     "explanation": "Broj $86$ nalazi se između $80$ i $90$, a bliži je broju $90$.",
@@ -36,7 +36,7 @@
       "marks": [
         86
       ],
-      "alt": "Brojevna prava od 60 do 100 na kojoj su upisani brojevi 60, 70, 80, 90 i 100. Tačka stoji između 80 i 90, bliže broju 90."
+      "alt": "Brojevna prava od 60 do 100 na kojoj su upisani brojevi 60, 70, 80, 90 i 100. Tačka označava broj 86 i stoji između brojeva 80 i 90."
     }
   },
   {
@@ -174,10 +174,6 @@
       {
         "id": "c",
         "text": "činilac"
-      },
-      {
-        "id": "d",
-        "text": "količnik"
       }
     ]
   },
@@ -244,10 +240,10 @@
     "topic": "mat-tablicno-deljenje",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Pera ima $54$ sličice i deli ih podjednako u $9$ kutija. Koliko sličica bude u svakoj kutiji?",
+    "prompt": "Pera ima $54$ sličice. Rasporedio ih je podjednako u $9$ kutija. Koliko sličica ima u svakoj kutiji?",
     "answer": "6",
     "check": "(/ 54 9)",
-    "explanation": "$9 \\cdot 6 = 54$, pa u svakoj kutiji bude $6$ sličica."
+    "explanation": "$9 \\cdot 6 = 54$, pa u svakoj kutiji ima $6$ sličica."
   },
   {
     "id": "mat-tablicno-deljenje-q4",
@@ -264,19 +260,33 @@
     "topic": "mat-mnozenje-nulom-i-jedinicom",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Koliko je $8 \\cdot 0$?",
+    "prompt": "Mila ima $8$ praznih kutija za sličice. Koliko sličica ima u tim kutijama? Upiši broj.",
     "answer": "0",
     "check": "(* 8 0)",
-    "explanation": "Broj pomnožen nulom uvek je nula."
+    "explanation": "U svakoj od $8$ kutija ima $0$ sličica. To je $8 \\cdot 0$, a broj pomnožen nulom uvek je nula: u kutijama nema ni jedne sličice."
   },
   {
     "id": "mat-mnozenje-nulom-i-jedinicom-q2",
     "topic": "mat-mnozenje-nulom-i-jedinicom",
     "level": "basic",
-    "type": "numeric",
+    "type": "choice",
     "prompt": "Koliko je $1 \\cdot 9$?",
-    "answer": "9",
-    "check": "(* 1 9)",
+    "choices": [
+      {
+        "id": "a",
+        "text": "$1$"
+      },
+      {
+        "id": "b",
+        "text": "$9$"
+      },
+      {
+        "id": "c",
+        "text": "$10$"
+      }
+    ],
+    "answer": "b",
+    "check": "9",
     "explanation": "Broj pomnožen jedinicom ostaje isti: $9$."
   },
   {
@@ -284,29 +294,43 @@
     "topic": "mat-mnozenje-nulom-i-jedinicom",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Koliko je $0$ dinara u $7$ jednakih delova? Koliko dinara bude u svakom delu?",
+    "prompt": "Mila je dobila zadatak da svoj novac podeli na $7$ jednakih delova, ali nije imala ni jednog dinara. Koliko dinara ima u svakom delu? Upiši broj.",
     "answer": "0",
     "check": "(/ 0 7)",
-    "explanation": "Nula podeljena na sedam jednakih delova jeste nula u svakom delu."
+    "explanation": "Mila nema ništa, to jest nula dinara. Nula podeljena na sedam jednakih delova je nula u svakom delu: $0 : 7 = 0$."
   },
   {
     "id": "mat-mnozenje-nulom-i-jedinicom-q4",
     "topic": "mat-mnozenje-nulom-i-jedinicom",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Mila ima $1$ paket s $9$ sličica, a Luka ima $9$ paketa s $0$ sličica. Koliko sličica imaju zajedno?",
-    "answer": "9",
-    "check": "(+ (* 1 9) (* 9 0))",
-    "explanation": "Mila ima $1 \\cdot 9 = 9$ sličica, a Luka $9 \\cdot 0 = 0$ sličica. Zajedno imaju $9 + 0 = 9$ sličica."
+    "prompt": "Mila ima $1$ paket s $4$ sličice i $1$ paket s $3$ sličice, a Luka ima $9$ paketa s $0$ sličica. Koliko sličica imaju zajedno?",
+    "answer": "7",
+    "check": "(+ (* 1 4) (* 1 3) (* 9 0))",
+    "explanation": "Mila ima $1 \\cdot 4 = 4$ sličice u jednom paketu i $1 \\cdot 3 = 3$ sličice u drugom. Luka ima $9 \\cdot 0 = 0$ sličica. Zajedno imaju $4 + 3 + 0 = 7$ sličica."
   },
   {
     "id": "mat-osobine-mnozenja-q1",
     "topic": "mat-osobine-mnozenja",
     "level": "basic",
-    "type": "numeric",
+    "type": "choice",
     "prompt": "Mila zna da je $3 \\cdot 8 = 24$. Napisala je $8 \\cdot 3$. Koliko je $8 \\cdot 3$?",
-    "answer": "24",
-    "check": "(* 8 3)",
+    "choices": [
+      {
+        "id": "a",
+        "text": "$11$"
+      },
+      {
+        "id": "b",
+        "text": "$24$"
+      },
+      {
+        "id": "c",
+        "text": "$32$"
+      }
+    ],
+    "answer": "b",
+    "check": "24",
     "explanation": "Kad se činioci zamene mesta, proizvod se ne menja: $8 \\cdot 3 = 3 \\cdot 8 = 24$."
   },
   {
@@ -324,10 +348,10 @@
     "topic": "mat-osobine-mnozenja",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Koji broj treba upisati da jednakost bude tačna: $7 \\cdot 6 = 6 \\cdot \\square$?",
-    "answer": "7",
-    "check": "7",
-    "explanation": "Činioci su samo zamenili mesta: $7 \\cdot 6 = 6 \\cdot 7 = 42$."
+    "prompt": "Koji broj treba upisati da jednakost bude tačna: $5 \\cdot 7 \\cdot 2 = 7 \\cdot \\square$?",
+    "answer": "10",
+    "check": "(* 5 2)",
+    "explanation": "Zamene se mesta činilaca: $5 \\cdot 7 \\cdot 2 = 7 \\cdot 5 \\cdot 2$. Zatim se združe $5 \\cdot 2 = 10$, pa je $7 \\cdot 5 \\cdot 2 = 7 \\cdot 10$. U kvadratić treba upisati $10$."
   },
   {
     "id": "mat-osobine-mnozenja-q4",
@@ -521,7 +545,7 @@
     "topic": "mat-razlomci-oblika-jedna-n",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Luka je imao $40$ dinara. Za sladoled je dao $8$ dinara. Koji deo novca je potrošio? Odgovori razlomkom čiji je brojilac $1$.",
+    "prompt": "Luka je imao $40$ dinara. Za sladoled je dao $8$ dinara. Koji deo novca je potrošio? Odgovori razlomkom.",
     "answer": "1/5",
     "check": "(/ 1 (/ 40 8))",
     "explanation": "$40 : 8 = 5$, znači $8$ dinara je jedan od $5$ jednakih delova. Potrošeni deo je $\\frac{1}{5}$ novca."
@@ -531,7 +555,7 @@
     "topic": "mat-sastavljanje-novca",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Mila hoće da napravi $70$ dinara. Ima novčanicu od $50$ dinara. Koliko joj dinara još treba?",
+    "prompt": "Mila hoće da složi $70$ dinara. Ima novčanicu od $50$ dinara. Koliko joj dinara još treba?",
     "answer": "20",
     "check": "(- 70 50)",
     "explanation": "Od $50$ do $70$ dinara treba još $20$ dinara: $70 - 50 = 20$. To je kovanica od $20$ dinara ili dve kovanice od $10$ dinara."
@@ -551,10 +575,7 @@
     "topic": "mat-sastavljanje-novca",
     "level": "standard",
     "type": "choice",
-    "prompt": "Koja kombinacija novčanica i kovanica daje tačno $70$ dinara?",
-    "answer": "a",
-    "check": "novčanica od $50$ dinara i dve kovanice od $10$ dinara",
-    "explanation": "Novčanica od $50$ dinara i dve kovanice od $10$ dinara daju $70$ dinara. Novčanica od $60$ dinara ne postoji, a novčanica od $50$ i kovanica od $10$ dinara daju samo $60$ dinara.",
+    "prompt": "Koje novčanice i kovanice zajedno daju tačno $70$ dinara?",
     "choices": [
       {
         "id": "a",
@@ -568,7 +589,10 @@
         "id": "c",
         "text": "novčanica od $50$ dinara i kovanica od $10$ dinara"
       }
-    ]
+    ],
+    "answer": "a",
+    "check": "novčanica od $50$ dinara i dve kovanice od $10$ dinara",
+    "explanation": "Novčanica od $50$ dinara i dve kovanice od $10$ dinara daju $70$ dinara. Novčanica od $60$ dinara ne postoji, a novčanica od $50$ i kovanica od $10$ dinara daju samo $60$ dinara."
   },
   {
     "id": "mat-sastavljanje-novca-q4",
@@ -703,7 +727,10 @@
     "topic": "mat-prikaz-podataka",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Na dijagramu je koliko dece je izabralo koje voće. Luka pravi tabelu i u nju upisuje i red ukupno. Koliko treba da upiše u red ukupno?",
+    "prompt": "Dijagram pokazuje koliko dece je izabralo koje voće. Luka pravi tabelu i u nju upisuje i red ukupno. Koliko treba da upiše u red ukupno?",
+    "answer": "19",
+    "check": "(+ 8 5 6)",
+    "explanation": "U red ukupno ide zbir svih podataka: $8 + 5 + 6 = 19$. U taj red treba upisati $19$.",
     "figure": {
       "kind": "bars",
       "title": "Najdraže voće",
@@ -718,10 +745,7 @@
         6
       ],
       "alt": "Stubičasti dijagram Najdraže voće sa tri stuba. Jabuka: 8, kruška: 5 i banana: 6."
-    },
-    "answer": "19",
-    "check": "(+ 8 5 6)",
-    "explanation": "U red ukupno ide zbir svih podataka: $8 + 5 + 6 = 19$. U taj red treba upisati $19$."
+    }
   },
   {
     "id": "mat-prikaz-podataka-q4",
@@ -763,9 +787,6 @@
     "level": "basic",
     "type": "choice",
     "prompt": "Koliko krajeva ima duž?",
-    "answer": "c",
-    "check": "dva",
-    "explanation": "Duž je deo prave sa početkom i krajem: ima dva kraja.",
     "choices": [
       {
         "id": "a",
@@ -779,7 +800,10 @@
         "id": "c",
         "text": "dva"
       }
-    ]
+    ],
+    "answer": "c",
+    "check": "dva",
+    "explanation": "Duž je deo prave s početkom i krajem: ima dva kraja."
   },
   {
     "id": "mat-prava-poluprava-duz-q3",
@@ -864,22 +888,10 @@
     "topic": "mat-duzina-izlomljene-linije",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Razmak između susednih brojeva na lenjiru je $1\\text{ cm}$. Tri duži su jedna do druge: od broja $3$ do $7$, od $7$ do $10$ i od $10$ do $16$. Kolika je dužina te izlomljene linije?",
-    "answer": "13",
-    "check": "(+ (- 7 3) (- 10 7) (- 16 10))",
-    "explanation": "Prva duž je duga $4\\text{ cm}$, druga $3\\text{ cm}$ i treća $6\\text{ cm}$: zajedno $13\\text{ cm}$.",
-    "figure": {
-      "kind": "numberline",
-      "min": 0,
-      "max": 16,
-      "marks": [
-        3,
-        7,
-        10,
-        16
-      ],
-      "alt": "Lenjir sa brojevima od 0 do 16 i oznakama na brojevima 3, 7, 10 i 16."
-    }
+    "prompt": "Od kuće do škole vode dve staze. Prva ima tri ravna dela: $38\\text{ m}$, $27\\text{ m}$ i $31\\text{ m}$. Druga ima dva dela: $55\\text{ m}$ i $24\\text{ m}$. Koliko je prva staza duža od druge?",
+    "answer": "17",
+    "check": "(- (+ 38 27 31) (+ 55 24))",
+    "explanation": "Dužina svake staze zbir je dužina njenih delova. Prva staza je duga $38 + 27 + 31 = 96$ m, a druga $55 + 24 = 79$ m. Prva je duža za $96 - 79 = 17$ m."
   },
   {
     "id": "mat-obim-figure-q1",
@@ -1187,9 +1199,6 @@
     "level": "basic",
     "type": "choice",
     "prompt": "Dve figure su istog oblika i iste veličine, pa se mogu tačno poklopiti. Kako se zovu te figure?",
-    "answer": "b",
-    "check": "podudarne",
-    "explanation": "Figure istog oblika i iste veličine koje se mogu poklopiti zovu se podudarne.",
     "choices": [
       {
         "id": "a",
@@ -1201,9 +1210,12 @@
       },
       {
         "id": "c",
-        "text": "simetrične"
+        "text": "okrenute"
       }
-    ]
+    ],
+    "answer": "b",
+    "check": "podudarne",
+    "explanation": "Figure istog oblika i iste veličine koje se mogu poklopiti zovu se podudarne."
   },
   {
     "id": "mat-podudarne-figure-q2",
@@ -1211,9 +1223,6 @@
     "level": "basic",
     "type": "choice",
     "prompt": "Dva kvadrata imaju stranice od $5\\text{ cm}$. Da li su podudarni?",
-    "answer": "a",
-    "check": "jesu, jer su istog oblika i iste veličine",
-    "explanation": "Kvadrati sa istim stranicama istog su oblika i iste veličine: podudarni su.",
     "choices": [
       {
         "id": "a",
@@ -1221,13 +1230,16 @@
       },
       {
         "id": "b",
-        "text": "nisu, jer su oba kvadrati"
+        "text": "nisu, jer su to dva različita kvadrata"
       },
       {
         "id": "c",
-        "text": "nisu, jer imaju po četiri ugla"
+        "text": "nisu, jer su možda različito okrenuti"
       }
-    ]
+    ],
+    "answer": "a",
+    "check": "jesu, jer su istog oblika i iste veličine",
+    "explanation": "Kvadrati sa istim stranicama istog su oblika i iste veličine: podudarni su."
   },
   {
     "id": "mat-podudarne-figure-q3",
@@ -1235,33 +1247,30 @@
     "level": "standard",
     "type": "choice",
     "prompt": "Trougao ima stranice od $4\\text{ cm}$, $5\\text{ cm}$ i $6\\text{ cm}$. Koji od ponuđenih trouglova je njemu podudaran?",
-    "answer": "b",
-    "check": "trougao sa stranicama $6\\text{ cm}$, $5\\text{ cm}$ i $4\\text{ cm}$",
-    "explanation": "Podudaran je trougao sa istim trima stranicama, ma u kom redosledu bile navedene.",
     "choices": [
       {
         "id": "a",
-        "text": "trougao sa stranicama $4\\text{ cm}$, $5\\text{ cm}$ i $7\\text{ cm}$"
+        "text": "trougao s stranicama $4\\text{ cm}$, $5\\text{ cm}$ i $7\\text{ cm}$"
       },
       {
         "id": "b",
-        "text": "trougao sa stranicama $6\\text{ cm}$, $5\\text{ cm}$ i $4\\text{ cm}$"
+        "text": "trougao s stranicama $6\\text{ cm}$, $5\\text{ cm}$ i $4\\text{ cm}$"
       },
       {
         "id": "c",
-        "text": "trougao sa stranicama $5\\text{ cm}$, $5\\text{ cm}$ i $6\\text{ cm}$"
+        "text": "trougao s stranicama $5\\text{ cm}$, $5\\text{ cm}$ i $6\\text{ cm}$"
       }
-    ]
+    ],
+    "answer": "b",
+    "check": "trougao s stranicama $6\\text{ cm}$, $5\\text{ cm}$ i $4\\text{ cm}$",
+    "explanation": "Podudaran je trougao s istim trima stranicama, ma u kom redosledu bile navedene."
   },
   {
     "id": "mat-podudarne-figure-q4",
     "topic": "mat-podudarne-figure",
     "level": "standard",
     "type": "choice",
-    "prompt": "Dva pravougaonika imaju stranice $6\\text{ cm}$ i $4\\text{ cm}$, odnosno $4\\text{ cm}$ i $6\\text{ cm}$. Šta može da se kaže za njih?",
-    "answer": "a",
-    "check": "podudarni su, jer svaki ima iste stranice kao drugi",
-    "explanation": "Redosled stranica ne menja veličinu: pravougaonici su podudarni.",
+    "prompt": "Prvi pravougaonik ima stranice od $6\\text{ cm}$ i $4\\text{ cm}$, a drugi od $4\\text{ cm}$ i $6\\text{ cm}$. Šta može da se kaže za njih?",
     "choices": [
       {
         "id": "a",
@@ -1275,7 +1284,10 @@
         "id": "c",
         "text": "nisu podudarni, jer nisu kvadrati"
       }
-    ]
+    ],
+    "answer": "a",
+    "check": "podudarni su, jer svaki ima iste stranice kao drugi",
+    "explanation": "Redosled stranica ne menja veličinu: pravougaonici su podudarni."
   },
   {
     "id": "mat-simetricne-figure-q1",
@@ -1427,24 +1439,24 @@
     "prompt": "Osa simetrije je uspravna prava kroz srednju kolonu mreže od tri kolone. Tačka je u prvoj koloni, levo od ose. U kojoj koloni je njen odraz?",
     "answer": "3",
     "check": "3",
-    "explanation": "Odraz je jednako udaljen s druge strane ose: dva polja desno od srednje kolone jeste treća kolona."
+    "explanation": "Odraz je jednako udaljen s druge strane ose: tačka je jedno polje levo od srednje kolone, pa je njen odraz jedno polje desno od nje, u trećoj koloni."
   },
   {
     "id": "mat-dopunjavanje-simetricne-figure-q2",
     "topic": "mat-dopunjavanje-simetricne-figure",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Osa simetrije je uspravna prava. Tačka je $3$ polja levo od ose. Koliko polja desno od ose je njen odraz?",
-    "answer": "3",
-    "check": "3",
-    "explanation": "Odraz tačke jednako je udaljen od ose, ali s druge strane: $3$ polja."
+    "prompt": "Osa simetrije je uspravna prava. Tačka je $3$ polja levo od ose. Na koliko polja udesno od te tačke nalazi se njen odraz? Upiši broj.",
+    "answer": "6",
+    "check": "(+ 3 3)",
+    "explanation": "Odraz tačke jednako je udaljen od ose, ali s druge strane: $3$ polja desno od ose. Zato je odraz $3 + 3 = 6$ polja udesno od tačke."
   },
   {
     "id": "mat-dopunjavanje-simetricne-figure-q3",
     "topic": "mat-dopunjavanje-simetricne-figure",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Osa simetrije je srednja kolona mreže na slici. Lik se dopunjuje s desne strane ose. Koliko polja treba obojiti s desne strane?",
+    "prompt": "Osa simetrije je uspravna prava kroz srednju kolonu mreže na slici. Lik se dopunjuje s desne strane ose. Koliko polja treba obojiti s desne strane?",
     "answer": "3",
     "check": "3",
     "explanation": "Svako obojeno polje levo od ose ima svoj odraz desno: tri polja levo znače i tri polja desno.",
@@ -1474,10 +1486,10 @@
     "topic": "mat-dopunjavanje-simetricne-figure",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Figura treba da bude simetrična u odnosu na osu. Levo od ose obojena su $4$ polja, a desno $2$ polja, svako naspram jednog obojenog polja levo od ose. Koliko polja treba dopuniti desno?",
-    "answer": "2",
-    "check": "(- 4 2)",
-    "explanation": "S obe strane ose mora biti jednako polja: $4 - 2 = 2$, pa desno nedostaju $2$ polja."
+    "prompt": "Figura treba da bude simetrična u odnosu na osu. Levo od ose obojeno je $5$ polja, a desno su za sada obojena samo $2$ odraza. Koliko polja treba dopuniti desno?",
+    "answer": "3",
+    "check": "(- 5 2)",
+    "explanation": "S obe strane ose mora biti jednako polja: $5 - 2 = 3$, pa desno nedostaju $3$ polja."
   },
   {
     "id": "mat-jedinice-duzine-q1",
@@ -1504,10 +1516,10 @@
     "topic": "mat-jedinice-duzine",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Traka je dugačka $50\\text{ cm}$. Koliko joj centimetara nedostaje do $1\\text{ m}$?",
-    "answer": "50",
-    "check": "(- 100 50)",
-    "explanation": "U $1\\text{ m}$ ima $100\\text{ cm}$. Do $100\\text{ cm}$ traci nedostaje $100 - 50 = 50\\text{ cm}$."
+    "prompt": "Traka je dugačka $30\\text{ cm}$. Koliko joj centimetara nedostaje do $1\\text{ m}$?",
+    "answer": "70",
+    "check": "(- 100 30)",
+    "explanation": "U $1\\text{ m}$ ima $100\\text{ cm}$. Do $100\\text{ cm}$ traci nedostaje $100 - 30 = 70\\text{ cm}$."
   },
   {
     "id": "mat-jedinice-duzine-q4",
@@ -1668,16 +1680,16 @@
     "topic": "mat-citanje-vremena",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Koliko minuta pokazuje velika kazaljka na časovniku? Upiši broj.",
+    "prompt": "Mila je počela da čita tačno u $10$ sati. Kad je završila, časovnik je pokazivao vreme sa slike. Koliko minuta je čitala? Upiši broj minuta.",
+    "answer": "25",
+    "check": "(* 5 5)",
+    "explanation": "Mala kazaljka je malo iza broja $10$, pa je prošlo malo više od $10$ sati. Velika kazaljka pokazuje na broj $5$, a to je $25$ minuta. Mila je čitala $25$ minuta.",
     "figure": {
       "kind": "clock",
       "alt": "Časovnik na kojem velika kazaljka pokazuje na broj 5, a mala kazaljka je malo iza broja 10.",
       "hour": 10,
       "minute": 25
-    },
-    "answer": "25",
-    "check": "(* 5 5)",
-    "explanation": "Velika kazaljka pokazuje minute. Od broja $1$ do broja $5$ pet je koraka po $5$ minuta: $5$, $10$, $15$, $20$, $25$. To je $25$ minuta."
+    }
   },
   {
     "id": "mat-jedinice-vremena-q1",

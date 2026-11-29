@@ -2,14 +2,14 @@
   {
     "topic": "mat-brojevi-do-1000",
     "requires": "mat-brojevi-do-100",
-    "strength": "hard",
-    "reason": "Brojevi prve hiljade grade se od stotina i desetica, pa učenik mora da poznaje brojeve do $100$."
+    "strength": "soft",
+    "reason": "Brojevi do $100$ pomažu učeniku da od stotina, desetica i jedinica sastavi trocifren broj (npr. $2$ stotine, $5$ desetica i $4$ jedinice je $254$), ali najmanji trocifren broj od datih cifara dobija se samo ređanjem cifara, pa su za taj zadatak zapisivanje dvocifrenih brojeva i prebrojavanje predmeta grupisanih u desetice nepotrebni."
   },
   {
     "topic": "mat-pismeno-sabiranje",
     "requires": "mat-brojevi-do-1000",
-    "strength": "hard",
-    "reason": "Pismeno sabiranje radi se s brojevima do $1000$."
+    "strength": "soft",
+    "reason": "Poznavanje brojeva do $1000$ pomaže jer učenik trocifrene brojeve razlaže na stotine, desetice i jedinice i slaže ih po stupcima pri pismenom sabiranju, ali upoređivanje brojeva i slaganje najmanjeg broja od datih cifara, koje traže standardni zadaci te teme, nisu potrebni."
   },
   {
     "topic": "mat-pismeno-sabiranje",
@@ -20,26 +20,20 @@
   {
     "topic": "mat-pismeno-oduzimanje",
     "requires": "mat-brojevi-do-1000",
-    "strength": "hard",
-    "reason": "Pismeno oduzimanje radi se s brojevima do $1000$."
+    "strength": "soft",
+    "reason": "Poznavanje brojeva do $1000$ pomaže jer učenik trocifrene brojeve razlaže na stotine, desetice i jedinice i slaže ih po stupcima pri pismenom oduzimanju, ali upoređivanje brojeva i slaganje najmanjeg broja od datih cifara, koje traže standardni zadaci te teme, nisu potrebni."
   },
   {
     "topic": "mat-pismeno-oduzimanje",
     "requires": "mat-oduzimanje-do-100-u-glavi",
-    "strength": "hard",
-    "reason": "Provera rezultata sabiranjem razlike i umanjenika ista je kao pri oduzimanju do $100$ u glavi, pa bez nje učenik ne zna kojim sabiranjem da proveri rezultat."
+    "strength": "soft",
+    "reason": "Provera pismene razlike sabiranjem razlike i umanjioca ista je kao pri oduzimanju do $100$ u glavi i pomaže učeniku da otkrije grešku, ali sam pismeni postupak traži samo oduzimanje jednocifrenih brojeva, pa usmeno oduzimanje dvocifrenih brojeva nije potrebno."
   },
   {
     "topic": "mat-mnozenje-jednocifrenim-brojem",
     "requires": "mat-tablicno-mnozenje",
     "strength": "hard",
     "reason": "Pismeno množenje jednocifrenim brojem je tablica množenja po stupcima."
-  },
-  {
-    "topic": "mat-mnozenje-jednocifrenim-brojem",
-    "requires": "mat-brojevi-do-1000",
-    "strength": "hard",
-    "reason": "Proizvodi su brojevi do $1000$."
   },
   {
     "topic": "mat-mnozenje-jednocifrenim-brojem",
@@ -50,8 +44,8 @@
   {
     "topic": "mat-deljenje-sa-ostatkom",
     "requires": "mat-tablicno-deljenje",
-    "strength": "hard",
-    "reason": "Količnik pri deljenju s ostatkom nalazi se iz tablice deljenja."
+    "strength": "soft",
+    "reason": "Tablično deljenje pomaže u zadatku o timovima, gde $26 : 3$ daje osam potpunih timova, ali u zadatku o proveri Perinog deljenja $65 : 8$ količnik je dat, pa se pomnoži deliocem i doda ostatak, bez deljenja, pa za taj zadatak standardni zadaci te teme ($54 : 9$, $72 : 8$) nisu potrebni."
   },
   {
     "topic": "mat-deljenje-sa-ostatkom",
@@ -62,38 +56,32 @@
   {
     "topic": "mat-najbliza-desetica-i-stotina",
     "requires": "mat-najbliza-desetica",
-    "strength": "hard",
-    "reason": "Najbliža stotina nalazi se isto kao najbliža desetica, samo na višem mestu."
+    "strength": "soft",
+    "reason": "Nalaženje najbliže desetice pomaže u oba zadatka jer se najbliža stotina traži istim postupkom na višem mestu i jer Ana broj $347$ zaokružuje na $350$, ali čitanje broja s tačke na brojevnoj pravi, kao u standardnom zadatku te teme, nije potrebno."
   },
   {
     "topic": "mat-najbliza-desetica-i-stotina",
     "requires": "mat-brojevi-do-1000",
-    "strength": "hard",
-    "reason": "Najbliža stotina traži se za brojeve do $1000$, a stotina se upoznaje uz brojeve prve hiljade."
+    "strength": "soft",
+    "reason": "Poznavanje brojeva do $1000$ pomaže jer učenik broj $463$ čita kao $4$ stotine, $6$ desetica i $3$ jedinice i poznaje stotine na brojevnoj pravoj, ali upoređivanje brojeva zadatih na različite načine i slaganje najmanjeg broja od datih cifara, koje traže standardni zadaci te teme, nisu potrebni."
   },
   {
     "topic": "mat-procena-vrednosti-izraza",
     "requires": "mat-najbliza-desetica-i-stotina",
-    "strength": "hard",
-    "reason": "Procena polazi od zaokruživanja brojeva na najbližu deseticu ili stotinu."
+    "strength": "soft",
+    "reason": "Zaokruživanje na najbližu deseticu ili stotinu pomaže kad učenik sam procenjuje zbir (npr. $148$ i $285$ na najbližu stotinu), ali kad su brojevi u zadatku već zaokruženi, dovoljno je izračunati tačan zbir i uporediti ga s procenom, pa je za taj zadatak zaokruživanje nepotrebno."
   },
   {
     "topic": "mat-procena-vrednosti-izraza",
     "requires": "mat-sabiranje-do-100-u-glavi",
     "strength": "soft",
-    "reason": "Procenjeni zbir računa se u glavi."
+    "reason": "Sabiranje u glavi pomaže učeniku da izračuna tačan zbir i uporedi ga s procenom (npr. $27 + 45 = 72$), ali se procenjeni zbir dobija sabiranjem okruglih brojeva ($30 + 50$, $100 + 300$), pa sabiranje dvocifrenih brojeva s prelaskom preko desetice nije potrebno."
   },
   {
     "topic": "mat-izraz-sa-tri-operacije",
     "requires": "mat-redosled-operacija",
-    "strength": "hard",
-    "reason": "Izraz s tri operacije računa se po istom redosledu kao i onaj s dve."
-  },
-  {
-    "topic": "mat-izraz-sa-tri-operacije",
-    "requires": "mat-pismeno-sabiranje",
     "strength": "soft",
-    "reason": "Kad su brojevi veliki, sabiranje u izrazu radi se pismeno."
+    "reason": "Množenje pre sabiranja i oduzimanja pomaže u zadatku o Perinom izrazu $60 - 5 \\cdot 7 + 18$, ali u tekstualnom zadatku o Luki redosled daje sam tekst (kupovina se oduzima, poklon dodaje), pa ga učenik rešava korak po korak, pa mu standardni zadaci te teme (računanje zapisanog izraza, izbor prve operacije) nisu potrebni."
   },
   {
     "topic": "mat-izraz-sa-tri-operacije",
@@ -104,8 +92,8 @@
   {
     "topic": "mat-jednacine-do-1000",
     "requires": "mat-jednacine-sa-jednom-operacijom",
-    "strength": "hard",
-    "reason": "Jednačina s jednom operacijom rešava se istim postupkom, samo s većim brojevima."
+    "strength": "soft",
+    "reason": "Rešavanje jednačine s jednom operacijom, kao u osnovnim zadacima s kvadratićem, pomaže u oba zadatka jer se $x \\cdot 6 = 420$ i $x + 150 = 420$ rešavaju istim postupkom, ali u zadatku s dvema datim jednačinama učenik ne mora sam da sastavi jednačinu iz teksta."
   },
   {
     "topic": "mat-jednacine-do-1000",
@@ -115,21 +103,15 @@
   },
   {
     "topic": "mat-nejednacine-sa-sabiranjem-i-oduzimanjem",
-    "requires": "mat-jednacine-do-1000",
-    "strength": "soft",
-    "reason": "Standardni zadaci koriste brojeve do $100$, pa im jednačine s većim brojevima samo pomažu."
-  },
-  {
-    "topic": "mat-nejednacine-sa-sabiranjem-i-oduzimanjem",
     "requires": "mat-poredjenje-do-100",
-    "strength": "hard",
-    "reason": "Da bi zapisao skup rešenja, učenik mora da upoređuje brojeve."
+    "strength": "soft",
+    "reason": "Poređenje brojeva do $100$ pomaže u oba zadatka jer učenik upoređuje zbir s brojem $60$ (na primer $33 + 26 = 59$ je manje od $60$), ali poredanje tri broja i upoređivanje broja zadatog deseticama i jedinicama, koje traže standardni zadaci te teme, nisu potrebni."
   },
   {
     "topic": "mat-zadaci-sa-izrazom-ili-jednacinom",
     "requires": "mat-zadaci-sa-dve-operacije",
-    "strength": "hard",
-    "reason": "Zadatak s izrazom ili jednačinom raste iz zadatka s dvema operacijama."
+    "strength": "soft",
+    "reason": "Izraz s dvema operacijama pomaže trećem zadatku ($26 \\cdot 4 + 15$, pa oduzimanje $58$), ali nije potreban za četvrti zadatak, jer učenik jednačinu $3 \\cdot x + 50 = 200$ bira po strukturi triju jednakih grupa i dodatka, koju poznaje iz osnovnih zadataka, i ništa ne računa."
   },
   {
     "topic": "mat-zadaci-sa-izrazom-ili-jednacinom",
@@ -140,14 +122,14 @@
   {
     "topic": "mat-razlomci-oblika-m-preko-n",
     "requires": "mat-razlomci-oblika-jedna-n",
-    "strength": "hard",
-    "reason": "Razlomak $\\frac{m}{n}$ je više delova od $\\frac{1}{n}$."
+    "strength": "soft",
+    "reason": "Pojam da je jedan od $n$ jednakih delova celine $\\frac{1}{n}$ pomaže učeniku da $\\frac{m}{n}$ shvati kao više takvih delova, ali pronalaženje $\\frac{1}{n}$ od date količine, kao $\\frac{1}{3}$ od $36$ kockica, nije potrebno jer su u zadacima pica i čokolada već podeljeni na jednake delove pa se broj delova samo očitava ili sabira ($3 + 2 = 5$ od $10$ je $\\frac{5}{10}$)."
   },
   {
     "topic": "mat-uporedjivanje-razlomaka",
     "requires": "mat-razlomci-oblika-m-preko-n",
     "strength": "hard",
-    "reason": "Razlomke s istim imeniocem poredi se po brojiocu."
+    "reason": "Da bi uporedio razlomke s istim imeniocem, učenik mora da razume da brojilac kaže koliko je od $n$ jednakih delova uzeto, a to pokazuju standardni zadaci te teme."
   },
   {
     "topic": "mat-decimalni-zapis-jedne-decimale",
@@ -158,20 +140,14 @@
   {
     "topic": "mat-decimalni-zapis-jedne-decimale",
     "requires": "mat-merenje-duzine",
-    "strength": "hard",
-    "reason": "Decimalni zapis nastaje od merenja dužine lenjirom."
-  },
-  {
-    "topic": "mat-decimalni-zapis-jedne-decimale",
-    "requires": "mat-jedinice-duzine-mm-i-km",
-    "strength": "hard",
-    "reason": "Za zapis s jednom decimalom treba milimetar, jer je $1\\text{ cm} = 10\\text{ mm}$."
+    "strength": "soft",
+    "reason": "Merenje lenjirom pomaže učeniku da na lenjiru prepozna pola centimetra i zapiše ga kao $0{,}5$, ali u standardnim zadacima olovka počinje kod nule, a dužine su zadate brojem, pa merenje duži koja ne počinje od nule i crtanje duži zadate dužine nisu potrebni."
   },
   {
     "topic": "mat-paralelne-i-normalne-prave",
     "requires": "mat-prava-poluprava-duz",
     "strength": "soft",
-    "reason": "Pojam prave pomaže, ali standardni zadaci traže samo pravi ugao između pravih."
+    "reason": "Pojam prave pomaže učeniku da razume šta su paralelne i normalne prave, ali standardni zadaci traže samo broj parova paralelnih stranica i ugao pod kojim se seku dve prave, a ne razlikovanje prave, poluprave i duži."
   },
   {
     "topic": "mat-ugao-i-vrste-uglova",
@@ -192,22 +168,16 @@
     "reason": "Znanje da trougao ima tri stranice, a kvadrat temena i dijagonale, pomaže u oba standardna zadatka, ali se vrsta trougla prepoznaje po stranicama i uglovima, a ne brojanjem elemenata."
   },
   {
-    "topic": "mat-krug-i-kruznica",
-    "requires": "mat-merenje-duzine",
-    "strength": "soft",
-    "reason": "Merenje lenjirom treba tek za crtanje, a u standardnim zadacima poluprečnik je zadat brojem."
-  },
-  {
     "topic": "mat-osobine-pravougaonika-i-kvadrata",
     "requires": "mat-elementi-figura",
     "strength": "soft",
-    "reason": "Standardni zadaci koriste jednakost naspramnih stranica, a ne imenovanje temena, uglova ni dijagonala."
+    "reason": "Znanje o stranicama pravougaonika i kvadrata kao elementima figure pomaže učeniku da u oba standardna zadatka prepozna koje su stranice naspramne, ali imenovanje temena i uglova i brojanje dijagonala nisu potrebna."
   },
   {
     "topic": "mat-obim-po-obrascu",
     "requires": "mat-obim-figure",
-    "strength": "hard",
-    "reason": "Obrazac je skraćeni oblik sabiranja stranica."
+    "strength": "soft",
+    "reason": "Obim figure pomaže učeniku da razume obrazac kao skraćeno sabiranje stranica, ali standardni zadaci traže samo obim pravougaonika i kvadrata, pa računanje obima trougla i nepravilnog četvorougla nije potrebno."
   },
   {
     "topic": "mat-obim-po-obrascu",
@@ -224,8 +194,8 @@
   {
     "topic": "mat-jedinice-mase",
     "requires": "mat-brojevi-do-1000",
-    "strength": "hard",
-    "reason": "Pretvaranje tone u kilograme i oduzimanje $2000 - 600$ zahteva sigurno poznavanje brojeva prve hiljade i njihovih stotina."
+    "strength": "soft",
+    "reason": "Poznavanje brojeva do $1000$ i njihovih stotina pomaže pri pretvaranju $2\\text{ t}$ u $2000\\text{ kg}$ i računanju $2000 - 600 = 1400$, ali upoređivanje trocifrenih brojeva i slaganje najmanjeg broja od datih cifara, koja traže standardni zadaci te teme, nisu potrebni."
   },
   {
     "topic": "mat-jedinice-duzine-mm-i-km",
@@ -236,14 +206,14 @@
   {
     "topic": "mat-jedinice-duzine-mm-i-km",
     "requires": "mat-brojevi-do-1000",
-    "strength": "hard",
-    "reason": "U kilometru ima $1000$ metara."
+    "strength": "soft",
+    "reason": "Brojevi do $1000$ pomažu u zadatku o polovini kilometra, jer $1\\text{ km}$ ima $1000\\text{ m}$, a polovina je $500\\text{ m}$, ali upoređivanje trocifrenih brojeva ($245$, $225$ i $254$) i slaganje najmanjeg broja od cifara, koja traže standardni zadaci te teme, nisu potrebna, jer je zadatak o dužima u dvocifrenim brojevima ($50$ i $60$ milimetara)."
   },
   {
     "topic": "mat-jedinice-zapremine",
     "requires": "mat-brojevi-do-1000",
-    "strength": "hard",
-    "reason": "U litru ima $1000$ mililitara."
+    "strength": "soft",
+    "reason": "Poznavanje brojeva do $1000$ pomaže pri računanju $3 \\cdot 100 = 300$ litara i $1000 - 300 = 700$ mililitara, ali upoređivanje trocifrenih brojeva i slaganje najmanjeg broja od cifara nisu potrebni."
   },
   {
     "topic": "mat-jedinice-vremena-vek-i-sekund",
@@ -267,19 +237,19 @@
     "topic": "mat-uporedjivanje-velicina",
     "requires": "mat-jedinice-duzine-mm-i-km",
     "strength": "soft",
-    "reason": "Standardni zadaci porede zapremine i vremena, a pretvaranje milimetara i kilometara samo proširuje istu veštinu."
+    "reason": "Pretvaranje kilometara u metre pomaže u zadatku koji poredi $2\\text{ km}$ i $1500\\text{ m}$, ali standardni zadaci, koji porede zapremine i vremena, ne traže milimetre ni kilometre."
   },
   {
     "topic": "mat-uporedjivanje-velicina",
     "requires": "mat-jedinice-zapremine",
-    "strength": "hard",
-    "reason": "Zapremine se upoređuju tako što se prevedu u istu jedinicu."
+    "strength": "soft",
+    "reason": "Poznavanje litra i mililitra pomaže u zadatku s bocom i čašom, ali drugi standardni zadatak poredi samo minute i sekunde, pa pretvaranje zapremine nije uslov."
   },
   {
     "topic": "mat-uporedjivanje-velicina",
     "requires": "mat-jedinice-vremena-vek-i-sekund",
-    "strength": "hard",
-    "reason": "Vremena se upoređuju tako što se prevedu u istu jedinicu."
+    "strength": "soft",
+    "reason": "Poznavanje odnosa $1\\text{ min} = 60\\text{ s}$ pomaže u zadatku s pesmom, reklamom i crtanim filmom, ali drugi standardni zadatak poredi samo litre i mililitre, pa pretvaranje vremena nije uslov."
   },
   {
     "topic": "mat-povrsina-zadatom-merom",
@@ -288,27 +258,21 @@
     "reason": "Standardni zadaci traže brojanje polja, a ne određivanje reda, kolone ni pomeranje."
   },
   {
-    "topic": "mat-povrsina-zadatom-merom",
-    "requires": "mat-brojevi-do-100",
-    "strength": "soft",
-    "reason": "Odgovori u standardnim zadacima su brojevi do $20$, pa brojevi do $100$ samo pomažu."
-  },
-  {
     "topic": "mat-konstrukcija-trougla",
     "requires": "mat-sabiranje-preko-desetice",
-    "strength": "hard",
-    "reason": "Oba standardna zadatka traže zbir dveju kraćih stranica s prelaskom preko desetice (u prvom $4 + 7$, u drugom $4 + 8$ i $3 + 8$)."
-  },
-  {
-    "topic": "mat-paralelne-i-normalne-prave",
-    "requires": "mat-ugao-i-vrste-uglova",
     "strength": "soft",
-    "reason": "Normalne prave se seku pod pravim uglom, pa pojam pravog ugla pomaže u zadatku o preseku prave paralelne i prave normalne na istu pravu, dok brojanje parova paralelnih stranica pravougaonika ne traži pojmove uglova."
+    "reason": "Sabiranje s prelaskom preko desetice pomaže u zadatku o štapićima, gde se sabiraju dve kraće stranice ($4 + 7$), ali su to zbirovi na nivou osnovnih zadataka te teme ($7 + 5$), pa tekstualni zadaci i zadatak na brojevnoj pravoj iz njenih standardnih zadataka nisu potrebni."
   },
   {
     "topic": "mat-zadaci-sa-izrazom-ili-jednacinom",
     "requires": "mat-izraz-sa-tri-operacije",
     "strength": "soft",
-    "reason": "Oba standardna zadatka koriste izraz s dvema računskim operacijama, koji se može izračunati i korak po korak."
+    "reason": "Treći zadatak se rešava izrazom s tri operacije ($26 \\cdot 4 + 15 - 58$), a u četvrtom se jednačina s dvema operacijama samo bira, pa izraz s tri operacije pomaže trećem zadatku, ali nije potreban jer se on rešava i korak po korak."
+  },
+  {
+    "topic": "mat-krug-i-kruznica",
+    "requires": "mat-geometrijske-figure",
+    "strength": "soft",
+    "reason": "Poznavanje kruga kao figure pomaže u zadacima o kružnici, prečniku i poluprečniku, ali se u standardnim zadacima poluprečnik i prečnik računaju iz zadatih brojeva ($5 + 2$ je $7$), pa standardni zadaci te teme nisu potrebni."
   }
 ]

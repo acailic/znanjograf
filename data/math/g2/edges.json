@@ -2,8 +2,8 @@
   {
     "topic": "mat-najbliza-desetica",
     "requires": "mat-brojevi-do-100",
-    "strength": "hard",
-    "reason": "Da bi našao najbližu deseticu, učenik mora da čita brojeve do $100$ i da zna njihov redosled."
+    "strength": "soft",
+    "reason": "Niz desetica pomaže u zadatku s tačkom na brojevnoj pravoj, gde tačka leži bliže $90$ nego $80$, i u zadatku o zbiru desetica najbližih brojevima $12$ i $89$ ($10 + 90 = 100$), ali standardni zadaci te teme, koji traže dvocifrene brojeve s jedinicama (prebrojati $46$ tačaka, zapisati devedeset tri), nisu potrebni."
   },
   {
     "topic": "mat-najbliza-desetica",
@@ -14,14 +14,14 @@
   {
     "topic": "mat-sabiranje-do-100-u-glavi",
     "requires": "mat-sabiranje-do-100-bez-prelaska",
-    "strength": "hard",
-    "reason": "Sabiranje u glavi polazi od sabiranja do $100$ bez prelaska: desetice i jedinice se sabiraju posebno."
+    "strength": "soft",
+    "reason": "Sabiranje bez prelaska pomaže jer se i pri prelasku zbir svodi na sabiranje bez prelaska ($60 + 15$), ali prikaz na brojevnoj pravoj nije potreban, jer učenik koji zna samo izračunati $42 + 35$ izračuna i $27 + 48$ i $35 + 38$."
   },
   {
     "topic": "mat-sabiranje-do-100-u-glavi",
     "requires": "mat-sabiranje-preko-desetice",
-    "strength": "hard",
-    "reason": "Kad zbir jedinica premašuje deset, učenik dopunjuje do desetice i dodaje ostatak."
+    "strength": "soft",
+    "reason": "Sabiranje preko desetice pomaže jer se zbir jedinica koji prelazi deset ($7 + 8$) nalazi kao u toj temi, ali prikaz sabiranja na brojevnoj pravoj nije potreban, jer učenik koji zna samo jednocifrene zbirove izračuna i $27 + 48$ i $35 + 38$."
   },
   {
     "topic": "mat-oduzimanje-do-100-u-glavi",
@@ -32,8 +32,8 @@
   {
     "topic": "mat-oduzimanje-do-100-u-glavi",
     "requires": "mat-oduzimanje-preko-desetice",
-    "strength": "hard",
-    "reason": "Kad se jedinice ne mogu oduzeti jedna od druge, učenik prvo silazi do desetice, pa oduzima ostatak."
+    "strength": "soft",
+    "reason": "Oduzimanje s prelaskom preko desetice pomaže jer se i u okviru $100$ umanjilac rastavlja da se prvo dođe do desetice ($74 - 38$ je $74 - 4 = 70$, pa $70 - 34$), ali za to je dovoljan taj postupak u okviru $20$, pa rešavanje tekstualnih zadataka u okviru $20$ iz standardnih zadataka te teme nije potrebno."
   },
   {
     "topic": "mat-oduzimanje-do-100-u-glavi",
@@ -44,8 +44,8 @@
   {
     "topic": "mat-tablicno-mnozenje",
     "requires": "mat-sabiranje-do-10",
-    "strength": "hard",
-    "reason": "Proizvod dva mala broja prvo se razume kao zbir jednakih sabiraka ($2 + 2 + 2$), pa učenik mora da sabira."
+    "strength": "soft",
+    "reason": "Sabiranje do $10$ pomaže jer se proizvod razume kao zbir jednakih sabiraka ($2 + 2 + 2$ je $3 \\cdot 2$), ali za to je dovoljno sabiranje dva broja sa zbirom do $10$, pa tekstualni zadaci sabiranja iz standardnih zadataka te teme nisu potrebni."
   },
   {
     "topic": "mat-tablicno-mnozenje",
@@ -69,13 +69,13 @@
     "topic": "mat-mnozenje-nulom-i-jedinicom",
     "requires": "mat-tablicno-mnozenje",
     "strength": "soft",
-    "reason": "Zadaci o nuli i jedinici rešavaju se bez ijednog proizvoda iz tablice."
+    "reason": "Množenje kao sabiranje jednakih sabiraka pomaže da se $9$ paketa s $0$ sličica prepozna kao $9 \\cdot 0$, ali nijedan proizvod iz tablice nije potreban."
   },
   {
     "topic": "mat-osobine-mnozenja",
     "requires": "mat-tablicno-mnozenje",
-    "strength": "hard",
-    "reason": "Zamenu mesta i združivanje činilaca učenik proverava na proizvodima iz tablice množenja."
+    "strength": "soft",
+    "reason": "Proizvodi iz tablice pomažu kod združivanja činilaca ($5 \\cdot 4 = 20$, pa $20 \\cdot 3 = 60$) i u jednakosti s kvadratićem, ali prepoznavanje množenja u tekstualnom zadatku ($7$ puta po $4$, $8$ redova po $3$ učenika), koje traže standardni zadaci te teme, nije potrebno, jer su izrazi u oba zadatka već dati."
   },
   {
     "topic": "mat-osobine-mnozenja",
@@ -86,38 +86,38 @@
   {
     "topic": "mat-jednacine-sa-jednom-operacijom",
     "requires": "mat-nepoznati-broj-u-jednakosti",
-    "strength": "hard",
-    "reason": "Nalaženje nepoznatog broja u jednakosti s jednom operacijom naučeno je u 1. razredu; sada se proširuje na sve četiri operacije."
+    "strength": "soft",
+    "reason": "Nalaženje nepoznatog broja u jednakosti s jednom operacijom pomaže da se razume da slovo $x$ označava broj koji treba naći, a pomaže i kod trećeg zadatka, koji je i sam tekstualni zadatak s nepoznatim početkom, ali nije uslov, jer se četvrti zadatak rešava običnim deljenjem ($36 : 4$ je $9$), a ispravljanje netačne jednakosti nijedan zadatak ne traži."
   },
   {
     "topic": "mat-jednacine-sa-jednom-operacijom",
     "requires": "mat-tablicno-deljenje",
-    "strength": "hard",
-    "reason": "Oba standardna zadatka jesu jednačine s deljenjem: s nepoznatim deljenikom i s nepoznatim deliocem."
+    "strength": "soft",
+    "reason": "Tablično deljenje pomaže u zadatku s nepoznatim brojem kutija ($36 : 4 = 9$), ali zadatak s nepoznatim deljenikom učenik rešava množenjem ($6 \\cdot 9 = 54$), pa za taj zadatak tekstualni zadaci s deljenjem nisu potrebni."
   },
   {
     "topic": "mat-zadaci-sa-dve-operacije",
     "requires": "mat-redosled-operacija",
-    "strength": "hard",
-    "reason": "Sastavljeni izraz s dve operacije izračunava se po redosledu operacija."
+    "strength": "soft",
+    "reason": "Redosled operacija pomaže da se sastavljeni izraz pravilno izračuna, ali zadatak u kome treba reći koja se operacija računa prva nije potreban, jer u oba zadatka množenje dolazi prvo po smislu zadatka, pa se izraz računa redom kako je sastavljen."
   },
   {
     "topic": "mat-zadaci-sa-dve-operacije",
     "requires": "mat-zadaci-sa-sabiranjem",
-    "strength": "hard",
-    "reason": "Zadatak s jednim sabiranjem prvi je oblik iz koga raste zadatak s dvema operacijama."
+    "strength": "soft",
+    "reason": "Prepoznavanje sabiranja u tekstualnom zadatku pomaže u zadatku o kupovini, gde se cena triju sveski ($3 \\cdot 20 = 60$) sabira s cenom lenjira ($60 + 25 = 85$), ali zadatak o kolačima rešava se množenjem i oduzimanjem ($6 \\cdot 6 - 14 = 22$), pa za njega nije potrebno."
   },
   {
     "topic": "mat-zadaci-sa-dve-operacije",
     "requires": "mat-zadaci-sa-oduzimanjem",
-    "strength": "hard",
-    "reason": "Zadatak s jednim oduzimanjem prvi je oblik iz koga raste zadatak s dvema operacijama."
+    "strength": "soft",
+    "reason": "Prepoznavanje oduzimanja u tekstualnom zadatku pomaže u zadatku o kolačima ($6 \\cdot 6 = 36$, pa $36 - 14 = 22$), ali zadatak o kupovini rešava se množenjem i sabiranjem ($3 \\cdot 20 + 25 = 85$), pa za njega nije potrebno."
   },
   {
     "topic": "mat-razlomci-oblika-jedna-n",
     "requires": "mat-tablicno-deljenje",
-    "strength": "hard",
-    "reason": "Jedan od $n$ jednakih delova date veličine nalazi se deljenjem."
+    "strength": "soft",
+    "reason": "Deljenje pomaže u oba zadatka, jer je $\\frac{1}{3}$ od $36$ kockica $36 : 3 = 12$, a $8$ dinara od $40$ čini $\\frac{1}{5}$ jer je $40 : 8 = 5$, ali za to su dovoljni pojedinačni količnici, pa tekstualni zadaci iz standardnih zadataka te teme nisu potrebni."
   },
   {
     "topic": "mat-sastavljanje-novca",
@@ -128,8 +128,14 @@
   {
     "topic": "mat-prikaz-podataka",
     "requires": "mat-citanje-dijagrama-tabela",
-    "strength": "hard",
-    "reason": "Pre nego što podatke prikaže, učenik mora da čita tabele i dijagrame."
+    "strength": "soft",
+    "reason": "Čitanje stubičastog dijagrama pomaže u zadatku o voću, jer se s dijagrama očitavaju vrednosti $8$, $5$ i $6$, čiji zbir $19$ ide u red ukupno, ali u zadatku o igračkama podaci stoje u tekstu, pa za njega čitanje dijagrama i tabela nije potrebno, nego samo zbir $9 + 5 = 14$ kvadrata."
+  },
+  {
+    "topic": "mat-prikaz-podataka",
+    "requires": "mat-sabiranje-preko-desetice",
+    "strength": "soft",
+    "reason": "Sabiranje s prelaskom preko desetice pomaže kod oba zbira, $8 + 5$ i $9 + 5$, ali prikazivanje zbira na brojevnoj pravoj nije potrebno, jer se oba zadatka rešavaju običnim zbirom dva jednocifrena broja, kao $7 + 5$."
   },
   {
     "topic": "mat-prava-poluprava-duz",
@@ -139,45 +145,39 @@
   },
   {
     "topic": "mat-duzina-izlomljene-linije",
-    "requires": "mat-merenje-duzine",
-    "strength": "hard",
-    "reason": "Dužinu svakog dela izlomljene linije učenik meri lenjirom."
-  },
-  {
-    "topic": "mat-duzina-izlomljene-linije",
     "requires": "mat-sabiranje-do-100-u-glavi",
-    "strength": "hard",
-    "reason": "Dužina izlomljene linije računski je zbir dužina njenih delova."
+    "strength": "soft",
+    "reason": "Sabiranje do $100$ u glavi pomaže kod zbira dužina delova, a poređenje dva zbira pomaže u četvrtom zadatku, ali nije uslov, jer se treći zadatak rešava sa jednim sabiranjem preko desetice ($25 + 18$) i jednim bez prelaska ($43 + 32$)."
   },
   {
     "topic": "mat-obim-figure",
     "requires": "mat-duzina-izlomljene-linije",
-    "strength": "hard",
-    "reason": "Obim je dužina zatvorene izlomljene linije kojom je figura oivičena."
+    "strength": "soft",
+    "reason": "Sabiranje dužina delova pomaže u oba zadatka, jer je obim trougla $9 + 12 + 15 = 36$, a dužina žice $9 + 7 + 8 + 6 = 30$, ali dovoljno je sabrati zadate brojeve, pa tekstualni zadaci o stazi i poređenje dve izlomljene linije nisu potrebni."
   },
   {
     "topic": "mat-crtanje-figura-na-mrezi",
     "requires": "mat-kvadratna-mreza",
     "strength": "soft",
-    "reason": "Zadaci traže brojanje polja, a ne red, kolonu ni pomeranje."
+    "reason": "Brojanje redova i kolona pomaže kada učenik određuje koliko polja zauzima visina ili stranica lika, ali pomeranje u mreži i merenje rastojanja u poljima, koje traže standardni zadaci te teme, nisu potrebni."
   },
   {
     "topic": "mat-podudarne-figure",
-    "requires": "mat-kvadratna-mreza",
+    "requires": "mat-geometrijske-figure",
     "strength": "soft",
-    "reason": "Na mreži se veličina figure može uporediti brojanjem polja."
+    "reason": "Prepoznavanje trougla i pravougaonika pomaže u oba standardna zadatka, u kojima se poredi da li dva trougla, odnosno dva pravougaonika, imaju iste stranice, ali su stranice zadate brojem, pa standardni zadaci te teme (prepoznavanje predmeta okruglog oblika i lika s dvema dužim i dvema kraćim stranama) nisu potrebni."
   },
   {
     "topic": "mat-dopunjavanje-simetricne-figure",
     "requires": "mat-simetricne-figure",
-    "strength": "hard",
-    "reason": "Dopunjavanje zahteva pojam simetrije i ose simetrije."
+    "strength": "soft",
+    "reason": "Pojam simetrije i ose simetrije pomaže da se razume da svako polje levo od ose ima svoj odraz s druge strane, ali prepoznavanje simetričnih figura i nalaženje ose simetrije nisu potrebni, jer je osa data, a broj polja se dobija brojanjem, odnosno oduzimanjem $5 - 2$."
   },
   {
     "topic": "mat-jedinice-duzine",
     "requires": "mat-brojevi-do-100",
-    "strength": "hard",
-    "reason": "Pretvaranje jedinica koristi brojeve do $100$, jer je $1\\text{ m} = 100\\text{ cm}$."
+    "strength": "soft",
+    "reason": "Brojevi do $100$ pomažu u oba zadatka, jer traci od $30\\text{ cm}$ do metra nedostaje $100 - 30 = 70\\text{ cm}$, a metar ($100\\text{ cm}$) duži je od $90\\text{ cm}$, ali standardni zadaci te teme (prebrojati $46$ tačaka, zapisati devedeset tri) nisu potrebni, jer se radi samo s okruglim deseticama."
   },
   {
     "topic": "mat-jedinice-duzine",
@@ -187,33 +187,15 @@
   },
   {
     "topic": "mat-merenje-duzine",
-    "requires": "mat-jedinice-duzine",
+    "requires": "mat-brojevna-prava",
     "strength": "soft",
-    "reason": "Zadaci su celim zadatkom u centimetrima, bez pretvaranja jedinica."
-  },
-  {
-    "topic": "mat-merenje-duzine",
-    "requires": "mat-crtanje-lenjirom",
-    "strength": "soft",
-    "reason": "Zadaci broje na lenjiru, a ne crtaju."
-  },
-  {
-    "topic": "mat-citanje-vremena",
-    "requires": "mat-brojevi-do-100",
-    "strength": "hard",
-    "reason": "Minuti na časovniku idu do $60$, pa učenik mora da čita te brojeve."
+    "reason": "Brojevna prava pomaže jer je i lenjir s upisanim brojevima red brojeva, ali u zadacima učenik samo očita obeležene brojeve i izračuna $8 - 3 = 5$, odnosno $2 + 6 = 8$, pa čitanje brojeva koji nisu upisani i pomeranje tačke za nekoliko mesta iz standardnih zadataka te teme nisu potrebni."
   },
   {
     "topic": "mat-citanje-vremena",
     "requires": "mat-tablicno-mnozenje",
     "strength": "soft",
     "reason": "Minuti se čitaju u koracima od po $5$, što je tablica množenja brojem $5$."
-  },
-  {
-    "topic": "mat-jedinice-vremena",
-    "requires": "mat-citanje-vremena",
-    "strength": "soft",
-    "reason": "Jedinice vremena sreću se i pri čitanju časovnika."
   },
   {
     "topic": "mat-jedinice-vremena",
@@ -224,26 +206,20 @@
   {
     "topic": "mat-rimske-cifre",
     "requires": "mat-sabiranje-do-100-bez-prelaska",
-    "strength": "hard",
-    "reason": "Treći zadatak sabira $XII + XV$, to jest $12 + 15$, bez prelaska desetice."
-  },
-  {
-    "topic": "mat-prikaz-podataka",
-    "requires": "mat-sabiranje-preko-desetice",
-    "strength": "hard",
-    "reason": "Oba standardna zadatka traže zbir do $20$ s prelaskom preko desetice: $8 + 5 + 6$ i $9 + 5$."
+    "strength": "soft",
+    "reason": "Sabiranje bez prelaska desetice pomaže kod zbira $XII + XV$, to jest $12 + 15 = 27$, ali prikaz na brojevnoj pravoj nije potreban, jer je dovoljno obično sabiranje dva dvocifrena broja bez prelaska, kao $42 + 35$."
   },
   {
     "topic": "mat-simetricne-figure",
     "requires": "mat-kvadratna-mreza",
-    "strength": "hard",
-    "reason": "Likovi su nacrtani na kvadratnoj mreži, a osa simetrije traži se brojanjem kolona s leva."
+    "strength": "soft",
+    "reason": "Brojanje kolona s leva pomaže u zadatku koji traži kolonu kroz koju prolazi uspravna osa simetrije, ali za to je dovoljno odrediti kolonu polja, pa pomeranje figure i poređenje položaja iz standardnih zadataka te teme nisu potrebni."
   },
   {
     "topic": "mat-redosled-operacija",
     "requires": "mat-tablicno-mnozenje",
-    "strength": "hard",
-    "reason": "Treći zadatak zahteva tablično množenje ($4 \\cdot 9 = 36$) da bi se dobio zbir $66$; četvrti zadatak dovoljno je rešiti pravilom redosleda."
+    "strength": "soft",
+    "reason": "Proizvodi iz tablice pomažu u zadatku s izrazom $4 \\cdot 9 + 30$, koji se računa kao $36 + 30 = 66$, ali izraz je u zadatku već zapisan, pa prepoznavanje množenja u tekstualnom zadatku iz standardnih zadataka te teme nije potrebno."
   },
   {
     "topic": "mat-redosled-operacija",

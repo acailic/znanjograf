@@ -156,7 +156,8 @@
         "outcome": "g1-2026-007",
         "match": "partial"
       }
-    ]
+    ],
+    "root_reason": "Razlikovanje prave, krive i izlomljene linije polazi od oblika ivica i staza u okolini (ivica table, obod tanjira, staza koja skreće) i ne treba mu nijedna druga tema iz razreda."
   },
   {
     "id": "mat-zatvorena-otvorena-linija",

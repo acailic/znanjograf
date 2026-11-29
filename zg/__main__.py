@@ -92,6 +92,14 @@ def _with_stats_block(text: str, block: str) -> str:
     return f"{text.rstrip()}\n\n{README_BEGIN}\n{block.rstrip()}\n{README_END}\n"
 
 
+def _rel(root: Path, path: Path) -> str:
+    """The path as a reader types it: relative to the root, with forward slashes."""
+    try:
+        return path.relative_to(root).as_posix()
+    except ValueError:
+        return str(path)
+
+
 def run_report(args: argparse.Namespace) -> int:
     report = _load("zg.report")
     if report is None:
@@ -103,33 +111,60 @@ def run_report(args: argparse.Namespace) -> int:
         return 0
     root = paths.ROOT if args.root is None else Path(args.root)
     readme, twin = root / "README.md", root / "README.cir.md"
-    block = report.readme_block(corpus)
     if not readme.exists():
         print(f"{readme}: ne postoji; pokreni: python3 -m zg report --write")
         return 1
-    if args.write:
+    files = report.doc_files(root)
+    texts: dict[Path, str] = {}
+    failed = False
+    for path in files:
         try:
-            text = _with_stats_block(_read_text(readme), block)
+            texts[path] = _read_text(path)
         except ValueError as exc:
-            print(f"{readme}: {exc}")
+            print(f"{_rel(root, path)}: {exc}")
+            failed = True
+    if args.write:
+        if failed:
             return 1
-        readme.write_text(text, encoding="utf-8")
-        twin.write_text(build.cyrillic_readme(text, corpus.lexicon), encoding="utf-8")
-        print(f"upisano: {readme.name}, {twin.name}")
+        filled: dict[Path, str] = {}
+        for path, text in texts.items():
+            try:
+                changed = report.fill_blocks(text, corpus)
+            except ValueError as exc:
+                print(f"{_rel(root, path)}: {exc}")
+                failed = True
+                break
+            if path == readme and report.START not in changed:
+                changed = _with_stats_block(changed, report.readme_block(corpus))
+            filled[path] = changed
+        if failed:
+            return 1  # nothing is written: a file the tool cannot fill must not end up truncated
+        written = []
+        for path, changed in filled.items():
+            if changed != texts[path]:
+                path.write_text(changed, encoding="utf-8")
+                written.append(_rel(root, path))
+        twin.write_text(build.cyrillic_readme(filled[readme], corpus.lexicon), encoding="utf-8")
+        names = ", ".join(written) if written else "ništa nije menjano"
+        print(f"upisano: {names}; {twin.name}")
         return 0
-    try:
-        text = _read_text(readme)
-    except ValueError as exc:
-        print(f"{readme}: {exc}")
-        return 1
-    if not report.check_readme(text, block):
-        print("README.md: brojevi u tabeli nisu tekući; pokreni: python3 -m zg report --write")
-        return 1
-    if not twin.exists() or twin.read_text(encoding="utf-8") != build.cyrillic_readme(text, corpus.lexicon):
-        print("README.cir.md nije u skladu sa README.md; pokreni: python3 -m zg report --write")
-        return 1
-    print("OK")
-    return 0
+    for path, text in texts.items():
+        for name in report.stale_blocks(text, corpus):
+            if name.startswith("?"):
+                print(f"{_rel(root, path)}: nepoznat blok „{name[1:]}“; izbriši ga ili ispravi ime")
+            else:
+                print(f"{_rel(root, path)}: blok „{name}“ nije tekući; pokreni: python3 -m zg report --write")
+            failed = True
+    if readme in texts:
+        if report.START not in texts[readme] or report.END not in texts[readme]:
+            print(f"{_rel(root, readme)}: nedostaje blok „stats“; pokreni: python3 -m zg report --write")
+            failed = True
+        if not twin.exists() or twin.read_text(encoding="utf-8") != build.cyrillic_readme(texts[readme], corpus.lexicon):
+            print("README.cir.md nije u skladu sa README.md; pokreni: python3 -m zg report --write")
+            failed = True
+    if not failed:
+        print("OK")
+    return 1 if failed else 0
 
 
 def run_unmapped(args: argparse.Namespace) -> int:

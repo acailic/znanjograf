@@ -100,6 +100,12 @@ Koliko temu pokriva ishod kaže polje `match`: `exact` znači da tema pokriva ce
 
 U trenutku pisanja, 27. novembra 2026, upisana su izdanja za svih osam razreda: u `data/curriculum/math/` stoji po jedan fajl za svaki razred, s temama programa i ishodima upisanim po pravilu parafraze, uz uputu na akt i stranu. U `data/curriculum/sources.json` stoje unosi za svih sedam akata (5. i 6. razred dele isti pravilnik).
 
-Teme su upisane za 1–8. razred (29. novembra 2026: 233 teme s 932 zadatka), i svaki ishod izdanja `g1-2026` do `g8-2026` pokriva bar jedna tema. Izdanja za 2027/28. za 1. i 5. razred planirana su, a nisu upisana.
+Trenutno stanje sadržaja stoji u podacima i alat ga proverava pri svakoj gradnji:
+
+<!-- zg:content -->
+U podacima: 233 teme, 374 grane i 932 zadatka; teme su upisane za sve razrede.
+<!-- /zg:content -->
+
+Svaki ishod izdanja `g1-2026` do `g8-2026` pokriva bar jedna tema. Izdanja za 2027/28. za 1. i 5. razred planirana su, a nisu upisana.
 
 Svaku parafrazu je alat uporedio s izvornikom i nije našao preuzete nizove reči, a čitalac koji nije pisao izdanje čita značenje naspram izvornika. To nije nastavnik.

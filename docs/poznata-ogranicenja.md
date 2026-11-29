@@ -2,7 +2,13 @@
 
 Ovo je spisak onoga što Znanjograf jeste, a šta nije, bez uljepšavanja. Namenjen je pre svega nastavnicima. Kraći oblik ovih ograničenja stoji i na sajtu, na stranici „O projektu“.
 
-U trenutku pisanja, 29. novembra 2026, postoji sadržaj za sve razrede: izdanja nastavnog programa za 1–8. razred (parafraze ishoda) i 233 teme, 374 grana i 932 zadatka. Programske kapije, slepi prolaz i protivnički pregled grana sprovedeni su na svemu; nijedan nastavnik ga još nije pregledao.
+U trenutku pisanja, 29. novembra 2026, upisana su izdanja nastavnog programa za svih osam razreda (parafraze ishoda), a stanje ostalog sadržaja proverava alat pri svakoj gradnji:
+
+<!-- zg:content -->
+U podacima: 233 teme, 374 grane i 932 zadatka; teme su upisane za sve razrede.
+<!-- /zg:content -->
+
+Programske kapije, slepi prolaz i protivnički pregled grana sprovedeni su na svemu; nijedan nastavnik ga još nije pregledao.
 
 Dok su neki razredi bili bez tema, na svakoj stranici sajta, odmah ispod zaglavlja, stajala je napomena o tome šta je upisano. Gradnja ju je ispisivala iz podataka i sama ju je sklonila 29. novembra 2026, kad je i 8. razred dobio teme s zadacima; ne može da ostane da stoji kad više ne važi.
 

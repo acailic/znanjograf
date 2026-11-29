@@ -165,25 +165,69 @@ class ReadmeTest(unittest.TestCase):
             f"# Znanjograf\n\n{start}\n{self.block}\n{end}\n\nOstalo teksta.",
             f"{start}\n{self.block}\n{end}",
             f"{start}\r\n{self.block}\r\n{end}\r\n",
-            f"  {start}\n\n{self.block}\n\n  {end}\n",
-            f"{start}\n\n{self.block}\n\n{end}",
         ):
-            self.assertTrue(report.check_readme(text, self.block), text)
-        self.assertTrue(report.check_readme(f"{start}\n{self.block}\n{end}", self.block + "\n"))
+            self.assertTrue(report.check_readme(text, self.corpus), text)
 
     def test_edited_number_fails(self):
         start, end = report.START, report.END
         edited = self.block.replace("| Ukupno | 11 | 8 | 8 | 32 |", "| Ukupno | 11 | 8 | 8 | 33 |")
         self.assertNotEqual(edited, self.block)
-        self.assertFalse(report.check_readme(f"{start}\n{edited}\n{end}", self.block))
-        self.assertFalse(report.check_readme(f"{start}\n{self.block}\n{end}", edited))
+        self.assertFalse(report.check_readme(f"{start}\n{edited}\n{end}", self.corpus))
         one_row = self.block.replace("| 2. razred | 6 | 4 | 6 | 16 |", "| 2. razred | 6 | 4 | 5 | 16 |")
-        self.assertFalse(report.check_readme(f"{start}\n{one_row}\n{end}", self.block))
+        self.assertFalse(report.check_readme(f"{start}\n{one_row}\n{end}", self.corpus))
 
     def test_missing_markers_fail(self):
         start, end = report.START, report.END
         for text in (self.block, f"{start}\n{self.block}\n", f"{self.block}\n{end}", f"{end}\n{self.block}\n{start}", ""):
-            self.assertFalse(report.check_readme(text, self.block), text)
+            self.assertFalse(report.check_readme(text, self.corpus), text)
+
+
+class BlocksTest(unittest.TestCase):
+    def setUp(self):
+        self.corpus = helpers.fixture_corpus()
+
+    def test_content_sentence_on_fixture(self):
+        self.assertEqual(report.content_sentence(self.corpus),
+                         "U podacima: 8 tema, 8 grana i 32 zadatka; teme su upisane za sve razrede.")
+
+    def test_content_sentence_names_grades_without_questions(self):
+        raw = helpers.fixture_raw()
+        raw.questions[2] = []
+        sentence = report.content_sentence(Corpus.from_raw("math", raw))
+        self.assertIn("U podacima: 8 tema, 8 grana i 16 zadataka", sentence)
+        self.assertTrue(sentence.endswith("; zadataka još nema za 2. razred."), sentence)
+
+    def test_fill_replaces_every_known_block(self):
+        text = "a\n<!-- zg:content -->\nstaro\n<!-- /zg:content -->\nb\n<!-- zg:content -->\n\n<!-- /zg:content -->\n"
+        filled = report.fill_blocks(text, self.corpus)
+        self.assertEqual(filled.count(report.content_sentence(self.corpus)), 2)
+        self.assertEqual(report.stale_blocks(filled, self.corpus), [])
+
+    def test_unknown_block_fails(self):
+        with self.assertRaisesRegex(ValueError, "zg:stat"):
+            report.fill_blocks("<!-- zg:stat -->\nx\n<!-- /zg:stat -->\n", self.corpus)
+        self.assertEqual(report.stale_blocks("<!-- zg:stat -->\nx\n<!-- /zg:stat -->\n", self.corpus), ["?stat"])
+
+    def test_unclosed_marker_fails(self):
+        with self.assertRaisesRegex(ValueError, "zatvara"):
+            report.fill_blocks("<!-- zg:content -->\nx\n", self.corpus)
+
+    def test_crlf_kept(self):
+        text = "<!-- zg:content -->\r\nx\r\n<!-- /zg:content -->\r\n"
+        self.assertIn("\r\n", report.fill_blocks(text, self.corpus))
+
+    def test_text_without_markers_unchanged(self):
+        self.assertEqual(report.fill_blocks("nema oznaka\n", self.corpus), "nema oznaka\n")
+
+    def test_doc_files_are_the_readme_and_docs_with_markers(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "README.md").write_text("x\n", encoding="utf-8")
+            docs = root / "docs"
+            docs.mkdir()
+            (docs / "a.md").write_text("nema oznaka\n", encoding="utf-8")
+            (docs / "b.md").write_text("prije\n<!-- zg:content -->\nstaro\n<!-- /zg:content -->\n", encoding="utf-8")
+            self.assertEqual(report.doc_files(root), [root / "README.md", root / "docs" / "b.md"])
 
 
 class DumpsTest(unittest.TestCase):

@@ -3,15 +3,18 @@
 from __future__ import annotations
 
 import json
+import re
 from collections import Counter
 from pathlib import Path
 
-from . import ledger
+from . import ledger, wording
 from .corpus import Corpus
 
 START = "<!-- zg:stats -->"
 END = "<!-- /zg:stats -->"
 HEADER = "| Razred | Ishodi programa | Teme | Grane | Zadaci |"
+BLOCK_RE = re.compile(r"<!-- zg:([a-z][a-z-]*) -->(\r?\n)(.*?)(\r?\n)<!-- /zg:\1 -->", re.S)
+OPEN_RE = re.compile(r"<!-- zg:([a-z][a-z-]*) -->")
 
 
 def questions_of_grade(corpus: Corpus, grade: int) -> list[dict]:
@@ -87,14 +90,88 @@ def readme_block(corpus: Corpus) -> str:
     return "\n".join(lines)
 
 
-def check_readme(text: str, block: str) -> bool:
-    """True when the README ``text`` carries ``block`` verbatim between the two marker lines."""
-    lines = [line.strip() for line in text.splitlines()]
+def check_readme(text: str, corpus: Corpus) -> bool:
+    """True when the README carries a current ``stats`` block and no stale or unknown block."""
+    names = {match.group(1) for match in BLOCK_RE.finditer(text)}
+    return "stats" in names and not stale_blocks(text, corpus)
+
+
+def generators(corpus: Corpus) -> dict[str, str]:
+    """Every named block a document may carry, filled for this corpus."""
+    return {"stats": readme_block(corpus), "content": content_sentence(corpus)}
+
+
+def content_sentence(corpus: Corpus) -> str:
+    """The sentence with the totals and the grades that have content, for ``docs/*.md``."""
+    every = sorted(corpus.grades)
+    with_topics = sorted({topic.get("grade") for topic in corpus.topics.values() if isinstance(topic, dict)})
+    asked = sorted({
+        topic.get("grade")
+        for topic in (corpus.topics.get(record.get("topic")) for record in corpus.questions.values())
+        if isinstance(topic, dict)
+    })
+    counts = stats(corpus)
+    sentence = (
+        f"U podacima: {wording.count_word(counts['topics'], 'tema', 'teme', 'tema')}, "
+        f"{wording.count_word(counts['edges'], 'grana', 'grane', 'grana')} i "
+        f"{wording.count_word(counts['questions'], 'zadatak', 'zadatka', 'zadataka')}; "
+        f"teme su upisane {wording.grades_text(with_topics, every)}"
+    )
+    waiting = [grade for grade in with_topics if grade not in asked]
+    if waiting:
+        sentence += f"; zadataka još nema {wording.grades_text(waiting, every)}"
+    return sentence + "."
+
+
+def fill_blocks(text: str, corpus: Corpus) -> str:
+    """The text with every known block filled; an unknown name or an unclosed marker raises."""
+    names = generators(corpus)
+
+    def replace(match: re.Match) -> str:
+        name = match.group(1)
+        if name not in names:
+            raise ValueError(f"nepoznat blok „zg:{name}“; izbriši ga ili ispravi ime")
+        return f"<!-- zg:{name} -->{match.group(2)}{names[name]}{match.group(4)}<!-- /zg:{name} -->"
+
+    filled = BLOCK_RE.sub(replace, text)
+    stray = OPEN_RE.search(BLOCK_RE.sub("", filled))
+    if stray:
+        raise ValueError(f"blok „zg:{stray.group(1)}“ nema zatvarajuću oznaku <!-- /zg:{stray.group(1)} -->")
+    return filled
+
+
+def stale_blocks(text: str, corpus: Corpus) -> list[str]:
+    """Names of the blocks whose text is not current; ``?name`` for names no generator fills."""
+    names = generators(corpus)
+    stale: list[str] = []
+    for match in BLOCK_RE.finditer(text):
+        name = match.group(1)
+        if name not in names:
+            reported = "?" + name
+        elif match.group(3) != names[name]:
+            reported = name
+        else:
+            continue
+        if reported not in stale:
+            stale.append(reported)
+    return stale
+
+
+def doc_files(root: Path) -> list[Path]:
+    """``README.md`` plus every ``docs/*.md`` that carries a block marker."""
+    root = Path(root)
+    files = [root / "README.md"]
+    docs = root / "docs"
+    if docs.is_dir():
+        files += sorted(path for path in docs.glob("*.md") if _carries_marker(path))
+    return files
+
+
+def _carries_marker(path: Path) -> bool:
     try:
-        start, end = lines.index(START), lines.index(END)
-    except ValueError:
-        return False
-    return start < end and _inner_lines(block) in "\n".join(lines[start + 1 : end])
+        return OPEN_RE.search(path.read_text(encoding="utf-8")) is not None
+    except (OSError, UnicodeDecodeError):
+        return True  # the caller reads the file again and reports why it cannot
 
 
 def dumps_stats(corpus: Corpus) -> str:
@@ -108,10 +185,6 @@ def dumps_status(corpus: Corpus, path: Path | str | None = None) -> str:
 def _ledger_path(corpus: Corpus, path) -> Path:
     """The ledger that belongs to a corpus is ``data/ledger.json`` in its root (``ledger.LEDGER`` here)."""
     return corpus.root / "data" / "ledger.json" if path is None else Path(path)
-
-
-def _inner_lines(block: str) -> str:
-    return "\n".join(line.strip() for line in block.splitlines())
 
 
 def _grade(corpus: Corpus, topic_id) -> object:

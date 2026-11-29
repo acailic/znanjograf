@@ -64,6 +64,53 @@ class CliTest(unittest.TestCase):
         (root / "README.cir.md").write_text(twin + "izmena", encoding="utf-8")
         self.assertEqual(self.run_cli("--root", str(root), "report", "--check")[0], 1)
 
+    def test_report_checks_and_writes_blocks_in_docs(self):
+        root = self.fixture_root()
+        (root / "README.md").write_text("# Proba\n\nTekst na latinici.\n", encoding="utf-8")
+        code, out = self.run_cli("--root", str(root), "report", "--write")
+        self.assertEqual(code, 0, out)
+        docs = root / "docs"
+        docs.mkdir()
+        (docs / "program.md").write_text(
+            "Prije.\n\n<!-- zg:content -->\nstaro\n<!-- /zg:content -->\n\nPosle.\n", encoding="utf-8"
+        )
+        code, out = self.run_cli("--root", str(root), "report", "--check")
+        self.assertEqual(code, 1)
+        self.assertIn("docs/program.md", out)
+        self.assertIn("blok „content“ nije tekući", out)
+        code, out = self.run_cli("--root", str(root), "report", "--write")
+        self.assertEqual(code, 0, out)
+        text = (docs / "program.md").read_text(encoding="utf-8")
+        self.assertIn("32 zadatka", text)
+        self.assertNotIn("staro", text)
+        self.assertEqual(self.run_cli("--root", str(root), "report", "--check")[0], 0)
+
+    def test_report_write_refuses_unknown_and_unclosed_blocks(self):
+        root = self.fixture_root()
+        (root / "README.md").write_text("# Proba\n\nTekst na latinici.\n", encoding="utf-8")
+        code, out = self.run_cli("--root", str(root), "report", "--write")
+        self.assertEqual(code, 0, out)
+        docs = root / "docs"
+        docs.mkdir()
+        broken = docs / "program.md"
+        broken.write_text("<!-- zg:stat -->\nx\n<!-- /zg:stat -->\n", encoding="utf-8")
+        code, out = self.run_cli("--root", str(root), "report", "--check")
+        self.assertEqual(code, 1)
+        self.assertIn("docs/program.md", out)
+        self.assertIn("nepoznat", out)
+        before = broken.read_text(encoding="utf-8")
+        code, out = self.run_cli("--root", str(root), "report", "--write")
+        self.assertEqual(code, 1)
+        self.assertIn("docs/program.md", out)
+        self.assertIn("nepoznat", out)
+        self.assertEqual(broken.read_text(encoding="utf-8"), before)  # nothing is written
+        broken.write_text("uvod\n\n<!-- zg:content -->\nx\n", encoding="utf-8")
+        before = broken.read_text(encoding="utf-8")
+        code, out = self.run_cli("--root", str(root), "report", "--write")
+        self.assertEqual(code, 1)
+        self.assertIn("zatvaraju", out)
+        self.assertEqual(broken.read_text(encoding="utf-8"), before)  # the file is not truncated
+
     def test_verify_and_build_read_a_stored_decimal_as_a_decimal(self):
         import json
         from zg import build

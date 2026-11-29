@@ -93,7 +93,7 @@
     "topic": "mat-pitagorina-teorema",
     "requires": "mat-kvadratni-koren",
     "strength": "hard",
-    "reason": "Treća stranica računa se kao koren zbira kvadrata."
+    "reason": "Da bi odgovorio na oba zadatka, učenik mora treću stranicu izraziti kao koren ($\\sqrt{11^2 - 6^2} = \\sqrt{85}$ odnosno $\\sqrt{3^2 + 5^2} = \\sqrt{34}$) i proceniti taj koren kao iracionalan broj ($\\sqrt{85}$ između $9{,}2$ i $9{,}3$, odnosno $\\sqrt{34}$ između $5$ i $6$)."
   },
   {
     "topic": "mat-konstrukcija-kvadratnih-korena",
@@ -123,7 +123,7 @@
     "topic": "mat-stepen-s-prirodnim-izloziocem",
     "requires": "mat-kvadrat-racionalnog-broja",
     "strength": "hard",
-    "reason": "Kvadrat je stepen s izložiocem $2$."
+    "reason": "Da bi izračunao zapreminu kocke, učenik mora iz površine stranice naći ivicu kao broj čiji je kvadrat ta površina ($\\sqrt{\\frac{9}{16}} = \\frac{3}{4}$ odnosno $\\sqrt{0{,}25} = 0{,}5$), a zatim tu ivicu stepenovati na treći stepen."
   },
   {
     "topic": "mat-stepen-dekadne-jedinice",
@@ -207,7 +207,7 @@
     "topic": "mat-pravilni-mnogouglovi",
     "requires": "mat-krug-i-kruznica",
     "strength": "soft",
-    "reason": "Pravilan mnogougao upisuje se u kružnicu."
+    "reason": "Kružnica pomaže jer se pravilan mnogougao upisuje u nju i šestarom se u centru konstruišu uglovi, ali određivanje poluprečnika i prečnika iz rastojanja šestara nije potrebno ni u jednom zadatku, jer se u oba računaju samo uglovi u centru."
   },
   {
     "topic": "mat-povrsina-mnogougla",
@@ -243,7 +243,7 @@
     "topic": "mat-centralni-i-periferijski-ugao",
     "requires": "mat-uglovi-trougla",
     "strength": "hard",
-    "reason": "Odnos centralnog i periferijskog ugla dokazuje se u trouglu s temenom u centru."
+    "reason": "Da bi u zadatku sa satom našao ugao $ABD$, a u zadatku s kartonom ugao $CAD$, učenik mora u trouglu $ABD$, čija su sva temena na kružnici, spoljašnji ugao od $124^\\circ$, odnosno $125^\\circ$, pretvoriti u unutrašnji, a zatim iz zbira uglova trougla izračunati treći ugao (u zadatku s kartonom u trouglu $ACD$, pošto ugao $ACD$ izjednači s ugloom $ABD$ kao periferijskim uglom nad istim lukom)."
   },
   {
     "topic": "mat-obim-kruga-i-duzina-luka",
@@ -267,7 +267,7 @@
     "topic": "mat-rotacija",
     "requires": "mat-centralna-simetrija-i-translacija",
     "strength": "hard",
-    "reason": "Rotacija za 180° je centralna simetrija, a pomeraj lika pre rotacije je translacija, pa se rastojanje slike od polazne tačke računa po svojstvima ta dva preslikavanja."
+    "reason": "Da bi u oba zadatka izračunao rastojanje slike od polaznog mesta, učenik mora zbir uglova dviju rotacija ($70^\\circ+110^\\circ$, odnosno $75^\\circ+105^\\circ$) prepoznati kao rotaciju za $180^\\circ$, to jest centralnu simetriju, i iskoristiti da je slika tačke tada s druge strane centra, na istom rastojanju od njega, a u zadatku s igricom tome dodati i pomeraj tačke $A$ translacijom za $4$ polja udesno."
   },
   {
     "topic": "mat-srednja-vrednost-medijana-i-mod",

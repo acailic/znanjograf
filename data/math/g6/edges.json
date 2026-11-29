@@ -267,7 +267,7 @@
     "topic": "mat-podudarnost-trouglova",
     "requires": "mat-podudarne-figure",
     "strength": "soft",
-    "reason": "Podudarnost trouglova je podudarnost figure, samo strože utvrđena, ali se zadaci rešavaju pravilom o stavovima podudarnosti, a jedan i prepoznavanjem podudarnih figura po stranicama."
+    "reason": "Pojam podudarnih figura (iste veličine i oblika, makar prevrnute) pomaže u zadatku sa šablonom, ali prepoznavanje podudarne figure poređenjem stranica nije potrebno ni u jednom zadatku: jedan se rešava jednakošću odgovarajućih stranica podudarnih trouglova, a drugi pravilom o stavovima podudarnosti."
   },
   {
     "topic": "mat-podudarnost-trouglova",

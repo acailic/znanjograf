@@ -97,12 +97,6 @@
   },
   {
     "topic": "mat-sabiranje-i-oduzimanje-duzi",
-    "requires": "mat-merenje-duzine",
-    "strength": "hard",
-    "reason": "Zbir i razlika duži proveravaju se merenjem lenjirom."
-  },
-  {
-    "topic": "mat-sabiranje-i-oduzimanje-duzi",
     "requires": "mat-konstrukcija-trougla",
     "strength": "soft",
     "reason": "Prenošenje duži šestarom vežbano je pri konstrukciji trougla."
@@ -165,7 +159,7 @@
     "topic": "mat-mesoviti-broj",
     "requires": "mat-deljenje-sa-ostatkom",
     "strength": "soft",
-    "reason": "Ceo deo i ostatak deljenja brojioca imeniocem daju mešoviti broj, ali zadaci traže samo količnik i ostatak pri deljenju malih brojeva ($27 : 8$ i $12 : 5$), a ne broj potpunih grupa niti proveru deljenja."
+    "reason": "Ceo deo i ostatak deljenja brojioca imeniocem daju mešoviti broj, pa deljenje s ostatkom pomaže (računanje $3 \\cdot 8 + 3$ u zadatku s picom i $12 : 5$ u zadatku s brojevnom pravom), ali nijedan zadatak ne traži određivanje broja potpunih grupa u tekstualnom zadatku."
   },
   {
     "topic": "mat-prosirivanje-i-skracivanje-razlomka",
@@ -195,7 +189,7 @@
     "topic": "mat-decimalni-zapis-razlomka",
     "requires": "mat-decimalni-zapis-dve-decimale",
     "strength": "soft",
-    "reason": "Decimalni zapis s dve decimale pomaže pri zapisu razlomka, ali se zadaci rešavaju i bez čitanja lenjira i poređenja duži u različitim zapisima."
+    "reason": "Decimalni zapis s dve decimale pomaže pri zapisu razlomka, a u zadatku s olovkom i pri očitavanju lenjira, ali zadatak s brašnom i šećerom ne traži ni čitanje lenjira ni poređenje duži u različitim zapisima."
   },
   {
     "topic": "mat-mesna-vrednost-u-decimalnom-zapisu",
@@ -230,20 +224,20 @@
   {
     "topic": "mat-razmera",
     "requires": "mat-tablicno-deljenje",
-    "strength": "hard",
-    "reason": "Razmera se skraćuje deljenjem oba člana istim brojem."
+    "strength": "soft",
+    "reason": "Tablično deljenje pomaže pri računanju veličine jednog dela ($54 : 9 = 6$, odnosno $56 : 7 = 8$), ali nije potreban tekstualni zadatak u kome se deljenje postavlja bez razmere (podjednaka podela u kutije ili računanje cene jedne stvari), jer u oba zadatka broj delova u razmeri određuje delioce."
   },
   {
     "topic": "mat-aritmeticka-sredina",
     "requires": "mat-pismeno-deljenje",
-    "strength": "hard",
-    "reason": "Sredina je količnik zbira i broju brojeva, a zbir nije uvek u tablici."
+    "strength": "soft",
+    "reason": "Pismeno deljenje dvocifrenim brojem pomaže da se zbir podeli brojem podataka ($1288 : 23 = 56$), ali nivo standardnih zadataka pismenog deljenja, sa samostalnim prevođenjem teksta u deljenje i tumačenjem ostatka, nije potreban za aritmetičku sredinu."
   },
   {
     "topic": "mat-tabela-i-kruzni-dijagram",
     "requires": "mat-prikaz-podataka",
     "strength": "soft",
-    "reason": "Čitanje podataka iz tabele i stubičastog dijagrama, naučeno u drugom razredu, pomaže u oba standardna zadatka, ali se procenat i broj stepeni isečka računaju onim što ova tema uči."
+    "reason": "Čitanje podataka iz tabele i stubičastog dijagrama pomaže u oba standardna zadatka, ali zbir svih podataka, koji se proverava standardnim zadacima te teme, nije potreban u zadatku s tabelom, jer je ukupan broj učenika već upisan ($40 - (12 + 8 + 10) = 10$), već samo u zadatku s dijagramom ($16 + 12 + 8 + 4 = 40$)."
   },
   {
     "topic": "mat-tabela-i-kruzni-dijagram",

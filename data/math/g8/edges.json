@@ -74,8 +74,8 @@
   {
     "topic": "mat-linearna-jednacina-sa-jednom-nepoznatom",
     "requires": "mat-jednacina-i-nejednacina-u-q",
-    "strength": "hard",
-    "reason": "Rešenje se traži u skupu racionalnih brojeva."
+    "strength": "soft",
+    "reason": "Rešavanje jednačina i nejednačina s racionalnim brojevima pomaže pri rešavanju nejednačine s razlomcima, ali za zadatak s buretom nije potrebno rešavanje jednačine s razlomcima i zagradama, jer se on rešava običnim računom unazad."
   },
   {
     "topic": "mat-zadaci-linearnom-jednacinom-ili-nejednacinom",
@@ -152,8 +152,8 @@
   {
     "topic": "mat-zapremina-piramide",
     "requires": "mat-piramida",
-    "strength": "hard",
-    "reason": "Zapremina piramide računa se po njenim elementima."
+    "strength": "soft",
+    "reason": "Poznavanje elemenata piramide pomaže da se visina nađe Pitagorinom teoremom, ali standardni nivo te teme nije potreban za zadatak s voštanom figurom, u kome visina dolazi iz istog trougla kao u osnovnom zadatku (polovina stranice, visina, apotema)."
   },
   {
     "topic": "mat-zapremina-piramide",

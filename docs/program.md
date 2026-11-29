@@ -103,7 +103,7 @@ U trenutku pisanja, 27. novembra 2026, upisana su izdanja za svih osam razreda: 
 Trenutno stanje sadržaja stoji u podacima i alat ga proverava pri svakoj gradnji:
 
 <!-- zg:content -->
-U podacima: 233 teme, 374 grane i 932 zadatka; teme su upisane za sve razrede.
+U podacima: 233 teme, 373 grane i 932 zadatka; teme su upisane za sve razrede.
 <!-- /zg:content -->
 
 Svaki ishod izdanja `g1-2026` do `g8-2026` pokriva bar jedna tema. Izdanja za 2027/28. za 1. i 5. razred planirana su, a nisu upisana.

@@ -6,8 +6,9 @@ import unittest
 from pathlib import Path
 
 from zg import __main__ as cli
-from zg import jsonio
+from zg import jsonio, ledger
 from tests import helpers
+from tests.test_blind import all_correct_answers
 
 
 class CliTest(unittest.TestCase):
@@ -162,6 +163,139 @@ class CliTest(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("mat-oduzimanje-do-100-q1: unique", out)
         self.assertIn("mat-poredjenje-do-100-q3: distractor", out)
+
+    def test_blind_sheet_stale_shows_exactly_the_unmarked_question(self):
+        root = self.fixture_root()
+        corpus = helpers.fixture_corpus()
+        ids = [q["id"] for q in corpus.question_list if corpus.topics[q["topic"]]["grade"] == 1]
+        marks = {qid: ledger.content_hash(corpus.questions[qid]) for qid in ids if qid != "mat-sabiranje-do-10-q1"}
+        jsonio.dump({"blind-solve": marks}, root / "data" / "ledger.json")
+        code, out = self.run_cli("--root", str(root), "blind", "sheet", "--grade", "1", "--script", "lat", "--stale")
+        self.assertEqual(code, 0, out)
+        sheet = json.loads(out)
+        self.assertEqual([item["id"] for item in sheet["items"]], ["mat-sabiranje-do-10-q1"])
+
+    def test_blind_sheet_stale_with_nothing_stale_says_so(self):
+        root = self.fixture_root()
+        corpus = helpers.fixture_corpus()
+        ids = [q["id"] for q in corpus.question_list if corpus.topics[q["topic"]]["grade"] == 1]
+        marks = {qid: ledger.content_hash(corpus.questions[qid]) for qid in ids}
+        jsonio.dump({"blind-solve": marks}, root / "data" / "ledger.json")
+        code, out = self.run_cli("--root", str(root), "blind", "sheet", "--grade", "1", "--stale")
+        self.assertEqual(code, 0)
+        self.assertIn("nema zastarelih zadataka", out)
+        self.assertNotIn("items", out)  # no empty sheet is printed: there is nothing to solve
+
+    def test_blind_sheet_stale_when_the_gate_never_ran_says_so(self):
+        root = self.fixture_root()  # no ledger at all: the pass never ran, nothing can be stale
+        code, out = self.run_cli("--root", str(root), "blind", "sheet", "--grade", "1", "--stale")
+        self.assertEqual(code, 0)
+        self.assertIn("nema zastarelih zadataka", out)
+
+    def test_blind_sheet_out_dir_writes_slices(self):
+        root = self.fixture_root()
+        out_dir = root / "lists"
+        code, out = self.run_cli(
+            "--root", str(root), "blind", "sheet", "--grade", "2", "--script", "lat", "--seed", "5", "--out-dir", str(out_dir), "--slices", "3"
+        )
+        self.assertEqual(code, 0, out)
+        files = sorted(out_dir.glob("g2-slice-*.json"))
+        self.assertEqual([path.name for path in files], ["g2-slice-1.json", "g2-slice-2.json", "g2-slice-3.json"])
+        parts = [jsonio.load(path) for path in files]
+        self.assertEqual([len(part["items"]) for part in parts], [6, 5, 5])
+        for part in parts:
+            self.assertEqual((part["grade"], part["script"]), (2, "lat"))
+        corpus = helpers.fixture_corpus()
+        every = sorted(q["id"] for q in corpus.question_list if corpus.topics[q["topic"]]["grade"] == 2)
+        self.assertEqual(sorted(item["id"] for part in parts for item in part["items"]), every)
+        for path in files:  # every written path is said out loud
+            self.assertIn(path.name, out)
+
+    def test_blind_sheet_out_dir_defaults_to_one_file(self):
+        root = self.fixture_root()
+        out_dir = root / "lists"
+        code, out = self.run_cli("--root", str(root), "blind", "sheet", "--grade", "2", "--script", "lat", "--out-dir", str(out_dir))
+        self.assertEqual(code, 0, out)
+        self.assertEqual([path.name for path in out_dir.glob("g2-slice-*.json")], ["g2-slice-1.json"])
+        self.assertEqual(len(jsonio.load(out_dir / "g2-slice-1.json")["items"]), 16)
+
+    def test_blind_diff_reports_unknown_ids(self):
+        root = self.fixture_root()
+        answers = all_correct_answers(helpers.fixture_corpus(), 2)
+        answers["mat-nema-q9"] = {"answer": "1"}
+        file = root / "answers.json"
+        jsonio.dump(answers, file)
+        code, out = self.run_cli("--root", str(root), "blind", "diff", "--grade", "2", "--answers", str(file))
+        self.assertEqual(code, 1)
+        self.assertIn("mat-nema-q9: unknown", out)
+
+    def test_blind_diff_merges_files_and_accepts_equivalent_checks(self):
+        root = self.fixture_root()
+        corpus = helpers.fixture_corpus()
+        answers = all_correct_answers(corpus, 2)
+        answers["mat-sabiranje-do-100-q1"]["check"] = "(+ 45 23)"  # the same 68, written the other way
+        first, second = root / "a.json", root / "b.json"
+        jsonio.dump(dict(list(answers.items())[:8]), first)
+        jsonio.dump(dict(list(answers.items())[8:]), second)
+        code, out = self.run_cli("--root", str(root), "blind", "diff", "--grade", "2", "--answers", str(first), str(second))
+        self.assertEqual(code, 0, out)
+        self.assertIn("prihvaćeno istovetnih provera: 1", out)
+        self.assertIn("mat-sabiranje-do-100-q1", out)
+
+    def test_blind_diff_accept_file_of_hand_blessings(self):
+        root = self.fixture_root()
+        corpus = helpers.fixture_corpus()
+        answers = all_correct_answers(corpus, 2)
+        answers["mat-sabiranje-do-100-q1"]["check"] = "pedeset i osam"  # not a computation: only a hand can accept it
+        hand = root / "hand.json"
+        jsonio.dump({"mat-sabiranje-do-100-q1": "pedeset i osam"}, hand)
+        file = root / "answers.json"
+        jsonio.dump(answers, file)
+        code, out = self.run_cli("--root", str(root), "blind", "diff", "--grade", "2", "--answers", str(file), "--accept", str(hand))
+        self.assertEqual(code, 0, out)
+        self.assertIn("prihvaćeno istovetnih provera: 1", out)
+        answers["mat-sabiranje-do-100-q1"]["check"] = "nešto sasvim drugo"  # the blessing was for one wording
+        jsonio.dump(answers, file)
+        code, out = self.run_cli("--root", str(root), "blind", "diff", "--grade", "2", "--answers", str(file), "--accept", str(hand))
+        self.assertEqual(code, 1)
+        self.assertIn("mat-sabiranje-do-100-q1: check", out)
+
+    def test_blind_diff_accept_refuses_a_malformed_hand_file(self):
+        root = self.fixture_root()
+        file = root / "answers.json"
+        jsonio.dump(all_correct_answers(helpers.fixture_corpus(), 2), file)
+        hand = root / "hand.json"
+        jsonio.dump({"mat-sabiranje-do-100-q1": 5}, hand)
+        code, out = self.run_cli("--root", str(root), "blind", "diff", "--grade", "2", "--answers", str(file), "--accept", str(hand))
+        self.assertEqual(code, 1)
+        self.assertIn("hand.json", out)
+        self.assertIn("mora biti objekat", out)
+
+    def test_blind_diff_stale_checks_only_the_stale_questions(self):
+        root = self.fixture_root()
+        corpus = helpers.fixture_corpus()
+        stale = "mat-oduzimanje-do-100-q3"
+        ids = [q["id"] for q in corpus.question_list if corpus.topics[q["topic"]]["grade"] == 2]
+        jsonio.dump({"blind-solve": {qid: ledger.content_hash(corpus.questions[qid]) for qid in ids if qid != stale}}, root / "data" / "ledger.json")
+        answers = all_correct_answers(corpus, 2)
+        answers = {stale: answers[stale], "mat-nema-q9": {"answer": "1"}}  # only the stale one is answered
+        file = root / "answers.json"
+        jsonio.dump(answers, file)
+        code, out = self.run_cli("--root", str(root), "blind", "diff", "--grade", "2", "--answers", str(file), "--stale")
+        self.assertEqual(code, 1)
+        self.assertIn("mat-nema-q9: unknown", out)
+        self.assertNotIn("missing", out)  # the unanswered, up-to-date questions are not required
+
+    def test_blind_diff_stale_with_nothing_stale_says_so(self):
+        root = self.fixture_root()
+        corpus = helpers.fixture_corpus()
+        ids = [q["id"] for q in corpus.question_list if corpus.topics[q["topic"]]["grade"] == 2]
+        jsonio.dump({"blind-solve": {qid: ledger.content_hash(corpus.questions[qid]) for qid in ids}}, root / "data" / "ledger.json")
+        file = root / "answers.json"
+        jsonio.dump(all_correct_answers(corpus, 2), file)
+        code, out = self.run_cli("--root", str(root), "blind", "diff", "--grade", "2", "--answers", str(file), "--stale")
+        self.assertEqual(code, 0)
+        self.assertIn("nema zastarelih zadataka", out)
 
     def test_ledger_marks_a_grade_only_when_the_gate_is_clean(self):
         root = self.fixture_root()

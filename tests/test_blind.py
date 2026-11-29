@@ -19,18 +19,25 @@ def grade_questions(corpus, grade):
     return [q for q in corpus.question_list if corpus.topics[q["topic"]]["grade"] == grade]
 
 
+def solver_entry(question):
+    """A perfect blind-solver entry for one question, built straight from the bank."""
+    return {
+        "answer": question["answer"],
+        "check": question["check"],
+        "unique": True,
+        "assumptions": [],
+        "distractors": {c["id"]: 0 for c in question.get("choices", []) if c["id"] != question["answer"]},
+    }
+
+
+def all_correct_answers(corpus, grade):
+    """What a flawless solver returns for a whole grade: the bank's own answers and checks."""
+    return {q["id"]: solver_entry(q) for q in grade_questions(corpus, grade)}
+
+
 def clean_answers(corpus, grade):
     """What a perfect blind solver returns: the bank's own answer and check, nothing assumed, no cue."""
-    answers = {}
-    for question in grade_questions(corpus, grade):
-        answers[question["id"]] = {
-            "answer": question["answer"],
-            "check": question["check"],
-            "unique": True,
-            "assumptions": [],
-            "distractors": {c["id"]: 0 for c in question.get("choices", []) if c["id"] != question["answer"]},
-        }
-    return answers
+    return all_correct_answers(corpus, grade)
 
 
 def all_keys(node):
@@ -102,6 +109,27 @@ class SheetTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             blind.make_sheet(self.corpus, 1, script="cir")
 
+    def test_only_limits_sheet(self):
+        sheet = blind.make_sheet(self.corpus, 1, script="lat", seed=1, only={"mat-sabiranje-do-10-q1"})
+        self.assertEqual([item["id"] for item in sheet["items"]], ["mat-sabiranje-do-10-q1"])
+
+    def test_split_sizes(self):
+        sheet = {"grade": 1, "script": "lat", "items": [{"id": str(i)} for i in range(10)]}
+        parts = blind.split_sheet(sheet, 3)
+        self.assertEqual([len(p["items"]) for p in parts], [4, 3, 3])
+        self.assertEqual([i["id"] for p in parts for i in p["items"]], [str(i) for i in range(10)])
+
+    def test_split_keeps_the_grade_and_the_script(self):
+        sheet = {"grade": 2, "script": "cyr", "items": [{"id": "a"}, {"id": "b"}]}
+        self.assertEqual(blind.split_sheet(sheet, 2), [
+            {"grade": 2, "script": "cyr", "items": [{"id": "a"}]},
+            {"grade": 2, "script": "cyr", "items": [{"id": "b"}]},
+        ])
+
+    def test_split_refuses_a_non_positive_count(self):
+        with self.assertRaises(ValueError):
+            blind.split_sheet({"grade": 1, "script": "lat", "items": []}, 0)
+
     def test_cyrillic_sheet_needs_the_translit_module(self):
         with mock.patch.dict(sys.modules, {TRANSLIT: None}):
             with self.assertRaisesRegex(RuntimeError, "translit nije dostupan"):
@@ -162,6 +190,63 @@ class SheetTest(unittest.TestCase):
         shown = next(item["prompt"] for item in sheet["items"] if item["id"] == "mat-brojevi-do-10-q1")
         self.assertEqual(shown, rules.to_cyrillic(prompt, self.corpus.lexicon))
         self.assertNotEqual(shown, rules.to_cyrillic(prompt))  # without the lexicon the word is spelled another way
+
+
+class AcceptEquivalentTest(unittest.TestCase):
+    def setUp(self):
+        self.corpus = helpers.fixture_corpus()
+
+    def test_equivalent_check_accepted(self):
+        q = self.corpus.questions["mat-sabiranje-do-20-q3"]  # check "(+ 8 7)"
+        answers = {q["id"]: {**solver_entry(q), "check": "(+ 7 8)"}}
+        fixed, accepted = blind.accept_equivalent(self.corpus, answers)
+        self.assertEqual(accepted, [q["id"]])
+        self.assertEqual(fixed[q["id"]]["check"], q["check"])
+        self.assertEqual(answers[q["id"]]["check"], "(+ 7 8)")  # input untouched
+
+    def test_unparsable_check_not_accepted(self):
+        q = self.corpus.questions["mat-sabiranje-do-20-q3"]
+        answers = {q["id"]: {**solver_entry(q), "check": "(+ 2"}}
+        self.assertEqual(blind.accept_equivalent(self.corpus, answers)[1], [])
+
+    def test_a_different_value_is_not_accepted(self):
+        q = self.corpus.questions["mat-sabiranje-do-20-q3"]
+        answers = {q["id"]: {**solver_entry(q), "check": "(+ 8 8)"}}
+        fixed, accepted = blind.accept_equivalent(self.corpus, answers)
+        self.assertEqual((accepted, fixed[q["id"]]["check"]), ([], "(+ 8 8)"))
+
+    def test_a_check_that_already_reads_like_the_banks_is_not_reported(self):
+        answers = all_correct_answers(self.corpus, 1)
+        self.assertEqual(blind.accept_equivalent(self.corpus, answers), (answers, []))
+
+    def test_hand_accepted_check_gets_the_banks_check(self):
+        q = self.corpus.questions[CHOICE]  # a word check: "trougao"
+        answers = {q["id"]: {**solver_entry(q), "check": "trokut"}}
+        fixed, accepted = blind.accept_equivalent(self.corpus, answers, hand={q["id"]: "trokut"})
+        self.assertEqual(accepted, [q["id"]])
+        self.assertEqual(fixed[q["id"]]["check"], q["check"])
+
+    def test_hand_entry_for_another_check_does_not_accept(self):
+        q = self.corpus.questions[CHOICE]
+        answers = {q["id"]: {**solver_entry(q), "check": "trokut"}}
+        fixed, accepted = blind.accept_equivalent(self.corpus, answers, hand={q["id"]: "nešto treće"})
+        self.assertEqual((accepted, fixed[q["id"]]["check"]), ([], "trokut"))
+
+    def test_hand_whitespace_is_squeezed_like_the_entry(self):
+        q = self.corpus.questions[CHOICE]
+        answers = {q["id"]: {**solver_entry(q), "check": "  trokut  "}}
+        fixed, accepted = blind.accept_equivalent(self.corpus, answers, hand={q["id"]: "trokut"})
+        self.assertEqual(accepted, [q["id"]])
+
+    def test_accepted_ids_keep_the_file_order_of_the_questions(self):
+        answers = all_correct_answers(self.corpus, 1)
+        answers["mat-sabiranje-do-10-q1"]["check"] = "(+ 4 3)"  # file order: q1 before q3
+        answers["mat-sabiranje-do-20-q3"]["check"] = "(+ 7 8)"
+        self.assertEqual(blind.accept_equivalent(self.corpus, answers)[1], ["mat-sabiranje-do-10-q1", "mat-sabiranje-do-20-q3"])
+
+    def test_missing_or_broken_entries_are_left_alone(self):
+        answers = {"mat-sabiranje-do-20-q3": None, "mat-nema-q9": {"check": "(+ 7 8)"}}
+        self.assertEqual(blind.accept_equivalent(self.corpus, answers), (answers, []))
 
 
 class DiffTest(unittest.TestCase):
@@ -237,17 +322,33 @@ class DiffTest(unittest.TestCase):
         self.assertEqual(self.diff(), [{"id": NUMERIC, "reasons": ["missing"]}])
         self.answers[NUMERIC] = None
         self.assertEqual(self.diff(), [{"id": NUMERIC, "reasons": ["missing"]}])
-
     def test_an_empty_object_counts_its_missing_fields(self):
         self.answers[NUMERIC] = {}
         self.assertEqual(self.diff(), [{"id": NUMERIC, "reasons": ["answer", "check", "unique"]}])
 
-    def test_questions_of_other_grades_are_not_looked_at(self):
+    def test_unknown_id_reported(self):
+        failures = blind.diff(self.corpus, 1, {**all_correct_answers(self.corpus, 1), "mat-nema-q9": {"answer": "1"}})
+        self.assertIn({"id": "mat-nema-q9", "reasons": ["unknown"]}, failures)
+
+    def test_entries_outside_the_grade_are_reported_not_dropped(self):
+        # answers of grade 1 diffed against grade 2: every grade-2 question is missing,
+        # every answered grade-1 id is reported as unknown, after them, in the answers' order
         missing = [{"id": q["id"], "reasons": ["missing"]} for q in grade_questions(self.corpus, 2)]
-        self.assertEqual(blind.diff(self.corpus, 2, self.answers), missing)
+        unknown = [{"id": q["id"], "reasons": ["unknown"]} for q in grade_questions(self.corpus, 1)]
+        self.assertEqual(blind.diff(self.corpus, 2, self.answers), missing + unknown)
         answers = clean_answers(self.corpus, 2)
-        answers[NUMERIC] = None  # an entry for a question of another grade is ignored
-        self.assertEqual(blind.diff(self.corpus, 2, answers), [])
+        answers[NUMERIC] = None  # an entry for a question of another grade is still only unknown
+        mine = [failure for failure in blind.diff(self.corpus, 2, answers) if failure["id"] == NUMERIC]
+        self.assertEqual(mine, [{"id": NUMERIC, "reasons": ["unknown"]}])
+
+    def test_only_limits_which_questions_are_checked(self):
+        self.answers[NUMERIC]["unique"] = False
+        self.assertEqual(blind.diff(self.corpus, 1, self.answers, only={NUMERIC}), [{"id": NUMERIC, "reasons": ["unique"]}])
+        # the other questions are neither missing nor failing: the pass asked only about one
+
+    def test_only_does_not_hide_ids_outside_the_grade(self):
+        answers = {NUMERIC: self.answers[NUMERIC], "mat-nema-q9": {"answer": "1"}}
+        self.assertEqual(blind.diff(self.corpus, 1, answers, only={NUMERIC}), [{"id": "mat-nema-q9", "reasons": ["unknown"]}])
 
     def test_every_reason_of_one_question_is_reported_in_order(self):
         self.answers[CHOICE].update(answer="a", check="kvadrat", unique=False, assumptions=["nešto"], distractors={"a": 3, "c": 0, "d": 0})

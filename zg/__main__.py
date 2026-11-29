@@ -204,24 +204,68 @@ def run_blind(args: argparse.Namespace) -> int:
     if blind is None:
         print("nije implementirano: zg.blind")
         return NOT_IMPLEMENTED
+    ledger = _load("zg.ledger") if args.stale else None
+    if args.stale and ledger is None:
+        print("nije implementirano: zg.ledger")
+        return NOT_IMPLEMENTED
     corpus = corpus_module.Corpus.load(args.subject, root=args.root)
+
+    def stale_ids() -> set[str]:
+        """The grade's questions that changed since their last blind pass; the ledger is only read."""
+        report = _load("zg.report")
+        mine = {question.get("id") for question in report.questions_of_grade(corpus, args.grade)}
+        path = corpus.root / "data" / "ledger.json"  # the ledger of this corpus, as zg.report finds it
+        return {qid for qid in ledger.stale("blind-solve", corpus, path) if qid in mine}
+
     if args.action == "sheet":
-        text = json.dumps(blind.make_sheet(corpus, args.grade, script=args.script, seed=args.seed), ensure_ascii=False, indent=2) + "\n"
+        if args.out_dir is None and args.slices is not None:
+            print("--slices ima smisla samo uz --out-dir")
+            return 1
+        if args.slices is not None and args.slices < 1:
+            print(f"--slices mora biti najmanje 1, a nije {args.slices}")
+            return 1
+        only = stale_ids() if args.stale else None
+        if args.stale and not only:
+            print("nema zastarelih zadataka")
+            return 0
+        sheet = blind.make_sheet(corpus, args.grade, script=args.script, seed=args.seed, only=only)
+        if args.out_dir is not None:
+            args.out_dir.mkdir(parents=True, exist_ok=True)
+            for number, part in enumerate(blind.split_sheet(sheet, args.slices if args.slices is not None else 1), 1):
+                path = args.out_dir / f"g{args.grade}-slice-{number}.json"
+                path.write_text(json.dumps(part, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+                print(f"list upisan: {path}")
+            return 0
+        text = json.dumps(sheet, ensure_ascii=False, indent=2) + "\n"
         if args.out is None:
             print(text, end="")
         else:
             args.out.write_text(text, encoding="utf-8")
             print(f"list upisan: {args.out}")
         return 0
-    try:
-        answers = jsonio.load(args.answers)
-    except jsonio.JsonError as exc:
-        print(str(exc))
+    answers, error = _merge_answer_files(args.answers, "„id zadatka“ → odgovor rešavača")
+    if error:
+        print(error)
         return 1
-    if not isinstance(answers, dict):
-        print(f"{args.answers}: sadržaj mora biti objekat „id zadatka“ → odgovor rešavača")
-        return 1
-    failures = blind.diff(corpus, args.grade, answers)
+    hand = None
+    if args.accept is not None:
+        try:
+            hand = jsonio.load(args.accept)
+        except jsonio.JsonError as exc:
+            print(str(exc))
+            return 1
+        if not isinstance(hand, dict) or not all(isinstance(key, str) and isinstance(value, str) for key, value in hand.items()):
+            print(f"{args.accept}: sadržaj mora biti objekat „id zadatka“ → prihvaćena provera rešavača")
+            return 1
+    only = None
+    if args.stale:
+        only = stale_ids()
+        if not only:
+            print("nema zastarelih zadataka")
+            return 0
+    answers, accepted = blind.accept_equivalent(corpus, answers, hand)
+    failures = blind.diff(corpus, args.grade, answers, only=only)
+    print(f"prihvaćeno istovetnih provera: {len(accepted)}" + (f" ({', '.join(accepted)})" if accepted else ""))
     for failure in failures:
         print(f"{failure['id']}: {', '.join(failure['reasons'])}")
     print(issues_module._summary(len(failures)))
@@ -446,9 +490,14 @@ def build_parser() -> argparse.ArgumentParser:
     sheet.add_argument("--script", choices=("cyr", "lat"), default="cyr")
     sheet.add_argument("--seed", type=int, default=None)
     sheet.add_argument("--out", type=Path, default=None, help="upiši list u fajl umesto na standardni izlaz")
+    sheet.add_argument("--stale", action="store_true", help="samo zadaci promenjeni od poslednjeg slepog prolaza")
+    sheet.add_argument("--out-dir", type=Path, default=None, help="upiši list kao g<N>-slice-<k>.json u fasciklu")
+    sheet.add_argument("--slices", type=int, default=None, help="koliko delova uz --out-dir (podrazumevano 1)")
     difference = blind_action.add_parser("diff", help="poredi odgovore rešavača s bankom")
     difference.add_argument("--grade", type=int, required=True)
-    difference.add_argument("--answers", type=Path, required=True)
+    difference.add_argument("--answers", type=Path, required=True, nargs="+", help="jedan ili više fajlova; kasniji pobeđuje")
+    difference.add_argument("--accept", type=Path, default=None, help="ručno prihvaćene provere: „id zadatka“ → rešavačeva provera")
+    difference.add_argument("--stale", action="store_true", help="proveri samo zadatke promenjene od poslednjeg slepog prolaza")
     classify = sub.add_parser("classify", help="slepi klasifikator: list bez etiketa i poređenje dato etiketa")
     classify_action = classify.add_subparsers(dest="action", required=True)
     classify_sheet = classify_action.add_parser("sheet", help="samo tekstovi i katalog tema, bez etiketa")

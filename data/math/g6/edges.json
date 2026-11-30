@@ -57,7 +57,7 @@
     "topic": "mat-racionalni-brojevi",
     "requires": "mat-decimalni-zapis-razlomka",
     "strength": "soft",
-    "reason": "U zadacima se dati decimalni broj zapisuje u obliku razlomka ($-0{,}6 = -\\frac{3}{5}$, $-0{,}8 = -\\frac{4}{5}$) da bi se uporedio s razlomkom i izračunala njihova razlika, što je osnovni nivo te teme."
+    "reason": "Zapisivanje decimalnog broja kao razlomka pomaže da se u q4 uporede $-0{,}8$ i $-\\frac{5}{6}$ i izračuna razlika, ali standardni zadaci o sabiranju razlomka i decimalnog broja nisu potrebni."
   },
   {
     "topic": "mat-sabiranje-i-oduzimanje-racionalnih-brojeva",
@@ -243,7 +243,7 @@
     "topic": "mat-konstrukcija-trougla-po-elementima",
     "requires": "mat-konstrukcija-uglova",
     "strength": "soft",
-    "reason": "Zadati ugao treba konstruisati pre stranica, ali zadaci traže samo konstrukciju ugla od $60^\\circ$ šestarom, što je osnovni nivo te teme."
+    "reason": "Konstrukcija ugla od $60^\\circ$ pomaže u q3 i pri određivanju ugla kod $B$ u q4, dok konstrukcija ugla od $45^\\circ$ prepolovljavanjem ugla od $90^\\circ$ dodatno pomaže u q4; druga nadovezivanja uglova nisu potrebna."
   },
   {
     "topic": "mat-konstrukcija-trougla-po-elementima",
@@ -255,7 +255,7 @@
     "topic": "mat-podudarnost-trouglova",
     "requires": "mat-podudarne-figure",
     "strength": "soft",
-    "reason": "Pojam podudarnih figura (iste veličine i oblika, makar prevrnute) pomaže u zadatku sa šablonom, ali prepoznavanje podudarne figure poređenjem stranica nije potrebno ni u jednom zadatku: jedan se rešava jednakošću odgovarajućih stranica podudarnih trouglova, a drugi pravilom o stavovima podudarnosti."
+    "reason": "Prepoznavanje podudarnih figura pomaže da se u q3, i nakon obrta, odredi preostala stranica trougla, ali q4 se rešava proverom stava podudarnosti i ne traži poređenje figura po stranicama."
   },
   {
     "topic": "mat-podudarnost-trouglova",
@@ -297,7 +297,7 @@
     "topic": "mat-paralelogram-osobine-i-uslovi",
     "requires": "mat-paralelogram-osobine",
     "strength": "soft",
-    "reason": "Osobine iz 5. razreda dopunjuju se uslovima i dijagonalama, ali jedan standardni zadatak traži samo ugao paralelograma, a ne račun s obimom, koji je sadržaj standardnih zadataka te teme."
+    "reason": "Osobine paralelograma pomažu da se u q3 odredi susedni ugao, a u q4 da se iz obima postavi odnos stranica, ali q3 se rešava bez standardnih računskih zadataka o obimu iz teme B."
   },
   {
     "topic": "mat-paralelogram-osobine-i-uslovi",
@@ -327,7 +327,7 @@
     "topic": "mat-konstrukcija-paralelograma-i-trapeza",
     "requires": "mat-konstrukcija-trougla-po-elementima",
     "strength": "soft",
-    "reason": "Dijagonala deli četvorougao na trouglove."
+    "reason": "Konstrukcija trougla pomaže u q4, gde se teme $C$ određuje presekom lukova iz temena $B$ i $D$, ali nije potrebna za q3, koji se rešava prepolovljavanjem dijagonale."
   },
   {
     "topic": "mat-vektori",

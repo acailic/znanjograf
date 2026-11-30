@@ -21,7 +21,7 @@
     "topic": "mat-realni-brojevi",
     "requires": "mat-racionalni-brojevi",
     "strength": "soft",
-    "reason": "U zadacima se $\\sqrt{6{,}25}$ i $\\sqrt{\\frac{49}{4}}$ prevode u decimale $2{,}5$ i $3{,}5$ pa se negativni brojevi porede na brojevnoj pravoj, ali su razmaci među njima veliki, pa dostače osnovno poređenje razlomka i decimale, a ne precizno ređanje bliskih brojeva iz standardnih zadataka te teme."
+    "reason": "Racionalni brojevi pomažu da se u q3 uporede decimalne vrednosti s korenima i da se u q4 prati početna tačka na pravoj, ali standardni zadaci o poređenju racionalnih brojeva nisu čvrst preduslov."
   },
   {
     "topic": "mat-kvadratni-koren",
@@ -86,26 +86,26 @@
   {
     "topic": "mat-pitagorina-teorema",
     "requires": "mat-uglovi-trougla",
-    "strength": "hard",
-    "reason": "Teorema važi samo u pravouglom trouglu, čiji se uglovi računaju."
+    "strength": "soft",
+    "reason": "Zbir uglova trougla pomaže da se utvrdi pravi ugao u q3 i q4; linearni par u q3 i odgovarajući ugao na paralelama u q4 dobijaju se iz drugih geometrijskih pravila, pa standardne primene iz ove teme nisu preduslov."
   },
   {
     "topic": "mat-pitagorina-teorema",
     "requires": "mat-kvadratni-koren",
-    "strength": "hard",
-    "reason": "Da bi odgovorio na oba zadatka, učenik mora treću stranicu izraziti kao koren ($\\sqrt{11^2 - 6^2} = \\sqrt{85}$ odnosno $\\sqrt{3^2 + 5^2} = \\sqrt{34}$) i proceniti taj koren kao iracionalan broj ($\\sqrt{85}$ između $9{,}2$ i $9{,}3$, odnosno $\\sqrt{34}$ između $5$ i $6$)."
+    "strength": "soft",
+    "reason": "Znanje kvadratnog korena pomaže da se izrazi i proceni stranica u q3, ali se q4 rešava izborom tačnog zapisa $\\sqrt{34}$ bez računanja njegove vrednosti."
   },
   {
     "topic": "mat-konstrukcija-kvadratnih-korena",
     "requires": "mat-pitagorina-teorema",
     "strength": "soft",
-    "reason": "Novi koren je hipotenuza pravouglog trougla, pa se računa Pitagorinom teoremom, ali je pravi ugao dat samom konstrukcijom i teoremu treba samo neposredno primeniti."
+    "reason": "Pitagorina teorema pomaže da se u q3 i q4 izračunaju dužine hipotenuza, ali je za to dovoljna njena neposredna primena iz osnovnog zadatka q1."
   },
   {
     "topic": "mat-konstrukcija-kvadratnih-korena",
     "requires": "mat-normala-na-pravu",
     "strength": "soft",
-    "reason": "Prava normalna na brojevnu pravu daje pravi ugao od koga zavisi crtanje, ali zadaci traže samo da pravi ugao postoji, a ne crtanje normale ni proveru normalnosti."
+    "reason": "Poznavanje normale kao prave koja gradi ugao od $90^\\circ$ pomaže pri konstrukciji u q3 i q4, ali standardni zadaci o proveri normalnosti i računanju ugla od $30^\\circ$ nisu potrebni."
   },
   {
     "topic": "mat-rastojanje-dveju-tacaka",
@@ -128,8 +128,8 @@
   {
     "topic": "mat-stepen-dekadne-jedinice",
     "requires": "mat-stepen-s-prirodnim-izloziocem",
-    "strength": "hard",
-    "reason": "Oba zadataka traže ivicu kocke iz površine stranice ($\\sqrt{6{,}25} = 2{,}5$ odnosno $\\sqrt{2{,}25} = 1{,}5$) i zapreminu kocke, kao standardni zadaci te teme, a tek zatim pretvaranje jedinica i zapis oblika $a \\cdot 10^n$."
+    "strength": "soft",
+    "reason": "Stepenovanje prirodnim izložiocem pomaže da se izračuna zapremina kocke u oba zadatka; u q4 je ivica data, pa su za njega dovoljni osnovni stepeni, a ne standardno nalaženje ivice iz površine."
   },
   {
     "topic": "mat-stepen-dekadne-jedinice",
@@ -140,14 +140,14 @@
   {
     "topic": "mat-monomi-i-polinomi",
     "requires": "mat-izrazi-sa-promenljivom",
-    "strength": "hard",
-    "reason": "Da bi rešio standardne zadatke, učenik mora da sastavi i sredi izraz s promenljivom iz opisa površine u q3 i dužina redova u q4."
+    "strength": "soft",
+    "reason": "Osnovno sastavljanje izraza pomaže da se q3 zapiše kao $a^2+a^2=2a^2$, dok q4 traži da se sastave i srede dužine tri reda kao $15a$; standardni izrazi s promenljivom zato pomažu, ali nisu čvrst preduslov."
   },
   {
     "topic": "mat-monomi-i-polinomi",
     "requires": "mat-stepen-s-prirodnim-izloziocem",
     "strength": "soft",
-    "reason": "Stepen $a^2$ znači $a \\cdot a$, pa se iz $6{,}25 = 2{,}5^2$ nalazi stranica, ali zadaci ne traže stepen razlomka i decimalnog broja ni svojstva stepena."
+    "reason": "Zapis $a^2$ kao $a \\cdot a$ pomaže da se u q3 napiše površina dva kvadrata, ali zadaci ne traže stepenovanje razlomaka i decimala ni svojstva stepena iz standardnih zadataka B."
   },
   {
     "topic": "mat-zbir-razlika-i-proizvod-polinoma",
@@ -171,7 +171,7 @@
     "topic": "mat-jednacine-preobrazavanjem-polinoma",
     "requires": "mat-rastavljanje-polinoma-na-cinioce",
     "strength": "soft",
-    "reason": "Leva strana jednačine, nakon prebacivanja svih članova na nju, rastavlja se na činioce: u zadatku s Lenom i Markom kvadratom binoma $x^2 - 2x + 1 = (x - 1)^2$ i iznošenjem zajedničkog činioca $x - 1$, a u zadatku s dva kvadrata binoma razlikom kvadrata s binomima kao članovima."
+    "reason": "Rastavljanje pomaže da se u q3 reši jednačina s kvadratnim trinomom, dok se q4 rešava osnovnom razlikom kvadrata $A^2-B^2=(A-B)(A+B)$ iz q2 teme B; vežbe B o složenijim polinomima nisu potrebne za q4."
   },
   {
     "topic": "mat-jednacine-preobrazavanjem-polinoma",
@@ -243,7 +243,7 @@
     "topic": "mat-obim-kruga-i-duzina-luka",
     "requires": "mat-centralni-i-periferijski-ugao",
     "strength": "soft",
-    "reason": "Veza centralnog i periferijskog ugla daje centralni ugao luka u oba zadatka; u q3 se uz to koristi da je $AC$ prečnik da bi se odredio ugao u trouglu, ali ne treba nalaziti tetivu ni poluprečnik."
+    "reason": "Veza periferijskog i centralnog ugla daje meru luka u oba zadatka; u q3 podatak da je $AC$ prečnik daje polukrug, a u q4 porede se manji i veći luk, bez nalaženja tetive ili poluprečnika."
   },
   {
     "topic": "mat-povrsina-kruga-isecka-i-prstena",

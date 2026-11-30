@@ -27,13 +27,13 @@
     "topic": "mat-pismeno-oduzimanje",
     "requires": "mat-oduzimanje-do-100-u-glavi",
     "strength": "soft",
-    "reason": "Provera pismene razlike sabiranjem razlike i umanjioca ista je kao pri oduzimanju do $100$ u glavi i pomaže učeniku da otkrije grešku, ali sam pismeni postupak traži samo oduzimanje jednocifrenih brojeva, pa usmeno oduzimanje dvocifrenih brojeva nije potrebno."
+    "reason": "Provera pismenog oduzimanja sabiranjem razlike i umanjioca pomaže da se otkrije greška, ali za računanje razlike do $1000$ nije potrebno usmeno oduzimanje dvocifrenih brojeva."
   },
   {
     "topic": "mat-mnozenje-jednocifrenim-brojem",
     "requires": "mat-tablicno-mnozenje",
-    "strength": "hard",
-    "reason": "Pismeno množenje jednocifrenim brojem je tablica množenja po stupcima."
+    "strength": "soft",
+    "reason": "Tablično množenje olakšava množenje cifara pri pismenom postupku, ali su zadaci neposredna primena postupka uz osnovne proizvode do $10$."
   },
   {
     "topic": "mat-mnozenje-jednocifrenim-brojem",
@@ -48,16 +48,10 @@
     "reason": "Tablično deljenje pomaže u zadatku o timovima, gde $26 : 3$ daje osam potpunih timova, ali u zadatku o proveri Perinog deljenja $65 : 8$ količnik je dat, pa se pomnoži deliocem i doda ostatak, bez deljenja, pa za taj zadatak standardni zadaci te teme ($54 : 9$, $72 : 8$) nisu potrebni."
   },
   {
-    "topic": "mat-deljenje-sa-ostatkom",
-    "requires": "mat-oduzimanje-do-100-u-glavi",
-    "strength": "soft",
-    "reason": "Ostatak se nalazi oduzimanjem proizvoda od deljenika, ali su u standardnim zadacima brojevi mali, pa oduzimanje u glavi samo pomaže."
-  },
-  {
     "topic": "mat-najbliza-desetica-i-stotina",
     "requires": "mat-najbliza-desetica",
     "strength": "soft",
-    "reason": "Nalaženje najbliže desetice pomaže u oba zadatka jer učenik broj $347$ zaokružuje na $350$ po istom pravilu, a najbližu stotinu traži istim postupkom na višem mestu, ali oduzimanje u glavi pre zaokruživanja i zaokruživanje dva različita broja radi provere, koje traže standardni zadaci te teme, nisu potrebni."
+    "reason": "Nalaženje najbliže desetice pomaže u q4 pri zaokruživanju broja $347$ na $350$, dok q3 traži zaokruživanje na najbližu stotinu."
   },
   {
     "topic": "mat-najbliza-desetica-i-stotina",
@@ -81,7 +75,7 @@
     "topic": "mat-izraz-sa-tri-operacije",
     "requires": "mat-redosled-operacija",
     "strength": "soft",
-    "reason": "Množenje pre sabiranja i oduzimanja pomaže u zadatku o Perinom izrazu $60 - 5 \\cdot 7 + 18$, ali u tekstualnom zadatku o Luki redosled daje sam tekst (kupovina se oduzima, poklon dodaje), pa ga učenik rešava korak po korak, pa mu standardni zadaci te teme (računanje zapisanog izraza, izbor prve operacije) nisu potrebni."
+    "reason": "Redosled operacija pomaže da se u q3 i q4 pravilno izračuna izraz, dok osnovni zadaci teme B već proveravaju prioritet množenja i deljenja, pa dodatni standardni primeri nisu potrebni."
   },
   {
     "topic": "mat-izraz-sa-tri-operacije",
@@ -129,7 +123,7 @@
     "topic": "mat-uporedjivanje-razlomaka",
     "requires": "mat-razlomci-oblika-m-preko-n",
     "strength": "hard",
-    "reason": "Da bi uporedio razlomke s istim imeniocem, učenik mora da razume da brojilac kaže koliko je od $n$ jednakih delova uzeto, a to pokazuju standardni zadaci te teme."
+    "reason": "Da bi uporedio delove iste celine, učenik mora da tumači razlomak kao broj uzetih jednakih delova, što standardni zadaci ove teme proveravaju."
   },
   {
     "topic": "mat-decimalni-zapis-jedne-decimale",

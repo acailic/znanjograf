@@ -871,10 +871,7 @@
     ],
     "answer": "a",
     "check": "Dužina $AB$ je $\\sqrt{34}$ m.",
-    "explanation": "Letvica $MN$ je paralelna s $BC$, pa su uglovi $AMN$ i $ABC$ saglasni i jednaki: oba iznose $31^\\circ$. Treći ugao je $180^\\circ - 59^\\circ - 31^\\circ = 90^\\circ$, pa je $AB$ hipotenuza. Zato je $AB = \\sqrt{3^2 + 5^2} = \\sqrt{34}$ m.",
-    "points_to": {
-      "b": "mat-uglovi-trougla"
-    }
+    "explanation": "Letvica $MN$ je paralelna s $BC$, pa su uglovi $AMN$ i $ABC$ saglasni i jednaki: oba iznose $31^\\circ$. Treći ugao je $180^\\circ - 59^\\circ - 31^\\circ = 90^\\circ$, pa je $AB$ hipotenuza. Zato je $AB = \\sqrt{3^2 + 5^2} = \\sqrt{34}$ m."
   },
   {
     "id": "mat-konstrukcija-kvadratnih-korena-q1",

@@ -6,12 +6,6 @@
     "reason": "Direktnom proporcionalnošću računa se jedinična vrednost (metar plana po centimetru, cena sličice), ali su u zadacima svi brojevi celi, pa dostače osnovni zadatak te teme, bez proporcija s razlomcima."
   },
   {
-    "topic": "mat-proporcionalne-velicine",
-    "requires": "mat-obrnuta-proporcionalnost",
-    "strength": "soft",
-    "reason": "Obrnuta proporcionalnost drugi je od dva slučaja proporcionalnih veličina."
-  },
-  {
     "topic": "mat-talesova-teorema",
     "requires": "mat-proporcionalne-velicine",
     "strength": "soft",
@@ -33,7 +27,7 @@
     "topic": "mat-slicnost-trouglova",
     "requires": "mat-podudarnost-trouglova",
     "strength": "soft",
-    "reason": "Podudarnost je sličnost s odnosom $1$, pa pomaže razlikovanje tih pojmova, ali u zadacima nijedan stav podudarnosti nije potreban: sličnost se utvrđuje po uglovima i deli srazmerom."
+    "reason": "Podudarnost pomaže da se u q4 opravda da visina jednakokrakog trougla deli osnovicu napola i da se zatim primeni srazmera sličnih trouglova, dok se q3 rešava neposrednim poređenjem visina i senki."
   },
   {
     "topic": "mat-slicnost-trouglova",
@@ -45,13 +39,13 @@
     "topic": "mat-odnosi-tacke-prave-i-ravni",
     "requires": "mat-odnosi-medju-objektima",
     "strength": "soft",
-    "reason": "Odnosi pravih zapisuju se znacima za paralelnost i presek, a od te teme treba samo čitanje znaka $a \\parallel b$, koji je njen osnovni zadatak."
+    "reason": "Osnovni odnosi pravih i ravni pomažu da se u q3 utvrdi da su $a$ i $c$ mimoilazne, dok se u q4 presek ravni dobija iz njihovih zajedničkih tačaka $P$ i $Q$."
   },
   {
     "topic": "mat-ortogonalna-projekcija",
     "requires": "mat-odnosi-tacke-prave-i-ravni",
     "strength": "soft",
-    "reason": "Normala na ravan normalna je i na svaku pravu u toj ravni, pa taj pojam pomaže u oba zadatka, ali nijedan ne traži prepoznavanje mimoilaznih pravih ni presek dveju ravni iz standardnih zadataka te teme."
+    "reason": "Poznavanje da je normala na ravan upravna na pravu ravni kroz podnožje pomaže da se u q3 uoči pravougli trougao rampe, a u q4 izračuna udaljenost tačke od ravni, dok mimoilazne prave i presek ravni iz standardnih zadataka nisu potrebni."
   },
   {
     "topic": "mat-ortogonalna-projekcija",
@@ -63,7 +57,7 @@
     "topic": "mat-crtanje-odnosa-u-prostoru",
     "requires": "mat-ortogonalna-projekcija",
     "strength": "soft",
-    "reason": "Ortogonalna projekcija pomaže u zadatku o uglu šibice s donjom ravni, jer se ugao prave s ravanju meri preko njene projekcije, ali se u zadatku o traci traži samo dužina projekcije, za koju dostači definicija s osnovnog nivoa, pa računanje udaljenosti tačke od ravni iz standardnih zadataka te teme nije potrebno."
+    "reason": "Ortogonalna projekcija pomaže da se u q4 odredi ugao šibice s donjom ravni, jer se ugao prave s ravni meri prema njenoj projekciji; dužina trake u q3 nalazi se Pitagorinom teoremom na jednoj strani kocke, pa standardni zadaci o udaljenosti tačke od ravni nisu potrebni."
   },
   {
     "topic": "mat-poliedar",
@@ -87,7 +81,7 @@
     "topic": "mat-prizma",
     "requires": "mat-poliedar",
     "strength": "soft",
-    "reason": "Pojam poliedra pomaže zadatku o broju stranica modela, jer se on može rešiti Ojlerovom formulom, što je osnovni zadatak te teme, ali prebrojavanje elemenata kutije i kućice iz njenih standardnih zadataka nije potrebno, a zadatak o prostornoj dijagonali ništa ne traži iz te teme."
+    "reason": "Pojam poliedra pomaže da se u q3 prebroje strane prizme i odredi broj ploča, dok se q4 rešava prostornom dijagonalom bez brojanja elemenata."
   },
   {
     "topic": "mat-prizma",
@@ -141,7 +135,7 @@
     "topic": "mat-mreza-i-povrsina-piramide",
     "requires": "mat-piramida",
     "strength": "soft",
-    "reason": "Mreža i površina piramide računaju se po elementima piramide (osnovica i visina bočne strane, stranica osnove), ali zadaci ne traže bočnu ivicu iz poluprečnika i visine ni visinu krova kule iz standardnih zadataka te teme."
+    "reason": "U q3 se apotema bočne strane dobija Pitagorinom teoremom iz polovine stranice osnove $6$ i bočne ivice $10$ (trougao $6$–$8$–$10$), a u q4 iz polovine stranice $3$ i bočne ivice $5$ (trougao $3$–$4$–$5$). Ta primena elemenata piramide pomaže u oba zadatka, ali su dovoljni ovi neposredni računi i nisu potrebni standardni zadaci o nalaženju visine ili bočne ivice iz rastojanja centra osnove."
   },
   {
     "topic": "mat-mreza-i-povrsina-piramide",
@@ -153,43 +147,43 @@
     "topic": "mat-zapremina-piramide",
     "requires": "mat-piramida",
     "strength": "soft",
-    "reason": "Poznavanje elemenata piramide pomaže da se visina nađe Pitagorinom teoremom, ali standardni nivo te teme nije potreban za zadatak s voštanom figurom, u kome visina dolazi iz istog trougla kao u osnovnom zadatku (polovina stranice, visina, apotema)."
+    "reason": "Poznavanje elemenata piramide pomaže da se u q3 visina nađe Pitagorinom teoremom iz bočne ivice i rastojanja centra osnove od temena, dok je u q4 visina data."
   },
   {
     "topic": "mat-zapremina-piramide",
     "requires": "mat-zapremina-prave-prizme",
-    "strength": "hard",
-    "reason": "Zapremina piramide jeste trećina zapremine prizme s istom osnovom i visinom."
+    "strength": "soft",
+    "reason": "Formula za zapreminu prizme pomaže da se razume veza s formulom za zapreminu piramide iste osnove i visine, ali nijedan aktuelni standardni zadatak ne traži računanje zapremine prizme."
   },
   {
     "topic": "mat-linearna-funkcija",
     "requires": "mat-grafik-funkcije-y-kx",
-    "strength": "hard",
-    "reason": "Funkcija $y = kx + n$ nastaje od funkcije $y = kx$ pomerenjem za $n$."
+    "strength": "soft",
+    "reason": "Grafik funkcije $y=kx$ pomaže da se razume uloga koeficijenta $k$, ali se q3 i q4 rešavaju iz date formule $y=kx+n$, bez crtanja ili čitanja tog grafika."
   },
   {
     "topic": "mat-linearna-funkcija",
     "requires": "mat-linearna-jednacina-sa-jednom-nepoznatom",
     "strength": "soft",
-    "reason": "Nula funkcije $y = kx + n$ rešenje je jednačine $kx + n = 0$, ali se u zadacima do nule dolazi čitanjem promene s grafa i običnim računom, bez jednačine s razlomcima iz standardnih zadataka te teme."
+    "reason": "Rešavanje linearnih jednačina i nejednačina pomaže da se u q3 nađe nula funkcije, a u q4 odredi kada je funkcija pozitivna, ali su dovoljni osnovni postupci, bez složenih razlomaka iz standardnih zadataka."
   },
   {
     "topic": "mat-grafik-linearne-funkcije",
     "requires": "mat-linearna-funkcija",
     "strength": "soft",
-    "reason": "Nula i rast linearne funkcije $y = kx + n$ čitaju se iz koeficijenata, ali se četvrti zadatak svodi na nulu date funkcije, što je osnovni zadatak te teme."
+    "reason": "Formula linearne funkcije pomaže da se u q3 iz datih tačaka odredi nula prave, ali se u q4 znak funkcije čita sa nacrtanog grafika, bez računanja nule iz formule."
   },
   {
     "topic": "mat-linearna-jednacina-sa-dve-nepoznate",
     "requires": "mat-grafik-linearne-funkcije",
     "strength": "soft",
-    "reason": "Rešenja jednačine s dve nepoznate jesu tačke prave, pa grafik pomaže da se tačke protumače, ali se prvi standardni zadatak rešava iz smisla označenih tačaka običnim računom, bez crtanja prave."
+    "reason": "Grafik linearne funkcije pomaže da se u q3 protumači tačka preseka s osom, a u q4 nacrta prava i odredi gde je $y<0$."
   },
   {
     "topic": "mat-sistem-dve-linearne-jednacine",
     "requires": "mat-linearna-jednacina-sa-dve-nepoznate",
     "strength": "soft",
-    "reason": "Sistem čine dve jednačine s dve nepoznate, pa njihovo rešavanje daje presek pravih, ali se traženi broj u oba zadatka dobija računom, pa za odgovor nije potrebno čitati pravu s crteža niti određivati za koje vrednosti jedne nepoznate druga ima zadati predznak, kako traže standardni zadaci te teme."
+    "reason": "Znanje da su rešenja jednačine s dve nepoznate tačke prave pomaže da se u q3 prepozna presek za jednake nivoe i u q4 uporede ordinate pravih $p$ i $q$; pošto su jednačine date, prave se ne moraju određivati iz grafa kao u standardnim zadacima B."
   },
   {
     "topic": "mat-valjak",

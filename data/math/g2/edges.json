@@ -3,7 +3,7 @@
     "topic": "mat-najbliza-desetica",
     "requires": "mat-brojevi-do-100",
     "strength": "soft",
-    "reason": "Niz desetica pomaže u zadatku s tačkom na brojevnoj pravoj, gde tačka leži bliže $90$ nego $80$, i u zadatku o zbiru desetica najbližih brojevima $12$ i $89$ ($10 + 90 = 100$), ali standardni zadaci te teme, koji traže dvocifrene brojeve s jedinicama (prebrojati $46$ tačaka, zapisati devedeset tri), nisu potrebni."
+    "reason": "Poznavanje brojeva do $100$ pomaže u q3 pri računanju razlike $86 - 15$ i zaokruživanju rezultata, a u q4 pri prepoznavanju desetica najbližih brojevima $12$ i $89$. Oba zadatka ipak neposredno proveravaju zaokruživanje; brojanje predmeta i sastavljanje dvocifrenog broja od desetica i jedinica iz standardnih zadataka teme Brojevi do $100$ nisu potrebni."
   },
   {
     "topic": "mat-najbliza-desetica",
@@ -122,8 +122,8 @@
   {
     "topic": "mat-sastavljanje-novca",
     "requires": "mat-novac",
-    "strength": "hard",
-    "reason": "Oba standardna zadatka traže poznavanje apoena: koja kombinacija daje $70$ dinara i koja je najveća kovanica."
+    "strength": "soft",
+    "reason": "Poznavanje vrednosti apoena pomaže da se izabere kombinacija za $70$ dinara i najveća suma od tri kovanice, ali poređenje složenih zbirova sa novčanicom iz standardnih zadataka teme Novac nije potrebno."
   },
   {
     "topic": "mat-prikaz-podataka",

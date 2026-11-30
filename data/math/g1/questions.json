@@ -1986,7 +1986,7 @@
     "topic": "mat-brojanje-unapred-unazad",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Na brojevnoj pravoj označen je broj $60$. Broji unazak: prvo četiri broja, pa još tri. Na kom broju staješ? Upiši broj.",
+    "prompt": "Na brojevnoj pravoj označen je broj $60$. Broji unazad: prvo četiri broja, pa još tri. Na kom broju staješ? Upiši broj.",
     "figure": {
       "kind": "numberline",
       "alt": "Brojevna prava na kojoj su upisani brojevi od 55 do 65, a tačka stoji iznad broja 60.",

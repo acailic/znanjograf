@@ -163,6 +163,19 @@ Da dve sesije ne bi menjale isto, posao je podeljen po kapiji i po zadatku:
 - [x] **5. razred — grane:** nakon provere obrazloženja izmenjeno je pet razloga i uklonjene četiri grane koje ne pomažu standardnim zadacima. Posle vraćanja osnovnog q2 ponovo su proverene tri pogođene grane; sve aktuelne grane G5 imaju svež prolaz.
 - [ ] **Grane 6–8. razreda:** svež pregled 40 zastarelih grana G6 podeljen je u dva paketa i u toku je; G7 ima 42, a G8 sedam zastarelih grana. Potrebno je još pregledati G7 i ponoviti čvrste grane G8.
 
+### 8.7 Nastavak rada i aktuelno stanje (30. 11. 2026.)
+
+Ovaj dodatak ispravlja status iz 8.6, koji je postao zastareo posle novih provera i prepravki pitanja. Trenutni brojevi zastarelih zapisa proveravaju se komandom `python3 -m zg status`.
+
+- **Kapije sadržaja:** posle poslednjih izmena `python3 -m zg validate`, `verify` i `lint` prolaze. G1 q4 tipografska greška „unazak“ ispravljena je u „unazad“.
+- **G1 grane:** preostali paket od 16 grana pregledan je: 15 je prošlo, a obrazloženje grane `mat-slaganje-figura>mat-geometrijske-figure` popravljeno je da opiše imenovanje delova kućice u q3 i pravougaonika nastalih presekom kvadrata u q4. Svež nezavisan sud potvrdio je korekciju; svih 16 zapisa je upisano i G1 nema zastarelih grana.
+- **G2 grane:** nov nezavisan pregled 10 grana našao je 9 `OK` i jedno zastarelo obrazloženje (`mat-najbliza-desetica>mat-brojevi-do-100`). Razlog je prepravljen prema zadacima o razlici $86-15$ i zaokruživanju, nezavisno ponovo pregledan i upisan; G2 nema zastarelih grana.
+- **G3 grane:** svež pregled 18/18 `OK`; sve su upisane, nema zastarelih grana.
+- **G4 grane:** svež pregled preostalih 6/6 `OK`; svi zapisi su provereni prema aktuelnim paketima i upisani, nema zastarelih grana.
+- **G5 i G6 grane:** u nezavisnom pregledu G5 je 7/8, a G6 11/13 grana bilo `OK` i upisano. Jedan razlog u G5 i dva u G6 su ispravljeni prema aktuelnim standardnim zadacima; svež re-pregled te tri grane čeka.
+- **G7 grane:** ponovljeni pregled je potvrdio svih 18 tekućih grana, uključujući četiri korigovana obrazloženja; nema zastarelih grana.
+- **G8 pitanja i grane:** bez promene ID-jeva ili tema, q1/q2 osnovni zadaci svedeni su na direktnu veštinu, a standardni zadaci o prizmi, prostornim pravama, mreži prizme, piramidi i linearnoj funkciji prepravljeni su da jasno traže naznačeni pojam. Dva nezavisna čitaoca potvrdila su da se zadatak sa senkom prirodno preklapa između sličnosti trouglova i Talesove teoreme, a primena površine lopte između formule za loptu i širih zadataka s telima; ti parovi dobijaju usko navedene susedne teme uz razlog i ishode programa. Posle ovih izmena `status` pokazuje 26 zastarelih provera odgovora, 17 slepih rešavanja, 37 klasifikacija i 24 grane. Sveži listovi rešavača i klasifikatora su napravljeni u `_work/blind/g8-postrewrite-2026-11-30/`, a nezavisni prolazi su u toku.
+
 ## Prilog: nalazi po razredu (sa napomenama čitalaca)
 
 <details><summary>Suštinski nalazi</summary>

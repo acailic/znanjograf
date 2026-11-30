@@ -93,7 +93,7 @@
     "topic": "mat-normala-na-pravu",
     "requires": "mat-odnosi-medju-objektima",
     "strength": "soft",
-    "reason": "Normala se crta kroz datu tačku, a odnos tačke i prave zapisuje se znakovima."
+    "reason": "Razumevanje odnosa normalnih pravih pomaže da se u q3 prepoznaju susedne ivice pod pravim uglom, a u q4 protumači data normala i odredi ugao koji vrata zaklapaju s njom."
   },
   {
     "topic": "mat-susedni-uporedni-unakrsni-uglovi",
@@ -153,7 +153,7 @@
     "topic": "mat-uporedjivanje-razlomaka-razliciti-imenioci",
     "requires": "mat-uporedjivanje-razlomaka-po-brojiocu",
     "strength": "soft",
-    "reason": "Poređenje razlomaka s jednakim brojiocima priprema učenika za poređenje posle proširivanja, ali se u zadacima porede samo razlomci s istim imeniocem."
+    "reason": "Poređenje razlomaka s istim imeniocem pomaže u q3 kad se $\\frac{12}{16}$ i $\\frac{7}{12}$ svedu na dvanaestine, kao i u q4 kad se tri razlomka prošire na zajednički imenilac. Ipak, skraćivanje i proširivanje razlomaka s različitim imeniocima koje zadaci traže nije sadržaj standardnih zadataka prethodne teme."
   },
   {
     "topic": "mat-decimalni-zapis-razlomka",
@@ -243,6 +243,6 @@
     "topic": "mat-simetrala-duzi-i-simetrala-ugla",
     "requires": "mat-normala-na-pravu",
     "strength": "soft",
-    "reason": "Simetrala duži jeste prava normalna na duž u njenoj sredini, ali zadaci koriste samo definiciju simetrale, a ne proveru normalnosti trouglom."
+    "reason": "Poznavanje normalnosti pomaže da se u q3 prepozna pravi ugao između ivica pločice i u q4 protumači odnos normale i kraka ugla, dok konstrukcija normale lenjirom i trouglom nije potrebna za q4."
   }
 ]

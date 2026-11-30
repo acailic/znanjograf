@@ -438,9 +438,96 @@ class CliTest(unittest.TestCase):
     def test_a_replica_does_not_rescue_a_grade_whose_p_fails(self):
         answers = self.root / "answers.json"
         answers.write_text(json.dumps(right_answers(self.corpus, 1)), encoding="utf-8")
-        code, out = self.run_cli("--root", str(self.root), "cueing", "diff", "--grade", "1", "--answers", str(answers), "--replica", str(answers))
+        replica = {
+            question_id: {"pick": answer, "pattern": "račun", "why": "provera računa između ponuda."}
+            for question_id, answer in right_answers(self.corpus, 1).items()
+        }
+        replica_path = self.write_replica(replica)
+        code, out = self.run_cli(
+            "--root", str(self.root), "cueing", "diff", "--grade", "1",
+            "--answers", str(answers), "--replica", str(replica_path),
+        )
         self.assertEqual(code, 1)
         self.assertIn("p < 1/20", out)
+
+    def write_replica(self, answers, name="replica.json"):
+        path = self.root / name
+        path.write_text(json.dumps(answers, ensure_ascii=False), encoding="utf-8")
+        return path
+
+    def replica_cli(self, replica):
+        primary = self.write_replica(right_answers(self.corpus, 1), "primary.json")
+        return self.run_cli(
+            "--root", str(self.root), "cueing", "diff", "--grade", "1",
+            "--answers", str(primary), "--replica", str(replica),
+        )
+
+    def test_replica_must_cover_every_choice_question(self):
+        ids = [q["id"] for q in choice_questions(self.corpus, 1)]
+        for answers, expected in (({}, "nedostaje odgovor"), ({ids[0]: {"pick": "a", "pattern": "novčić", "why": "puk pogodak."}}, "nedostaje odgovor")):
+            with self.subTest(answers=answers):
+                code, out = self.replica_cli(self.write_replica(answers))
+                self.assertEqual(code, 1)
+                self.assertIn(expected, out)
+                self.assertNotIn("n = ", out)
+
+    def test_replica_rejects_unknown_question_ids(self):
+        answers = {qid: {"pick": "a", "pattern": "novčić", "why": "puk pogodak."} for qid in (q["id"] for q in choice_questions(self.corpus, 1))}
+        answers["mat-nepoznato-q1"] = {"pick": "a", "pattern": "novčić", "why": "puk pogodak."}
+        code, out = self.replica_cli(self.write_replica(answers))
+        self.assertEqual(code, 1)
+        self.assertIn("mat-nepoznato-q1: id ne pripada izboru zadataka", out)
+        self.assertNotIn("n = ", out)
+
+    def test_replica_rejects_legacy_bare_letters(self):
+        answers = right_answers(self.corpus, 1)
+        code, out = self.replica_cli(self.write_replica(answers))
+        self.assertEqual(code, 1)
+        self.assertIn("odgovor drugog čitaoca mora biti objekat", out)
+        self.assertNotIn("n = ", out)
+
+    def test_replica_rejects_invalid_option_ids(self):
+        ids = [q["id"] for q in choice_questions(self.corpus, 1)]
+        answers = {qid: {"pick": "a", "pattern": "novčić", "why": "puk pogodak."} for qid in ids}
+        answers[ids[0]]["pick"] = "z"
+        code, out = self.replica_cli(self.write_replica(answers))
+        self.assertEqual(code, 1)
+        self.assertIn(f"{ids[0]}: pick mora biti id jedne od ponuda", out)
+        self.assertNotIn("n = ", out)
+
+    def test_replica_requires_a_nonempty_reason(self):
+        ids = [q["id"] for q in choice_questions(self.corpus, 1)]
+        answers = {qid: {"pick": "a", "pattern": "novčić", "why": "puk pogodak."} for qid in ids}
+        del answers[ids[0]]["why"]
+        code, out = self.replica_cli(self.write_replica(answers))
+        self.assertEqual(code, 1)
+        self.assertIn(f"{ids[0]}: why mora biti neprazno obrazloženje", out)
+        self.assertNotIn("n = ", out)
+
+        for reason in ("", "   "):
+            with self.subTest(reason=reason):
+                answers[ids[0]]["why"] = reason
+                answers[ids[0]]["pick"] = "a"
+                answers[ids[0]]["pattern"] = "novčić"
+                code, out = self.replica_cli(self.write_replica(answers))
+                self.assertEqual(code, 1)
+                self.assertIn(f"{ids[0]}: why mora biti neprazno obrazloženje", out)
+                self.assertNotIn("n = ", out)
+
+    def test_replica_rejects_a_pattern_outside_the_closed_list(self):
+        ids = [q["id"] for q in choice_questions(self.corpus, 1)]
+        answers = {qid: {"pick": "a", "pattern": "novčić", "why": "puk pogodak."} for qid in ids}
+        answers[ids[0]]["pattern"] = "šablon"
+        code, out = self.replica_cli(self.write_replica(answers))
+        self.assertEqual(code, 1)
+        self.assertIn(f"{ids[0]}: pattern mora biti jedan od dozvoljenih obrazaca", out)
+        self.assertNotIn("n = ", out)
+
+    def test_replica_rejects_non_text_key_mappings(self):
+        ids = [q["id"] for q in choice_questions(self.corpus, 1)]
+        answers = {qid: {"pick": "a", "pattern": "novčić", "why": "puk pogodak."} for qid in ids}
+        with self.assertRaisesRegex(ValueError, "ključ mora da mapira id zadatka na tekst"):
+            cueing.validate_replica(self.corpus, 1, answers, key={"q001": []})
 
     def test_diff_rejects_an_object_without_a_pattern(self):
         path = self.root / "answers.json"

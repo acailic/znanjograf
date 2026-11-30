@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from zg import classify, jsonio
+from zg import classify, jsonio, paths
 from zg.corpus import Corpus
 from tests import helpers
 from tests.test_blind import all_keys, translit_available
@@ -46,6 +46,41 @@ class DiffTest(unittest.TestCase):
         answers = perfect_answers(self.corpus, 1)
         answers[self.qid]["topic"] = "mat-sabiranje-do-10"
         self.assertIn({"id": self.qid, "reasons": ["topic"]}, classify.diff(self.corpus, 1, answers))
+
+    def test_allowed_neighbor_pair_suppresses_only_topic_difference(self):
+        answers = perfect_answers(self.corpus, 1)
+        topic = self.corpus.questions[self.qid]["topic"]
+        neighbor = next(topic_id for topic_id in self.corpus.topics if topic_id != topic)
+        answers[self.qid]["topic"] = neighbor
+        allowed = {tuple(sorted((topic, neighbor)))}
+        self.assertEqual(classify.diff(self.corpus, 1, answers, allowed_neighbors=allowed), [])
+        answers[self.qid]["level"] = "standard" if answers[self.qid]["level"] == "basic" else "basic"
+        answers[self.qid]["grade"] = 2
+        self.assertEqual(
+            classify.diff(self.corpus, 1, answers, allowed_neighbors=allowed),
+            [{"id": self.qid, "reasons": ["level", "grade"]}],
+        )
+
+    def test_unlisted_topic_pair_still_fails(self):
+        answers = perfect_answers(self.corpus, 1)
+        answers[self.qid]["topic"] = "mat-sabiranje-do-10"
+        self.assertIn({"id": self.qid, "reasons": ["topic"]}, classify.diff(self.corpus, 1, answers, allowed_neighbors=set()))
+
+    def test_neighbor_config_rejects_unknown_topics_and_empty_evidence(self):
+        topic_pair = ["mat-brojevi-do-10", "mat-sabiranje-do-10"]
+        valid_outcome = next(iter(next(iter(self.corpus.editions.values())).outcomes))
+        invalid_records = (
+            {"topics": [*topic_pair[:1], "mat-nepoznata-tema"], "reason": "Razlog.", "curriculum_outcomes": [valid_outcome]},
+            {"topics": topic_pair, "reason": "  ", "curriculum_outcomes": [valid_outcome]},
+            {"topics": topic_pair, "reason": "Razlog.", "curriculum_outcomes": []},
+        )
+        with tempfile.TemporaryDirectory() as temp:
+            config_path = Path(temp) / "classify-neighbors.json"
+            for record in invalid_records:
+                with self.subTest(record=record):
+                    jsonio.dump([record], config_path)
+                    with self.assertRaises(ValueError):
+                        classify.load_allowed_neighbors(self.corpus, config_path)
 
     def test_nonexistent_topic_id_is_reported_as_topic(self):
         answers = perfect_answers(self.corpus, 1)
@@ -272,6 +307,50 @@ class CliTest(unittest.TestCase):
         ):
             self.assertIn(line, out)
         self.assertIn("5 grešaka", out)
+
+    def test_diff_loads_allowed_neighbors_from_selected_root(self):
+        corpus = Corpus.load("math", root=self.root)
+        answers = perfect_answers(corpus, 1)
+        question_id = "mat-brojevi-do-10-q1"
+        answers[question_id]["topic"] = "mat-sabiranje-do-10"
+        answer_file = self.root / "answers.json"
+        jsonio.dump(answers, answer_file)
+        jsonio.dump(
+            [
+                {
+                    "topics": ["mat-brojevi-do-10", "mat-sabiranje-do-10"],
+                    "reason": "Kratak zadatak o sabiranju može se čitati kao računanje broja ili kao sabiranje.",
+                    "curriculum_outcomes": ["g1-2026-002"],
+                }
+            ],
+            paths.classify_neighbors_file(self.root),
+        )
+        code, out = self.run_cli(
+            "--root", str(self.root), "classify", "diff", "--grade", "1", "--answers", str(answer_file)
+        )
+        self.assertEqual(code, 0, out)
+        self.assertTrue(out.endswith("OK\n"), out)
+
+    def test_diff_fails_closed_on_invalid_neighbor_config(self):
+        corpus = Corpus.load("math", root=self.root)
+        answers = perfect_answers(corpus, 1)
+        answer_file = self.root / "answers.json"
+        jsonio.dump(answers, answer_file)
+        jsonio.dump(
+            [
+                {
+                    "topics": ["mat-brojevi-do-10", "mat-sabiranje-do-10"],
+                    "reason": "Par tema.",
+                    "curriculum_outcomes": ["g1-2026-999"],
+                }
+            ],
+            paths.classify_neighbors_file(self.root),
+        )
+        code, out = self.run_cli(
+            "--root", str(self.root), "classify", "diff", "--grade", "1", "--answers", str(answer_file)
+        )
+        self.assertEqual(code, 1)
+        self.assertIn("nepoznat ishod programa", out)
 
     def test_diff_merges_several_answer_files_in_order(self):
         answers = perfect_answers(helpers.fixture_corpus(), 1)

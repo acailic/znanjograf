@@ -342,11 +342,16 @@ def run_classify(args: argparse.Namespace) -> int:
     if _opaque_without_key(answers, corpus, key):
         print(OPAQUE_HINT)
         return 1
+    try:
+        allowed_neighbors = classify.load_allowed_neighbors(corpus, paths.classify_neighbors_file(args.root))
+    except ValueError as exc:
+        print(str(exc))
+        return 1
     only = _stale_question_ids(corpus, args, "classify") if args.stale else None
     if only is not None and not only:
         print("nema zastarelih zadataka")
         return 0
-    failures = classify.diff(corpus, args.grade, answers, key=key, only=only)
+    failures = classify.diff(corpus, args.grade, answers, key=key, only=only, allowed_neighbors=allowed_neighbors)
     for failure in failures:
         print(f"{failure['id']}: {', '.join(failure['reasons'])}")
     print(issues_module._summary(len(failures)))
@@ -388,6 +393,8 @@ def run_cueing(args: argparse.Namespace) -> int:
             print(OPAQUE_HINT)
             return 1
     try:
+        if replica is not None:
+            cueing.validate_replica(corpus, args.grade, replica, key=key)
         result = cueing.judge(corpus, args.grade, answers, key=key)
         second = None if replica is None else cueing.judge(corpus, args.grade, replica, key=key)
     except ValueError as exc:

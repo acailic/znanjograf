@@ -1,0 +1,35 @@
+[
+  {
+    "topics": [
+      "mat-slicnost-trouglova",
+      "mat-talesova-teorema"
+    ],
+    "reason": "Merenje visine pomoću senki primenjuje proporcionalnost Talesove teoreme na dva trougla koji su izričito dati kao slični; školski ishod o posrednom merenju visine senkom pripada Talesovoj teoremi, a ishod o nepoznatoj stranici sličnim trouglovima.",
+    "curriculum_outcomes": [
+      "g8-2026-001",
+      "g8-2026-002"
+    ]
+  },
+  {
+    "topics": [
+      "mat-lopta-i-sfera",
+      "mat-zadaci-sa-telima"
+    ],
+    "reason": "Površina lopte je osnovna formula teme Lopta i sfera, dok školski ishod za životne zadatke sa telima traži da se odgovarajući obrazac primeni u kontekstu i rezultat zapiše s jedinicom.",
+    "curriculum_outcomes": [
+      "g8-2026-009",
+      "g8-2026-010"
+    ]
+  },
+  {
+    "topics": [
+      "mat-lopta-i-sfera",
+      "mat-proporcionalne-velicine"
+    ],
+    "reason": "Količina boje u q4 menja se s površinom lopte, koja je srazmerna kvadratu poluprečnika; zadatak se zato oslanja i na formulu lopte i na proporcionalnost površina.",
+    "curriculum_outcomes": [
+      "g8-2026-002",
+      "g8-2026-009"
+    ]
+  }
+]

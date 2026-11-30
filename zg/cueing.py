@@ -138,6 +138,77 @@ def judge(corpus: Corpus, grade: int, answers: dict, key: dict | None = None) ->
     }
 
 
+def validate_replica(corpus: Corpus, grade: int, answers: dict, key: dict | None = None) -> None:
+    """Require a complete, explicit second-reader response for every choice question in ``grade``.
+
+    The primary reader may leave questions unanswered and may use the legacy bare-letter format.
+    A replica is used to certify that a structural finding was not chance, so it must cover the
+    same sheet completely and explain each pick with one of the closed patterns.
+    """
+    questions = [question for question in questions_of_grade(corpus, grade) if question.get("type") == "choice"]
+    expected = {question.get("id") for question in questions}
+    mapped: dict[object, tuple[str, object]] = {}
+    errors = []
+
+    for supplied_id, entry in answers.items():
+        question_id = key.get(supplied_id, supplied_id) if key else supplied_id
+        if not isinstance(question_id, str):
+            errors.append(f"{supplied_id}: ključ mora da mapira id zadatka na tekst")
+            continue
+        if question_id in mapped:
+            errors.append(f"{supplied_id}: isti id zadatka već je naveden kroz drugi ključ")
+            continue
+        mapped[question_id] = (supplied_id, entry)
+
+    inverse_key = {}
+    if key:
+        for opaque_id, question_id in key.items():
+            if not isinstance(opaque_id, str) or not isinstance(question_id, str):
+                errors.append(f"{opaque_id}: ključ mora da mapira id zadatka na tekst")
+                continue
+            if question_id in inverse_key:
+                errors.append(f"{opaque_id}: ključ mapira više šifrovanih id-jeva na isti zadatak")
+                continue
+            inverse_key[question_id] = opaque_id
+
+    for question in questions:
+        question_id = question.get("id")
+        if question_id not in mapped:
+            display_id = inverse_key.get(question_id, question_id)
+            errors.append(f"{display_id}: nedostaje odgovor drugog čitaoca")
+
+    for question_id, (supplied_id, entry) in mapped.items():
+        if question_id not in expected:
+            errors.append(f"{supplied_id}: id ne pripada izboru zadataka za {grade}. razred")
+            continue
+        question = corpus.questions.get(question_id, {})
+        if not isinstance(entry, dict):
+            errors.append(f"{supplied_id}: odgovor drugog čitaoca mora biti objekat {{pick, pattern, why}}")
+            continue
+        if set(entry) != {"pick", "pattern", "why"}:
+            missing = sorted({"pick", "pattern", "why"} - set(entry))
+            extra = sorted(set(entry) - {"pick", "pattern", "why"})
+            details = []
+            if missing:
+                details.append("nedostaje " + ", ".join(missing))
+            if extra:
+                details.append("nepoznata polja: " + ", ".join(extra))
+            errors.append(f"{supplied_id}: objekat mora imati tačno pick, pattern i why ({'; '.join(details)})")
+        pick = entry.get("pick")
+        option_ids = {choice.get("id") for choice in question.get("choices") or []}
+        if not isinstance(pick, str) or pick not in option_ids:
+            errors.append(f"{supplied_id}: pick mora biti id jedne od ponuda zadatka")
+        pattern = entry.get("pattern")
+        if not isinstance(pattern, str) or pattern not in PATTERNS:
+            errors.append(f"{supplied_id}: pattern mora biti jedan od dozvoljenih obrazaca: {', '.join(PATTERNS)}")
+        why = entry.get("why")
+        if not isinstance(why, str) or not why.strip():
+            errors.append(f"{supplied_id}: why mora biti neprazno obrazloženje")
+
+    if errors:
+        raise ValueError("\n".join(errors))
+
+
 def replicated(first: dict, second: dict) -> list[str]:
     """The questions both readers hit with a structural pattern, in ``first``'s order.
 

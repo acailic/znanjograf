@@ -9,13 +9,62 @@ the reader cannot see from the text alone is reworked, because the labels then r
 from __future__ import annotations
 
 import random
+from pathlib import Path
 
-from . import blind
+from . import blind, jsonio, paths
 from .corpus import Corpus
 from .report import questions_of_grade
 
 LEVELS = ("basic", "standard")
 GRADES = range(1, 9)
+AllowedNeighborPairs = set[tuple[str, str]]
+
+
+def load_allowed_neighbors(corpus: Corpus, path: Path | str | None = None) -> AllowedNeighborPairs:
+    """Load the reviewed, pair-specific topic overlaps; a missing file means no exceptions."""
+    path = paths.classify_neighbors_file(corpus.root) if path is None else Path(path)
+    if not path.exists():
+        return set()
+    raw = jsonio.load(path)
+    if not isinstance(raw, list):
+        raise ValueError(f"{path}: očekuje se niz dozvoljenih susednih tema")
+
+    known_topics = set(corpus.topics)
+    known_outcomes = {outcome_id for edition in corpus.editions.values() for outcome_id in edition.outcomes}
+    pairs: AllowedNeighborPairs = set()
+    expected_fields = {"topics", "reason", "curriculum_outcomes"}
+    for index, record in enumerate(raw, start=1):
+        where = f"{path}: zapis {index}"
+        if not isinstance(record, dict) or set(record) != expected_fields:
+            raise ValueError(f"{where}: polja moraju biti tačno topics, reason i curriculum_outcomes")
+        topics = record["topics"]
+        if (
+            not isinstance(topics, list)
+            or len(topics) != 2
+            or any(not isinstance(topic_id, str) or not topic_id for topic_id in topics)
+            or topics[0] == topics[1]
+        ):
+            raise ValueError(f"{where}: topics mora da sadrži dva različita id-ja tema")
+        if any(topic_id not in known_topics for topic_id in topics):
+            raise ValueError(f"{where}: topics sadrži nepoznat id teme")
+        reason = record["reason"]
+        if not isinstance(reason, str) or not reason.strip():
+            raise ValueError(f"{where}: reason mora da bude neprazan tekst")
+        outcomes = record["curriculum_outcomes"]
+        if (
+            not isinstance(outcomes, list)
+            or not outcomes
+            or any(not isinstance(outcome_id, str) or not outcome_id for outcome_id in outcomes)
+            or len(set(outcomes)) != len(outcomes)
+        ):
+            raise ValueError(f"{where}: curriculum_outcomes mora da bude neprazan niz jedinstvenih id-jeva")
+        if any(outcome_id not in known_outcomes for outcome_id in outcomes):
+            raise ValueError(f"{where}: curriculum_outcomes sadrži nepoznat ishod programa")
+        pair = tuple(sorted(topics))
+        if pair in pairs:
+            raise ValueError(f"{where}: par tema je već naveden")
+        pairs.add(pair)
+    return pairs
 
 
 def make_sheet(corpus: Corpus, grade: int, script: str = blind.CYRILLIC, seed=None, only: set[str] | None = None) -> dict:
@@ -61,15 +110,24 @@ def _renamed(corpus: Corpus, grade: int, script: str, seed, only: set[str] | Non
     return renamed, key
 
 
-def diff(corpus: Corpus, grade: int, answers: dict, key: dict | None = None, only: set[str] | None = None) -> list[dict]:
+def diff(
+    corpus: Corpus,
+    grade: int,
+    answers: dict,
+    key: dict | None = None,
+    only: set[str] | None = None,
+    allowed_neighbors: AllowedNeighborPairs | None = None,
+) -> list[dict]:
     """The questions of one grade whose labels the reader did not reproduce.
 
     ``answers`` maps question id to ``{"topic": str, "level": "basic"|"standard", "grade": int}``.
+    A different topic is accepted only when its unordered pair with the bank topic is in
+    ``allowed_neighbors``; this never relaxes the level or grade checks.
     With ``key`` (from ``make_sheet_and_key``) the ids are the sheet's opaque ones and are translated first;
     an opaque id the key does not know stays unknown. The result is ``[{"id", "reasons"}]`` in
     file order, then every answered id that is not a question of the grade. A reason is ``missing``
-    (no entry, or one that is not an object), ``topic`` (another id), ``level`` (another level),
-    ``grade`` (not an integer 1–8, or above the grade of the topic) or ``unknown``. ``only`` names
+    (no entry, or one that is not an object), ``topic`` (another id outside an approved pair), ``level`` (another level),
+    ``grade`` (not an integer 1–8, or above the grade of the bank topic) or ``unknown``. ``only`` names
     the only questions to check (the stale ones of a partial pass); the rest are skipped.
     """
     if key:
@@ -83,7 +141,12 @@ def diff(corpus: Corpus, grade: int, answers: dict, key: dict | None = None, onl
         if not isinstance(entry, dict):
             failures.append({"id": question_id, "reasons": ["missing"]})
             continue
-        reasons = [reason for reason, fails in _CHECKS if fails(corpus, question, entry)]
+        checks = (
+            ("topic", _other_topic(corpus, question, entry, allowed_neighbors or set())),
+            ("level", _other_level(corpus, question, entry)),
+            ("grade", _grade_not_understood(corpus, question, entry)),
+        )
+        reasons = [reason for reason, fails in checks if fails]
         if reasons:
             failures.append({"id": question_id, "reasons": reasons})
     known = set(corpus.questions)
@@ -93,8 +156,15 @@ def diff(corpus: Corpus, grade: int, answers: dict, key: dict | None = None, onl
     return failures
 
 
-def _other_topic(corpus: Corpus, question: dict, entry: dict) -> bool:
-    return entry.get("topic") != question.get("topic")
+def _other_topic(corpus: Corpus, question: dict, entry: dict, allowed_neighbors: AllowedNeighborPairs) -> bool:
+    bank_topic, reader_topic = question.get("topic"), entry.get("topic")
+    if bank_topic == reader_topic:
+        return False
+    if isinstance(bank_topic, str) and isinstance(reader_topic, str):
+        pair = tuple(sorted((bank_topic, reader_topic)))
+        if pair in allowed_neighbors:
+            return False
+    return True
 
 
 def _other_level(corpus: Corpus, question: dict, entry: dict) -> bool:
@@ -108,14 +178,6 @@ def _grade_not_understood(corpus: Corpus, question: dict, entry: dict) -> bool:
     topic = corpus.topics.get(question.get("topic"))
     topic_grade = topic.get("grade") if isinstance(topic, dict) else None
     return not isinstance(topic_grade, int) or lowest > topic_grade
-
-
-# What makes a question fail, in the order the reasons are reported.
-_CHECKS = (
-    ("topic", _other_topic),
-    ("level", _other_level),
-    ("grade", _grade_not_understood),
-)
 
 
 def _text_function(corpus: Corpus, script: str):

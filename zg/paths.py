@@ -19,6 +19,11 @@ NOTATION_FILE = DATA / "lint" / "notation.json"
 DIGRAPHS_FILE = DATA / "lint" / "digraphs.json"
 
 
+def classify_neighbors_file(root: Path | None = None) -> Path:
+    """The optional, pair-specific topic exceptions for ``classify diff``."""
+    return (ROOT if root is None else Path(root)) / "data" / "classify-neighbors.json"
+
+
 def meta_file(subject: str) -> Path:
     return DATA / subject / "meta.json"
 

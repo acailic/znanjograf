@@ -1784,15 +1784,15 @@
     "choices": [
       {
         "id": "a",
-        "text": "Podudarni su po stavu $SUS$: data su dva para jednakih stranica i jedan par jednakih uglova."
+        "text": "Podudarni su po stavu $SUS$: podudarnost traži dva para jednakih stranica i jedan par jednakih uglova."
       },
       {
         "id": "b",
-        "text": "Podudarni su po stavu $SSS$: jednake su sve tri stranice u oba trougla."
+        "text": "Podudarni su po stavu $SSS$: treća stranica takođe je jednaka u oba trougla."
       },
       {
         "id": "c",
-        "text": "Podudarni su po stavu $UUS$: data su po dva ugla i jedna stranica u svakom trouglu."
+        "text": "Nisu podudarni, jer se iz datih podataka ne može dokazati podudarnost."
       },
       {
         "id": "d",
@@ -1801,7 +1801,7 @@
     ],
     "answer": "d",
     "check": "Podudarnost se ne može utvrditi: jednaki ugao nije između jednakih stranica.",
-    "explanation": "Za stav $SUS$ ugao mora biti između jednakih stranica, za stav $SSS$ moraju biti jednake sve tri stranice, a za stav $UUS$ su potrebna po dva ugla. Ovde su jednake samo dve stranice i jedan ugao koji nije između njih, pa se podudarnost ne može utvrditi."
+    "explanation": "Za stav $SUS$ ugao mora biti između jednakih stranica, a za stav $SSS$ moraju biti jednake sve tri stranice. Ovde su jednake dve stranice i jedan ugao koji nije između njih, pa nijedan stav ne odgovara: podudarnost se ne može utvrditi. Podaci ne pokazuju da trouglovi nisu podudarni, nego samo da se to ne može utvrditi."
   },
   {
     "id": "mat-centar-opisane-i-upisane-kruznice-q1",
@@ -1820,6 +1820,10 @@
       },
       {
         "id": "c",
+        "text": "presek visina trougla"
+      },
+      {
+        "id": "d",
         "text": "središte najduže stranice trougla"
       }
     ],

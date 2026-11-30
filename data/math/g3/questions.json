@@ -647,10 +647,17 @@
     "topic": "mat-uporedjivanje-razlomaka",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Koji je veći: $\\frac{3}{8}$ ili polovina? Upiši veći razlomak.",
-    "answer": "1/2",
-    "check": "(/ 1 2)",
-    "explanation": "Polovina je $\\frac{1}{2}$: od $8$ jednakih delova polovina ih je $4$, pa je polovina isto i $\\frac{4}{8}$. Imenioci su jednaki, pa se porede brojioci: $4 > 3$. Zato je $\\frac{4}{8} > \\frac{3}{8}$, a veći razlomak je $\\frac{1}{2}$."
+    "prompt": "Ana je obojila $\\frac{3}{8}$ trake, a deo trake koji je obojila Mila prikazan je na slici. Koji deo trake je veći? Upiši razlomak većeg dela.",
+    "figure": {
+      "kind": "fractionbar",
+      "numerator": 5,
+      "denominator": 8,
+      "shaded": 5,
+      "alt": "Traka podeljena na 8 jednakih delova, od kojih je 5 obojeno."
+    },
+    "answer": "5/8",
+    "check": "(/ 5 8)",
+    "explanation": "Mila je obojila $5$ od $8$ delova trake, to jest $\\frac{5}{8}$ trake. Imenioci su jednaki, pa se porede brojioci: $5 > 3$. Veći deo trake je $\\frac{5}{8}$."
   },
   {
     "id": "mat-uporedjivanje-razlomaka-q3",
@@ -681,28 +688,28 @@
     "topic": "mat-uporedjivanje-razlomaka",
     "level": "standard",
     "type": "choice",
-    "prompt": "Poredaj od najmanjeg do najvećeg razlomke $\\frac{4}{9}$, $\\frac{8}{9}$ i $\\frac{2}{9}$. Koji je tačan redosled?",
+    "prompt": "Ana, Luka i Mila su svaki dobili čokoladu podeljenu na $8$ jednakih delova. Ana je pojela $\\frac{5}{8}$ svoje čokolade, Luka $\\frac{2}{8}$ svoje, a Mila onoliko delova koliko je Ana ostavila. Poredaj njihove delove od najmanjeg do najvećeg. Koji je tačan redosled?",
     "choices": [
       {
         "id": "a",
-        "text": "$\\frac{8}{9}$, $\\frac{4}{9}$, $\\frac{2}{9}$"
+        "text": "Mila, Luka, Ana"
       },
       {
         "id": "b",
-        "text": "$\\frac{2}{9}$, $\\frac{8}{9}$, $\\frac{4}{9}$"
+        "text": "Luka, Ana, Mila"
       },
       {
         "id": "c",
-        "text": "$\\frac{2}{9}$, $\\frac{4}{9}$, $\\frac{8}{9}$"
+        "text": "Ana, Mila, Luka"
       },
       {
         "id": "d",
-        "text": "$\\frac{4}{9}$, $\\frac{2}{9}$, $\\frac{8}{9}$"
+        "text": "Luka, Mila, Ana"
       }
     ],
-    "answer": "c",
-    "check": "$\\frac{2}{9}$, $\\frac{4}{9}$, $\\frac{8}{9}$",
-    "explanation": "Imenilac je svuda $9$, pa se porede brojioci: $2 < 4 < 8$. Redosled od najmanjeg do najvećeg je $\\frac{2}{9}$, $\\frac{4}{9}$, $\\frac{8}{9}$.",
+    "answer": "d",
+    "check": "Luka, Mila, Ana",
+    "explanation": "Ana je od $8$ delova ostavila $8 - 5 = 3$ dela, pa je Mila pojela $\\frac{3}{8}$ svoje čokolade. Imenioci su jednaki, pa se porede brojioci: $2 < 3 < 5$. Redosled od najmanjeg do najvećeg je Luka, Mila, Ana.",
     "points_to": {
       "a": "mat-razlomci-oblika-m-preko-n"
     }

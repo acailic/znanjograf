@@ -1071,7 +1071,7 @@
       },
       {
         "id": "c",
-        "text": "centar ugla"
+        "text": "stranica ugla"
       }
     ],
     "answer": "b",
@@ -1243,11 +1243,15 @@
       },
       {
         "id": "b",
-        "text": "prečnik"
+        "text": "krug"
       },
       {
         "id": "c",
-        "text": "krug"
+        "text": "prečnik"
+      },
+      {
+        "id": "d",
+        "text": "poluprečnik"
       }
     ],
     "answer": "a",
@@ -1322,11 +1326,15 @@
       {
         "id": "c",
         "text": "sve četiri stranice"
+      },
+      {
+        "id": "d",
+        "text": "samo duže stranice"
       }
     ],
     "answer": "a",
     "check": "naspramne stranice",
-    "explanation": "Dve duže stranice dugačke su po $7\\text{ cm}$, a dve kraće po $4\\text{ cm}$. Jednake su one stranice koje se nalaze jedna naspram druge.",
+    "explanation": "Dve duže stranice dugačke su po $7\\text{ cm}$, a dve kraće po $4\\text{ cm}$. Jednake su, dakle, i dve duže i dve kraće: stranice koje leže jedna naspram druge.",
     "figure": {
       "kind": "polygon",
       "vertices": [
@@ -1377,7 +1385,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "kvadrat ima četiri prava ugla, a pravougaonik nema prave uglove"
+        "text": "kvadrat ima sve stranice jednake, a pravougaonik samo dve"
       },
       {
         "id": "b",
@@ -1385,7 +1393,7 @@
       },
       {
         "id": "c",
-        "text": "kvadrat ima sve stranice jednake, a pravougaonik ima sve stranice različite"
+        "text": "kvadrat ima sve stranice jednake, a pravougaonik sve četiri"
       }
     ],
     "answer": "b",

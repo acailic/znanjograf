@@ -290,10 +290,10 @@
     "topic": "mat-slicnost-trouglova",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Mila meri visinu drveta u dvorištu. Štap dug $1{,}2$ m stoji uspravno na tlu pored drveta i baca senku dugu $80$ cm. U istom trenutku drvo baca senku dugu $4$ m. Kolika je visina drveta? Odgovor upiši u metrima.",
+    "prompt": "Mila meri visinu drveta u dvorištu. Štap dug $1{,}2$ m stoji uspravno na tlu pored drveta i baca senku dugu $80$ cm, a drvo u istom trenutku baca senku dugu $4$ m. Štap, njegova senka i zrak sunca zatvaraju pravougli trougao, a drvo, njegova senka i zrak sunca zatvaraju njemu sličan pravougli trougao. Kolika je visina drveta? Odgovor upiši u metrima.",
     "answer": "6",
     "check": "(/ (* 1.2 4) 0.8)",
-    "explanation": "Štap i drvo normalni su na tlo, a zraci sunca su paralelni, pa su odgovarajući uglovi u oba pravougla trougla jednaka i trouglovi su slični. Odnos visine i senke jednak je za oba: $h : 4 = 1{,}2 : 0{,}8$, pa je $h = 6$ m."
+    "explanation": "U sličnim trouglovima odgovarajuće stranice su proporcionalne, pa se visina i senka odnose isto za štap i za drvo: $h : 4 = 1{,}2 : 0{,}8$. Odatle je $h = 4 \\cdot 1{,}2 : 0{,}8 = 6$ metara."
   },
   {
     "id": "mat-slicnost-trouglova-q4",
@@ -705,10 +705,10 @@
     "topic": "mat-linearna-jednacina-sa-jednom-nepoznatom",
     "level": "standard",
     "type": "numeric",
-    "prompt": "U buretu je bilo $x$ litara vode. Mila je zahvatila $4$ litre da zalije cveće, pa je kroz pukotinu na dnu istekla $\\frac{1}{3}$ preostale vode, a onda je u bure nalila još $\\frac{1}{2}$ litre. U buretu je sada $5$ litara. Koliko je litara vode bilo u buretu na početku? Odgovor upiši u litrima.",
+    "prompt": "U buretu je bilo $x$ litara vode. Mila je zahvatila $4$ litre, pa je kroz pukotinu na dnu istekla $\\frac{1}{3}$ preostale vode, a onda je u bure nalila još $\\frac{1}{2}$ litre, pa je u buretu ostalo $5$ litara. Za početnu količinu $x$ važi jednačina $\\frac{2}{3}(x - 4) + \\frac{1}{2} = 5$. Reši je: koliko je litara vode bilo u buretu na početku? Odgovor upiši u litrima.",
     "answer": "10.75",
     "check": "(+ (* (/ 3 2) (- 5 (/ 1 2))) 4)",
-    "explanation": "Neka je posle zahvatanja u buretu bilo $p$ litara. Posle isticanja ostalo je $p - \\frac{p}{3} = \\frac{2p}{3}$, a posle nalivanja $\\frac{2p}{3} + \\frac{1}{2} = 5$, pa je $\\frac{2p}{3} = \\frac{9}{2}$ i $p = \\frac{9}{2} \\cdot \\frac{3}{2} = 6{,}75$. Na početku je bilo $x = 6{,}75 + 4 = 10{,}75$ litara."
+    "explanation": "Oduzmi $\\frac{1}{2}$: $\\frac{2}{3}(x - 4) = \\frac{9}{2}$. Pomnoži sa $\\frac{3}{2}$: $x - 4 = \\frac{27}{4} = 6{,}75$, pa je $x = 10{,}75$. Provera: $\\frac{2}{3} \\cdot 6{,}75 + \\frac{1}{2} = 5$. U buretu je bilo $10{,}75$ litara."
   },
   {
     "id": "mat-linearna-jednacina-sa-jednom-nepoznatom-q4",
@@ -873,7 +873,7 @@
     "topic": "mat-mreza-i-povrsina-prave-prizme",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Pera je za maketu složio stepenik od dve kartonske kutije: veća ima osnovu $9\\text{ cm} \\times 4\\text{ cm}$ i visinu $2\\text{ cm}$, a manja, s osnovom $3\\text{ cm} \\times 4\\text{ cm}$ i visinom $3\\text{ cm}$, stoji na njoj uz levu ivicu, poravnata s prednjom i zadnjom stranicom. Kolika je površina stepenika? Upiši broj kvadratnih centimetara.",
+    "prompt": "Pera je za maketu složio stepenik od dve kartonske kutije, svaka u obliku prave prizme: veća ima osnovu $9\\text{ cm} \\times 4\\text{ cm}$ i visinu $2\\text{ cm}$, a manja, s osnovom $3\\text{ cm} \\times 4\\text{ cm}$ i visinom $3\\text{ cm}$, stoji na njoj uz levu ivicu, poravnata s prednjom i zadnjom stranicom. Kolika je površina stepenika? Upiši broj kvadratnih centimetara.",
     "answer": "166",
     "check": "(+ (* 2 (+ (* 9 2) (* 3 3))) (* 9 4) (* 3 4) (* (- 9 3) 4) (* 4 (+ 2 3)) (* 4 2) (* 4 3))",
     "explanation": "Prednja i zadnja stranica su šestougao u obliku slova L površine $9 \\cdot 2 + 3 \\cdot 3 = 27$, pa daju $54$. Donja je $9 \\cdot 4 = 36$, gornja male kutije $3 \\cdot 4 = 12$, slobodan deo gornje velike kutije $6 \\cdot 4 = 24$, leva $4 \\cdot 5 = 20$, desna velike kutije $4 \\cdot 2 = 8$, desna male kutije $4 \\cdot 3 = 12$: ukupno $112$. Površina stepenika je $54 + 112 = 166$ kvadratnih centimetara.",
@@ -1445,10 +1445,10 @@
     "topic": "mat-sistem-dve-linearne-jednacine",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Nivo vode u bazenu $A$ raste jednoliko, a u bazenu $B$ opada jednoliko; meri se u odnosu na oznaku na zidu. Posle $1$ minuta nivo u bazenu $A$ je $4$ cm ispod oznake, a u bazenu $B$ $2$ cm iznad oznake. Posle $6$ minuta nivo u bazenu $A$ je $1$ cm ispod oznake, a u bazenu $B$ $1$ cm iznad oznake. Posle koliko minuta od početka merenja nivoi u bazenima postaju jednaki? Odgovor upiši u minutama.",
-    "answer": "8.5",
-    "check": "(+ 1 (/ (- 2 -4) (- (/ (- -1 -4) (- 6 1)) (/ (- 1 2) (- 6 1)))))",
-    "explanation": "Neka je $x$ vreme u minutama, a $y$ nivo u centimetrima u odnosu na oznaku (ispod oznake je negativan). Za $5$ minuta nivo u $A$ poraste za $3$ cm, pa je $y = -4 + \\frac{3}{5}(x - 1)$, a u $B$ opadne za $1$ cm, pa je $y = 2 - \\frac{1}{5}(x - 1)$. Jednaki nivoi: $\\frac{4}{5}(x - 1) = 6$, pa je $x - 1 = 7{,}5$ i $x = 8{,}5$ minuta."
+    "prompt": "Nivo vode u bazenu $A$ raste jednoliko, a u bazenu $B$ opada jednoliko; meri se u odnosu na oznaku na zidu. Mila je nivoe opisala sistemom dve jednačine: posle $x$ minuta merenja važi $y = -4 + \\frac{3}{5}x$ za bazen $A$ i $y = 2 - \\frac{1}{5}x$ za bazen $B$. Posle koliko minuta od početka merenja nivoi u bazenima postaju jednaki? Odgovor upiši u minutama.",
+    "answer": "7.5",
+    "check": "(/ (- 2 -4) (+ (/ 3 5) (/ 1 5)))",
+    "explanation": "Nivoi su jednaki kada obe jednačine daju isti $y$: $-4 + \\frac{3}{5}x = 2 - \\frac{1}{5}x$. Prenesi članove: $\\frac{4}{5}x = 6$, pa je $x = 6 : \\frac{4}{5} = 7{,}5$. Nivoi postaju jednaki posle $7{,}5$ minuta."
   },
   {
     "id": "mat-sistem-dve-linearne-jednacine-q4",

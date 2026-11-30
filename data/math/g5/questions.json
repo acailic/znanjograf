@@ -4,10 +4,10 @@
     "topic": "mat-deljivost-po-poslednjim-ciframa",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Koji je najveći od brojeva $3485$, $7060$, $8527$ i $9314$ koji je deljiv sa $5$? Upiši taj broj.",
-    "answer": "7060",
-    "check": "(max 3485 7060)",
-    "explanation": "Broj je deljiv sa $5$ ako mu je poslednja cifra $0$ ili $5$. Poslednje cifre su $5$, $0$, $7$ i $4$, pa su $3485$ i $7060$ deljivi sa $5$. Veći od ta dva je $7060$."
+    "prompt": "Koliko od brojeva $3485$, $7060$, $8527$ i $9314$ je deljivo sa $5$? Upiši broj.",
+    "answer": "2",
+    "check": "(+ (- 1 (min 1 (mod 3485 5))) (- 1 (min 1 (mod 7060 5))) (- 1 (min 1 (mod 8527 5))) (- 1 (min 1 (mod 9314 5))))",
+    "explanation": "Broj je deljiv sa $5$ ako mu je poslednja cifra $0$ ili $5$. Poslednje cifre su $5$, $0$, $7$ i $4$, pa su $3485$ i $7060$ deljivi sa $5$, a $8527$ i $9314$ nisu. Deljivih brojeva ima $2$."
   },
   {
     "id": "mat-deljivost-po-poslednjim-ciframa-q2",
@@ -120,10 +120,10 @@
     "topic": "mat-prosti-i-slozeni-brojevi",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Tačno jedan od brojeva $11$, $13$, $15$ i $19$ je složen. Koji? Upiši taj broj.",
-    "answer": "15",
-    "check": "(* 3 5)",
-    "explanation": "Prost broj ima tačno dva delioca, a složen ih ima više. Brojevi $11$, $13$ i $19$ imaju samo dva delioca, a $15 = 3 \\cdot 5$, pa ima delioce $1$, $3$, $5$ i $15$. Složen je broj $15$."
+    "prompt": "Koliko prostih brojeva ima među brojevima $11$, $13$, $15$ i $19$? Upiši broj.",
+    "answer": "3",
+    "check": "(+ 1 1 1)",
+    "explanation": "Prost broj ima tačno dva delioca: jedinicu i samog sebe. Brojevi $11$, $13$ i $19$ su prosti, a $15 = 3 \\cdot 5$ ima još delioce $3$ i $5$, pa je složen. Prostih brojeva ima $3$."
   },
   {
     "id": "mat-prosti-i-slozeni-brojevi-q2",
@@ -430,10 +430,10 @@
     "topic": "mat-linearna-jednacina-i-nejednacina",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Mila je u kiosku kupila $3$ iste sveske i pribor za crtanje od $45$ dinara. Ukupno je platila $135$ dinara. Koliko košta jedna sveska? Upiši broj dinara.",
-    "answer": "30",
-    "check": "(/ (- 135 45) 3)",
-    "explanation": "Neka je $x$ cena jedne sveske. Jednačina glasi $3 \\cdot x + 45 = 135$. Zato je $3 \\cdot x = 135 - 45 = 90$, pa je $x = 90 : 3 = 30$. Provera: $3 \\cdot 30 + 45 = 135$."
+    "prompt": "Mila je u kiosku platila $135$ dinara za $3$ iste sveske i pribor za crtanje od $45$ dinara. Neka je $x$ cena jedne sveske; tada važi jednačina $3 \\cdot x + 45 = 135$. Reši je i izračunaj koliko koštaju $2$ takve sveske. Upiši broj dinara.",
+    "answer": "60",
+    "check": "(* 2 (/ (- 135 45) 3))",
+    "explanation": "Iz jednačine je $3 \\cdot x = 135 - 45 = 90$, pa je $x = 90 : 3 = 30$: jedna sveska košta $30$ dinara. Dve sveske koštaju $2 \\cdot 30 = 60$ dinara. Provera: $3 \\cdot 30 + 45 = 135$."
   },
   {
     "id": "mat-linearna-jednacina-i-nejednacina-q4",
@@ -450,10 +450,10 @@
     "topic": "mat-zadaci-jednacinom-ili-nejednacinom",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Zamisli broj. Pomnoži ga sa $4$, a zatim dodaj $7$. Dobiješ $35$. Koji broj si zamislio? Upiši ga.",
+    "prompt": "Luka je na štandu kupio nekoliko sličica po $6$ dinara i platio ukupno $42$ dinara. Reši zadatak jednačinom i nađi koliko sličica je kupio. Upiši broj.",
     "answer": "7",
-    "check": "(/ (- 35 7) 4)",
-    "explanation": "Neka je $x$ zamišljeni broj. Jednačina glasi $4 \\cdot x + 7 = 35$. Zato je $4 \\cdot x = 35 - 7 = 28$, pa je $x = 28 : 4 = 7$."
+    "check": "(/ 42 6)",
+    "explanation": "Neka je $x$ broj sličica. Jednačina glasi $6 \\cdot x = 42$, pa je $x = 42 : 6 = 7$. Provera: $6 \\cdot 7 = 42$ dinara."
   },
   {
     "id": "mat-zadaci-jednacinom-ili-nejednacinom-q2",
@@ -1132,24 +1132,24 @@
     "topic": "mat-paralelogram-osobine",
     "level": "basic",
     "type": "choice",
-    "prompt": "U paralelogramu $ABCD$ ugao kod temena $A$ iznosi $70^\\circ$. Koliko iznosi ugao kod temena $C$?",
+    "prompt": "U paralelogramu $ABCD$ ugao kod temena $A$ iznosi $70^\\circ$. Koliko stepeni iznose uglovi kod temena $A$ i $C$ zajedno?",
     "choices": [
       {
         "id": "a",
-        "text": "$110^\\circ$"
-      },
-      {
-        "id": "b",
         "text": "$70^\\circ$"
       },
       {
+        "id": "b",
+        "text": "$140^\\circ$"
+      },
+      {
         "id": "c",
-        "text": "$35^\\circ$"
+        "text": "$110^\\circ$"
       }
     ],
     "answer": "b",
-    "check": "70^\\circ",
-    "explanation": "U paralelogramu su naspravni uglovi jednaki. Teme $C$ je naspram temena $A$, pa je ugao kod temena $C$ takođe $70^\\circ$."
+    "check": "140^\\circ",
+    "explanation": "U paralelogramu su naspravni uglovi jednaki, pa je ugao kod temena $C$, naspram temena $A$, takođe $70^\\circ$. Zajedno ta dva ugla iznose $70^\\circ + 70^\\circ = 140^\\circ$."
   },
   {
     "id": "mat-paralelogram-osobine-q3",

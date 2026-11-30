@@ -648,7 +648,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "lopta i autić"
+        "text": "kocka, autić i meda"
       },
       {
         "id": "b",
@@ -661,7 +661,7 @@
     ],
     "answer": "b",
     "check": "kocka i meda",
-    "explanation": "Lopta se kotrlja, a autić se kotrlja na točkovima, pa ih je Pera izvadio. U kutiji su ostali kocka i meda."
+    "explanation": "Lopta se kotrlja, a autić se kotrlja na točkovima, pa ih je Pera izvadio. Kocka i meda se ne kotrljaju, pa su ostali u kutiji."
   },
   {
     "id": "mat-slaganje-figura-q1",
@@ -756,7 +756,7 @@
     "topic": "mat-slaganje-figura",
     "level": "standard",
     "type": "choice",
-    "prompt": "Ana je presekla kvadrat pravo kroz sredinu, od gore do dole. Onda je jednu polovinu presekla kroz sredinu, s leva na desno. Koje figure ima Ana sada?",
+    "prompt": "Ana je presekla kvadrat pravo kroz sredinu, od gore do dole. Onda je jednu polovinu presekla kroz sredinu, od gore do dole. Koje figure ima Ana sada?",
     "choices": [
       {
         "id": "a",
@@ -773,7 +773,7 @@
     ],
     "answer": "b",
     "check": "tri pravougaonika",
-    "explanation": "Prvi presek deli kvadrat na dva pravougaonika. Drugi presek deli jednu polovinu na dva manja pravougaonika. Zajedno s nepresečenom polovinom Ana ima tri pravougaonika."
+    "explanation": "Prvi presek deli kvadrat na dva pravougaonika. Drugi presek deli jednu polovinu na dva uža pravougaonika. Zajedno s nepresečenom polovinom Ana ima tri pravougaonika."
   },
   {
     "id": "mat-prava-kriva-izlomljena-q1",
@@ -2191,10 +2191,10 @@
     "topic": "mat-sabiranje-do-100-bez-prelaska",
     "level": "standard",
     "type": "numeric",
-    "prompt": "U školskoj biblioteci je $52$ knjige o životinjama i $36$ knjiga o biljkama. Ana sabira desetice s deseticama, a jedinice s jedinicama. Koliko knjiga ima ukupno u biblioteci? Upiši broj.",
+    "prompt": "U školskoj biblioteci je $52$ knjige o životinjama i $36$ knjiga o biljkama. Ana sabira desetice s deseticama, a jedinice s jedinicama. Koliko ukupno knjiga o životinjama i biljkama ima? Upiši broj.",
     "answer": "88",
     "check": "(+ 52 36)",
-    "explanation": "Desetice: $50 + 30 = 80$. Jedinice: $2 + 6 = 8$. Zajedno je $88$ knjiga."
+    "explanation": "Desetice: $50 + 30 = 80$. Jedinice: $2 + 6 = 8$. Zajedno je $88$ knjiga o životinjama i biljkama."
   },
   {
     "id": "mat-sabiranje-do-100-bez-prelaska-q4",

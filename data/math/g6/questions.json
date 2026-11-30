@@ -610,18 +610,18 @@
       },
       {
         "id": "b",
-        "text": "$(-5, 2)$"
-      },
-      {
-        "id": "c",
         "text": "$(5, 2)$"
       },
       {
+        "id": "c",
+        "text": "$(-5, 2)$"
+      },
+      {
         "id": "d",
-        "text": "$(-5, -2)$"
+        "text": "$(2, 5)$"
       }
     ],
-    "answer": "b",
+    "answer": "c",
     "check": "(-5, 2)",
     "explanation": "Tačka $B$ je $5$ koraka levo od koordinatnog početka i $2$ koraka gore. Prva koordinata je $-5$, a druga je $2$: $B(-5, 2)$."
   },
@@ -719,22 +719,22 @@
     "choices": [
       {
         "id": "a",
-        "text": "$(-1, 4)$"
-      },
-      {
-        "id": "b",
         "text": "$(4, 1)$"
       },
       {
+        "id": "b",
+        "text": "$(4, -1)$"
+      },
+      {
         "id": "c",
-        "text": "$(3, -1)$"
+        "text": "$(1, 4)$"
       },
       {
         "id": "d",
-        "text": "$(4, -1)$"
+        "text": "$(-1, 4)$"
       }
     ],
-    "answer": "d",
+    "answer": "b",
     "check": "(4, -1)",
     "explanation": "Četvrtak je četvrti dan, pa je prva koordinata $4$. U tabeli je za četvrtak $-1$ stepen, pa je druga koordinata $-1$. Koordinate tačke su $(4, -1)$."
   },
@@ -1021,22 +1021,22 @@
     "choices": [
       {
         "id": "a",
-        "text": "Jeste, jer cena raste kad masa raste."
+        "text": "Jeste, jer je količnik cene i mase uvek isti."
       },
       {
         "id": "b",
-        "text": "Nije, jer količnik cene i mase nije uvek isti."
+        "text": "Jeste, jer je proizvod cene i mase uvek isti."
       },
       {
         "id": "c",
-        "text": "Jeste, jer se svaka cena dobija množenjem mase nekim brojem."
+        "text": "Nije, jer proizvod cene i mase nije uvek isti."
       },
       {
         "id": "d",
-        "text": "Nije, jer proizvod cene i mase nije uvek isti."
+        "text": "Nije, jer količnik cene i mase nije uvek isti."
       }
     ],
-    "answer": "b",
+    "answer": "d",
     "check": "Nije, jer količnik cene i mase nije uvek isti.",
     "explanation": "Kad je cena direktno proporcionalna masi, količnik cene i mase je uvek isti. Ovde je $150 : 1 = 150$, a $280 : 2 = 140$, pa količnik nije stalan: cena nije direktno proporcionalna masi. Proizvod cene i mase je kriterijum obrnute, a ne direktne proporcionalnosti."
   },
@@ -1105,22 +1105,22 @@
     "choices": [
       {
         "id": "a",
-        "text": "Brzina i vreme su obrnuto proporcionalni, jer im je proizvod uvek isti."
+        "text": "Brzina i vreme su direktno proporcionalni, jer im je količnik uvek isti."
       },
       {
         "id": "b",
-        "text": "Brzina i vreme su direktno proporcionalni, jer se menja jedna pa se menja i druga."
+        "text": "Brzina i vreme su obrnuto proporcionalni, jer im je količnik uvek isti."
       },
       {
         "id": "c",
-        "text": "Brzina i vreme nisu ni direktno ni obrnuto proporcionalni, jer brzina raste, a vreme opada."
+        "text": "Brzina i vreme su direktno proporcionalni, jer im je proizvod uvek isti."
       },
       {
         "id": "d",
-        "text": "Brzina i vreme su obrnuto proporcionalni, jer im je količnik uvek isti."
+        "text": "Brzina i vreme su obrnuto proporcionalni, jer im je proizvod uvek isti."
       }
     ],
-    "answer": "a",
+    "answer": "d",
     "check": "Brzina i vreme su obrnuto proporcionalni, jer im je proizvod uvek isti.",
     "explanation": "Kad se brzina uveća, vreme se umanji isti put: $30 \\cdot 4 = 40 \\cdot 3 = 60 \\cdot 2 = 80 \\cdot 1{,}5 = 120$. Proizvod je stalan, pa su brzina i vreme obrnuto proporcionalni. Količnik brzine i vremena nije stalan: $30 : 4 = 7{,}5$, a $60 : 2 = 30$."
   },
@@ -1258,28 +1258,28 @@
     "topic": "mat-visina-trougla",
     "level": "basic",
     "type": "choice",
-    "prompt": "Za školski list crtaš trougao $ABC$ i treba šestarom da povučeš visinu iz temena $A$ na pravu $BC$. Teme $A$ ne leži na pravoj $BC$. Šestarom si opišao luk sa centrom u $A$ koji seče pravu $BC$ u tačkama $P$ i $Q$. Koji je sledeći korak?",
+    "prompt": "Za školski list crtaš trougao $ABC$ i treba šestarom i lenjirom da povučeš visinu iz temena $A$. Trougao si već nacrtao. Koji je sledeći korak?",
     "choices": [
       {
         "id": "a",
-        "text": "Iz $P$ i iz $Q$ opišeš lukove različitih poluprečnika i teme $A$ spojiš s njihovim presekom."
+        "text": "Iz temena $A$ opišeš luk koji seče stranice $AB$ i $AC$."
       },
       {
         "id": "b",
-        "text": "Teme $A$ spojiš sa sredinom stranice $BC$."
+        "text": "Iz temena $B$ i $C$ opišeš lukove istog poluprečnika."
       },
       {
         "id": "c",
-        "text": "Iz temena $A$ opišeš novi luk koji seče stranice $AB$ i $AC$, pa iz tih tačaka opišeš jednake lukove i spojiš $A$ s njihovim presekom."
+        "text": "Iz temena $A$ opišeš luk koji seče pravu $BC$ u dve tačke."
       },
       {
         "id": "d",
-        "text": "Iz $P$ i iz $Q$ opišeš lukove istog poluprečnika i teme $A$ spojiš s njihovim presekom."
+        "text": "Iz temena $A$ opišeš luk koji seče pravu $AB$ u dve tačke."
       }
     ],
-    "answer": "d",
-    "check": "Iz $P$ i iz $Q$ opišeš lukove istog poluprečnika i teme $A$ spojiš s njihovim presekom.",
-    "explanation": "Tačke $P$ i $Q$ na pravoj $BC$ jednako su udaljene od $A$. Presek jednakih lukova iz $P$ i $Q$ jednako je udaljen od njih, pa i on i teme $A$ leže na pravoj normalnoj na $BC$: duž od $A$ do prave $BC$ jeste visina. Spoj sa sredinom $BC$ bio bi težišnica, a lukovi iz tačaka na $AB$ i $AC$ simetralu ugla."
+    "answer": "c",
+    "check": "Iz temena $A$ opišeš luk koji seče pravu $BC$ u dve tačke.",
+    "explanation": "Visina iz $A$ je normala iz $A$ na pravu $BC$: iz $A$ se opiše luk koji seče pravu $BC$ u dve tačke, iz njih jednaki lukovi, pa se $A$ spoji s presekom tih lukova. Luk koji seče stranice $AB$ i $AC$ počinje simetralu ugla, lukovi iz $B$ i $C$ simetralu stranice $BC$, a luk koji seče pravu $AB$ normalu na $AB$ u temenu $A$."
   },
   {
     "id": "mat-visina-trougla-q3",
@@ -1537,28 +1537,28 @@
     "topic": "mat-konstrukcija-uglova",
     "level": "basic",
     "type": "choice",
-    "prompt": "Luka šestarom i lenjirom konstruiše ugao od $60^\\circ$. Nacrtao je polupravu s temenom $A$ i iz $A$ opišao luk koji seče polupravu u tački $B$. Koji je sledeći korak?",
+    "prompt": "Luka šestarom i lenjirom konstruiše ugao od $60^\\circ$ s temenom $A$. Nacrtao je polupravu s temenom $A$ i na njoj tačku $B$, tako da je $AB = 4\\text{ cm}$. Koji je sledeći korak?",
     "choices": [
       {
         "id": "a",
-        "text": "Iz tačke $B$, manjim poluprečnikom, opiše drugi luk koji seče prvi luk."
+        "text": "Iz $A$ i iz $B$ opiše lukove poluprečnika $5\\text{ cm}$ koji se seku iznad poluprave."
       },
       {
         "id": "b",
-        "text": "Iz tačke $B$, većim poluprečnikom, opiše drugi luk koji seče prvi luk."
+        "text": "Iz $A$ i iz $B$ opiše lukove poluprečnika $3\\text{ cm}$ koji se seku iznad poluprave."
       },
       {
         "id": "c",
-        "text": "Iz tačke $B$, istim poluprečnikom, opiše drugi luk koji seče prvi luk."
+        "text": "Iz $A$ i iz $B$ opiše lukove poluprečnika $6\\text{ cm}$ koji se seku iznad poluprave."
       },
       {
         "id": "d",
-        "text": "Iz temena $A$, većim poluprečnikom, opiše novi luk iznad poluprave."
+        "text": "Iz $A$ i iz $B$ opiše lukove poluprečnika $4\\text{ cm}$ koji se seku iznad poluprave."
       }
     ],
-    "answer": "c",
-    "check": "Iz tačke $B$, istim poluprečnikom, opiše drugi luk koji seče prvi luk.",
-    "explanation": "Iz $B$ se opisuje luk istim poluprečnikom: njegov presek s prvim lukom je teme $C$, i $AB$, $AC$ i $BC$ su tada jednaki poluprečniku, pa je trougao $ABC$ jednakostranični, a ugao pri temenu $A$ iznosi $60^\\circ$."
+    "answer": "d",
+    "check": "Iz $A$ i iz $B$ opiše lukove poluprečnika $4\\text{ cm}$ koji se seku iznad poluprave.",
+    "explanation": "Ugao od $60^\\circ$ je ugao jednakostraničnog trougla. Lukovi poluprečnika $AB = 4\\text{ cm}$ iz $A$ i iz $B$ seku se u tački $C$ za koju je $AC = BC = AB = 4\\text{ cm}$, pa je ugao $BAC$ jednak $60^\\circ$. S drugim poluprečnikom trougao $ABC$ je samo jednakokraki, a ugao pri $A$ nije $60^\\circ$."
   },
   {
     "id": "mat-konstrukcija-uglova-q3",
@@ -1613,84 +1613,84 @@
     "topic": "mat-konstrukcija-trougla-po-elementima",
     "level": "basic",
     "type": "choice",
-    "prompt": "Kojim pomagalima konstruišeš trougao iz tri zadate stranice?",
+    "prompt": "Ana konstruiše trougao $ABC$ iz stranica $AB = 5\\text{ cm}$, $BC = 7\\text{ cm}$ i $CA = 4\\text{ cm}$. Nacrtala je stranicu $AB$. Koji je sledeći korak?",
     "choices": [
       {
         "id": "a",
-        "text": "transporterom i lenjirom"
+        "text": "Iz $A$ opiše luk poluprečnika $7\\text{ cm}$, a iz $B$ luk poluprečnika $4\\text{ cm}$."
       },
       {
         "id": "b",
-        "text": "samo lenjirom"
+        "text": "Iz $A$ opiše luk poluprečnika $4\\text{ cm}$, a iz $B$ luk poluprečnika $7\\text{ cm}$."
       },
       {
         "id": "c",
-        "text": "šestarom i lenjirom"
+        "text": "Iz $A$ opiše luk poluprečnika $5\\text{ cm}$, a iz $B$ luk poluprečnika $7\\text{ cm}$."
       },
       {
         "id": "d",
-        "text": "samo šestarom"
+        "text": "Iz $A$ opiše luk poluprečnika $7\\text{ cm}$, a iz $B$ luk poluprečnika $5\\text{ cm}$."
       }
     ],
-    "answer": "c",
-    "check": "šestarom i lenjirom",
-    "explanation": "Nacrta se jedna stranica, a iz njenih krajeva se šestarom opišu lukovi čiji su poluprečnici jednaki drugim dvema stranicama; presek lukova je treće teme. Zato su potrebni lenjir i šestar, a transporter nije."
+    "answer": "b",
+    "check": "Iz $A$ opiše luk poluprečnika $4\\text{ cm}$, a iz $B$ luk poluprečnika $7\\text{ cm}$.",
+    "explanation": "Teme $C$ je od temena $A$ udaljeno $CA = 4\\text{ cm}$, a od temena $B$ udaljeno $BC = 7\\text{ cm}$. Zato se iz $A$ opiše luk poluprečnika $4\\text{ cm}$, a iz $B$ luk poluprečnika $7\\text{ cm}$, i presek lukova je teme $C$. Dužina $AB$ je već nacrtana i nije poluprečnik nijednog luka."
   },
   {
     "id": "mat-konstrukcija-trougla-po-elementima-q3",
     "topic": "mat-konstrukcija-trougla-po-elementima",
     "level": "standard",
     "type": "choice",
-    "prompt": "Za školski list o mostovima Ana konstruiše trouglasti nosač $ABC$ iz stranica $AB = 5\\text{ cm}$ i $AC = 6\\text{ cm}$ i ugla od $60^\\circ$ između njih. Šestarom je konstruisala ugao od $60^\\circ$ s temenom $A$. Koji je sledeći korak?",
+    "prompt": "Za školski list o mostovima Ana konstruiše trouglasti nosač $ABC$ iz stranica $AB = 5\\text{ cm}$ i $BC = 6\\text{ cm}$ i ugla od $60^\\circ$ između njih. Nacrtala je stranicu $AB$. Koji je sledeći korak?",
     "choices": [
       {
         "id": "a",
-        "text": "Iz temena $A$ opiše luk poluprečnika $6\\text{ cm}$ i na njemu uzme proizvoljnu tačku za teme $C$."
+        "text": "Uz teme $A$ konstruiše ugao od $60^\\circ$ i na novom kraku tog ugla od $A$ odloži $6\\text{ cm}$."
       },
       {
         "id": "b",
-        "text": "Lenjirom na jednom kraku odloži i duž $AB = 5\\text{ cm}$ i duž $AC = 6\\text{ cm}$."
+        "text": "Uz teme $B$ konstruiše ugao od $60^\\circ$ i na novom kraku tog ugla od $B$ odloži $5\\text{ cm}$."
       },
       {
         "id": "c",
-        "text": "Spoji krajnje tačke krakova i time završi nosač."
+        "text": "Uz teme $A$ konstruiše ugao od $60^\\circ$ i na novom kraku tog ugla od $A$ odloži $5\\text{ cm}$."
       },
       {
         "id": "d",
-        "text": "Lenjirom na jednom kraku odloži duž $AB = 5\\text{ cm}$, a na drugom duž $AC = 6\\text{ cm}$."
+        "text": "Uz teme $B$ konstruiše ugao od $60^\\circ$ i na novom kraku tog ugla od $B$ odloži $6\\text{ cm}$."
       }
     ],
     "answer": "d",
-    "check": "Lenjirom na jednom kraku odloži duž $AB = 5\\text{ cm}$, a na drugom duž $AC = 6\\text{ cm}$.",
-    "explanation": "Ugao između stranica već je konstruisan, pa se stranice odlažu na krakovima: $AB = 5\\text{ cm}$ na jednom, $AC = 6\\text{ cm}$ na drugom, a krajevi se zatim spoje. Tačke na jednom kraku ili na proizvoljnom mestu luka ne bi dale ugao od $60^\\circ$ između stranica."
+    "check": "Uz teme $B$ konstruiše ugao od $60^\\circ$ i na novom kraku tog ugla od $B$ odloži $6\\text{ cm}$.",
+    "explanation": "Ugao između stranica $AB$ i $BC$ ima teme u $B$, pa se ugao od $60^\\circ$ konstruiše uz teme $B$, a na novom kraku tog ugla od $B$ odloži se $BC = 6\\text{ cm}$. Dobijeno teme $C$ spoji se s temenom $A$. Ugao uz $A$ ili duž od $5\\text{ cm}$ na novom kraku dali bi drugi trougao."
   },
   {
     "id": "mat-konstrukcija-trougla-po-elementima-q4",
     "topic": "mat-konstrukcija-trougla-po-elementima",
     "level": "standard",
     "type": "choice",
-    "prompt": "Ana konstruiše trougao $ABC$ iz stranica $AB = 5\\text{ cm}$, $BC = 3\\text{ cm}$ i $CA = 4\\text{ cm}$. Nacrtala je stranicu $AB$. Koji je sledeći korak?",
+    "prompt": "Ana konstruiše trougao $ABC$ iz stranice $AB = 6\\text{ cm}$ i uglova $\\angle CAB = 45^\\circ$ i $\\angle BCA = 75^\\circ$. Nacrtala je stranicu $AB$. Koji je sledeći korak?",
     "choices": [
       {
         "id": "a",
-        "text": "Iz temena $A$ opiše luk poluprečnika $3\\text{ cm}$."
+        "text": "Uz teme $A$ konstruiše ugao od $45^\\circ$, a uz teme $B$ ugao od $75^\\circ$."
       },
       {
         "id": "b",
-        "text": "Iz temena $A$ opiše luk poluprečnika $5\\text{ cm}$."
+        "text": "Uz teme $A$ konstruiše ugao od $60^\\circ$, a uz teme $B$ ugao od $45^\\circ$."
       },
       {
         "id": "c",
-        "text": "Iz temena $A$ opiše luk poluprečnika $4\\text{ cm}$."
+        "text": "Uz teme $A$ konstruiše ugao od $45^\\circ$, a uz teme $B$ ugao od $60^\\circ$."
       },
       {
         "id": "d",
-        "text": "Iz temena $B$ opiše luk poluprečnika $4\\text{ cm}$."
+        "text": "Uz teme $A$ konstruiše ugao od $75^\\circ$, a uz teme $B$ ugao od $45^\\circ$."
       }
     ],
     "answer": "c",
-    "check": "Iz temena $A$ opiše luk poluprečnika $4\\text{ cm}$.",
-    "explanation": "Stranica $CA$ polazi od temena $A$ i iznosi $4\\text{ cm}$, pa se iz $A$ opiše luk poluprečnika $4\\text{ cm}$: na njemu leži teme $C$. Posle toga se iz temena $B$ opiše luk poluprečnika $BC = 3\\text{ cm}$, a presek lukova je teme $C$."
+    "check": "Uz teme $A$ konstruiše ugao od $45^\\circ$, a uz teme $B$ ugao od $60^\\circ$.",
+    "explanation": "Uz stranicu $AB$ leže uglovi kod temena $A$ i $B$, a ugao kod $C$ je naspram nje. Ugao kod $B$ je $180^\\circ - 45^\\circ - 75^\\circ = 60^\\circ$, pa se uz $A$ konstruiše $45^\\circ$, a uz $B$ $60^\\circ$; presek novih krakova je teme $C$."
   },
   {
     "id": "mat-podudarnost-trouglova-q1",
@@ -1749,24 +1749,24 @@
     "choices": [
       {
         "id": "a",
-        "text": "Podudarni su po stavu $SUS$: podudarnost traži dva para jednakih stranica i jedan par jednakih uglova."
+        "text": "Trouglovi su podudarni po stavu $SUS$: jednaki uglovi kod temena $A$ i $D$ leže između jednakih stranica."
       },
       {
         "id": "b",
-        "text": "Podudarni su po stavu $SSS$: treća stranica takođe je jednaka u oba trougla."
+        "text": "Podudarnost se ne može utvrditi: jednaki uglovi kod temena $B$ i $E$ ne leže između jednakih stranica."
       },
       {
         "id": "c",
-        "text": "Nisu podudarni, jer treća stranica jednog trougla nije jednaka trećoj stranici drugog trougla."
+        "text": "Trouglovi su podudarni po stavu $SUS$: jednaki uglovi kod temena $B$ i $E$ leže između jednakih stranica."
       },
       {
         "id": "d",
-        "text": "Podudarnost se ne može utvrditi: jednaki ugao nije između jednakih stranica."
+        "text": "Podudarnost se ne može utvrditi: jednaki uglovi kod temena $A$ i $D$ ne leže između jednakih stranica."
       }
     ],
     "answer": "d",
-    "check": "Podudarnost se ne može utvrditi: jednaki ugao nije između jednakih stranica.",
-    "explanation": "Za stav $SUS$ ugao mora biti između jednakih stranica, a za stav $SSS$ moraju biti jednake sve tri stranice. Ovde su jednake dve stranice i jedan ugao koji nije između njih, pa nijedan stav ne odgovara: podudarnost se ne može utvrditi. Podaci ne pokazuju da trouglovi nisu podudarni, nego samo da se to ne može utvrditi."
+    "check": "Podudarnost se ne može utvrditi: jednaki uglovi kod temena $A$ i $D$ ne leže između jednakih stranica.",
+    "explanation": "Ugao $BAC$ ima teme u $A$, a ugao $EDF$ u $D$; jednake su stranice $AB$ i $BC$, a između njih je ugao kod temena $B$. Jednaki uglovi kod $A$ i $D$ nisu između jednakih stranica, pa stav $SUS$ ne važi, a nijedan drugi stav ne odgovara podacima. Zato se podudarnost ne može utvrditi."
   },
   {
     "id": "mat-centar-opisane-i-upisane-kruznice-q1",
@@ -2245,28 +2245,28 @@
     "topic": "mat-konstrukcija-paralelograma-i-trapeza",
     "level": "basic",
     "type": "choice",
-    "prompt": "Nika konstruiše trapez $ABCD$ iz osnovice $AB$, kraka $AD$ i uglova uz osnovicu. Nacrtala je osnovicu $AB$. Koji je sledeći korak?",
+    "prompt": "Nika konstruiše trapez $ABCD$ s osnovicom $AB = 7\\text{ cm}$, krakom $AD = 3\\text{ cm}$ i uglovima $\\angle DAB = 60^\\circ$ i $\\angle ABC = 45^\\circ$. Nacrtala je osnovicu $AB$. Koji je sledeći korak?",
     "choices": [
       {
         "id": "a",
-        "text": "Uz $A$ i uz $B$ nacrta uglove iz zadatka i na kraku ugla uz $A$ odloži duž $AD$."
+        "text": "Uz $A$ nacrta ugao od $45^\\circ$, uz $B$ ugao od $60^\\circ$, i na kraku ugla uz $B$ odloži $3\\text{ cm}$."
       },
       {
         "id": "b",
-        "text": "Nacrta dijagonale $AC$ i $BD$ i nađi njihov presek."
+        "text": "Uz $A$ nacrta ugao od $60^\\circ$, uz $B$ ugao od $45^\\circ$, i na kraku ugla uz $A$ odloži $3\\text{ cm}$."
       },
       {
         "id": "c",
-        "text": "Nacrta visinu iz temena $C$ na osnovicu $AB$."
+        "text": "Uz $A$ nacrta ugao od $45^\\circ$, uz $B$ ugao od $60^\\circ$, i na kraku ugla uz $A$ odloži $3\\text{ cm}$."
       },
       {
         "id": "d",
-        "text": "Uz $A$ nacrta ugao iz zadatka, na kraku odloži duž $AD$ i spoji dobijeno teme $D$ sa temenom $B$."
+        "text": "Uz $A$ nacrta ugao od $60^\\circ$, uz $B$ ugao od $45^\\circ$, i na kraku ugla uz $B$ odloži $3\\text{ cm}$."
       }
     ],
-    "answer": "a",
-    "check": "Uz $A$ i uz $B$ nacrta uglove iz zadatka i na kraku ugla uz $A$ odloži duž $AD$.",
-    "explanation": "Posle osnovice crtaju se uglovi uz nju, jer tek tada znaš u kom smeru idu kraci. Na kraku ugla uz $A$ odloži $AD$, pa kroz $D$ nacrta pravu paralelnu s $AB$."
+    "answer": "b",
+    "check": "Uz $A$ nacrta ugao od $60^\\circ$, uz $B$ ugao od $45^\\circ$, i na kraku ugla uz $A$ odloži $3\\text{ cm}$.",
+    "explanation": "Ugao $DAB$ ima teme u $A$, a ugao $ABC$ u $B$, pa uz $A$ ide $60^\\circ$, a uz $B$ $45^\\circ$. Krak $AD$ polazi iz $A$, pa se $3\\text{ cm}$ odloži na kraku ugla uz $A$ i dobije teme $D$. Zatim se kroz $D$ povuče prava paralelna s $AB$; njen presek s krakom ugla uz $B$ je teme $C$."
   },
   {
     "id": "mat-konstrukcija-paralelograma-i-trapeza-q3",
@@ -2379,22 +2379,22 @@
     "choices": [
       {
         "id": "a",
-        "text": "$8$"
+        "text": "$-2$"
       },
       {
         "id": "b",
-        "text": "$-8$"
+        "text": "$2$"
       },
       {
         "id": "c",
-        "text": "$6$"
+        "text": "$-8$"
       },
       {
         "id": "d",
-        "text": "$2$"
+        "text": "$8$"
       }
     ],
-    "answer": "a",
+    "answer": "d",
     "check": "(* 2 4)",
     "explanation": "Broj $-2$ udvostručuje intenzitet, ali menja smer u suprotni: $2 \\cdot 4 = 8\\text{ cm}$. Intenzitet je dužina, pa je uvek pozitivan broj."
   },

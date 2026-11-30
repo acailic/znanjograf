@@ -71,8 +71,10 @@ class SheetTest(unittest.TestCase):
         self.assertEqual(len(sheet["items"][0]["choices"]), 3)
 
     def test_key_maps_opaque_ids_and_judge_translates(self):
-        key = cueing.make_key(self.corpus, 1, seed=3)
+        sheet, key = cueing.make_sheet_and_key(self.corpus, 1, script="lat", seed=3)
         self.assertEqual(sorted(key), [f"q{i:03d}" for i in range(1, 6)])
+        for item in sheet["items"]:  # the key names the question whose options the item shows
+            self.assertEqual(sorted(c["text"] for c in item["choices"]), sorted(c["text"] for c in self.corpus.questions[key[item["id"]]]["choices"]))
         self.assertEqual(sorted(key.values()), sorted(q["id"] for q in choice_questions(self.corpus, 1)))
         real = right_answers(self.corpus, 1)
         inverse = {rid: opaque for opaque, rid in key.items()}
@@ -88,7 +90,7 @@ class SheetTest(unittest.TestCase):
         seen = set()
         for seed in range(12):
             sheet = cueing.make_sheet(self.corpus, 1, script="lat", seed=seed)
-            key = cueing.make_key(self.corpus, 1, seed=seed)
+            key = cueing.make_sheet_and_key(self.corpus, 1, seed=seed)[1]
             opaque = next(o for o, rid in key.items() if rid == question["id"])
             item = next(i for i in sheet["items"] if i["id"] == opaque)
             self.assertEqual({c["id"]: c["text"] for c in item["choices"]}, texts)
@@ -181,7 +183,7 @@ class CliTest(unittest.TestCase):
 
     def test_sheet_then_diff_round_trip(self):
         sheet = self.root / "sheet.json"
-        code, out = self.run_cli("--root", str(self.root), "cueing", "sheet", "--grade", "1", "--script", "lat", "--out", str(sheet))
+        code, out = self.run_cli("--root", str(self.root), "cueing", "sheet", "--grade", "1", "--script", "lat", "--out", str(sheet))  # no seed: the key must still fit
         self.assertEqual(code, 0, out)
         loaded = json.loads(sheet.read_text(encoding="utf-8"))
         self.assertEqual(len(loaded["items"]), 5)

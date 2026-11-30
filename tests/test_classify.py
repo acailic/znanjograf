@@ -108,17 +108,22 @@ class SheetTest(unittest.TestCase):
         self.assertEqual([item["id"] for item in sheet["items"]], [f"q{i:03d}" for i in range(1, 17)])  # opaque: the id never names the topic
         self.assertFalse(any("mat-" in json.dumps(item) for item in sheet["items"]))
 
-    def test_key_maps_opaque_ids_in_sheet_order(self):
-        key = classify.make_key(self.corpus, 1, seed=1)
-        sheet = classify.make_sheet(self.corpus, 1, script="lat", seed=1)
+    def test_key_matches_the_sheet_it_was_made_with_without_a_seed(self):
+        # seed=None seeds from entropy: a key made in a second call would follow another shuffle.
+        sheet, key = classify.make_sheet_and_key(self.corpus, 1, script="lat")
+        self.assertEqual(classify.make_sheet(self.corpus, 1, script="lat", seed=1)["items"][0]["id"], "q001")
         self.assertEqual(set(key), {item["id"] for item in sheet["items"]})
-        self.assertEqual(sorted(key.values()), sorted(q["id"] for q in grade_questions(self.corpus, 1)))
-        other = classify.make_key(self.corpus, 1, seed=2)
-        self.assertEqual(sorted(other.values()), sorted(key.values()))
-        self.assertNotEqual(list(other.items()), list(key.items()))  # the shuffle moves the real ids around
+        inverse = {real: opaque for opaque, real in key.items()}
+        for item in sheet["items"]:
+            question = self.corpus.questions[key[item["id"]]]
+            self.assertEqual((item["prompt"], [c["text"] for c in item["choices"]]), (question["prompt"], [c["text"] for c in question.get("choices", [])]))
+        again, key_again = classify.make_sheet_and_key(self.corpus, 1, script="lat", seed=2)
+        self.assertEqual(sorted(key_again.values()), sorted(key.values()))
+        self.assertEqual({key_again[i["id"]] for i in again["items"]}, set(inverse))
+        self.assertEqual(sorted(key_again.values()), sorted(q["id"] for q in grade_questions(self.corpus, 1)))
 
     def test_diff_translates_opaque_answers_through_the_key(self):
-        key = classify.make_key(self.corpus, 1, seed=1)
+        key = classify.make_sheet_and_key(self.corpus, 1, seed=1)[1]
         real = perfect_answers(self.corpus, 1)
         inverse = {real_id: opaque for opaque, real_id in key.items()}
         opaque = {inverse[rid]: entry for rid, entry in real.items()}
@@ -176,7 +181,7 @@ class CliTest(unittest.TestCase):
 
     def test_sheet_then_diff_round_trip(self):
         sheet = self.root / "sheet.json"
-        code, out = self.run_cli("--root", str(self.root), "classify", "sheet", "--grade", "1", "--script", "lat", "--seed", "1", "--out", str(sheet))
+        code, out = self.run_cli("--root", str(self.root), "classify", "sheet", "--grade", "1", "--script", "lat", "--out", str(sheet))  # no seed: the key must still fit
         self.assertEqual(code, 0, out)
         loaded = json.loads(sheet.read_text(encoding="utf-8"))
         self.assertEqual(len(loaded["items"]), 16)

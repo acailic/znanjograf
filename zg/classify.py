@@ -23,24 +23,27 @@ def make_sheet(corpus: Corpus, grade: int, script: str = blind.CYRILLIC, seed=No
 
     Items are as in ``blind.make_sheet`` but their ``id`` is opaque (``q001``, ``q002``, … in the
     shuffled order): a real id names the topic, and a reader who could read it would not be blind.
-    ``make_key`` with the same ``seed`` gives the opaque → real mapping the sheet withholds.
+    ``make_sheet_and_key`` also returns the opaque → real mapping the sheet withholds.
     ``catalog`` holds each topic with ``grade <= grade`` as ``{"id", "grade", "name", "summary"}``
     in file order, so the reader can name a topic by its id.
     """
-    items, _ = _renamed(corpus, grade, script, seed)
+    return make_sheet_and_key(corpus, grade, script, seed)[0]
+
+
+def make_sheet_and_key(corpus: Corpus, grade: int, script: str = blind.CYRILLIC, seed=None) -> tuple[dict, dict]:
+    """``make_sheet`` and, with it, the key that translates its opaque ids.
+
+    Both come from one shuffle: without a ``seed`` the order is random, so a key made in a
+    second call would follow another order and name the wrong questions.
+    """
+    items, key = _renamed(corpus, grade, script, seed)
     text = _text_function(corpus, script)
     catalog = [
         {"id": topic["id"], "grade": topic["grade"], "name": text(topic["name"]), "summary": text(topic.get("summary") or "")}
         for topic in corpus.topic_list
         if isinstance(topic, dict) and isinstance(topic.get("grade"), int) and topic["grade"] <= grade
     ]
-    return {"grade": grade, "script": script, "catalog": catalog, "items": items}
-
-
-def make_key(corpus: Corpus, grade: int, seed=None) -> dict:
-    """The opaque id of every item of ``make_sheet(corpus, grade, seed=seed)`` → the question's real id."""
-    _, key = _renamed(corpus, grade, blind.LATIN, seed)
-    return key
+    return {"grade": grade, "script": script, "catalog": catalog, "items": items}, key
 
 
 def _renamed(corpus: Corpus, grade: int, script: str, seed) -> tuple[list[dict], dict[str, str]]:
@@ -60,7 +63,7 @@ def diff(corpus: Corpus, grade: int, answers: dict, key: dict | None = None) -> 
     """The questions of one grade whose labels the reader did not reproduce.
 
     ``answers`` maps question id to ``{"topic": str, "level": "basic"|"standard", "grade": int}``.
-    With ``key`` (from ``make_key``) the ids are the sheet's opaque ones and are translated first;
+    With ``key`` (from ``make_sheet_and_key``) the ids are the sheet's opaque ones and are translated first;
     an opaque id the key does not know stays unknown. The result is ``[{"id", "reasons"}]`` in
     file order, then every answered id that is not a question of the grade. A reason is ``missing``
     (no entry, or one that is not an object), ``topic`` (another id), ``level`` (another level),

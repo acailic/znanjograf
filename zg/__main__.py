@@ -312,11 +312,11 @@ def run_classify(args: argparse.Namespace) -> int:
         return NOT_IMPLEMENTED
     corpus = corpus_module.Corpus.load(args.subject, root=args.root)
     if args.action == "sheet":
-        sheet = classify.make_sheet(corpus, args.grade, script=args.script, seed=args.seed)
+        sheet, key = classify.make_sheet_and_key(corpus, args.grade, script=args.script, seed=args.seed)
         if args.out is None:
             print(json.dumps(sheet, ensure_ascii=False, indent=2) + "\n", end="")  # for looking at, not for a blind pass: no key is written
             return 0
-        _write_blind_sheet(args.out, sheet, classify.make_key(corpus, args.grade, seed=args.seed))
+        _write_blind_sheet(args.out, sheet, key)
         return 0
     answers, error = _merge_answer_files(args.answers, "„id zadatka“ → {topic, level, grade}")
     if error:
@@ -344,11 +344,11 @@ def run_cueing(args: argparse.Namespace) -> int:
         return NOT_IMPLEMENTED
     corpus = corpus_module.Corpus.load(args.subject, root=args.root)
     if args.action == "sheet":
-        sheet = cueing.make_sheet(corpus, args.grade, script=args.script, seed=args.seed)
+        sheet, key = cueing.make_sheet_and_key(corpus, args.grade, script=args.script, seed=args.seed)
         if args.out is None:
             print(json.dumps(sheet, ensure_ascii=False, indent=2) + "\n", end="")
             return 0
-        _write_blind_sheet(args.out, sheet, cueing.make_key(corpus, args.grade, seed=args.seed))
+        _write_blind_sheet(args.out, sheet, key)
         return 0
     answers, error = _merge_answer_files(args.answers, "„id zadatka“ → id ponude")
     if error:

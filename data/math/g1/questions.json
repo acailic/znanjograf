@@ -548,28 +548,24 @@
     "topic": "mat-geometrijske-figure",
     "level": "standard",
     "type": "choice",
-    "prompt": "Luka je nacrtao figuru sa $4$ strane. Dve strane su duže, a dve kraće. Koju je od ovih figura Luka nacrtao?",
+    "prompt": "Luka je nacrtao dve figure. Prva ima $4$ strane i sve su jednake. Druga ima $4$ strane, ali nisu sve jednake. Koje su to dve figure?",
     "choices": [
       {
         "id": "a",
-        "text": "kvadrat"
+        "text": "dva kvadrata"
       },
       {
         "id": "b",
-        "text": "trougao"
+        "text": "kvadrat i pravougaonik"
       },
       {
         "id": "c",
-        "text": "pravougaonik"
-      },
-      {
-        "id": "d",
-        "text": "krug"
+        "text": "dva pravougaonika"
       }
     ],
-    "answer": "c",
-    "check": "pravougaonik",
-    "explanation": "Figura ima četiri strane, ali nisu sve jednake: dve su duže, a dve kraće. To je pravougaonik, a ne kvadrat."
+    "answer": "b",
+    "check": "kvadrat i pravougaonik",
+    "explanation": "Figura s $4$ jednake strane je kvadrat. Figura s $4$ strane koje nisu sve jednake je pravougaonik. Luka je nacrtao kvadrat i pravougaonik."
   },
   {
     "id": "mat-grupisanje-q1",
@@ -760,24 +756,24 @@
     "topic": "mat-slaganje-figura",
     "level": "standard",
     "type": "choice",
-    "prompt": "Kvadrat je presečen pravo kroz sredinu, od gore do dole. Na koje dve figure je presečen?",
+    "prompt": "Ana je presekla kvadrat pravo kroz sredinu, od gore do dole. Onda je jednu polovinu presekla kroz sredinu, s leva na desno. Koje figure ima Ana sada?",
     "choices": [
       {
         "id": "a",
-        "text": "na dva trougla"
+        "text": "dva pravougaonika"
       },
       {
         "id": "b",
-        "text": "na dva kvadrata"
+        "text": "tri pravougaonika"
       },
       {
         "id": "c",
-        "text": "na dva pravougaonika"
+        "text": "četiri pravougaonika"
       }
     ],
-    "answer": "c",
-    "check": "na dva pravougaonika",
-    "explanation": "Linija preseca kvadrat od gore do dole kroz sredinu. Svaki deo ima četiri ugla, a duži je nego što je širi: to je pravougaonik."
+    "answer": "b",
+    "check": "tri pravougaonika",
+    "explanation": "Prvi presek deli kvadrat na dva pravougaonika. Drugi presek deli jednu polovinu na dva manja pravougaonika. Zajedno s nepresečenom polovinom Ana ima tri pravougaonika."
   },
   {
     "id": "mat-prava-kriva-izlomljena-q1",
@@ -1052,24 +1048,24 @@
     "topic": "mat-tacka-linija-duz",
     "level": "standard",
     "type": "choice",
-    "prompt": "Pera je nacrtao liniju koja ide pravo kroz dve tačke i nastavio ju je na obe strane dalje od njih. Koju liniju je nacrtao?",
+    "prompt": "Pera je nacrtao duž između dve tačke. Onda je olovkom produžio crtu na obe strane, daleko preko tačaka. Koju liniju je sada nacrtao?",
     "choices": [
       {
         "id": "a",
-        "text": "pravu liniju"
+        "text": "duž"
       },
       {
         "id": "b",
-        "text": "duž"
+        "text": "pravu liniju"
       },
       {
         "id": "c",
         "text": "krivu liniju"
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "check": "pravu liniju",
-    "explanation": "Linija ide kroz obe tačke i nastavlja se dalje na obe strane. Nema početak ni kraj: to je prava linija."
+    "explanation": "Duž ima početak i kraj u dve tačke. Kad se crta produži na obe strane preko njih, nema više ni početak ni kraj: to je prava linija."
   },
   {
     "id": "mat-crtanje-lenjirom-q1",
@@ -1263,7 +1259,7 @@
     "topic": "mat-brojevna-prava",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Luka je na brojevnoj pravoj označio tačkom broj $3$. Ana je svoju tačku stavila dva mesta udesno od Lukine. Koji je broj Ana označila? Upiši ga.",
+    "prompt": "Luka je na brojevnoj pravoj označio tačkom broj $3$. Ana je svoju tačku stavila dva mesta udesno od Lukine, a Mila tri mesta udesno od Anine. Koji je broj Mila označila? Upiši ga.",
     "figure": {
       "kind": "numberline",
       "alt": "Brojevna prava od 0 do 10 s tačkom iznad broja 3.",
@@ -1273,9 +1269,9 @@
         3
       ]
     },
-    "answer": "5",
-    "check": "(+ 3 2)",
-    "explanation": "Od broja $3$ krećemo dva mesta udesno: prvo do $4$, pa do $5$. Ana je označila broj $5$."
+    "answer": "8",
+    "check": "(+ 3 2 3)",
+    "explanation": "Od broja $3$ dva mesta udesno je broj $5$. Od broja $5$ još tri mesta udesno je broj $8$. Mila je označila broj $8$."
   },
   {
     "id": "mat-poredjenje-do-10-q1",
@@ -1660,10 +1656,10 @@
     "topic": "mat-nepoznati-broj-u-jednakosti",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Jednakost $5 + 3 = 7$ nije tačna. Koji broj treba da stoji umesto $7$ da bi jednakost bila tačna? Upiši taj broj.",
-    "answer": "8",
-    "check": "(+ 5 3)",
-    "explanation": "Leva strana je $5 + 3 = 8$. Da bi jednakost bila tačna, desna strana mora biti jednaka levoj, pa umesto $7$ treba da stoji $8$."
+    "prompt": "Koji broj treba upisati u kvadratić: $\\square - 6 = 4 + 3$? Upiši ga.",
+    "answer": "13",
+    "check": "(+ (+ 4 3) 6)",
+    "explanation": "Prvo izračunaj desnu stranu: $4 + 3 = 7$. Broj $13$ se rastavlja na $6$ i $7$, pa je $13 - 6 = 7$. U kvadratić treba upisati $13$."
   },
   {
     "id": "mat-brojevi-do-20-q1",
@@ -1700,7 +1696,7 @@
     "topic": "mat-brojevi-do-20",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Koliko polja je obojeno na slici? Prebroj ih i upiši broj.",
+    "prompt": "Mila hoće da na slici bude obojeno $18$ polja. Koliko polja još treba da oboji? Upiši broj.",
     "figure": {
       "kind": "grid",
       "alt": "Mreža od dva reda po deset polja. Prvi red je ceo obojen, a u drugom redu su obojena prva tri polja.",
@@ -1761,9 +1757,9 @@
         ]
       ]
     },
-    "answer": "13",
-    "check": "(+ 10 3)",
-    "explanation": "U prvom redu je $10$ obojenih polja, to je jedna desetica. U drugom redu su još $3$ polja. Zajedno je $13$ polja."
+    "answer": "5",
+    "check": "(- 18 (+ 10 3))",
+    "explanation": "Obojeno je $10$ polja u prvom redu i još $3$ u drugom: ukupno $13$ polja. Mila treba da oboji još $18 - 13 = 5$ polja."
   },
   {
     "id": "mat-sabiranje-preko-desetice-q1",
@@ -1982,10 +1978,10 @@
     "topic": "mat-brojevi-do-100",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Jovan je hteo da napiše devedeset tri, a napisao je $39$. Koji broj je trebao da napiše? Upiši ga.",
-    "answer": "93",
-    "check": "93",
-    "explanation": "Devedeset tri ima $9$ desetica i $3$ jedinice, pa se piše $93$. Jovan je zamenio mesta ciframa."
+    "prompt": "Mila je zamislila broj od $8$ desetica i nekoliko jedinica. Jedinica ima za $2$ manje od desetica. Koji je broj Mila zamislila? Upiši ga.",
+    "answer": "86",
+    "check": "(+ (* 8 10) (- 8 2))",
+    "explanation": "Broj ima $8$ desetica. Jedinica ima $8 - 2 = 6$, pa je Milin broj $86$."
   },
   {
     "id": "mat-brojanje-unapred-unazad-q1",
@@ -2413,10 +2409,10 @@
     "topic": "mat-novac",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Na stolu su kovanica od $20$ dinara i novčanica od $100$ dinara. Koliko dinara novčanica vredi više od kovanice? Upiši broj.",
-    "answer": "80",
-    "check": "(- 100 20)",
-    "explanation": "Novčanica od $100$ dinara vredi više od kovanice od $20$ dinara. Razlika je $100 - 20 = 80$, pa novčanica vredi $80$ dinara više."
+    "prompt": "Luka ima tri kovanice: od $5$, od $10$ i od $20$ dinara. Ana ima novčanicu od $50$ dinara. Koliko dinara Ana ima više od Luke? Upiši broj.",
+    "answer": "15",
+    "check": "(- 50 (+ 5 10 20))",
+    "explanation": "Lukine kovanice zajedno vrede $5 + 10 + 20 = 35$ dinara. Ana ima $50$ dinara, pa ima više za $50 - 35 = 15$ dinara."
   },
   {
     "id": "mat-citanje-dijagrama-tabela-q1",
@@ -2924,21 +2920,21 @@
     "topic": "mat-kvadratna-mreza",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Obojeno polje je tačka u drugom redu i trećoj koloni. Pomeri tačku za dva polja nadole. U kom je redu tačka sada? Broji redove od gore. Upiši broj.",
-    "answer": "4",
-    "check": "(+ 2 2)",
-    "explanation": "Od drugog reda idi dva polja nadole: prvo treći red, pa četvrti red. Tačka je sada u četvrtom redu.",
+    "prompt": "Ana je pomerila tačku: dva polja nadole, pa dva polja udesno. Sada je tačka u četvrtom redu i šestoj koloni. U kom redu je bila pre pomeranja? Broji redove od gore. Upiši broj.",
     "figure": {
       "kind": "grid",
-      "cols": 5,
-      "rows": 5,
+      "cols": 7,
+      "rows": 6,
       "cells": [
         [
-          1,
-          2
+          3,
+          5
         ]
       ],
-      "alt": "Mreža ima 5 redova i 5 kolona. Obojeno je jedno polje: drugi red od gore i treća kolona s leva."
-    }
+      "alt": "Mreža ima 6 redova i 7 kolona. Obojeno je jedno polje: četvrti red od gore i šesta kolona s leva."
+    },
+    "answer": "2",
+    "check": "(- 4 2)",
+    "explanation": "Pomeranje nadole menja red, a pomeranje udesno menja kolonu. Tačka je sada u četvrtom redu, a pomerena je dva polja nadole, pa je pre pomeranja bila u redu $4 - 2 = 2$."
   }
 ]

@@ -4,10 +4,10 @@
     "topic": "mat-deljivost-po-poslednjim-ciframa",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Koji je najveći od brojeva $3485$, $7060$, $8527$ i $9314$ koji je deljiv sa $5$? Upiši taj broj.",
-    "answer": "7060",
-    "check": "(max 3485 7060)",
-    "explanation": "Broj je deljiv sa $5$ ako mu je poslednja cifra $0$ ili $5$. Poslednje cifre su $5$, $0$, $7$ i $4$, pa su $3485$ i $7060$ deljivi sa $5$. Veći od ta dva je $7060$."
+    "prompt": "Koliko od brojeva $3485$, $7060$, $8527$ i $9314$ je deljivo sa $5$? Upiši broj.",
+    "answer": "2",
+    "check": "(+ (- 1 (min 1 (mod 3485 5))) (- 1 (min 1 (mod 7060 5))) (- 1 (min 1 (mod 8527 5))) (- 1 (min 1 (mod 9314 5))))",
+    "explanation": "Broj je deljiv sa $5$ ako mu je poslednja cifra $0$ ili $5$. Poslednje cifre su $5$, $0$, $7$ i $4$, pa su $3485$ i $7060$ deljivi sa $5$, a $8527$ i $9314$ nisu. Deljivih brojeva ima $2$."
   },
   {
     "id": "mat-deljivost-po-poslednjim-ciframa-q2",
@@ -120,10 +120,10 @@
     "topic": "mat-prosti-i-slozeni-brojevi",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Tačno jedan od brojeva $11$, $13$, $15$ i $19$ je složen. Koji? Upiši taj broj.",
-    "answer": "15",
-    "check": "(* 3 5)",
-    "explanation": "Prost broj ima tačno dva delioca, a složen ih ima više. Brojevi $11$, $13$ i $19$ imaju samo dva delioca, a $15 = 3 \\cdot 5$, pa ima delioce $1$, $3$, $5$ i $15$. Složen je broj $15$."
+    "prompt": "Koliko prostih brojeva ima među brojevima $11$, $13$, $15$ i $19$? Upiši broj.",
+    "answer": "3",
+    "check": "(+ 1 1 1)",
+    "explanation": "Prost broj ima tačno dva delioca: jedinicu i samog sebe. Brojevi $11$, $13$ i $19$ su prosti, a $15 = 3 \\cdot 5$ ima još delioce $3$ i $5$, pa je složen. Prostih brojeva ima $3$."
   },
   {
     "id": "mat-prosti-i-slozeni-brojevi-q2",
@@ -420,20 +420,20 @@
     "topic": "mat-linearna-jednacina-i-nejednacina",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Nađi najveći prirodan broj koji ispunjava nejednačinu $5 \\cdot x + 3 \\le 48$. Upiši taj broj.",
+    "prompt": "Nađi najveći prirodan broj koji ispunjava nejednačinu $6 \\cdot x \\le 54$. Upiši taj broj.",
     "answer": "9",
-    "check": "(/ (- 48 3) 5)",
-    "explanation": "$5 \\cdot x$ je nepoznati sabirak: $5 \\cdot x \\le 48 - 3 = 45$. Nepoznati činilac: $x \\le 45 : 5 = 9$. Najveći prirodan broj koji to ispunjava je $9$."
+    "check": "(/ 54 6)",
+    "explanation": "$6 \\cdot x$ je nepoznati činilac: $6 \\cdot x \\le 54$, pa je $x \\le 54 : 6 = 9$. Najveći prirodan broj koji ispunjava nejednačinu je $9$."
   },
   {
     "id": "mat-linearna-jednacina-i-nejednacina-q3",
     "topic": "mat-linearna-jednacina-i-nejednacina",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Mila je u kiosku kupila $3$ iste sveske i pribor za crtanje od $45$ dinara. Ukupno je platila $135$ dinara. Koliko košta jedna sveska? Upiši broj dinara.",
-    "answer": "30",
-    "check": "(/ (- 135 45) 3)",
-    "explanation": "Neka je $x$ cena jedne sveske. Jednačina glasi $3 \\cdot x + 45 = 135$. Zato je $3 \\cdot x = 135 - 45 = 90$, pa je $x = 90 : 3 = 30$. Provera: $3 \\cdot 30 + 45 = 135$."
+    "prompt": "Mila je u kiosku platila $135$ dinara za $3$ iste sveske i pribor za crtanje od $45$ dinara. Neka je $x$ cena jedne sveske; tada važi jednačina $3 \\cdot x + 45 = 135$. Reši je i izračunaj koliko koštaju $2$ takve sveske. Upiši broj dinara.",
+    "answer": "60",
+    "check": "(* 2 (/ (- 135 45) 3))",
+    "explanation": "Iz jednačine je $3 \\cdot x = 135 - 45 = 90$, pa je $x = 90 : 3 = 30$: jedna sveska košta $30$ dinara. Dve sveske koštaju $2 \\cdot 30 = 60$ dinara. Provera: $3 \\cdot 30 + 45 = 135$."
   },
   {
     "id": "mat-linearna-jednacina-i-nejednacina-q4",
@@ -450,10 +450,10 @@
     "topic": "mat-zadaci-jednacinom-ili-nejednacinom",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Zamisli broj. Pomnoži ga sa $4$, a zatim dodaj $7$. Dobiješ $35$. Koji broj si zamislio? Upiši ga.",
+    "prompt": "Luka je na štandu kupio nekoliko sličica po $6$ dinara i platio ukupno $42$ dinara. Reši zadatak jednačinom i nađi koliko sličica je kupio. Upiši broj.",
     "answer": "7",
-    "check": "(/ (- 35 7) 4)",
-    "explanation": "Neka je $x$ zamišljeni broj. Jednačina glasi $4 \\cdot x + 7 = 35$. Zato je $4 \\cdot x = 35 - 7 = 28$, pa je $x = 28 : 4 = 7$."
+    "check": "(/ 42 6)",
+    "explanation": "Neka je $x$ broj sličica. Jednačina glasi $6 \\cdot x = 42$, pa je $x = 42 : 6 = 7$. Provera: $6 \\cdot 7 = 42$ dinara."
   },
   {
     "id": "mat-zadaci-jednacinom-ili-nejednacinom-q2",
@@ -694,24 +694,24 @@
     "topic": "mat-paralelna-prava-konstrukcija",
     "level": "basic",
     "type": "choice",
-    "prompt": "Data je prava $p$ i tačka $T$ van nje. Pravu kroz $T$ paralelnu s $p$ crtaš lenjirom i pravouglim trouglom. Kako?",
+    "prompt": "Data je prava $p$ i tačka $T$ van nje. Pravu kroz $T$ paralelnu s $p$ crtaš lenjirom i pravouglim trouglom. Kraću stranicu trougla prislonio si uz pravu $p$, a lenjir uz dužu stranicu trougla. Koji je sledeći korak?",
     "choices": [
       {
         "id": "a",
-        "text": "Kraću stranicu trougla postavim uz pravu $p$, a lenjir uz dužu stranicu trougla. Držeći lenjir, pomerim trougao duž njega dok kraća stranica ne dođe do tačke $T$, pa uz nju povučem pravu."
+        "text": "Držim lenjir mirno i pomeram trougao duž lenjira dok kraća stranica ne dođe do tačke $T$, pa uz kraću stranicu trougla povučem pravu."
       },
       {
         "id": "b",
-        "text": "Kraću stranicu trougla postavim uz pravu $p$, a lenjir uz dužu stranicu trougla. Držeći lenjir, pomerim trougao duž njega dok kraća stranica ne dođe do tačke $T$, pa povučem pravu uz dužu stranicu trougla."
+        "text": "Držim trougao mirno i pomeram lenjir dok ne dođe do tačke $T$, pa uz lenjir povučem pravu."
       },
       {
         "id": "c",
-        "text": "Vrh pravog ugla trougla postavim u tačku $T$, a lenjir prislonim uz dužu stranicu trougla. Povučem pravu uz dužu stranicu trougla, bez pomeranja trougla po lenjiru."
+        "text": "Pomeram trougao duž lenjira dok kraća stranica ne dođe do tačke $T$, pa uz dužu stranicu trougla povučem pravu."
       }
     ],
     "answer": "a",
-    "check": "Kraću stranicu trougla postavim uz pravu $p$, a lenjir uz dužu stranicu trougla. Držeći lenjir, pomerim trougao duž njega dok kraća stranica ne dođe do tačke $T$, pa uz nju povučem pravu.",
-    "explanation": "Lenjir uz dužu stranicu trougla vodi trougao dok se pomera, pa kraća stranica ostaje paralelna s pravom $p$. Kad dođe do tačke $T$, uz nju se povlači prava paralelna s $p$."
+    "check": "Držim lenjir mirno i pomeram trougao duž lenjira dok kraća stranica ne dođe do tačke $T$, pa uz kraću stranicu trougla povučem pravu.",
+    "explanation": "Lenjir stoji mirno, a trougao se pomera duž njega, pa kraća stranica ostaje paralelna s pravom $p$. Kad ona dođe do tačke $T$, uz nju povučem pravu kroz $T$ paralelnu s $p$. Pomeranjem lenjira ili crtanjem uz dužu stranicu ne bi se dobila prava paralelna s $p$."
   },
   {
     "id": "mat-paralelna-prava-konstrukcija-q2",
@@ -912,7 +912,7 @@
     "topic": "mat-centralna-simetrija-i-translacija",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Duž $AB$ duga je $4\\text{ cm}$. Translacijom se ona pomera za $6\\text{ cm}$ udesno i dobija se duž $CD$. Koliko su zajedno dugačke duži $AB$ i $CD$? Upiši broj u centimetrima.",
+    "prompt": "Duž $AB$ duga je $4\\text{ cm}$. Translacijom se ona pomera na drugo mesto, pa se dobija duž $CD$. Koliko su zajedno dugačke duži $AB$ i $CD$? Upiši broj u centimetrima.",
     "answer": "8",
     "check": "(+ 4 4)",
     "explanation": "Translacijom svaka tačka prelazi isti put u istom smeru, pa duž menja mesto, ali ne i dužinu. Duž $CD$ je duga $4\\text{ cm}$ kao i duž $AB$, pa su zajedno dugačke $4 + 4 = 8\\text{ cm}$."
@@ -1024,24 +1024,24 @@
     "topic": "mat-merenje-ugla-i-crtanje-ugla",
     "level": "basic",
     "type": "choice",
-    "prompt": "Zadat je jedan krak ugla i na njemu je obeležen vrh $O$. Treba nacrtati ugao od $60^\\circ$ s tim vrhom i tim krakom, ugaonim merilom (transporterom). Kako nastavljaš?",
+    "prompt": "Zadat je jedan krak ugla i na njemu je obeležen vrh $O$. Treba nacrtati ugao od $60^\\circ$ s tim vrhom i tim krakom, ugaonim merilom (transporterom). Sredinu merila stavio si na $O$, a nultu crticu na zadati krak. Koji je sledeći korak?",
     "choices": [
       {
         "id": "a",
-        "text": "Postavim merilo da mu sredina bude na $O$, a nulta crtica na kraku, pa obeležim $60^\\circ$ i spojim tu tačku s $O$."
+        "text": "Obeležim tačku kod broja $60$ na drugoj skali, onoj čija nula nije na zadanom kraku, i spojim je s $O$."
       },
       {
         "id": "b",
-        "text": "Postavim merilo kako treba, ali očitam broj na drugoj skali, pa obeležim $120^\\circ$."
+        "text": "Obeležim tačku kod broja $60$ na skali čija nula leži na zadanom kraku i spojim je s $O$."
       },
       {
         "id": "c",
-        "text": "Šestarom opišem oko $O$ krug i spojim $O$ s bilo kojom tačkom na tom krugu."
+        "text": "Obeležim bilo koju tačku na kružnoj skali merila i spojim je s $O$."
       }
     ],
-    "answer": "a",
-    "check": "Postavim merilo da mu sredina bude na $O$, a nulta crtica na kraku, pa obeležim $60^\\circ$ i spojim tu tačku s $O$.",
-    "explanation": "Sredina merila ide na vrh $O$, a nulta crtica na krak. Uz oznaku $60$ obeleži se tačka i lenjirom spoji s tačkom $O$."
+    "answer": "b",
+    "check": "Obeležim tačku kod broja $60$ na skali čija nula leži na zadanom kraku i spojim je s $O$.",
+    "explanation": "Mera ugla se očitava na skali čija nula leži na zadanom kraku: obeležim $60$ na toj skali i spojim tu tačku s vrhom $O$. Broj $60$ na drugoj skali dao bi ugao od $120^\\circ$, a bilo koja druga tačka ne daje ugao od $60^\\circ$."
   },
   {
     "id": "mat-merenje-ugla-i-crtanje-ugla-q3",
@@ -1132,24 +1132,24 @@
     "topic": "mat-paralelogram-osobine",
     "level": "basic",
     "type": "choice",
-    "prompt": "U paralelogramu $ABCD$ ugao kod temena $A$ iznosi $70^\\circ$. Koliko iznosi ugao kod temena $C$?",
+    "prompt": "U paralelogramu $ABCD$ ugao kod temena $A$ iznosi $70^\\circ$. Koliko stepeni iznose uglovi kod temena $A$ i $C$ zajedno?",
     "choices": [
       {
         "id": "a",
-        "text": "$110^\\circ$"
-      },
-      {
-        "id": "b",
         "text": "$70^\\circ$"
       },
       {
+        "id": "b",
+        "text": "$140^\\circ$"
+      },
+      {
         "id": "c",
-        "text": "$35^\\circ$"
+        "text": "$110^\\circ$"
       }
     ],
     "answer": "b",
-    "check": "70^\\circ",
-    "explanation": "U paralelogramu su naspravni uglovi jednaki. Teme $C$ je naspram temena $A$, pa je ugao kod temena $C$ takođe $70^\\circ$."
+    "check": "140^\\circ",
+    "explanation": "U paralelogramu su naspravni uglovi jednaki, pa je ugao kod temena $C$, naspram temena $A$, takođe $70^\\circ$. Zajedno ta dva ugla iznose $70^\\circ + 70^\\circ = 140^\\circ$."
   },
   {
     "id": "mat-paralelogram-osobine-q3",
@@ -1364,10 +1364,10 @@
     "topic": "mat-uporedjivanje-razlomaka-razliciti-imenioci",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Uporedi razlomke $\\frac{3}{4}$ i $\\frac{5}{6}$. Koliko iznosi razlika između većeg i manjeg od ta dva razlomka? Odgovor upiši kao razlomak čiji je imenilac $12$.",
-    "answer": "1/12",
-    "check": "(- (/ 5 6) (/ 3 4))",
-    "explanation": "Proširi oba razlomka na imenilac $12$: $\\frac{3}{4} = \\frac{9}{12}$ i $\\frac{5}{6} = \\frac{10}{12}$. Pošto je $10 > 9$, veći je $\\frac{5}{6}$, a razlika je $\\frac{10}{12} - \\frac{9}{12} = \\frac{1}{12}$."
+    "prompt": "Uporedi razlomke $\\frac{3}{4}$ i $\\frac{5}{6}$ tako što ćeš ih proširiti na imenilac $12$. Koliki je tada brojilac većeg razlomka? Upiši ga.",
+    "answer": "10",
+    "check": "(max (* 3 3) (* 5 2))",
+    "explanation": "Proširi oba razlomka na imenilac $12$: $\\frac{3}{4} = \\frac{9}{12}$, a $\\frac{5}{6} = \\frac{10}{12}$. Pošto je $10 > 9$, veći je $\\frac{5}{6}$, pa je brojilac većeg razlomka $10$."
   },
   {
     "id": "mat-uporedjivanje-razlomaka-razliciti-imenioci-q2",
@@ -1703,10 +1703,10 @@
     "topic": "mat-razmera",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Podeli $28$ u razmeri $3 : 4$. Koliko iznosi veći deo?",
-    "answer": "16",
-    "check": "(* 4 (/ 28 (+ 3 4)))",
-    "explanation": "Razmera $3 : 4$ ima $3 + 4 = 7$ jednakih delova. Jedan deo iznosi $28 : 7 = 4$, a veći deo čine $4$ takva dela: $4 \\cdot 4 = 16$."
+    "prompt": "Ana i Luka imaju ukupno $35$ sličica i dele ih u razmeri $3 : 4$ (Ana dobija $3$ dela, a Luka $4$ takva dela). Koliko sličica ima u jednom delu? Upiši broj.",
+    "answer": "5",
+    "check": "(/ 35 (+ 3 4))",
+    "explanation": "Zajedno ima $3 + 4 = 7$ jednakih delova, pa jedan deo broji $35 : 7 = 5$ sličica."
   },
   {
     "id": "mat-razmera-q3",
@@ -2182,24 +2182,24 @@
     "topic": "mat-simetrala-duzi-i-simetrala-ugla",
     "level": "basic",
     "type": "choice",
-    "prompt": "Nacrtao si duž $AB$. Kako lenjirom i šestarom konstruišeš njenu simetralu?",
+    "prompt": "Nacrtao si duž $AB$ i treba ti njena simetrala. Šestarom si otvorio otvor veći od pola duži, stavio iglu u $A$ i opisao luk; istim otvorom si sa centrom u $B$ opisao drugi luk. Koji je sledeći korak?",
     "choices": [
       {
         "id": "a",
-        "text": "Šestarom opišem jednake lukove sa centrima u $A$ i u $B$, pa lenjirom spojim njihove presečne tačke."
+        "text": "Lenjirom spojim dve tačke u kojima se lukovi seku; ta prava je simetrala duži $AB$."
       },
       {
         "id": "b",
-        "text": "Lenjirom nađem sredinu duži i kroz nju povučem bilo koju pravu."
+        "text": "Lenjirom nađem sredinu duži $AB$ i kroz nju povučem bilo koju pravu."
       },
       {
         "id": "c",
-        "text": "Šestarom opišem krug sa centrom u $A$ i obeležim gde on seče duž $AB$."
+        "text": "Lenjirom spojim jednu tačku u kojoj se lukovi seku s temenom $A$; ta prava je simetrala duži $AB$."
       }
     ],
     "answer": "a",
-    "check": "Šestarom opišem jednake lukove sa centrima u $A$ i u $B$, pa lenjirom spojim njihove presečne tačke.",
-    "explanation": "Sa centrima u krajevima duži opišu se jednaki lukovi, širi od polovine duži. Lenjirom se spoje njihove dve presečne tačke i to je simetrala duži."
+    "check": "Lenjirom spojim dve tačke u kojima se lukovi seku; ta prava je simetrala duži $AB$.",
+    "explanation": "Lukovi sa centrima u $A$ i $B$, opisani istim otvorom, seku se u dve tačke. Svaka od njih jednako je udaljena od $A$ i od $B$, pa prava kroz obe tačke seče duž $AB$ u sredini i normalna je na nju: to je simetrala."
   },
   {
     "id": "mat-simetrala-duzi-i-simetrala-ugla-q3",

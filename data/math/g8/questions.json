@@ -447,19 +447,19 @@
     "topic": "mat-odnosi-tacke-prave-i-ravni",
     "level": "standard",
     "type": "choice",
-    "prompt": "Prave $a$ i $b$ seku se u tački $P$ i obe leže u ravni $\\alpha$. Prava $c$ ne leži u $\\alpha$ i prolazi kroz $P$. Ravan $\\beta$ sadrži prave $b$ i $c$. Šta je $\\alpha \\cap \\beta$?",
+    "prompt": "Prave $a$ i $b$ seku se u tački $P$ i obe leže u ravni $\\alpha$. Prava $c$ ne leži u $\\alpha$ i prolazi kroz $P$. Ravan $\\beta$ sadrži pravu $c$ i tačku $Q$ na pravoj $a$, različitu od $P$. Šta je $\\alpha \\cap \\beta$?",
     "choices": [
       {
         "id": "a",
-        "text": "$c$"
+        "text": "prava $c$"
       },
       {
         "id": "b",
-        "text": "$P$"
+        "text": "tačka $P$"
       },
       {
         "id": "c",
-        "text": "$b$"
+        "text": "prava $a$"
       },
       {
         "id": "d",
@@ -467,8 +467,8 @@
       }
     ],
     "answer": "c",
-    "check": "$b$",
-    "explanation": "Prava $b$ leži i u ravni $\\alpha$ i u ravni $\\beta$, pa svaka njena tačka pripada preseku. Ravan $\\beta$ sadrži i pravu $c$, koja nije u $\\alpha$, pa su $\\alpha$ i $\\beta$ različite ravni, a njihov presek je prava: $\\alpha \\cap \\beta = b$."
+    "check": "prava $a$",
+    "explanation": "Prava $a$ ima u ravni $\\beta$ dve tačke: $Q$ (datu) i $P$ (jer $P$ leži na pravoj $c$, a ta je u $\\beta$). Prava s dve tačke u ravni leži u njoj, pa prava $a$ leži i u $\\alpha$ i u $\\beta$. Kako $c$ leži u $\\beta$ a ne u $\\alpha$, ravni su različite, pa je presek prava: $\\alpha \\cap \\beta = a$."
   },
   {
     "id": "mat-ortogonalna-projekcija-q1",
@@ -523,7 +523,7 @@
     "topic": "mat-ortogonalna-projekcija",
     "level": "standard",
     "type": "choice",
-    "prompt": "Tačka $M$ ne leži u ravni $\\alpha$. Iz nje su povučene normala $MA$ i duž $MB$ koja nije normalna na tu ravan, pri čemu je $MA = 4$ cm i $MB = 5$ cm. Kolika je udaljenost tačke $M$ od ravni $\\alpha$?",
+    "prompt": "Tačka $B$ leži u ravni $\\alpha$, a tačka $M$ ne leži u njoj. Ortogonalna projekcija tačke $M$ na rvan $\\alpha$ je tačka $A$, pri čemu je $AB = 3\\text{ cm}$, a $MB = 5\\text{ cm}$. Kolika je udaljenost tačke $M$ od ravni $\\alpha$?",
     "choices": [
       {
         "id": "a",
@@ -535,16 +535,16 @@
       },
       {
         "id": "c",
-        "text": "$9$"
+        "text": "$8$"
       },
       {
         "id": "d",
-        "text": "$1$"
+        "text": "$2$"
       }
     ],
     "answer": "b",
-    "check": "4",
-    "explanation": "Udaljenost tačke od ravni jednaka je dužini normale iz te tačke na ravan. Svaka druga duž iz te tačke do ravni duža je od normale, pa duž $MB$ od $5$ cm nije udaljenost. Zato je udaljenost $4$ cm."
+    "check": "(sqrt (- (pow 5 2) (pow 3 2)))",
+    "explanation": "Tačka $A$ je podnožje normale iz $M$, pa je $MA$ normala na rvan $\\alpha$ i $MA \\perp AB$. Trougao $MAB$ je pravougli s hipotenuzom $MB$, pa je $MA = \\sqrt{5^2 - 3^2} = 4\\text{ cm}$. Udaljenost tačke od ravni jednaka je dužini normale, pa je ona $4\\text{ cm}$."
   },
   {
     "id": "mat-crtanje-odnosa-u-prostoru-q1",

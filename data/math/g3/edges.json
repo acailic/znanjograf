@@ -57,7 +57,7 @@
     "topic": "mat-najbliza-desetica-i-stotina",
     "requires": "mat-najbliza-desetica",
     "strength": "soft",
-    "reason": "Nalaženje najbliže desetice pomaže u oba zadatka jer se najbliža stotina traži istim postupkom na višem mestu i jer Ana broj $347$ zaokružuje na $350$, ali čitanje broja s tačke na brojevnoj pravi, kao u standardnom zadatku te teme, nije potrebno."
+    "reason": "Nalaženje najbliže desetice pomaže u oba zadatka jer učenik broj $347$ zaokružuje na $350$ po istom pravilu, a najbližu stotinu traži istim postupkom na višem mestu, ali oduzimanje u glavi pre zaokruživanja i zaokruživanje dva različita broja radi provere, koje traže standardni zadaci te teme, nisu potrebni."
   },
   {
     "topic": "mat-najbliza-desetica-i-stotina",
@@ -255,7 +255,7 @@
     "topic": "mat-povrsina-zadatom-merom",
     "requires": "mat-kvadratna-mreza",
     "strength": "soft",
-    "reason": "Standardni zadaci traže brojanje polja, a ne određivanje reda, kolone ni pomeranje."
+    "reason": "Rad u kvadratnoj mreži pomaže jer učenik mozaik i obojeni pravougaonik vidi kao polja poredana u redovima i kolonama pa ih lakše prebroji, ali pomeranje tačaka i crtica za zadati broj polja, koje traže standardni zadaci te teme, nije potrebno."
   },
   {
     "topic": "mat-konstrukcija-trougla",

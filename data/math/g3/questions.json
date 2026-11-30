@@ -452,10 +452,10 @@
     "topic": "mat-jednacine-do-1000",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Isti broj $x$ ispunjava obe jednačine: $x + 150 = 420$ i $x - 80 = 190$. Koliko iznosi $x$?",
-    "answer": "270",
-    "check": "(- 420 150)",
-    "explanation": "Iz prve jednačine: $420 - 150 = 270$. Provera u drugoj: $270 - 80 = 190$. Broj $270$ ispunjava obe jednačine."
+    "prompt": "Broj $x$ ispunjava jednačinu $x + 150 = 420$, a broj $y$ jednačinu $y - 45 = 155$. Koliko iznosi zbir $x + y$?",
+    "answer": "470",
+    "check": "(+ (- 420 150) (+ 155 45))",
+    "explanation": "Iz prve jednačine: $x = 420 - 150 = 270$. Iz druge: $y = 155 + 45 = 200$. Zbir je $270 + 200 = 470$."
   },
   {
     "id": "mat-nejednacine-sa-sabiranjem-i-oduzimanjem-q1",
@@ -492,24 +492,28 @@
     "topic": "mat-nejednacine-sa-sabiranjem-i-oduzimanjem",
     "level": "standard",
     "type": "choice",
-    "prompt": "Da li broj $28$ ispunjava nejednačinu $x + 35 < 60$?",
+    "prompt": "U tramvaju je bilo $x$ putnika. Na stanici je izašlo $15$ putnika, a ušlo $26$. Posle stanice su svi putnici sedeli, a neka mesta su ostala prazna, pa važi $x - 15 + 26 < 60$. Koliko je najviše putnika bilo u tramvaju na početku?",
     "choices": [
       {
         "id": "a",
-        "text": "Ne, jer je $28 + 35 = 63$, a $63$ je veće od $60$."
+        "text": "$33$"
       },
       {
         "id": "b",
-        "text": "Da, jer je $28 + 35 = 53$, a $53$ je manje od $60$."
+        "text": "$34$"
       },
       {
         "id": "c",
-        "text": "Da, jer je $28$ manje od $60$, pa zbir nije bitan."
+        "text": "$48$"
+      },
+      {
+        "id": "d",
+        "text": "$49$"
       }
     ],
-    "answer": "a",
-    "check": "Ne, jer je $28 + 35 = 63$, a $63$ je veće od $60$.",
-    "explanation": "Upiši $28$ umesto $x$: $28 + 35 = 63$. Kako je $63$ veće od $60$, broj $28$ ne ispunjava nejednačinu."
+    "answer": "c",
+    "check": "(- (- (+ 60 15) 26) 1)",
+    "explanation": "Posle stanice ima najviše $59$ putnika. Pre ulaska ih je bilo najviše $59 - 26 = 33$, a pre izlaska najviše $33 + 15 = 48$. Provera: $48 - 15 + 26 = 59$, a $59 < 60$; sa $49$ bi bilo $60$, a to nije manje od $60$."
   },
   {
     "id": "mat-zadaci-sa-izrazom-ili-jednacinom-q1",

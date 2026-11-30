@@ -1878,11 +1878,11 @@
       },
       {
         "id": "c",
-        "text": "visina"
+        "text": "tetiva"
       },
       {
         "id": "d",
-        "text": "simetrala"
+        "text": "visina"
       }
     ],
     "answer": "b",
@@ -2002,20 +2002,24 @@
     "choices": [
       {
         "id": "a",
-        "text": "Četvorougao koji nema nijedan par paralelnih stranica."
+        "text": "Četvorougao koji ima samo jedan par paralelnih stranica."
       },
       {
         "id": "b",
-        "text": "Četvorougao koji ima samo jedan par paralelnih stranica."
+        "text": "Četvorougao čije su sve stranice jednake."
       },
       {
         "id": "c",
         "text": "Četvorougao koji ima dva para paralelnih stranica."
+      },
+      {
+        "id": "d",
+        "text": "Četvorougao čiji su svi uglovi pravi."
       }
     ],
     "answer": "c",
     "check": "Četvorougao koji ima dva para paralelnih stranica.",
-    "explanation": "Četvorougao kome se dijagonale međusobno polove ima dva para paralelnih stranica, pa je paralelogram. Četvorougao bez paralelnih stranica i onaj s jednim parom (trapez) nemaju tu osobinu dijagonala."
+    "explanation": "Četvorougao kome se dijagonale međusobno polove ima dva para paralelnih stranica, pa je paralelogram. Trapez s jednim parom paralelnih stranica tu osobinu nema. Iz toga što se dijagonale polove ne sledi da su sve stranice jednake niti da su svi uglovi pravi: to su osobine romba i pravougaonika."
   },
   {
     "id": "mat-paralelogram-osobine-i-uslovi-q3",

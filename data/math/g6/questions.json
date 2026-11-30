@@ -9,14 +9,16 @@
       "kind": "numberline",
       "min": -6,
       "max": 6,
+      "step": 6,
+      "subticks": 6,
       "marks": [
         -4
       ],
-      "alt": "Brojevna prava od -6 do 6 na kojoj su upisani brojevi -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5 i 6. Tačka stoji iznad broja -4."
+      "alt": "Brojevna prava sa natpisima uz brojeve -6, 0 i 6. Između natpisa su kratki zabeli bez brojeva, po jedan na svakom koraku. Tačka stoji iznad četvrtog zabela levo od nule."
     },
     "answer": "-4",
     "check": "(- 4)",
-    "explanation": "Levo od nule su negativni brojevi. Tačka je četiri mesta levo od nule, pa je označen broj $-4$."
+    "explanation": "Levo od nule su negativni brojevi. Tačka stoji iznad četvrtog zabela levo od nule, pa je označen broj $-4$."
   },
   {
     "id": "mat-celi-brojevi-q2",
@@ -47,43 +49,20 @@
     "topic": "mat-celi-brojevi",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Na igralištu je nacrtana brojevna prava i nula je start. U igri pobeđuje igrač koji stoji na najvećem broju. Tri igrača stoje na označenim tačkama. Na kom broju stoji pobednik? Upiši taj broj.",
-    "figure": {
-      "kind": "numberline",
-      "min": -8,
-      "max": 8,
-      "marks": [
-        -5,
-        -1,
-        3
-      ],
-      "alt": "Brojevna prava od -8 do 8 na kojoj su upisani brojevi -8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7 i 8. Tri tačke stoje iznad brojeva -5, -1 i 3."
-    },
+    "prompt": "Na igralištu je nacrtana brojevna prava i nula je start. U igri pobeđuje igrač koji stoji na najvećem broju. Tri igrača stoje na brojevima $-10$, $-7$ i $-3$. Koliko polja levo od nule stoji pobednik? Upiši broj.",
     "answer": "3",
-    "check": "(max -5 -1 3)",
-    "explanation": "Označene tačke stoje na brojevima $-5$, $-1$ i $3$. Najveći je $3$, jer stoji najdalje desno na brojevnoj pravoj. Pobednik stoji na broju $3$."
+    "check": "(abs (max -10 -7 -3))",
+    "explanation": "Od negativnih brojeva najveći je onaj najbliži nuli, pa je od $-10$, $-7$ i $-3$ pobednik igrač na broju $-3$. On stoji $3$ polja levo od nule."
   },
   {
     "id": "mat-celi-brojevi-q4",
     "topic": "mat-celi-brojevi",
     "level": "standard",
     "type": "numeric",
-    "prompt": "U kvizu timovi mogu imati i negativne poene. Na brojevnoj pravoj su tačkama označeni poeni četiri tima. Tim s najviše poena je prvi. Koliko poena ima treći tim? Upiši taj broj.",
-    "figure": {
-      "kind": "numberline",
-      "min": -10,
-      "max": 10,
-      "marks": [
-        -7,
-        -2,
-        4,
-        9
-      ],
-      "alt": "Brojevna prava od -10 do 10 na kojoj su upisani brojevi -10, -9, -8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 i 10. Četiri tačke stoje iznad brojeva -7, -2, 4 i 9."
-    },
-    "answer": "-2",
-    "check": "(- 2)",
-    "explanation": "Poredaj poene od najvećeg: $9$, $4$, $-2$, $-7$. Treći tim ima $-2$ poena."
+    "prompt": "Podmornica meri svoj položaj u odnosu na nivo mora: ispod nivoa su negativne dubine, nivo mora je $0$, a iznad njega pozitivne visine. Podmornica kreće sa dubine $-5$ metara i diže se do visine $6$ metara, a zaustavlja se na svakom celom broju metara između polaznog i krajnjeg položaja. Na koliko položaja se zaustavila? Upiši broj.",
+    "answer": "10",
+    "check": "(- (- 6 -5) 1)",
+    "explanation": "Između dubine $-5$ i visine $6$ leže celi brojevi $-4$, $-3$, $-2$, $-1$, $0$, $1$, $2$, $3$, $4$ i $5$: na njima se podmornica zaustavila, to jest na $10$ položaja. Razmak od $-5$ do $6$ je $11$ metara, pa između njih leži $10$ celih brojeva."
   },
   {
     "id": "mat-apsolutna-vrednost-q1",

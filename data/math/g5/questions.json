@@ -420,10 +420,10 @@
     "topic": "mat-linearna-jednacina-i-nejednacina",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Nađi najveći prirodan broj koji ispunjava nejednačinu $5 \\cdot x + 3 \\le 48$. Upiši taj broj.",
+    "prompt": "Nađi najveći prirodan broj koji ispunjava nejednačinu $6 \\cdot x \\le 54$. Upiši taj broj.",
     "answer": "9",
-    "check": "(/ (- 48 3) 5)",
-    "explanation": "$5 \\cdot x$ je nepoznati sabirak: $5 \\cdot x \\le 48 - 3 = 45$. Nepoznati činilac: $x \\le 45 : 5 = 9$. Najveći prirodan broj koji to ispunjava je $9$."
+    "check": "(/ 54 6)",
+    "explanation": "$6 \\cdot x$ je nepoznati činilac: $6 \\cdot x \\le 54$, pa je $x \\le 54 : 6 = 9$. Najveći prirodan broj koji ispunjava nejednačinu je $9$."
   },
   {
     "id": "mat-linearna-jednacina-i-nejednacina-q3",
@@ -912,7 +912,7 @@
     "topic": "mat-centralna-simetrija-i-translacija",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Duž $AB$ duga je $4\\text{ cm}$. Translacijom se ona pomera za $6\\text{ cm}$ udesno i dobija se duž $CD$. Koliko su zajedno dugačke duži $AB$ i $CD$? Upiši broj u centimetrima.",
+    "prompt": "Duž $AB$ duga je $4\\text{ cm}$. Translacijom se ona pomera na drugo mesto, pa se dobija duž $CD$. Koliko su zajedno dugačke duži $AB$ i $CD$? Upiši broj u centimetrima.",
     "answer": "8",
     "check": "(+ 4 4)",
     "explanation": "Translacijom svaka tačka prelazi isti put u istom smeru, pa duž menja mesto, ali ne i dužinu. Duž $CD$ je duga $4\\text{ cm}$ kao i duž $AB$, pa su zajedno dugačke $4 + 4 = 8\\text{ cm}$."
@@ -1364,10 +1364,10 @@
     "topic": "mat-uporedjivanje-razlomaka-razliciti-imenioci",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Uporedi razlomke $\\frac{3}{4}$ i $\\frac{5}{6}$. Koliko iznosi razlika između većeg i manjeg od ta dva razlomka? Odgovor upiši kao razlomak čiji je imenilac $12$.",
-    "answer": "1/12",
-    "check": "(- (/ 5 6) (/ 3 4))",
-    "explanation": "Proširi oba razlomka na imenilac $12$: $\\frac{3}{4} = \\frac{9}{12}$ i $\\frac{5}{6} = \\frac{10}{12}$. Pošto je $10 > 9$, veći je $\\frac{5}{6}$, a razlika je $\\frac{10}{12} - \\frac{9}{12} = \\frac{1}{12}$."
+    "prompt": "Uporedi razlomke $\\frac{3}{4}$ i $\\frac{5}{6}$ tako što ćeš ih proširiti na imenilac $12$. Koliki je tada brojilac većeg razlomka? Upiši ga.",
+    "answer": "10",
+    "check": "(max (* 3 3) (* 5 2))",
+    "explanation": "Proširi oba razlomka na imenilac $12$: $\\frac{3}{4} = \\frac{9}{12}$, a $\\frac{5}{6} = \\frac{10}{12}$. Pošto je $10 > 9$, veći je $\\frac{5}{6}$, pa je brojilac većeg razlomka $10$."
   },
   {
     "id": "mat-uporedjivanje-razlomaka-razliciti-imenioci-q2",
@@ -1703,10 +1703,10 @@
     "topic": "mat-razmera",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Podeli $28$ u razmeri $3 : 4$. Koliko iznosi veći deo?",
-    "answer": "16",
-    "check": "(* 4 (/ 28 (+ 3 4)))",
-    "explanation": "Razmera $3 : 4$ ima $3 + 4 = 7$ jednakih delova. Jedan deo iznosi $28 : 7 = 4$, a veći deo čine $4$ takva dela: $4 \\cdot 4 = 16$."
+    "prompt": "Ana i Luka imaju ukupno $35$ sličica i dele ih u razmeri $3 : 4$ (Ana dobija $3$ dela, a Luka $4$ takva dela). Koliko sličica ima u jednom delu? Upiši broj.",
+    "answer": "5",
+    "check": "(/ 35 (+ 3 4))",
+    "explanation": "Zajedno ima $3 + 4 = 7$ jednakih delova, pa jedan deo broji $35 : 7 = 5$ sličica."
   },
   {
     "id": "mat-razmera-q3",

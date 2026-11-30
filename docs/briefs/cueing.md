@@ -37,7 +37,7 @@ Na primer:
 {"q001": {"pick": "a", "pattern": "račun", "why": "Dve pogrešne ponude daju isti zbir pa otpadaju."}}
 ```
 
-Izbor bez obrasca računa se kao `novčić`, pa uz svaki izbor upiši obrazac ili `novčić`. Stari format (samo slovo ponude, `"a"`) i dalje se čita i računa kao ranije: takav pogodak se broji, a obrazac se ne zna.
+Uz svaki izbor upiši obrazac ili `novčić`: objekat bez polja `pattern` alat odbija kao grešku formata i ništa ne računa. Stari format (samo slovo ponude, `"a"`) i dalje se čita i računa kao ranije: takav pogodak se broji, a obrazac se ne zna.
 
 ### Zatvoreni spisak obrazaca
 
@@ -62,12 +62,12 @@ Zatim pokreni, iz korena repozitorijuma:
 python3 -m zg cueing diff --grade <R> --key _work/blind/g<R>-cueing.key.json --answers _work/blind/g<R>-cueing-answers.json
 ```
 
-Alat ispisuje koliko je zadataka bilo (`n`), koliko si pogodio (`pogodaka`) i kolika je tačna verovatnoća da si toliko pogodio slučajno (`p`), uz napomenu `nema pogodaka s obrascem` kad nijedan pogodak ne nosi obrazac. Verovatnoća `p` računa se **samo na pogođke s obrascem** (bez `novčić`): sreća čitaoca se ne nagrađuje ni ne kažnjava, pa ni puk pogodak ne diže ni ne spušta meru.
+Alat ispisuje koliko je zadataka bilo (`n`), koliko si pogodio (`pogodaka`), koliko je izbora ušlo u test i koliko je od njih pogođeno (`u testu: k od m`) i kolika je tačna verovatnoća da si toliko pogodio slučajno (`p`), uz napomenu `nema pogodaka s obrascem` kad nijedan pogodak ne nosi obrazac. U test ulaze **samo izbori s obrascem** (bez `novčić`), pa se `p` računa na njima: sreća čitaoca se ne nagrađuje ni ne kažnjava, pa ni puk pogodak ne diže ni ne spušta meru.
 
-Red `nalazi (obrazac): …` je spisak pogođenih zadataka sa strukturnim obrascem (`račun`, `formula`, `tvrdnja`, `nalepnica`) — to su nalazi o samim zadacima: njihove ponude odaju odgovor i idu na prepravku **bez obzira na `p`**. Pogodak s obrascem `oblik` broji se u `p`, a njegove ponude se prepisuju samo ako razred pada. Ako je `p` ispod $1/20$ ($0{,}0500$), alat ispisuje `p < 1/20: ponude odaju odgovor` i spisak zadataka koje si pogodio, kao kandidate za prepravku. Nema presude: svaki ispisani nalaz i kandidat se prepravlja, dok alat ne izbaci `OK`.
+Red `nalazi (obrazac): …` je spisak pogođenih zadataka sa strukturnim obrascem (`račun`, `formula`, `tvrdnja`, `nalepnica`) — to su nalazi o samim zadacima: njihove ponude odaju odgovor i idu na prepravku **bez obzira na `p`**. Pogodak s obrascem `oblik` broji se u `p`, a njegove ponude se prepisuju samo ako razred pada. Ako je `p` ispod $1/20$ ($0{,}0500$), alat ispisuje `p < 1/20: ponude odaju odgovor` i spisak zadataka koje si pogodio s obrascem, kao kandidate za prepravku; pogodak označen kao `novčić` nije kandidat. Nema presude: svaki ispisani nalaz i kandidat se prepravlja, dok alat ne izbaci `OK`.
 
-Zadatak koji nije odgovoren računa se kao promašaj, pa ne koristi ništa da preskočiš one koje ne umeš da pogodiš.
+Zadatak koji nije odgovoren ne ulazi u test, kao ni izbor označen kao `novčić`. Ipak odgovori na svaki zadatak: bez odgovora se ne vidi da si ga pročitao.
 
 ## Završni izveštaj (kratko)
 
-Broj zadataka, broj pogodaka i `p`; koliko pogodaka nosi koji obrazac. Rečenica `why` za svaki pogođeni zadatak već stoji u fajlu s odgovorima, pa je izveštaj samo zbirno.
+Broj zadataka, broj pogodaka, red `u testu: k od m` i `p`; koliko pogodaka nosi koji obrazac. Rečenica `why` za svaki pogođeni zadatak već stoji u fajlu s odgovorima, pa je izveštaj samo zbirno.

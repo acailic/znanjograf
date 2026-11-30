@@ -166,11 +166,14 @@ class JudgeTest(unittest.TestCase):
         from zg.corpus import Corpus
         corpus = Corpus.from_raw("math", raw)
         result = cueing.judge(corpus, 1, {})
-        self.assertEqual(result, {"n": 0, "hits": 0, "p": Fraction(1), "passed": True, "guessed": [], "findings": []})
+        self.assertEqual(
+            result,
+            {"n": 0, "hits": 0, "trials": 0, "p": Fraction(1), "passed": True, "guessed": [], "cued": [], "findings": []},
+        )
 
     def test_result_is_json(self):
         result = cueing.judge(self.corpus, 1, right_answers(self.corpus, 1))
-        self.assertEqual(set(result), {"n", "hits", "p", "passed", "guessed", "findings"})
+        self.assertEqual(set(result), {"n", "hits", "trials", "p", "passed", "guessed", "cued", "findings"})
 
 
 class PatternJudgeTest(unittest.TestCase):
@@ -191,6 +194,7 @@ class PatternJudgeTest(unittest.TestCase):
         result = cueing.judge(self.corpus, 1, answers)
         self.assertEqual((result["n"], result["hits"]), (5, 2))
         self.assertEqual(result["guessed"], [self.ids[0], self.ids[1]])
+        self.assertEqual((result["trials"], result["cued"]), (3, [self.ids[0]]))  # the coin hit is no cue
         # the chance test bites on three picks — the račun hit, the oblik miss and the old-format
         # miss — and one hit of three is chance 1 − (3/4)³; the novčić hit counts, but not in p
         self.assertEqual(result["p"], 1 - Fraction(3, 4) ** 3)
@@ -217,13 +221,16 @@ class PatternJudgeTest(unittest.TestCase):
         self.assertEqual(result["p"], 1 - Fraction(3, 4) ** 5)  # five trials, one hit
         self.assertEqual(result["findings"], [])
 
-    def test_a_patternless_object_counts_as_a_novcic(self):
-        answers = {qid: {"pick": answer} for qid, answer in right_answers(self.corpus, 1).items()}
-        result = cueing.judge(self.corpus, 1, answers)
-        self.assertEqual((result["n"], result["hits"]), (5, 5))
-        self.assertEqual(result["p"], 1)  # no pick names a pattern: the chance test has nothing to bite on
-        self.assertTrue(result["passed"])
-        self.assertEqual(result["findings"], [])
+    def test_a_patternless_object_is_an_error_not_a_coin(self):
+        # Read as a coin, a file without patterns (a reader who wrote "obrazac", say) would give p = 1
+        # and pass the grade unread; it must be refused instead.
+        answers = {qid: {"pick": answer, "obrazac": "račun"} for qid, answer in right_answers(self.corpus, 1).items()}
+        with self.assertRaises(ValueError) as raised:
+            cueing.judge(self.corpus, 1, answers)
+        self.assertEqual(
+            str(raised.exception),
+            "\n".join(f"{qid}: nedostaje obrazac; upiši jedan sa spiska ili „novčić“" for qid in answers),
+        )
 
     def test_a_pattern_outside_the_list_is_an_error(self):
         answers = {self.ids[0]: {"pick": "a", "pattern": "magija", "why": "nije na spisku."}}
@@ -323,7 +330,7 @@ class CliTest(unittest.TestCase):
         path.write_text(json.dumps(answers, ensure_ascii=False), encoding="utf-8")
         code, out = self.run_cli("--root", str(self.root), "cueing", "diff", "--grade", "1", "--answers", str(path))
         self.assertEqual(code, 1)  # the nalaz sends the question to the rework list although p passes
-        self.assertIn("n = 5, pogodaka = 2, p = 0.6836", out)
+        self.assertIn("n = 5, pogodaka = 2, u testu: 1 od 4, p = 0.6836", out)
         self.assertIn(f"nalazi (obrazac): {ids[0]} — račun — zbir se može proveriti među ponudama.", out)
         self.assertNotIn("p < 1/20", out)
         self.assertNotIn("OK", out)
@@ -336,7 +343,7 @@ class CliTest(unittest.TestCase):
         path.write_text(json.dumps(answers, ensure_ascii=False), encoding="utf-8")
         code, out = self.run_cli("--root", str(self.root), "cueing", "diff", "--grade", "1", "--answers", str(path))
         self.assertEqual(code, 0)
-        self.assertIn("n = 5, pogodaka = 2, p = 1.0000", out)  # two lucky hits, both declared coins
+        self.assertIn("n = 5, pogodaka = 2, u testu: 0 od 0, p = 1.0000", out)  # two lucky hits, both declared coins
         self.assertIn("nema pogodaka s obrascem", out)
         self.assertIn("OK", out)
 
@@ -376,8 +383,29 @@ class CliTest(unittest.TestCase):
         path.write_text(json.dumps(answers, ensure_ascii=False), encoding="utf-8")
         code, out = self.run_cli("--root", str(self.root), "cueing", "diff", "--grade", "1", "--answers", str(path), "--key", str(key_file))
         self.assertEqual(code, 1)
-        self.assertIn("n = 5, pogodaka = 2, p = 0.6836", out)
+        self.assertIn("n = 5, pogodaka = 2, u testu: 1 od 4, p = 0.6836", out)
         self.assertIn(f"nalazi (obrazac): {ids[0]} — račun — zbir se može proveriti među ponudama.", out)
+
+    def test_diff_names_only_the_cued_hits_as_candidates(self):
+        # Four račun hits fail the grade; the fifth hit was a declared coin and is no candidate.
+        ids = [q["id"] for q in choice_questions(self.corpus, 1)]
+        right = right_answers(self.corpus, 1)
+        answers = {qid: {"pick": right[qid], "pattern": "račun", "why": "zbir se proverava."} for qid in ids[:4]}
+        answers[ids[4]] = {"pick": right[ids[4]], "pattern": "novčić", "why": "puk pogodak."}
+        path = self.root / "answers.json"
+        path.write_text(json.dumps(answers, ensure_ascii=False), encoding="utf-8")
+        code, out = self.run_cli("--root", str(self.root), "cueing", "diff", "--grade", "1", "--answers", str(path))
+        self.assertEqual(code, 1)
+        self.assertIn("n = 5, pogodaka = 5, u testu: 4 od 4, p = 0.0039", out)
+        self.assertIn(f"kandidati za prepravku: {', '.join(ids[:4])}\n", out)  # the line ends before the coin
+
+    def test_diff_rejects_an_object_without_a_pattern(self):
+        path = self.root / "answers.json"
+        path.write_text(json.dumps({"mat-brojevi-do-10-q3": {"pick": "a", "why": "bez obrasca."}}), encoding="utf-8")
+        code, out = self.run_cli("--root", str(self.root), "cueing", "diff", "--grade", "1", "--answers", str(path))
+        self.assertEqual(code, 1)
+        self.assertIn("mat-brojevi-do-10-q3: nedostaje obrazac", out)
+        self.assertNotIn("n = ", out)  # nothing else is computed
 
 
 if __name__ == "__main__":

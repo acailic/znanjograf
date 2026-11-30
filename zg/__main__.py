@@ -383,16 +383,22 @@ def run_cueing(args: argparse.Namespace) -> int:
     except ValueError as exc:
         print(exc)
         return 1
-    print(f"n = {result['n']}, pogodaka = {result['hits']}, p = {_decimal(result['p'])}")
+    # p is computed on the trials only (picks that are not „novčić“), so the line says how many there
+    # were and how many of them hit: from it alone the number can be recomputed.
+    print(
+        f"n = {result['n']}, pogodaka = {result['hits']}, "
+        f"u testu: {len(result['cued'])} od {result['trials']}, p = {_decimal(result['p'])}"
+    )
     if result["n"] == 0:
         print("nema zadataka s ponudama u ovom razredu; nema šta da se testira")
         return 0
-    if result["p"] == Fraction(1):
+    if not result["cued"]:
         print("nema pogodaka s obrascem")
     for finding in result["findings"]:
         print(f"nalazi (obrazac): {finding['id']} — {finding['pattern']} — {finding['why']}")
     if not result["passed"]:
-        print(f"p < 1/20: ponude odaju odgovor; kandidati za prepravku: {', '.join(result['guessed'])}")
+        # a declared coin is no cue: only the hits that fed the test go on the rework list
+        print(f"p < 1/20: ponude odaju odgovor; kandidati za prepravku: {', '.join(result['cued'])}")
         return 1
     if result["findings"]:
         return 1  # a structural nalaz sends its question to the rework list even when p passes

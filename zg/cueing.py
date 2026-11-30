@@ -4,9 +4,10 @@ A question with options is answered by copying when the right option stands out:
 the only one with a unit, the only one that is a round number. The sheet shows an independent reader
 nothing but the options of every choice question of one grade, in a shuffled order. The reader guesses
 and names, for every pick, the pattern they used from a closed list — or ``novčić``, a pure coin flip —
-with one sentence why. ``judge`` counts the hits, computes the exact probability of that many hits or
-more by chance over the picks that carry a real pattern, and turns the hits with one of the four
-structural patterns into findings about the question; below ``ALPHA`` the options give the answer away.
+with one sentence why; a pick without a pattern is a format error, never a silent coin. ``judge``
+counts the hits, computes the exact probability of that many hits or more by chance over the picks that
+carry a real pattern, and turns the hits with one of the four structural patterns into findings about
+the question; below ``ALPHA`` the options give the answer away.
 """
 
 from __future__ import annotations
@@ -87,15 +88,17 @@ def judge(corpus: Corpus, grade: int, answers: dict, key: dict | None = None) ->
     ``answers`` maps question id to an option id (the old format, a bare string) or to
     ``{"pick", "pattern", "why"}`` with ``pattern`` from ``PATTERNS``; with ``key`` (from
     ``make_sheet_and_key``) the ids are the sheet's opaque ones and are translated first. An entry
-    that names a pattern outside the list, or that is neither a string nor an object with ``pick``,
-    raises ``ValueError`` before anything is computed, naming the id as written. A question without
-    an answer, or with an option id that is not one of its options, is a miss.
+    that names no pattern or one outside the list, or that is neither a string nor an object with
+    ``pick``, raises ``ValueError`` before anything is computed, naming the id as written: a missing
+    pattern must not pass as a coin, or a file without patterns would pass the test unread. A
+    pick with an option id that is not one of its options is a miss.
 
-    ``p`` is the exact probability of ``hits`` or more by chance over the picks that carry a pattern
-    other than ``novčić``: a bare string feeds the test without naming a pattern, an object without
-    one counts as ``novčić``, and an unanswered question is not part of the test. ``passed`` is
-    ``p >= ALPHA``; ``guessed`` lists every hit, real ids, in file order; ``findings`` holds the hits
-    with one of the four structural patterns, whatever ``p``, with the reader's ``why``.
+    The chance test runs on the picks that carry a pattern other than ``novčić`` (``trials`` of
+    them); a bare string feeds it without naming a pattern, and an unanswered question is not part
+    of it. ``p`` is the exact probability of that many hits among the trials (``cued``, real ids in
+    file order) or more by chance; ``passed`` is ``p >= ALPHA``. ``guessed`` lists every hit, coins
+    too; ``findings`` holds the hits with one of the four structural patterns, whatever ``p``, with
+    the reader's ``why``.
     """
     errors = _format_errors(answers)
     if errors:
@@ -104,9 +107,9 @@ def judge(corpus: Corpus, grade: int, answers: dict, key: dict | None = None) ->
         answers = {key.get(question_id, question_id): entry for question_id, entry in answers.items()}
     questions = [question for question in questions_of_grade(corpus, grade) if question.get("type") == "choice"]
     guessed = []
+    cued = []
     findings = []
     counts = []
-    pattern_hits = 0
     for question in questions:
         entry = answers.get(question.get("id"))
         if entry is None:
@@ -116,34 +119,44 @@ def judge(corpus: Corpus, grade: int, answers: dict, key: dict | None = None) ->
         if feeds_p:
             counts.append(len(question.get("choices") or []))
             if hit:
-                pattern_hits += 1
+                cued.append(question.get("id"))
         if hit:
             guessed.append(question.get("id"))
             if pattern in STRUCTURAL_PATTERNS:
                 findings.append({"id": question.get("id"), "pattern": pattern, "why": why})
-    p = p_value(counts, pattern_hits) if counts else Fraction(1)
-    return {"n": len(questions), "hits": len(guessed), "p": p, "passed": p >= ALPHA, "guessed": guessed, "findings": findings}
+    p = p_value(counts, len(cued)) if counts else Fraction(1)
+    return {
+        "n": len(questions),
+        "hits": len(guessed),
+        "trials": len(counts),
+        "p": p,
+        "passed": p >= ALPHA,
+        "guessed": guessed,
+        "cued": cued,
+        "findings": findings,
+    }
 
 
 def _parts(entry) -> tuple[object, str | None, str, bool]:
     """The pick, the pattern, the why, and whether the pick feeds the chance test.
 
     A bare string is the old format: it feeds the test without naming a pattern. An object feeds the
-    test only when it names a pattern other than ``novčić``; one without a pattern counts as
-    ``novčić``, as the brief tells the reader.
+    test when its pattern is not ``novčić``; ``_format_errors`` has already refused one without a
+    pattern.
     """
     if isinstance(entry, str):
         return entry, None, "", True
     pattern = entry.get("pattern")
     why = entry.get("why")
-    return entry.get("pick"), pattern, why if isinstance(why, str) else "", pattern is not None and pattern != "novčić"
+    return entry.get("pick"), pattern, why if isinstance(why, str) else "", pattern != "novčić"
 
 
 def _format_errors(answers: dict) -> list[str]:
     """One line per unusable entry, in the file's order, before anything is computed.
 
-    A pattern outside the closed list is unusable, and so is an entry that is neither an option id
-    nor an object with ``pick``; both are named with the id the reader wrote, opaque or real.
+    An object without a pattern is unusable, and so are a pattern outside the closed list and an
+    entry that is neither an option id nor an object with ``pick``; each is named with the id the
+    reader wrote, opaque or real.
     """
     lines = []
     for question_id, entry in answers.items():
@@ -151,7 +164,9 @@ def _format_errors(answers: dict) -> list[str]:
             continue
         if isinstance(entry, dict) and "pick" in entry:
             pattern = entry.get("pattern")
-            if pattern is not None and pattern not in PATTERNS:
+            if pattern is None:
+                lines.append(f"{question_id}: nedostaje obrazac; upiši jedan sa spiska ili „novčić“")
+            elif pattern not in PATTERNS:
                 lines.append(f"{question_id}: nepoznat obrazac „{pattern}“")
             continue
         lines.append(f"{question_id}: odgovor mora biti slovo ponude ili objekat {{pick, pattern, why}}")

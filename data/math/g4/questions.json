@@ -4,10 +4,10 @@
     "topic": "mat-prirodni-brojevi-do-milion",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Koji broj ima $4$ stotine hiljada, $6$ desetica hiljada, $0$ hiljada, $2$ stotine, $5$ desetica i $8$ jedinica? Upiši ga ciframa.",
+    "prompt": "Upiši ciframa broj četiristo šezdeset hiljada dvesta pedeset osam.",
     "answer": "460258",
     "check": "(+ (* 4 100000) (* 6 10000) (* 2 100) (* 5 10) 8)",
-    "explanation": "$4$ stotine hiljada i $6$ desetica hiljada daju $460000$. Na to dodaj $2$ stotine, $5$ desetica i $8$ jedinica: $460000 + 200 + 50 + 8 = 460258$."
+    "explanation": "Četiristo šezdeset hiljada su $460000$, a dvesta pedeset osam je $258$. Zato je broj $460000 + 258 = 460258$."
   },
   {
     "id": "mat-prirodni-brojevi-do-milion-q2",
@@ -313,10 +313,10 @@
     "topic": "mat-izrazi-sa-promenljivom",
     "level": "standard",
     "type": "numeric",
-    "prompt": "U prodavnici je $a$ kutija sličica. U svakoj kutiji je $25$ paketa, a u svakom paketu $4$ sličice. Prodato je $45$ sličica. Koliko sličica je ostalo? Zapiši izraz i izračunaj njegovu vrednost za $a = 8$. Upiši broj sličica.",
+    "prompt": "U prodavnici je $a$ kutija sličica, u svakoj kutiji $25$ paketa, a u svakom paketu $4$ sličice. Prodato je $45$ sličica, pa je broj preostalih sličica $a \\cdot 25 \\cdot 4 - 45$. Koliko sličica je ostalo kad je $a = 8$? Upiši broj sličica.",
     "answer": "755",
     "check": "(- (* 8 25 4) 45)",
-    "explanation": "Izraz je $a \\cdot 25 \\cdot 4 - 45$. Združi $25 \\cdot 4 = 100$, pa za $a = 8$ dobija se $8 \\cdot 100 - 45 = 800 - 45 = 755$. Ostalo je $755$ sličica."
+    "explanation": "Združi $25 \\cdot 4 = 100$, pa za $a = 8$ dobija se $8 \\cdot 100 - 45 = 800 - 45 = 755$. Ostalo je $755$ sličica."
   },
   {
     "id": "mat-izrazi-sa-promenljivom-q4",
@@ -589,28 +589,28 @@
     "topic": "mat-uporedjivanje-razlomaka-po-brojiocu",
     "level": "standard",
     "type": "choice",
-    "prompt": "Poredaj od najmanjeg do najvećeg razlomke $\\frac{1}{6}$, $\\frac{3}{6}$ i $\\frac{3}{4}$. Koji je tačan redosled?",
+    "prompt": "Poredaj od najmanjeg do najvećeg razlomke $\\frac{3}{8}$, $\\frac{3}{4}$ i $\\frac{3}{10}$. Koji je tačan redosled?",
     "choices": [
       {
         "id": "a",
-        "text": "$\\frac{1}{6}$, $\\frac{3}{4}$, $\\frac{3}{6}$"
+        "text": "$\\frac{3}{4}$, $\\frac{3}{8}$, $\\frac{3}{10}$"
       },
       {
         "id": "b",
-        "text": "$\\frac{3}{6}$, $\\frac{1}{6}$, $\\frac{3}{4}$"
+        "text": "$\\frac{3}{8}$, $\\frac{3}{10}$, $\\frac{3}{4}$"
       },
       {
         "id": "c",
-        "text": "$\\frac{1}{6}$, $\\frac{3}{6}$, $\\frac{3}{4}$"
+        "text": "$\\frac{3}{10}$, $\\frac{3}{4}$, $\\frac{3}{8}$"
       },
       {
         "id": "d",
-        "text": "$\\frac{3}{4}$, $\\frac{3}{6}$, $\\frac{1}{6}$"
+        "text": "$\\frac{3}{10}$, $\\frac{3}{8}$, $\\frac{3}{4}$"
       }
     ],
-    "answer": "c",
-    "check": "$\\frac{1}{6}$, $\\frac{3}{6}$, $\\frac{3}{4}$",
-    "explanation": "Od $\\frac{1}{6}$ i $\\frac{3}{6}$ veći je $\\frac{3}{6}$, jer su im imenioci jednaki. Od $\\frac{3}{6}$ i $\\frac{3}{4}$ veći je $\\frac{3}{4}$, jer su im brojioci jednaki. Redosled je $\\frac{1}{6}$, $\\frac{3}{6}$, $\\frac{3}{4}$."
+    "answer": "d",
+    "check": "$\\frac{3}{10}$, $\\frac{3}{8}$, $\\frac{3}{4}$",
+    "explanation": "Sva tri razlomka imaju brojilac $3$. Kad se celina podeli na više delova, svaki deo je manji, pa je razlomak s većim imeniocem manji: $\\frac{3}{10} < \\frac{3}{8} < \\frac{3}{4}$, jer je $10 > 8 > 4$."
   },
   {
     "id": "mat-jednakost-razlomaka-q1",
@@ -758,10 +758,10 @@
     "topic": "mat-decimalni-zapis-dve-decimale",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Mila je nacrtala duž od $2{,}75\\text{ cm}$, a Luka duž od $3\\text{ cm}$, $7\\text{ mm}$ i pol milimetra. Koliko milimetara je Lukina duž duža od Miline?",
-    "answer": "10",
-    "check": "(- (+ 30 7 0.5) (* 2.75 10))",
-    "explanation": "Duž od $2{,}75\\text{ cm}$ ima $27\\text{ mm}$ i pol, to jest $27{,}5\\text{ mm}$. Lukina duž ima $37{,}5\\text{ mm}$. Lukina je duža za $37{,}5 - 27{,}5 = 10\\text{ mm}$."
+    "prompt": "Mila je izmerila klupu u učionici: dugačka je $10\\text{ dm}$ i $5\\text{ cm}$. Koliko metara je klupa dugačka? Odgovori decimalnim brojem s dve decimale.",
+    "answer": "1.05",
+    "check": "(/ (+ (* 10 10) 5) 100)",
+    "explanation": "$10\\text{ dm}$ je ceo metar, jer je $1\\text{ m} = 10\\text{ dm}$, a $5\\text{ cm}$ je pet stotina metra, jer je $1\\text{ m} = 100\\text{ cm}$. Zato je klupa dugačka $1 + 0{,}05 = 1{,}05\\text{ m}$."
   },
   {
     "id": "mat-sabiranje-decimalnih-brojeva-q1",
@@ -1220,10 +1220,10 @@
     "topic": "mat-jedinice-povrsine",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Na geografskoj karti svako polje mreže je kvadrat čija je stranica pola kilometra. Jezero zauzima obojena polja na slici. Koliko kvadratnih metara površine ima jezero? Upiši broj.",
-    "answer": "750000",
-    "check": "(* 3 500 500)",
-    "explanation": "Jezero zauzima $3$ polja. Pola kilometra je $500\\text{ m}$, pa u svako polje stane $500 \\cdot 500 = 250000$ kvadrata od $1\\text{ m}^2$. $3 \\cdot 250000 = 750000$, pa jezero ima $750000\\text{ m}^2$.",
+    "prompt": "Na geografskoj karti svako polje mreže pokriva površinu od $1\\text{ km}^2$. Jezero zauzima obojena polja na slici. Koliko kvadratnih metara površine ima jezero? Upiši broj.",
+    "answer": "3000000",
+    "check": "(* 3 1000000)",
+    "explanation": "Jezero zauzima $3$ polja, pa mu površina iznosi $3\\text{ km}^2$. Kilometar ima $1000$ metara, pa je $1\\text{ km}^2 = 1000 \\cdot 1000 = 1000000\\text{ m}^2$. Zato jezero ima $3 \\cdot 1000000 = 3000000\\text{ m}^2$.",
     "figure": {
       "kind": "grid",
       "cols": 3,

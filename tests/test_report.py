@@ -71,7 +71,7 @@ class StatusTest(unittest.TestCase):
     def setUp(self):
         self.corpus = helpers.fixture_corpus()
         self.first, self.second = (grade_questions(self.corpus, grade) for grade in (1, 2))
-        self.edges = {ledger.edge_id(edge): edge for edge in self.corpus.edge_list}
+        self.edges = ledger.gate_records(self.corpus, "edges")
         self.edges1, self.edges2 = (grade_edges(self.corpus, grade) for grade in (1, 2))
 
     def test_nothing_was_ever_marked(self):

@@ -547,7 +547,7 @@ Fajl je izborn. Zapisuje pregled nastavnika po temi; sajt ga prikazuje na strani
 }
 ```
 
-Objekat „kapija“ → objekat „id zapisa“ → heš sadržaja zapisa. Kapije su `verify`, `blind-solve`, `classify`, `cueing` i `edges`; zapis je zadatak (ključ je id zadatka), a za `edges` grana (ključ je `topic>requires`).
+Objekat „kapija“ → objekat „id zapisa“ → heš sadržaja zapisa. Kapije su `verify`, `blind-solve`, `classify`, `cueing` i `edges`; zapis je zadatak (ključ je id zadatka), a za `edges` grana (ključ je `topic>requires`). Heš grane obuhvata sve što je pregledač grane čitao: granu (jačinu i razlog), ime, opis i kriterijume savladanosti obe teme, standardne zadatke zavisne teme i sve zadatke prethodne teme (tekst, ponude, sliku i odgovor). Zato zapis grane zastari i kad se promeni neki od tih zadataka, a ne samo grana; objašnjenje, račun, nivo i osnovni zadaci zavisne teme ne ulaze u heš.
 
 - Fajl piše `python3 -m zg ledger mark --gate <kapija> --grade <razred>`. Za kapiju `verify` komanda prvo ponovo pokreće `verify` i ništa ne zapisuje ako za taj razred ima grešaka; za ostale kapije samo zapisuje.
 - Fajl čita `python3 -m zg status`, koji po razredu pokazuje koliko zapisa je provereno, a koliko je zastarelo (izmenjeno posle beleženja). Kapija kojoj u fajlu nema sekcije nikad nije pokrenuta.

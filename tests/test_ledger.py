@@ -14,10 +14,6 @@ FOURTH = "mat-brojevi-do-10-q4"
 FIRST_EDGE = "mat-sabiranje-do-10>mat-brojevi-do-10"
 
 
-def edge_records(corpus):
-    return {ledger.edge_id(edge): edge for edge in corpus.edge_list}
-
-
 def hashes(corpus, ids):
     return {record_id: ledger.content_hash(corpus.questions[record_id]) for record_id in ids}
 
@@ -120,17 +116,41 @@ class LedgerTest(unittest.TestCase):
             self.corpus.questions[FIRST] = {key: record[key] for key in reversed(list(record))}
             self.assertEqual(ledger.stale("verify", self.corpus, path), [])
 
-    def test_edges_gate_looks_at_edges_only(self):
+    def marked_edges(self, tmp):
+        path = Path(tmp) / "ledger.json"
+        records = ledger.gate_records(self.corpus, "edges")
+        ledger.mark("edges", list(records), records, path)
+        self.assertEqual(ledger.edge_id(self.corpus.edge_list[0]), FIRST_EDGE)
+        self.assertEqual(ledger.stale("edges", self.corpus, path), [])
+        return path
+
+    def test_an_edge_goes_stale_when_the_edge_changes(self):
         with tempfile.TemporaryDirectory() as tmp:
-            path = Path(tmp) / "ledger.json"
-            records = edge_records(self.corpus)
-            ledger.mark("edges", list(records), records, path)
-            self.assertEqual(ledger.edge_id(self.corpus.edge_list[0]), FIRST_EDGE)
-            self.corpus.questions[FIRST]["answer"] = "10"
-            self.assertEqual(ledger.stale("edges", self.corpus, path), [])
+            path = self.marked_edges(tmp)
             self.corpus.edge_list[0]["reason"] = "Izmenjen razlog."
             self.assertEqual(ledger.stale("edges", self.corpus, path), [FIRST_EDGE])
             self.assertEqual(ledger.stale("verify", self.corpus, path), [])
+
+    def test_an_edge_goes_stale_when_what_its_reviewer_read_changes(self):
+        # FIRST_EDGE: mat-sabiranje-do-10 (q3, q4 standard) requires mat-brojevi-do-10 (all four read).
+        changes = [
+            lambda c: c.questions[FIRST].__setitem__("answer", "10"),  # a basic question of the prerequisite
+            lambda c: c.questions["mat-sabiranje-do-10-q3"].__setitem__("prompt", "Novi tekst."),  # a standard one of the dependent
+            lambda c: c.topics["mat-brojevi-do-10"].__setitem__("summary", "Novi sažetak."),
+        ]
+        for change in changes:
+            self.corpus = helpers.fixture_corpus()
+            with tempfile.TemporaryDirectory() as tmp:
+                path = self.marked_edges(tmp)
+                change(self.corpus)
+                self.assertIn(FIRST_EDGE, ledger.stale("edges", self.corpus, path))
+
+    def test_what_the_packet_hides_does_not_make_an_edge_stale(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = self.marked_edges(tmp)
+            self.corpus.questions["mat-sabiranje-do-10-q1"]["prompt"] = "Novi tekst."  # a basic one of the dependent
+            self.corpus.questions[FIRST]["explanation"] = "Novo objašnjenje."
+            self.assertNotIn(FIRST_EDGE, ledger.stale("edges", self.corpus, path))
 
     def test_unknown_gate_is_refused(self):
         with tempfile.TemporaryDirectory() as tmp:

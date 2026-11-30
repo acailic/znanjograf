@@ -32,9 +32,17 @@ def edge_id(edge: dict) -> str:
 
 
 def gate_records(corpus: Corpus, gate: str) -> dict[str, dict]:
-    """The records a gate looks at, keyed as the ledger keys them, in file order."""
+    """The records a gate looks at, keyed as the ledger keys them, in file order.
+
+    A question is its own record. An edge's record is what its reviewer judged it on — the edge,
+    both topics as the packet shows them, the dependent topic's standard questions and every
+    question of the prerequisite (``edgereview.review_record``) — so rewriting any of those makes
+    the edge's verdict stale, not only editing the edge.
+    """
     if gate == EDGES:
-        return {edge_id(edge): edge for edge in corpus.edge_list}
+        from .edgereview import review_record  # here, not at the top: edgereview imports this module
+
+        return {edge_id(edge): review_record(corpus, edge) for edge in corpus.edge_list}
     return dict(corpus.questions)
 
 

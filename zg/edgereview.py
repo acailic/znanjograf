@@ -42,6 +42,17 @@ def packets(
     return [items[start:start + size] for start in range(0, len(items), size)]
 
 
+def review_record(corpus: Corpus, edge: dict) -> dict:
+    """What a reviewer judges ``edge`` on, as the data writes it: its packet item without a script.
+
+    The ledger hashes this record, so a verdict goes stale when anything the reviewer read changes:
+    the edge's strength or reason, the name, summary or mastery of either topic, a standard question
+    of the dependent topic or any question of the prerequisite. What the packet hides — explanations,
+    checks, levels, the dependent topic's basic questions — does not make it stale.
+    """
+    return _item(corpus, edge, blind._unchanged)
+
+
 def _edges_of_grade(corpus: Corpus, grade: int) -> list[dict]:
     """The edges of one grade (the grade of their dependent topic): area, then file order.
 

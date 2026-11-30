@@ -15,7 +15,7 @@ from __future__ import annotations
 import importlib
 import random
 
-from . import dsl, mathcheck
+from . import answerscan, dsl, mathcheck
 from .corpus import Corpus
 from .report import questions_of_grade
 
@@ -101,11 +101,27 @@ def _same_value(question: dict, entry: dict) -> bool:
 
 
 def _value(check):
-    """The number a check computes, or ``None`` when it is not a computation (``dsl.parse`` + ``mathcheck.evaluate`` only)."""
+    """The number a check computes, or ``None`` when it is not a number.
+
+    Read the way ``verify`` reads an option's text: first as an answer (``2{,}5``, ``1/2``, a mixed
+    number), then as a computation (``dsl.parse`` + ``mathcheck.evaluate``). A choice question's check
+    is the literal text of its right option, often a fraction in LaTeX (``\\frac{1}{2}``), which neither
+    of those reads; such a text, and only such a text, is read by the scan's number reader. A text
+    with a unit (``2 km``) is never reduced to its number: ``2 km`` and ``2 m`` are different answers.
+    Never ``eval``.
+    """
+    text = _squeeze(check).replace("$", "")
     try:
-        return mathcheck.evaluate(dsl.parse(_squeeze(check).replace("$", "")))
+        value = mathcheck._option_value(text)
+        if value is not None:
+            return value
+        if any(command in text for command in ("\\frac", "\\dfrac", "\\tfrac")):
+            numbers = answerscan.numbers_in(f"${text}$")
+            if len(numbers) == 1:
+                return numbers[0]
     except (ValueError, ArithmeticError, TypeError):
-        return None
+        pass
+    return None
 
 
 def diff(corpus: Corpus, grade: int, answers: dict, only: set[str] | None = None) -> list[dict]:

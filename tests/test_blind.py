@@ -7,6 +7,7 @@ import unicodedata
 from unittest import mock
 
 from zg import blind
+from zg.corpus import Corpus
 from tests import helpers
 
 TRANSLIT = "zg.translit.rules"
@@ -208,6 +209,19 @@ class AcceptEquivalentTest(unittest.TestCase):
         q = self.corpus.questions["mat-sabiranje-do-20-q3"]
         answers = {q["id"]: {**solver_entry(q), "check": "(+ 2"}}
         self.assertEqual(blind.accept_equivalent(self.corpus, answers)[1], [])
+
+    def test_option_text_in_latex_is_compared_by_value(self):
+        # A choice question's check is the literal text of the right option; a solver who writes the
+        # computation instead must be accepted when the values agree, as `verify` reads option texts.
+        raw = helpers.fixture_raw()
+        choice = next(x for x in raw.questions[1] if x["id"] == "mat-geometrijski-oblici-q1")
+        choice["choices"] = [{"id": "a", "text": "$\\frac{1}{2}$"}, {"id": "b", "text": "$\\frac{3}{8}$"}, {"id": "c", "text": "$\\frac{2}{8}$"}]
+        choice["answer"], choice["check"] = "b", "\\frac{3}{8}"
+        corpus = Corpus.from_raw("math", raw)
+        question = corpus.questions["mat-geometrijski-oblici-q1"]
+        entry = {**solver_entry(question), "check": "(/ 3 8)"}
+        self.assertEqual(blind.accept_equivalent(corpus, {question["id"]: entry}), ({question["id"]: {**entry, "check": "\\frac{3}{8}"}}, [question["id"]]))
+        self.assertEqual(blind.accept_equivalent(corpus, {question["id"]: {**entry, "check": "(/ 1 2)"}})[1], [])
 
     def test_a_different_value_is_not_accepted(self):
         q = self.corpus.questions["mat-sabiranje-do-20-q3"]

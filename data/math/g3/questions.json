@@ -668,7 +668,7 @@
     "topic": "mat-uporedjivanje-razlomaka",
     "level": "standard",
     "type": "choice",
-    "prompt": "Ana je pojela polovinu čokolade, Luka $\\frac{3}{8}$ iste čokolade, a Mila $\\frac{2}{8}$. Koji deo čokolade je pojeo onaj ko je pojeo najviše?",
+    "prompt": "Ana je pojela polovinu čokolade, Luka $\\frac{3}{8}$ iste čokolade, a Mila $\\frac{1}{8}$. Koji deo čokolade je pojeo onaj ko je pojeo najviše?",
     "choices": [
       {
         "id": "a",
@@ -680,12 +680,12 @@
       },
       {
         "id": "c",
-        "text": "$\\frac{2}{8}$"
+        "text": "$\\frac{1}{8}$"
       }
     ],
     "answer": "b",
     "check": "\\frac{1}{2}",
-    "explanation": "Polovina čokolade je $\\frac{4}{8}$: od $8$ jednakih delova polovina ih je $4$. Razlomci $\\frac{4}{8}$, $\\frac{3}{8}$ i $\\frac{2}{8}$ imaju isti imenilac, pa se porede brojioci: $4 > 3 > 2$. Najviše je pojeo onaj ko je pojeo polovinu, to jest $\\frac{1}{2}$ čokolade."
+    "explanation": "Polovina čokolade je $\\frac{4}{8}$: od $8$ jednakih delova polovina ih je $4$. Razlomci $\\frac{4}{8}$, $\\frac{3}{8}$ i $\\frac{1}{8}$ imaju isti imenilac, pa se porede brojioci: $4 > 3 > 1$. Najviše je pojeo onaj ko je pojeo polovinu, to jest $\\frac{1}{2}$ čokolade."
   },
   {
     "id": "mat-uporedjivanje-razlomaka-q4",

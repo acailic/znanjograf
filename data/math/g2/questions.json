@@ -398,24 +398,24 @@
     "topic": "mat-redosled-operacija",
     "level": "standard",
     "type": "choice",
-    "prompt": "Koju operaciju treba prvo izračunati u izrazu $20 + 4 \\cdot 5$?",
+    "prompt": "Pera je izraz $16 - 2 \\cdot 5$ rešio ovako: prvo $16 - 2$, pa pomnožio. Koliki je pravi rezultat izraza?",
     "choices": [
       {
         "id": "a",
-        "text": "sabiranje"
+        "text": "$70$"
       },
       {
         "id": "b",
-        "text": "množenje"
+        "text": "$6$"
       },
       {
         "id": "c",
-        "text": "svejedno je, rezultat je isti"
+        "text": "$14$"
       }
     ],
     "answer": "b",
-    "check": "množenje",
-    "explanation": "Prvo se računa množenje: $4 \\cdot 5 = 20$, pa $20 + 20 = 40$. Ako se prvo sabere, ispadne $24 \\cdot 5$, a to nije $40$. Zato redosled nije svejedan."
+    "check": "6",
+    "explanation": "Prvo se računa množenje: $2 \\cdot 5 = 10$, pa $16 - 10 = 6$. Pera je prvo oduzeo $16 - 2 = 14$ i pomnožio, pa je dobio $70$: redosled je bitan."
   },
   {
     "id": "mat-jednacine-sa-jednom-operacijom-q1",
@@ -639,24 +639,24 @@
     "topic": "mat-rimske-cifre",
     "level": "standard",
     "type": "choice",
-    "prompt": "Kako se broj $16$ zapisuje rimskim ciframa?",
+    "prompt": "Na jednoj Milinoj sličici piše $XII$, a na drugoj $IX$. Mila je sabrala ta dva broja i zapisala zbir rimskim ciframa. Šta je zapisala?",
     "choices": [
       {
         "id": "a",
-        "text": "$XIV$"
+        "text": "$XXIII$"
       },
       {
         "id": "b",
-        "text": "$XVI$"
+        "text": "$XXI$"
       },
       {
         "id": "c",
-        "text": "$IVX$"
+        "text": "$XIX$"
       }
     ],
     "answer": "b",
-    "check": "XVI",
-    "explanation": "$16$ je $10 + 5 + 1$. Zato se piše $XVI$: prvo $X$, pa $V$, pa $I$. Cifre idu od veće ka manjoj."
+    "check": "XXI",
+    "explanation": "$XII$ je $12$, a $IX$ je $9$. Zbir je $12 + 9 = 21$, a broj $21$ piše se $XXI$."
   },
   {
     "id": "mat-prikaz-podataka-q1",
@@ -752,10 +752,10 @@
     "topic": "mat-prikaz-podataka",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Ana crta stubičasti dijagram o svojim igračkama. Ima $9$ kocki i $5$ lutki. Jedan kvadrat na dijagramu je jedna igračka. Koliko kvadrata treba da oboji za oba stuba?",
-    "answer": "14",
-    "check": "(+ 9 5)",
-    "explanation": "Stub za kocke je visok $9$ kvadrata, a stub za lutke $5$ kvadrata. Zajedno treba da oboji $9 + 5 = 14$ kvadrata."
+    "prompt": "U Lukinom razredu $10$ dece ima psa, $8$ dece mačku, a $4$ dece ribu. Luka crta stubičasti dijagram u kome jedan kvadrat predstavlja dvoje dece. Koliko kvadrata treba da oboji za sva tri stuba?",
+    "answer": "11",
+    "check": "(/ (+ 10 8 4) 2)",
+    "explanation": "Prvo se saberu sva deca: $10 + 8 + 4 = 22$. Kako jedan kvadrat predstavlja dvoje dece, treba obojiti $22 : 2 = 11$ kvadrata."
   },
   {
     "id": "mat-prava-poluprava-duz-q1",
@@ -834,22 +834,22 @@
     "topic": "mat-prava-poluprava-duz",
     "level": "standard",
     "type": "choice",
-    "prompt": "Kroz tačke $A$ i $B$ povučena je linija koja se nastavlja dalje na obe strane. Koja je to linija?",
+    "prompt": "Linija $AB$ se nastavlja bez kraja na obe strane, a linija $CD$ počinje u tački $C$ i ide kroz tačku $D$ bez kraja. Koja tvrdnja je tačna?",
     "answer": "a",
-    "check": "prava $AB$",
-    "explanation": "Linija nema ni početak ni kraj: to je prava $AB$.",
+    "check": "$AB$ je prava, a $CD$ je poluprava",
+    "explanation": "$AB$ nema ni jedan kraj: to je prava. $CD$ ima kraj u tački $C$ i produžava se bez kraja: to je poluprava.",
     "choices": [
       {
         "id": "a",
-        "text": "prava $AB$"
+        "text": "$AB$ je prava, a $CD$ je poluprava"
       },
       {
         "id": "b",
-        "text": "duž $AB$"
+        "text": "$AB$ je poluprava, a $CD$ je prava"
       },
       {
         "id": "c",
-        "text": "poluprava $AB$"
+        "text": "obe su prave"
       }
     ]
   },
@@ -1486,10 +1486,34 @@
     "topic": "mat-dopunjavanje-simetricne-figure",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Figura treba da bude simetrična u odnosu na osu. Levo od ose obojeno je $5$ polja, a desno su za sada obojena samo $2$ odraza. Koliko polja treba dopuniti desno?",
-    "answer": "3",
-    "check": "(- 5 2)",
-    "explanation": "S obe strane ose mora biti jednako polja: $5 - 2 = 3$, pa desno nedostaju $3$ polja."
+    "prompt": "Osa simetrije je uspravna prava kroz sredinu treće kolone mreže na slici. Lik treba dopuniti s desne strane ose tako da bude simetričan. Koliko polja će tada biti obojeno? Upiši broj.",
+    "answer": "7",
+    "check": "(+ (* 3 2) 1)",
+    "explanation": "Levo od ose su tri obojena polja, pa desno treba njihova tri odraza. Polje u trećoj koloni leži na osi i odraz je samo sebi: $3 + 3 + 1 = 7$ polja.",
+    "figure": {
+      "kind": "grid",
+      "cols": 8,
+      "rows": 3,
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "alt": "Mreža ima 8 kolona i 3 reda. Obojena su polja u prvom redu prva i druga kolona, te u drugom redu druga i treća kolona."
+    }
   },
   {
     "id": "mat-jedinice-duzine-q1",
@@ -1595,19 +1619,20 @@
     "topic": "mat-merenje-duzine",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Ana crta duž lenjirom na kome je razmak između susednih brojeva $1\\text{ cm}$. Počela je kod obeleženog broja, nacrtala je $6\\text{ cm}$ ka većim brojevima i stala. Na kom broju je stala?",
+    "prompt": "Duž na slici počinje kod jedne tačke na lenjiru, a završava se kod druge. Ana crta novu duž iste dužine, od broja $2$ ka većim brojevima. Na kom broju se nova duž završava?",
     "figure": {
       "kind": "numberline",
-      "alt": "Lenjir sa brojevima od 0 do 10. Jedna tačka stoji iznad broja 2.",
       "min": 0,
       "max": 10,
       "marks": [
-        2
-      ]
+        1,
+        8
+      ],
+      "alt": "Lenjir sa brojevima od 0 do 10. Jedna tačka stoji iznad broja 1, a druga iznad broja 8."
     },
-    "answer": "8",
-    "check": "(+ 2 6)",
-    "explanation": "Obeležena tačka stoji iznad broja $2$. Od $2$ idemo $6$ centimetara dalje: $3$, $4$, $5$, $6$, $7$, $8$. Ana je stala na broju $8$."
+    "answer": "9",
+    "check": "(+ (- 8 1) 2)",
+    "explanation": "Duž na slici dugačka je $8 - 1 = 7$ centimetara. Nova duž počinje kod broja $2$, pa se završava na $2 + 7 = 9$."
   },
   {
     "id": "mat-citanje-vremena-q1",

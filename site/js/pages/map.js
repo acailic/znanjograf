@@ -21,6 +21,7 @@ const STRENGTH_KEYS = { hard: "strength.hard", soft: "strength.soft" };
 const MATCH_KEYS = { exact: "match.exact", partial: "match.partial" };
 const STATUS_KEYS = { mastered: "status.mastered", shaky: "status.shaky", weak: "status.weak", inferred: "status.inferred", untested: "status.untested" };
 const PROGRESS_KEYS = { mastered: "map.progress.mastered", shaky: "map.progress.shaky", weak: "map.progress.weak", untested: "map.progress.untested" };
+const LEVEL_KEYS = { basic: "review.level.basic", standard: "review.level.standard" };
 
 let main = null;
 let script = "lat";
@@ -324,6 +325,25 @@ function sampleMarkup(question) {
   return `<div class="zg-sample">${renderPrompt(question)}<details><summary>${esc(t("map.detail.sample.answer"))}</summary><p>${renderMath(displayAnswer(question))}</p></details></div>`;
 }
 
+function bankItemMarkup(question) {
+  const choices = question.type === "choice" && Array.isArray(question.choices)
+    ? `<ul class="zg-bank-choices">${question.choices.map((choice) => `<li>${renderMath(choice?.text ?? "")}</li>`).join("")}</ul>`
+    : "";
+  const explanation = question.explanation ? `<p class="zg-hint">${renderMath(question.explanation)}</p>` : "";
+  return `<article class="zg-bank-item">${renderPrompt(question)}${choices}<details><summary>${esc(t("map.detail.sample.answer"))}</summary><p>${renderMath(displayAnswer(question))}</p>${explanation}</details></article>`;
+}
+
+/** The whole bank of the topic behind one fold, grouped by level in the order the questions come; nothing for a lone question. */
+function bankMarkup(questions) {
+  if (questions.length < 2) return "";
+  const levels = [...new Set(questions.map((question) => question.level))];
+  const groups = levels.map((level) => {
+    const label = LEVEL_KEYS[level] ? t(LEVEL_KEYS[level]) : String(level ?? "");
+    return `<section class="zg-bank-group"><p class="zg-label">${esc(label)}</p>${questions.filter((question) => question.level === level).map(bankItemMarkup).join("")}</section>`;
+  });
+  return `<dt>${esc(t("map.detail.bank"))}</dt><dd data-zg-slot="bank"><details class="zg-bank"><summary>${esc(t("map.detail.bank.open", { n: questions.length }))}</summary><p class="zg-hint">${esc(t("map.detail.bank.note"))}</p>${groups.join("")}</details></dd>`;
+}
+
 function outcomesMarkup(entries, editions) {
   if (entries.length === 0) return `<p class="zg-hint">${esc(t("map.detail.outcomes.none"))}</p>`;
   const items = entries.map((entry) => {
@@ -360,6 +380,7 @@ async function fillDetail(panel, topic, my) {
     put("mastery", mastery.length === 0 ? "" : `<span class="zg-hint">${esc(t("map.detail.mastery.lead"))}</span><ul>${mastery.map((item) => `<li>${renderMath(item)}</li>`).join("")}</ul>`);
     const questions = Object.entries(bundle?.questions ?? {}).filter(([id]) => topicOfQuestion(id) === topic.id).map(([id, question]) => ({ ...question, id }));
     put("sample", sampleMarkup(pickSample(questions)));
+    panel.querySelector('[data-zg-slot="sample"]')?.insertAdjacentHTML("afterend", bankMarkup(questions));
     put("review", reviewMarkup(record.review));
 
     const entries = (Array.isArray(record.curriculum) ? record.curriculum : []).filter((entry) => entry && entry.edition && entry.outcome);

@@ -898,6 +898,61 @@ html::-webkit-scrollbar-thumb:hover {
   margin-bottom: 0.5rem;
 }
 
+.zg-bank > summary,
+.zg-bank-item > details > summary {
+  min-height: var(--zg-target);
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.zg-bank > summary::before,
+.zg-bank-item > details > summary::before {
+  content: "";
+  width: 0.4rem;
+  height: 0.4rem;
+  margin-right: 0.5rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(-45deg);
+  transition: transform 0.15s ease;
+}
+
+.zg-bank[open] > summary::before,
+.zg-bank-item > details[open] > summary::before {
+  transform: rotate(45deg);
+}
+
+.zg-bank > summary::-webkit-details-marker,
+.zg-bank-item > details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.zg-bank > summary,
+.zg-bank-item > details > summary {
+  list-style: none;
+}
+
+.zg-bank-group + .zg-bank-group {
+  margin-top: 1.25rem;
+}
+
+.zg-bank-item {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--zg-line);
+}
+
+.zg-bank-item > details > p {
+  margin-bottom: 0.5rem;
+}
+
+.zg-bank-choices {
+  margin: 0 0 0.5rem;
+  padding-left: 1.25rem;
+}
+
 .zg-scope {
   margin-top: 1rem;
 }

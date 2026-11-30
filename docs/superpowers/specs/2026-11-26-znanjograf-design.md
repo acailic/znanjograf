@@ -312,6 +312,8 @@ CI na svaki push i `pull_request` za `main`: `python3 -m zg all`, `node --test`,
 
 `/` (početna), `/mapa/`, `/dijagnostika/`, `/greske/` (sveska grešaka), `/o-projektu/` (izvori, licenca, ograničenja, privatnost) i `/pregled/gN.html` (list za štampu za nastavnike, generisan). Svi parametri idu u `#` fragment: `mapa/#mat-…`, `dijagnostika/#mat-…`, `dijagnostika/#razred=5`, `dijagnostika/#rezultat=…`, uz `pismo=cir|lat`.
 
+Stranica teme na mapi pored probnog zadatka drži i celu banku zadataka teme (skupljeno, s nivoima `basic` i `standard`; odgovor i objašnjenje svakog zadatka skriveni su iza „Odgovor“).
+
 ### 12.2 Moduli (`site/js`)
 
 | Modul | Izvozi |

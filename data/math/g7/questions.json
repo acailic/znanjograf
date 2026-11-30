@@ -86,32 +86,27 @@
     "topic": "mat-jednacina-x2-jednako-a",
     "level": "basic",
     "type": "choice",
-    "prompt": "Za koju vrednost broja $a$ jednačina $x^2 = a$ nema rešenja među racionalnim brojevima?",
+    "prompt": "Da li jednačina $x^2 = 3$ ima rešenja među racionalnim brojevima?",
     "choices": [
       {
         "id": "a",
-        "text": "$a = 0{,}25$"
+        "text": "Ima, oba rešenja su racionalni brojevi."
       },
       {
         "id": "b",
-        "text": "$a = \\frac{4}{9}$"
+        "text": "Nema, ali ima dva iracionalna rešenja."
       },
       {
         "id": "c",
-        "text": "$a = 3$"
-      },
-      {
-        "id": "d",
-        "text": "$a = 1{,}44$"
+        "text": "Nema nijedno rešenje."
       }
     ],
-    "answer": "c",
-    "check": "a = 3",
-    "explanation": "Rešenje postoji kad je $a$ kvadrat racionalnog broja: $0{,}5^2 = 0{,}25$, $\\left(\\frac{2}{3}\\right)^2 = \\frac{4}{9}$ i $1{,}2^2 = 1{,}44$. Broj $3$ nije kvadrat nijednog racionalnog broja.",
+    "answer": "b",
+    "check": "Nema, ali ima dva iracionalna rešenja.",
+    "explanation": "Jednačina $x^2 = a$ ima racionalna rešenja samo kad je $a$ kvadrat racionalnog broja. Broj $3$ nije kvadrat nijednog racionalnog broja, pa su rešenja $x = \\sqrt{3}$ i $x = -\\sqrt{3}$ iracionalni brojevi.",
     "points_to": {
       "a": "mat-kvadrat-racionalnog-broja",
-      "b": "mat-kvadrat-racionalnog-broja",
-      "d": "mat-kvadrat-racionalnog-broja"
+      "c": "mat-kvadrat-racionalnog-broja"
     }
   },
   {
@@ -177,24 +172,28 @@
     "topic": "mat-realni-brojevi",
     "level": "standard",
     "type": "choice",
-    "prompt": "Na brojevnoj pravoj treba označiti brojeve $-\\sqrt{6{,}25}$, $-\\sqrt{10}$ i $-\\sqrt{\\frac{49}{4}}$. Koji od njih leži između ostala dva?",
+    "prompt": "Na brojevnoj pravoj treba označiti brojeve $-\\sqrt{6{,}25}$, $-\\sqrt{10}$ i $-\\sqrt{\\frac{49}{4}}$. Jedan od njih leži između ostala dva. Između koja dva uzastopna cela broja leži taj broj?",
     "choices": [
       {
         "id": "a",
-        "text": "$-\\sqrt{6{,}25}$"
+        "text": "između $-3$ i $-2$"
       },
       {
         "id": "b",
-        "text": "$-\\sqrt{10}$"
+        "text": "između $-4$ i $-3$"
       },
       {
         "id": "c",
-        "text": "$-\\sqrt{\\frac{49}{4}}$"
+        "text": "između $-5$ i $-4$"
+      },
+      {
+        "id": "d",
+        "text": "između $-10$ i $-9$"
       }
     ],
     "answer": "b",
-    "check": "-\\sqrt{10}",
-    "explanation": "$\\sqrt{6{,}25} = 2{,}5$, jer je $2{,}5^2 = 6{,}25$, i $\\sqrt{\\frac{49}{4}} = \\frac{7}{2} = 3{,}5$, jer je $\\left(\\frac{7}{2}\\right)^2 = \\frac{49}{4}$. Pošto je $3{,}1^2 = 9{,}61 < 10$, a $3{,}2^2 = 10{,}24 > 10$, važi $3{,}1 < \\sqrt{10} < 3{,}2$. Zato je $-\\frac{7}{2} < -\\sqrt{10} < -2{,}5$."
+    "check": "između $-4$ i $-3$",
+    "explanation": "$\\sqrt{6{,}25} = 2{,}5$ i $\\sqrt{\\frac{49}{4}} = 3{,}5$, pa je $-\\sqrt{\\frac{49}{4}}$ najmanji, a $-\\sqrt{6{,}25}$ najveći od ta tri broja; između njih leži $-\\sqrt{10}$. Pošto je $3^2 = 9 < 10 < 16 = 4^2$, važi $3 < \\sqrt{10} < 4$, pa taj broj leži između $-4$ i $-3$."
   },
   {
     "id": "mat-realni-brojevi-q4",
@@ -483,10 +482,10 @@
     "topic": "mat-zadaci-izrazom-sa-realnim-brojevima",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Stranica kvadrata duga je $2\\sqrt{3}\\text{ cm}$. Kolika je površina tog kvadrata u kvadratnim centimetrima? Upiši broj kvadratnih centimetara.",
+    "prompt": "Za školski vašar Mila pravi kvadratni pano od kartona. Stranica panoa duga je $2\\sqrt{3}$ dm. Koliko kvadratnih decimetara kartona treba da iseče? Upiši broj.",
     "answer": "12",
     "check": "(* 4 3)",
-    "explanation": "Površina kvadrata je $a^2$, pa je $\\left(2\\sqrt{3}\\right)^2 = 2^2 \\cdot \\left(\\sqrt{3}\\right)^2$. Koren i kvadrat se poništavaju, pa je površina $4 \\cdot 3 = 12\\text{ cm}^2$."
+    "explanation": "Za pano treba površina kvadrata stranice $2\\sqrt{3}$: $\\left(2\\sqrt{3}\\right)^2 = 2^2 \\cdot \\left(\\sqrt{3}\\right)^2$. Koren i kvadrat se poništavaju, pa je površina $4 \\cdot 3 = 12\\text{ dm}^2$."
   },
   {
     "id": "mat-zadaci-izrazom-sa-realnim-brojevima-q2",
@@ -563,20 +562,26 @@
         {
           "x": 1,
           "y": 3,
-          "label": "(1; 3)"
+          "label": ""
         },
         {
           "x": 2,
           "y": 6,
-          "label": "(2; 6)"
+          "label": ""
         },
         {
           "x": 3,
           "y": 9,
-          "label": "(3; 9)"
+          "label": ""
         }
       ],
-      "alt": "Koordinatni sistem sa osom x od 0 do 4 i osom y od 0 do 10. Označene su 3 tačke: (1; 3), (2; 6) i (3; 9)."
+      "lines": [
+        {
+          "k": 3,
+          "n": 0
+        }
+      ],
+      "alt": "Koordinatni sistem sa osom x od 0 do 4 i osom y od 0 do 10. Kroz koordinatni početak prolazi prava, a na njoj su označene tri tačke."
     },
     "answer": "2",
     "check": "2",
@@ -587,42 +592,48 @@
     "topic": "mat-grafik-funkcije-y-kx",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Na slici su označene tačke grafika koje pokazuju koliko dinara ($y$) košta $x$ kilograma krompira na pijaci. Sa grafika očitaj koliko košta jedan kilogram i izračunaj koliko koštaju $4$ kilograma. Upiši iznos u dinarima.",
+    "prompt": "Na slici je grafik funkcije $y = kx$: pokazuje koliko dinara ($y$) košta $x$ kilograma krompira na pijaci. Sa grafika očitaj koliko košta jedan kilogram i izračunaj koliko koštaju $4$ kilograma. Upiši iznos u dinarima.",
     "figure": {
       "kind": "axes",
       "xmin": 0,
       "xmax": 5,
       "ymin": 0,
-      "ymax": 600,
+      "ymax": 500,
       "points": [
         {
           "x": 1,
           "y": 150,
-          "label": "(1; 150)"
+          "label": ""
         },
         {
           "x": 2,
           "y": 300,
-          "label": "(2; 300)"
+          "label": ""
         },
         {
           "x": 3,
           "y": 450,
-          "label": "(3; 450)"
+          "label": ""
         }
       ],
-      "alt": "Koordinatni sistem sa osom x od 0 do 5 i osom y od 0 do 600. Označene su 3 tačke: (1; 150), (2; 300) i (3; 450)."
+      "lines": [
+        {
+          "k": 150,
+          "n": 0
+        }
+      ],
+      "alt": "Koordinatni sistem sa osom x od 0 do 5 i osom y od 0 do 500. Kroz koordinatni početak prolazi prava, a na njoj su označene tri tačke."
     },
     "answer": "600",
     "check": "(* 4 150)",
-    "explanation": "Sa grafika: $2$ kilograma koštaju $300$ dinara, pa $1$ kilogram košta $150$ dinara. Zato $4$ kilograma koštaju $4 \\cdot 150 = 600$ dinara."
+    "explanation": "Sa grafika se očitava da $1$ kilogram košta $150$ dinara: prava kroz koordinatni početak prolazi kroz tačku ($1$; $150$). Zato $4$ kilograma koštaju $4 \\cdot 150 = 600$ dinara."
   },
   {
     "id": "mat-grafik-funkcije-y-kx-q4",
     "topic": "mat-grafik-funkcije-y-kx",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Ronilac polazi sa površine mora i silazi istom brzinom. Na slici su označene tačke grafika koje pokazuju njegovu visinu $y$ u metrima u odnosu na površinu posle $x$ minuta; dubina se beleži negativnim brojem. Kroz koliko minuta od polaska dostiže dubinu od $10$ m? Upiši broj minuta.",
+    "prompt": "Ronilac polazi sa površine mora i silazi istom brzinom. Na slici su označene tačke grafika funkcije $y = kx$: pokazuju njegovu visinu $y$ u metrima u odnosu na površinu posle $x$ minuta; dubina se beleži negativnim brojem. Ronilac silazi do broda na dubini od $20$ m, pa se vraća na površinu sporije: penje se $1$ m u minutu. Koliko ukupno minuta provodi ispod vode? Upiši broj minuta.",
     "figure": {
       "kind": "axes",
       "xmin": -1,
@@ -633,24 +644,30 @@
         {
           "x": 1,
           "y": -2,
-          "label": "(1; -2)"
+          "label": ""
         },
         {
           "x": 2,
           "y": -4,
-          "label": "(2; -4)"
+          "label": ""
         },
         {
           "x": 3,
           "y": -6,
-          "label": "(3; -6)"
+          "label": ""
         }
       ],
-      "alt": "Koordinatni sistem sa osom x od -1 do 4 i osom y od -7 do 1. Označene su 3 tačke: (1; -2), (2; -4) i (3; -6)."
+      "lines": [
+        {
+          "k": -2,
+          "n": 0
+        }
+      ],
+      "alt": "Koordinatni sistem sa osom x od -1 do 4 i osom y od -7 do 1. Kroz koordinatni početak prolazi prava, a na njoj su označene tri tačke."
     },
-    "answer": "5",
-    "check": "(/ -10 (/ -4 2))",
-    "explanation": "Sa grafika: posle $2$ minuta visina je $-4$ m, pa ronilac u jednom minutu silazi $2$ m. Za dubinu od $10$ m treba $10 : 2 = 5$ minuta."
+    "answer": "30",
+    "check": "(+ (/ 20 (/ 4 2)) (/ 20 1))",
+    "explanation": "Sa grafika: posle $2$ minuta visina je $-4$ m, pa ronilac u jednom minutu silazi $2$ m. Do broda na dubini od $20$ m silazi $20 : 2 = 10$ minuta, a na površinu se penje $20 \\cdot 1 = 20$ minuta. Ukupno je ispod vode $10 + 20 = 30$ minuta."
   },
   {
     "id": "mat-produzena-proporcija-q1",
@@ -844,10 +861,10 @@
     "topic": "mat-konstrukcija-kvadratnih-korena",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Iznad duži čiji su krajevi u tačkama $0$ i $4$ na brojevnoj pravoj s jedinicom $1\\text{ cm}$ nacrtan je pravougaonik visine $5\\text{ cm}$, tako da je ta duž njegova donja stranica. Njegova dijagonala prenesena je šestarom s iglom u tački $0$ na pravu nadesno od te tačke. Između koja dva uzastopna prirodna broja je nova tačka? Upiši manji od ta dva broja.",
-    "answer": "6",
-    "check": "(floor (sqrt (+ (pow 4 2) (pow 5 2))))",
-    "explanation": "Dijagonala deli pravougaonik na dva pravougla trougla s katetama $4$ i $5$, pa je duga $\\sqrt{4^2 + 5^2} = \\sqrt{41}$. Pošto je $6^2 < 41 < 7^2$, važi $6 < \\sqrt{41} < 7$, pa je nova tačka između $6$ i $7$."
+    "prompt": "Iznad duži čiji su krajevi u tačkama $0$ i $5$ na brojevnoj pravoj s jedinicom $1\\text{ cm}$ nacrtan je pravougaonik visine $12\\text{ cm}$, tako da je ta duž njegova donja stranica. Njegova dijagonala prenesena je šestarom s iglom u tački $0$ na pravu nadesno od te tačke. Na kom broju leži nova tačka? Upiši broj.",
+    "answer": "13",
+    "check": "(sqrt (+ (pow 5 2) (pow 12 2)))",
+    "explanation": "Dijagonala je hipotenuza pravouglog trougla s katetama $5$ i $12$, pa je duga $\\sqrt{5^2 + 12^2} = \\sqrt{169} = 13\\text{ cm}$. Prenesena šestarom s iglom u tačku $0$, ona od nule odlaže $13$ cm, pa nova tačka leži na broju $13$."
   },
   {
     "id": "mat-konstrukcija-kvadratnih-korena-q2",
@@ -892,28 +909,28 @@
     "topic": "mat-konstrukcija-kvadratnih-korena",
     "level": "standard",
     "type": "choice",
-    "prompt": "Na brojevnoj pravoj s jedinicom $1\\text{ cm}$ Lena je kroz tačku $2$ nacrtala normalu $n$. Od te tačke nanela je na $n$ šestarom duž od $1\\text{ cm}$, pa nadovezala duž od $2\\text{ cm}$, do tačke $B$. Spojila je $B$ s nulom; ta duž zaklapa s pravom ugao od $56^\\circ$. Koji iskaz o trouglu s temenima u nuli, tački $2$ i tački $B$ je tačan?",
+    "prompt": "Na brojevnoj pravoj s jedinicom $1\\text{ cm}$ Lena je kroz tačku $2$ nacrtala normalu $n$. Od te tačke nanela je na $n$ šestarom duž od $1\\text{ cm}$, pa nadovezala duž od $2\\text{ cm}$, do tačke $B$. Spojila je $B$ s nulom i tu duž šestarom prenela na pravu, s iglom u tački $0$, nadesno. Koji iskaz o novoj tački na pravoj je tačan?",
     "choices": [
       {
         "id": "a",
-        "text": "Stranica od nule do $B$ duga je $5\\text{ cm}$, a ugao pri temenu $B$ iznosi $34^\\circ$."
+        "text": "Nova tačka leži između $3$ i $4$."
       },
       {
         "id": "b",
-        "text": "Stranica od nule do $B$ duga je $\\sqrt{13}\\text{ cm}$, a ugao pri temenu $B$ iznosi $34^\\circ$."
+        "text": "Nova tačka leži tačno na $5$."
       },
       {
         "id": "c",
-        "text": "Stranica od nule do $B$ duga je $\\sqrt{13}\\text{ cm}$, a ugao pri temenu $B$ iznosi $56^\\circ$."
+        "text": "Nova tačka leži između $4$ i $5$."
       },
       {
         "id": "d",
-        "text": "Stranica od nule do $B$ duga je $\\sqrt{8}\\text{ cm}$, a ugao pri temenu $B$ iznosi $56^\\circ$."
+        "text": "Nova tačka leži tačno na $13$."
       }
     ],
-    "answer": "b",
-    "check": "Stranica od nule do $B$ duga je $\\sqrt{13}\\text{ cm}$, a ugao pri temenu $B$ iznosi $34^\\circ$.",
-    "explanation": "Kateta od nule do tačke $2$ duga je $2\\text{ cm}$, a kateta uz normalu $1 + 2 = 3\\text{ cm}$. Stranica od nule do $B$ je hipotenuza, duga $\\sqrt{2^2 + 3^2} = \\sqrt{13}\\text{ cm}$. Normala je pod pravim uglom na pravu, pa ugao pri temenu $B$ iznosi $180^\\circ - 90^\\circ - 56^\\circ = 34^\\circ$."
+    "answer": "a",
+    "check": "Nova tačka leži između $3$ i $4$.",
+    "explanation": "Kateta od nule do tačke $2$ duga je $2\\text{ cm}$, a kateta uz normalu $1 + 2 = 3\\text{ cm}$. Prenesena duž je hipotenuza, duga $\\sqrt{2^2 + 3^2} = \\sqrt{13}\\text{ cm}$, a pošto je $3^2 = 9 < 13 < 16 = 4^2$, važi $3 < \\sqrt{13} < 4$. Zato nova tačka leži između $3$ i $4$."
   },
   {
     "id": "mat-rastojanje-dveju-tacaka-q1",
@@ -1059,10 +1076,10 @@
     "topic": "mat-stepen-dekadne-jedinice",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Akvarijum u obliku kocke ima dno kvadrat površine $2{,}25\\text{ dm}^2$ i napunjen je vodom do vrha. Koliko litara vode ima u akvarijumu? (Koristi da je jedna litra $10^{-3}$ kubnih metara.)",
-    "answer": "3.375",
-    "check": "(/ (pow (* (sqrt 2.25) (pow 10 -1)) 3) (pow 10 -3))",
-    "explanation": "Ivica akvarijuma je $\\sqrt{2{,}25} = 1{,}5$ dm, to jest $1{,}5 \\cdot 10^{-1}$ m, tj. $0{,}15$ m. Zapremina je $0{,}15^3 = 0{,}0225 \\cdot 0{,}15 = 0{,}003375\\text{ m}^3 = 3{,}375 \\cdot 10^{-3}\\text{ m}^3$. Kako je $10^{-3}\\text{ m}^3$ jedna litra, u akvarijumu je $3{,}375$ litre."
+    "prompt": "Ivica akvarijuma u obliku kocke duga je $3 \\cdot 10^{-1}$ metara, a akvarijum je napunjen vodom do vrha. Koliko litara vode staje u njega? (Koristi da je jedna litra $10^{-3}$ kubnih metara.)",
+    "answer": "27",
+    "check": "(/ (pow (* 3 (pow 10 -1)) 3) (pow 10 -3))",
+    "explanation": "Zapremina kocke je $\\left(3 \\cdot 10^{-1}\\right)^3 = 3^3 \\cdot 10^{-3} = 27 \\cdot 10^{-3}\\text{ m}^3$. Pošto je jedna litra $10^{-3}\\text{ m}^3$, u akvarijum staje $27$ litara vode."
   },
   {
     "id": "mat-monomi-i-polinomi-q1",
@@ -1313,7 +1330,7 @@
     "topic": "mat-rastavljanje-polinoma-na-cinioce",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Površina kvadratnog plakata je $x^2 + 10x + 25$ kvadratnih centimetara, a obim plakata je $100$ cm. Kolika je vrednost $x$? Upiši broj.",
+    "prompt": "Površina kvadratnog plakata je $x^2 + 10x + 25$ kvadratnih centimetara. Rastavi ovaj polinom na činioce i izračunaj vrednost $x$ ako je obim plakata $100$ cm. Upiši broj.",
     "answer": "20",
     "check": "(- (/ 100 4) 5)",
     "explanation": "$x^2 + 10x + 25 = x^2 + 2 \\cdot x \\cdot 5 + 5^2 = (x + 5)^2$, pa je stranica plakata $x + 5$. Obim je $4(x + 5) = 100$, to jest $x + 5 = 25$ i $x = 20$."
@@ -1323,10 +1340,10 @@
     "topic": "mat-rastavljanje-polinoma-na-cinioce",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Površina pravougaone školske bašte je $2x^2 - 8$ kvadratnih metara. Duža stranica bašte iznosi $2x + 4$ metra, a obim bašte je $64$ metra. Kolika je kraća stranica bašte? Upiši broj u metrima.",
-    "answer": "8",
-    "check": "(- (/ (- 64 4) 6) 2)",
-    "explanation": "$2x^2 - 8 = 2(x^2 - 4) = 2(x - 2)(x + 2)$, a $2x + 4 = 2(x + 2)$, pa je kraća stranica $x - 2$. Obim je $2(2x + 4) + 2(x - 2) = 6x + 4$, pa je $6x + 4 = 64$ i $x = 10$. Kraća stranica je $10 - 2 = 8$ metara."
+    "prompt": "Površina pravougaone školske bašte je $2x^2 - 8$ kvadratnih metara. Duža stranica bašte iznosi $2x + 4$ metra, a obim bašte je $46$ metara. Kolika je kraća stranica bašte? Upiši broj u metrima.",
+    "answer": "5",
+    "check": "(- (/ (- 46 4) 6) 2)",
+    "explanation": "$2x^2 - 8 = 2(x^2 - 4) = 2(x - 2)(x + 2)$, a $2x + 4 = 2(x + 2)$, pa je kraća stranica $x - 2$. Obim je $2(2x + 4) + 2(x - 2) = 6x + 4$, pa je $6x + 4 = 46$ i $x = 7$. Kraća stranica je $7 - 2 = 5$ metara."
   },
   {
     "id": "mat-jednacine-preobrazavanjem-polinoma-q1",
@@ -1732,7 +1749,7 @@
     "topic": "mat-pravilni-mnogouglovi",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Za školski vašar Nika izrađuje točak za igru kola sreće s jednakim poljima. U centru kruga nacrta dve prave normalne jedna na drugoj, pa u svakom od četiri prava ugla šestarom konstruiše ugao od $60^\\circ$ uz jedan krak tog pravog ugla i simetralom ga podeli na dva jednaka ugla. Polja određuju poluprave koje je nacrtala iz centra. Koliko jednakih polja ima točak? Upiši broj.",
+    "prompt": "Za školski vašar Nika izrađuje točak za igru kola sreće s jednakim poljima, kao kod pravilnog mnogougla upisanog u kružnicu: polja određuju poluprave iz centra. U centru kruga nacrta dve prave normalne jedna na drugoj, pa u svakom od četiri prava ugla šestarom konstruiše ugao od $60^\\circ$ uz jedan krak i simetralom ga podeli na dva jednaka ugla. Koliko jednakih polja ima točak? Upiši broj.",
     "answer": "12",
     "check": "(/ 360 (- 90 60))",
     "explanation": "Simetrala deli ugao od $60^\\circ$ na dva ugla od po $30^\\circ$, a u svakom pravom uglu, pored njih, ostaje još $90^\\circ - 60^\\circ = 30^\\circ$. Zato su svi uglovi u centru jednaki: pun ugao od $360^\\circ$ ima $360^\\circ : 30^\\circ = 12$ takvih uglova, pa točak ima $12$ jednakih polja."
@@ -1766,10 +1783,10 @@
     "topic": "mat-povrsina-mnogougla",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Dijagonala deli mnogougao na paralelogram osnovice $12\\text{ cm}$ i visine $5\\text{ cm}$ i na trapez osnovica $8\\text{ cm}$ i $6\\text{ cm}$ i visine $4\\text{ cm}$. Kolika je površina mnogougla? Upiši broj kvadratnih centimetara.",
-    "answer": "88",
-    "check": "(+ (* 12 5) (/ (* (+ 8 6) 4) 2))",
-    "explanation": "Površina paralelograma je $12 \\cdot 5 = 60\\text{ cm}^2$, a površina trapeza $\\frac{(8 + 6) \\cdot 4}{2} = 28\\text{ cm}^2$. Površina mnogougla je zbir površina: $60 + 28 = 88\\text{ cm}^2$."
+    "prompt": "Dijagonala deli mnogougao na paralelogram površine $45\\text{ cm}^2$ i trapez površine $13\\text{ cm}^2$. Kolika je površina mnogougla? Upiši broj kvadratnih centimetara.",
+    "answer": "58",
+    "check": "(+ 45 13)",
+    "explanation": "Mnogougao je dijagonalom podeljen na dva dela, pa je njegova površina zbir površina delova: $45 + 13 = 58\\text{ cm}^2$."
   },
   {
     "id": "mat-povrsina-mnogougla-q2",
@@ -2123,7 +2140,7 @@
     "topic": "mat-centralni-i-periferijski-ugao",
     "level": "basic",
     "type": "choice",
-    "prompt": "Tačke $A$, $B$, $C$ i $D$ leže na kružnici $k$. Periferijski ugao $ACB$ iznosi $34^\\circ$, a tačka $D$ leži na istom luku $AB$ kao i tačka $C$. Koliko iznosi ugao $ADB$?",
+    "prompt": "Tačke $A$, $B$ i $C$ leže na kružnici $k$ sa centrom $O$. Periferijski ugao $ACB$ nad lukom $AB$ iznosi $34^\\circ$. Koliki iznosi centralni ugao $AOB$ nad istim lukom?",
     "choices": [
       {
         "id": "a",
@@ -2131,16 +2148,16 @@
       },
       {
         "id": "b",
-        "text": "$17^\\circ$"
+        "text": "$34^\\circ$"
       },
       {
         "id": "c",
-        "text": "$34^\\circ$"
+        "text": "$17^\\circ$"
       }
     ],
-    "answer": "c",
-    "check": "34^\\circ",
-    "explanation": "Uglovi $ACB$ i $ADB$ periferijski su nad istim lukom $AB$, a svi periferijski uglovi nad istim lukom jednaki su. Zato je ugao $ADB = 34^\\circ$."
+    "answer": "a",
+    "check": "68^\\circ",
+    "explanation": "Centralni ugao nad istim lukom dvostruko je veći od periferijskog, pa je $AOB = 2 \\cdot 34^\\circ = 68^\\circ$."
   },
   {
     "id": "mat-centralni-i-periferijski-ugao-q3",

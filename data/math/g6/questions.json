@@ -226,35 +226,35 @@
     "topic": "mat-mnozenje-i-deljenje-celih-brojeva",
     "level": "standard",
     "type": "choice",
-    "prompt": "Nivo vode u jezeru meri se u odnosu na uobičajeni nivo. Na početku sušnog perioda bio je $5$ centimetara iznad njega, a posle $8$ dana $43$ centimetra ispod njega. Svaki je dan nivo padao za isto toliko. Za koliko centimetara nivo padne u jednom danu?",
+    "prompt": "Nivo vode u jezeru meri se u odnosu na uobičajeni nivo. Na početku sušnog perioda bio je $5$ centimetara iznad njega, a posle $8$ dana $43$ centimetra ispod njega. Svaki je dan nivo padao za isto toliko. Kolika je dnevna promena nivoa u centimetrima? Pad upiši negativnim brojem.",
     "choices": [
       {
         "id": "a",
-        "text": "$48$"
+        "text": "$-48$"
       },
       {
         "id": "b",
-        "text": "$38$"
+        "text": "$48$"
       },
       {
         "id": "c",
-        "text": "$6$"
+        "text": "$-6$"
       },
       {
         "id": "d",
-        "text": "$-6$"
+        "text": "$6$"
       }
     ],
     "answer": "c",
-    "check": "(/ (- 5 -43) 8)",
-    "explanation": "Iznad uobičajenog nivoa je $5$, a ispod njega $-43$, pa je nivo ukupno pao $5 - (-43) = 48$ centimetara. Za $8$ dana padao je $48 : 8 = 6$ centimetara dnevno."
+    "check": "(/ (- -43 5) 8)",
+    "explanation": "Pet centimetara iznad uobičajenog nivoa je $+5$, a $43$ centimetara ispod je $-43$, pa je ukupna promena $-43 - 5 = -48$ centimetara. Promena je ravnomerna, pa je dnevna promena $-48 : 8 = -6$ centimetara: nivo svakog dana padne $6$ centimetara."
   },
   {
     "id": "mat-racionalni-brojevi-q1",
     "topic": "mat-racionalni-brojevi",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Broj $0{,}75$ zapisan je u obliku razlomka $\\frac{a}{b}$ koji se ne može skratiti. Koliki je zbir $a + b$? Upiši broj.",
+    "prompt": "Racionalan broj je svaki broj koji se može zapisati kao razlomak $\\frac{a}{b}$, gde su $a$ i $b$ celi brojevi i $b \\neq 0$. Tako je i decimalni broj $0{,}75$ racionalan: jednak je razlomku $\\frac{a}{b}$ koji se ne može skratiti. Koliki je zbir $a + b$? Upiši broj.",
     "answer": "7",
     "check": "(+ 3 4)",
     "explanation": "$0{,}75$ je $75$ stotina: $0{,}75 = \\frac{75}{100}$. Skraćivanjem se dobija $\\frac{3}{4}$, jer je $75 : 25 = 3$ i $100 : 25 = 4$. Zbir brojioca i imenioca je $3 + 4 = 7$."
@@ -288,10 +288,10 @@
     "topic": "mat-racionalni-brojevi",
     "level": "standard",
     "type": "numeric",
-    "prompt": "U ponedeljak nivo vode u reci bio je $-\\frac{2}{3}$ metra u odnosu na uobičajeni nivo, a u utorak $-0{,}6$ metra. Za koliko metara je nivo od ponedeljka do utorka porastao? Upiši odgovor kao pozitivan razlomak.",
-    "answer": "1/15",
-    "check": "(- -0.6 (/ -2 3))",
-    "explanation": "$0{,}6 = \\frac{3}{5} = \\frac{9}{15}$, a $\\frac{2}{3} = \\frac{10}{15}$, pa je $-0{,}6 > -\\frac{2}{3}$: nivo je porastao. Porastao je za $\\frac{10}{15} - \\frac{9}{15} = \\frac{1}{15}$ metra."
+    "prompt": "Nivo vode u kanalu meri se u odnosu na uobičajeni nivo. Posle suše iznosio je $-\\frac{9}{5}$ metra, a posle kiše $2{,}4$ metra. Koliko celih brojeva leži na brojevnoj pravoj između ta dva nivoa? Upiši broj.",
+    "answer": "4",
+    "check": "(- (floor (/ 24 10)) (ceil (/ -9 5)) -1)",
+    "explanation": "$-\\frac{9}{5} = -1{,}8$ leži između $-2$ i $-1$, a $2{,}4$ između $2$ i $3$. Između ta dva nivoa leže celi brojevi $-1$, $0$, $1$ i $2$, to jest $4$ cela broja."
   },
   {
     "id": "mat-racionalni-brojevi-q4",
@@ -432,10 +432,10 @@
     "topic": "mat-suprotan-broj-apsolutna-reciprocna",
     "level": "standard",
     "type": "numeric",
-    "prompt": "U ponedeljak je temperatura padala $\\frac{2}{3}$ stepena na sat tokom $0{,}5$ sata. U utorak je padala $0{,}5$ stepena na sat tokom $\\frac{5}{6}$ sata. Promene temperature za ova dva dana zapisane su negativnim razlomcima. Upiši apsolutnu vrednost one promene koja je po apsolutnoj vrednosti veća, kao razlomak.",
+    "prompt": "U igri se promena poena zapisuje razlomkom. Promena u prvoj rundi jednaka je suprotnom broju broja $\\frac{1}{3}$, a promena u drugoj rundi recipročnoj vrednosti broja $-\\frac{12}{5}$. Koja promena ima veću apsolutnu vrednost? Upiši tu apsolutnu vrednost kao razlomak.",
     "answer": "5/12",
-    "check": "(abs (* -0.5 (/ 5 6)))",
-    "explanation": "U ponedeljak promena je $-\\frac{2}{3} \\cdot \\frac{1}{2} = -\\frac{1}{3}$ stepena, a u utorak $-\\frac{1}{2} \\cdot \\frac{5}{6} = -\\frac{5}{12}$ stepena. Po apsolutnoj vrednosti veća je promena od $\\frac{5}{12}$ stepena, jer je $\\frac{5}{12} > \\frac{4}{12} = \\frac{1}{3}$."
+    "check": "(max (abs (/ -1 3)) (abs (/ 1 (/ -12 5))))",
+    "explanation": "Promena u prvoj rundi je $-\\frac{1}{3}$, a u drugoj $1 : \\left(-\\frac{12}{5}\\right) = -\\frac{5}{12}$. Apsolutne vrednosti su $\\frac{1}{3} = \\frac{4}{12}$ i $\\frac{5}{12}$, pa je veća promena u drugoj rundi, a njena apsolutna vrednost je $\\frac{5}{12}$."
   },
   {
     "id": "mat-izraz-sa-racionalnim-brojevima-q1",
@@ -462,10 +462,10 @@
     "topic": "mat-izraz-sa-racionalnim-brojevima",
     "level": "standard",
     "type": "numeric",
-    "prompt": "U igri je tim u prvoj rundi osvojio $\\frac{3}{4}$ jednog poena, u drugoj $\\frac{1}{6}$ od toga, a u trećoj rundi izgubio $\\frac{1}{3}$ jednog poena. Koliko poena tim ima posle tri runde? Upiši rezultat kao razlomak.",
+    "prompt": "U igri se ukupan broj poena tima izračunava izrazom $\\frac{3}{4} + \\frac{1}{6} \\cdot \\frac{3}{4} - \\frac{1}{3}$. Koliko poena tim ima? Upiši rezultat kao razlomak.",
     "answer": "13/24",
     "check": "(- (+ (/ 3 4) (* (/ 1 6) (/ 3 4))) (/ 1 3))",
-    "explanation": "U drugoj rundi tim je osvojio $\\frac{1}{6} \\cdot \\frac{3}{4} = \\frac{3}{24} = \\frac{1}{8}$ poena. Posle tri runde ima $\\frac{3}{4} + \\frac{1}{8} - \\frac{1}{3} = \\frac{18}{24} + \\frac{3}{24} - \\frac{8}{24} = \\frac{13}{24}$ poena."
+    "explanation": "Prvo se množi, po redosledu operacija: $\\frac{1}{6} \\cdot \\frac{3}{4} = \\frac{3}{24} = \\frac{1}{8}$. Zatim se sabira i oduzima: $\\frac{3}{4} + \\frac{1}{8} - \\frac{1}{3} = \\frac{18}{24} + \\frac{3}{24} - \\frac{8}{24} = \\frac{13}{24}$."
   },
   {
     "id": "mat-izraz-sa-racionalnim-brojevima-q4",
@@ -918,7 +918,7 @@
     "topic": "mat-citanje-tabele-i-grafikona",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Na stubičastom dijagramu je broj kolača koje je prodavnica prodala u šest dana. Ako bi se ti podaci prikazali kružnim dijagramom, koliko procenata celog kruga bi činila subota?",
+    "prompt": "Na stubičastom dijagramu je broj kolača koje je prodavnica prodala u šest dana. Koliki procenat svih prodatih kolača je prodato u subotu? Upiši broj procenata.",
     "figure": {
       "kind": "bars",
       "title": "Prodato kolača",
@@ -933,16 +933,16 @@
       "values": [
         20,
         30,
-        25,
         35,
-        30,
+        45,
+        50,
         60
       ],
-      "alt": "Stubičasti dijagram Prodato kolača sa 6 stubića. Ponedeljak: 20 kolača. Utorak: 30 kolača. Sreda: 25 kolača. Četvrtak: 35 kolača. Petak: 30 kolača. Subota: 60 kolača."
+      "alt": "Stubičasti dijagram Prodato kolača sa 6 stubića. Ponedeljak: 20 kolača. Utorak: 30 kolača. Sreda: 35 kolača. Četvrtak: 45 kolača. Petak: 50 kolača. Subota: 60 kolača."
     },
-    "answer": "30",
-    "check": "(/ (* 100 60) (+ 20 30 25 35 30 60))",
-    "explanation": "Ukupno je prodato $20 + 30 + 25 + 35 + 30 + 60 = 200$ kolača. Subota je $60$ od $200$, to jest $\\frac{60}{200} = \\frac{30}{100}$, pa bi činila $30\\,\\%$ kruga."
+    "answer": "25",
+    "check": "(/ (* 100 60) (+ 20 30 35 45 50 60))",
+    "explanation": "Ukupno je prodato $20 + 30 + 35 + 45 + 50 + 60 = 240$ kolača. Subota je $60$ od $240$: $\\frac{60}{240} = \\frac{1}{4}$, pa je u subotu prodato $25\\,\\%$ svih kolača."
   },
   {
     "id": "mat-proporcija-q1",
@@ -1177,24 +1177,28 @@
     "topic": "mat-jednakokraki-i-jednakostranicni-trougao",
     "level": "basic",
     "type": "choice",
-    "prompt": "Trougao ima stranice dugačke $7\\text{ cm}$, $7\\text{ cm}$ i $10\\text{ cm}$. Kakav je ovaj trougao po stranicama?",
+    "prompt": "Trougao ima stranice dugačke $7\\text{ cm}$, $7\\text{ cm}$ i $10\\text{ cm}$. Koja tvrdnja o tom trouglu je tačna?",
     "choices": [
       {
         "id": "a",
-        "text": "raznostranični"
+        "text": "Sva tri njegova ugla su jednaka."
       },
       {
         "id": "b",
-        "text": "jednakokraki"
+        "text": "Njegovi uglovi uz osnovicu su jednaki, a osnovica mu je dugačka $10\\text{ cm}$."
       },
       {
         "id": "c",
-        "text": "jednakostranični"
+        "text": "Njegovi uglovi uz osnovicu su jednaki, a osnovica mu je dugačka $7\\text{ cm}$."
+      },
+      {
+        "id": "d",
+        "text": "Sva tri njegova ugla su različita."
       }
     ],
     "answer": "b",
-    "check": "jednakokraki",
-    "explanation": "Dve stranice ovog trougla su jednake, a treća je od njih duža, pa je trougao jednakokraki."
+    "check": "Njegovi uglovi uz osnovicu su jednaki, a osnovica mu je dugačka $10\\text{ cm}$.",
+    "explanation": "Dve jednake stranice, po $7\\text{ cm}$, kraci su, pa je trougao jednakokraki, a treća stranica, od $10\\text{ cm}$, osnovica. Uglovi uz osnovicu jednakokrakog trougla su jednaki. Svaka tri ugla bila bi jednaka samo u jednakostraničnom trouglu."
   },
   {
     "id": "mat-jednakokraki-i-jednakostranicni-trougao-q3",
@@ -1579,10 +1583,10 @@
     "topic": "mat-konstrukcija-uglova",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Pri izradi makete krova Ana je transporterom izmerila ugao koji krovna daska zaklapa s podlogom. Jedan krak ugla pokazivao je $0$, a drugi $40$ na jednoj skali i $140$ na drugoj; ugao je oštar. Ana je zatim šestarom konstruisala simetralu tog ugla. Koliko iznosi svaka njegova polovina? Upiši broj stepeni.",
-    "answer": "20",
-    "check": "(/ 40 2)",
-    "explanation": "Oštar ugao manji je od $90^\\circ$, pa ugao iznosi $40^\\circ$, a ne $140^\\circ$. Simetrala deli ugao na dva jednaka dela: $40^\\circ : 2 = 20^\\circ$."
+    "prompt": "Ana za ukras konstruiše uglove. Šestarom je konstruisala ugao od $60^\\circ$ i podelila ga simetralom na dva jednaka ugla. Uz jednu polovinu nadovezala je ugao od $45^\\circ$. Koliko stepeni iznosi ugao koji je pri tome nastao? Upiši broj stepeni.",
+    "answer": "75",
+    "check": "(+ (/ 60 2) 45)",
+    "explanation": "Simetrala deli ugao od $60^\\circ$ na dva ugla po $30^\\circ$. Kad se uz jednu polovinu nadoveže ugao od $45^\\circ$, nastaje ugao od $30^\\circ + 45^\\circ = 75^\\circ$."
   },
   {
     "id": "mat-konstrukcija-uglova-q4",

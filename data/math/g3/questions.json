@@ -156,7 +156,7 @@
     ],
     "answer": "b",
     "check": "427 + 175 = 602",
-    "explanation": "Razliku proverava sabiranjem sa umanjiocem: $427 + 175 = 602$. Dobija se broj od kog se oduzimalo, pa je rezultat tačan."
+    "explanation": "Rezultat oduzimanja proverava se sabiranjem: $427 + 175 = 602$. Kad se dobije broj od kog se oduzimalo, rezultat je tačan."
   },
   {
     "id": "mat-mnozenje-jednocifrenim-brojem-q1",
@@ -1334,7 +1334,7 @@
     ],
     "answer": "a",
     "check": "naspramne stranice",
-    "explanation": "Dve duže stranice dugačke su po $7\\text{ cm}$, a dve kraće po $4\\text{ cm}$. Jednake su, dakle, i dve duže i dve kraće: stranice koje leže jedna naspram druge.",
+    "explanation": "Dve duže stranice dugačke su po $7\\text{ cm}$, a dve kraće po $4\\text{ cm}$. Jednake su i dve duže i dve kraće: to su stranice koje leže jedna naspram druge.",
     "figure": {
       "kind": "polygon",
       "vertices": [

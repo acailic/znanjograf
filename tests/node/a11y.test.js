@@ -1,7 +1,8 @@
 // tests/node/a11y.test.js - what the accessibility audit of 30 November 2026
 // found and fixed, kept in place: the progress bar of a diagnosis is named, the
-// graph of a topic's surroundings is one landmark, and the review sheet keeps
-// the order of its heading levels, their size, and its heading while it loads.
+// graph of a topic's surroundings is one landmark, the review sheet keeps the
+// order of its heading levels, their size, and its heading while it loads, the
+// skip link is hidden by its own height, and the legends of the map are groups.
 // The two page modules start the page as soon as they are imported, so their
 // markup is read from the source. Nothing here depends on the order of
 // attributes, on where a line breaks, or on the order of style declarations.
@@ -87,4 +88,30 @@ test("the review sheet keeps its heading while the sheet loads", () => {
   assert.ok(rule, "no rule holds the size of the headings that were fourth-level");
   assert.match(rule[1], /font-size: 1em;/);
   assert.match(rule[1], /font-weight: 700;/);
+});
+
+test("the skip link is hidden by its own height, not by a fixed number of pixels", () => {
+  const css = read("site/css/zg.css");
+  const hidden = css.match(/\.zg-skip\s*\{([^}]*)\}/);
+  assert.ok(hidden, "no rule hides the skip link");
+  const moved = hidden[1].match(/transform:\s*translateY\(calc\(-100% - ([\d.]+)rem\)\);/);
+  assert.ok(moved, "the link is not moved up by its own height and a little more");
+  assert.doesNotMatch(hidden[1], /top:\s*-\d/, "the link is pushed up by a number of pixels, which text twice the size can outrun");
+  // However tall the link grows, its bottom edge stays above the page only if it is moved up by at least its distance from the top.
+  const placed = hidden[1].match(/top:\s*([\d.]+)rem;/);
+  assert.ok(placed, "the place of the link is not given in rem");
+  assert.ok(Number(moved[1]) >= Number(placed[1]), "the link is not moved up by at least its distance from the top of the page");
+  const shown = css.match(/\.zg-skip:focus\s*\{([^}]*)\}/);
+  assert.ok(shown, "no rule shows the skip link once it has the focus");
+  assert.match(shown[1], /transform:\s*none;/);
+});
+
+test("the legends of the map are groups, so that they may carry a name", () => {
+  // The legends live in their own module since the evening of 30 November 2026.
+  const legends = (read("site/js/ui/mastery.js").match(/<div[^>]*>/g) || []).filter((tag) => /(?<=[\s"'])zg-legend(?=[\s"'])/.test(tag));
+  assert.equal(legends.length, 2, "the map has two legends: of the verdicts and of the progress of a grade");
+  for (const tag of legends) {
+    assert.match(tag, /role="group"/, "a plain div may not carry aria-label");
+    assert.match(tag, /aria-label="\$\{esc\(t\("map\.(legend|progress)\.title"\)\)\}"/);
+  }
 });

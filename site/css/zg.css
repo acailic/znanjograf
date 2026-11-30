@@ -318,11 +318,14 @@ svg {
 
 /* ----- header ------------------------------------------------------------------------ */
 
+/* Hidden above the page by its own height, not by a fixed number of pixels: with the text twice the size on a narrow
+   screen the label wraps onto two lines, and a link pushed up by a hundred pixels then showed over the header. */
 .zg-skip {
   position: absolute;
-  top: -100px;
+  top: 0.75rem;
   left: 0.75rem;
   z-index: 10;
+  transform: translateY(calc(-100% - 1.5rem));
   display: inline-flex;
   align-items: center;
   min-height: var(--zg-target);
@@ -334,7 +337,7 @@ svg {
 }
 
 .zg-skip:focus {
-  top: 0.75rem;
+  transform: none;
 }
 
 .zg-header {

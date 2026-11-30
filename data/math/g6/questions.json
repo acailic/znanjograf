@@ -1276,28 +1276,28 @@
     "topic": "mat-visina-trougla",
     "level": "basic",
     "type": "choice",
-    "prompt": "Za školski list crtaš trougao $ABC$ i treba šestarom da povučeš visinu iz temena $A$ na pravu $BC$. Teme $A$ ne leži na pravoj $BC$. Koji je ispravan postupak?",
+    "prompt": "Za školski list crtaš trougao $ABC$ i treba šestarom da povučeš visinu iz temena $A$ na pravu $BC$. Teme $A$ ne leži na pravoj $BC$. Šestarom si opišao luk sa centrom u $A$ koji seče pravu $BC$ u tačkama $P$ i $Q$. Koji je sledeći korak?",
     "choices": [
       {
         "id": "a",
-        "text": "Opiši luk sa centrom u $A$ koji seče stranice $AB$ i $AC$ u po jednoj tački. Iz tih tačaka opiši jednake lukove i spoji $A$ sa njihovim presekom."
+        "text": "Iz $P$ i iz $Q$ opišeš lukove različitih poluprečnika i teme $A$ spojiš s njihovim presekom."
       },
       {
         "id": "b",
-        "text": "Opiši jednake lukove sa centrima u $B$ i $C$; prava kroz njihove preseke seče stranicu $BC$ u središtu. Spoji to središte sa temenom $A$."
+        "text": "Teme $A$ spojiš sa sredinom stranice $BC$."
       },
       {
         "id": "c",
-        "text": "Opiši iz $B$ i iz $C$ jednake lukove koji se seku u dve tačke. Spoji te dve tačke pravom."
+        "text": "Iz temena $A$ opišeš novi luk koji seče stranice $AB$ i $AC$, pa iz tih tačaka opišeš jednake lukove i spojiš $A$ s njihovim presekom."
       },
       {
         "id": "d",
-        "text": "Opiši luk sa centrom u $A$ koji seče pravu $BC$ u dve tačke. Iz tih dve tačke opiši lukove istog poluprečnika, sa druge strane prave od $A$. Spoji $A$ sa presekom tih lukova."
+        "text": "Iz $P$ i iz $Q$ opišeš lukove istog poluprečnika i teme $A$ spojiš s njihovim presekom."
       }
     ],
     "answer": "d",
-    "check": "Opiši luk sa centrom u $A$ koji seče pravu $BC$ u dve tačke. Iz tih dve tačke opiši lukove istog poluprečnika, sa druge strane prave od $A$. Spoji $A$ sa presekom tih lukova.",
-    "explanation": "Luk sa centrom u $A$ seče pravu $BC$ u dve tačke koje su jednako udaljene od $A$. Presek druga dva luka jednako je udaljen od tih tačaka, pa i $A$ i taj presek leže na simetrali duži između njih. Ta simetrala je normala na pravu $BC$, a duž od $A$ do te prave jeste visina, a ne težišnica, simetrala stranice ili simetrala ugla."
+    "check": "Iz $P$ i iz $Q$ opišeš lukove istog poluprečnika i teme $A$ spojiš s njihovim presekom.",
+    "explanation": "Tačke $P$ i $Q$ na pravoj $BC$ jednako su udaljene od $A$. Presek jednakih lukova iz $P$ i $Q$ jednako je udaljen od njih, pa i on i teme $A$ leže na pravoj normalnoj na $BC$: duž od $A$ do prave $BC$ jeste visina. Spoj sa sredinom $BC$ bio bi težišnica, a lukovi iz tačaka na $AB$ i $AC$ simetralu ugla."
   },
   {
     "id": "mat-visina-trougla-q3",
@@ -1555,28 +1555,28 @@
     "topic": "mat-konstrukcija-uglova",
     "level": "basic",
     "type": "choice",
-    "prompt": "Kako šestarom i lenjirom konstruišeš ugao od $60^\\circ$?",
+    "prompt": "Luka šestarom i lenjirom konstruiše ugao od $60^\\circ$. Nacrtao je polupravu s temenom $A$ i iz $A$ opišao luk koji seče polupravu u tački $B$. Koji je sledeći korak?",
     "choices": [
       {
         "id": "a",
-        "text": "Nacrtaj polupravu sa temenom $A$ i iz $A$ opiši luk koji seče polupravu u tački $B$. Iz $B$, manjim poluprečnikom, opiši drugi luk koji seče prvi u tački $C$. Spoji $A$ i $C$."
+        "text": "Iz tačke $B$, manjim poluprečnikom, opiše drugi luk koji seče prvi luk."
       },
       {
         "id": "b",
-        "text": "Nacrtaj polupravu sa temenom $A$ i konstruiši uz nju pravi ugao u $A$. Opiši luk sa centrom u $A$ koji seče kracove pravog ugla u dve tačke, pa iz njih opiši jednake lukove i spoji $A$ sa njihovim presekom."
+        "text": "Iz tačke $B$, većim poluprečnikom, opiše drugi luk koji seče prvi luk."
       },
       {
         "id": "c",
-        "text": "Nacrtaj polupravu sa temenom $A$ i iz $A$ opiši luk koji seče polupravu u tački $B$. Iz $B$, istim poluprečnikom, opiši drugi luk koji seče prvi u tački $C$. Spoji $A$ i $C$."
+        "text": "Iz tačke $B$, istim poluprečnikom, opiše drugi luk koji seče prvi luk."
       },
       {
         "id": "d",
-        "text": "Nacrtaj polupravu sa temenom $A$ i iz $A$ opiši luk koji seče polupravu u tački $B$. Iz $B$, istim poluprečnikom, opiši drugi luk koji seče prvi u tački $C$. Spoji $B$ i $C$."
+        "text": "Iz temena $A$, većim poluprečnikom, opiše novi luk iznad poluprave."
       }
     ],
     "answer": "c",
-    "check": "Nacrtaj polupravu sa temenom $A$ i iz $A$ opiši luk koji seče polupravu u tački $B$. Iz $B$, istim poluprečnikom, opiši drugi luk koji seče prvi u tački $C$. Spoji $A$ i $C$.",
-    "explanation": "Sve tri stranice trougla $ABC$ jednake su poluprečniku lukova, pa je trougao jednakostranični. Zato ugao pri temenu $A$ iznosi $60^\\circ$."
+    "check": "Iz tačke $B$, istim poluprečnikom, opiše drugi luk koji seče prvi luk.",
+    "explanation": "Iz $B$ se opisuje luk istim poluprečnikom: njegov presek s prvim lukom je teme $C$, i $AB$, $AC$ i $BC$ su tada jednaki poluprečniku, pa je trougao $ABC$ jednakostranični, a ugao pri temenu $A$ iznosi $60^\\circ$."
   },
   {
     "id": "mat-konstrukcija-uglova-q3",
@@ -1593,28 +1593,28 @@
     "topic": "mat-konstrukcija-uglova",
     "level": "standard",
     "type": "choice",
-    "prompt": "Za školski list Luka treba da nacrta ugao od $100^\\circ$ i da ga simetralom podeli na dva jednaka ugla. Koji postupak je ispravan?",
+    "prompt": "Ana hoće da konstruiše ugao od $15^\\circ$. Šestarom je konstruisala ugao od $60^\\circ$ i podelila ga simetralom na dva jednaka ugla. Koji je sledeći korak?",
     "choices": [
       {
         "id": "a",
-        "text": "Transporterom nacrtaj ugao od $100^\\circ$. Iz temena opiši luk koji seče krakove u dve tačke, pa iz njih opiši lukove različitih poluprečnika i spoji teme sa njihovim presekom."
+        "text": "Šestarom podeli ceo ugao od $60^\\circ$ na tri jednaka ugla."
       },
       {
         "id": "b",
-        "text": "Transporterom nacrtaj ugao od $100^\\circ$. Iz temena opiši luk koji seče krakove u dve tačke, pa iz njih opiši jednake lukove i spoji teme sa njihovim presekom."
+        "text": "Simetralom podeli jednu polovinu na dva jednaka ugla."
       },
       {
         "id": "c",
-        "text": "Transporterom nacrtaj ugao od $100^\\circ$, pa transporterom uz jedan krak nacrtaj približno pola ugla i smatraj da je ugao podeljen na dva jednaka dela."
+        "text": "Uz jednu polovinu nadoveže ugao od $60^\\circ$."
       },
       {
         "id": "d",
-        "text": "Šestarom i lenjirom nadoveži poznate uglove iz konstrukcija dok ne dobiješ ugao od $100^\\circ$, pa šestarom konstruiši simetralu."
+        "text": "Uz ceo ugao od $60^\\circ$ nadoveže drugi ugao od $60^\\circ$."
       }
     ],
     "answer": "b",
-    "check": "Transporterom nacrtaj ugao od $100^\\circ$. Iz temena opiši luk koji seče krakove u dve tačke, pa iz njih opiši jednake lukove i spoji teme sa njihovim presekom.",
-    "explanation": "Iz uglova od $90^\\circ$ i $60^\\circ$ i njihovih simetrala ne može se dobiti ugao od $100^\\circ$, pa se on crta transporterom. Simetrala ga zatim deli na dva jednaka ugla, po $50^\\circ$."
+    "check": "Simetralom podeli jednu polovinu na dva jednaka ugla.",
+    "explanation": "Polovine ugla od $60^\\circ$ iznose po $30^\\circ$. Simetrala jedne polovine daje dva ugla po $30^\\circ : 2 = 15^\\circ$, a to Ana i traži. Deljenje na tri dela i nadovezivanje uglova ne daju ugao od $15^\\circ$."
   },
   {
     "id": "mat-konstrukcija-trougla-po-elementima-q1",
@@ -1659,56 +1659,56 @@
     "topic": "mat-konstrukcija-trougla-po-elementima",
     "level": "standard",
     "type": "choice",
-    "prompt": "Za školski list o mostovima Ana konstruiše trouglasti nosač $ABC$ iz stranica $AB = 5\\text{ cm}$ i $AC = 6\\text{ cm}$ i ugla od $60^\\circ$ između njih. Koji je ispravan postupak?",
+    "prompt": "Za školski list o mostovima Ana konstruiše trouglasti nosač $ABC$ iz stranica $AB = 5\\text{ cm}$ i $AC = 6\\text{ cm}$ i ugla od $60^\\circ$ između njih. Šestarom je konstruisala ugao od $60^\\circ$ s temenom $A$. Koji je sledeći korak?",
     "choices": [
       {
         "id": "a",
-        "text": "Nacrtaj duž $AB = 5\\text{ cm}$, pa iz $A$ opiši luk poluprečnika $6\\text{ cm}$ i na njemu uzmi teme $C$. Spoji $B$ i $C$."
+        "text": "Iz temena $A$ opiše luk poluprečnika $6\\text{ cm}$ i na njemu uzme proizvoljnu tačku za teme $C$."
       },
       {
         "id": "b",
-        "text": "Šestarom konstruiši pravi ugao sa temenom $A$. Lenjirom na krakovima odloži $AB = 5\\text{ cm}$ i $AC = 6\\text{ cm}$. Spoji $B$ i $C$."
+        "text": "Lenjirom na jednom kraku odloži i duž $AB = 5\\text{ cm}$ i duž $AC = 6\\text{ cm}$."
       },
       {
         "id": "c",
-        "text": "Šestarom konstruiši ugao od $60^\\circ$ sa temenom $A$. Lenjirom na jednom kraku odloži $AB = 5\\text{ cm}$ i $AC = 6\\text{ cm}$. Spoji $B$ i $C$."
+        "text": "Spoji krajnje tačke krakova i time završi nosač."
       },
       {
         "id": "d",
-        "text": "Šestarom konstruiši ugao od $60^\\circ$ sa temenom $A$. Lenjirom na krakovima odloži $AB = 5\\text{ cm}$ i $AC = 6\\text{ cm}$. Spoji $B$ i $C$."
+        "text": "Lenjirom na jednom kraku odloži duž $AB = 5\\text{ cm}$, a na drugom duž $AC = 6\\text{ cm}$."
       }
     ],
     "answer": "d",
-    "check": "Šestarom konstruiši ugao od $60^\\circ$ sa temenom $A$. Lenjirom na krakovima odloži $AB = 5\\text{ cm}$ i $AC = 6\\text{ cm}$. Spoji $B$ i $C$.",
-    "explanation": "Trougao se konstruiše iz dve stranice i ugla između njih: prvo se šestarom konstruiše ugao od $60^\\circ$, zatim se na njegovim krakovima odlože dužine stranica, pa se spoje njihovi krajevi."
+    "check": "Lenjirom na jednom kraku odloži duž $AB = 5\\text{ cm}$, a na drugom duž $AC = 6\\text{ cm}$.",
+    "explanation": "Ugao između stranica već je konstruisan, pa se stranice odlažu na krakovima: $AB = 5\\text{ cm}$ na jednom, $AC = 6\\text{ cm}$ na drugom, a krajevi se zatim spoje. Tačke na jednom kraku ili na proizvoljnom mestu luka ne bi dale ugao od $60^\\circ$ između stranica."
   },
   {
     "id": "mat-konstrukcija-trougla-po-elementima-q4",
     "topic": "mat-konstrukcija-trougla-po-elementima",
     "level": "standard",
     "type": "choice",
-    "prompt": "Za girlandu Luka treba da konstruiše jednakostranični trougao sa stranicom od $4\\text{ cm}$, pri čemu hoće da iskoristi konstrukciju ugla od $60^\\circ$. Koji postupak je ispravan?",
+    "prompt": "Ana konstruiše trougao $ABC$ iz stranica $AB = 5\\text{ cm}$, $BC = 3\\text{ cm}$ i $CA = 4\\text{ cm}$. Nacrtala je stranicu $AB$. Koji je sledeći korak?",
     "choices": [
       {
         "id": "a",
-        "text": "Konstruiši ugao od $30^\\circ$, pa na njegovim krakovima odloži po $4\\text{ cm}$ i spoji krajeve duži."
+        "text": "Iz temena $A$ opiše luk poluprečnika $3\\text{ cm}$."
       },
       {
         "id": "b",
-        "text": "Konstruiši ugao od $60^\\circ$, pa na jednom kraku odloži $4\\text{ cm}$ i još $4\\text{ cm}$ i spoji dobijene tačke."
+        "text": "Iz temena $A$ opiše luk poluprečnika $5\\text{ cm}$."
       },
       {
         "id": "c",
-        "text": "Konstruiši ugao od $60^\\circ$, pa na njegovim krakovima odloži po $4\\text{ cm}$ i spoji krajeve duži."
+        "text": "Iz temena $A$ opiše luk poluprečnika $4\\text{ cm}$."
       },
       {
         "id": "d",
-        "text": "Konstruiši pravi ugao, pa na krakovima odloži po $4\\text{ cm}$ i spoji krajeve duži."
+        "text": "Iz temena $B$ opiše luk poluprečnika $4\\text{ cm}$."
       }
     ],
     "answer": "c",
-    "check": "Konstruiši ugao od $60^\\circ$, pa na njegovim krakovima odloži po $4\\text{ cm}$ i spoji krajeve duži.",
-    "explanation": "Svaki ugao jednakostraničnog trougla iznosi $60^\\circ$. Zato se konstruiše ugao od $60^\\circ$, na njegovim krakovima odloži po $4\\text{ cm}$ i spoje krajevi: treća stranica je onda takođe $4\\text{ cm}$."
+    "check": "Iz temena $A$ opiše luk poluprečnika $4\\text{ cm}$.",
+    "explanation": "Stranica $CA$ polazi od temena $A$ i iznosi $4\\text{ cm}$, pa se iz $A$ opiše luk poluprečnika $4\\text{ cm}$: na njemu leži teme $C$. Posle toga se iz temena $B$ opiše luk poluprečnika $BC = 3\\text{ cm}$, a presek lukova je teme $C$."
   },
   {
     "id": "mat-podudarnost-trouglova-q1",
@@ -1775,7 +1775,7 @@
       },
       {
         "id": "c",
-        "text": "Nisu podudarni, jer se iz datih podataka ne može dokazati podudarnost."
+        "text": "Nisu podudarni, jer treća stranica jednog trougla nije jednaka trećoj stranici drugog trougla."
       },
       {
         "id": "d",

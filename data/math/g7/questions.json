@@ -27,6 +27,10 @@
       {
         "id": "c",
         "text": "$0{,}8$"
+      },
+      {
+        "id": "d",
+        "text": "$-0{,}8$"
       }
     ],
     "answer": "a",
@@ -90,19 +94,19 @@
     "choices": [
       {
         "id": "a",
-        "text": "Ima, oba rešenja su racionalni brojevi."
+        "text": "Ima: oba rešenja su racionalni brojevi."
       },
       {
         "id": "b",
-        "text": "Nema, ali ima dva iracionalna rešenja."
+        "text": "Nema: oba rešenja su iracionalni brojevi."
       },
       {
         "id": "c",
-        "text": "Nema nijedno rešenje."
+        "text": "Nema: jednačina nema nijedno rešenje."
       }
     ],
     "answer": "b",
-    "check": "Nema, ali ima dva iracionalna rešenja.",
+    "check": "Nema: oba rešenja su iracionalni brojevi.",
     "explanation": "Jednačina $x^2 = a$ ima racionalna rešenja samo kad je $a$ kvadrat racionalnog broja. Broj $3$ nije kvadrat nijednog racionalnog broja, pa su rešenja $x = \\sqrt{3}$ i $x = -\\sqrt{3}$ iracionalni brojevi.",
     "points_to": {
       "a": "mat-kvadrat-racionalnog-broja",
@@ -138,7 +142,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "$\\sqrt{36}$"
+        "text": "$-\\sqrt{36}$"
       },
       {
         "id": "b",
@@ -146,16 +150,16 @@
       },
       {
         "id": "c",
-        "text": "$\\sqrt{29}$"
+        "text": "$\\sqrt{7}$"
       },
       {
         "id": "d",
-        "text": "$\\sqrt{100}$"
+        "text": "$\\sqrt{0{,}49}$"
       }
     ],
     "answer": "c",
-    "check": "\\sqrt{29}",
-    "explanation": "$5^2 = 25$, a $6^2 = 36$, pa $29$ nije kvadrat nijednog prirodnog broja. Kvadratni koren prirodnog broja koji nije kvadrat prirodnog broja nije racionalan, pa je $\\sqrt{29}$ iracionalan. Racionalni su $\\sqrt{36} = 6$, $\\frac{22}{7}$ i $\\sqrt{100} = 10$."
+    "check": "\\sqrt{7}",
+    "explanation": "$2^2 = 4$, a $3^2 = 9$, pa $7$ nije kvadrat nijednog prirodnog broja. Kvadratni koren prirodnog broja koji nije kvadrat prirodnog broja nije racionalan, pa je $\\sqrt{7}$ iracionalan. Racionalni su $-\\sqrt{36} = -6$, $\\sqrt{0{,}49} = 0{,}7$ i razlomak $\\frac{22}{7}$."
   },
   {
     "id": "mat-realni-brojevi-q2",
@@ -180,18 +184,18 @@
       },
       {
         "id": "b",
-        "text": "između $-4$ i $-3$"
+        "text": "između $3$ i $4$"
       },
       {
         "id": "c",
-        "text": "između $-5$ i $-4$"
+        "text": "između $-4$ i $-3$"
       },
       {
         "id": "d",
-        "text": "između $-10$ i $-9$"
+        "text": "između $2$ i $3$"
       }
     ],
-    "answer": "b",
+    "answer": "c",
     "check": "između $-4$ i $-3$",
     "explanation": "$\\sqrt{6{,}25} = 2{,}5$ i $\\sqrt{\\frac{49}{4}} = 3{,}5$, pa je $-\\sqrt{\\frac{49}{4}}$ najmanji, a $-\\sqrt{6{,}25}$ najveći od ta tri broja; između njih leži $-\\sqrt{10}$. Pošto je $3^2 = 9 < 10 < 16 = 4^2$, važi $3 < \\sqrt{10} < 4$, pa taj broj leži između $-4$ i $-3$."
   },
@@ -262,15 +266,15 @@
       },
       {
         "id": "b",
-        "text": "To je racionalan broj između $-12$ i $-11$."
-      },
-      {
-        "id": "c",
         "text": "To je iracionalan broj između $-11$ i $-10$."
       },
       {
+        "id": "c",
+        "text": "To je iracionalan broj između $11$ i $12$."
+      },
+      {
         "id": "d",
-        "text": "To je iracionalan broj između $-130$ i $-129$."
+        "text": "To je iracionalan broj između $10$ i $11$."
       }
     ],
     "answer": "a",
@@ -301,11 +305,15 @@
       },
       {
         "id": "b",
-        "text": "$0{,}1$"
+        "text": "$0{,}0005$"
       },
       {
         "id": "c",
         "text": "$0{,}005$"
+      },
+      {
+        "id": "d",
+        "text": "$0{,}001$"
       }
     ],
     "answer": "c",
@@ -329,7 +337,7 @@
       },
       {
         "id": "c",
-        "text": "Zapis je $3{,}16$ m, a najveća apsolutna greška je $0{,}005$ m."
+        "text": "Zapis je $3{,}1$ m, a najveća apsolutna greška je $0{,}1$ m."
       },
       {
         "id": "d",
@@ -374,11 +382,15 @@
       },
       {
         "id": "b",
-        "text": "$a^{8}$"
+        "text": "$a^{9}$"
       },
       {
         "id": "c",
         "text": "$a^{6}$"
+      },
+      {
+        "id": "d",
+        "text": "$a^{8}$"
       }
     ],
     "answer": "c",
@@ -433,6 +445,10 @@
       {
         "id": "c",
         "text": "$10\\sqrt{3}$"
+      },
+      {
+        "id": "d",
+        "text": "$10\\sqrt{6}$"
       }
     ],
     "answer": "a",
@@ -466,7 +482,7 @@
       },
       {
         "id": "c",
-        "text": "$12\\sqrt{2}$"
+        "text": "$-7\\sqrt{2}$"
       },
       {
         "id": "d",
@@ -496,7 +512,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "$4 \\cdot 12$"
+        "text": "$4 \\cdot (12 : 2)$"
       },
       {
         "id": "b",
@@ -508,7 +524,7 @@
       },
       {
         "id": "d",
-        "text": "$12^2$"
+        "text": "$2 \\cdot (12 : 2)$"
       }
     ],
     "answer": "c",
@@ -800,19 +816,23 @@
     "choices": [
       {
         "id": "a",
-        "text": "Ugao nije pravi, jer je $8 + 15 = 23$, a ne $17$."
+        "text": "Ugao nije pravi, jer je zbir kvadrata kraćih letvica veći od kvadrata najduže."
       },
       {
         "id": "b",
-        "text": "Ugao je pravi, jer je $8^2 + 15^2 = 17^2$."
+        "text": "Ugao je pravi, jer je zbir kvadrata kraćih letvica jednak kvadratu najduže."
       },
       {
         "id": "c",
-        "text": "Ugao nije pravi, jer je $8^2 + 15^2 = 289$, a ne $17$."
+        "text": "Ugao nije pravi, jer je zbir kvadrata kraćih letvica manji od kvadrata najduže."
+      },
+      {
+        "id": "d",
+        "text": "Ugao je pravi, jer je zbir kvadrata kraćih letvica veći od kvadrata najduže."
       }
     ],
     "answer": "b",
-    "check": "Ugao je pravi, jer je $8^2 + 15^2 = 17^2$.",
+    "check": "Ugao je pravi, jer je zbir kvadrata kraćih letvica jednak kvadratu najduže.",
     "explanation": "Obrat Pitagorine teoreme poredi kvadrate stranica: $8^2 + 15^2 = 64 + 225 = 289$ i $17^2 = 289$. Zbir kvadrata kraćih stranica jednak je kvadratu najduže, pa je trougao pravougli."
   },
   {
@@ -834,24 +854,24 @@
     "choices": [
       {
         "id": "a",
-        "text": "To je iracionalan broj između $5$ i $6$."
+        "text": "Dužina $AB$ je $\\sqrt{34}$ m."
       },
       {
         "id": "b",
-        "text": "To je broj $4$."
+        "text": "Dužina $AB$ je $4$ m."
       },
       {
         "id": "c",
-        "text": "To je broj $8$."
+        "text": "Dužina $AB$ je $8$ m."
       },
       {
         "id": "d",
-        "text": "To je racionalan broj između $5$ i $6$."
+        "text": "Dužina $AB$ je $\\sqrt{8}$ m."
       }
     ],
     "answer": "a",
-    "check": "To je iracionalan broj između $5$ i $6$.",
-    "explanation": "Letvica $MN$ je paralelna s $BC$, pa su uglovi $AMN$ i $ABC$ uporedni i jednaki: oba iznose $31^\\circ$. Treći ugao je $180^\\circ - 59^\\circ - 31^\\circ = 90^\\circ$, pa je $AB$ hipotenuza. $AB = \\sqrt{3^2 + 5^2} = \\sqrt{34}$; pošto je $25 < 34 < 36$, a $34$ nije kvadrat racionalnog broja, $AB$ je iracionalan broj između $5$ i $6$.",
+    "check": "Dužina $AB$ je $\\sqrt{34}$ m.",
+    "explanation": "Letvica $MN$ je paralelna s $BC$, pa su uglovi $AMN$ i $ABC$ saglasni i jednaki: oba iznose $31^\\circ$. Treći ugao je $180^\\circ - 59^\\circ - 31^\\circ = 90^\\circ$, pa je $AB$ hipotenuza. Zato je $AB = \\sqrt{3^2 + 5^2} = \\sqrt{34}$ m.",
     "points_to": {
       "b": "mat-uglovi-trougla"
     }
@@ -917,15 +937,15 @@
       },
       {
         "id": "b",
-        "text": "Nova tačka leži tačno na $5$."
+        "text": "Nova tačka leži između $2$ i $3$."
       },
       {
         "id": "c",
-        "text": "Nova tačka leži između $4$ i $5$."
+        "text": "Nova tačka leži između $5$ i $6$."
       },
       {
         "id": "d",
-        "text": "Nova tačka leži tačno na $13$."
+        "text": "Nova tačka leži između $6$ i $7$."
       }
     ],
     "answer": "a",
@@ -1282,22 +1302,22 @@
     "choices": [
       {
         "id": "a",
-        "text": "$3x(2x + 3)$"
+        "text": "$3x(2x + 9)$"
       },
       {
         "id": "b",
-        "text": "$3(2x^2 + 3x)$"
+        "text": "$3x(2x + 3)$"
       },
       {
         "id": "c",
-        "text": "$x(6x + 9)$"
+        "text": "$3x(2x + 3x)$"
       },
       {
         "id": "d",
-        "text": "$3x(2x + 3x)$"
+        "text": "$3x(2x + 9x)$"
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "check": "3x(2x + 3)",
     "explanation": "Najveći zajednički delilac brojeva $6$ i $9$ je $3$, a svaki član ima i $x$. Zato je $6x^2 + 9x = 3x \\cdot 2x + 3x \\cdot 3 = 3x(2x + 3)$."
   },
@@ -1310,7 +1330,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "$(x - 6)^2$"
+        "text": "$(x - 6)(x - 6)$"
       },
       {
         "id": "b",
@@ -1318,7 +1338,11 @@
       },
       {
         "id": "c",
-        "text": "$x(x - 36)$"
+        "text": "$(x + 6)(x + 6)$"
+      },
+      {
+        "id": "d",
+        "text": "$(6 - x)(6 + x)$"
       }
     ],
     "answer": "b",
@@ -1364,11 +1388,11 @@
     "choices": [
       {
         "id": "a",
-        "text": "samo $x = 0$"
+        "text": "$x = 0$ ili $x = -3$"
       },
       {
         "id": "b",
-        "text": "samo $x = 3$"
+        "text": "$x = 3$ ili $x = -3$"
       },
       {
         "id": "c",
@@ -1418,20 +1442,24 @@
     "choices": [
       {
         "id": "a",
-        "text": "kvadrat"
+        "text": "trougao kome su sve stranice jednake"
       },
       {
         "id": "b",
-        "text": "jednakostraničan trougao"
+        "text": "trougao kome su svi uglovi jednaki"
       },
       {
         "id": "c",
-        "text": "romb"
+        "text": "četvorougao kome su sve stranice jednake"
+      },
+      {
+        "id": "d",
+        "text": "pravougaonik kome su dijagonale normalne"
       }
     ],
     "answer": "c",
-    "check": "romb",
-    "explanation": "Pravilan mnogougao ima sve stranice i sve uglove jednake. Romb ima jednake stranice, ali mu uglovi ne moraju biti jednaki, pa nije uvek pravilan; kvadrat i jednakostraničan trougao uvek su pravilni."
+    "check": "četvorougao kome su sve stranice jednake",
+    "explanation": "Pravilan mnogougao ima sve stranice i sve uglove jednake. Četvorougao sa svim stranicama jednakim je romb, a uglovi romba ne moraju biti jednaki, pa nije uvek pravilan. Trougao s jednakim stranicama ima i jednake uglove, i obrnuto, a pravougaonik s normalnim dijagonalama je kvadrat, pa su oni uvek pravilni."
   },
   {
     "id": "mat-mnogougao-i-vrste-q3",
@@ -1604,18 +1632,22 @@
     "choices": [
       {
         "id": "a",
-        "text": "$6$"
+        "text": "$36$"
       },
       {
         "id": "b",
-        "text": "$27$"
+        "text": "$54$"
       },
       {
         "id": "c",
-        "text": "$54$"
+        "text": "$27$"
+      },
+      {
+        "id": "d",
+        "text": "$72$"
       }
     ],
-    "answer": "b",
+    "answer": "c",
     "check": "(/ (* 9 (- 9 3)) 2)",
     "explanation": "Iz svakog temena polazi $9 - 3 = 6$ dijagonala, pa iz devet temena bude $9 \\cdot 6 = 54$. Pri tome se svaka dijagonala broji dva puta, po jednom sa svakog kraja, pa devetougao ima $54 : 2 = 27$ dijagonala."
   },
@@ -1729,18 +1761,22 @@
     "choices": [
       {
         "id": "a",
-        "text": "$30^\\circ$"
+        "text": "$1\\,800^\\circ$"
       },
       {
         "id": "b",
-        "text": "$75^\\circ$"
+        "text": "$135^\\circ$"
       },
       {
         "id": "c",
+        "text": "$1\\,620^\\circ$"
+      },
+      {
+        "id": "d",
         "text": "$150^\\circ$"
       }
     ],
-    "answer": "c",
+    "answer": "d",
     "check": "150^\\circ",
     "explanation": "Ugao u centru između dva susedna temena iznosi $360^\\circ : 12 = 30^\\circ$. Duži do krajeva jedne stranice čine jednakokraki trougao s tim uglom pri vrhu, pa je svaki ugao uz osnovicu $(180^\\circ - 30^\\circ) : 2 = 75^\\circ$, a unutrašnji ugao dvanaestougla čine dva takva ugla: $75^\\circ + 75^\\circ = 150^\\circ$."
   },
@@ -2086,19 +2122,23 @@
     "choices": [
       {
         "id": "a",
-        "text": "Trouglovi $ABM$ i $CBM$ podudarni su po stavu $SUS$: $AB = CB$, $AM = CM$, a $BM$ je zajednička stranica."
+        "text": "Po stavu $SUS$ ($AB = CB$, $\\angle ABM = \\angle CBM$, $BM$ zajednička) trouglovi $ABM$ i $CBM$ su podudarni, pa su uglovi $AMB$ i $CMB$ jednaki, a kao uporedni su pravi."
       },
       {
         "id": "b",
-        "text": "Trouglovi $ABM$ i $CBM$ podudarni su po stavu $SSS$: $AB = CB$, $AM = CM$, a $BM$ je zajednička stranica. Zato su jednaki uglovi $AMB$ i $CMB$, a njihov zbir je $180^\\circ$, pa je svaki od njih $90^\\circ$."
+        "text": "Po stavu $SSS$ ($AB = CB$, $AM = CM$, $BM$ zajednička) trouglovi $ABM$ i $CBM$ su podudarni, pa su uglovi $BAM$ i $BCM$ jednaki, a kao uporedni su pravi."
       },
       {
         "id": "c",
-        "text": "Duž $BM$ je visina jer povezuje teme $B$ sa stranicom $AC$."
+        "text": "Po stavu $SSS$ ($AB = CB$, $AM = CM$, $BM$ zajednička) trouglovi $ABM$ i $CBM$ su podudarni, pa su uglovi $AMB$ i $CMB$ jednaki, a kao uporedni su pravi."
+      },
+      {
+        "id": "d",
+        "text": "Po stavu $SUS$ ($AB = CB$, $\\angle ABM = \\angle CBM$, $BM$ zajednička) trouglovi $ABM$ i $CBM$ su podudarni, pa su uglovi $BAM$ i $BCM$ jednaki, a kao uporedni su pravi."
       }
     ],
-    "answer": "b",
-    "check": "Trouglovi $ABM$ i $CBM$ podudarni su po stavu $SSS$: $AB = CB$, $AM = CM$, a $BM$ je zajednička stranica. Zato su jednaki uglovi $AMB$ i $CMB$, a njihov zbir je $180^\\circ$, pa je svaki od njih $90^\\circ$.",
+    "answer": "c",
+    "check": "Po stavu $SSS$ ($AB = CB$, $AM = CM$, $BM$ zajednička) trouglovi $ABM$ i $CBM$ su podudarni, pa su uglovi $AMB$ i $CMB$ jednaki, a kao uporedni su pravi.",
     "explanation": "Poznate su tri para jednakih stranica: $AB = CB$, $AM = CM$ i zajednička stranica $BM$, pa trouglove povezuje stav $SSS$. Iz podudarnosti sledi da su uglovi $AMB$ i $CMB$ jednaki, a oni su susedni, pa je svaki od njih $180^\\circ : 2 = 90^\\circ$. Zato je $BM$ visina trougla."
   },
   {
@@ -2110,19 +2150,23 @@
     "choices": [
       {
         "id": "a",
-        "text": "Trouglovi $APH$ i $APK$ podudarni su po stavu $UUS$: imaju jednake uglove pri $A$ (simetrala), prave uglove pri $H$ i $K$ i zajedničku stranicu $AP$."
+        "text": "Po stavu $SUS$: jednake su stranice $AH$ i $AK$, jednaki su uglovi pri $A$, a stranica $AP$ je zajednička."
       },
       {
         "id": "b",
-        "text": "Trouglovi $APH$ i $APK$ podudarni su po stavu $SUS$, jer im je stranica $AP$ zajednička."
+        "text": "Po stavu $SSS$: jednake su stranice $AH$ i $AK$, jednake su stranice $PH$ i $PK$, a stranica $AP$ je zajednička."
       },
       {
         "id": "c",
-        "text": "Trouglovi $APH$ i $APK$ podudarni su po stavu $SSS$, jer su im sve stranice jednake."
+        "text": "Po stavu $SSU$: jednake su stranice $PH$ i $PK$, pravi su uglovi pri $H$ i $K$, a stranica $AP$ je zajednička."
+      },
+      {
+        "id": "d",
+        "text": "Po stavu $UUS$: jednaki su uglovi pri $A$, pravi su uglovi pri $H$ i $K$, a stranica $AP$ je zajednička."
       }
     ],
-    "answer": "a",
-    "check": "Trouglovi $APH$ i $APK$ podudarni su po stavu $UUS$: imaju jednake uglove pri $A$ (simetrala), prave uglove pri $H$ i $K$ i zajedničku stranicu $AP$.",
+    "answer": "d",
+    "check": "Po stavu $UUS$: jednaki su uglovi pri $A$, pravi su uglovi pri $H$ i $K$, a stranica $AP$ je zajednička.",
     "explanation": "Simetrala deli ugao pri $A$ na dva jednaka ugla, uglovi pri $H$ i $K$ su pravi, a stranica $AP$ je zajednička. Po stavu $UUS$ trouglovi $APH$ i $APK$ su podudarni, pa su im jednake i odgovarajuće stranice $PH$ i $PK$."
   },
   {
@@ -2417,18 +2461,22 @@
     "choices": [
       {
         "id": "a",
-        "text": "Medijana je $9{,}5$, a mod je $7$."
+        "text": "Medijana je $3{,}5$, a mod je $7$."
       },
       {
         "id": "b",
-        "text": "Medijana je $10$, a mod je $7$."
+        "text": "Medijana je $9{,}5$, a mod je $2$."
       },
       {
         "id": "c",
-        "text": "Medijana je $7$, a mod je $9{,}5$."
+        "text": "Medijana je $3{,}5$, a mod je $2$."
+      },
+      {
+        "id": "d",
+        "text": "Medijana je $9{,}5$, a mod je $7$."
       }
     ],
-    "answer": "a",
+    "answer": "d",
     "check": "Medijana je $9{,}5$, a mod je $7$.",
     "explanation": "Poredano po veličini: $7$, $7$, $9$, $10$, $12$, $15$. Podataka ima šest, pa je medijana srednja vrednost dva srednja podatka: $(9 + 10) : 2 = 9{,}5$. Najčešće se ponavlja $7$, pa je mod $7$."
   },

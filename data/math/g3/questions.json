@@ -314,7 +314,7 @@
     "topic": "mat-najbliza-desetica-i-stotina",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Ana je broj $347$ zaokrugila na najbližu deseticu, a Pera isti broj na najbližu stotinu. Koliki je zbir ta dva broja?",
+    "prompt": "Ana je broj $347$ zaokružila na najbližu deseticu, a Pera isti broj na najbližu stotinu. Koliki je zbir ta dva broja?",
     "answer": "650",
     "check": "(+ 350 300)",
     "explanation": "Ana je dobila $350$, a Pera $300$. Zbir je $350 + 300 = 650$."

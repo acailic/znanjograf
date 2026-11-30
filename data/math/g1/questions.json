@@ -1306,7 +1306,7 @@
     "topic": "mat-poredjenje-do-10",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Uporedi brojeve $6$ i $9$ sa brojem $8$. Koliko je od njih veće od $8$? Upiši broj.",
+    "prompt": "Uporedi brojeve $6$ i $9$ sa brojem $8$. Koliko od ta dva broja je veće od $8$? Upiši broj.",
     "answer": "1",
     "check": "1",
     "explanation": "Broj $6$ je manji od $8$. Broj $9$ dolazi posle broja $8$ u nizu brojeva, pa je veći. Samo je jedan od ta dva broja veći od $8$."
@@ -2175,7 +2175,7 @@
     "topic": "mat-poredjenje-do-100",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Uporedi brojeve $58$ i $52$ sa brojem $55$. Koliko je od njih veće od $55$? Upiši broj.",
+    "prompt": "Uporedi brojeve $58$ i $52$ sa brojem $55$. Koliko od ta dva broja je veće od $55$? Upiši broj.",
     "answer": "1",
     "check": "1",
     "explanation": "Sva tri broja imaju $5$ desetica, pa se porede jedinice. Broj $58$ ima $8$ jedinica, a to je više od $5$, pa je veći od $55$. Broj $52$ ima $2$ jedinice, a to je manje od $5$, pa je manji od $55$. Samo je jedan broj veći od $55$."
@@ -2235,7 +2235,7 @@
     "topic": "mat-sabiranje-do-100-bez-prelaska",
     "level": "standard",
     "type": "numeric",
-    "prompt": "U školskoj biblioteci je $52$ knjige o životinjama i $36$ knjige o biljkama. Koliko je tih knjiga?",
+    "prompt": "U školskoj biblioteci je $52$ knjige o životinjama i $36$ knjige o biljkama. Koliko knjiga o životinjama i biljkama ima ukupno u biblioteci?",
     "answer": "88",
     "check": "(+ 52 36)",
     "explanation": "Desetice: $50 + 30 = 80$. Jedinice: $2 + 6 = 8$. Zajedno je $88$ knjiga."
@@ -2564,7 +2564,7 @@
     "topic": "mat-zadaci-sa-sabiranjem",
     "level": "standard",
     "type": "numeric",
-    "prompt": "U zoološkom vrtu je $15$ majmuna i $13$ zečeva. Koliko je tih životinja?",
+    "prompt": "U zoološkom vrtu je $15$ majmuna i $13$ zečeva. Koliko majmuna i zečeva ima ukupno u zoološkom vrtu?",
     "answer": "28",
     "check": "(+ 15 13)",
     "explanation": "Životinje se sabiraju: $15 + 13 = 28$. Tih životinja je $28$."

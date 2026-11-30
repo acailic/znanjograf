@@ -1364,7 +1364,7 @@
     "topic": "mat-uporedjivanje-razlomaka-razliciti-imenioci",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Uporedi razlomke $\\frac{3}{4}$ i $\\frac{5}{6}$. Za koliko je veći od njih veći od manjeg? Odgovor upiši kao razlomak čiji je imenilac $12$.",
+    "prompt": "Uporedi razlomke $\\frac{3}{4}$ i $\\frac{5}{6}$. Koliko iznosi razlika između većeg i manjeg od ta dva razlomka? Odgovor upiši kao razlomak čiji je imenilac $12$.",
     "answer": "1/12",
     "check": "(- (/ 5 6) (/ 3 4))",
     "explanation": "Proširi oba razlomka na imenilac $12$: $\\frac{3}{4} = \\frac{9}{12}$ i $\\frac{5}{6} = \\frac{10}{12}$. Pošto je $10 > 9$, veći je $\\frac{5}{6}$, a razlika je $\\frac{10}{12} - \\frac{9}{12} = \\frac{1}{12}$."

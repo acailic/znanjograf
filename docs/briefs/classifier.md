@@ -32,7 +32,7 @@ Ne dobijaš odgovor, objašnjenje, nivo ni temu. Poenta je upravo to: etiketa mo
 Fajl `_work/blind/g<R>-classify-answers.json` je JSON objekat: ključ je `id` zadatka sa lista (`q001`, …), vrednost je objekat sa poljima:
 
 - `topic` — `id` teme iz kataloga koju zadatak, po tvom čitanju, ispituje. Ako se dvoumiš između dve teme, upiši onu koju zadatak pre svega ispituje, a drugu pominji u `notes`.
-- `level` — `"basic"` ili `"standard"`. Osnovni zadatak traži jedan korak i poznati postupak; standardni traži povezivanje, više koraka ili tumačenje.
+- `level` — `"basic"` ili `"standard"`, po definiciji iz [autorskog vodiča](../autorski-vodic.md): osnovni zadatak je gola primena („Koliko je $9 + 5$?“); standardni zadatak ima sastavni deo koji osnovni nema — prevođenje teksta iz života u račun („Mila ima $8$ kuvanica i kupi još $7$…“), više koraka, prenos ili tumačenje. Zadatak iz života s jednim računskim korakom je standardni, ne osnovni: korak prevođenja jeste ono što ga razlikuje od golog računa.
 - `grade` — najniži razred (ceo broj od 1 do 8) čiji učenik razume reči i način postavljanja zadatka, makar još nije radio građu. Nije razred teme: meri samo razumljivost teksta.
 - `notes` — po želji, jedna rečenica o svemu što na zadataku ne valja (tema se ne vidi iz teksta, nivo nije jasan, reč koje ciljani razred još ne zna, gramatička greška).
 

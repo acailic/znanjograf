@@ -145,15 +145,19 @@ export function renderQuestion(question, index, position = 0) {
 /**
  * What is said right after an answer: right, wrong or "I don't know", never more. The
  * explanation is passed in only once the engine has settled the topic (spec 10.2).
+ * A gap ({ name, href }) names the topic a wrong choice points to, as a link.
  */
-export function feedbackMarkup({ correct = false, dontKnow = false, explanation = "" } = {}) {
+export function feedbackMarkup({ correct = false, dontKnow = false, explanation = "", gap = null } = {}) {
   const tone = dontKnow ? "" : correct ? " zg-feedback-ok" : " zg-feedback-bad";
   const verdict = t(dontKnow ? "question.feedback.dontKnow" : correct ? "question.feedback.correct" : "question.feedback.wrong");
+  const hint = gap
+    ? `<p class="zg-hint">${t("question.feedback.gapHtml", { name: `<a href="${esc(gap.href)}">${esc(gap.name)}</a>` })}</p>`
+    : "";
   const note = explanation
     ? `<div class="zg-explain"><p class="zg-explain-title">${esc(t("question.explanation"))}</p><p>${renderMath(explanation)}</p></div>`
     : "";
   return `<div class="zg-feedback${tone}" data-zg-feedback tabindex="-1">
-  <p class="zg-feedback-verdict">${esc(verdict)}</p>${note}
+  <p class="zg-feedback-verdict">${esc(verdict)}</p>${hint}${note}
   <div class="zg-actions"><button type="button" class="zg-btn zg-btn-primary" data-zg-next>${esc(t("question.next"))}</button></div>
 </div>`;
 }

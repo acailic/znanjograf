@@ -7,14 +7,16 @@
 // the same place: the log is replayed and the engine says what comes next.
 
 import {
-  announce, esc, focusHeading, fold, formatHash, initCommon, parseHash, renderError, renderLoading, replaceHash, selfHref, t,
+  announce, esc, focusHeading, fold, formatHash, hrefTo, initCommon, parseHash, renderError, renderLoading, replaceHash, selfHref, t,
 } from "../common.js";
 import { bankOf, loadGrades, loadIndex, loadOutcomes, mergeGrades, resolveAlias } from "../data.js";
 import { decodeSession, encodeSession } from "../engine/encode.js";
 import { buildIndex } from "../engine/graph.js";
+import { statusesOf } from "../engine/result.js";
 import { apply, createSession, extend, next, reduce, summarise } from "../engine/session.js";
 import { verdictOf } from "../engine/verdict.js";
-import { KEYS, clearSession, loadHistory, loadSession, pushHistory, saveSession } from "../storage.js";
+import { addMiss, mergeMastery } from "../learn.js";
+import { KEYS, clearSession, loadHistory, loadMastery, loadNotebook, loadSession, pushHistory, saveMastery, saveNotebook, saveSession } from "../storage.js";
 import { feedbackMarkup, renderQuestion, wireQuestion } from "../ui/question.js";
 import { progressMarkup } from "../ui/progress.js";
 import { mountResult, outcomeItemMarkup, shareBoxMarkup } from "../ui/result.js";
@@ -541,7 +543,7 @@ function settled(session, topicId) {
   }
 }
 
-function answerReceived(session, question, { correct, dontKnow }) {
+function answerReceived(session, question, { correct, value, dontKnow }) {
   if (run !== session) return route();
   try {
     session.state = apply(session.state, { questionId: question.id, correct });
@@ -552,9 +554,14 @@ function answerReceived(session, question, { correct, dontKnow }) {
   session.log = [...session.state.log];
   pushHistory([question.id]);
   save();
+  // Every missed task (including "I don't know") waits in the notebook for a retest.
+  if (!correct) saveNotebook(addMiss(loadNotebook(), { questionId: question.id, topic: question.topic, grade: byId.get(question.topic)?.grade }, Date.now()));
+  // A wrong choice may name the topic it points to (points_to): say so, as a link.
+  const target = !correct && !dontKnow ? question.points_to?.[value] : null;
+  const gap = target && byId.has(target) ? { name: byId.get(target).name, href: hrefTo("mapa/", { topic: target }) } : null;
   main.querySelector("[data-zg-feedback]")?.remove();
   // Right or wrong only; the explanation comes once the topic is settled (spec 10.2).
-  main.querySelector("[data-zg-question]").insertAdjacentHTML("afterend", feedbackMarkup({ correct, dontKnow, explanation: settled(session, question.topic) ? question.explanation : "" }));
+  main.querySelector("[data-zg-question]").insertAdjacentHTML("afterend", feedbackMarkup({ correct, dontKnow, gap, explanation: settled(session, question.topic) ? question.explanation : "" }));
   const box = main.querySelector("[data-zg-feedback]");
   box.querySelector("[data-zg-next]").addEventListener("click", () => {
     if (run === session) advance(session);
@@ -625,6 +632,8 @@ async function showShared(text, my) {
 
 function showResult(session, { shared = false } = {}) {
   const summary = summarise(session.state);
+  // The verdicts color the map from now on; a shared result changes nothing on this device.
+  if (!shared) saveMastery(mergeMastery(loadMastery(), statusesOf(session.state), Date.now()));
   // Stopped at a pause: the diagnosis can be taken up again where it left off.
   const resumable = !shared && next(session.state).kind === "paused";
   const disclaimer = t(session.log.length === 1 ? "diag.result.disclaimer.one" : "diag.result.disclaimer.many", { n: session.log.length });
@@ -632,11 +641,12 @@ function showResult(session, { shared = false } = {}) {
   <h1 class="zg-title" data-zg-focus>${esc(t(shared ? "diag.result.shared.title" : "diag.result.title"))}</h1>
   <p class="zg-lead">${esc(t("diag.result.scope", { scope: scopeLabel(session.scope) }))}</p>
   <p class="zg-hint">${esc(disclaimer)}</p>
-  ${shared ? `<p class="zg-note">${esc(t("diag.result.shared.text"))}</p>` : ""}
+  ${shared ? `<p class="zg-note">${esc(t("diag.result.shared.text"))}</p>` : `<p class="zg-note zg-note-ok" role="status">${esc(t("diag.result.saved"))}</p>`}
   ${resumable ? note("diag.result.stopped") : ""}
   <div class="zg-section" data-zg-result></div>
   <div class="zg-actions">
     ${resumable ? `<button type="button" class="zg-btn zg-btn-primary" data-zg-resume>${esc(t("diag.result.resume"))}</button>` : ""}
+    ${shared ? "" : `<a class="zg-btn zg-btn-primary" href="${esc(hrefTo("greske/"))}">${esc(t("diag.result.notebook"))}</a>`}
     ${shared ? "" : `<button type="button" class="zg-btn zg-btn-secondary" data-zg-again>${esc(t("diag.result.again"))}</button>`}
   </div>
 </div>`;

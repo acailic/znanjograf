@@ -1,4 +1,5 @@
-// site/js/storage.js - session, question rotation and preferences in window.localStorage.
+// site/js/storage.js - session, question rotation, preferences, last verdicts and the
+// wrong-answer notebook in window.localStorage.
 //
 // Every call is wrapped: in a private window, or on an origin where storage is blocked,
 // localStorage throws, and the site has to keep working without it (spec 10.5). Nothing
@@ -8,7 +9,11 @@ export const KEYS = Object.freeze({
   session: "zg.session.v1",
   history: "zg.history.v1",
   prefs: "zg.prefs.v1",
+  mastery: "zg.mastery.v1",
+  notebook: "zg.notebook.v1",
 });
+
+const STATUSES = new Set(["mastered", "shaky", "weak", "inferred", "untested"]);
 
 const isRecord = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
 
@@ -121,4 +126,48 @@ export function pushHistory(questionIds) {
     counted = true;
   }
   return counted ? writeJson(KEYS.history, history) : false;
+}
+
+// ----- the learn loop: last verdicts and the wrong-answer notebook -------------------------
+
+const isTime = (value) => typeof value === "number" && Number.isFinite(value);
+
+/** The last verdict per topic ({ id: { status, at } }); {} when there is none. Never throws. */
+export function loadMastery() {
+  const value = readJson(KEYS.mastery);
+  if (!isRecord(value)) return {};
+  const mastery = {};
+  for (const [id, record] of Object.entries(value)) {
+    if (isRecord(record) && STATUSES.has(record.status) && isTime(record.at)) mastery[id] = { status: record.status, at: record.at };
+  }
+  return mastery;
+}
+
+/** Keeps the last verdict per topic. Returns false when nothing could be written. */
+export function saveMastery(mastery) {
+  if (!isRecord(mastery)) return false;
+  return writeJson(KEYS.mastery, mastery);
+}
+
+function isEntry(value) {
+  return isRecord(value)
+    && typeof value.questionId === "string" && value.questionId !== ""
+    && typeof value.topic === "string" && value.topic !== ""
+    && isTime(value.addedAt)
+    && (value.dueAt === null || isTime(value.dueAt))
+    && typeof value.streak === "number" && Number.isFinite(value.streak)
+    && (value.graduatedAt === null || isTime(value.graduatedAt));
+}
+
+/** The notebook entries, in stored order; [] when there are none. Never throws. */
+export function loadNotebook() {
+  const value = readJson(KEYS.notebook);
+  if (!Array.isArray(value)) return [];
+  return value.filter(isEntry).map((entry) => ({ ...entry }));
+}
+
+/** Keeps the notebook. Returns false when nothing could be written. */
+export function saveNotebook(entries) {
+  if (!Array.isArray(entries)) return false;
+  return writeJson(KEYS.notebook, entries);
 }

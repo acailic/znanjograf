@@ -3,6 +3,8 @@
 
 import { esc, hrefTo, initCommon, t } from "../common.js";
 import { currentScript, loadIndex } from "../data.js";
+import { activeEntries, dueEntries } from "../learn.js";
+import { KEYS, loadMastery, loadNotebook } from "../storage.js";
 
 /** The grades the data covers, lowest first. */
 function gradesOf(index) {
@@ -31,6 +33,10 @@ function markup() {
   <section class="zg-hero">
     <h1 class="zg-title" data-zg-focus>${esc(t("home.title"))}</h1>
     <p class="zg-lead">${esc(t("home.lead"))}</p>
+  </section>
+  <section class="zg-section" aria-labelledby="zg-home-learn">
+    <h2 class="zg-subtitle" id="zg-home-learn">${esc(t("home.learn.title"))}</h2>
+    <div data-zg-learn></div>
   </section>
   <section class="zg-section" aria-labelledby="zg-home-steps">
     <h2 class="zg-subtitle" id="zg-home-steps">${esc(t("home.steps.title"))}</h2>
@@ -69,6 +75,27 @@ function fill(root, index) {
   ].join("");
 }
 
+/** What this browser has learned so far: the notebook and the verdicts, no data needed. */
+function fillLearn(root) {
+  const box = root.querySelector("[data-zg-learn]");
+  if (!box) return;
+  const entries = loadNotebook();
+  const due = dueEntries(entries, Date.now()).length;
+  const active = activeEntries(entries).length;
+  const mastered = Object.values(loadMastery()).filter((record) => record?.status === "mastered").length;
+  if (active === 0 && mastered === 0) {
+    box.innerHTML = `<p class="zg-hint">${esc(t("home.learn.none"))}</p>
+    <p><a class="zg-btn zg-btn-secondary" href="${esc(hrefTo("dijagnostika/"))}">${esc(t("diag.start"))}</a></p>`;
+    return;
+  }
+  box.innerHTML = `<ul class="zg-learn-row">
+    <li class="zg-learn-item${due > 0 ? " zg-learn-item--due" : ""}">${esc(t("home.learn.due", { n: due }))}</li>
+    <li class="zg-learn-item">${esc(t("home.learn.active", { n: active }))}</li>
+    <li class="zg-learn-item">${esc(t("home.learn.mastered", { n: mastered }))}</li>
+  </ul>
+  <p><a class="zg-btn zg-btn-primary" href="${esc(hrefTo("greske/"))}">${esc(t("home.learn.link"))}</a></p>`;
+}
+
 /** What the two data-driven sections say when the index could not be read. */
 function failed(root) {
   root.querySelector("[data-zg-stats]").innerHTML = "";
@@ -80,6 +107,11 @@ async function main() {
   if (!context) return;
   const root = document.getElementById("zg-main") || document.body;
   root.innerHTML = markup();
+  fillLearn(root);
+  window.addEventListener("zg:cleared", () => fillLearn(root));
+  window.addEventListener("storage", (event) => {
+    if (event.key === null || event.key === KEYS.notebook || event.key === KEYS.mastery) fillLearn(root);
+  });
   try {
     fill(root, await loadIndex(context.script || currentScript()));
   } catch (error) {

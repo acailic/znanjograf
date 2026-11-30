@@ -1,11 +1,11 @@
 // Tests for site/js/storage.js: nothing here needs a DOM, only a storage object in place of
-// window.localStorage. The spec (10.5) asks for exactly three keys and for every write to be
+// window.localStorage. The spec (10.5) asks for exactly five keys and for every write to be
 // wrapped so that a private window or a blocked origin cannot break the page.
 
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  KEYS, clearAll, clearSession, getPrefs, loadHistory, loadSession, pushHistory, saveSession, setPrefs,
+  KEYS, clearAll, clearSession, getPrefs, loadHistory, loadMastery, loadNotebook, loadSession, pushHistory, saveMastery, saveNotebook, saveSession, setPrefs,
 } from "../../site/js/storage.js";
 
 function memoryStorage() {
@@ -29,7 +29,13 @@ function useStorage(value) {
 useStorage(undefined);
 
 test("the keys are the ones the spec names", () => {
-  assert.deepEqual(KEYS, { session: "zg.session.v1", history: "zg.history.v1", prefs: "zg.prefs.v1" });
+  assert.deepEqual(KEYS, {
+    session: "zg.session.v1",
+    history: "zg.history.v1",
+    prefs: "zg.prefs.v1",
+    mastery: "zg.mastery.v1",
+    notebook: "zg.notebook.v1",
+  });
   assert.ok(Object.isFrozen(KEYS));
 });
 
@@ -119,19 +125,23 @@ test("pushHistory counts every question it is given", () => {
   assert.deepEqual(loadHistory(), { "mat-a-q1": 2, "mat-a-q2": 2 }, "only arrays of strings count");
 });
 
-test("clearAll removes our three keys and nothing else", () => {
+test("clearAll removes our five keys and nothing else", () => {
   const storage = memoryStorage();
   useStorage(storage);
   saveSession({ scope: { kind: "grade", grade: 1 }, log: [] });
   setPrefs({ script: "cyr" });
   pushHistory(["mat-a-q1"]);
+  saveMastery({ "mat-a": { status: "weak", at: 1 } });
+  saveNotebook([{ questionId: "mat-a-q1", topic: "mat-a", grade: 1, addedAt: 1, dueAt: 2, streak: 0, graduatedAt: null }]);
   storage.setItem("someone-else", "kept");
-  assert.deepEqual(Object.keys(storage.dump()).sort(), ["someone-else", KEYS.history, KEYS.prefs, KEYS.session]);
+  assert.deepEqual(Object.keys(storage.dump()).sort(), ["someone-else", KEYS.history, KEYS.mastery, KEYS.notebook, KEYS.prefs, KEYS.session].sort());
   clearAll();
   assert.deepEqual(storage.dump(), { "someone-else": "kept" });
   assert.equal(loadSession(), null);
   assert.deepEqual(loadHistory(), {});
   assert.deepEqual(getPrefs(), {});
+  assert.deepEqual(loadMastery(), {});
+  assert.deepEqual(loadNotebook(), []);
 });
 
 test("clearSession ends the session but keeps the rotation history and the script choice", () => {

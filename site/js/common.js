@@ -240,6 +240,7 @@ export function focusHeading(root) {
 const NAV = [
   ["map", "mapa/", "nav.map"],
   ["diagnose", "dijagnostika/", "nav.diagnose"],
+  ["notebook", "greske/", "nav.notebook"],
   ["about", "o-projektu/", "nav.about"],
 ];
 

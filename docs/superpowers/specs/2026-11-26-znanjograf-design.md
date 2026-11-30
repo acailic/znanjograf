@@ -285,8 +285,18 @@ Motor je skup čistih funkcija bez DOM-a, zajednički pregledaču i Node testovi
 
 - Nastavak je ponovno preslikavanje dnevnika. Događaj čije pitanje više ne postoji, ili ne odgovara temi i nivou koje motor traži, odbacuje se od tog mesta; sve pre toga ostaje.
 - Deljenje rezultata ide u `#` fragment adrese, nikad u upit koji odlazi u logove servera. Sadržaj je verzionisan i nosi samo opseg i dnevnik.
-- LocalStorage ključevi: `zg.session.v1`, `zg.history.v1` (rotacija zadataka), `zg.prefs.v1`. `setItem` je obavijen u `try/catch` (Safari privatni režim). `storage` događaj iz drugog jezička ponovo učitava sesiju. Postoji vidljivo „Obriši istoriju“.
+- LocalStorage ključevi: `zg.session.v1`, `zg.history.v1` (rotacija zadataka), `zg.prefs.v1`, `zg.mastery.v1` (poslednja presuda po temi), `zg.notebook.v1` (sveska grešaka). `setItem` je obavijen u `try/catch` (Safari privatni režim). `storage` događaj iz drugog jezička ponovo učitava sesiju. Postoji vidljivo „Obriši istoriju“ koje briše svih pet ključeva.
 - Izbor zadatka: prvi nekorišćen traženog nivoa; za ponovni test najduže nekorišćen iz istorije.
+
+### 10.6 Petlja učenja: sveska grešaka i boje mape
+
+- Svaki netačan odgovor u dijagnostici (uključujući „Ne znam“) upisuje zadatak u svesku grešaka (`zg.notebook.v1`): `{ questionId, topic, grade, addedAt, dueAt, streak, graduatedAt }`. Zadatak koji je već aktivan ne upisuje se ponovo; savladan zadatak koji je opet promašen počinje ispočetka.
+- Rok prvog ponavljanja je sutradan (`dueAt = addedAt + 1 dan`). Tačan odgovor na ponavljanju povećava `streak`; prvi tačan zakazuje sledeće ponavljanje za tri dana, drugi tačan (`streak = 2`) ispisuje zadatak iz sveske (`graduatedAt`). Netačan odgovor poništava `streak` i zakazuje ponavljanje za sutradan.
+- Kad sve aktivne stavke jedne teme savladaju, tema koja je bila `weak` ili `shaky` postaje `mastered` u `zg.mastery.v1`.
+- Kraj dijagnostike (ne i deljen rezultat) upisuje presude sesije u `zg.mastery.v1` (`{ id: { status, at } }`, novije pobeđuje). Mapa čita te presude: čvorovi i spisak tema nose boju statusa, legenda objašnjava boje, a uz izabrani razred stoji broj savladanih, nesigurnih, nesavladanih i neproverenih tema.
+- Sveska (`/greske/`) prikazuje aktivne zadatke, zadatke za danas i savladane, s rokovima i nizom tačnih odgovora; ponavljanje pita iste promašene zadatke iz lokalne banke, uvek s objašnjenjem uz presudu. Štampa lista zadataka s odvojenim ključem odgovora. Zadatak koji više ne postoji u banci uklanja se iz sveske pri učitavanju.
+- Netačan izbor kod zadatka s `points_to` uz presudu ispisuje temu na koju odgovor ukazuje, kao vezu ka mapi.
+- Sve je lokalno: nema naloga ni servera; „Obriši istoriju“ briše i svesku i presude.
 
 ## 11. Testovi i CI
 
@@ -300,7 +310,7 @@ CI na svaki push i `pull_request` za `main`: `python3 -m zg all`, `node --test`,
 
 ### 12.1 Stranice
 
-`/` (početna), `/mapa/`, `/dijagnostika/`, `/o-projektu/` (izvori, licenca, ograničenja, privatnost) i `/pregled/gN.html` (list za štampu za nastavnike, generisan). Svi parametri idu u `#` fragment: `mapa/#mat-…`, `dijagnostika/#mat-…`, `dijagnostika/#razred=5`, `dijagnostika/#rezultat=…`, uz `pismo=cir|lat`.
+`/` (početna), `/mapa/`, `/dijagnostika/`, `/greske/` (sveska grešaka), `/o-projektu/` (izvori, licenca, ograničenja, privatnost) i `/pregled/gN.html` (list za štampu za nastavnike, generisan). Svi parametri idu u `#` fragment: `mapa/#mat-…`, `dijagnostika/#mat-…`, `dijagnostika/#razred=5`, `dijagnostika/#rezultat=…`, uz `pismo=cir|lat`.
 
 ### 12.2 Moduli (`site/js`)
 
@@ -317,10 +327,11 @@ CI na svaki push i `pull_request` za `main`: `python3 -m zg all`, `node --test`,
 | `katex.js` | `renderInto(el, tex)` |
 | `data.js` | `loadIndex()`, `loadGrades([...])`, `resolveAlias` |
 | `graph-view.js` | `toSvg(layout, verdicts)`, `mount(el, onSelect)` |
-| `storage.js` | čuvanje i čitanje sesije, istorije i podešavanja; `clearAll` |
+| `storage.js` | čuvanje i čitanje sesije, istorije, podešavanja, presuda i sveske grešaka; `clearAll` |
+| `learn.js` | `addMiss`, `retest`, `dueEntries`, `mergeMastery`, `promoteOnGraduation` (čista logika petlje učenja) |
 | `common.js` | prekidač pisma, duboke veze, navigacija |
 | `ui/question.js`, `ui/progress.js`, `ui/result.js` | prikaz jedinica interfejsa |
-| `pages/home.js`, `pages/map.js`, `pages/diagnose.js`, `pages/about.js` | stranice |
+| `pages/home.js`, `pages/map.js`, `pages/diagnose.js`, `pages/notebook.js`, `pages/about.js` | stranice |
 
 ### 12.3 Slike, graf, formule, pisma
 

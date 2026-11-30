@@ -308,7 +308,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "$11$"
+        "text": "$21$"
       },
       {
         "id": "b",
@@ -316,6 +316,10 @@
       },
       {
         "id": "c",
+        "text": "$28$"
+      },
+      {
+        "id": "d",
         "text": "$32$"
       }
     ],
@@ -569,20 +573,24 @@
     "choices": [
       {
         "id": "a",
-        "text": "novčanica od $50$ dinara i dve kovanice od $10$ dinara"
+        "text": "novčanica od $50$ dinara i tri kovanice od $10$ dinara"
       },
       {
         "id": "b",
-        "text": "novčanica od $60$ dinara i kovanica od $10$ dinara"
+        "text": "novčanica od $50$ dinara i dve kovanice od $20$ dinara"
       },
       {
         "id": "c",
-        "text": "novčanica od $50$ dinara i kovanica od $10$ dinara"
+        "text": "novčanica od $50$ dinara i dve kovanice od $10$ dinara"
+      },
+      {
+        "id": "d",
+        "text": "novčanica od $50$ dinara i tri kovanice od $20$ dinara"
       }
     ],
-    "answer": "a",
+    "answer": "c",
     "check": "novčanica od $50$ dinara i dve kovanice od $10$ dinara",
-    "explanation": "Novčanica od $50$ dinara i dve kovanice od $10$ dinara daju $70$ dinara. Novčanica od $60$ dinara ne postoji, a novčanica od $50$ i kovanica od $10$ dinara daju samo $60$ dinara."
+    "explanation": "Novčanica od $50$ dinara i dve kovanice od $10$ dinara daju $50 + 10 + 10 = 70$ dinara. Svaka kovanica se broji po svojoj vrednosti: kovanica od $20$ dinara nije jedna desetica, nego dve."
   },
   {
     "id": "mat-sastavljanje-novca-q4",
@@ -633,7 +641,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "$XXIII$"
+        "text": "$XVIII$"
       },
       {
         "id": "b",
@@ -641,7 +649,11 @@
       },
       {
         "id": "c",
-        "text": "$XIX$"
+        "text": "$XVI$"
+      },
+      {
+        "id": "d",
+        "text": "$XXIII$"
       }
     ],
     "answer": "b",
@@ -1304,7 +1316,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "slične"
+        "text": "simetrične"
       },
       {
         "id": "b",
@@ -1312,7 +1324,7 @@
       },
       {
         "id": "c",
-        "text": "okrenute"
+        "text": "slične"
       }
     ],
     "answer": "b",
@@ -1328,19 +1340,19 @@
     "choices": [
       {
         "id": "a",
-        "text": "jesu, jer su istog oblika i iste veličine"
+        "text": "jesu, jer se jedan može poklopiti s drugim"
       },
       {
         "id": "b",
-        "text": "nisu, jer su to dva različita kvadrata"
+        "text": "nisu, jer se jedan ne može poklopiti s drugim"
       },
       {
         "id": "c",
-        "text": "ne može se znati bez crteža"
+        "text": "ne zna se, jer se ne vidi kako su okrenuti"
       }
     ],
     "answer": "a",
-    "check": "jesu, jer su istog oblika i iste veličine",
+    "check": "jesu, jer se jedan može poklopiti s drugim",
     "explanation": "Oba kvadrata imaju stranicu od $5\\text{ cm}$: istog su oblika i iste veličine, pa su podudarni."
   },
   {
@@ -1352,19 +1364,23 @@
     "choices": [
       {
         "id": "a",
-        "text": "trougao sa stranicama $4\\text{ cm}$, $5\\text{ cm}$ i $7\\text{ cm}$"
+        "text": "trougao sa stranicama $5\\text{ cm}$, $7\\text{ cm}$ i $4\\text{ cm}$"
       },
       {
         "id": "b",
-        "text": "trougao sa stranicama $6\\text{ cm}$, $5\\text{ cm}$ i $4\\text{ cm}$"
+        "text": "trougao sa stranicama $6\\text{ cm}$, $4\\text{ cm}$ i $5\\text{ cm}$"
       },
       {
         "id": "c",
-        "text": "trougao sa stranicama $5\\text{ cm}$, $5\\text{ cm}$ i $6\\text{ cm}$"
+        "text": "trougao sa stranicama $7\\text{ cm}$, $6\\text{ cm}$ i $4\\text{ cm}$"
+      },
+      {
+        "id": "d",
+        "text": "trougao sa stranicama $6\\text{ cm}$, $5\\text{ cm}$ i $7\\text{ cm}$"
       }
     ],
     "answer": "b",
-    "check": "trougao sa stranicama $6\\text{ cm}$, $5\\text{ cm}$ i $4\\text{ cm}$",
+    "check": "trougao sa stranicama $6\\text{ cm}$, $4\\text{ cm}$ i $5\\text{ cm}$",
     "explanation": "Podudaran je trougao s istim trima stranicama, ma u kom redosledu bile navedene."
   },
   {
@@ -1376,19 +1392,19 @@
     "choices": [
       {
         "id": "a",
-        "text": "podudarni su, jer svaki ima iste stranice kao drugi"
+        "text": "nisu podudarni, jer nemaju iste dužine stranica"
       },
       {
         "id": "b",
-        "text": "nisu podudarni, jer su stranice u drugom redosledu"
+        "text": "ne zna se, jer se ne vidi kako su okrenuti"
       },
       {
         "id": "c",
-        "text": "nisu podudarni, jer nisu kvadrati"
+        "text": "podudarni su, jer imaju iste dužine stranica"
       }
     ],
-    "answer": "a",
-    "check": "podudarni su, jer svaki ima iste stranice kao drugi",
+    "answer": "c",
+    "check": "podudarni su, jer imaju iste dužine stranica",
     "explanation": "Redosled stranica ne menja veličinu: pravougaonici su podudarni."
   },
   {
@@ -1398,20 +1414,20 @@
     "type": "choice",
     "prompt": "Figura se može preklopiti tako da se njeni delovi tačno poklope. Kako se zove takva figura?",
     "answer": "b",
-    "check": "simetrična",
+    "check": "simetrična figura",
     "explanation": "Figura koja se može preklopiti tako da se polovine poklope simetrična je.",
     "choices": [
       {
         "id": "a",
-        "text": "podudarna"
+        "text": "podudarna figura"
       },
       {
         "id": "b",
-        "text": "simetrična"
+        "text": "simetrična figura"
       },
       {
         "id": "c",
-        "text": "pravougaona"
+        "text": "osa simetrije"
       }
     ]
   },
@@ -1431,11 +1447,11 @@
       },
       {
         "id": "b",
-        "text": "stranica"
+        "text": "simetrična figura"
       },
       {
         "id": "c",
-        "text": "visina"
+        "text": "podudarna figura"
       }
     ]
   },
@@ -1446,20 +1462,20 @@
     "type": "choice",
     "prompt": "Lik na slici nacrtan je na kvadratnoj mreži. Da li je simetričan?",
     "answer": "b",
-    "check": "nije simetričan",
+    "check": "nema osu simetrije",
     "explanation": "Lik se ne može preklopiti tako da se polovine poklope: nije simetričan.",
     "choices": [
       {
         "id": "a",
-        "text": "jeste simetričan"
+        "text": "ima jednu osu simetrije"
       },
       {
         "id": "b",
-        "text": "nije simetričan"
+        "text": "nema osu simetrije"
       },
       {
         "id": "c",
-        "text": "jeste, ali samo kad se okrene"
+        "text": "ima dve ose simetrije"
       }
     ],
     "figure": {
@@ -1790,11 +1806,11 @@
     "choices": [
       {
         "id": "a",
-        "text": "$8$ sati i $15$ minuta"
+        "text": "$9$ sati i $45$ minuta"
       },
       {
         "id": "b",
-        "text": "$9$ sati i $45$ minuta"
+        "text": "$8$ sati i $50$ minuta"
       },
       {
         "id": "c",
@@ -1802,7 +1818,7 @@
       },
       {
         "id": "d",
-        "text": "$9$ sati i $15$ minuta"
+        "text": "$9$ sati i $50$ minuta"
       }
     ]
   },
@@ -1839,20 +1855,24 @@
     "type": "choice",
     "prompt": "Koliko časa ima jedan dan, a koliko meseci ima godina? Izaberi tačan odgovor.",
     "answer": "c",
-    "check": "$24$ časa i $12$ meseci",
+    "check": "$24$ i $12$",
     "explanation": "Od jednog podneva do drugog podneva prođe $24$ časa, pa jedan dan ima $24$ časa. Godina ima $12$ meseci.",
     "choices": [
       {
         "id": "a",
-        "text": "$12$ časa i $12$ meseci"
+        "text": "$60$ i $12$"
       },
       {
         "id": "b",
-        "text": "$24$ časa i $10$ meseci"
+        "text": "$24$ i $7$"
       },
       {
         "id": "c",
-        "text": "$24$ časa i $12$ meseci"
+        "text": "$24$ i $12$"
+      },
+      {
+        "id": "d",
+        "text": "$60$ i $7$"
       }
     ]
   },

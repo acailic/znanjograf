@@ -2182,7 +2182,7 @@
     "topic": "mat-simetrala-duzi-i-simetrala-ugla",
     "level": "basic",
     "type": "choice",
-    "prompt": "Nacrtao si duž $AB$ i treba ti njena simetrala. Šestarom si otvorio otvor veći od pola duži, stavio iglu u $A$ i opisao luk; istim otvorom si sa centrom u $B$ opisao drugi luk. Koji je sledeći korak?",
+    "prompt": "Nacrtao si duž $AB$ i treba ti njena simetrala. Šestarom si otvorio otvor veći od pola duži, stavio iglu u $A$ i opišao luk; istim otvorom si sa centrom u $B$ opišao drugi luk. Koji je sledeći korak?",
     "choices": [
       {
         "id": "a",

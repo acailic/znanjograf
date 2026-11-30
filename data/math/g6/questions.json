@@ -2296,7 +2296,7 @@
       },
       {
         "id": "d",
-        "text": "Uz $A$ nacrta ugao iz zadatka, na kraku odloži duž $AD$ i spoji $D$ sa $B$."
+        "text": "Uz $A$ nacrta ugao iz zadatka, na kraku odloži duž $AD$ i spoji dobijeno teme $D$ sa temenom $B$."
       }
     ],
     "answer": "a",
@@ -2376,7 +2376,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Dijagonale su mu jednake: $AC = BD$."
+        "text": "Susedne stranice su mu jednake: $AB = AD$ i $BC = CD$."
       },
       {
         "id": "b",
@@ -2384,16 +2384,16 @@
       },
       {
         "id": "c",
-        "text": "Dijagonale su mu normalne: seku se pod pravim uglom."
+        "text": "Dijagonale su mu jednake: $AC = BD$."
       },
       {
         "id": "d",
-        "text": "Svi uglovi su mu pravi: ugao kod temena $A$ iznosi $90^\\circ$."
+        "text": "Dijagonale su mu normalne: seku se pod pravim uglom."
       }
     ],
     "answer": "b",
     "check": "Naspravne stranice su mu jednake: $BC = AD$ i $CD = AB$.",
-    "explanation": "Lukovi daju $BC = 4\\text{ cm}$ i $CD = 6\\text{ cm}$, pa su obe dvojice naspramnih stranica jednake. Četvorougao s jednakim naspravnim stranicama jeste paralelogram."
+    "explanation": "Lukovi daju $BC = 4\\text{ cm}$ i $CD = 6\\text{ cm}$, pa su oba para naspramnih stranica jednaka: takav četvorougao je paralelogram. Jednake susedne stranice i normalne dijagonale imao bi romb, a jednake dijagonale pravougaonik, pa te osobine ne dokazuju paralelogram."
   },
   {
     "id": "mat-vektori-q1",

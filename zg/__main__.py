@@ -304,6 +304,15 @@ def _opaque_without_key(answers: dict, corpus, key: dict | None) -> bool:
 OPAQUE_HINT = "odgovori koriste šifrovane id-ove (q001…); dodaj --key <list>.key.json"
 
 
+def _stale_question_ids(corpus, args, gate: str) -> set[str]:
+    """The questions of one grade changed since their last mark for ``gate`` (or never marked)."""
+    ledger = _load("zg.ledger")
+    report = _load("zg.report")
+    path = report._ledger_path(corpus, None)
+    stale = set(ledger.stale(gate, corpus, path))
+    return {question.get("id") for question in report.questions_of_grade(corpus, args.grade) if question.get("id") in stale}
+
+
 def run_classify(args: argparse.Namespace) -> int:
     """``classify sheet`` writes unlabelled questions and the topic catalogue; ``classify diff`` reads the labels."""
     classify = _load("zg.classify")
@@ -312,7 +321,11 @@ def run_classify(args: argparse.Namespace) -> int:
         return NOT_IMPLEMENTED
     corpus = corpus_module.Corpus.load(args.subject, root=args.root)
     if args.action == "sheet":
-        sheet, key = classify.make_sheet_and_key(corpus, args.grade, script=args.script, seed=args.seed)
+        only = _stale_question_ids(corpus, args, "classify") if args.stale else None
+        if only is not None and not only:
+            print("nema zastarelih zadataka")
+            return 0
+        sheet, key = classify.make_sheet_and_key(corpus, args.grade, script=args.script, seed=args.seed, only=only)
         if args.out is None:
             print(json.dumps(sheet, ensure_ascii=False, indent=2) + "\n", end="")  # for looking at, not for a blind pass: no key is written
             return 0
@@ -590,6 +603,7 @@ def build_parser() -> argparse.ArgumentParser:
     classify_sheet.add_argument("--grade", type=int, required=True)
     classify_sheet.add_argument("--script", choices=("cyr", "lat"), default="cyr")
     classify_sheet.add_argument("--seed", type=int, default=None)
+    classify_sheet.add_argument("--stale", action="store_true", help="samo zadaci promenjeni od poslednjeg prolaza klasifikatora")
     classify_sheet.add_argument("--out", type=Path, default=None, help="upiši list u fajl umesto na standardni izlaz")
     classify_diff = classify_action.add_parser("diff", help="poredi etikete čitaoca s bankom")
     classify_diff.add_argument("--grade", type=int, required=True)

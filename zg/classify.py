@@ -18,7 +18,7 @@ LEVELS = ("basic", "standard")
 GRADES = range(1, 9)
 
 
-def make_sheet(corpus: Corpus, grade: int, script: str = blind.CYRILLIC, seed=None) -> dict:
+def make_sheet(corpus: Corpus, grade: int, script: str = blind.CYRILLIC, seed=None, only: set[str] | None = None) -> dict:
     """Every question of one grade without its labels, and every topic up to the grade, in ``script``.
 
     Items are as in ``blind.make_sheet`` but their ``id`` is opaque (``q001``, ``q002``, … in the
@@ -27,16 +27,18 @@ def make_sheet(corpus: Corpus, grade: int, script: str = blind.CYRILLIC, seed=No
     ``catalog`` holds each topic with ``grade <= grade`` as ``{"id", "grade", "name", "summary"}``
     in file order, so the reader can name a topic by its id.
     """
-    return make_sheet_and_key(corpus, grade, script, seed)[0]
+    return make_sheet_and_key(corpus, grade, script, seed, only)[0]
 
 
-def make_sheet_and_key(corpus: Corpus, grade: int, script: str = blind.CYRILLIC, seed=None) -> tuple[dict, dict]:
+def make_sheet_and_key(corpus: Corpus, grade: int, script: str = blind.CYRILLIC, seed=None, only: set[str] | None = None) -> tuple[dict, dict]:
     """``make_sheet`` and, with it, the key that translates its opaque ids.
 
     Both come from one shuffle: without a ``seed`` the order is random, so a key made in a
-    second call would follow another order and name the wrong questions.
+    second call would follow another order and name the wrong questions. ``only`` keeps just the
+    named questions (a partial pass on the stale ones); the catalog still covers the whole grade,
+    because the reader names a topic for each item.
     """
-    items, key = _renamed(corpus, grade, script, seed)
+    items, key = _renamed(corpus, grade, script, seed, only)
     text = _text_function(corpus, script)
     catalog = [
         {"id": topic["id"], "grade": topic["grade"], "name": text(topic["name"]), "summary": text(topic.get("summary") or "")}
@@ -46,9 +48,9 @@ def make_sheet_and_key(corpus: Corpus, grade: int, script: str = blind.CYRILLIC,
     return {"grade": grade, "script": script, "catalog": catalog, "items": items}, key
 
 
-def _renamed(corpus: Corpus, grade: int, script: str, seed) -> tuple[list[dict], dict[str, str]]:
+def _renamed(corpus: Corpus, grade: int, script: str, seed, only: set[str] | None = None) -> tuple[list[dict], dict[str, str]]:
     """The sheet items with opaque ids, and the mapping, from the same shuffle ``blind.make_sheet`` uses."""
-    items = blind.make_sheet(corpus, grade, script=script, seed=seed)["items"]
+    items = blind.make_sheet(corpus, grade, script=script, seed=seed, only=only)["items"]
     width = max(3, len(str(len(items))))
     key = {}
     renamed = []

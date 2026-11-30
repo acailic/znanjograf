@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from zg import classify
+from zg import classify, jsonio
 from zg.corpus import Corpus
 from tests import helpers
 from tests.test_blind import all_keys, translit_available
@@ -206,6 +206,29 @@ class CliTest(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("šifrovane", out)
         self.assertIn("--key", out)
+
+    def test_stale_sheet_holds_only_the_unmarked_or_changed_questions(self):
+        root = self.root
+        corpus = helpers.fixture_corpus()
+        ids = [q["id"] for q in grade_questions(corpus, 1)]
+        passed = root / "passed.json"
+        jsonio.dump(ids[:-1], passed)
+        self.assertEqual(self.run_cli("--root", str(root), "ledger", "mark", "--gate", "classify", "--grade", "1", "--only-ids", str(passed))[0], 0)
+        sheet = root / "stale.json"
+        code, out = self.run_cli("--root", str(root), "classify", "sheet", "--grade", "1", "--script", "lat", "--stale", "--out", str(sheet))
+        self.assertEqual(code, 0, out)
+        loaded = json.loads(sheet.read_text(encoding="utf-8"))
+        key = json.loads((root / "stale.key.json").read_text(encoding="utf-8"))
+        self.assertEqual([key[i["id"]] for i in loaded["items"]], [ids[-1]])
+        self.assertEqual(len(loaded["catalog"]), 4)  # the catalog always covers the whole grade
+        # nothing stale: a message, exit 0, no file
+        jsonio.dump(ids, passed)
+        self.run_cli("--root", str(root), "ledger", "mark", "--gate", "classify", "--grade", "1", "--only-ids", str(passed))
+        (root / "stale.json").unlink()
+        code, out = self.run_cli("--root", str(root), "classify", "sheet", "--grade", "1", "--script", "lat", "--stale", "--out", str(sheet))
+        self.assertEqual(code, 0)
+        self.assertIn("nema zastarelih zadataka", out)
+        self.assertFalse(sheet.exists())
 
     def test_diff_reports_every_reason_and_exits_one(self):
         answers = perfect_answers(helpers.fixture_corpus(), 1)

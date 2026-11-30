@@ -2191,10 +2191,10 @@
     "topic": "mat-sabiranje-do-100-bez-prelaska",
     "level": "standard",
     "type": "numeric",
-    "prompt": "U školskoj biblioteci je $52$ knjige o životinjama i $36$ knjiga o biljkama. Ana sabira desetice s deseticama, a jedinice s jedinicama. Koliko knjiga ima ukupno u biblioteci? Upiši broj.",
+    "prompt": "U školskoj biblioteci je $52$ knjige o životinjama i $36$ knjiga o biljkama. Ana sabira desetice s deseticama, a jedinice s jedinicama. Koliko ukupno knjiga o životinjama i biljkama ima? Upiši broj.",
     "answer": "88",
     "check": "(+ 52 36)",
-    "explanation": "Desetice: $50 + 30 = 80$. Jedinice: $2 + 6 = 8$. Zajedno je $88$ knjiga."
+    "explanation": "Desetice: $50 + 30 = 80$. Jedinice: $2 + 6 = 8$. Zajedno je $88$ knjiga o životinjama i biljkama."
   },
   {
     "id": "mat-sabiranje-do-100-bez-prelaska-q4",

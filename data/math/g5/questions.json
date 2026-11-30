@@ -1028,11 +1028,11 @@
     "choices": [
       {
         "id": "a",
-        "text": "Obeležim tačku kod broja $60$ na drugoj skali, onoj čija nula nije na zadanom kraku, i spojim je s $O$."
+        "text": "Obeležim tačku kod broja $60$ na drugoj skali, onoj čija nula nije na zadatom kraku, i spojim je s $O$."
       },
       {
         "id": "b",
-        "text": "Obeležim tačku kod broja $60$ na skali čija nula leži na zadanom kraku i spojim je s $O$."
+        "text": "Obeležim tačku kod broja $60$ na skali čija nula leži na zadatom kraku i spojim je s $O$."
       },
       {
         "id": "c",
@@ -1040,8 +1040,8 @@
       }
     ],
     "answer": "b",
-    "check": "Obeležim tačku kod broja $60$ na skali čija nula leži na zadanom kraku i spojim je s $O$.",
-    "explanation": "Mera ugla se očitava na skali čija nula leži na zadanom kraku: obeležim $60$ na toj skali i spojim tu tačku s vrhom $O$. Broj $60$ na drugoj skali dao bi ugao od $120^\\circ$, a bilo koja druga tačka ne daje ugao od $60^\\circ$."
+    "check": "Obeležim tačku kod broja $60$ na skali čija nula leži na zadatom kraku i spojim je s $O$.",
+    "explanation": "Mera ugla se očitava na skali čija nula leži na zadatom kraku: obeležim $60$ na toj skali i spojim tu tačku s vrhom $O$. Broj $60$ na drugoj skali dao bi ugao od $120^\\circ$, a bilo koja druga tačka ne daje ugao od $60^\\circ$."
   },
   {
     "id": "mat-merenje-ugla-i-crtanje-ugla-q3",
@@ -1132,7 +1132,7 @@
     "topic": "mat-paralelogram-osobine",
     "level": "basic",
     "type": "choice",
-    "prompt": "U paralelogramu $ABCD$ ugao kod temena $A$ iznosi $70^\\circ$. Koliko stepeni iznose uglovi kod temena $A$ i $C$ zajedno?",
+    "prompt": "U paralelogramu $ABCD$ ugao kod temena $A$ iznosi $70^\\circ$. Koliko iznosi ugao kod temena $B$?",
     "choices": [
       {
         "id": "a",
@@ -1147,9 +1147,9 @@
         "text": "$110^\\circ$"
       }
     ],
-    "answer": "b",
-    "check": "140^\\circ",
-    "explanation": "U paralelogramu su naspravni uglovi jednaki, pa je ugao kod temena $C$, naspram temena $A$, takođe $70^\\circ$. Zajedno ta dva ugla iznose $70^\\circ + 70^\\circ = 140^\\circ$."
+    "answer": "c",
+    "check": "110^\\circ",
+    "explanation": "U paralelogramu je zbir susednih uglova $180^\\circ$. Uglovi kod temena $A$ i $B$ su susedni, pa ugao kod temena $B$ iznosi $180^\\circ - 70^\\circ = 110^\\circ$."
   },
   {
     "id": "mat-paralelogram-osobine-q3",

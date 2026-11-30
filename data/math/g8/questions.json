@@ -18,22 +18,22 @@
     "choices": [
       {
         "id": "a",
-        "text": "broj kifli koje Mila kupi i cena koju plati, kad svaka kifla košta jednako"
+        "text": "broj sveski po $80$ dinara koje Luka kupi i iznos koji plati za sve sveske"
       },
       {
         "id": "b",
-        "text": "broj učenika koji jednako podele $5\\,400$ dinara i novac koji dobije svaki učenik"
+        "text": "broj kolača koje deca pojedu s tanjira od $24$ kolača i broj kolača koji ostanu na tanjiru"
       },
       {
         "id": "c",
-        "text": "dužina stranice kvadrata i njegov obim"
+        "text": "broj učenika koji jednako podele $5\\,400$ dinara i novac koji dobije svaki učenik"
       },
       {
         "id": "d",
-        "text": "starost učenika i broj knjiga koje je pročitao"
+        "text": "broj ulaznica po $300$ dinara koje razred kupi i novac koji mu ostane od $6\\,000$ dinara"
       }
     ],
-    "answer": "b",
+    "answer": "c",
     "check": "broj učenika koji jednako podele $5\\,400$ dinara i novac koji dobije svaki učenik",
     "explanation": "Kad ima više učenika, svaki dobija manje novca, a proizvod broja učenika i novca po učeniku uvek iznosi $5\\,400$. Zato su te dve veličine obrnuto proporcionalne."
   },
@@ -266,23 +266,23 @@
     "choices": [
       {
         "id": "a",
-        "text": "$3$"
+        "text": "$3$ puta veća"
       },
       {
         "id": "b",
-        "text": "$6$"
+        "text": "$9$ puta manja"
       },
       {
         "id": "c",
-        "text": "$9$"
+        "text": "$3$ puta manja"
       },
       {
         "id": "d",
-        "text": "$27$"
+        "text": "$9$ puta veća"
       }
     ],
-    "answer": "c",
-    "check": "(pow 3 2)",
+    "answer": "d",
+    "check": "$9$ puta veća",
     "explanation": "Odnos površina sličnih trouglova jednak je kvadratu odnosa sličnosti. Zato je površina trougla $A'B'C'$ veća $3^2 = 9$ puta."
   },
   {
@@ -399,22 +399,18 @@
     "choices": [
       {
         "id": "a",
-        "text": "$n \\parallel a$"
+        "text": "$n \\cap a = n \\cap \\alpha$"
       },
       {
         "id": "b",
-        "text": "$a \\perp \\alpha$"
-      },
-      {
-        "id": "c",
         "text": "$n \\perp a$"
       },
       {
-        "id": "d",
-        "text": "$n \\parallel \\alpha$"
+        "id": "c",
+        "text": "$n \\cap a = \\emptyset$"
       }
     ],
-    "answer": "c",
+    "answer": "b",
     "check": "$n \\perp a$",
     "explanation": "Prava normalna na ravan normalna je na svaku pravu u toj ravni. Zato je $n \\perp a$."
   },
@@ -427,20 +423,24 @@
     "choices": [
       {
         "id": "a",
-        "text": "$a \\cap b = \\{P\\}$"
+        "text": "$a \\cap b = \\emptyset$ i $a \\perp b$"
       },
       {
         "id": "b",
-        "text": "$a \\parallel b$"
+        "text": "$a \\cap b = \\{P\\}$ i $a \\perp b$"
       },
       {
         "id": "c",
-        "text": "$a \\cap b = \\emptyset$ i prave $a$ i $b$ nisu paralelne"
+        "text": "$a \\cap b = \\emptyset$ i $a \\not\\perp b$"
+      },
+      {
+        "id": "d",
+        "text": "$a \\cap b = \\{P\\}$ i $a \\not\\perp b$"
       }
     ],
-    "answer": "c",
-    "check": "$a \\cap b = \\emptyset$ i prave $a$ i $b$ nisu paralelne",
-    "explanation": "Prava $a$ je uspravna, a prava $b$ vodoravna, pa nisu paralelne. Pošto nemaju zajedničku tačku, one su mimoilazne: $a \\cap b = \\emptyset$."
+    "answer": "a",
+    "check": "$a \\cap b = \\emptyset$ i $a \\perp b$",
+    "explanation": "Prava $a$ je uspravna, pa je normalna na pod, a time i na svaku pravu u podu, pa i na $b$: $a \\perp b$. Prava $a$ ima s podom samo tačku $P$, a ona ne leži na $b$, pa je $a \\cap b = \\emptyset$. Prave $a$ i $b$ su mimoilazne i normalne."
   },
   {
     "id": "mat-odnosi-tacke-prave-i-ravni-q4",
@@ -493,18 +493,14 @@
       },
       {
         "id": "b",
-        "text": "dužina projekcije manja je od $10$ cm"
-      },
-      {
-        "id": "c",
         "text": "dužina projekcije veća je od $10$ cm"
       },
       {
-        "id": "d",
-        "text": "projekcija je tačka, pa je dužina projekcije $0$ cm"
+        "id": "c",
+        "text": "dužina projekcije manja je od $10$ cm"
       }
     ],
-    "answer": "b",
+    "answer": "c",
     "check": "dužina projekcije manja je od $10$ cm",
     "explanation": "Duž koja je paralelna ravni projektuje se u duž iste dužine, a duž koja je normalna na ravan u tačku. Duž $AB$ nije ni jedno ni drugo, pa je njena projekcija duž kraća od nje."
   },
@@ -527,22 +523,22 @@
     "choices": [
       {
         "id": "a",
-        "text": "$5$"
+        "text": "$5{,}83$"
       },
       {
         "id": "b",
-        "text": "$4$"
+        "text": "$16$"
       },
       {
         "id": "c",
-        "text": "$8$"
+        "text": "$34$"
       },
       {
         "id": "d",
-        "text": "$2$"
+        "text": "$4$"
       }
     ],
-    "answer": "b",
+    "answer": "d",
     "check": "(sqrt (- (pow 5 2) (pow 3 2)))",
     "explanation": "Tačka $A$ je podnožje normale iz $M$, pa je $MA$ normala na rvan $\\alpha$ i $MA \\perp AB$. Trougao $MAB$ je pravougli s hipotenuzom $MB$, pa je $MA = \\sqrt{5^2 - 3^2} = 4\\text{ cm}$. Udaljenost tačke od ravni jednaka je dužini normale, pa je ona $4\\text{ cm}$."
   },
@@ -555,22 +551,18 @@
     "choices": [
       {
         "id": "a",
-        "text": "punom tankom linijom"
-      },
-      {
-        "id": "b",
         "text": "isprekidanom linijom"
       },
       {
-        "id": "c",
-        "text": "punom debljom linijom"
+        "id": "b",
+        "text": "punom tankom linijom"
       },
       {
-        "id": "d",
-        "text": "ne crtamo ih uopšte"
+        "id": "c",
+        "text": "crta-tačka linijom"
       }
     ],
-    "answer": "b",
+    "answer": "a",
     "check": "isprekidanom linijom",
     "explanation": "Na crtežu u perspektivi vidljive ivice crtaju se punom linijom, a one koje ne vidimo isprekidano, da se zna da se nalaze iza tela."
   },
@@ -1002,6 +994,10 @@
       {
         "id": "c",
         "text": "pravilna petostrana piramida"
+      },
+      {
+        "id": "d",
+        "text": "nepravilna petostrana piramida"
       }
     ],
     "answer": "b",
@@ -1127,22 +1123,22 @@
     "choices": [
       {
         "id": "a",
-        "text": "$y = 3x + 2$"
-      },
-      {
-        "id": "b",
-        "text": "$y = 2x - 3$"
-      },
-      {
-        "id": "c",
         "text": "$y = 2x + 3$"
       },
       {
+        "id": "b",
+        "text": "$y = \\frac{7}{2}x$"
+      },
+      {
+        "id": "c",
+        "text": "$y = 2x$"
+      },
+      {
         "id": "d",
-        "text": "$y = \\frac{1}{2}x + 3$"
+        "text": "$y = \\frac{7}{2}x + 3$"
       }
     ],
-    "answer": "c",
+    "answer": "a",
     "check": "$y = 2x + 3$",
     "explanation": "Grafik seče osu $y$ u tački $(0; 3)$, pa je $n = 3$. Kad $x$ poraste za $2$, $y$ poraste za $7 - 3 = 4$, pa je $k = 4 : 2 = 2$. Zato je $y = 2x + 3$."
   },
@@ -1235,22 +1231,22 @@
     "choices": [
       {
         "id": "a",
-        "text": "$y = 3x - 2$"
+        "text": "$y = 3x + 2$"
       },
       {
         "id": "b",
-        "text": "$y = -2x + 3$"
-      },
-      {
-        "id": "c",
         "text": "$y = -\\frac{1}{3}x + 2$"
       },
       {
-        "id": "d",
+        "id": "c",
         "text": "$y = -3x + 2$"
+      },
+      {
+        "id": "d",
+        "text": "$y = \\frac{1}{3}x + 2$"
       }
     ],
-    "answer": "d",
+    "answer": "c",
     "check": "$y = -3x + 2$",
     "explanation": "Prava seče osu $y$ u tački $(0; 2)$, pa je $n = 2$. Kad $x$ poraste za $1$, $y$ opadne za $3$, pa je $k = -3$. Zato je $y = -3x + 2$.",
     "figure": {
@@ -1343,22 +1339,22 @@
     "choices": [
       {
         "id": "a",
-        "text": "$(2; 3)$"
+        "text": "$(7; 2)$"
       },
       {
         "id": "b",
-        "text": "$(3; 2)$"
+        "text": "$(2; 3)$"
       },
       {
         "id": "c",
-        "text": "$(4; 3)$"
+        "text": "$(1; 5)$"
       },
       {
         "id": "d",
-        "text": "$(8; 1)$"
+        "text": "$(3; 7)$"
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "check": "$(2; 3)$",
     "explanation": "Zameni $x = 2$ i $y = 3$: $2 \\cdot 2 + 3 \\cdot 3 = 4 + 9 = 13$. Leva strana jednaka je desnoj, pa je $(2; 3)$ rešenje."
   },

@@ -398,7 +398,7 @@
     "topic": "mat-izraz-sa-tri-operacije",
     "level": "standard",
     "type": "choice",
-    "prompt": "Pera je izračunao $60 - 5 \\cdot 7 + 18$ i dobio $403$. Koliko je pravi rezultat manji od Perinog?",
+    "prompt": "Pera je izračunao $60 - 5 \\cdot 7 + 18$ i dobio $403$. Koliko je Pera pogrešio?",
     "choices": [
       {
         "id": "a",
@@ -415,7 +415,7 @@
     ],
     "answer": "b",
     "check": "(- 403 (+ (- 60 (* 5 7)) 18))",
-    "explanation": "Prvo se računa množenje: $5 \\cdot 7 = 35$, zatim $60 - 35 = 25$, pa $25 + 18 = 43$. Pravi rezultat je $43$, pa je manji od Perinog za $403 - 43 = 360$."
+    "explanation": "Prvo se računa množenje: $5 \\cdot 7 = 35$, zatim $60 - 35 = 25$, pa $25 + 18 = 43$. Pravi rezultat je $43$, pa je Pera pogrešio za $403 - 43 = 360$."
   },
   {
     "id": "mat-jednacine-do-1000-q1",
@@ -692,28 +692,24 @@
     "topic": "mat-uporedjivanje-razlomaka",
     "level": "standard",
     "type": "choice",
-    "prompt": "Ana, Luka i Mila su svaki dobili čokoladu podeljenu na $8$ jednakih delova. Ana je pojela $\\frac{5}{8}$ svoje čokolade, Luka $\\frac{2}{8}$ svoje, a Mila onoliko delova koliko je Ana ostavila. Poredaj njihove delove od najmanjeg do najvećeg. Koji je tačan redosled?",
+    "prompt": "Ana, Luka i Mila su svaki dobili čokoladu podeljenu na $8$ jednakih delova. Ana je pojela $\\frac{5}{8}$ svoje čokolade, Luka $\\frac{2}{8}$ svoje, a Mila onoliko delova koliko je Ana ostavila. Ko je od njih pojeo najviše, a ko najmanje delova svoje čokolade?",
     "choices": [
       {
         "id": "a",
-        "text": "Mila, Luka, Ana"
+        "text": "Najviše Mila, najmanje Luka"
       },
       {
         "id": "b",
-        "text": "Luka, Ana, Mila"
+        "text": "Najviše Ana, najmanje Mila"
       },
       {
         "id": "c",
-        "text": "Ana, Mila, Luka"
-      },
-      {
-        "id": "d",
-        "text": "Luka, Mila, Ana"
+        "text": "Najviše Ana, najmanje Luka"
       }
     ],
-    "answer": "d",
-    "check": "Luka, Mila, Ana",
-    "explanation": "Ana je od $8$ delova ostavila $8 - 5 = 3$ dela, pa je Mila pojela $\\frac{3}{8}$ svoje čokolade. Imenioci su jednaki, pa se porede brojioci: $2 < 3 < 5$. Redosled od najmanjeg do najvećeg je Luka, Mila, Ana.",
+    "answer": "c",
+    "check": "Najviše Ana, najmanje Luka",
+    "explanation": "Ana je od $8$ delova ostavila $8 - 5 = 3$ dela, pa je Mila pojela $\\frac{3}{8}$ svoje čokolade. Imenioci su jednaki, pa se porede brojioci: $2 < 3 < 5$. Najviše delova svoje čokolade pojela je Ana, a najmanje Luka.",
     "points_to": {
       "a": "mat-razlomci-oblika-m-preko-n"
     }

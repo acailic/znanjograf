@@ -310,7 +310,7 @@ CI na svaki push i `pull_request` za `main`: `python3 -m zg all`, `node --test`,
 
 ### 12.1 Stranice
 
-`/` (početna), `/mapa/`, `/dijagnostika/`, `/greske/` (sveska grešaka), `/o-projektu/` (izvori, licenca, ograničenja, privatnost) i `/pregled/gN.html` (list za štampu za nastavnike, generisan). Svi parametri idu u `#` fragment: `mapa/#mat-…`, `dijagnostika/#mat-…`, `dijagnostika/#razred=5`, `dijagnostika/#rezultat=…`, uz `pismo=cir|lat`.
+`/` (početna), `/mapa/`, `/dijagnostika/`, `/greske/` (sveska grešaka), `/razred/` (pregled jednog razreda: jedinice i teme s opisom, napredak, ulazi u dijagnostiku, mapu i list; bez `#razred=N` nudi razrede), `/o-projektu/` (izvori, licenca, ograničenja, privatnost) i `/pregled/gN.html` (list za štampu za nastavnike, generisan). Svi parametri idu u `#` fragment: `mapa/#mat-…`, `dijagnostika/#mat-…`, `dijagnostika/#razred=5`, `dijagnostika/#rezultat=…`, uz `pismo=cir|lat`. Pločice razreda na početnoj vode na pregled razreda, a ne odmah u dijagnostiku.
 
 Stranica teme na mapi pored probnog zadatka drži i celu banku zadataka teme (skupljeno, s nivoima `basic` i `standard`; odgovor i objašnjenje svakog zadatka skriveni su iza „Odgovor“). Svaka veza u spiskovima „Treba znati pre“ i „Potrebna je za“ nosi svoj `reason` (indeks ga izvozi kao `edgeReasons`, ključ `topic>requires` kao u evidenciji), a temu bez prethodnih tema, umesto prazne napomene, stoji njen `root_reason` iz paketa razreda. Red „Provera sadržaja“ pokazuje, iz `data/ledger.json`, koliko zadataka i veza teme je prošlo koju kapiju i nije menjano od tada (`passed` u paketu razreda po kapiji, `passedEdges` u indeksu); bez evidencije u korenu nema ga.
 
@@ -331,9 +331,10 @@ Stranica teme na mapi pored probnog zadatka drži i celu banku zadataka teme (sk
 | `graph-view.js` | `toSvg(layout, verdicts)`, `mount(el, onSelect)` |
 | `storage.js` | čuvanje i čitanje sesije, istorije, podešavanja, presuda i sveske grešaka; `clearAll` |
 | `learn.js` | `addMiss`, `retest`, `dueEntries`, `mergeMastery`, `promoteOnGraduation` (čista logika petlje učenja) |
+| `overview.js` | `overviewOf(index, gradeData, grade)` → jedinice i teme razreda s opisom i brojem zadataka (model pregleda razreda) |
 | `common.js` | prekidač pisma, duboke veze, navigacija |
-| `ui/question.js`, `ui/progress.js`, `ui/result.js` | prikaz jedinica interfejsa |
-| `pages/home.js`, `pages/map.js`, `pages/diagnose.js`, `pages/notebook.js`, `pages/about.js` | stranice |
+| `ui/question.js`, `ui/progress.js`, `ui/result.js`, `ui/mastery.js` | prikaz jedinica interfejsa; `ui/mastery.js` crta presude iz memorije: legendu, napredak razreda i tačku uz ime teme |
+| `pages/home.js`, `pages/map.js`, `pages/diagnose.js`, `pages/notebook.js`, `pages/grade.js`, `pages/about.js` | stranice |
 
 ### 12.3 Slike, graf, formule, pisma
 

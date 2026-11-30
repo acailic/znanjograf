@@ -7,9 +7,10 @@ import { findOutcome, loadGrade, loadIndex, loadOutcomes, resolveAlias, topicOfQ
 import { buildIndex } from "../engine/graph.js";
 import { mount as mountGraph } from "../graph-view.js";
 import { layout } from "../layout.js";
-import { KEYS, loadMastery } from "../storage.js";
+import { KEYS } from "../storage.js";
 import { displayAnswer, renderMath, renderPrompt } from "../ui/question.js";
 import { outcomeItemMarkup } from "../ui/result.js";
+import { dotMarkup, legendMarkup, progressMarkup, verdictsOf } from "../ui/mastery.js";
 
 const GRAPH_LIMIT = 60; // above this many topics around the selection only a list is shown
 const LEVELS_UP = 2; // hard prerequisites are followed this many levels up
@@ -19,8 +20,6 @@ const DOT = " \u00b7 "; // a spaced middle dot, written as an escape to keep thi
 const AREA_KEYS = { numbers: "area.numbers", geometry: "area.geometry", data: "area.data" };
 const STRENGTH_KEYS = { hard: "strength.hard", soft: "strength.soft" };
 const MATCH_KEYS = { exact: "match.exact", partial: "match.partial" };
-const STATUS_KEYS = { mastered: "status.mastered", shaky: "status.shaky", weak: "status.weak", inferred: "status.inferred", untested: "status.untested" };
-const PROGRESS_KEYS = { mastered: "map.progress.mastered", shaky: "map.progress.shaky", weak: "map.progress.weak", untested: "map.progress.untested" };
 const LEVEL_KEYS = { basic: "review.level.basic", standard: "review.level.standard" };
 const CHECK_KEYS = { verify: "map.detail.checks.verify", "blind-solve": "map.detail.checks.blind", classify: "map.detail.checks.classify", cueing: "map.detail.checks.cueing" };
 
@@ -65,15 +64,6 @@ async function boot() {
     if (event.key === null || event.key === KEYS.mastery || event.key === KEYS.notebook) render();
   });
   render(false);
-}
-
-/** The stored verdicts as the graph takes them: topic id -> status. */
-function verdictsOf() {
-  const out = {};
-  for (const [id, record] of Object.entries(loadMastery())) {
-    if (record && STATUS_KEYS[record.status]) out[id] = record.status;
-  }
-  return out;
 }
 
 // ----- reading the data -----------------------------------------------------------------------
@@ -133,31 +123,11 @@ function toolbarMarkup() {
 </div>`;
 }
 
-function legendMarkup() {
-  const chips = Object.entries(STATUS_KEYS).map(([status, key]) => `<span class="zg-legend-item"><span class="zg-swatch zg-swatch--${status}" aria-hidden="true"></span>${esc(t(key))}</span>`);
-  return `<div class="zg-legend" aria-label="${esc(t("map.legend.title"))}">
-  <span class="zg-label">${esc(t("map.legend.title"))}</span>${chips.join("")}
-  <span class="zg-hint">${esc(t("map.legend.hint"))}</span>
-</div>`;
-}
-
-/** What the stored verdicts say about the grade the filter names; inferred counts as untested. */
-function progressMarkup() {
+/** What the stored verdicts say about the grade the filter names; nothing without a grade or without topics. */
+function gradeProgressMarkup() {
   if (params.grade === undefined) return "";
   const topics = (index.topics || []).filter((topic) => topic.grade === params.grade);
-  if (topics.length === 0) return "";
-  const counts = { mastered: 0, shaky: 0, weak: 0, untested: 0 };
-  for (const topic of topics) {
-    const status = mastery[topic.id];
-    if (status === "mastered" || status === "shaky" || status === "weak") counts[status] += 1;
-    else counts.untested += 1;
-  }
-  const chips = Object.keys(PROGRESS_KEYS).map((status) => `<span class="zg-legend-item"><span class="zg-swatch zg-swatch--${status}" aria-hidden="true"></span>${esc(t(PROGRESS_KEYS[status], { n: counts[status] }))}</span>`);
-  const judged = counts.mastered + counts.shaky + counts.weak;
-  return `<div class="zg-legend zg-legend-progress" aria-label="${esc(t("map.progress.title"))}">
-  <span class="zg-label">${esc(t("map.progress.title"))}</span>${chips.join("")}
-  ${judged === 0 ? `<a class="zg-hint" href="${esc(hrefTo("dijagnostika/", { grade: params.grade }))}">${esc(t("map.progress.hint"))}</a>` : ""}
-</div>`;
+  return topics.length === 0 ? "" : progressMarkup(topics, mastery, params.grade);
 }
 
 function render() {
@@ -171,7 +141,7 @@ function render() {
   <p class="zg-lead">${esc(t("map.lead"))}</p>
   ${toolbarMarkup()}
   ${legendMarkup()}
-  ${progressMarkup()}
+  ${gradeProgressMarkup()}
   <div class="zg-map-layout">
     <section class="zg-map-list" aria-labelledby="zg-map-list-title">
       <h2 class="zg-visually-hidden" id="zg-map-list-title">${esc(t("map.list.title"))}</h2>
@@ -233,13 +203,7 @@ function listMarkup(topics) {
     const units = [];
     for (const [unit, inUnit] of groupBy(ofGrade, (topic) => topic.unit)) {
       const key = `${gradeKey}|${unit}`;
-      const links = inUnit.map((topic) => {
-        const status = mastery[topic.id];
-        const dot = status && STATUS_KEYS[status]
-          ? `<span class="zg-dot zg-dot--${status}" aria-hidden="true"></span><span class="zg-visually-hidden">(${esc(t(STATUS_KEYS[status]))})</span> `
-          : "";
-        return `<li><a href="${esc(topicHref(topic.id))}"${topic.id === current ? ' aria-current="true"' : ""}>${dot}${esc(topic.name)}</a></li>`;
-      });
+      const links = inUnit.map((topic) => `<li><a href="${esc(topicHref(topic.id))}"${topic.id === current ? ' aria-current="true"' : ""}>${dotMarkup(topic, mastery)}${esc(topic.name)}</a></li>`);
       units.push(`<details class="zg-group zg-group-inner" data-zg-key="${esc(key)}"${isShown(key, inUnit.some((topic) => topic.id === current)) ? " open" : ""}><summary>${esc(unit)}</summary><ul>${links.join("")}</ul></details>`);
     }
     const holds = ofGrade.some((topic) => topic.id === current);

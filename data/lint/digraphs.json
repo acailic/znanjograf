@@ -7,6 +7,7 @@
   "brojanje": "digraph",
   "brojanjem": "digraph",
   "brojanju": "digraph",
+  "budžet": "digraph",
   "crtanja": "digraph",
   "crtanje": "digraph",
   "crtanjem": "digraph",
@@ -499,5 +500,16 @@
   "proizvoljnom": "digraph",
   "proizvoljnu": "digraph",
   "zaustavlja": "digraph",
-  "imenovanja": "digraph"
+  "imenovanja": "digraph",
+  "ljubimcima": "digraph",
+  "zapisivanju": "digraph",
+  "kazaljki": "digraph",
+  "nizanje": "digraph",
+  "nalaženju": "digraph",
+  "izračunavanju": "digraph",
+  "povezivanje": "digraph",
+  "poređivanjem": "digraph",
+  "zaključiti": "digraph",
+  "uvrštavanjem": "digraph",
+  "zadovoljava": "digraph"
 }

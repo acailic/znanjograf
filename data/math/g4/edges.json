@@ -9,19 +9,19 @@
     "topic": "mat-mesna-vrednost-cifre",
     "requires": "mat-prirodni-brojevi-do-milion",
     "strength": "soft",
-    "reason": "Poznavanje brojeva do milion pomaže pri sastavljanju najmanjeg broja od cifara s nulom u zadatku o ciframa, ali zadatak o koracima traži samo poređenje triju brojeva pisanih ciframa, pa poređenje s brojem zapisanim rečima iz standardnih zadataka te teme nije potrebno."
+    "reason": "Za q3 poređenje brojeva do milion pomaže, ali je dovoljno uporediti već poznate trocifrene prefikse $345$, $346$ i $354$; u q4 je cifra $7$ fiksirana na mestu stotina, pa se ostale cifre mogu poređati bez standardnog slaganja šestocifrenog broja."
   },
   {
     "topic": "mat-pismeno-mnozenje",
     "requires": "mat-mnozenje-jednocifrenim-brojem",
-    "strength": "hard",
-    "reason": "Pismeno množenje dvocifrenim brojem više je puta ponovljeno množenje jednocifrenim brojem."
+    "strength": "soft",
+    "reason": "Množenje jednocifrenim brojem pomaže da se izračunaju delimični proizvodi u q3 i q4, ali je za njih dovoljan postupak iz osnovnih zadataka te teme, pa standardni zadaci nisu potrebni."
   },
   {
     "topic": "mat-pismeno-deljenje",
     "requires": "mat-deljenje-sa-ostatkom",
     "strength": "soft",
-    "reason": "Deljenje s ostatkom pomaže u zadatku o autobusima, gde ostatak pri $575 : 45$ pokazuje da treba još jedan autobus, ali u zadatku o kamionu $988 : 26$ nema ostatka, pa dostače osnovni zadaci te teme, a provera množenjem i sabiranjem iz njenih standardnih zadataka nije potrebna."
+    "reason": "Deljenje s ostatkom pomaže u zadatku s autobusima, jer ostatak pri $575 : 45$ pokazuje da je potreban još jedan autobus; u zadatku s kamionom količnik je ceo broj, pa su dovoljni osnovni zadaci te teme, a standardna provera množenjem i sabiranjem nije potrebna."
   },
   {
     "topic": "mat-pismeno-deljenje",
@@ -38,14 +38,14 @@
   {
     "topic": "mat-svojstva-racunskih-operacija",
     "requires": "mat-osobine-mnozenja",
-    "strength": "hard",
-    "reason": "Da bi dopunio jednakost $37 \\cdot 125 \\cdot 8 = 37 \\cdot \\square$, učenik mora da združi činioce $125$ i $8$, a združivanje činilaca vežbaju standardni zadaci te teme."
+    "strength": "soft",
+    "reason": "Svojstva množenja pomažu da se u q3 prepoznaju zamena mesta činilaca i njihovo združivanje, dok se q4 može izračunati neposrednim množenjem i sabiranjem."
   },
   {
     "topic": "mat-izrazi-sa-promenljivom",
     "requires": "mat-izraz-sa-tri-operacije",
     "strength": "soft",
-    "reason": "Računanje izraza s tri operacije pomaže u zadatku o kutijama sličica, gde se za $a = 8$ izračuna $a \\cdot 25 \\cdot 4 - 45$, ali dostače osnovni zadaci te teme, a njeni standardni zadaci (zadatak rečima o Luki, ispravka Perinog izraza) nisu potrebni."
+    "reason": "Računanje izraza sa tri operacije pomaže u q3 pri zameni $a=8$ i izračunavanju, ali su osnovni zadaci te teme dovoljni, dok standardni zadaci sa tekstualnim izrazom i ispravkom greške nisu potrebni."
   },
   {
     "topic": "mat-izrazi-sa-promenljivom",
@@ -63,13 +63,13 @@
     "topic": "mat-jednacine-i-nejednacine-u-n0",
     "requires": "mat-nejednacine-sa-sabiranjem-i-oduzimanjem",
     "strength": "soft",
-    "reason": "Traženje najvećeg broja koji ispunjava nejednačinu, uvežbano u osnovnim zadacima, pomaže u zadatku o sličicama: nejednačina $35 \\cdot x \\le 500$ je data, pa se traži najveći $x$ koji ispunjava tu nejednačinu ($14$), ali standardni zadaci te teme (stroga nejednačina u zadatku o autobusu, provera broja $28$) za taj zadatak nisu potrebni."
+    "reason": "Traženje najvećeg broja koji ispunjava nejednačinu, uvežbano u osnovnim zadacima te teme, pomaže u zadatku o sličicama, ali standardni zadaci o nejednačinama u zadacima s autobusom i tramvajem za njega nisu potrebni."
   },
   {
     "topic": "mat-zadaci-izraz-jednacina-nejednacina",
     "requires": "mat-jednacine-i-nejednacine-u-n0",
-    "strength": "hard",
-    "reason": "Kad zadatak rešava jednačinom ili nejednačinom, učenik mora da ume da je reši."
+    "strength": "soft",
+    "reason": "Osnovno rešavanje jednačina pomaže da se u q3 izračuna $(2500-700):150=12$ nedelja, a u q4 preostali budžet $(1000-250):2=375$ odredi kao najveća cena ručka, pa standardno rešavanje skupova nejednačina nije potrebno."
   },
   {
     "topic": "mat-zadaci-izraz-jednacina-nejednacina",
@@ -80,20 +80,20 @@
   {
     "topic": "mat-visestruke-dekadne-jedinice",
     "requires": "mat-najbliza-desetica-i-stotina",
-    "strength": "hard",
-    "reason": "Zaokruživanje na hiljadu i desethiljadu nastavlja isto načelo."
+    "strength": "soft",
+    "reason": "Zaokruživanje na deseticu i stotinu pomaže da se isti postupak primeni na hiljadu i desethiljadu, ali standardni kontekstualni zadaci o poređenju zaokruženih brojeva nisu potrebni."
   },
   {
     "topic": "mat-visestruke-dekadne-jedinice",
     "requires": "mat-prirodni-brojevi-do-milion",
     "strength": "soft",
-    "reason": "Zaokruživanje na hiljadu i desethiljadu traži samo poznavanje mesta u zapisu brojeva do milion, a ne njihovo poređenje ni slaganje."
+    "reason": "Poznavanje vrednosti mesta u šestocifrenom broju pomaže da se q3 zaokruži i uporedi sa tačnim brojem, ali sastavljanje brojeva i njihovo poređenje po veličini iz standardnih zadataka teme B nisu potrebni."
   },
   {
     "topic": "mat-uporedjivanje-razlomaka-po-brojiocu",
     "requires": "mat-uporedjivanje-razlomaka",
     "strength": "soft",
-    "reason": "Upoređivanje razlomaka s istim imeniocem pomaže u oba zadatka, jer se $\\frac{2}{5}$ poredi s $\\frac{1}{5}$, odnosno $\\frac{1}{6}$ s $\\frac{3}{6}$, ali za to dostače osnovni zadaci te teme (poređenje dva razlomka), a poredanje tri razlomka s istim imeniocem iz njenih standardnih zadataka nije potrebno."
+    "reason": "Poređenje razlomaka s istim imeniocem iz osnovnih zadataka pomaže u poređenju čokolada, gde se $\\frac{2}{5}$ poredi s $\\frac{1}{5}$, ali je za nizanje razlomaka s istim brojiocem dovoljna osnovna veština, pa standardni zadaci o poređenju razlomaka s različitim imeniocima nisu potrebni."
   },
   {
     "topic": "mat-jednakost-razlomaka",
@@ -105,13 +105,13 @@
     "topic": "mat-sabiranje-razlomaka-jednaki-imenioci",
     "requires": "mat-uporedjivanje-razlomaka",
     "strength": "soft",
-    "reason": "Standardni zadaci porede zbir ili ostatak s drugim razlomkom s istim imeniocem, što je osnovni nivo upoređivanja razlomaka."
+    "reason": "Poređenje razlomaka sa istim imeniocem pomaže da se u q3 zbir, a u q4 pojedeni deo uporedi sa ostatkom, ali poređenje različitih imenilaca i ređanje tri razlomka nisu potrebni."
   },
   {
     "topic": "mat-decimalni-zapis-dve-decimale",
     "requires": "mat-decimalni-zapis-jedne-decimale",
     "strength": "soft",
-    "reason": "Decimalni zapis s jednom decimalom pomaže u zadatku o olovci, jer se $2\\text{ cm}$, $2\\text{ mm}$ i pol zapišu kao $2{,}25\\text{ cm}$, i u zadatku o dveju dužima, ali za olovku čitanje s lenjira iz standardnih zadataka te teme nije potrebno, jer tekst kaže da je kraj na četvrtini puta od $2$ do $3$."
+    "reason": "Razumevanje decimalnog zapisa dužine pomaže u q4 da se $5\\text{ cm}$ izrazi kao deo metra, ali očitavanje lenjira i poređenje dužina u različitim jedinicama iz standardnih zadataka nisu potrebni."
   },
   {
     "topic": "mat-sabiranje-decimalnih-brojeva",
@@ -128,8 +128,8 @@
   {
     "topic": "mat-oduzimanje-decimalnih-brojeva",
     "requires": "mat-pismeno-oduzimanje",
-    "strength": "hard",
-    "reason": "Decimalni brojevi oduzimaju se pismeno po istom postupku kao celi."
+    "strength": "soft",
+    "reason": "Pisano oduzimanje pomaže da se izračuna kusur u q3, a provera sabiranjem može da potvrdi razliku u q4, ali standardna veština provere nije potrebna da bi se rešio q3."
   },
   {
     "topic": "mat-oduzimanje-decimalnih-brojeva",
@@ -164,8 +164,8 @@
   {
     "topic": "mat-jedinice-povrsine",
     "requires": "mat-jedinice-duzine-mm-i-km",
-    "strength": "hard",
-    "reason": "Oba standardna zadatka počinju pretvaranjem stranice od pola kilometra u $500$ metara, što je standardni zadatak iz tema o jedinicama dužine."
+    "strength": "soft",
+    "reason": "Pretvaranje pola kilometra u metre pomaže u poređenju šuma u q4, ali se jezero u q3 pretvara iz celih kvadratnih kilometara u kvadratne metre, pa standardni zadaci o složenijem pretvaranju jedinica dužine nisu potrebni."
   },
   {
     "topic": "mat-jedinice-povrsine",
@@ -183,7 +183,7 @@
     "topic": "mat-jedinice-zapremine-tela",
     "requires": "mat-jedinice-zapremine",
     "strength": "soft",
-    "reason": "Pretvaranje litara u decilitre i mililitre, kao u osnovnim zadacima ($3\\text{ l}$ su $30\\text{ dl}$), pomaže u oba zadatka: $8\\text{ dm}^3$ vode je $80\\text{ dl}$, a $27\\text{ dm}^3$ napuni $54$ flaše od $500\\text{ ml}$, ali standardni zadaci te teme (pretvaranje hektolitara, koliko mililitara soka je ostalo) nisu potrebni."
+    "reason": "Povezivanje $1\\text{ dm}^3$ sa $1\\text{ l}$ i osnovno pretvaranje litara u decilitre pomažu u q3, dok pretvaranje hektolitara i oduzimanje mililitara iz standardnih zadataka nisu potrebni."
   },
   {
     "topic": "mat-povrsina-kvadrata-i-pravougaonika",

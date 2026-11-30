@@ -187,7 +187,7 @@
     "topic": "mat-pismeno-deljenje",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Kamion je za $26$ sati putovanja prešao $988$ kilometara. Svakog sata je prešao isto toliko kilometara. Koliko kilometara je prešao u jednom satu?",
+    "prompt": "Kamion je za $26$ sati prešao $988$ kilometara, svakog sata isto rastojanje. Pismeno izračunaj $988 : 26$. Koliko kilometara je prešao za jedan sat?",
     "answer": "38",
     "check": "(/ 988 26)",
     "explanation": "Prvo podeli $98$ sa $26$: stane $3$ puta, jer je $26 \\cdot 3 = 78$, a ostaje $98 - 78 = 20$. Spusti $8$: $208 : 26 = 8$. Kamion je u jednom satu prešao $38$ kilometara."
@@ -258,11 +258,7 @@
     ],
     "answer": "a",
     "check": "zamenjivost i združivanje množenja",
-    "explanation": "Pera je zamenio mesta činiocima $37$ i $4$, pa je združio $25 \\cdot 4 = 100$. To su zamenjivost i združivanje množenja.",
-    "points_to": {
-      "b": "mat-osobine-mnozenja",
-      "c": "mat-osobine-mnozenja"
-    }
+    "explanation": "Pera je zamenio mesta činiocima $37$ i $4$, pa je združio $25 \\cdot 4 = 100$. To su zamenjivost i združivanje množenja."
   },
   {
     "id": "mat-svojstva-racunskih-operacija-q4",
@@ -391,41 +387,34 @@
     "topic": "mat-zadaci-izraz-jednacina-nejednacina",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Mila ima $35$ sličica, a Pera ima $3$ puta više. Koliko sličica ima Pera? Zapiši izraz i izračunaj njegovu vrednost.",
+    "prompt": "Pera ima tri puta onoliko sličica koliko Mila, koja ima $35$. Za Perin broj dat je izraz $3 \\cdot 35$. Izračunaj ga.",
     "answer": "105",
     "check": "(* 3 35)",
-    "explanation": "Pera ima $3 \\cdot 35$ sličica, jer tri puta više znači tri puta po $35$. Vrednost izraza je $3 \\cdot 35 = 105$, pa Pera ima $105$ sličica."
+    "explanation": "Vrednost izraza $3 \\cdot 35$ je $105$, pa Pera ima $105$ sličica."
   },
   {
     "id": "mat-zadaci-izraz-jednacina-nejednacina-q2",
     "topic": "mat-zadaci-izraz-jednacina-nejednacina",
     "level": "basic",
     "type": "choice",
-    "prompt": "Zadatak glasi: Mila je kupila $4$ iste sveske i jednu torbu od $120$ dinara, a ukupno je platila $280$ dinara. Koliko košta jedna sveska? Koja jednačina odgovara tom zadatku?",
+    "prompt": "Mila je kupila jednu svesku i torbu od $120$ dinara. Ukupno su koštale $280$ dinara. Zapisana je jednačina $x + 120 = 280$, gde je $x$ cena sveske. Da li je $x=160$ rešenje?",
     "choices": [
       {
         "id": "a",
-        "text": "$x + 120 = 280$"
+        "text": "Da, jer je $160 + 120 = 280$."
       },
       {
         "id": "b",
-        "text": "$4 \\cdot x - 120 = 280$"
+        "text": "Ne, jer se za ukupnu cenu računa $160 - 120 = 40$."
       },
       {
         "id": "c",
-        "text": "$4 \\cdot x + 120 = 280$"
-      },
-      {
-        "id": "d",
-        "text": "$4 \\cdot x = 280 + 120$"
+        "text": "Ne, jer se ukupna cena računa kao $160 \\cdot 120$."
       }
     ],
-    "answer": "c",
-    "check": "4 \\cdot x + 120 = 280",
-    "explanation": "Neka sveska košta $x$ dinara. Četiri sveske i torba zajedno koštaju $4 \\cdot x + 120$ dinara, a to je $280$ dinara: $4 \\cdot x + 120 = 280$.",
-    "points_to": {
-      "d": "mat-jednacine-i-nejednacine-u-n0"
-    }
+    "answer": "a",
+    "check": "Da, jer je $160 + 120 = 280$.",
+    "explanation": "Uvrštavanjem $x=160$ dobijamo $160 + 120 = 280$, pa $x=160$ jeste rešenje jednačine."
   },
   {
     "id": "mat-zadaci-izraz-jednacina-nejednacina-q3",
@@ -511,10 +500,10 @@
     "topic": "mat-visestruke-dekadne-jedinice",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Gradski muzej je prošle godine posetilo $236480$ učenika. Novinar je taj broj zaokružio na najbližu desethiljadu. Koji je broj napisao u novinama? Upiši ga.",
-    "answer": "240000",
-    "check": "(* 10000 (round (/ 236480 10000)))",
-    "explanation": "Broj $236480$ nalazi se između $230000$ i $240000$. Od $240000$ je udaljen $3520$, a od $230000$ čak $6480$, pa je novinar napisao $240000$."
+    "prompt": "Gradski muzej je prošle godine posetilo $236480$ učenika. Novinar je taj broj zaokružio na najbližu desethiljadu. Za koliko je broj u novinama veći od tačnog broja posetilaca? Upiši broj.",
+    "answer": "3520",
+    "check": "(- 240000 236480)",
+    "explanation": "Na najbližu desethiljadu broj $236480$ zaokružuje se na $240000$. To je $240000 - 236480 = 3520$ učenika više od tačnog broja posetilaca."
   },
   {
     "id": "mat-visestruke-dekadne-jedinice-q4",
@@ -849,11 +838,7 @@
     ],
     "answer": "b",
     "check": "(- 6 2.45)",
-    "explanation": "Zapiši $6{,}00 - 2{,}45$. Pozajmi jedan ceo deo: $100 - 45 = 55$ stotina, a celih ostaje $5$. Od $5$ oduzmi $2$: $3$. Razlika je $3{,}55$.",
-    "points_to": {
-      "a": "mat-pismeno-oduzimanje",
-      "c": "mat-pismeno-oduzimanje"
-    }
+    "explanation": "Zapiši $6{,}00 - 2{,}45$. Pozajmi jedan ceo deo: $100 - 45 = 55$ stotina, a celih ostaje $5$. Od $5$ oduzmi $2$: $3$. Razlika je $3{,}55$."
   },
   {
     "id": "mat-oduzimanje-decimalnih-brojeva-q3",
@@ -1166,10 +1151,10 @@
     "topic": "mat-pogled-na-telo",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Mila je stavila kocku na sto i gleda je tačno odozgo. Koliko strana kocke Mila pri tom ne vidi? Upiši broj.",
-    "answer": "5",
-    "check": "(- 6 1)",
-    "explanation": "Kocka ima $6$ strana. Odozgo se vidi samo gornja strana, pa Mila ne vidi $6 - 1 = 5$ strana."
+    "prompt": "Mila je stavila kocku na sto. Pogledala ju je tačno odozgo, a zatim tačno s boka. Koliko strana kocke nije videla ni u jednom od ta dva pogleda? Upiši broj.",
+    "answer": "4",
+    "check": "(- 6 2)",
+    "explanation": "Odozgo se vidi jedna strana kocke, a s boka druga. Kocka ima $6$ strana, pa su ostale $6 - 2 = 4$ strane koje Mila nije videla ni u jednom pogledu."
   },
   {
     "id": "mat-pogled-na-telo-q4",

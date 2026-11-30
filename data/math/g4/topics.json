@@ -157,8 +157,9 @@
     "unit": "Brojevi",
     "kind": "problem",
     "name": "Zadaci s izrazom, jednačinom ili nejednačinom",
-    "summary": "Problemski zadatak rešava uz pomoć brojevnog izraza, jednačine ili nejednačine, a problem može prikazati na više načina: rečima, tabelom, crtežom.",
+    "summary": "U kratkom zadatku izračuna vrednost već zapisanog izraza ili proveri da li predloženi broj zadovoljava već zapisanu jednačinu ili nejednačinu. U dužem tekstu sam sastavi odgovarajući model, reši ga i protumači; problem može biti prikazan rečima, tabelom ili crtežom.",
     "mastery": [
+      "izračuna vrednost već zapisanog izraza ili proveri predloženi broj u već zapisanoj jednačini ili nejednačini",
       "za tekstualni zadatak sastavi izraz, jednačinu ili nejednačinu i reši ga",
       "isti problem prikaže na dva načina"
     ],

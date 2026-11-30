@@ -700,18 +700,22 @@
       },
       {
         "id": "b",
-        "text": "$\\frac{4}{9}$, $\\frac{8}{9}$, $\\frac{2}{9}$"
+        "text": "$\\frac{2}{9}$, $\\frac{8}{9}$, $\\frac{4}{9}$"
       },
       {
         "id": "c",
         "text": "$\\frac{2}{9}$, $\\frac{4}{9}$, $\\frac{8}{9}$"
+      },
+      {
+        "id": "d",
+        "text": "$\\frac{4}{9}$, $\\frac{2}{9}$, $\\frac{8}{9}$"
       }
     ],
     "answer": "c",
     "check": "$\\frac{2}{9}$, $\\frac{4}{9}$, $\\frac{8}{9}$",
     "explanation": "Imenilac je svuda $9$, pa se porede brojioci: $2 < 4 < 8$. Redosled od najmanjeg do najvećeg je $\\frac{2}{9}$, $\\frac{4}{9}$, $\\frac{8}{9}$.",
     "points_to": {
-      "b": "mat-razlomci-oblika-m-preko-n"
+      "a": "mat-razlomci-oblika-m-preko-n"
     }
   },
   {
@@ -993,11 +997,11 @@
       },
       {
         "id": "c",
-        "text": "uglovi su jednaki"
+        "text": "Jednaki su, jer je otvor isti"
       }
     ],
     "answer": "c",
-    "check": "uglovi su jednaki",
+    "check": "Jednaki su, jer je otvor isti",
     "explanation": "Veličinu ugla određuje otvor između krakova, a ne dužina krakova. Otvor je kod oba ugla isti, pa su uglovi jednaki."
   },
   {

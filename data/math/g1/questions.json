@@ -572,24 +572,24 @@
     "topic": "mat-grupisanje",
     "level": "basic",
     "type": "choice",
-    "prompt": "Mila je grupisala igračke po boji. U grupi su crvena lopta, crveni autić i plava kocka. Koja igračka ne pripada grupi?",
+    "prompt": "Pera pravi grupu igračaka koje imaju točkove. Koja igračka ide u tu grupu?",
     "choices": [
       {
         "id": "a",
-        "text": "crvena lopta"
+        "text": "meda"
       },
       {
         "id": "b",
-        "text": "crveni autić"
+        "text": "autić"
       },
       {
         "id": "c",
-        "text": "plava kocka"
+        "text": "lopta"
       }
     ],
-    "answer": "c",
-    "check": "plava kocka",
-    "explanation": "Lopta i autić su crveni, a kocka je plava. Zato plava kocka ne pripada grupi."
+    "answer": "b",
+    "check": "autić",
+    "explanation": "Autić ima točkove, pa ide u Perinu grupu. Meda i lopta nemaju točkove."
   },
   {
     "id": "mat-grupisanje-q2",
@@ -644,24 +644,24 @@
     "topic": "mat-grupisanje",
     "level": "standard",
     "type": "choice",
-    "prompt": "Na polici su mala crvena lopta, mali crveni autić, velika crvena kocka i mali plavi meda. Pera pravi grupu malih crvenih igračaka. Koje igračke ne pripadaju toj grupi?",
+    "prompt": "U kutiji su lopta, kocka, autić i meda. Pera je izvadio sve igračke koje se kotrljaju. Šta je ostalo u kutiji?",
     "choices": [
       {
         "id": "a",
-        "text": "mala crvena lopta i mali crveni autić"
+        "text": "lopta i autić"
       },
       {
         "id": "b",
-        "text": "velika crvena kocka i mali plavi meda"
+        "text": "kocka i meda"
       },
       {
         "id": "c",
-        "text": "samo velika crvena kocka"
+        "text": "samo meda"
       }
     ],
     "answer": "b",
-    "check": "velika crvena kocka i mali plavi meda",
-    "explanation": "U grupi su mala crvena lopta i mali crveni autić. Velika kocka nije mala, a plavi meda nije crven, pa toj grupi ne pripadaju velika kocka i plavi meda."
+    "check": "kocka i meda",
+    "explanation": "Lopta se kotrlja, a autić se kotrlja na točkovima, pa ih je Pera izvadio. U kutiji su ostali kocka i meda."
   },
   {
     "id": "mat-slaganje-figura-q1",
@@ -1204,16 +1204,18 @@
     "prompt": "Koji broj je označen tačkom na brojevnoj pravoj? Upiši ga.",
     "figure": {
       "kind": "numberline",
-      "alt": "Na brojevnoj pravoj od 0 do 10 jedna tačka je iznad broja 6.",
+      "alt": "Brojevna prava od 0 do 10 na kojoj su upisani brojevi 0, 5 i 10. Tačka je iznad prve crtice desno od broja 5.",
       "min": 0,
       "max": 10,
+      "step": 5,
+      "subticks": 5,
       "marks": [
         6
       ]
     },
     "answer": "6",
     "check": "6",
-    "explanation": "Tačka stoji tačno iznad broja $6$ na pravoj, pa je označen broj $6$."
+    "explanation": "Na pravoj su upisani $0$, $5$ i $10$. Tačka je na prvoj crtici desno od $5$: to je broj $6$."
   },
   {
     "id": "mat-brojevna-prava-q2",
@@ -1312,24 +1314,24 @@
     "topic": "mat-poredjenje-do-10",
     "level": "standard",
     "type": "choice",
-    "prompt": "Mila ima $8$ sličica, Ana ima $6$ sličica, a Pera ima $3$ sličice. Ko ima najmanje sličica?",
+    "prompt": "Mila ima $8$ sličica, Ana ima $6$ sličica, a Pera ima $3$ sličice. Koliko dece ima manje sličica od Mile?",
     "choices": [
       {
         "id": "a",
-        "text": "Mila"
+        "text": "$1$"
       },
       {
         "id": "b",
-        "text": "Ana"
+        "text": "$2$"
       },
       {
         "id": "c",
-        "text": "Pera"
+        "text": "$3$"
       }
     ],
-    "answer": "c",
-    "check": "Pera",
-    "explanation": "Najmanji od brojeva $8$, $6$ i $3$ je $3$. Pera ima $3$ sličice, pa on ima najmanje."
+    "answer": "b",
+    "check": "2",
+    "explanation": "Ana ima $6$ sličica, a Pera $3$: oba broja su manja od $8$. Manje sličica od Mile imaju Ana i Pera, to su $2$ deteta."
   },
   {
     "id": "mat-poredjenje-do-10-q4",
@@ -1388,30 +1390,10 @@
     "topic": "mat-redni-brojevi",
     "level": "basic",
     "type": "numeric",
-    "prompt": "U redu stoje Luka, Mila, Pera, Ana i Jovan. Luka je prvi, a Jovan je poslednji. Koliko dece stoji posle Pere? Upiši broj.",
-    "figure": {
-      "kind": "table",
-      "alt": "Tabela koja pokazuje red: ispod 1 stoji Luka, ispod 2 Mila, ispod 3 Pera, ispod 4 Ana i ispod 5 Jovan.",
-      "columns": [
-        "1",
-        "2",
-        "3",
-        "4",
-        "5"
-      ],
-      "rows": [
-        [
-          "Luka",
-          "Mila",
-          "Pera",
-          "Ana",
-          "Jovan"
-        ]
-      ]
-    },
-    "answer": "2",
-    "check": "2",
-    "explanation": "Pera je treći u redu. Posle njega stoje Ana i Jovan, to su $2$ deteta."
+    "prompt": "U redu za sladoled Ana je četvrta po redu. Koliko dece čeka ispred Ane? Upiši broj.",
+    "answer": "3",
+    "check": "(- 4 1)",
+    "explanation": "Ana je četvrta po redu, pa ispred nje stoje deca na prvom, drugom i trećem mestu: to su $3$ deteta."
   },
   {
     "id": "mat-redni-brojevi-q3",
@@ -1445,29 +1427,7 @@
     "prompt": "U redu stoji $6$ automobila: crveni, plavi, zeleni, žuti, crni i beli. Koliko automobila stoji između zelenog i belog? Upiši broj.",
     "answer": "2",
     "check": "2",
-    "explanation": "Zeleni je treći, a beli je šesti. Između njih stoje žuti i crni, to su $2$ automobila.",
-    "figure": {
-      "kind": "table",
-      "alt": "Tabela koja pokazuje red automobila: ispod 1 crveni, ispod 2 plavi, ispod 3 zeleni, ispod 4 žuti, ispod 5 crni i ispod 6 beli.",
-      "columns": [
-        "1",
-        "2",
-        "3",
-        "4",
-        "5",
-        "6"
-      ],
-      "rows": [
-        [
-          "crveni",
-          "plavi",
-          "zeleni",
-          "žuti",
-          "crni",
-          "beli"
-        ]
-      ]
-    }
+    "explanation": "Zeleni je treći, a beli je šesti. Između njih stoje žuti i crni, to su $2$ automobila."
   },
   {
     "id": "mat-rastavljanje-na-sabirke-q1",
@@ -1893,10 +1853,10 @@
     "topic": "mat-osobine-sabiranja",
     "level": "basic",
     "type": "numeric",
-    "prompt": "U zbiru $3 + 9 + 7$ Luka združuje dva broja koja zajedno daju $10$. Koji broj združuje sa brojem $7$? Upiši taj broj.",
-    "answer": "3",
-    "check": "(- 10 7)",
-    "explanation": "$7 + 3 = 10$, pa se $7$ i $3$ združuju. Zatim se doda $9$: $10 + 9 = 19$."
+    "prompt": "U zbiru $3 + 9 + 7$ Luka prvo združuje dva broja koja zajedno daju $10$, pa dodaje treći. Koliki je zbir? Upiši broj.",
+    "answer": "19",
+    "check": "(+ 3 9 7)",
+    "explanation": "Luka združuje $3$ i $7$, jer je $3 + 7 = 10$. Zatim dodaje $9$: $10 + 9 = 19$."
   },
   {
     "id": "mat-osobine-sabiranja-q3",
@@ -2117,10 +2077,10 @@
     "topic": "mat-parni-neparni",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Koji je od brojeva $7$, $4$ i $2$ neparan? Upiši taj broj.",
-    "answer": "7",
-    "check": "7",
-    "explanation": "Broj $7$ je neparan: kad ga ređaš u parove, ostane jedan višak. Brojevi $4$ i $2$ su parni."
+    "prompt": "Koliko je neparnih brojeva među $7$, $4$ i $2$? Upiši broj.",
+    "answer": "1",
+    "check": "1",
+    "explanation": "Broj $7$ je neparan: kad se ređa u parove, ostane jedan višak. Brojevi $4$ i $2$ su parni, pa je neparan samo jedan broj."
   },
   {
     "id": "mat-parni-neparni-q2",
@@ -2385,7 +2345,7 @@
     "topic": "mat-novac",
     "level": "standard",
     "type": "choice",
-    "prompt": "U kasi su tri kovanice od $20$ dinara i novčanica od $50$ dinara. Šta vredi više?",
+    "prompt": "U kasi su novčanica od $50$ dinara i tri kovanice: dve od $20$ dinara i jedna od $10$ dinara. Šta vredi više?",
     "choices": [
       {
         "id": "a",
@@ -2393,16 +2353,16 @@
       },
       {
         "id": "b",
-        "text": "tri kovanice od $20$ dinara"
+        "text": "tri kovanice"
       },
       {
         "id": "c",
         "text": "obe vrede jednako"
       }
     ],
-    "answer": "b",
-    "check": "tri kovanice od $20$ dinara",
-    "explanation": "Tri kovanice od $20$ dinara zajedno vrede $20 + 20 + 20 = 60$ dinara. $60$ je više od $50$, pa više vrede tri kovanice."
+    "answer": "c",
+    "check": "obe vrede jednako",
+    "explanation": "Tri kovanice zajedno vrede $20 + 20 + 10 = 50$ dinara. I novčanica vredi $50$ dinara, pa obe vrede jednako."
   },
   {
     "id": "mat-novac-q4",
@@ -2419,10 +2379,7 @@
     "topic": "mat-citanje-dijagrama-tabela",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Slikovni dijagram pokazuje koliko je ko rešio zadataka. Svaki kružić je jedan zadatak. Koliko je zadataka rešila Mila?",
-    "answer": "6",
-    "check": "6",
-    "explanation": "U redu Mile su $6$ kružića, a svaki kružić je jedan zadatak. Mila je rešila $6$ zadataka.",
+    "prompt": "Slikovni dijagram pokazuje koliko je ko rešio zadataka. Svaki kružić je jedan zadatak. Koliko je više zadataka rešila Mila nego Ana? Upiši broj.",
     "figure": {
       "kind": "pictogram",
       "symbol": "●",
@@ -2437,17 +2394,17 @@
         }
       ],
       "alt": "Slikovni dijagram sa dva reda. U redu Ana stoje 4 kružića, a u redu Mila stoje 6 kružića. Svaki kružić je jedan zadatak."
-    }
+    },
+    "answer": "2",
+    "check": "(- 6 4)",
+    "explanation": "Mila je rešila $6$ zadataka, a Ana $4$. Mila je rešila $6 - 4 = 2$ zadatka više."
   },
   {
     "id": "mat-citanje-dijagrama-tabela-q2",
     "topic": "mat-citanje-dijagrama-tabela",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Tabela pokazuje koliko ko ima knjiga. Koliko knjiga ima Pera?",
-    "answer": "9",
-    "check": "9",
-    "explanation": "U redu Pere piše $9$. Pera ima $9$ knjiga.",
+    "prompt": "Tabela pokazuje koliko ko ima knjiga. Koliko knjiga manje ima Mila od Pere? Upiši broj.",
     "figure": {
       "kind": "table",
       "columns": [
@@ -2469,7 +2426,10 @@
         ]
       ],
       "alt": "Tabela sa dve kolone: Ko i Knjige. U njoj piše: Ana 7, Mila 5 i Pera 9."
-    }
+    },
+    "answer": "4",
+    "check": "(- 9 5)",
+    "explanation": "Pera ima $9$ knjiga, a Mila $5$. Mila ima $9 - 5 = 4$ knjige manje od Pere."
   },
   {
     "id": "mat-citanje-dijagrama-tabela-q3",
@@ -2649,12 +2609,12 @@
     "level": "basic",
     "type": "numeric",
     "prompt": "Gornja traka je jedinica mere. Koliko takvih traka stane na donjoj traci?",
-    "answer": "2",
-    "check": "2",
-    "explanation": "Donja traka duga je $4$ kvadrata, a gornja traka $2$ kvadrata. Na donju traku staju $2$ takve trake.",
+    "answer": "3",
+    "check": "(/ 6 2)",
+    "explanation": "Donja traka duga je $6$ kvadrata, a gornja traka $2$ kvadrata. Na donju traku staju $3$ takve trake.",
     "figure": {
       "kind": "grid",
-      "cols": 4,
+      "cols": 6,
       "rows": 2,
       "cells": [
         [
@@ -2680,9 +2640,17 @@
         [
           1,
           3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
         ]
       ],
-      "alt": "Sveukupno dve trake. Gornja traka, jedinica mere, duga je 2 kvadrata. Donja traka duga je 4 kvadrata."
+      "alt": "Sveukupno dve trake. Gornja traka, jedinica mere, duga je 2 kvadrata. Donja traka duga je 6 kvadrata."
     }
   },
   {
@@ -2691,12 +2659,12 @@
     "level": "basic",
     "type": "numeric",
     "prompt": "Gornja traka je jedinica mere. Koliko takvih traka stane na donjoj traci?",
-    "answer": "3",
-    "check": "3",
-    "explanation": "Donja traka duga je $9$ kvadrata, a gornja traka $3$ kvadrata. Na donju traku staju $3$ takve trake.",
+    "answer": "4",
+    "check": "(/ 12 3)",
+    "explanation": "Donja traka duga je $12$ kvadrata, a gornja traka $3$ kvadrata. Na donju traku staju $4$ takve trake.",
     "figure": {
       "kind": "grid",
-      "cols": 9,
+      "cols": 12,
       "rows": 2,
       "cells": [
         [
@@ -2746,9 +2714,21 @@
         [
           1,
           8
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          1,
+          11
         ]
       ],
-      "alt": "Sveukupno dve trake. Gornja traka, jedinica mere, duga je 3 kvadrata. Donja traka duga je 9 kvadrata."
+      "alt": "Sveukupno dve trake. Gornja traka, jedinica mere, duga je 3 kvadrata. Donja traka duga je 12 kvadrata."
     }
   },
   {

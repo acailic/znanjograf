@@ -94,6 +94,8 @@
   "knjigu": "digraph",
   "konstruisanje": "digraph",
   "korenovanja": "digraph",
+  "kotrlja": "digraph",
+  "kotrljaju": "digraph",
   "krajnjih": "digraph",
   "kretanje": "digraph",
   "kupljeno": "digraph",

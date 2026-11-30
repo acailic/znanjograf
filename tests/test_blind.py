@@ -285,6 +285,15 @@ class DiffTest(unittest.TestCase):
         self.answers[NUMERIC]["answer"] = 15
         self.assertEqual(self.diff(), [])
 
+    def test_answers_are_compared_by_value_when_both_are_numbers(self):
+        # A pupil's typed answer is compared by value on the site; a solver who writes 30/2 for 15 is right.
+        self.answers[NUMERIC]["answer"] = "30/2"
+        self.assertEqual(self.diff(), [])
+        self.answers[NUMERIC]["answer"] = "14{,}999"
+        self.assertEqual(self.diff(), [{"id": NUMERIC, "reasons": ["answer"]}])
+        self.answers[NUMERIC]["answer"] = "15,0"
+        self.assertEqual(self.diff(), [])  # the Serbian decimal comma reads like the dot
+
     def test_own_check_must_match(self):
         self.answers[NUMERIC]["check"] = "(+ 8 6)"
         self.assertEqual(self.diff(), [{"id": NUMERIC, "reasons": ["check"]}])

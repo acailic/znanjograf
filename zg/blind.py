@@ -158,7 +158,16 @@ def diff(corpus: Corpus, grade: int, answers: dict, only: set[str] | None = None
 
 
 def _other_answer(question: dict, entry: dict) -> bool:
-    return str(entry.get("answer")).strip() != str(question.get("answer")).strip()
+    """Another answer: by value when both are numbers (as the site compares a typed answer), else by text."""
+    bank, solver = str(question.get("answer")).strip(), str(entry.get("answer")).strip()
+    if bank == solver:
+        return False
+    values = [mathcheck.parse_answer(_plain(text)) for text in (bank, solver)]
+    return not (values[0] is not None and values[0] == values[1])
+
+
+def _plain(answer: str) -> str:
+    return answer.strip().replace("$", "").replace("{,}", ",")
 
 
 def _other_check(question: dict, entry: dict) -> bool:

@@ -13,7 +13,7 @@ export function progressMarkup({ asked = 0, done = 0, total = 0 } = {}) {
   const percent = span > 0 ? Math.round((shown / span) * 100) : 0;
   const topics = t("progress.topics", { done: shown, total: span });
   return `<div class="zg-progress" role="group" aria-label="${esc(t("progress.label"))}">
-  <div class="zg-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="${span}" aria-valuenow="${shown}" aria-valuetext="${esc(topics)}"><span class="zg-progress-fill" style="width:${percent}%"></span></div>
+  <div class="zg-progress-track" role="progressbar" aria-label="${esc(t("progress.bar"))}" aria-valuemin="0" aria-valuemax="${span}" aria-valuenow="${shown}" aria-valuetext="${esc(topics)}"><span class="zg-progress-fill" style="width:${percent}%"></span></div>
   <p class="zg-progress-text">${esc(topics)}${DOT}${esc(t("progress.questions", { asked: Math.max(0, Number(asked) || 0) }))}</p>
 </div>`;
 }

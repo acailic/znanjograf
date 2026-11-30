@@ -80,7 +80,7 @@ function prerequisiteList(prereqs) {
 
 function masteryList(items) {
   if (items.length === 0) return "";
-  return `<section class="zg-sheet-block"><h4>${esc(t("map.detail.mastery"))}</h4><ul>${items.map((item) => `<li>${renderMath(item)}</li>`).join("")}</ul></section>`;
+  return `<section class="zg-sheet-block"><h3>${esc(t("map.detail.mastery"))}</h3><ul>${items.map((item) => `<li>${renderMath(item)}</li>`).join("")}</ul></section>`;
 }
 
 function answerMarkup(question) {
@@ -116,7 +116,7 @@ function questionMarkup(question) {
 function topicMarkup(topic, editions) {
   const area = AREA_KEYS[topic.area] ? t(AREA_KEYS[topic.area]) : topic.area;
   const place = [topic.unit, area].filter(Boolean).join(DOT);
-  const summary = topic.summary ? `<section class="zg-sheet-block"><h4>${esc(t("map.detail.summary"))}</h4><p>${renderMath(topic.summary)}</p></section>` : "";
+  const summary = topic.summary ? `<section class="zg-sheet-block"><h3>${esc(t("map.detail.summary"))}</h3><p>${renderMath(topic.summary)}</p></section>` : "";
   const outcomes = (Array.isArray(topic.curriculum) ? topic.curriculum : []).filter((entry) => entry && entry.edition && entry.outcome);
   const questions = Array.isArray(topic.questions) ? topic.questions : [];
   const questionContent = questions.length === 0
@@ -129,8 +129,8 @@ function topicMarkup(topic, editions) {
   <h2 class="zg-subtitle" id="zg-sheet-topic-${esc(topic.id)}">${esc(topic.name)}</h2>
   ${summary}
   ${masteryList(Array.isArray(topic.mastery) ? topic.mastery : [])}
-  <section class="zg-sheet-block"><h4>${esc(t("map.detail.outcomes"))}</h4>${outcomeList(outcomes, editions)}</section>
-  <section class="zg-sheet-block"><h4>${esc(t("review.prereqs"))}</h4>${prerequisiteList(prereqs)}</section>
+  <section class="zg-sheet-block"><h3>${esc(t("map.detail.outcomes"))}</h3>${outcomeList(outcomes, editions)}</section>
+  <section class="zg-sheet-block"><h3>${esc(t("review.prereqs"))}</h3>${prerequisiteList(prereqs)}</section>
   <section class="zg-sheet-block"><h3 class="zg-label">${esc(t("review.questions.title"))}</h3>${questionContent}</section>
 </article>`;
 }
@@ -160,7 +160,12 @@ async function render() {
     return;
   }
 
-  renderLoading(main);
+  // While the bundles load, the page keeps its heading: the status goes under it, not in place of everything.
+  main.innerHTML = `<div class="zg-wrap">
+  <h1 class="zg-title">${esc(t("review.title", { n: grade }))}</h1>
+  <div data-zg-sheet-loading></div>
+</div>`;
+  renderLoading(main.querySelector("[data-zg-sheet-loading]"));
   try {
     const gradeData = await loadGrade(grade, script);
     if (myTicket !== ticket) return;

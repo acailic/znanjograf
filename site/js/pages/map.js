@@ -245,6 +245,16 @@ function aliasMarkup(aliasFrom, targets) {
   return `<p class="zg-note" role="status">${t("map.detail.aliasHtml", { old: esc(aliasFrom), names })}</p>`;
 }
 
+// The box is the landmark and carries the name; the section around it is not a
+// second landmark of the same name, which is what an aria-labelledby would make it.
+function graphMarkup() {
+  return `<section class="zg-detail-graph">
+  <h3 class="zg-label">${esc(t("map.detail.graph.title"))}</h3>
+  <p class="zg-hint">${esc(t("map.detail.graph.hint"))}</p>
+  <div class="zg-graph-box" data-zg-graph role="region" aria-label="${esc(t("map.detail.graph.title"))}" tabindex="0"></div>
+</section>`;
+}
+
 function detailMarkup(topic, aliasFrom, targets) {
   const place = [Number.isInteger(topic.grade) ? t("common.grade.n", { n: topic.grade }) : "", topic.unit].filter(Boolean).join(DOT);
   return `<p class="zg-eyebrow">${esc(place)}</p>
@@ -255,11 +265,7 @@ function detailMarkup(topic, aliasFrom, targets) {
     <a class="zg-btn zg-btn-quiet" href="${esc(ISSUES_URL + encodeURIComponent(`[${topic.id}] `))}" target="_blank" rel="noopener">${esc(t("map.detail.report"))}</a>
   </div>
   ${aliasFrom ? aliasMarkup(aliasFrom, targets) : ""}
-  <section class="zg-detail-graph" aria-labelledby="zg-graph-title">
-    <h3 class="zg-label" id="zg-graph-title">${esc(t("map.detail.graph.title"))}</h3>
-    <p class="zg-hint">${esc(t("map.detail.graph.hint"))}</p>
-    <div class="zg-graph-box" data-zg-graph role="region" aria-label="${esc(t("map.detail.graph.title"))}" tabindex="0"></div>
-  </section>
+  ${graphMarkup()}
   <dl class="zg-props">
     <dt>${esc(t("map.detail.summary"))}</dt><dd data-zg-slot="summary"><span class="zg-muted">${esc(t("common.loading"))}</span></dd>
     <dt>${esc(t("map.detail.mastery"))}</dt><dd data-zg-slot="mastery"></dd>

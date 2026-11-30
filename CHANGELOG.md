@@ -6,6 +6,12 @@ Sadržaj pišu AI modeli po [autorskom vodiču](docs/autorski-vodic.md), a provo
 
 ## 2026-11-30
 
+**Pregled pristupačnosti sajta**
+
+- Pregled od 30. novembra 2026 (alat axe-core 4.10.2 na svim vrstama stranica u Chromiumu, a na gradnji s popravkama i u Firefoxu i WebKitu; pa ručno u Chromiumu: tastatura, širine 320 i 640 piksela, vidljivost fokusa, imena kontrola) našao je tri nedostatka, svi popravljeni: traka napretka u dijagnostici nije imala pristupačno ime; u detalju teme na mapi bile su dve ugnježđene orijentacione tačke istog imena; list za pregled je preskakao nivoe naslova (33 mesta) i, dok se učitavao, nije imao naslov prvog nivoa.
+- Šta stoji: jezik stranice u oba pisma, veza za preskakanje, vidljiva ivica fokusa, prelazak fokusa na novi sadržaj, imena svih kontrola, opisi slika, nema horizontalnog klizanja na uskim širinama, veličina meta, smanjeno kretanje i štampa. Šta nije provereno i ograničenja stoje u [Pristupačnosti](docs/pristupacnost.md).
+- Test `tests/node/a11y.test.js` drži popravke: bez njih pada na sva tri mesta.
+
 **Popravke po odlukama vlasnika (od 5.30 do 8 h)**
 
 - Odluke o nivou zadataka, šavovima kataloga, testu ponuda i zadacima konstrukcije zapisane su u [planu etiketa i ponuda](docs/superpowers/plans/2026-11-30-labels-and-offers.md) (odeljak 7). Šta je izvršeno, šta čeka i šta sledi stoji u odeljku 8.

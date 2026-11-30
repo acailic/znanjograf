@@ -1134,9 +1134,16 @@ html::-webkit-scrollbar-thumb:hover {
   margin-top: 1rem;
 }
 
-.zg-sheet-block > h4,
+.zg-sheet-block > h3,
 .zg-sheet-block > .zg-label {
   margin-bottom: 0.4rem;
+}
+
+/* A third-level heading is larger than a fourth one in a browser; the four headings that were fourth-level
+   keep the size and the weight they had, so that the order of levels costs nothing in the look. */
+.zg-sheet-block > h3:not(.zg-label) {
+  font-size: 1em;
+  font-weight: 700;
 }
 
 .zg-sheet-meta {

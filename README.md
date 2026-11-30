@@ -96,6 +96,7 @@ Zadatak u paketu nema polje `topic`: id mu je `<id teme>-q<n>`, pa se tema dobij
 - [Format podataka](docs/format-podataka.md) — oblik svakog fajla u `data/`, jezik za proveru odgovora i spisak svih pravila provere.
 - [Dijagnostika: kako radi](docs/dijagnostika.md) — motor, redosled pitanja, presuda, rezultat.
 - [Poznata ograničenja](docs/poznata-ogranicenja.md) — šta mašina proverava, a šta ne može da vidi.
+- [Pristupačnost](docs/pristupacnost.md) — šta je na sajtu provereno za tastaturu i čitača ekrana, a šta nije.
 - [Autorski vodič](docs/autorski-vodic.md) — kako se pišu teme, veze i zadaci.
 - [Specifikacija dizajna](docs/superpowers/specs/2026-11-26-znanjograf-design.md).
 

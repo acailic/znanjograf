@@ -107,4 +107,6 @@ Slika je deklarativna (`figure`) i ima `alt` od najmanje 20 znakova koji opisuje
 4. `python3 -m zg lint` — notacija po razredu, pravopis, rečnik digrafa.
 5. Slepi prolaz: nezavisnom agentu se daju samo tekstovi ćirilicom. Zadatak koji on reši pogrešno, ili za koji kaže da ima dva odgovora, vraća se na doradu.
 
+Svaki pregledački prolaz ima uputstvo u `docs/briefs/`: [slepi rešavač](briefs/solver.md) rešava zadatke ne videći odgovore, [nastavnički pregled](briefs/reader.md) čita iste zadatke s odgovorima, [protivnički pregled grana](briefs/edge-review.md) sudi o jačini svake grane, [slepi klasifikator](briefs/classifier.md) ocenjuje temu, nivo i razred bez etiketa, a [test ponuda](briefs/cueing.md) pogađa tačnu ponudu ne videći tekst zadatka. Uputstvo za svaki prolaz kaže šta pregledač sme da vidi, šta upisuje i čime se njegov odgovor poredi s bankom; listovi, paketi i odgovori žive u `_work/blind/`, koji git ignoriše.
+
 Greška u bilo kom koraku znači da zadatak ili tema ostaju neprovereni. Ne zaobilazite kapiju; popravite sadržaj.

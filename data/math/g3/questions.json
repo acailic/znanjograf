@@ -14,20 +14,21 @@
     "topic": "mat-brojevi-do-1000",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Na brojevnoj pravoj od $300$ do $900$ oznake su na svakih $100$. Koji broj je označen tačkom?",
+    "prompt": "Na brojevnoj pravoj od $300$ do $900$ crtice su na svakih $100$, a brojevi su upisani samo uz neke crtice. Koji broj je označen tačkom?",
     "figure": {
       "kind": "numberline",
       "min": 300,
       "max": 900,
-      "step": 100,
+      "step": 200,
+      "subticks": 2,
       "marks": [
         600
       ],
-      "alt": "Brojevna prava od 300 do 900 na kojoj su upisani brojevi 300, 400, 500, 600, 700, 800 i 900. Tačka stoji iznad broja 600."
+      "alt": "Brojevna prava od 300 do 900 na kojoj su upisani samo brojevi 300, 500, 700 i 900. Između svaka dva susedna upisana broja je po jedna kraća crtica. Tačka stoji iznad prve crtice desno od broja 500."
     },
     "answer": "600",
     "check": "600",
-    "explanation": "Tačka stoji iznad oznake za $600$, koja je na pravoj između $500$ i $700$."
+    "explanation": "Tačka stoji iznad prve crtice desno od broja $500$. Crtice su na svakih $100$, pa je broj pod tačkom $500 + 100 = 600$."
   },
   {
     "id": "mat-brojevi-do-1000-q3",
@@ -657,34 +658,34 @@
     "topic": "mat-uporedjivanje-razlomaka",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Koji je veći: $\\frac{2}{7}$ ili $\\frac{6}{7}$? Upiši veći razlomak.",
-    "answer": "6/7",
-    "check": "(/ 6 7)",
-    "explanation": "Imenioci su jednaki, pa se porede brojioci. Šest sedmina je više od dve sedmine, pa je $\\frac{6}{7} > \\frac{2}{7}$."
+    "prompt": "Koji je veći: $\\frac{3}{8}$ ili polovina? Upiši veći razlomak.",
+    "answer": "1/2",
+    "check": "(/ 1 2)",
+    "explanation": "Polovina je $\\frac{1}{2}$: od $8$ jednakih delova polovina ih je $4$, pa je polovina isto i $\\frac{4}{8}$. Imenioci su jednaki, pa se porede brojioci: $4 > 3$. Zato je $\\frac{4}{8} > \\frac{3}{8}$, a veći razlomak je $\\frac{1}{2}$."
   },
   {
     "id": "mat-uporedjivanje-razlomaka-q3",
     "topic": "mat-uporedjivanje-razlomaka",
     "level": "standard",
     "type": "choice",
-    "prompt": "Ana je pojela $\\frac{1}{8}$ čokolade, Luka $\\frac{3}{8}$ iste čokolade, a Mila $\\frac{2}{8}$. Ko je pojeo najviše čokolade?",
+    "prompt": "Ana je pojela polovinu čokolade, Luka $\\frac{3}{8}$ iste čokolade, a Mila $\\frac{2}{8}$. Koji deo čokolade je pojeo onaj ko je pojeo najviše?",
     "choices": [
       {
         "id": "a",
-        "text": "Ana"
+        "text": "$\\frac{3}{8}$"
       },
       {
         "id": "b",
-        "text": "Luka"
+        "text": "$\\frac{1}{2}$"
       },
       {
         "id": "c",
-        "text": "Mila"
+        "text": "$\\frac{2}{8}$"
       }
     ],
     "answer": "b",
-    "check": "Luka",
-    "explanation": "Sva tri razlomka imaju imenilac $8$, pa se porede brojioci: $3 > 2 > 1$. Najviše je pojeo Luka, a to je $\\frac{3}{8}$ čokolade."
+    "check": "\\frac{1}{2}",
+    "explanation": "Polovina čokolade je $\\frac{4}{8}$: od $8$ jednakih delova polovina ih je $4$. Razlomci $\\frac{4}{8}$, $\\frac{3}{8}$ i $\\frac{2}{8}$ imaju isti imenilac, pa se porede brojioci: $4 > 3 > 2$. Najviše je pojeo onaj ko je pojeo polovinu, to jest $\\frac{1}{2}$ čokolade."
   },
   {
     "id": "mat-uporedjivanje-razlomaka-q4",
@@ -951,7 +952,7 @@
     "topic": "mat-ugao-i-vrste-uglova",
     "level": "basic",
     "type": "choice",
-    "prompt": "Pogledaj ugao na slici. Odredi kakav je: oštri, pravi ili tupi.",
+    "prompt": "Ugao na slici ima $100$ stepeni. Kakav je taj ugao?",
     "choices": [
       {
         "id": "a",
@@ -968,11 +969,11 @@
     ],
     "answer": "c",
     "check": "tupi",
-    "explanation": "Ugao na slici širi je od ugla kvadrata, to jest od pravog ugla. Ugao koji je širi od pravog zove se tupi ugao.",
+    "explanation": "Pravi ugao ima $90$ stepeni. Broj $100$ je veći od $90$, pa je ovaj ugao širi od pravog. Ugao koji je širi od pravog zove se tupi ugao.",
     "figure": {
       "kind": "angle",
-      "degrees": 120,
-      "alt": "Ugao čija dva kraka polaze iz istog temena. Ugao ima 120 stepeni i širi je od pravog ugla."
+      "degrees": 100,
+      "alt": "Ugao čija dva kraka polaze iz istog temena. Ugao ima 100 stepeni."
     }
   },
   {

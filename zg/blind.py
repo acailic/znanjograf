@@ -158,12 +158,17 @@ def diff(corpus: Corpus, grade: int, answers: dict, only: set[str] | None = None
 
 
 def _other_answer(question: dict, entry: dict) -> bool:
-    """Another answer: by value when both are numbers (as the site compares a typed answer), else by text."""
+    """Another answer: by value when both are numbers (as the site compares a typed answer), else by text.
+
+    The bank's answer is read as data (a dot is always the decimal point: ``2.875``), the solver's
+    as a pupil types it (``2,875``; a dot before exactly three digits separates thousands), so a
+    solver who writes ``2875`` for ``2.875`` gives another answer.
+    """
     bank, solver = str(question.get("answer")).strip(), str(entry.get("answer")).strip()
     if bank == solver:
         return False
-    values = [mathcheck.parse_answer(_plain(text)) for text in (bank, solver)]
-    return not (values[0] is not None and values[0] == values[1])
+    expected = mathcheck.parse_answer(_plain(bank), canonical=True)
+    return not (expected is not None and expected == mathcheck.parse_answer(_plain(solver)))
 
 
 def _plain(answer: str) -> str:

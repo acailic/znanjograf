@@ -294,6 +294,15 @@ class DiffTest(unittest.TestCase):
         self.answers[NUMERIC]["answer"] = "15,0"
         self.assertEqual(self.diff(), [])  # the Serbian decimal comma reads like the dot
 
+    def test_the_bank_answer_is_read_as_data_not_as_typed(self):
+        # In the bank a dot is the decimal point: 2.875 is two and seven eighths, never 2875.
+        self.corpus.questions[NUMERIC]["answer"] = "2.875"
+        for same in ("2.875", "2,875", "$2{,}875$", "23/8", "2 7/8"):
+            self.answers[NUMERIC]["answer"] = same
+            self.assertEqual(self.diff(), [], same)
+        self.answers[NUMERIC]["answer"] = "2875"
+        self.assertEqual(self.diff(), [{"id": NUMERIC, "reasons": ["answer"]}])
+
     def test_own_check_must_match(self):
         self.answers[NUMERIC]["check"] = "(+ 8 6)"
         self.assertEqual(self.diff(), [{"id": NUMERIC, "reasons": ["check"]}])

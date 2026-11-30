@@ -24,20 +24,10 @@
     "topic": "mat-najbliza-desetica",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Na brojevnoj pravoj označena je tačka. Koja joj je desetica najbliža? Upiši broj.",
-    "answer": "90",
-    "check": "90",
-    "explanation": "Broj $86$ nalazi se između $80$ i $90$, a bliži je broju $90$.",
-    "figure": {
-      "kind": "numberline",
-      "min": 60,
-      "max": 100,
-      "step": 10,
-      "marks": [
-        86
-      ],
-      "alt": "Brojevna prava od 60 do 100 na kojoj su upisani brojevi 60, 70, 80, 90 i 100. Tačka označava broj 86 i stoji između brojeva 80 i 90."
-    }
+    "prompt": "Pera je osvojio $86$ poena, a Mila $15$ manje. Koja je desetica najbliža Milinom broju poena? Upiši je.",
+    "answer": "70",
+    "check": "70",
+    "explanation": "Mila ima $86 - 15 = 71$ poen. Broj $71$ je između $70$ i $80$, a bliži je broju $70$."
   },
   {
     "id": "mat-najbliza-desetica-q4",
@@ -260,10 +250,10 @@
     "topic": "mat-mnozenje-nulom-i-jedinicom",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Mila ima $8$ praznih kutija za sličice. Koliko sličica ima u tim kutijama? Upiši broj.",
+    "prompt": "Koliko je $8$ pomnoženo nulom? Upiši broj.",
     "answer": "0",
     "check": "(* 8 0)",
-    "explanation": "U svakoj od $8$ kutija ima $0$ sličica. To je $8 \\cdot 0$, a broj pomnožen nulom uvek je nula: u kutijama nema ni jedne sličice."
+    "explanation": "Broj pomnožen nulom uvek je nula: $8 \\cdot 0 = 0$."
   },
   {
     "id": "mat-mnozenje-nulom-i-jedinicom-q2",
@@ -388,34 +378,34 @@
     "topic": "mat-redosled-operacija",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Ana je kupila $4$ sveske po $9$ dinara i bojice za $30$ dinara. Zapisala je $4 \\cdot 9 + 30$. Koliko dinara je platila?",
+    "prompt": "Ana je kupila bojice za $30$ dinara i $4$ sveske po $9$ dinara. Zapisala je izraz $30 + 4 \\cdot 9$. Koliko dinara je platila?",
     "answer": "66",
-    "check": "(+ (* 4 9) 30)",
-    "explanation": "Prvo se računa množenje: $4 \\cdot 9 = 36$. Zatim $36 + 30 = 66$. Ana je platila $66$ dinara."
+    "check": "(+ 30 (* 4 9))",
+    "explanation": "Prvo se računa množenje: $4 \\cdot 9 = 36$, pa $30 + 36 = 66$. Ako bi se prvo sabralo $30 + 4$, rezultat ne bi bio $66$: redosled je važan."
   },
   {
     "id": "mat-redosled-operacija-q4",
     "topic": "mat-redosled-operacija",
     "level": "standard",
     "type": "choice",
-    "prompt": "Koju operaciju treba prvo izračunati u izrazu $20 + 4 \\cdot 5$?",
+    "prompt": "Pera je izraz $16 - 2 \\cdot 5$ rešio ovako: prvo $16 - 2$, pa pomnožio. Koliki je pravi rezultat izraza?",
     "choices": [
       {
         "id": "a",
-        "text": "sabiranje"
+        "text": "$70$"
       },
       {
         "id": "b",
-        "text": "množenje"
+        "text": "$6$"
       },
       {
         "id": "c",
-        "text": "svejedno je, rezultat je isti"
+        "text": "$14$"
       }
     ],
     "answer": "b",
-    "check": "množenje",
-    "explanation": "Prvo se računa množenje: $4 \\cdot 5 = 20$, pa $20 + 20 = 40$. Ako se prvo sabere, ispadne $24 \\cdot 5$, a to nije $40$. Zato redosled nije svejedan."
+    "check": "6",
+    "explanation": "Prvo se računa množenje: $2 \\cdot 5 = 10$, pa $16 - 10 = 6$. Pera je prvo oduzeo $16 - 2 = 14$ i pomnožio, pa je dobio $70$: redosled je bitan."
   },
   {
     "id": "mat-jednacine-sa-jednom-operacijom-q1",
@@ -462,20 +452,20 @@
     "topic": "mat-zadaci-sa-dve-operacije",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Mila ima $3$ kutije. U svakoj kutiji su $4$ kocke. Ima i još $5$ kocki. Koliko kocki ima Mila?",
-    "answer": "17",
-    "check": "(+ (* 3 4) 5)",
-    "explanation": "U kutijama je $3 \\cdot 4 = 12$ kocki. Uz još $5$ kocki to je $12 + 5 = 17$ kocki."
+    "prompt": "Mila ima $3$ kutije, a u svakoj kutiji su $4$ kocke. Koliko kocki ima Mila?",
+    "answer": "12",
+    "check": "(* 3 4)",
+    "explanation": "Kocke su po $4$ u svakoj od $3$ kutija: $3 \\cdot 4 = 12$ kocki."
   },
   {
     "id": "mat-zadaci-sa-dve-operacije-q2",
     "topic": "mat-zadaci-sa-dve-operacije",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Luka je imao $12$ sličica. Dobio je još $7$, a $5$ je poklonio. Koliko sličica ima sada?",
-    "answer": "14",
-    "check": "(- (+ 12 7) 5)",
-    "explanation": "Prvo saberi: $12 + 7 = 19$. Zatim oduzmi $5$ sličica koje je poklonio: $19 - 5 = 14$. Luka ima $14$ sličica."
+    "prompt": "Luka je imao $25$ sličica, a $7$ je poklonio. Koliko sličica ima sada? Upiši broj.",
+    "answer": "18",
+    "check": "(- 25 7)",
+    "explanation": "Luka je imao $25$ sličica, a $7$ je poklonio: $25 - 7 = 18$ sličica."
   },
   {
     "id": "mat-zadaci-sa-dve-operacije-q3",
@@ -535,10 +525,10 @@
     "topic": "mat-razlomci-oblika-jedna-n",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Ana ima $36$ kockica. Crvene su $\\frac{1}{3}$ kockica. Koliko crvenih kockica ima Ana?",
+    "prompt": "Ana je $36$ kockica podelila na tri jednaka dela. Crveno je obojila $\\frac{1}{3}$ kockica. Koliko crvenih kockica ima Ana? Upiši broj.",
     "answer": "12",
     "check": "(/ 36 3)",
-    "explanation": "Jedna trećina od $36$ kockica: $36 : 3 = 12$. Ana ima $12$ crvenih kockica."
+    "explanation": "Celinu od $36$ kockica delimo na $3$ jednaka dela, a crveni je jedan deo: $\\frac{1}{3}$. U jednom delu je $36 : 3 = 12$ kockica."
   },
   {
     "id": "mat-razlomci-oblika-jedna-n-q4",
@@ -555,17 +545,17 @@
     "topic": "mat-sastavljanje-novca",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Mila hoće da složi $70$ dinara. Ima novčanicu od $50$ dinara. Koliko joj dinara još treba?",
+    "prompt": "Pera ima $4$ kovanice od $5$ dinara. Koliko dinara ima Pera? Upiši broj.",
     "answer": "20",
-    "check": "(- 70 50)",
-    "explanation": "Od $50$ do $70$ dinara treba još $20$ dinara: $70 - 50 = 20$. To je kovanica od $20$ dinara ili dve kovanice od $10$ dinara."
+    "check": "(* 4 5)",
+    "explanation": "Svaka kovanica vredi $5$ dinara, a ima ih $4$: $4 \\cdot 5 = 20$ dinara."
   },
   {
     "id": "mat-sastavljanje-novca-q2",
     "topic": "mat-sastavljanje-novca",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Pera je $30$ dinara složio od $3$ kovanice od $10$ dinara. Mila hoće $30$ dinara da složi od kovanica od $5$ dinara. Koliko kovanica joj treba?",
+    "prompt": "Mila hoće da složi tačno $30$ dinara od kovanica od $5$ dinara. Koliko kovanica joj treba? Upiši broj.",
     "answer": "6",
     "check": "(/ 30 5)",
     "explanation": "Kovanice od $5$ dinara idu: $5$, $10$, $15$, $20$, $25$, $30$. Do $30$ dinara treba $6$ kovanica."
@@ -639,31 +629,31 @@
     "topic": "mat-rimske-cifre",
     "level": "standard",
     "type": "choice",
-    "prompt": "Kako se broj $16$ zapisuje rimskim ciframa?",
+    "prompt": "Na jednoj Milinoj sličici piše $XII$, a na drugoj $IX$. Mila je sabrala ta dva broja i zapisala zbir rimskim ciframa. Šta je zapisala?",
     "choices": [
       {
         "id": "a",
-        "text": "$XIV$"
+        "text": "$XXIII$"
       },
       {
         "id": "b",
-        "text": "$XVI$"
+        "text": "$XXI$"
       },
       {
         "id": "c",
-        "text": "$IVX$"
+        "text": "$XIX$"
       }
     ],
     "answer": "b",
-    "check": "XVI",
-    "explanation": "$16$ je $10 + 5 + 1$. Zato se piše $XVI$: prvo $X$, pa $V$, pa $I$. Cifre idu od veće ka manjoj."
+    "check": "XXI",
+    "explanation": "$XII$ je $12$, a $IX$ je $9$. Zbir je $12 + 9 = 21$, a broj $21$ piše se $XXI$."
   },
   {
     "id": "mat-prikaz-podataka-q1",
     "topic": "mat-prikaz-podataka",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Mila je izbrojala igračke: $7$ kocki, $4$ lutke i $9$ autića. Šta treba upisati na prazno mesto u tabeli?",
+    "prompt": "Mila je izbrojala igračke i popunila tabelu. Šta treba da upiše u redu ukupno? Upiši broj.",
     "figure": {
       "kind": "table",
       "columns": [
@@ -672,30 +662,34 @@
       ],
       "rows": [
         [
-          "lutke",
-          "____"
-        ],
-        [
           "kocke",
           "7"
         ],
         [
+          "lutke",
+          "4"
+        ],
+        [
           "autići",
           "9"
+        ],
+        [
+          "ukupno",
+          "____"
         ]
       ],
-      "alt": "Tabela sa dve kolone, Igračka i Broj. U redu lutke mesto je prazno, u redu kocke piše 7, a u redu autići piše 9."
+      "alt": "Tabela sa dve kolone, Igračka i Broj. U njoj piše: kocke 7, lutke 4, autići 9, a red ukupno je prazan."
     },
-    "answer": "4",
-    "check": "4",
-    "explanation": "U redu lutke upisuje se koliko Mila ima lutki. Ona ima $4$ lutke, pa na prazno mesto treba upisati $4$."
+    "answer": "20",
+    "check": "(+ 7 4 9)",
+    "explanation": "Red ukupno je zbir sve tri vrste igračaka: $7 + 4 + 9 = 20$."
   },
   {
     "id": "mat-prikaz-podataka-q2",
     "topic": "mat-prikaz-podataka",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Tabela pokazuje koliko dece ima psa, macu ili ribu. Luka crta stubičasti dijagram. Jedan kvadrat je jedno dete. Koliko kvadrata je visok stub za pse?",
+    "prompt": "Tabela pokazuje koliko dece ima psa, macu ili ribu. Luka crta stubičasti dijagram u kome jedan kvadrat predstavlja dvoje dece. Koliko kvadrata je visok stub za pse? Upiši broj.",
     "figure": {
       "kind": "table",
       "columns": [
@@ -705,22 +699,22 @@
       "rows": [
         [
           "pas",
-          "7"
+          "8"
         ],
         [
           "maca",
-          "5"
+          "6"
         ],
         [
           "riba",
           "2"
         ]
       ],
-      "alt": "Tabela sa dve kolone, Životinja i Deca. U njoj piše: pas 7, maca 5 i riba 2."
+      "alt": "Tabela sa dve kolone, Životinja i Deca. U njoj piše: pas 8, maca 6 i riba 2."
     },
-    "answer": "7",
-    "check": "7",
-    "explanation": "Za pse u tabeli piše $7$. Stub za pse treba da bude visok $7$ kvadrata, jer je svaki kvadrat jedno dete."
+    "answer": "4",
+    "check": "(/ 8 2)",
+    "explanation": "Za pse u tabeli piše $8$. Kako jedan kvadrat predstavlja dvoje dece, stub za pse je visok $8 : 2 = 4$ kvadrata."
   },
   {
     "id": "mat-prikaz-podataka-q3",
@@ -752,10 +746,10 @@
     "topic": "mat-prikaz-podataka",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Ana crta stubičasti dijagram o svojim igračkama. Ima $9$ kocki i $5$ lutki. Jedan kvadrat na dijagramu je jedna igračka. Koliko kvadrata treba da oboji za oba stuba?",
-    "answer": "14",
-    "check": "(+ 9 5)",
-    "explanation": "Stub za kocke je visok $9$ kvadrata, a stub za lutke $5$ kvadrata. Zajedno treba da oboji $9 + 5 = 14$ kvadrata."
+    "prompt": "U Lukinom razredu $10$ dece ima psa, $8$ dece mačku, a $4$ dece ribu. Luka crta stubičasti dijagram u kome jedan kvadrat predstavlja dvoje dece. Koliko kvadrata treba da oboji za sva tri stuba?",
+    "answer": "11",
+    "check": "(/ (+ 10 8 4) 2)",
+    "explanation": "Prvo se saberu sva deca: $10 + 8 + 4 = 22$. Kako jedan kvadrat predstavlja dvoje dece, treba obojiti $22 : 2 = 11$ kvadrata."
   },
   {
     "id": "mat-prava-poluprava-duz-q1",
@@ -834,22 +828,22 @@
     "topic": "mat-prava-poluprava-duz",
     "level": "standard",
     "type": "choice",
-    "prompt": "Kroz tačke $A$ i $B$ povučena je linija koja se nastavlja dalje na obe strane. Koja je to linija?",
+    "prompt": "Linija $AB$ se nastavlja bez kraja na obe strane, a linija $CD$ počinje u tački $C$ i ide kroz tačku $D$ bez kraja. Koja tvrdnja je tačna?",
     "answer": "a",
-    "check": "prava $AB$",
-    "explanation": "Linija nema ni početak ni kraj: to je prava $AB$.",
+    "check": "$AB$ je prava, a $CD$ je poluprava",
+    "explanation": "$AB$ nema ni jedan kraj: to je prava. $CD$ ima kraj u tački $C$ i produžava se bez kraja: to je poluprava.",
     "choices": [
       {
         "id": "a",
-        "text": "prava $AB$"
+        "text": "$AB$ je prava, a $CD$ je poluprava"
       },
       {
         "id": "b",
-        "text": "duž $AB$"
+        "text": "$AB$ je poluprava, a $CD$ je prava"
       },
       {
         "id": "c",
-        "text": "poluprava $AB$"
+        "text": "obe su prave"
       }
     ]
   },
@@ -918,10 +912,10 @@
     "topic": "mat-obim-figure",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Trougao ima stranice od $9\\text{ cm}$, $12\\text{ cm}$ i $15\\text{ cm}$. Koliki mu je obim?",
+    "prompt": "Travnjak ima oblik trougla sa stranicama $9\\text{ m}$, $12\\text{ m}$ i $15\\text{ m}$. Koliko je dugačak put oko travnjaka? Upiši broj.",
     "answer": "36",
     "check": "(+ 9 12 15)",
-    "explanation": "Obim je zbir triju stranica: $9 + 12 + 15 = 36\\text{ cm}$."
+    "explanation": "Put oko travnjaka ide duž svih triju stranica. Zbir stranica je $9 + 12 + 15 = 36$, pa je put dugačak $36$ metara."
   },
   {
     "id": "mat-obim-figure-q4",
@@ -996,7 +990,7 @@
           4
         ]
       ],
-      "alt": "Mreža ima 6 kolona i 5 redova. Pravougaonik čije su stranice duž linija mreže zauzima od druge do pete kolone i od drugog do četvrtog reda: širok je 4 polja, a visok 3 polja."
+      "alt": "Mreža ima 6 kolona i 5 redova. Pravougaonik čije su stranice duž linija mreže zauzima od druge do pete kolone i od drugog do četvrtog reda."
     }
   },
   {
@@ -1004,10 +998,118 @@
     "topic": "mat-crtanje-figura-na-mrezi",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Na kvadratnoj mreži crta se pravougaonik čije su stranice $7$ i $4$ polja. Koliko ukupno polja mreže zauzimaju njegove dve duže stranice?",
-    "answer": "14",
-    "check": "(* 2 7)",
-    "explanation": "Dve duže stranice, svaka po $7$ polja: $2 \\cdot 7 = 14$ polja."
+    "prompt": "Kvadrat na slici nacrtan je na kvadratnoj mreži. Koliko polja zauzima jedna njegova stranica? Upiši broj.",
+    "answer": "5",
+    "check": "5",
+    "explanation": "Svaka stranica kvadrata zauzima $5$ polja mreže.",
+    "figure": {
+      "kind": "grid",
+      "cols": 8,
+      "rows": 6,
+      "cells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "alt": "Mreža ima 8 kolona i 6 redova. Kvadrat čije stranice idu duž linija mreže zauzima od druge do šeste kolone i od drugog do šestog reda."
+    }
   },
   {
     "id": "mat-crtanje-figura-na-mrezi-q3",
@@ -1234,12 +1336,12 @@
       },
       {
         "id": "c",
-        "text": "nisu, jer su možda različito okrenuti"
+        "text": "ne može se znati bez crteža"
       }
     ],
     "answer": "a",
     "check": "jesu, jer su istog oblika i iste veličine",
-    "explanation": "Kvadrati sa istim stranicama istog su oblika i iste veličine: podudarni su."
+    "explanation": "Oba kvadrata imaju stranicu od $5\\text{ cm}$: istog su oblika i iste veličine, pa su podudarni."
   },
   {
     "id": "mat-podudarne-figure-q3",
@@ -1250,19 +1352,19 @@
     "choices": [
       {
         "id": "a",
-        "text": "trougao s stranicama $4\\text{ cm}$, $5\\text{ cm}$ i $7\\text{ cm}$"
+        "text": "trougao sa stranicama $4\\text{ cm}$, $5\\text{ cm}$ i $7\\text{ cm}$"
       },
       {
         "id": "b",
-        "text": "trougao s stranicama $6\\text{ cm}$, $5\\text{ cm}$ i $4\\text{ cm}$"
+        "text": "trougao sa stranicama $6\\text{ cm}$, $5\\text{ cm}$ i $4\\text{ cm}$"
       },
       {
         "id": "c",
-        "text": "trougao s stranicama $5\\text{ cm}$, $5\\text{ cm}$ i $6\\text{ cm}$"
+        "text": "trougao sa stranicama $5\\text{ cm}$, $5\\text{ cm}$ i $6\\text{ cm}$"
       }
     ],
     "answer": "b",
-    "check": "trougao s stranicama $6\\text{ cm}$, $5\\text{ cm}$ i $4\\text{ cm}$",
+    "check": "trougao sa stranicama $6\\text{ cm}$, $5\\text{ cm}$ i $4\\text{ cm}$",
     "explanation": "Podudaran je trougao s istim trima stranicama, ma u kom redosledu bile navedene."
   },
   {
@@ -1391,21 +1493,17 @@
     "level": "standard",
     "type": "numeric",
     "prompt": "Kroz koju kolonu mreže prolazi uspravna osa simetrije lika na slici? Kolone broji s leva.",
-    "answer": "3",
-    "check": "3",
-    "explanation": "Lik je jednak s leve i s desne strane treće kolone: kroz nju prolazi osa simetrije.",
+    "answer": "4",
+    "check": "4",
+    "explanation": "Lik obuhvata kolone od $2$ do $6$, a sredina mu je četvrta kolona. Levo i desno od nje lik je isti, pa kroz nju prolazi osa simetrije.",
     "figure": {
       "kind": "grid",
-      "cols": 5,
+      "cols": 8,
       "rows": 3,
       "cells": [
         [
           0,
-          2
-        ],
-        [
-          1,
-          0
+          3
         ],
         [
           1,
@@ -1424,11 +1522,15 @@
           4
         ],
         [
+          1,
+          5
+        ],
+        [
           2,
-          2
+          3
         ]
       ],
-      "alt": "Mreža ima 5 kolona i 3 reda. Obojena su polja u prvom redu treća kolona, u drugom redu prva, druga, treća, četvrta i peta kolona, i u trećem redu treća kolona."
+      "alt": "Mreža ima 8 kolona i 3 reda. Obojena su polja u prvom redu četvrta kolona, u drugom redu od druge do šeste kolone, i u trećem redu četvrta kolona."
     }
   },
   {
@@ -1457,9 +1559,9 @@
     "level": "standard",
     "type": "numeric",
     "prompt": "Osa simetrije je uspravna prava kroz srednju kolonu mreže na slici. Lik se dopunjuje s desne strane ose. Koliko polja treba obojiti s desne strane?",
-    "answer": "3",
-    "check": "3",
-    "explanation": "Svako obojeno polje levo od ose ima svoj odraz desno: tri polja levo znače i tri polja desno.",
+    "answer": "2",
+    "check": "(- 3 1)",
+    "explanation": "Levo od ose su tri obojena polja, a desno je za sada obojeno jedno, odraz polja iz prvog reda. Svako polje levo ima odraz desno, pa treba obojiti još $3 - 1 = 2$ polja.",
     "figure": {
       "kind": "grid",
       "cols": 5,
@@ -1470,6 +1572,10 @@
           0
         ],
         [
+          0,
+          4
+        ],
+        [
           1,
           0
         ],
@@ -1478,7 +1584,7 @@
           1
         ]
       ],
-      "alt": "Mreža ima 5 kolona i 3 reda. Obojena su polja u prvom redu prva kolona, te u drugom redu prva i druga kolona. Srednja, treća kolona je prazna."
+      "alt": "Mreža ima 5 kolona i 3 reda. Obojena su polja u prvom redu prva i peta kolona, te u drugom redu prva i druga kolona. Srednja, treća kolona je prazna."
     }
   },
   {
@@ -1486,10 +1592,34 @@
     "topic": "mat-dopunjavanje-simetricne-figure",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Figura treba da bude simetrična u odnosu na osu. Levo od ose obojeno je $5$ polja, a desno su za sada obojena samo $2$ odraza. Koliko polja treba dopuniti desno?",
-    "answer": "3",
-    "check": "(- 5 2)",
-    "explanation": "S obe strane ose mora biti jednako polja: $5 - 2 = 3$, pa desno nedostaju $3$ polja."
+    "prompt": "Osa simetrije je uspravna prava kroz sredinu treće kolone mreže na slici. Lik treba dopuniti s desne strane ose tako da bude simetričan. Koliko polja će tada biti obojeno? Upiši broj.",
+    "answer": "7",
+    "check": "(+ (* 3 2) 1)",
+    "explanation": "Levo od ose su tri obojena polja, pa desno treba njihova tri odraza. Polje u trećoj koloni leži na osi i odraz je samo sebi: $3 + 3 + 1 = 7$ polja.",
+    "figure": {
+      "kind": "grid",
+      "cols": 8,
+      "rows": 3,
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "alt": "Mreža ima 8 kolona i 3 reda. Obojena su polja u prvom redu prva i druga kolona, te u drugom redu druga i treća kolona."
+    }
   },
   {
     "id": "mat-jedinice-duzine-q1",
@@ -1539,17 +1669,17 @@
     "prompt": "Pogledaj lenjir. Dve tačke obeležavaju početak i kraj duži. Koliko centimetara je dugačka duž?",
     "figure": {
       "kind": "numberline",
-      "alt": "Lenjir sa brojevima od 0 do 10. Jedna tačka stoji iznad broja 0, a druga iznad broja 6.",
       "min": 0,
       "max": 10,
       "marks": [
-        0,
-        6
-      ]
+        2,
+        8
+      ],
+      "alt": "Lenjir sa brojevima od 0 do 10. Jedna tačka stoji iznad broja 2, a druga iznad broja 8."
     },
     "answer": "6",
-    "check": "6",
-    "explanation": "Duž počinje kod broja $0$, a završava se kod broja $6$. Dugačka je $6\\text{ cm}$."
+    "check": "(- 8 2)",
+    "explanation": "Duž počinje kod broja $2$, a završava se kod broja $8$. Dugačka je $8 - 2 = 6$ centimetara."
   },
   {
     "id": "mat-merenje-duzine-q2",
@@ -1595,35 +1725,36 @@
     "topic": "mat-merenje-duzine",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Ana crta duž lenjirom na kome je razmak između susednih brojeva $1\\text{ cm}$. Počela je kod obeleženog broja, nacrtala je $6\\text{ cm}$ ka većim brojevima i stala. Na kom broju je stala?",
+    "prompt": "Duž na slici počinje kod jedne tačke na lenjiru, a završava se kod druge. Ana crta novu duž iste dužine, od broja $2$ ka većim brojevima. Na kom broju se nova duž završava?",
     "figure": {
       "kind": "numberline",
-      "alt": "Lenjir sa brojevima od 0 do 10. Jedna tačka stoji iznad broja 2.",
       "min": 0,
       "max": 10,
       "marks": [
-        2
-      ]
+        1,
+        8
+      ],
+      "alt": "Lenjir sa brojevima od 0 do 10. Jedna tačka stoji iznad broja 1, a druga iznad broja 8."
     },
-    "answer": "8",
-    "check": "(+ 2 6)",
-    "explanation": "Obeležena tačka stoji iznad broja $2$. Od $2$ idemo $6$ centimetara dalje: $3$, $4$, $5$, $6$, $7$, $8$. Ana je stala na broju $8$."
+    "answer": "9",
+    "check": "(+ (- 8 1) 2)",
+    "explanation": "Duž na slici dugačka je $8 - 1 = 7$ centimetara. Nova duž počinje kod broja $2$, pa se završava na $2 + 7 = 9$."
   },
   {
     "id": "mat-citanje-vremena-q1",
     "topic": "mat-citanje-vremena",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Koliko je sati na časovniku? Upiši broj.",
+    "prompt": "Koliko je minuta na časovniku? Upiši broj.",
     "figure": {
       "kind": "clock",
-      "alt": "Časovnik na kojem velika kazaljka pokazuje na broj 12, a mala kazaljka na broj 4.",
-      "hour": 4,
-      "minute": 0
+      "hour": 2,
+      "minute": 15,
+      "alt": "Časovnik na kojem velika kazaljka pokazuje na broj 3, a mala kazaljka je malo posle broja 2."
     },
-    "answer": "4",
-    "check": "4",
-    "explanation": "Mala kazaljka pokazuje sate. Ona stoji na broju $4$, pa je tačno $4$ sata."
+    "answer": "15",
+    "check": "(* 3 5)",
+    "explanation": "Minute pokazuje velika kazaljka. Ona stoji na broju $3$, a to je $3 \\cdot 5 = 15$ minuta."
   },
   {
     "id": "mat-citanje-vremena-q2",

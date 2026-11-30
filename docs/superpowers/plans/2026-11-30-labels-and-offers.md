@@ -1,0 +1,260 @@
+# Plan: etikete i ponude posle prvog slepog pregleda (30. 11. 2026.)
+
+**Izvor:** prvi prolaz slepog klasifikatora (`python3 -m zg classify`) na svih osam razreda, 30. 11. 2026. ujutru, po jednoj sesiji čitaoca po razredu, sa šifrovanim oznakama na listu. Čitalac je video samo tekst zadatka, ponude, opis slike i katalog tema; nije video odgovor, objašnjenje, nivo ni temu. Rezultat po zadatku stoji u evidenciji (`python3 -m zg status`, kapija `classify`): **727 od 932 zadatka** potvrđeno je u tema, nivou i najnižem razredu; **205** nije. Nijedan zadatak nije pročitan kao da zahteva viši razred od razreda svoje teme.
+
+Ovaj plan je spisak onoga što je nađeno, podeljenog po tome ko odlučuje i šta se menja. Sadržaj se ne menja bez novog slepog prolaza; izmena zadatka čini njegov zapis u evidenciji zastarelim, pa se posle svake popravke zadatak ponovo daje rešavaču (`blind sheet --stale`) i, ako je standardan ili prethodna tema grane, ponovo se pregleda grana (`edges packet --stale`).
+
+## 1. Nivo: 37 definicionih nalaza — ništa se ne menja
+
+Čitalac je dobio definiciju iz uputstva („standardni traži povezivanje, više koraka ili tumačenje“) koja nije rekla da je prvi standardni zadatak po autorskom vodiču **direktan zadatak iz života** („Mila ima $8$ kuvanica i kupi još $7$“). Te je zadatke (q3) čitalac po toj definiciji ispravno pročitao kao osnovne. Uputstvo je ispravljeno istog jutra ([`briefs/classifier.md`](../../briefs/classifier.md)); ovih 37 nalaza su posledica starog uputstva, ne oznake u banci, i ne mere se kao greška. Zapis u evidenciji za njih ostaje nezabeležen dok se ne ponovi prolaz s novim uputstvom.
+
+## 2. Nivo: 65 suštinskih nalaza — vlasnik odlučuje, pa autorski posao
+
+To su zadaci koji su po banci `standard` (uglavnom q4, višekorak), a čitalac ih čita kao jedan korak („prepoznavanje pravougaonika po broju strana“, „pomeranje tačke za zadati broj polja“, „razlika vrednosti apoena“), ili su `basic`, a čitalac u njima vidi sastavni deo. Po vodiču drugi standardni zadatak treba da bude višekorak ili prenos; ako nije, dijagnostika ga uzima kao dokaz nivoa koji on ne ispituje.
+
+- **Odluka vlasnika:** da li se svaki od ovih 65 zadatka prepisuje u višekorak (novi tekst, odgovor, račun i objašnjenje; kapije `verify`, `lint`, slepi prolaz i, za standardne zadatke, pregled grana), ili se deo premešta u `basic` gde to struktura teme dozvoljava (minimum 2 osnovna i 2 standardna ostaje).
+- **Posao:** jedan agent po razredu s autorskim vodičem; svaki izmenjeni zadatak u novi slepi prolaz; svaka grana čija se tema dotakne u novi pregled (`edges packet --stale`).
+- **Redosled po broju nalaza:** 1. razred 15, 6. razred 13, 2. razred 13, 3. razred 8, 4. i 7. po 5, 5. razred 4, 8. razred 3 (spisak je u prilogu).
+
+## 3. Tema: 103 nalaza — dve vrste
+
+### 3a. Šavovi kataloga (većina)
+
+Čitalac je imenovao susednu temu čiji sažetak pokriva isti zadatak: Proporcija i Direktna proporcionalnost (6. razred), Kvadratni koren i Realni brojevi i brojevna prava (7. razred), Jednačina $x^2 = a$ i Kvadratni koren (7. razred), Stavovi podudarnosti u dokazima i Podudarnost trouglova (7. razred), Konstrukcija trougla po zadatim elementima i konstrukcija trougla (6. razred), Crtanje i čitanje grafika linearne funkcije i Linearna funkcija $y = kx + n$ (8. razred), Sabiranje do 10 i Zadaci sa sabiranjem (1. razred). To su parovi tema koje se u programu zaista preklapaju; iz teksta zadatka ne može da se vidi koja je „njegova“.
+
+- **Odluka vlasnika:** da li se katalog tema na ovim mestima razdvaja jasnijim sažecima (jedna rečenica koja kaže šta pripada kojoj), ili se prihvata da zadatak na šavu može stajati u bilo kojoj od dve teme, pa se kapija `classify` za takav zadatak meri kao „tema ili susedna tema“ (alat bi čitao spisak dozvoljenih suseda; danas ga nema).
+- Do odluke: ništa se ne menja; nalazi stoje u prilogu.
+
+### 3b. Zadatak ne vidi svoju temu (manjina)
+
+Neke zadatke čitalac nije mogao da poveže s temom ni preko sadržaja: „ograda oko leje“ bez reči o obrascu (Obim po obrascu, 3. razred), „Lukin novac“ bez izraza (Izraz s tri operacije, 3. razred), zadatak sa brojevima na brojevnoj pravoj bez računanja (Celi brojevi, 6. razred). To su zadaci čiji tekst ne kaže šta ispituju.
+
+- **Posao:** prereći tekst tako da se vidi šta se traži (bez odgovora u tekstu, vidi odeljak 5); ako se ne može, zadatak je u pogrešnoj temi. Zatim novi slepi prolaz.
+
+## 4. Pronađene jezičke greške — popravljene
+
+Šest zadataka je ispravljeno 30. 11. ujutru (komit `169d9e6`) i dato novim rešavačima: `zaokrugila` → `zaokružila`; „Koliko je od njih veće od 8?“ → „Koliko od ta dva broja je veće od 8?“ (dvaput); „Za koliko je veći od njih veći od manjeg?“ → „Koliko iznosi razlika između većeg i manjeg od ta dva razlomka?“; „Koliko je tih knjiga?“ i „Koliko je tih životinja?“ → rečenica s „ukupno“. Ostale jezičke primedbe čitalaca (u napomenama priloga) čekaju pregled.
+
+## 5. Veza sa skenom odgovora u tekstu i testom ponuda
+
+- **Sken** (`python3 -m zg scan`): 60 kandidata, sud čitaoca s odgovorom na vidiku zabeležen je u `_work/blind/fix-2026-11-30/g<R>-scan-findings.json`; popravke za `copy` i `borderline` idu u isti autorski posao kao odeljak 2, jer svaki menja tekst zadatka.
+- **Test ponuda** (`python3 -m zg cueing`): pogodci iznad slučaja po razredu i trijaža čitaoca (prave naznake u ponudama naspram srećnih pogodaka) stoje u dnevniku za 30. 11.; prave naznake se popravljaju tako da pogrešne ponude budu jednake tačnoj po obliku (dužina, jedinica, okruglost) i da ne sadrže proverljive tvrdnje.
+
+## 6. Šta se ne radi
+
+- Zbirna tema, nivoi `advanced` i `challenge`, tekstualni odgovori: van obima (spec §15).
+- Uklanjanje kapije `classify` zato što pada: ne. Ona je jedina mera da li se iz zadatka vidi šta on ispituje; da pada na šavovima kataloga je nalaz o katalogu.
+
+## Prilog: nalazi po razredu (sa napomenama čitalaca)
+
+<details><summary>Suštinski nalazi</summary>
+
+- `mat-polozaj-u-prostoru-q1` (basic): nivo: banka basic, čitalac standard — _Obrnuti odnos: Mila iza Pere znači Pera ispred Mile._ 
+- `mat-geometrijske-figure-q4` (standard): nivo: banka standard, čitalac basic — _Prepoznavanje pravougaonika po broju strana i dužini._ 
+- `mat-grupisanje-q2` (basic): nivo: banka basic, čitalac standard — _Treba isključiti veličinu i oblik da bi se prepoznala boja kao osobina._ 
+- `mat-slaganje-figura-q4` (standard): nivo: banka standard, čitalac basic — _Rastavljanje kvadrata presekom na dva pravougaonika; i figure same po sebi su u igri._ 
+- `mat-tacka-linija-duz-q4` (standard): nivo: banka standard, čitalac basic — _Prava linija nema početak ni kraj._ 
+- `mat-crtanje-lenjirom-q3` (standard): tema: banka *Crtanje lenjirom*, čitalac *Tačka, linija i duž*; nivo: banka standard, čitalac basic — _Prava linija nema krajeve — crtanje lenjirom je podjedako prihvatljivo, jer je postupak iz tog sažetka._ 
+- `mat-crtanje-lenjirom-q4` (standard): tema: banka *Crtanje lenjirom*, čitalac *Tačka, linija i duž*; nivo: banka standard, čitalac basic — _Ispituje se šta je nacrtano (duž, ne prava); postupak s lenjirom je kontekst, pa bi i crtanje lenjirom bilo prihvatljivo._ 
+- `mat-brojevi-do-10-q3` (standard): tema: banka *Brojevi do 10*, čitalac *Brojanje unapred, unazad i sa preskokom* — _Uočiti koji je broj preskočen u nizu unazad._ 
+- `mat-brojevna-prava-q4` (standard): nivo: banka standard, čitalac basic — _Pomeranje po dva mesta udesno na pravoj._ 
+- `mat-poredjenje-do-10-q2` (basic): nivo: banka basic, čitalac standard — _Rečenica „Koliko je od njih veće od 8?“ je dvosmislena: traži li se koliko (broj 1) ili koji broj (9)._ 
+- `mat-redni-brojevi-q2` (basic): nivo: banka basic, čitalac standard — _Pronaći mesto Pere pa prebrojati decu posle njega._ 
+- `mat-rastavljanje-na-sabirke-q3` (standard): tema: banka *Rastavljanje broja na sabirke*, čitalac *Zadaci sa oduzimanjem*; nivo: banka standard, čitalac basic — _Struktura „od toga… a ostale“, jedno oduzimanje._ 
+- `mat-sabiranje-do-10-q3` (standard): tema: banka *Sabiranje do 10*, čitalac *Zadaci sa sabiranjem*; nivo: banka standard, čitalac basic
+- `mat-sabiranje-do-10-q4` (standard): tema: banka *Sabiranje do 10*, čitalac *Zadaci sa sabiranjem* — _Tri sabirka — više koraka._ 
+- `mat-oduzimanje-do-10-q3` (standard): tema: banka *Oduzimanje do 10*, čitalac *Zadaci sa oduzimanjem*; nivo: banka standard, čitalac basic
+- `mat-oduzimanje-do-10-q4` (standard): tema: banka *Oduzimanje do 10*, čitalac *Zadaci sa oduzimanjem* — _Dva oduzimanja (3 i 4) — više koraka._ 
+- `mat-nepoznati-broj-u-jednakosti-q4` (standard): nivo: banka standard, čitalac basic
+- `mat-brojevi-do-20-q3` (standard): tema: banka *Brojevi do 20*, čitalac *Zadaci sa sabiranjem*; nivo: banka standard, čitalac basic
+- `mat-brojevi-do-20-q4` (standard): nivo: banka standard, čitalac basic — _Brojanje obojenih polja do 20; mreža je samo nosač slike._ 
+- `mat-sabiranje-preko-desetice-q3` (standard): tema: banka *Sabiranje s prelaskom preko desetice*, čitalac *Zadaci sa sabiranjem*; nivo: banka standard, čitalac basic
+- `mat-sabiranje-preko-desetice-q4` (standard): tema: banka *Sabiranje s prelaskom preko desetice*, čitalac *Brojevna prava*; nivo: banka standard, čitalac basic — _Koraci udesno po pravoj; sabiranje preko desetice je druga strana istog zadatka._ 
+- `mat-oduzimanje-preko-desetice-q3` (standard): tema: banka *Oduzimanje s prelaskom preko desetice*, čitalac *Zadaci sa oduzimanjem*; nivo: banka standard, čitalac basic
+- `mat-osobine-sabiranja-q4` (standard): tema: banka *Osobine sabiranja*, čitalac *Zadaci sa sabiranjem* — _Tri sabirka — više koraka od jednog sabiranja._ 
+- `mat-brojevi-do-100-q2` (basic): tema: banka *Brojevi do 100*, čitalac *Brojanje unapred, unazad i sa preskokom* — _Brojanje sa preskokom za deset._ 
+- `mat-brojevi-do-100-q4` (standard): nivo: banka standard, čitalac basic — _Pisanje dvocifrenog broja iz izgovorenog naziva; 39 je mamac._ 
+- `mat-brojanje-unapred-unazad-q4` (standard): tema: banka *Brojanje unapred, unazad i sa preskokom*, čitalac *Brojevna prava*; nivo: banka standard, čitalac basic — _Koraci unazad po pravoj._ 
+- `mat-poredjenje-do-100-q1` (basic): nivo: banka basic, čitalac standard — _Kao q045: „Koliko je od njih veće od 55?“ dvosmisleno — broj 1 ili broj 58._ 
+- `mat-poredjenje-do-100-q2` (basic): nivo: banka basic, čitalac standard — _Tri poređenja pa prebrojavanje koliko ih je manje._ 
+- `mat-sabiranje-do-100-bez-prelaska-q3` (standard): tema: banka *Sabiranje do 100 bez prelaska*, čitalac *Zadaci sa sabiranjem*; nivo: banka standard, čitalac basic — _Rečenica „Koliko je tih knjiga?“ je nezgrapna — nedostaje reč ukupno ili sve._ 
+- `mat-sabiranje-do-100-bez-prelaska-q4` (standard): tema: banka *Sabiranje do 100 bez prelaska*, čitalac *Brojevna prava* — _Sabiranje po pravoj s upisanim deseticama; moglo bi biti i sabiranje do 100 bez prelaska._ 
+- `mat-oduzimanje-do-100-bez-prelaska-q3` (standard): tema: banka *Oduzimanje do 100 bez prelaska*, čitalac *Zadaci sa oduzimanjem*; nivo: banka standard, čitalac basic
+- `mat-oduzimanje-do-100-bez-prelaska-q4` (standard): tema: banka *Oduzimanje do 100 bez prelaska*, čitalac *Brojevna prava* — _Oduzimanje po pravoj s upisanim deseticama; moglo bi biti i oduzimanje do 100 bez prelaska._ 
+- `mat-pravilo-u-nizu-q1` (basic): tema: banka *Pravilo u nizu*, čitalac *Brojanje unapred, unazad i sa preskokom* — _Preskakanje za dva; niz parnih brojeva je jednako prihvatljivo._ 
+- `mat-pravilo-u-nizu-q2` (basic): tema: banka *Pravilo u nizu*, čitalac *Brojanje unapred, unazad i sa preskokom* — _Brojanje unazad sa preskokom za dva; pravilo u nizu je jednako prihvatljivo._ 
+- `mat-novac-q4` (standard): nivo: banka standard, čitalac basic — _Razlika vrednosti apoena 100 i 20._ 
+- `mat-kvadratna-mreza-q4` (standard): nivo: banka standard, čitalac basic — _Pomeranje tačke za zadati broj polja u mreži._ 
+
+</details>
+<details><summary>Suštinski nalazi</summary>
+
+- `mat-mnozenje-nulom-i-jedinicom-q1` (basic): nivo: banka basic, čitalac standard — _Prazne kutije — zamka 8·0=0 kroz kratku priču._ 
+- `mat-redosled-operacija-q3` (standard): tema: banka *Redosled računskih operacija*, čitalac *Zadaci s dve računske operacije* — _Izraz 4·9+30 je dat u tekstu — zadatak se pretapa u redosled računskih operacija._ 
+- `mat-redosled-operacija-q4` (standard): nivo: banka standard, čitalac basic — _Pitanje o pravilu redosleda uz distraktor 'svejedno je' — granica basic/standard._ 
+- `mat-zadaci-sa-dve-operacije-q1` (basic): nivo: banka basic, čitalac standard — _3·4+5 — 'Ima i još 5 kocki' je nespretan red reči, ali razumljiv._ 
+- `mat-zadaci-sa-dve-operacije-q2` (basic): nivo: banka basic, čitalac standard
+- `mat-razlomci-oblika-jedna-n-q3` (standard): tema: banka *Razlomci oblika 1/n*, čitalac *mat-razlomki-oblika-jedna-n* — _Razlomak 1/3 primenjen na skup od 36 predmeta (36:3=12); podjednako bi stajalo i pod tabličnim deljenjem, pa tema nije jednoznačna._ 
+- `mat-sastavljanje-novca-q1` (basic): nivo: banka basic, čitalac standard — _Srž je obično oduzimanje 70−50; okvir slaganja sume novca je tanak._ 
+- `mat-sastavljanje-novca-q2` (basic): nivo: banka basic, čitalac standard — _Ista suma iz različitih apoena (3×10 prema 6×5) — srž teme._ 
+- `mat-rimske-cifre-q4` (standard): nivo: banka standard, čitalac basic
+- `mat-prikaz-podataka-q4` (standard): nivo: banka standard, čitalac basic — _Srž je 9+5; okvir stubičastog dijagrama je tanak — graniči se sa tekstualnim zadatkom sa sabiranjem._ 
+- `mat-prava-poluprava-duz-q4` (standard): nivo: banka standard, čitalac basic
+- `mat-crtanje-figura-na-mrezi-q2` (basic): nivo: banka basic, čitalac standard — _Pita za dve duže stranice (7+7) na mreži — isto bi stalo pod obim (ali pita samo dve stranice) ili precrtavanje u mrežu; izraz 'stranice zauzimaju polja' je neobičan._ 
+- `mat-podudarne-figure-q2` (basic): nivo: banka basic, čitalac standard — _Zamka o okrenutosti kvadrata — tumačenje pojma podudarnosti._ 
+- `mat-dopunjavanje-simetricne-figure-q4` (standard): nivo: banka standard, čitalac basic
+- `mat-merenje-duzine-q4` (standard): nivo: banka standard, čitalac basic — _Stilski: '…i stala. Na kom broju je stala?' — ista reč dva puta u dve rečenice._ 
+
+</details>
+<details><summary>Suštinski nalazi</summary>
+
+- `mat-mnozenje-jednocifrenim-brojem-q4` (standard): tema: banka *Množenje jednocifrenim brojem*, čitalac *Zadaci s izrazom ili jednačinom*; nivo: banka standard, čitalac basic — _Sastavljanje izraza 3·120+45 iz priče; jednako moguća tema množenja jednocifrenim brojem._ 
+- `mat-izraz-sa-tri-operacije-q3` (standard): tema: banka *Izraz s tri operacije*, čitalac *Zadaci s izrazom ili jednačinom* — _Izraz 150-4·12+20 iz priče — tri operacije._ 
+- `mat-izraz-sa-tri-operacije-q4` (standard): nivo: banka standard, čitalac basic
+- `mat-nejednacine-sa-sabiranjem-i-oduzimanjem-q1` (basic): nivo: banka basic, čitalac standard — _Najveći broj koji ispunjava nejednačinu — skup rešenja._ 
+- `mat-nejednacine-sa-sabiranjem-i-oduzimanjem-q2` (basic): nivo: banka basic, čitalac standard — _Najveći broj koji ispunjava nejednačinu x-15<40._ 
+- `mat-nejednacine-sa-sabiranjem-i-oduzimanjem-q4` (standard): nivo: banka standard, čitalac basic — _Uvrštavanje broja u nejednačinu — jedan korak; reč 'nejednačina' je novost 3. razreda._ 
+- `mat-zadaci-sa-izrazom-ili-jednacinom-q2` (basic): tema: banka *Zadaci s izrazom ili jednačinom*, čitalac *Jednačine do 1000*; nivo: banka basic, čitalac standard — _Iz priče se sastavlja jednačina 6·x=96._ 
+- `mat-paralelne-i-normalne-prave-q1` (basic): nivo: banka basic, čitalac standard — _Prepoznavanje paralelnih pravih uz odbacivanje distraktora 'seku se daleko, van slike'._ 
+- `mat-ugao-i-vrste-uglova-q2` (basic): nivo: banka basic, čitalac standard — _Poenta: veličina ugla ne zavisi od dužine krakova — tumačenje, ne računanje._ 
+- `mat-osobine-pravougaonika-i-kvadrata-q2` (basic): nivo: banka basic, čitalac standard — _Poređenje kvadrata i pravougaonika po stranicama._ 
+- `mat-jedinice-duzine-mm-i-km-q4` (standard): tema: banka *Milimetar i kilometar*, čitalac *Upoređivanje jedinica* — _Poređenje duži u cm i mm; jednako moguća tema jedinice dužine._ 
+- `mat-jedinice-vremena-vek-i-sekund-q3` (standard): tema: banka *Vek, decenija i sekund*, čitalac *Upoređivanje jedinica* — _Poređenje trajanja u min i s; jednako moguća tema vek i sekund._ 
+- `mat-uporedjivanje-velicina-q2` (basic): nivo: banka basic, čitalac standard — _Pretvorba km u m pa oduzimanje; jednako moguća tema jedinice dužine._ 
+- `mat-uporedjivanje-velicina-q4` (standard): tema: banka *Upoređivanje jedinica*, čitalac *Vek, decenija i sekund* — _Tri pretvorbe u sekunde pa poređenje; jednako moguća tema upoređivanje veličina._ 
+
+</details>
+<details><summary>Suštinski nalazi</summary>
+
+- `mat-prirodni-brojevi-do-milion-q1` (basic): tema: banka *Prirodni brojevi do milion*, čitalac *Mesna vrednost cifre* — _Sastavljanje broja po mesnim vrednostima; nazivi 'stotine hiljada' i 'desetice hiljada' su 4. razred._ 
+- `mat-svojstva-racunskih-operacija-q4` (standard): nivo: banka standard, čitalac basic — _Združivanje 125·8; preklapa se s osobinama množenja iz 2. razreda._ 
+- `mat-izrazi-sa-promenljivom-q3` (standard): tema: banka *Izrazi s promenljivom*, čitalac *Zadaci s izrazom, jednačinom ili nejednačinom* — _Sastavljanje izraza s promenljivom i uvrštavanje vrednosti u problemskom kontekstu — više koraka._ 
+- `mat-jednacine-i-nejednacine-u-n0-q2` (basic): nivo: banka basic, čitalac standard — _Brojanje rešenja nejednačine u N0 — zamka je uključivanje nule; 'skup prirodnih brojeva i nule' je jezik 4. razreda._ 
+- `mat-zadaci-izraz-jednacina-nejednacina-q1` (basic): nivo: banka basic, čitalac standard — _Sastavljanje izraza s dve operacije (35·3 + 35)._ 
+- `mat-visestruke-dekadne-jedinice-q2` (basic): nivo: banka basic, čitalac standard — _Obrnuti smer pitanja — iz zaokruženog broja zaključiti na koju je jedinicu zaokružen; traži tumačenje._ 
+- `mat-uporedjivanje-razlomaka-po-brojiocu-q4` (standard): tema: banka *Upoređivanje razlomaka s jednakim brojiocima*, čitalac *Jednakost razlomaka* — _Presudno je poređenje 3/6 i 3/4 preko jednakosti razlomaka; mogla bi se vezati i za poređenje razlomaka._ 
+- `mat-decimalni-zapis-dve-decimale-q4` (standard): tema: banka *Decimalni zapis s dve decimale*, čitalac *Oduzimanje decimalnih brojeva* — _Traži i zapis s dve decimale i pretvaranje rezultata iz cm u mm; slično bi stajalo i pod decimalni zapis s dve decimale._ 
+- `mat-jedinice-povrsine-q3` (standard): tema: banka *Jedinice površine*, čitalac *Površina kvadrata i pravougaonika* — _Površina kvadrata (stranica pola kilometra) pomnožena s brojem polja; traži i pretvaranje km u m._ 
+- `mat-povrsina-i-zapremina-kvadra-i-kocke-q2` (basic): nivo: banka basic, čitalac standard — _Površina kocke kroz kvadrat stranice i broj strana — povezivanje._ 
+
+</details>
+<details><summary>Suštinski nalazi</summary>
+
+- `mat-linearna-jednacina-i-nejednacina-q2` (basic): nivo: banka basic, čitalac standard — _Rešavanje nejednačine pa izbor najvećeg prirodnog broja._ 
+- `mat-linearna-jednacina-i-nejednacina-q3` (standard): tema: banka *Jednostavna linearna jednačina i nejednačina*, čitalac *Svakodnevni zadatak jednačinom ili nejednačinom*; nivo: banka standard, čitalac basic — _Prevod priče u (135 − 45) : 3 — poznat postupak._ 
+- `mat-zadaci-jednacinom-ili-nejednacinom-q1` (basic): tema: banka *Svakodnevni zadatak jednačinom ili nejednačinom*, čitalac *Jednostavna linearna jednačina i nejednačina* — _Obrnuti red radnji — poznat način rešavanja._ 
+- `mat-centralna-simetrija-i-translacija-q2` (basic): nivo: banka basic, čitalac standard — _Zamka '6 cm' — treba razumeti da translacija ne menja dužinu; termin 'translacija' tek u 5. razredu._ 
+- `mat-uporedjivanje-razlomaka-razliciti-imenioci-q1` (basic): nivo: banka basic, čitalac standard — _Rečenica 'Za koliko je veći od njih veći od manjeg?' je nejasna — dvostruko 'veći'._ 
+- `mat-razmera-q2` (basic): nivo: banka basic, čitalac standard — _'u razmeri 3 : 4' bez objašnjenja — razume se tek uz pojam razmere._ 
+
+</details>
+<details><summary>Suštinski nalazi</summary>
+
+- `mat-celi-brojevi-q4` (standard): nivo: banka standard, čitalac basic — _Poređenje poena po mestu na brojevnoj pravoj; treći po redu je -2._ 
+- `mat-apsolutna-vrednost-q2` (basic): tema: banka *Apsolutna vrednost celog broja*, čitalac *Suprotan broj, apsolutna i recipročna vrednost* — _Pronalazi se suprotan broj od -12 i sabere s 30; dva poznata koraka, bez povezivanja._ 
+- `mat-apsolutna-vrednost-q3` (standard): tema: banka *Apsolutna vrednost celog broja*, čitalac *Celi brojevi*; nivo: banka standard, čitalac basic — _Poređenje negativnih spratova i brojanje spratova ispod nule (| -7 | = 7); tekst je svakodnevan i jasan._ 
+- `mat-mnozenje-i-deljenje-celih-brojeva-q4` (standard): tema: banka *Množenje i deljenje celih brojeva*, čitalac *Sabiranje i oduzimanje celih brojeva* — _Ukupan pad je 5 - (-43) = 48 cm, pa je dnevni pad 6 cm (ponuda c); ponuda -6 kida znak._ 
+- `mat-racionalni-brojevi-q1` (basic): tema: banka *Racionalni brojevi*, čitalac *Decimalni zapis razlomka* — _0,75 = 3/4 pa je a + b = 7; prevodjenje decimalnog zapisa u neskrativ razlomak._ 
+- `mat-racionalni-brojevi-q3` (standard): tema: banka *Racionalni brojevi*, čitalac *Sabiranje i oduzimanje racionalnih brojeva* — _Razlika nivoa je 2/3 - 3/5 = 1/15; mešani zapis razlomka i decimalnog broja sa znacima._ 
+- `mat-suprotan-broj-apsolutna-reciprocna-q4` (standard): tema: banka *Suprotan broj, apsolutna i recipročna vrednost*, čitalac *Množenje i deljenje razlomaka* — _Promene su 2/3·1/2 = 1/3 i 1/2·5/6 = 5/12, pa je veća po apsolutnoj vrednosti 5/12; množenje i poređenje._ 
+- `mat-izraz-sa-racionalnim-brojevima-q1` (basic): nivo: banka basic, čitalac standard — _Prvo množenje pa sabiranje: 1/2 + 1/6 = 2/3; dve operacije po redosledu._ 
+- `mat-izraz-sa-racionalnim-brojevima-q2` (basic): nivo: banka basic, čitalac standard — _Izraz s dve operacije i redosledom računanja (podeliti, pa oduzeti); više koraka._ 
+- `mat-izraz-sa-racionalnim-brojevima-q3` (standard): tema: banka *Vrednost izraza s racionalnim brojevima*, čitalac *Sabiranje i oduzimanje racionalnih brojeva* — _Sabiranje triju razlomaka na zajednički imenilac (3/4 + 1/8 - 1/3 = 13/24); korak 1/6 od toga je množenje razlomaka._ 
+- `mat-jednacina-i-nejednacina-u-q-q2` (basic): nivo: banka basic, čitalac standard — _Nejednačina -3x + 2 > 0 daje x < 2/3, pa je najveći cio broj 0; više koraka i pažnja na znak._ 
+- `mat-zadaci-izrazom-jednacinom-ili-nejednacinom-q1` (basic): nivo: banka basic, čitalac standard — _Rečju zadat problem koji traži sastavljanje jednačine s razlomcima (npr. 3x = 3/4) i njeno rešenje 1/4._ 
+- `mat-koordinatni-sistem-q4` (standard): nivo: banka standard, čitalac basic — _Poređenje po prvoj koordinati (negativnih brojeva) i čitanje druge; koordinate su iz 6. razreda._ 
+- `mat-stubicasti-tackasti-linijski-dijagram-q2` (basic): tema: banka *Stubičasti, tačkasti i linijski dijagram*, čitalac *Koordinatni sistem* — _Par (dan, temperatura) se preslikava u koordinate tačke (4, -1); reč koordinata je iz 6. razreda, a pitanje bi moglo pripadati i temi o tačkastom dijagramu._ 
+- `mat-stubicasti-tackasti-linijski-dijagram-q4` (standard): tema: banka *Stubičasti, tačkasti i linijski dijagram*, čitalac *Koordinatni sistem*; nivo: banka standard, čitalac basic — _Niža tačka je (14, -8) jer je -8 manje od -4; koordinate i poređenje, uz pojam koordinatnog početka iz 6. razreda._ 
+- `mat-citanje-tabele-i-grafikona-q4` (standard): tema: banka *Čitanje tabele i grafikona*, čitalac *Tabela i kružni dijagram* — _Treba saberati sve dane (200) i izraziti subotu (60) kao procenat celine (30%); više koraka s tumačenjem._ 
+- `mat-proporcija-q3` (standard): tema: banka *Proporcija*, čitalac *Direktna proporcionalnost* — _Srazmernost brašna i šećera rešava se proporcijom s razlomcima; odgovor 3 kg._ 
+- `mat-proporcija-q4` (standard): tema: banka *Proporcija*, čitalac *Direktna proporcionalnost* — _Karta i stvarnost su direktno srazmerne, pa 3,5:70 = 2,5:x daje 50 m; jednako moguće teme razmera (5. razred) i proporcija._ 
+- `mat-direktna-proporcionalnost-q1` (basic): nivo: banka basic, čitalac standard — _Cena raste s masom: 2 : 320 = 5 : x daje 800 dinara; reči su jednostavne._ 
+- `mat-direktna-proporcionalnost-q2` (basic): nivo: banka basic, čitalac standard — _Količnici cene i mase nisu isti (150, 140, 143), pa odgovor nije direktno srazmerna (ponuda b); provera količnika po redovima._ 
+- `mat-obrnuta-proporcionalnost-q1` (basic): nivo: banka basic, čitalac standard — _Više radnika za manje dana: 6·12 = 72 radnik-dana, pa 9 radnika radi 8 dana._ 
+- `mat-obrnuta-proporcionalnost-q2` (basic): nivo: banka basic, čitalac standard — _Treba proveriti proizvode u tabeli i prepoznati obrnutu srazmernost; pojmovi direktno i obrnuto proporcionalni su iz 6. razreda, iako je objašnjenje u ponudi samo po sebi jasno._ 
+- `mat-jednakokraki-i-jednakostranicni-trougao-q2` (basic): tema: banka *Jednakokraki i jednakostranični trougao*, čitalac *Vrste trouglova* — _Razvrstavanje trougla po stranicama je gradivo 3. razreda; isto pitanje bi moglo pripadati i temi 6. razreda o jednakokrakom i jednakostraničnom trouglu._ 
+- `mat-visina-trougla-q2` (basic): nivo: banka basic, čitalac standard — _Ispravan je postupak d, konstrukcija normale iz temena na pravu šestarom; prepoznavanje postupka traži tumačenje._ 
+- `mat-odnos-stranica-i-uglova-q2` (basic): nivo: banka basic, čitalac standard — _Trougao nejednakost: treća stranica je strogo veća od 8 - 5, pa je najmanja celobrojna 4; tumačenje nejednakosti._ 
+- `mat-konstrukcija-uglova-q3` (standard): tema: banka *Konstrukcija uglova od 90° i 60° i njihovih delova*, čitalac *Merenje ugla i crtanje ugla zadate mere* — _Treba iz dve skale transportera izabrati oštar ugao od 40 stepeni, pa polovina iznosi 20; tumačenje merenja._ 
+- `mat-konstrukcija-trougla-po-elementima-q1` (basic): tema: banka *Konstrukcija trougla po zadatim elementima*, čitalac *Konstrukcija trougla*; nivo: banka basic, čitalac standard — _Poluprečnici lukova su CA = 6 i CB = 8, pa je zbir 14; jednako moguća tema o konstrukciji po elementima iz 6. razreda._ 
+- `mat-konstrukcija-trougla-po-elementima-q2` (basic): tema: banka *Konstrukcija trougla po zadatim elementima*, čitalac *Konstrukcija trougla* — _Pitanje o pomagalima za trougao iz tri stranice odgovara konstrukciji trougla iz 3. razreda; isto pokriva i tema iz 6. razreda o konstrukciji po elementima._ 
+- `mat-konstrukcija-trougla-po-elementima-q4` (standard): tema: banka *Konstrukcija trougla po zadatim elementima*, čitalac *Konstrukcija uglova od 90° i 60° i njihovih delova* — _Ispravno je konstruisati ugao od 60 stepeni i na krakovima odložiti po 4 cm (ponuda c); povezuje ugao i jednakostranični trougao._ 
+- `mat-centar-opisane-i-upisane-kruznice-q3` (standard): tema: banka *Centar opisane i upisane kružnice trougla*, čitalac *Krug, tangenta i tetiva* — _Trougao AOB je jednakokraki (po 40 stepeni), a tangenta je normalna na poluprečnik, pa je manji ugao s tetivom 50; povezuje tangentu, tetivu i jednakokraki trougao._ 
+- `mat-cetvorougao-i-zbir-uglova-q3` (standard): tema: banka *Četvorougao i zbir njegovih uglova*, čitalac *Uglovi trougla i zbir uglova* — _U trouglu ABC je ugao BAC = 78 - 33 = 45, pa je ugao ACB = 180 - 45 - 97 = 38; četvorougao je samo okvir._ 
+- `mat-romb-pravougaonik-i-kvadrat-q3` (standard): tema: banka *Romb, pravougaonik i kvadrat*, čitalac *Paralelogram: osobine i uslovi* — _Iz uslova (jedan par naspramnih jednakih i paralelnih stranica uz pravi ugao) zaključuje se da je četvorougao pravougaonik, čije se dijagonale polove i jednake, te BD = 50 cm; isto bi mogla ispitivati i tema o rombu, pravougaoniku i kvadratu._ 
+- `mat-konstrukcija-paralelograma-i-trapeza-q1` (basic): tema: banka *Konstrukcija paralelograma i trapeza*, čitalac *Osnovna svojstva paralelograma* — _Naspramne stranice paralelograma su jednake, pa je obim 2·(7 + 4) = 22; konstrukcija je samo okvir, pa bi zadatak mogao pripadati i temi o konstrukciji paralelograma._ 
+- `mat-konstrukcija-paralelograma-i-trapeza-q2` (basic): nivo: banka basic, čitalac standard — _Izbor sledećeg koraka konstrukcije trapeza iz osnovice, kraka i uglova (ponuda a); rečnik trapeza je iz 6. razreda._ 
+- `mat-konstrukcija-paralelograma-i-trapeza-q3` (standard): tema: banka *Konstrukcija paralelograma i trapeza*, čitalac *Paralelogram: osobine i uslovi*; nivo: banka standard, čitalac basic — _Dijagonale paralelograma se polove, pa je BO = 8:2 = 4; konstrukcija iz stranica i dijagonale je okvir._ 
+- `mat-konstrukcija-paralelograma-i-trapeza-q4` (standard): tema: banka *Konstrukcija paralelograma i trapeza*, čitalac *Paralelogram: osobine i uslovi* — _Lukovi obezbeđuju BC = AD i CD = AB, pa četvorougao ispunjava uslov o naspramnim stranicama (ponuda b); konstrukcija je okvir._ 
+- `mat-povrsina-cetvorougla-normalne-dijagonale-q3` (standard): tema: banka *Površina četvorougla s normalnim dijagonalama*, čitalac *Površina paralelograma, trougla i trapeza* — _Dve površine i zbir; površina romba preko dijagonala pripada susednoj temi, a stranice 10 m i 17 m su smetnja pri izboru osnovice._ 
+
+</details>
+<details><summary>Suštinski nalazi</summary>
+
+- `mat-kvadrat-racionalnog-broja-q3` (standard): tema: banka *Kvadrat racionalnog broja*, čitalac *Množenje i deljenje razlomaka* — _Množenje i deljenje razlomaka uz obim i površinu kvadrata; poslednji korak je kvadrat razlomka._ 
+- `mat-kvadrat-racionalnog-broja-q4` (standard): tema: banka *Kvadrat racionalnog broja*, čitalac *Množenje i deljenje razlomaka* — _Koren 9/16 = 3/4, pa 2/3·3/4 = 1/2 i obim 2 : 2/5 = 5 letvica; tema nije jedinstveno čitljiva._ 
+- `mat-jednacina-x2-jednako-a-q2` (basic): nivo: banka basic, čitalac standard — _Treba proveriti svaku ponudu i prepoznati da 3 nije kvadrat racionalnog broja._ 
+- `mat-jednacina-x2-jednako-a-q3` (standard): tema: banka *Jednačina x² = a i novi brojevi*, čitalac *Kvadratni koren*; nivo: banka standard, čitalac basic — _Koren savršenog kvadrata 6,25; tekst ne pominje koren pa je tema donekle skrivena._ 
+- `mat-jednacina-x2-jednako-a-q4` (standard): tema: banka *Jednačina x² = a i novi brojevi*, čitalac *Kvadratni koren* — _Površina 1/4 pa koren; korak množenja razlomaka je sporedan._ 
+- `mat-realni-brojevi-q2` (basic): tema: banka *Realni brojevi i brojevna prava*, čitalac *Kvadratni koren* — _Ograničavanje √29 između 5 i 6._ 
+- `mat-realni-brojevi-q4` (standard): tema: banka *Realni brojevi i brojevna prava*, čitalac *Kvadratni koren* — _Polazište −2,5 (stranica kvadrata 6,25), pomeranje za √13; zaustavlja se između 1 i 2._ 
+- `mat-kvadratni-koren-q4` (standard): tema: banka *Kvadratni koren*, čitalac *Realni brojevi i brojevna prava* — _Procena √130 između 11 i 12 uz predznak minus._ 
+- `mat-stepen-s-prirodnim-izloziocem-q3` (standard): tema: banka *Stepen s prirodnim izložiocem*, čitalac *Problem iz života izrazom s realnim brojevima* — _Koren 9/16 = 3/4 pa kub; zapremina 27/64 dm³._ 
+- `mat-stepen-s-prirodnim-izloziocem-q4` (standard): tema: banka *Stepen s prirodnim izložiocem*, čitalac *Problem iz života izrazom s realnim brojevima* — _Iz površine kocke preko kvadratnog korena do zapremine; više koraka._ 
+- `mat-zadaci-izrazom-sa-realnim-brojevima-q1` (basic): tema: banka *Problem iz života izrazom s realnim brojevima*, čitalac *Računanje izraza s korenima i stepenima* — _(2√3)² = 4·3 = 12; moguća i tema mat-kvadratni-koren._ 
+- `mat-zadaci-izrazom-sa-realnim-brojevima-q2` (basic): tema: banka *Problem iz života izrazom s realnim brojevima*, čitalac *Kvadratni koren* — _Stranica kvadrata je √12, pa je obim 4·√12._ 
+- `mat-grafik-funkcije-y-kx-q3` (standard): tema: banka *Grafik funkcije y = kx*, čitalac *Direktna proporcionalnost*; nivo: banka standard, čitalac basic — _Očitana cena jednog kilograma i računanje cene četiri; bez reči 'funkcija' čitam kao srazmernost._ 
+- `mat-grafik-funkcije-y-kx-q4` (standard): nivo: banka standard, čitalac basic — _Grafik y = −2x; dubina 10 m posle 5 minuta. Moguća i tema direktne proporcionalnosti._ 
+- `mat-konstrukcija-kvadratnih-korena-q1` (basic): nivo: banka basic, čitalac standard — _Dijagonala pravougaonika se šestarom prenosi na brojevnu pravu; traži se √41 između 6 i 7._ 
+- `mat-konstrukcija-kvadratnih-korena-q4` (standard): tema: banka *Tačke za kvadratne korene na brojevnoj pravoj*, čitalac *Pitagorina teorema* — _Katete 2 i 3 daju hipotenuzu √13, a zbir uglova trougla ugao od 34 stepena; meša dve teme._ 
+- `mat-stepen-dekadne-jedinice-q4` (standard): tema: banka *Stepen dekadne jedinice s celobrojnim izložiocem*, čitalac *Problem iz života izrazom s realnim brojevima* — _Koren od 2,25 pa kubna zapremina; napomena s 10⁻³ je rečnik sedmog razreda._ 
+- `mat-monomi-i-polinomi-q3` (standard): tema: banka *Monomi i polinomi*, čitalac *Problem iz života izrazom s realnim brojevima* — _Izraz 2a² i jednačina 2a² = 12,5; stranica 2,5 dm._ 
+- `mat-monomi-i-polinomi-q4` (standard): tema: banka *Monomi i polinomi*, čitalac *Problem iz života izrazom s realnim brojevima* — _Problem iz života: izraz s promenljivom i kvadratni koren od 6,25; tema nije jedinstveno čitljiva iz teksta._ 
+- `mat-rastavljanje-polinoma-na-cinioce-q3` (standard): tema: banka *Rastavljanje polinoma na činioce*, čitalac *Kvadrat binoma i razlika kvadrata* — _Prepoznavanje kvadrata binoma x²+10x+25 pa obim 4(x+5) = 100._ 
+- `mat-jednacine-preobrazavanjem-polinoma-q4` (standard): tema: banka *Jednačine preobrazavanjem polinoma*, čitalac *Kvadrat binoma i razlika kvadrata* — _Jednačina se prirodno rešava razlikom kvadrata; u tekstu verovatno stoji 'jako' umesto 'kao'._ 
+- `mat-mnogougao-i-vrste-q3` (standard): tema: banka *Mnogougao i vrste mnogouglova*, čitalac *Zbir uglova i broj dijagonala mnogougla* — _Refleksni ugao nekonveksnog četvorougla preko zbira uglova; podjednako moguća tema mat-cetvorougao-i-zbir-uglova._ 
+- `mat-mnogougao-i-vrste-q4` (standard): tema: banka *Mnogougao i vrste mnogouglova*, čitalac *Zbir uglova i broj dijagonala mnogougla* — _Petougao rastavljen na zid i krov; ugao pri E je 120 stepeni._ 
+- `mat-pravilni-mnogouglovi-q2` (basic): tema: banka *Pravilni mnogouglovi*, čitalac *Zbir uglova i broj dijagonala mnogougla* — _Unutrašnji ugao pravilnog dvanaestougla (n−2)·180/n = 150 stepeni._ 
+- `mat-pravilni-mnogouglovi-q3` (standard): tema: banka *Pravilni mnogouglovi*, čitalac *Konstrukcija uglova od 90° i 60° i njihovih delova* — _Normalne, ugao od 60 stepeni i simetrala daju polja od po 30 stepeni; 12 polja. Srodno pravilnim mnogouglovima._ 
+- `mat-povrsina-mnogougla-q1` (basic): nivo: banka basic, čitalac standard — _Površina se računa rastavljanjem na paralelogram i trapez poznatih površina._ 
+- `mat-primena-podudarnosti-u-dokazima-q1` (basic): tema: banka *Stavovi podudarnosti u dokazima i konstrukcijama*, čitalac *Podudarnost trouglova* — _Prepoznavanje stava SUS; graniči se s primenom podudarnosti u dokazima._ 
+- `mat-primena-podudarnosti-u-dokazima-q2` (basic): tema: banka *Stavovi podudarnosti u dokazima i konstrukcijama*, čitalac *Podudarnost trouglova* — _Tri para jednakih stranica i zajednička dijagonala; stav SSS._ 
+- `mat-obim-kruga-i-duzina-luka-q3` (standard): tema: banka *Obim kruga i dužina kružnog luka*, čitalac *Centralni i periferijski ugao* — _Periferijski ugao od 35 stepeni određuje lukove; put preko C je 250/360 obala, oko 91,6 m._ 
+- `mat-obim-kruga-i-duzina-luka-q4` (standard): tema: banka *Obim kruga i dužina kružnog luka*, čitalac *Centralni i periferijski ugao* — _Periferijski ugao od 40 stepeni određuje lukove; razlika putanja 126 m._ 
+
+</details>
+<details><summary>Suštinski nalazi</summary>
+
+- `mat-talesova-teorema-q3` (standard): tema: banka *Talesova teorema*, čitalac *Sličnost trouglova* — _ukrštene letvice između paralelnih; može i Talesovom teoremom._ 
+- `mat-slicnost-trouglova-q3` (standard): tema: banka *Sličnost trouglova*, čitalac *Talesova teorema* — _merenje visine iz senke; klasična primena iz života._ 
+- `mat-ortogonalna-projekcija-q1` (basic): tema: banka *Ortogonalna projekcija i ugao prave s ravanju*, čitalac *Tačka, prava i ravan u prostoru* — _normala na ravan zaklapa prav ugao; mogla bi biti i pod ortogonalnu projekciju (ugao prave s ravnju)._ 
+- `mat-ortogonalna-projekcija-q4` (standard): nivo: banka standard, čitalac basic — _udaljenost tačke od ravni dužinom normale._ 
+- `mat-crtanje-odnosa-u-prostoru-q2` (basic): tema: banka *Crtež odnosa u ravni i u prostoru*, čitalac *Ortogonalna projekcija i ugao prave s ravanju*; nivo: banka basic, čitalac standard
+- `mat-crtanje-odnosa-u-prostoru-q3` (standard): tema: banka *Crtež odnosa u ravni i u prostoru*, čitalac *Ortogonalna projekcija i ugao prave s ravanju* — _projekcija duži na stranici kocke._ 
+- `mat-linearna-jednacina-sa-jednom-nepoznatom-q3` (standard): tema: banka *Linearna jednačina i nejednačina s jednom nepoznatom*, čitalac *Problemi linearnom jednačinom, nejednačinom ili sistemom*
+- `mat-prizma-q3` (standard): tema: banka *Prizma: pojam, vrste i elementi*, čitalac *Poliedar*; nivo: banka standard, čitalac basic — _Ojlerova formula se nameće (date su i ivice i temena); i elementi prizme su prirodno rešenje._ 
+- `mat-mreza-i-povrsina-prave-prizme-q4` (standard): tema: banka *Mreža i površina prave prizme*, čitalac *Obrasci za površinu i zapreminu tela u situacijama iz života* — _isto bi stalo pod površinu prave prizme (korak kao osnova); kompozitno telo od kutija._ 
+- `mat-zapremina-piramide-q4` (standard): tema: banka *Zapremina piramide*, čitalac *Obrasci za površinu i zapreminu tela u situacijama iz života* — _reč 'apotema' ciljani razredi ranije ne znaju._ 
+- `mat-linearna-funkcija-q3` (standard): tema: banka *Linearna funkcija y = kx + n*, čitalac *Crtanje i čitanje grafika linearne funkcije* — _produžetak prave do nule._ 
+- `mat-linearna-funkcija-q4` (standard): tema: banka *Linearna funkcija y = kx + n*, čitalac *Crtanje i čitanje grafika linearne funkcije* — _traži se produžetak prave kroz date tačke preko nule._ 
+- `mat-grafik-linearne-funkcije-q1` (basic): tema: banka *Crtanje i čitanje grafika linearne funkcije*, čitalac *Linearna funkcija y = kx + n* — _presek s apscisom je nula funkcije._ 
+- `mat-grafik-linearne-funkcije-q4` (standard): tema: banka *Crtanje i čitanje grafika linearne funkcije*, čitalac *Linearna funkcija y = kx + n* — _izražavanje y i tumačenje znaka._ 
+- `mat-sistem-dve-linearne-jednacine-q3` (standard): tema: banka *Sistem dve linearne jednačine s dve nepoznate*, čitalac *Problemi linearnom jednačinom, nejednačinom ili sistemom* — _može se modelovati i kao sistem dve linearne jednačine ili kao presek dva grafika._ 
+- `mat-zadaci-linearnom-jednacinom-ili-nejednacinom-q3` (standard): tema: banka *Problemi linearnom jednačinom, nejednačinom ili sistemom*, čitalac *Sistem dve linearne jednačine s dve nepoznate* — _dva uslova i dve nepoznate; može se rešiti i jednom jednačinom._ 
+- `mat-valjak-q2` (basic): nivo: banka basic, čitalac standard — _dužina pravougaonika u mreži mora se zaključiti iz obima kruga._ 
+- `mat-kupa-q2` (basic): nivo: banka basic, čitalac standard — _izvodnica se traži Pitagorinom teoremom pre površine._ 
+- `mat-lopta-i-sfera-q4` (standard): tema: banka *Lopta i sfera*, čitalac *Proporcionalne veličine* — _boja srazmerna površini; može i preko obrasca površine lopte._ 
+- `mat-zadaci-sa-telima-q2` (basic): tema: banka *Obrasci za površinu i zapreminu tela u situacijama iz života*, čitalac *Lopta i sfera* — _izbor jedinice uz površinu lopte._ 
+
+</details>
+
+### Šavovi po razredu
+
+Šavovi (tema u banci → tema čitaoca: broj): *Crtanje lenjirom* → *Tačka, linija i duž*: 2; *Sabiranje do 10* → *Zadaci sa sabiranjem*: 2; *Oduzimanje do 10* → *Zadaci sa oduzimanjem*: 2; *Pravilo u nizu* → *Brojanje unapred, unazad i sa preskokom*: 2
+Šavovi (tema u banci → tema čitaoca: broj): 
+Šavovi (tema u banci → tema čitaoca: broj): 
+Šavovi (tema u banci → tema čitaoca: broj): 
+Šavovi (tema u banci → tema čitaoca: broj): 
+Šavovi (tema u banci → tema čitaoca: broj): *Stubičasti, tačkasti i linijski dijagram* → *Koordinatni sistem*: 2; *Proporcija* → *Direktna proporcionalnost*: 2; *Konstrukcija trougla po zadatim elementima* → *Konstrukcija trougla*: 2; *Konstrukcija paralelograma i trapeza* → *Paralelogram: osobine i uslovi*: 2
+Šavovi (tema u banci → tema čitaoca: broj): *Kvadrat racionalnog broja* → *Množenje i deljenje razlomaka*: 2; *Jednačina x² = a i novi brojevi* → *Kvadratni koren*: 2; *Realni brojevi i brojevna prava* → *Kvadratni koren*: 2; *Stepen s prirodnim izložiocem* → *Problem iz života izrazom s realnim brojevima*: 2; *Monomi i polinomi* → *Problem iz života izrazom s realnim brojevima*: 2; *Mnogougao i vrste mnogouglova* → *Zbir uglova i broj dijagonala mnogougla*: 2; *Stavovi podudarnosti u dokazima i konstrukcijama* → *Podudarnost trouglova*: 2; *Obim kruga i dužina kružnog luka* → *Centralni i periferijski ugao*: 2
+Šavovi (tema u banci → tema čitaoca: broj): *Crtež odnosa u ravni i u prostoru* → *Ortogonalna projekcija i ugao prave s ravanju*: 2; *Linearna funkcija y = kx + n* → *Crtanje i čitanje grafika linearne funkcije*: 2; *Crtanje i čitanje grafika linearne funkcije* → *Linearna funkcija y = kx + n*: 2

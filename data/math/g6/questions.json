@@ -492,10 +492,10 @@
     "topic": "mat-jednacina-i-nejednacina-u-q",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Reši nejednačinu: $-3x + 2 > 0$. Koji je najveći cio broj $x$ koji je ispunjava?",
-    "answer": "0",
-    "check": "(floor (/ -2 -3))",
-    "explanation": "Prebaci $2$ na desnu stranu: $-3x > -2$. Deljenje negativnim brojem menja smer nejednačine: $x < (-2) : (-3) = \\frac{2}{3}$. Najveći cio broj manji od $\\frac{2}{3}$ je $0$."
+    "prompt": "Reši nejednačinu: $-4x \\ge 12$. Koji je najveći cio broj $x$ koji je ispunjava? Upiši ga.",
+    "answer": "-3",
+    "check": "(floor (/ 12 -4))",
+    "explanation": "Podeli obe strane sa $-4$. Deljenje negativnim brojem menja smer nejednačine, pa je $x \\le 12 : (-4)$, to jest $x \\le -3$. Znak $\\le$ znači da je i $-3$ rešenje, pa je $-3$ najveći cio broj koji nejednačinu ispunjava."
   },
   {
     "id": "mat-jednacina-i-nejednacina-u-q-q3",
@@ -522,38 +522,38 @@
     "topic": "mat-zadaci-izrazom-jednacinom-ili-nejednacinom",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Kolut trake dugačak je $\\frac{3}{4}$ metra. Isečen je na $3$ jednaka dela. Sastavi jednačinu i reši je. Koliko metara je dugačak svaki deo?",
+    "prompt": "Kolut trake dugačak je $\\frac{3}{4}$ metra. Isečen je na $3$ jednaka dela, svaki dugačak $x$ metara. Koliko iznosi $x$? Upiši odgovor kao razlomak.",
     "answer": "1/4",
     "check": "(/ 3 4 3)",
-    "explanation": "Označi dužinu dela sa $x$. Jednačina glasi $3x = \\frac{3}{4}$, pa je $x = \\frac{3}{4} : 3 = \\frac{1}{4}$. Svaki deo je dug $\\frac{1}{4}$ metra."
+    "explanation": "Dužine delova zajedno daju celu traku, pa je $3 \\cdot x = \\frac{3}{4}$, a otud $x = \\frac{3}{4} : 3 = \\frac{1}{4}$. Svaki deo trake dugačak je $\\frac{1}{4}$ metra."
   },
   {
     "id": "mat-zadaci-izrazom-jednacinom-ili-nejednacinom-q2",
     "topic": "mat-zadaci-izrazom-jednacinom-ili-nejednacinom",
     "level": "basic",
     "type": "choice",
-    "prompt": "Ujutru je temperatura bila $x$ stepeni. Do podneva je pala za $3{,}5$ stepeni. Koji izraz pokazuje kolika je temperatura bila podne?",
+    "prompt": "U prodavnici jedna sveska košta $x$ dinara. Ana je kupila $4$ sveske i lenjir od $50$ dinara. Koji izraz pokazuje koliko je Ana platila?",
     "choices": [
       {
         "id": "a",
-        "text": "$x + 3{,}5$"
+        "text": "$x + 4 + 50$"
       },
       {
         "id": "b",
-        "text": "$3{,}5 + x$"
+        "text": "$4 \\cdot (x + 50)$"
       },
       {
         "id": "c",
-        "text": "$x - 3{,}5$"
+        "text": "$4 \\cdot x + 50$"
       },
       {
         "id": "d",
-        "text": "$3{,}5 - x$"
+        "text": "$50 \\cdot x + 4$"
       }
     ],
     "answer": "c",
-    "check": "x - 3{,}5",
-    "explanation": "Kad temperatura pada, početni broj se umanjuje. Podne je bila $x - 3{,}5$ stepeni."
+    "check": "4 \\cdot x + 50",
+    "explanation": "Četiri sveske po $x$ dinara koštaju $4 \\cdot x$ dinara, a lenjir još $50$ dinara, pa je Ana platila $4 \\cdot x + 50$ dinara. Sabrati broj sveski s cenom lenjira, pomnožiti lenjir sa svakom sveskom ili zameniti uloge brojeva ne odgovara priči."
   },
   {
     "id": "mat-zadaci-izrazom-jednacinom-ili-nejednacinom-q3",
@@ -1003,10 +1003,10 @@
     "topic": "mat-direktna-proporcionalnost",
     "level": "basic",
     "type": "numeric",
-    "prompt": "$2$ kilograma banana koštaju $320$ dinara. Koliko koštaju $5$ kilograma banana? Reši proporcijom. Upiši odgovor u dinarima.",
-    "answer": "800",
-    "check": "(/ (* 320 5) 2)",
-    "explanation": "Cena je direktno proporcionalna masi: $2 : 320 = 5 : x$. Proizvod krajnjih je jednak proizvodu srednjih: $2 \\cdot x = 320 \\cdot 5 = 1600$, pa je $x = 800$. Pet kilograma košta $800$ dinara."
+    "prompt": "Cena banana u prodavnici direktno je proporcionalna masi: dva kilograma koštaju $320$ dinara. Koliko košta jedan kilogram banana? Upiši odgovor u dinarima.",
+    "answer": "160",
+    "check": "(/ 320 2)",
+    "explanation": "Kad je cena direktno proporcionalna masi, količnik cene i mase je stalan: svaki kilogram košta isto. Dva kilograma koštaju $320$ dinara, pa jedan kilogram košta $320 : 2 = 160$ dinara."
   },
   {
     "id": "mat-direktna-proporcionalnost-q2",
@@ -1083,10 +1083,10 @@
     "topic": "mat-obrnuta-proporcionalnost",
     "level": "basic",
     "type": "numeric",
-    "prompt": "$6$ radnika završe posao za $12$ dana. Za koliko dana isti posao završe $9$ radnika, ako svi rade jednako? Upiši broj dana.",
-    "answer": "8",
-    "check": "(/ (* 6 12) 9)",
-    "explanation": "Broj radnika i vreme su obrnuto proporcionalni, pa je proizvod stalan: $6 \\cdot 12 = 72$. Za $9$ radnika je $72 : 9 = 8$, pa posao završe za $8$ dana."
+    "prompt": "$6$ radnika završi posao za $12$ dana. Za koliko dana bi isti posao završio samo jedan radnik, ako radi isto kao ostali? Upiši broj dana.",
+    "answer": "72",
+    "check": "(* 6 12)",
+    "explanation": "Broj radnika i vreme su obrnuto proporcionalni: što manje radnika, to više dana. Jedan radnik radi sve sam, pa mu treba $6$ puta više vremena: $6 \\cdot 12 = 72$ dana."
   },
   {
     "id": "mat-obrnuta-proporcionalnost-q2",

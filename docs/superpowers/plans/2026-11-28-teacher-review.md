@@ -62,7 +62,7 @@
 - [x] **Step 2:** Implemented the grade chooser and sheet with topic details, outcomes, prerequisites, every question and answer, text markers for correct choices, and review/notes lines. The print control calls `window.print()`.
 - [x] **Step 3:** Print CSS hides navigation, the draft notice, and controls; uses black text on white; and keeps a topic together when its content fits on a page. Print page size is A4. File-open and no-JavaScript messages now come from `strings.js`; the build inserts them into all five page shells so they work in both scripts.
 - [x] **Step 4:** The full Node suite (231 tests), Python suite (731 tests), `python3 -m zg build`, and `python3 -m zg all` pass. BrowserOS confirmed Latin and Cyrillic grade 1, the invalid-grade message, and an A4 print PDF. Large topics continue across pages when their full content exceeds a page.
-- [x] **Step 5:** `git add site/pregled site/js/pages/review.js site/js/strings.js site/css/zg.css site/js/pages/about.js site/js/pages/map.js site/index.html site/mapa/index.html site/dijagnostika/index.html site/o-projektu/index.html zg/build.py tests/node/urls.test.js tests/node/strings.test.js tests/test_build.py docs/superpowers/plans/2026-11-28-teacher-review.md && git commit -m "feat(site): list za pregled po razredu"` (committed 2026-11-30; push follows the remaining task commits).
+- [x] **Step 5:** `git add site/pregled site/js/pages/review.js site/js/strings.js site/css/zg.css site/js/pages/about.js site/js/pages/map.js site/index.html site/mapa/index.html site/dijagnostika/index.html site/o-projektu/index.html zg/build.py tests/node/urls.test.js tests/node/strings.test.js tests/test_build.py docs/superpowers/plans/2026-11-28-teacher-review.md && git commit -m "feat(site): list za pregled po razredu"` (committed and pushed on 2026-11-30).
 
 ### Task 3: `zg review add`
 
@@ -79,7 +79,7 @@
 - [x] **Step 2:** `python3 -m unittest tests.test_review -v` → PASS (11 tests).
 - [x] **Step 3:** Implemented `add_review` and `python3 -m zg review add` with the specified flags and validation.
 - [x] **Step 4:** `python3 -m unittest discover -s tests -q` (731 tests) and `python3 -m zg all` → PASS.
-- [x] **Step 5:** `git add zg/review.py zg/__main__.py tests/test_review.py docs/superpowers/plans/2026-11-28-teacher-review.md && git commit -m "feat(zg): upis nastavničkog pregleda"` (committed 2026-11-30; push follows the documentation commit).
+- [x] **Step 5:** `git add zg/review.py zg/__main__.py tests/test_review.py docs/superpowers/plans/2026-11-28-teacher-review.md && git commit -m "feat(zg): upis nastavničkog pregleda"` (committed and pushed on 2026-11-30).
 
 ### Task 4: Docs
 
@@ -87,4 +87,4 @@
 
 - [x] **Step 1:** Updated the contribution guide, known limitations, and data format instructions with the print/mark/record workflow, consent and initials, and the `review add` command.
 - [x] **Step 2:** `python3 -m zg all` → `SVE PROŠLO`.
-- [x] **Step 3:** `git add CONTRIBUTING.md docs/poznata-ogranicenja.md docs/format-podataka.md docs/superpowers/plans/2026-11-28-teacher-review.md && git commit -m "docs: kako nastavnik pregleda razred"` (committed 2026-11-30; push follows).
+- [x] **Step 3:** `git add CONTRIBUTING.md docs/poznata-ogranicenja.md docs/format-podataka.md docs/superpowers/plans/2026-11-28-teacher-review.md && git commit -m "docs: kako nastavnik pregleda razred"` (committed and pushed on 2026-11-30).

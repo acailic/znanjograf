@@ -543,6 +543,32 @@ def run_scan(args: argparse.Namespace) -> int:
     return 0
 
 
+def run_review(args: argparse.Namespace) -> int:
+    """Add a teacher's review to the topic review file."""
+    review = _load("zg.review")
+    if review is None:
+        print("nije implementirano: zg.review")
+        return NOT_IMPLEMENTED
+    corpus = corpus_module.Corpus.load(args.subject, root=args.root)
+    path = corpus.root / "data" / "review" / "teachers.json"
+    try:
+        review.add_review(
+            corpus,
+            path,
+            topic_id=args.topic,
+            name=args.name,
+            role=args.role,
+            date=args.date,
+            note=args.note,
+            replace=args.replace,
+        )
+    except ValueError as exc:
+        print(str(exc))
+        return 1
+    print(f"upisano: {args.topic}")
+    return 0
+
+
 def run_status(args: argparse.Namespace) -> int:
     report = _load("zg.report")
     if report is None:
@@ -655,6 +681,15 @@ def build_parser() -> argparse.ArgumentParser:
     scan.add_argument("--grade", type=int, required=True)
     scan.add_argument("--stale", action="store_true", help="samo zadaci promenjeni od poslednjeg slepog prolaza")
     scan.add_argument("--out", type=Path, default=None, help="upiši list u fajl umesto na standardni izlaz")
+    review = sub.add_parser("review", help="evidencija ljudskog pregleda tema")
+    review_action = review.add_subparsers(dest="action", required=True)
+    review_add = review_action.add_parser("add", help="upiši da je nastavnik pregledao temu")
+    review_add.add_argument("--topic", required=True, help="tekući id teme")
+    review_add.add_argument("--name", required=True, help="ime ili inicijali nastavnika")
+    review_add.add_argument("--role", required=True, help="uloga nastavnika")
+    review_add.add_argument("--date", required=True, help="datum pregleda u obliku YYYY-MM-DD")
+    review_add.add_argument("--note", default=None, help="opciona napomena")
+    review_add.add_argument("--replace", action="store_true", help="zameni postojeći pregled")
     everything = sub.add_parser("all", help="sve kapije; jedina komanda koju pokreće CI")
     everything.add_argument("--skip-site", action="store_true", help="preskoči izveštaj i izgradnju (testovi)")
     return parser
@@ -667,6 +702,7 @@ def main(argv: list[str] | None = None) -> int:
         "blind": run_blind, "ledger": run_ledger, "unmapped": run_unmapped, "classify": run_classify, "cueing": run_cueing,
         "edges": run_edges,
         "scan": run_scan,
+        "review": run_review,
     }
     if args.command in GATES:
         return run_gate(args.command, args)

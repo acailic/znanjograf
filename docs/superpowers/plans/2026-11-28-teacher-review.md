@@ -79,7 +79,7 @@
 - [x] **Step 2:** `python3 -m unittest tests.test_review -v` → PASS (11 tests).
 - [x] **Step 3:** Implemented `add_review` and `python3 -m zg review add` with the specified flags and validation.
 - [x] **Step 4:** `python3 -m unittest discover -s tests -q` (731 tests) and `python3 -m zg all` → PASS.
-- [ ] **Step 5:** `git add zg/review.py zg/__main__.py tests/test_review.py docs/superpowers/plans/2026-11-28-teacher-review.md && git commit -m "feat(zg): upis nastavničkog pregleda"`
+- [x] **Step 5:** `git add zg/review.py zg/__main__.py tests/test_review.py docs/superpowers/plans/2026-11-28-teacher-review.md && git commit -m "feat(zg): upis nastavničkog pregleda"` (committed 2026-11-30; push follows the documentation commit).
 
 ### Task 4: Docs
 

@@ -38,6 +38,10 @@ _HTML_TEXT = re.compile(r"(<(?:title|noscript|main)\b[^>]*>)(.*?)(</(?:title|nos
 DRAFT_MARK = "<!--zg:draft-->"
 # The notice as the build writes it: a note, read once, in reading order (it is no landmark).
 DRAFT_BLOCK = '<div class="zg-wrap zg-draft" role="note"><p class="zg-note zg-note-warn">{notice}</p></div>\n'
+STATIC_TEXT_MARKERS = {
+    "<!--zg:static:common.fallback.file-->": "common.fallback.file",
+    "<!--zg:static:common.noscript-->": "common.noscript",
+}
 
 
 # ----- public ----------------------------------------------------------------------
@@ -54,6 +58,7 @@ def build_site(root: Path | str | None = None, out: Path | str | None = None, si
     notices = {LAT: notice, CYR: None if notice is None else translit.to_cyrillic(notice, corpus.lexicon)}
     for target, script in ((out, LAT), (out / MIRROR, CYR)):
         _copy_site(source, target)
+        _fill_static_text(target)
         if script == CYR:
             _adapt_tree(target, corpus.lexicon)
         _fill_draft(target, notices[script])
@@ -147,6 +152,39 @@ def _fill_draft(target: Path, notice: str | None) -> None:
         content = file.read_text(encoding="utf-8")
         if DRAFT_MARK in content:
             file.write_text(content.replace(DRAFT_MARK, block), encoding="utf-8")
+
+
+def _fill_static_text(target: Path) -> None:
+    """Expand shell-message markers from strings.js before building either script tree."""
+    files = list(target.rglob("*.html"))
+    has_marker = any(
+        "<!--zg:static:" in file.read_text(encoding="utf-8")
+        for file in files
+    )
+    if not has_marker:
+        return
+    strings_file = target / "js" / "strings.js"
+    if not strings_file.is_file():
+        raise ValueError(f"{strings_file}: nedostaje izvor statičkih poruka")
+    source = strings_file.read_text(encoding="utf-8")
+    values = {}
+    for key in STATIC_TEXT_MARKERS.values():
+        pattern = rf'(?m)^\s*(?:"{re.escape(key)}"|{re.escape(key)}): "([^"\\\n]*)",?$'
+        match = re.search(pattern, source)
+        if match is None:
+            raise ValueError(f"{strings_file}: nedostaje tekst za ključ {key}")
+        values[key] = match.group(1)
+
+    for file in files:
+        content = file.read_text(encoding="utf-8")
+        updated = content
+        for marker, key in STATIC_TEXT_MARKERS.items():
+            if marker in updated:
+                updated = updated.replace(marker, html.escape(values[key]))
+        if "<!--zg:static:" in updated:
+            raise ValueError(f"{file}: nepoznata oznaka statičke poruke")
+        if updated != content:
+            file.write_text(updated, encoding="utf-8")
 
 
 def _adapt_tree(target: Path, lexicon: dict[str, str]) -> None:

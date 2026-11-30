@@ -929,6 +929,93 @@ svg {
   pointer-events: none;
 }
 
+/* ----- teacher review sheet ----------------------------------------------------------- */
+
+.zg-sheet-grades {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.zg-sheet-grades .zg-btn {
+  width: 100%;
+}
+
+.zg-sheet-topics {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.zg-sheet-topic {
+  break-inside: avoid;
+}
+
+.zg-sheet-topic > .zg-subtitle {
+  margin-top: 0;
+}
+
+.zg-sheet-block {
+  margin-top: 1rem;
+}
+
+.zg-sheet-block > h4,
+.zg-sheet-block > .zg-label {
+  margin-bottom: 0.4rem;
+}
+
+.zg-sheet-meta {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--zg-muted);
+  font-size: 0.875rem;
+}
+
+.zg-sheet-question {
+  margin-top: 0.8rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--zg-line);
+  break-inside: avoid;
+}
+
+.zg-sheet-question > .zg-eyebrow {
+  margin-bottom: 0.4rem;
+}
+
+.zg-sheet-choices {
+  margin-block: 0.5rem;
+}
+
+.zg-sheet-correct {
+  margin-left: 0.35rem;
+}
+
+.zg-sheet-answer,
+.zg-sheet-explanation {
+  margin-block: 0.5rem;
+}
+
+.zg-sheet-checks {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 0.8rem;
+}
+
+.zg-sheet-checks p {
+  margin: 0;
+}
+
+.zg-sheet-note-line {
+  display: inline-block;
+  min-width: min(24rem, 70%);
+  height: 1em;
+  border-bottom: 1px solid currentColor;
+  vertical-align: baseline;
+}
+
 .zg-answer {
   display: grid;
   gap: 0.75rem;
@@ -1218,6 +1305,11 @@ svg {
 /* ----- print and motion -------------------------------------------------------------- */
 
 @media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
   :root {
     color-scheme: light;
     --zg-bg: #ffffff;
@@ -1239,6 +1331,7 @@ svg {
 
   .zg-header,
   .zg-skip,
+  .zg-draft,
   .zg-actions,
   .zg-btn,
   .zg-nav,
@@ -1249,6 +1342,8 @@ svg {
 
   body {
     font-size: 11pt;
+    color: #000000;
+    background: #ffffff;
   }
 
   .zg-main {
@@ -1266,6 +1361,15 @@ svg {
     border-color: #999999;
     box-shadow: none;
     break-inside: avoid;
+  }
+
+  .zg-sheet-topic {
+    color: #000000;
+    background: #ffffff;
+  }
+
+  .zg-sheet-topic a {
+    color: #000000;
   }
 
   a {

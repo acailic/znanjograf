@@ -13,7 +13,8 @@ PAGE = """<!doctype html>
 <script type="module" src="../js/pages/map.js"></script>
 </head>
 <body data-pismo="lat" data-podaci="../podaci/">
-<noscript>Znanjograf radi samo sa uključenim JavaScriptom.</noscript>
+<main><p class="zg-noscript" id="zg-fallback" hidden><!--zg:static:common.fallback.file--></p></main>
+<noscript><!--zg:static:common.noscript--></noscript>
 </body></html>
 """
 PAGE_JS = 'import { strings } from "../strings.js";\nexport const label = strings.title;\n'
@@ -23,6 +24,8 @@ STRINGS_JS = (
     '  steps: ["Izaberi temu", "Odgovori na pitanja"],\n'
     '  "quoted-key": "Ključ ostaje",\n'
     "  greeting: `Zdravo, ${name}!`,\n"
+    '  "common.fallback.file": "Znanjograf radi samo kad je otvoren sa servera.",\n'
+    '  "common.noscript": "Znanjograf radi samo sa uključenim JavaScriptom.",\n'
     "};\n"
 )
 MATH = re.compile(r"\$[^$]*\$")
@@ -61,6 +64,22 @@ class BuildTest(unittest.TestCase):
             self.assertTrue((self.out / name).exists(), name)
         self.assertFalse((self.out / "podaci" / "index.cyr.json").exists())
         self.assertEqual(set(manifest), {"data", "script", "built"})
+
+    def test_static_shell_markers_are_filled_from_strings(self):
+        self.build()
+        html = (self.out / "mapa" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("Znanjograf radi samo kad je otvoren sa servera.", html)
+        self.assertIn("Znanjograf radi samo sa uključenim JavaScriptom.", html)
+        self.assertNotIn("<!--zg:static:", html)
+
+    def test_static_shell_marker_requires_a_string_key(self):
+        strings = self.site / "js" / "strings.js"
+        strings.write_text(
+            'export const strings = {\n  "common.fallback.file": "Poruka.",\n};\n',
+            encoding="utf-8",
+        )
+        with self.assertRaisesRegex(ValueError, "common.noscript"):
+            self.build()
 
     # ----- index ---------------------------------------------------------------------
 
@@ -133,7 +152,9 @@ class BuildTest(unittest.TestCase):
         self.assertIn('data-pismo="cyr"', html)
         self.assertIn('lang="sr-Cyrl"', html)
         self.assertIn("<title>Знањограф — мапа знања</title>", html)
+        self.assertIn("Знањограф ради само кад је отворен са сервера.", html)
         self.assertIn("Знањограф ради само са укљученим JavaScriptom.", html)
+        self.assertNotIn("<!--zg:static:", html)
         self.assertIn('href="../css/zg.css"', html)
         self.assertIn('src="../js/pages/map.js"', html)
 
@@ -191,6 +212,8 @@ class DraftNoticeTest(unittest.TestCase):
         self.site = self.root / "site-src"
         (self.site / "mapa").mkdir(parents=True)
         (self.site / "mapa" / "index.html").write_text(DRAFT_PAGE, encoding="utf-8")
+        (self.site / "js").mkdir(parents=True)
+        (self.site / "js" / "strings.js").write_text(STRINGS_JS, encoding="utf-8")
         self.out = self.root / "_site"
 
     def pages(self):
@@ -251,6 +274,6 @@ class DraftNoticeTest(unittest.TestCase):
     def test_every_page_of_the_site_carries_the_mark_between_the_header_and_the_main(self):
         pages = sorted(paths.SITE_SRC.rglob("*.html"))
         names = sorted("." if page.parent == paths.SITE_SRC else page.parent.name for page in pages)
-        self.assertEqual(names, [".", "dijagnostika", "mapa", "o-projektu"])
+        self.assertEqual(names, [".", "dijagnostika", "mapa", "o-projektu", "pregled"])
         for page in pages:
             self.assertRegex(page.read_text(encoding="utf-8"), r"</header>\n" + re.escape(build.DRAFT_MARK) + r"\n<main", page.name)

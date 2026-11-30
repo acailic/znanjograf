@@ -221,6 +221,7 @@ function detailMarkup(topic, aliasFrom, targets) {
   <h2 class="zg-subtitle" id="zg-detail-title" data-zg-focus tabindex="-1">${esc(topic.name)}</h2>
   <div class="zg-actions">
     <a class="zg-btn zg-btn-primary" href="${esc(hrefTo("dijagnostika/", { topic: topic.id }))}">${esc(t("map.detail.diagnose"))}</a>
+    <a class="zg-btn zg-btn-quiet" href="${esc(hrefTo("pregled/", { grade: topic.grade }))}">${esc(t("map.detail.reviewSheet"))}</a>
     <a class="zg-btn zg-btn-quiet" href="${esc(ISSUES_URL + encodeURIComponent(`[${topic.id}] `))}" target="_blank" rel="noopener">${esc(t("map.detail.report"))}</a>
   </div>
   ${aliasFrom ? aliasMarkup(aliasFrom, targets) : ""}

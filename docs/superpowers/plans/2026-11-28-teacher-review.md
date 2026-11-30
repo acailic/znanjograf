@@ -51,18 +51,18 @@
 **Files:**
 - Create: `site/pregled/index.html` (copy of `site/mapa/index.html`: `data-page="review"`, script `../js/pages/review.js`, title from the same pattern)
 - Create: `site/js/pages/review.js`
-- Modify: `site/js/strings.js` (keys `review.*`), `site/css/zg.css` (`@media print` block at line 1224 and `.zg-sheet*` classes), `site/js/pages/about.js` and `site/js/pages/map.js` (links)
-- Test: `tests/node/strings.test.js` already fails on a used key that is missing; `tests/node/urls.test.js` gets a case for `hrefTo("pregled/", {razred: 5})`.
+- Modify: `site/js/strings.js` (keys `review.*` and static shell messages), `site/css/zg.css` (`@media print` block and `.zg-sheet*` classes), `site/js/pages/about.js` and `site/js/pages/map.js` (links), all five page shells (static message markers), and `zg/build.py` (expands the messages from `strings.js` before generating the Cyrillic mirror).
+- Test: `tests/node/strings.test.js` covers the new module/page strings and shell markers; `tests/node/urls.test.js` covers `hrefTo("pregled/", {razred: 5})`; `tests/test_build.py` checks marker expansion, missing keys, both scripts, and the built page's draft notice.
 
 **Interfaces:**
 - Consumes: `sheetOf` (Task 1), `loadIndex`, `loadGrade`, `loadOutcomes` (`site/js/data.js`), `renderInto` (`site/js/katex.js`), `renderFigure` (`site/js/figure.js`), `parseHash`, `hrefTo`, `t`, `esc`, `initCommon` (`site/js/common.js`).
 - Strings (Serbian Latin, final wording is the implementer's within these meanings): `review.title` („List za pregled: ${n}. razred“), `review.lead` (what the sheet is for and how a review gets recorded), `review.pick` (choose a grade), `review.grade.missing` (no such grade), `review.print` („Štampaj“), `review.topic.questions.none`, `review.answer` („Tačan odgovor: ${answer}“), `review.choice.correct` („(tačno)“), `review.check.done` („☐ Pregledano“), `review.check.notes` („Primedbe:“), `review.prereqs` („Treba znati pre“), `map.detail.reviewSheet` (link from a topic to its grade's sheet), `about.review.title`, `about.review.text`.
 
-- [ ] **Step 1:** Add the URL test case; `node --test "tests/node/**/*.test.js"` → FAIL.
-- [ ] **Step 2:** Implement the page: without `razred`, a list of grades 1–8 linking to `#razred=N`; with it, the sheet: per topic its name, unit, summary, mastery list, outcomes (text and page from `loadOutcomes`), prerequisites, then each question with level, prompt (KaTeX), figure, options with the right one marked by `review.choice.correct`, the answer, the explanation, and the two check lines. A „Štampaj“ button calls `window.print()`.
-- [ ] **Step 3:** Print CSS: hide `.zg-header`, `.zg-draft`, buttons; `.zg-sheet-topic { break-inside: avoid; }`; black text on white.
-- [ ] **Step 4:** `node --test "tests/node/**/*.test.js" && python3 -m zg build && python3 -m zg all` → PASS. Then `python3 -m zg serve`, open `http://127.0.0.1:8765/pregled/#razred=1` and `cir/pregled/#razred=1`, print preview in the browser: grade 1 fits topic by topic, Cyrillic mirror renders.
-- [ ] **Step 5:** `git add site/pregled site/js/pages/review.js site/js/strings.js site/css/zg.css site/js/pages/about.js site/js/pages/map.js tests/node/urls.test.js && git commit -m "feat(site): list za pregled po razredu"`
+- [x] **Step 1:** Added the URL, strings, and built-page test cases; the full Node suite passes.
+- [x] **Step 2:** Implemented the grade chooser and sheet with topic details, outcomes, prerequisites, every question and answer, text markers for correct choices, and review/notes lines. The print control calls `window.print()`.
+- [x] **Step 3:** Print CSS hides navigation, the draft notice, and controls; uses black text on white; and keeps a topic together when its content fits on a page. Print page size is A4. File-open and no-JavaScript messages now come from `strings.js`; the build inserts them into all five page shells so they work in both scripts.
+- [x] **Step 4:** The full Node suite (231 tests), Python suite (731 tests), `python3 -m zg build`, and `python3 -m zg all` pass. BrowserOS confirmed Latin and Cyrillic grade 1, the invalid-grade message, and an A4 print PDF. Large topics continue across pages when their full content exceeds a page.
+- [x] **Step 5:** `git add site/pregled site/js/pages/review.js site/js/strings.js site/css/zg.css site/js/pages/about.js site/js/pages/map.js site/index.html site/mapa/index.html site/dijagnostika/index.html site/o-projektu/index.html zg/build.py tests/node/urls.test.js tests/node/strings.test.js tests/test_build.py docs/superpowers/plans/2026-11-28-teacher-review.md && git commit -m "feat(site): list za pregled po razredu"` (committed 2026-11-30; push follows the remaining task commits).
 
 ### Task 3: `zg review add`
 
@@ -75,16 +75,16 @@
 - Produces: `add_review(corpus: Corpus, path: Path, topic_id: str, name: str, role: str, date: str, note: str | None = None, replace: bool = False) -> None`. It raises `ValueError` with a Serbian message when the topic is unknown or is an alias (the message names the current id), when `name`/`role` are empty, when `date` is not a real `YYYY-MM-DD` date (`datetime.date.fromisoformat`), or when a review exists and `replace` is false. It writes with `jsonio.dump` (canonical, keys sorted) and creates `data/review/` when it is missing.
 - CLI: `review add --topic ID --name TEXT --role TEXT --date YYYY-MM-DD [--note TEXT] [--replace]`; prints `upisano: <topic id>`.
 
-- [ ] **Step 1: Write the failing tests:** add to an empty temp file → file holds exactly one record with the given fields and no `note` key when none given; unknown topic → `ValueError` mentioning the id; `date="2026-02-30"` → `ValueError`; second add without `replace` → `ValueError`, with `replace=True` → overwritten; after any successful add, `zg.checks.schema` on a corpus loaded from that root reports no `data/review/teachers.json` issue.
-- [ ] **Step 2:** `python3 -m unittest tests.test_review -v` → FAIL.
-- [ ] **Step 3:** Implement.
-- [ ] **Step 4:** `python3 -m unittest discover -s tests -q && python3 -m zg all` → PASS.
-- [ ] **Step 5:** `git add zg/review.py zg/__main__.py tests/test_review.py && git commit -m "feat(zg): upis nastavničkog pregleda"`
+- [x] **Step 1:** Added tests for a new record, omitted/optional note, unknown and alias ids, invalid dates and empty fields, replace protection, schema acceptance, sorted output, and CLI behavior.
+- [x] **Step 2:** `python3 -m unittest tests.test_review -v` → PASS (11 tests).
+- [x] **Step 3:** Implemented `add_review` and `python3 -m zg review add` with the specified flags and validation.
+- [x] **Step 4:** `python3 -m unittest discover -s tests -q` (731 tests) and `python3 -m zg all` → PASS.
+- [ ] **Step 5:** `git add zg/review.py zg/__main__.py tests/test_review.py docs/superpowers/plans/2026-11-28-teacher-review.md && git commit -m "feat(zg): upis nastavničkog pregleda"`
 
 ### Task 4: Docs
 
 **Files:** `CONTRIBUTING.md` (section „Pregled nastavnika“: print the sheet, mark it, record with `review add`, consent and initials), `docs/poznata-ogranicenja.md` §1 (drop „Danas ne postoji list za štampu“; describe the sheet), `docs/format-podataka.md` §13 (the command).
 
-- [ ] **Step 1:** Edit the three files.
-- [ ] **Step 2:** `python3 -m zg all` → `SVE PROŠLO`.
-- [ ] **Step 3:** `git add CONTRIBUTING.md docs/poznata-ogranicenja.md docs/format-podataka.md && git commit -m "docs: kako nastavnik pregleda razred"`
+- [x] **Step 1:** Updated the contribution guide, known limitations, and data format instructions with the print/mark/record workflow, consent and initials, and the `review add` command.
+- [x] **Step 2:** `python3 -m zg all` → `SVE PROŠLO`.
+- [ ] **Step 3:** `git add CONTRIBUTING.md docs/poznata-ogranicenja.md docs/format-podataka.md docs/superpowers/plans/2026-11-28-teacher-review.md && git commit -m "docs: kako nastavnik pregleda razred"`

@@ -5,7 +5,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  esc, fold, formatHash, pageHref, parseHash, resolveScript, searchKey, t, twinPath,
+  esc, fold, formatHash, hrefTo, pageHref, parseHash, resolveScript, searchKey, t, twinPath,
 } from "../../site/js/common.js";
 import {
   DataError, bankOf, currentScript, dataBase, dataUrl, loadGrade, loadIndex, loadOutcomes,
@@ -161,6 +161,24 @@ test("pageHref is relative to the depth of the current page", () => {
   assert.equal(currentScript(), "lat");
   assert.equal(dataBase(), "podaci/");
   assert.equal(dataUrl("ishodi/g1-2026.lat.json"), "podaci/ishodi/g1-2026.lat.json");
+});
+
+test("hrefTo links to the review sheet and keeps the grade in the fragment", () => {
+  const savedDocument = globalThis.document;
+  const savedLocation = globalThis.location;
+  globalThis.document = {
+    baseURI: "https://example.org/mapa/",
+    body: { dataset: { pismo: "lat", podaci: "../podaci/" } },
+  };
+  globalThis.location = { hash: "" };
+  try {
+    assert.equal(hrefTo("pregled/", { grade: 5 }), "../pregled/#razred=5");
+  } finally {
+    if (savedDocument === undefined) delete globalThis.document;
+    else globalThis.document = savedDocument;
+    if (savedLocation === undefined) delete globalThis.location;
+    else globalThis.location = savedLocation;
+  }
 });
 
 // ----- the bundles ----------------------------------------------------------------------

@@ -3,7 +3,7 @@
 // the only text written here is the names of licences and products, which must stay
 // as they are in the Cyrillic mirror too.
 
-import { esc, initCommon, t } from "../common.js";
+import { esc, hrefTo, initCommon, t } from "../common.js";
 
 const NAMES = { mit: "MIT", ccby: "CC BY 4.0", katex: "KaTeX" };
 const LIMITS = ["about.limits.1", "about.limits.2", "about.limits.3", "about.limits.4", "about.limits.5", "about.limits.6"];
@@ -43,6 +43,12 @@ function markup() {
   <section class="zg-section" aria-labelledby="zg-about-limits">
     <h2 class="zg-subtitle" id="zg-about-limits">${esc(t("about.limits.title"))}</h2>
     <ol>${LIMITS.map((key) => `<li>${esc(t(key))}</li>`).join("")}</ol>
+  </section>
+
+  <section class="zg-section" aria-labelledby="zg-about-review">
+    <h2 class="zg-subtitle" id="zg-about-review">${esc(t("about.review.title"))}</h2>
+    <p>${esc(t("about.review.text"))}</p>
+    <p><a href="${esc(hrefTo("pregled/"))}">${esc(t("about.review.link"))}</a></p>
   </section>
 
   <section class="zg-section" aria-labelledby="zg-about-privacy">

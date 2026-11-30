@@ -1297,15 +1297,15 @@
     "choices": [
       {
         "id": "a",
-        "text": "Opiši luk sa centrom u $B$ koji seče stranicu $AC$ u dve tačke. Iz njih opiši jednake lukove i spoji $B$ sa njihovim presekom."
+        "text": "Opiši luk sa centrom u $A$ koji seče stranice $AB$ i $AC$ u po jednoj tački. Iz tih tačaka opiši jednake lukove i spoji $A$ sa njihovim presekom."
       },
       {
         "id": "b",
-        "text": "Nađi središte stranice $BC$ i spoji ga sa temenom $A$."
+        "text": "Opiši jednake lukove sa centrima u $B$ i $C$; prava kroz njihove preseke seče stranicu $BC$ u središtu. Spoji to središte sa temenom $A$."
       },
       {
         "id": "c",
-        "text": "Nacrtaj kroz teme $A$ pravu paralelnu sa stranicom $BC$."
+        "text": "Opiši iz $B$ i iz $C$ jednake lukove koji se seku u dve tačke. Spoji te dve tačke pravom."
       },
       {
         "id": "d",
@@ -1314,7 +1314,7 @@
     ],
     "answer": "d",
     "check": "Opiši luk sa centrom u $A$ koji seče pravu $BC$ u dve tačke. Iz tih dve tačke opiši lukove istog poluprečnika, sa druge strane prave od $A$. Spoji $A$ sa presekom tih lukova.",
-    "explanation": "Luk sa centrom u $A$ seče pravu $BC$ u dve tačke koje su jednako udaljene od $A$. Presek druga dva luka jednako je udaljen od tih tačaka, pa i $A$ i taj presek leže na simetrali duži između njih. Ta simetrala je normala na pravu $BC$, a duž od $A$ do te prave jeste visina."
+    "explanation": "Luk sa centrom u $A$ seče pravu $BC$ u dve tačke koje su jednako udaljene od $A$. Presek druga dva luka jednako je udaljen od tih tačaka, pa i $A$ i taj presek leže na simetrali duži između njih. Ta simetrala je normala na pravu $BC$, a duž od $A$ do te prave jeste visina, a ne težišnica, simetrala stranice ili simetrala ugla."
   },
   {
     "id": "mat-visina-trougla-q3",

@@ -14,20 +14,21 @@
     "topic": "mat-prirodni-brojevi-do-milion",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Na brojevnoj pravoj od $0$ do $1000000$ oznake su na svakih $100000$. Koji broj je označen tačkom? Upiši ga.",
+    "prompt": "Na brojevnoj pravoj od $0$ do $1000000$ upisani su samo brojevi $0$, $500000$ i $1000000$, a kratke crtice između njih su na svakih $100000$. Koji broj je označen tačkom? Upiši ga.",
     "figure": {
       "kind": "numberline",
       "min": 0,
       "max": 1000000,
-      "step": 100000,
+      "step": 500000,
+      "subticks": 5,
       "marks": [
         600000
       ],
-      "alt": "Brojevna prava od 0 do 1 000 000 na kojoj su upisani brojevi 0, 100 000, 200 000, 300 000, 400 000, 500 000, 600 000, 700 000, 800 000, 900 000 i 1 000 000. Tačka stoji iznad broja 600 000."
+      "alt": "Brojevna prava od 0 do 1 000 000 sa upisanim brojevima 0, 500 000 i 1 000 000. Razmak između susednih upisanih brojeva podeljen je kratkim crticama na pet jednakih delova. Tačka stoji iznad prve crtice desno od broja 500 000."
     },
     "answer": "600000",
     "check": "600000",
-    "explanation": "Od $0$ do tačke ima šest oznaka: $100000$, $200000$, $300000$, $400000$, $500000$ i $600000$. Tačka stoji iznad broja $600000$."
+    "explanation": "Tačka stoji iznad prve crtice desno od broja $500000$. Crtice su na svakih $100000$, pa tačka označava broj $500000 + 100000 = 600000$."
   },
   {
     "id": "mat-prirodni-brojevi-do-milion-q3",
@@ -967,7 +968,7 @@
     "topic": "mat-mreze-kvadra-i-kocke",
     "level": "standard",
     "type": "choice",
-    "prompt": "Za tehničko Pera je na kvadratnoj mreži nacrtao tri oblika: levi, srednji i desni. Svako obojeno polje je jedan kvadrat. Od kog oblika može da slepi kocku?",
+    "prompt": "Za tehničko Pera je na kvadratnoj mreži nacrtao tri oblika, jedan pored drugog. Svako obojeno polje je jedan kvadrat. Od kog oblika može da slepi kocku?",
     "choices": [
       {
         "id": "a",
@@ -984,7 +985,7 @@
     ],
     "answer": "a",
     "check": "levi",
-    "explanation": "Mreža kocke ima $6$ kvadrata, jer kocka ima $6$ strana. Levi oblik ima $6$ kvadrata, srednji $5$, a desni $8$, pa se samo od levog oblika može slepiti kocka.",
+    "explanation": "Levi i desni oblik imaju po $6$ kvadrata, a srednji samo $5$, pa prebrojavanje ne odlučuje između njih. Levi oblik se sklapa: stupac od $4$ kvadrata savija se oko kocke i pokriva četiri strane, a dva kvadrata sa strane pokrivaju gornju i donju stranu. Desni pravougaonik u $2$ reda i $3$ kolone se ne sklapa: kad se savija, kvadrati se preklapaju, pa neke strane kocke ostaju prazne.",
     "figure": {
       "kind": "grid",
       "cols": 12,
@@ -1047,10 +1048,6 @@
           10
         ],
         [
-          1,
-          11
-        ],
-        [
           2,
           8
         ],
@@ -1061,13 +1058,9 @@
         [
           2,
           10
-        ],
-        [
-          2,
-          11
         ]
       ],
-      "alt": "Mreža ima 12 kolona i 4 reda. Levi oblik ima 6 kvadrata: 4 kvadrata u uspravnom stupcu kroz sva 4 reda i po jedan kvadrat levo i desno od drugog kvadrata odozgo. Srednji oblik je krst od 5 kvadrata u prva 3 reda: jedan kvadrat u sredini, po jedan iznad i ispod njega i po jedan levo i desno od njega. Desni oblik je pravougaonik od 8 kvadrata u 2 reda i 4 kolone, u drugom i trećem redu. Četvrta i osma kolona s leva su prazne."
+      "alt": "Mreža ima 12 kolona i 4 reda. Levi oblik ima 6 kvadrata: 4 kvadrata u uspravnom stupcu kroz sva 4 reda i po jedan kvadrat levo i desno od drugog kvadrata odozgo. Srednji oblik je krst od 5 kvadrata u prva 3 reda: jedan kvadrat u sredini, po jedan iznad i ispod njega i po jedan levo i desno od njega. Desni oblik je pravougaonik od 6 kvadrata u 2 reda i 3 kolone, u drugom i trećem redu. Četvrta i osma kolona s leva su prazne."
     }
   },
   {

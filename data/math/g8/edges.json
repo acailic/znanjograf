@@ -74,8 +74,8 @@
   {
     "topic": "mat-linearna-jednacina-sa-jednom-nepoznatom",
     "requires": "mat-jednacina-i-nejednacina-u-q",
-    "strength": "soft",
-    "reason": "Rešavanje jednačina i nejednačina s racionalnim brojevima pomaže pri rešavanju nejednačine s razlomcima, ali za zadatak s buretom nije potrebno rešavanje jednačine s razlomcima i zagradama, jer se on rešava običnim računom unazad."
+    "strength": "hard",
+    "reason": "Rešavanje linearnih jednačina i nejednačina s racionalnim koeficijentima i zagradama potrebno je da se izoluje $x$ u q3 i nađe najveći prirodan broj iz racionalne nejednačine u q4."
   },
   {
     "topic": "mat-zadaci-linearnom-jednacinom-ili-nejednacinom",

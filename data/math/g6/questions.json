@@ -225,27 +225,9 @@
     "id": "mat-mnozenje-i-deljenje-celih-brojeva-q4",
     "topic": "mat-mnozenje-i-deljenje-celih-brojeva",
     "level": "standard",
-    "type": "choice",
+    "type": "numeric",
     "prompt": "Nivo vode u jezeru meri se u odnosu na uobičajeni nivo. Na početku sušnog perioda bio je $16$ centimetara iznad njega, a posle $8$ dana $32$ centimetra ispod njega. Svaki je dan nivo padao za isto toliko. Kolika je dnevna promena nivoa u centimetrima? Pad upiši negativnim brojem.",
-    "choices": [
-      {
-        "id": "a",
-        "text": "$-2$"
-      },
-      {
-        "id": "b",
-        "text": "$48$"
-      },
-      {
-        "id": "c",
-        "text": "$-6$"
-      },
-      {
-        "id": "d",
-        "text": "$6$"
-      }
-    ],
-    "answer": "c",
+    "answer": "-6",
     "check": "(/ (- -32 16) 8)",
     "explanation": "Šesnaest centimetara iznad uobičajenog nivoa je $+16$, a $32$ centimetra ispod je $-32$. Nivo je pao s jedne strane uobičajenog nivoa na drugu, pa se rastojanja sabiraju: ukupna promena je $-32 - 16 = -48$ centimetara. Promena je ravnomerna, pa je dnevna promena $-48 : 8 = -6$ centimetara: nivo svakog dana padne $6$ centimetara."
   },

@@ -511,5 +511,15 @@
   "poređivanjem": "digraph",
   "zaključiti": "digraph",
   "uvrštavanjem": "digraph",
-  "zadovoljava": "digraph"
+  "zadovoljava": "digraph",
+  "rastojanjima": "digraph",
+  "preuređivanju": "digraph",
+  "tumačenju": "digraph",
+  "tumačenje": "digraph",
+  "tumačenja": "digraph",
+  "određivanju": "digraph",
+  "dodavanje": "digraph",
+  "krajnji": "digraph",
+  "sređivanje": "digraph",
+  "spoljašnjem": "digraph"
 }

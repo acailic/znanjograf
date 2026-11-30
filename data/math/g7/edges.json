@@ -15,7 +15,7 @@
     "topic": "mat-realni-brojevi",
     "requires": "mat-jednacina-x2-jednako-a",
     "strength": "soft",
-    "reason": "U zadatku s dvorištem stranica kvadrata površine $6{,}25$ nalazi se kao nenegativno rešenje jednačine $x^2 = 6{,}25$, dakle $2{,}5$, ali zadatak s tri negativna broja rešava se neposrednim rešavanjem jednačina $x^2 = 6{,}25$ i $x^2 = \\frac{49}{4}$ i procenom $\\sqrt{10}$, bez izbora rešenja za dužinu."
+    "reason": "Poznavanje jednačine $x^2=a$ pomaže pri tumačenju kvadratnih korena i stranice kvadrata, ali zadaci ne traže broj rešenja jednačine niti izbor između dva rešenja, jer su znak korena i traženi položaj broja već određeni zapisom i brojevnom pravom."
   },
   {
     "topic": "mat-realni-brojevi",
@@ -39,7 +39,7 @@
     "topic": "mat-priblizna-vrednost-i-greska",
     "requires": "mat-realni-brojevi",
     "strength": "soft",
-    "reason": "Približna vrednost korena suzuje se kvadratima decimala, što je postupak osnovnog zadatka te teme, ali zadaci ne traže poređenje negativnih korena u mešovitom zapisu, koje proveravaju standardni zadaci te teme."
+    "reason": "Položaj iracionalnog broja na brojevnoj pravoj pomaže da se protumače približne vrednosti $\\sqrt{10}$ i $\\sqrt{5}$, ali zadaci ne traže poređenje negativnih korena u mešovitom zapisu ni pomeranje po brojevnoj pravoj."
   },
   {
     "topic": "mat-izraz-sa-realnim-brojevima",
@@ -63,13 +63,13 @@
     "topic": "mat-zadaci-izrazom-sa-realnim-brojevima",
     "requires": "mat-izraz-sa-realnim-brojevima",
     "strength": "soft",
-    "reason": "Zadaci se svode na spajanje sličnih članova s korenima ($\\sqrt{5} + 2\\sqrt{5} = 3\\sqrt{5}$), ali ne traže višekorakne izraze s stepenima, korenima i razlomkom iz standardnih zadataka te teme."
+    "reason": "Računanje brojnih izraza s približnim vrednostima korena pomaže da se izračunaju obim leje u q3 i zapremine akvarijuma u q4."
   },
   {
     "topic": "mat-zadaci-izrazom-sa-realnim-brojevima",
     "requires": "mat-zadaci-izrazom-jednacinom-ili-nejednacinom",
     "strength": "soft",
-    "reason": "Prevođenje problema u matematički zapis vežbano je i ranije."
+    "reason": "Prevođenje teksta u brojevni izraz pomaže da se iz odnosa u leji sastavi račun za obim u q3 i izračuna zbir zapremina u q4."
   },
   {
     "topic": "mat-grafik-funkcije-y-kx",
@@ -140,8 +140,8 @@
   {
     "topic": "mat-monomi-i-polinomi",
     "requires": "mat-izrazi-sa-promenljivom",
-    "strength": "soft",
-    "reason": "Izraz s promenljivom zapisuje površinu dva kvadrata kao $2a^2$, ali se zadaci rešavaju i običnim računom, bez višekoraknog sastavljanja izraza."
+    "strength": "hard",
+    "reason": "Da bi rešio standardne zadatke, učenik mora da sastavi i sredi izraz s promenljivom iz opisa površine u q3 i dužina redova u q4."
   },
   {
     "topic": "mat-monomi-i-polinomi",
@@ -153,7 +153,7 @@
     "topic": "mat-zbir-razlika-i-proizvod-polinoma",
     "requires": "mat-monomi-i-polinomi",
     "strength": "soft",
-    "reason": "Posle množenja binoma spajaju se slični članovi, što je računanje s monomima, ali zadaci ne traže sastavljanje monoma iz opisa ni koren od $6{,}25$."
+    "reason": "Prepoznavanje monoma i sređivanje polinoma pomažu da se razviju i srede izrazi za površine kartona u q3 i staze u q4; zadaci ne traže sastavljanje izraza za više kvadrata niti nalaženje korena od $6{,}25$."
   },
   {
     "topic": "mat-kvadrat-binoma-i-razlika-kvadrata",
@@ -189,7 +189,7 @@
     "topic": "mat-zbir-uglova-i-dijagonale-mnogougla",
     "requires": "mat-mnogougao-i-vrste",
     "strength": "soft",
-    "reason": "Broj stranica mnogougla određuje zbir njegovih uglova i broj dijagonala, ali zadaci traže samo brojanje stranica i temena, a ne uglove nekonveksnog četvorougla."
+    "reason": "Prepoznavanje mnogougla i broja njegovih temena pomaže da se primene formule za zbir uglova i broj dijagonala, ali zadaci ne traže računanje ugla nekonveksnog četvorougla niti složenog petougla."
   },
   {
     "topic": "mat-pravilni-mnogouglovi",
@@ -216,12 +216,6 @@
     "reason": "Mnogougao se rastavlja na trouglove i četvorouglove."
   },
   {
-    "topic": "mat-povrsina-mnogougla",
-    "requires": "mat-zbir-uglova-i-dijagonale-mnogougla",
-    "strength": "soft",
-    "reason": "Rastavljanje ide dijagonalama iz jednog temena."
-  },
-  {
     "topic": "mat-tezisna-duz-ortocentar-i-teziste",
     "requires": "mat-visina-trougla",
     "strength": "soft",
@@ -230,8 +224,8 @@
   {
     "topic": "mat-primena-podudarnosti-u-dokazima",
     "requires": "mat-podudarnost-trouglova",
-    "strength": "soft",
-    "reason": "Dokazi počivaju na stavovima o podudarnosti, ali zadaci biraju stav iz nabrojanih elemenata, bez prevrnutog trougla i ugla koji nije između jednakih stranica iz standardnih zadataka te teme."
+    "strength": "hard",
+    "reason": "Da bi dokazao jednakost elemenata trouglova u oba zadatka, učenik mora da zna stavove podudarnosti $SSS$ i $UUS$."
   },
   {
     "topic": "mat-centralni-i-periferijski-ugao",
@@ -242,20 +236,20 @@
   {
     "topic": "mat-centralni-i-periferijski-ugao",
     "requires": "mat-uglovi-trougla",
-    "strength": "hard",
-    "reason": "Da bi u zadatku sa satom našao ugao $ABD$, a u zadatku s kartonom ugao $CAD$, učenik mora u trouglu $ABD$, čija su sva temena na kružnici, spoljašnji ugao od $124^\\circ$, odnosno $125^\\circ$, pretvoriti u unutrašnji, a zatim iz zbira uglova trougla izračunati treći ugao (u zadatku s kartonom u trouglu $ACD$, pošto ugao $ACD$ izjednači s ugloom $ABD$ kao periferijskim uglom nad istim lukom)."
+    "strength": "soft",
+    "reason": "Osnovni zbir uglova trougla pomaže da se u q3 prepozna da je tetiva $AD$ prečnik, a u q4 da se odredi ugao $CAD$, ali standardni zadaci o spoljašnjem uglu i uglovima uz paralelne prave nisu potrebni."
   },
   {
     "topic": "mat-obim-kruga-i-duzina-luka",
     "requires": "mat-centralni-i-periferijski-ugao",
     "strength": "soft",
-    "reason": "Periferijski ugao je polovina centralnog, pa se centralni ugao luka nalazi iz datog periferijskog, ali zadaci ne traže spoljašnje uglove, prečnik ni računanje uglova trougla iz standardnih zadataka te teme."
+    "reason": "Veza centralnog i periferijskog ugla daje centralni ugao luka u oba zadatka; u q3 se uz to koristi da je $AC$ prečnik da bi se odredio ugao u trouglu, ali ne treba nalaziti tetivu ni poluprečnik."
   },
   {
     "topic": "mat-povrsina-kruga-isecka-i-prstena",
     "requires": "mat-obim-kruga-i-duzina-luka",
     "strength": "soft",
-    "reason": "Dužina luka od $90^\\circ$ koristi se u zadatku s cvetnjakom obrnuto, da se iz nje nađe poluprečnik, a u zadatku sa stazom neposredno, za spoljašnji i unutrašnji luk ograde, ali bez spajanja lukova u jedan put i razlike puteva iz standardnih zadataka te teme."
+    "reason": "Formula za dužinu luka pomaže da se iz poznatog luka u q3 nađe poluprečnik i da se saberu unutrašnji i spoljašnji lukovi u ogradi u q4; poređenje dužih puteva obalom iz standardnih zadataka nije potrebno."
   },
   {
     "topic": "mat-povrsina-kruga-isecka-i-prstena",
@@ -266,8 +260,8 @@
   {
     "topic": "mat-rotacija",
     "requires": "mat-centralna-simetrija-i-translacija",
-    "strength": "hard",
-    "reason": "Da bi u oba zadatka izračunao rastojanje slike od polaznog mesta, učenik mora zbir uglova dviju rotacija ($70^\\circ+110^\\circ$, odnosno $75^\\circ+105^\\circ$) prepoznati kao rotaciju za $180^\\circ$, to jest centralnu simetriju, i iskoristiti da je slika tačke tada s druge strane centra, na istom rastojanju od njega, a u zadatku s igricom tome dodati i pomeraj tačke $A$ translacijom za $4$ polja udesno."
+    "strength": "soft",
+    "reason": "Rotacija za ukupno $180^\\circ$ deluje kao centralna simetrija i pomaže da se odrede krajnji položaji u oba zadatka; translacija menja početni položaj u q4, ali nisu potrebne složenije primene preslikavanja iz standardnih zadataka."
   },
   {
     "topic": "mat-srednja-vrednost-medijana-i-mod",

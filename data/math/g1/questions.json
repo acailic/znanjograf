@@ -1494,7 +1494,7 @@
     "topic": "mat-rastavljanje-na-sabirke",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Mila ima $9$ sličica. Od toga su $2$ male, a ostale su velike. Koliko velikih sličica ima Mila?",
+    "prompt": "Mila je rastavila svojih $9$ sličica na male i velike: $2$ su male, a ostale su velike. Koliko velikih sličica ima Mila?",
     "answer": "7",
     "check": "(- 9 2)",
     "explanation": "Broj $9$ je $2$ i $7$: $2$ sličice su male, a $7$ je velikih."
@@ -1686,7 +1686,7 @@
     "topic": "mat-brojevi-do-20",
     "level": "standard",
     "type": "numeric",
-    "prompt": "U jednoj kutiji je $10$ olovaka, a u drugoj kutiji su $4$ olovke. Koliko je sve olovaka?",
+    "prompt": "Olovke su u dve kutije: u prvoj je jedna desetica olovaka, a u drugoj još $4$ olovke. Koliko je sve olovaka? Upiši broj.",
     "answer": "14",
     "check": "(+ 10 4)",
     "explanation": "$10$ olovaka je jedna desetica. Uz to još $4$: zajedno je $14$ olovaka."
@@ -1786,7 +1786,7 @@
     "topic": "mat-sabiranje-preko-desetice",
     "level": "standard",
     "type": "numeric",
-    "prompt": "U korpi su $9$ jabuka. Ana doda još $6$ jabuka. Koliko jabuka ima u korpi?",
+    "prompt": "U korpi je $9$ jabuka. Ana je dodala još $6$, pa će ih u korpi biti više od $10$. Koliko jabuka ima u korpi? Upiši broj.",
     "answer": "15",
     "check": "(+ 9 6)",
     "explanation": "$9 + 1 = 10$, pa još $5$: $15$ jabuka."
@@ -1796,7 +1796,7 @@
     "topic": "mat-sabiranje-preko-desetice",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Na brojevnoj pravoj označen je broj $8$. Od njega idi $6$ koraka udesno. Na kom broju staješ?",
+    "prompt": "Na brojevnoj pravoj označen je broj $8$. Od njega idi $6$ koraka udesno, preko desetice. Na kom broju staješ? Upiši broj.",
     "figure": {
       "kind": "numberline",
       "alt": "Brojevna prava na kojoj su upisani brojevi od 0 do 20, a tačka stoji iznad broja 8.",
@@ -1835,7 +1835,7 @@
     "topic": "mat-oduzimanje-preko-desetice",
     "level": "standard",
     "type": "numeric",
-    "prompt": "U kutiji je $16$ loptica. Nikola iz kutije uzme $7$ loptica. Koliko loptica ostane u kutiji?",
+    "prompt": "U kutiji je $16$ loptica. Nikola uzme $7$, pa će ih u kutiji ostati manje od $10$. Koliko loptica ostane u kutiji? Upiši broj.",
     "answer": "9",
     "check": "(- 16 7)",
     "explanation": "$16 - 6 = 10$, pa još $1$: $10 - 1 = 9$ loptica."
@@ -1913,7 +1913,7 @@
     "topic": "mat-osobine-sabiranja",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Na stolu su $4$ crvene, $6$ plavih i $7$ zelenih olovaka. Koliko olovaka ima na stolu?",
+    "prompt": "Na stolu su $4$ crvene, $6$ plavih i $7$ zelenih olovaka. Ana prvo združuje crvene i plave olovke, pa dodaje zelene. Koliko olovaka ima na stolu? Upiši broj.",
     "answer": "17",
     "check": "(+ 4 6 7)",
     "explanation": "Združi $4 + 6 = 10$, pa dodaj $7$: $10 + 7 = 17$ olovaka."
@@ -2018,7 +2018,7 @@
     "topic": "mat-brojanje-unapred-unazad",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Na brojevnoj pravoj označen je broj $60$. Od njega idi unazad $4$ koraka. Na kom broju staješ?",
+    "prompt": "Na brojevnoj pravoj označen je broj $60$. Broji unazak: prvo četiri broja, pa još tri. Na kom broju staješ? Upiši broj.",
     "figure": {
       "kind": "numberline",
       "alt": "Brojevna prava na kojoj su upisani brojevi od 55 do 65, a tačka stoji iznad broja 60.",
@@ -2028,9 +2028,9 @@
         60
       ]
     },
-    "answer": "56",
-    "check": "(- 60 4)",
-    "explanation": "Broji unazad: $60$, $59$, $58$, $57$, $56$. Posle $4$ koraka staješ na $56$."
+    "answer": "53",
+    "check": "(- 60 4 3)",
+    "explanation": "Prva četiri broja unazad od $60$ su $59$, $58$, $57$ i $56$. Još tri broja: $55$, $54$ i $53$. Staješ na broju $53$."
   },
   {
     "id": "mat-desetice-i-jedinice-q1",
@@ -2231,7 +2231,7 @@
     "topic": "mat-sabiranje-do-100-bez-prelaska",
     "level": "standard",
     "type": "numeric",
-    "prompt": "U školskoj biblioteci je $52$ knjige o životinjama i $36$ knjige o biljkama. Koliko knjiga o životinjama i biljkama ima ukupno u biblioteci?",
+    "prompt": "U školskoj biblioteci je $52$ knjige o životinjama i $36$ knjiga o biljkama. Ana sabira desetice s deseticama, a jedinice s jedinicama. Koliko knjiga ima ukupno u biblioteci? Upiši broj.",
     "answer": "88",
     "check": "(+ 52 36)",
     "explanation": "Desetice: $50 + 30 = 80$. Jedinice: $2 + 6 = 8$. Zajedno je $88$ knjiga."
@@ -2241,10 +2241,7 @@
     "topic": "mat-sabiranje-do-100-bez-prelaska",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Na brojevnoj pravoj označen je broj $30$. Treba dodati $15$. Na kom broju se staje?",
-    "answer": "45",
-    "check": "(+ 30 15)",
-    "explanation": "Na pravoj je od $30$ do $40$ razmak od $10$. Zatim još $5$: $40 + 5 = 45$. Staje se na $45$.",
+    "prompt": "Na brojevnoj pravoj označen je broj $30$. Treba dodati $15$: to je jedna desetica i $5$ jedinica. Na kom broju se staje? Upiši broj.",
     "figure": {
       "kind": "numberline",
       "min": 0,
@@ -2254,7 +2251,10 @@
         30
       ],
       "alt": "Brojevna prava od 0 do 100 na kojoj su upisani samo brojevi 0, 10, 20, 30, 40, 50, 60, 70, 80, 90 i 100. Tačka stoji iznad broja 30."
-    }
+    },
+    "answer": "45",
+    "check": "(+ 30 15)",
+    "explanation": "Na pravoj je od $30$ do $40$ razmak od $10$. Zatim još $5$: $40 + 5 = 45$. Staje se na $45$."
   },
   {
     "id": "mat-oduzimanje-do-100-bez-prelaska-q1",
@@ -2281,7 +2281,7 @@
     "topic": "mat-oduzimanje-do-100-bez-prelaska",
     "level": "standard",
     "type": "numeric",
-    "prompt": "U autobusu je bilo $68$ putnika. Na stanici je izašlo $35$ putnika. Koliko ih je ostalo u autobusu?",
+    "prompt": "U autobusu je bilo $68$ putnika. Na stanici je izašlo $35$ putnika. Ana oduzima u dva koraka: prvo desetice, pa jedinice. Koliko putnika ostaje u autobusu? Upiši broj.",
     "answer": "33",
     "check": "(- 68 35)",
     "explanation": "Desetice: $60 - 30 = 30$. Jedinice: $8 - 5 = 3$. U autobusu je ostalo $33$ putnika."
@@ -2291,10 +2291,7 @@
     "topic": "mat-oduzimanje-do-100-bez-prelaska",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Na brojevnoj pravoj označen je broj $60$. Treba oduzeti $15$. Na kom broju se staje?",
-    "answer": "45",
-    "check": "(- 60 15)",
-    "explanation": "Na pravoj je od $60$ do $50$ razmak od $10$. Zatim još $5$: $50 - 5 = 45$. Staje se na $45$.",
+    "prompt": "Na brojevnoj pravoj označen je broj $60$. Treba oduzeti $15$: to je jedna desetica i $5$ jedinica. Na kom broju se staje? Upiši broj.",
     "figure": {
       "kind": "numberline",
       "min": 0,
@@ -2304,7 +2301,10 @@
         60
       ],
       "alt": "Brojevna prava od 0 do 100 na kojoj su upisani samo brojevi 0, 10, 20, 30, 40, 50, 60, 70, 80, 90 i 100. Tačka stoji iznad broja 60."
-    }
+    },
+    "answer": "45",
+    "check": "(- 60 15)",
+    "explanation": "Na pravoj je od $60$ do $50$ razmak od $10$. Zatim još $5$: $50 - 5 = 45$. Staje se na $45$."
   },
   {
     "id": "mat-pravilo-u-nizu-q1",

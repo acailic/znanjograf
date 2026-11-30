@@ -968,7 +968,7 @@
     "topic": "mat-mreze-kvadra-i-kocke",
     "level": "standard",
     "type": "choice",
-    "prompt": "Za tehničko Pera je na kvadratnoj mreži nacrtao tri oblika, jedan pored drugog. Svako obojeno polje je jedan kvadrat. Od kog oblika može da slepi kocku?",
+    "prompt": "Za tehničko Pera je na kvadratnoj mreži nacrtao tri oblika, jedan pored drugog. Svako obojeno polje je jedan kvadrat. Od kog oblika može da sklopi kocku?",
     "choices": [
       {
         "id": "a",
@@ -985,10 +985,10 @@
     ],
     "answer": "a",
     "check": "levi",
-    "explanation": "Levi i desni oblik imaju po $6$ kvadrata, a srednji samo $5$, pa prebrojavanje ne odlučuje između njih. Levi oblik se sklapa: stupac od $4$ kvadrata savija se oko kocke i pokriva četiri strane, a dva kvadrata sa strane pokrivaju gornju i donju stranu. Desni pravougaonik u $2$ reda i $3$ kolone se ne sklapa: kad se savija, kvadrati se preklapaju, pa neke strane kocke ostaju prazne.",
+    "explanation": "Levi i desni oblik imaju po $6$ kvadrata, a srednji samo $5$, pa brojanje ne odlučuje. Levi oblik se sklapa: stupac od $4$ kvadrata savija se oko četiri strane kocke, a dva kvadrata sa strane pokrivaju gornju i donju stranu. Desna traka u jednom redu savija se oko bočnih strana, ali se peti i šesti kvadrat preklapaju s prvim i drugim, a gornja i donja strana ostaju prazne.",
     "figure": {
       "kind": "grid",
-      "cols": 12,
+      "cols": 13,
       "rows": 4,
       "cells": [
         [
@@ -1036,31 +1036,31 @@
           5
         ],
         [
-          1,
+          3,
+          7
+        ],
+        [
+          3,
           8
         ],
         [
-          1,
+          3,
           9
         ],
         [
-          1,
+          3,
           10
         ],
         [
-          2,
-          8
+          3,
+          11
         ],
         [
-          2,
-          9
-        ],
-        [
-          2,
-          10
+          3,
+          12
         ]
       ],
-      "alt": "Mreža ima 12 kolona i 4 reda. Levi oblik ima 6 kvadrata: 4 kvadrata u uspravnom stupcu kroz sva 4 reda i po jedan kvadrat levo i desno od drugog kvadrata odozgo. Srednji oblik je krst od 5 kvadrata u prva 3 reda: jedan kvadrat u sredini, po jedan iznad i ispod njega i po jedan levo i desno od njega. Desni oblik je pravougaonik od 6 kvadrata u 2 reda i 3 kolone, u drugom i trećem redu. Četvrta i osma kolona s leva su prazne."
+      "alt": "Mreža ima 13 kolona i 4 reda. Levi oblik ima 6 kvadrata: 4 kvadrata u uspravnom stupcu kroz sva 4 reda i po jedan kvadrat levo i desno od drugog kvadrata odozgo. Srednji oblik je krst od 5 kvadrata u prva 3 reda: jedan kvadrat u sredini, po jedan iznad i ispod njega i po jedan levo i desno od njega. Desni oblik je traka od 6 kvadrata u jednom redu, u četvrtom redu, od osme do trinaeste kolone. Četvrta kolona i deo šeste i sedme kolone s leva su prazni."
     }
   },
   {

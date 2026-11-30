@@ -91,7 +91,7 @@
     "unit": "Tačka, prava i ravan",
     "kind": "procedure",
     "name": "Ortogonalna projekcija i ugao prave s ravanju",
-    "summary": "Ortogonalna projekcija tačke je podnožje normale iz te tačke na ravan; projekcija duži i prave sastoji se od projekcija njihovih tačaka. Ugao prave s ravanju je ugao između prave i njene projekcije.",
+    "summary": "Ortogonalna projekcija tačke je podnožje normale iz te tačke na ravan; projekcija duži i prave sastoji se od projekcija njihovih tačaka. Ugao prave s ravanju je ugao između prave i njene projekcije. Ovde se crta normala i podnožje na datoj ravni — rampa, tlo, ravan $\\alpha$ — i određuje udaljenost tačke od ravni i ugao prave s ravanju; crtež kocke u perspektivi i traženje duži i uglova na njoj su tema Crtež odnosa u ravni i u prostoru.",
     "mastery": [
       "nacrta ortogonalnu projekciju tačke, duži i prave na datu ravan",
       "odredi udaljenost tačke od ravni i ugao koji prava zaklapa s ravanju"
@@ -121,7 +121,7 @@
     "unit": "Tačka, prava i ravan",
     "kind": "procedure",
     "name": "Crtež odnosa u ravni i u prostoru",
-    "summary": "Odnosi u prostoru prikazuju se crtežom u perspektivi, s kockom kao okvirom; ravan se crta kao paralelogram, a nevidljive ivice isprekidano. Na crtežu se u prostoru pronalazi pravougli trougao.",
+    "summary": "Odnosi u prostoru prikazuju se crtežom u perspektivi, s kockom kao okvirom; ravan se crta kao paralelogram, a nevidljive ivice isprekidano. Na crtežu se u prostoru pronalazi pravougli trougao. Zadaci stoje na crtežu kocke — „zamisli kocku…“, ivice i temena — i traže duž ili ugao na njoj, pa i njenu projekciju; normala i podnožje na proizvoljnoj ravni (rampa, tlo, ravan $\\alpha$) su tema Ortogonalna projekcija i ugao prave s ravanju.",
     "mastery": [
       "crtežom prikaže dati odnos prave i ravni ili dveju pravih",
       "upotrebi crtež da u prostoru nađe duž ili ugao"
@@ -301,7 +301,7 @@
     "unit": "Linearna funkcija",
     "kind": "concept",
     "name": "Linearna funkcija y = kx + n",
-    "summary": "Linearna funkcija $y = kx + n$ svakom $x$ dodeljuje $kx + n$; koeficijent $k$ određuje nagib i monotonost, a $n$ presek s osom $y$. Nula funkcije rešenje je jednačine $kx + n = 0$.",
+    "summary": "Linearna funkcija $y = kx + n$ svakom $x$ dodeljuje $kx + n$; koeficijent $k$ određuje nagib i monotonost, a $n$ presek s osom $y$. Nula funkcije rešenje je jednačine $kx + n = 0$. Odgovor je ovde formula, koeficijenti, nula ili znak — dobijeni računom, makar podaci bili sa slike; provođenje prave kroz tačke i očitavanje vrednosti sa slike su tema Crtanje i čitanje grafika linearne funkcije.",
     "mastery": [
       "za datu funkciju nađe nulu i odredi znak na oba intervala",
       "iz grafičkih podataka odredi $k$ i $n$ i zapiše funkciju"
@@ -321,7 +321,7 @@
     "unit": "Linearna funkcija",
     "kind": "procedure",
     "name": "Crtanje i čitanje grafika linearne funkcije",
-    "summary": "Grafik linearne funkcije je prava; crta se kroz dve tačke, npr. presek s osom $y$ i nulu. Sa grafika se čitaju vrednosti, nula i znak; paralelne prave imaju isti $k$.",
+    "summary": "Grafik linearne funkcije je prava; crta se kroz dve tačke, npr. presek s osom $y$ i nulu. Sa grafika se čitaju vrednosti, nula i znak; paralelne prave imaju isti $k$. Odgovor se ovde traži sa slike: provesti pravu kroz tačke, odrediti gde seče ose, očitati vrednost ili trenutak; koeficijenti i nula funkcije računom iz formule su tema Linearna funkcija $y = kx + n$.",
     "mastery": [
       "nacrta grafik linearne funkcije zadate koeficijentima ili implicitno",
       "sa grafika očita $k$, $n$, nulu i znak funkcije"

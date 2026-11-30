@@ -33,6 +33,10 @@ let query = ""; // what the search box holds
 let opened = new Map(); // groups of the list the reader opened or closed by hand
 let ticket = 0; // guards the parts of the panel that arrive later
 let mastery = {}; // topic id -> the last verdict stored in this browser
+let edgeReasons = {}; // "topic>requires" -> why the dependent topic needs the prerequisite
+
+/** Why `topic` needs `requires`; "" when the data says nothing. */
+const reasonOf = (topic, requires) => typeof edgeReasons[`${topic}>${requires}`] === "string" ? edgeReasons[`${topic}>${requires}`] : "";
 
 // ----- boot ----------------------------------------------------------------------------------
 
@@ -46,6 +50,7 @@ async function boot() {
     index = await loadIndex(script);
     graph = buildIndex(index.topics, index.edges, index.aliases);
     byId = new Map((index.topics || []).map((topic) => [topic.id, topic]));
+    edgeReasons = index.edgeReasons && typeof index.edgeReasons === "object" ? index.edgeReasons : {};
   } catch (error) {
     renderError(main, error);
     return;
@@ -258,10 +263,13 @@ function renderList() {
 
 // ----- the panel -------------------------------------------------------------------------------
 
-function edgeList(edges, emptyKey) {
+function edgeList(edges, emptyKey, reasonOf) {
   if (edges.length === 0) return `<p class="zg-hint">${esc(t(emptyKey))}</p>`;
-  const items = edges.map((edge) => `<li><a class="zg-topiclink" href="${esc(topicHref(edge.id))}">${esc(byId.get(edge.id)?.name ?? edge.id)}</a><span class="zg-badge">${esc(t(STRENGTH_KEYS[edge.strength] ?? "strength.soft"))}</span></li>`);
-  return `<ul class="zg-linklist">${items.join("")}</ul>`;
+  const items = edges.map((edge) => {
+    const reason = reasonOf(edge.id);
+    return `<li class="zg-edge"><span class="zg-edge-head"><a class="zg-topiclink" href="${esc(topicHref(edge.id))}">${esc(byId.get(edge.id)?.name ?? edge.id)}</a><span class="zg-badge">${esc(t(STRENGTH_KEYS[edge.strength] ?? "strength.soft"))}</span></span>${reason ? `<p class="zg-hint zg-edge-reason">${renderMath(reason)}</p>` : ""}</li>`;
+  });
+  return `<ul class="zg-edges">${items.join("")}</ul>`;
 }
 
 function aliasMarkup(aliasFrom, targets) {
@@ -291,8 +299,8 @@ function detailMarkup(topic, aliasFrom, targets) {
     <dt>${esc(t("map.detail.outcomes"))}</dt><dd data-zg-slot="outcomes"></dd>
     <dt>${esc(t("map.detail.sample"))}</dt><dd data-zg-slot="sample"></dd>
     <dd data-zg-slot="review"></dd>
-    <dt>${esc(t("map.detail.prereq"))}</dt><dd>${edgeList(graph.prereqsOf(topic.id), "map.detail.prereq.none")}</dd>
-    <dt>${esc(t("map.detail.required"))}</dt><dd>${edgeList(graph.dependentsOf(topic.id), "map.detail.required.none")}</dd>
+    <dt>${esc(t("map.detail.prereq"))}</dt><dd data-zg-slot="prereq">${edgeList(graph.prereqsOf(topic.id), "map.detail.prereq.none", (id) => reasonOf(topic.id, id))}</dd>
+    <dt>${esc(t("map.detail.required"))}</dt><dd>${edgeList(graph.dependentsOf(topic.id), "map.detail.required.none", (id) => reasonOf(id, topic.id))}</dd>
   </dl>`;
 }
 
@@ -376,6 +384,9 @@ async function fillDetail(panel, topic, my) {
     if (my !== ticket) return;
     const record = bundle?.topics?.[topic.id] ?? {};
     put("summary", record.summary ? renderMath(record.summary) : "");
+    // A topic nothing precedes says instead why it stands on its own.
+    const rootReason = typeof record.root_reason === "string" ? record.root_reason.trim() : "";
+    if (rootReason && graph.prereqsOf(topic.id).length === 0) put("prereq", `<p class="zg-hint">${renderMath(rootReason)}</p>`);
     const mastery = Array.isArray(record.mastery) ? record.mastery : [];
     put("mastery", mastery.length === 0 ? "" : `<span class="zg-hint">${esc(t("map.detail.mastery.lead"))}</span><ul>${mastery.map((item) => `<li>${renderMath(item)}</li>`).join("")}</ul>`);
     const questions = Object.entries(bundle?.questions ?? {}).filter(([id]) => topicOfQuestion(id) === topic.id).map(([id, question]) => ({ ...question, id }));

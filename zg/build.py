@@ -339,6 +339,7 @@ def _index(corpus: corpus_module.Corpus, text) -> dict:
         "areas": corpus.meta.get("areas", list(AREAS)),
         "topics": topics,
         "edges": [[e.get("topic"), e.get("requires"), e.get("strength")] for e in corpus.edge_list],
+        "edgeReasons": {f"{e.get('topic')}>{e.get('requires')}": text(e.get("reason", "")) for e in corpus.edge_list},
         "aliases": dict(corpus.aliases),
         "units": {grade: [text(name) for name in names] for grade, names in units.items()},
         "counts": {"topics": len(topics), "edges": len(corpus.edge_list), "questions": len(corpus.questions)},
@@ -356,6 +357,8 @@ def _grade(corpus: corpus_module.Corpus, grade: int, text) -> dict:
             "curriculum": _deep(record.get("curriculum", []), text),
             "review": _deep(corpus.review.get(topic_id) or None, text),
         }
+        if isinstance(record.get("root_reason"), str):
+            topics[topic_id]["root_reason"] = text(record["root_reason"])
     questions = {}
     for question_id, record in corpus.questions.items():
         if record.get("topic") not in topics:

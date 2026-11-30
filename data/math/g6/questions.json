@@ -594,11 +594,11 @@
           "label": "A"
         }
       ],
-      "alt": "Koordinatne ose od -6 do 6 na obe ose. Tačka A ima koordinate (3, -4)."
+      "alt": "Koordinatne ose od -6 do 6 na obe ose. Tačka A stoji 3 polja desno od vertikalne ose i 4 polja ispod vodoravne ose."
     },
     "answer": "-4",
     "check": "-4",
-    "explanation": "Od koordinatnog početka idi $3$ koraka udesno, pa $4$ koraka nadole do tačke $A$. Druga koordinata se čita na vertikalnoj osi: $-4$."
+    "explanation": "Tačka $A$ je $3$ polja desno od vertikalne ose, pa joj je prva koordinata $3$, a $4$ polja ispod vodoravne ose, pa joj je druga koordinata $-4$: ispod vodoravne ose druga koordinata je negativna."
   },
   {
     "id": "mat-koordinatni-sistem-q2",
@@ -799,7 +799,7 @@
     "topic": "mat-citanje-tabele-i-grafikona",
     "level": "basic",
     "type": "numeric",
-    "prompt": "U tabeli je zapisana jutarnja temperatura od ponedeljka do petka. Kolika je bila temperatura u četvrtak? Upiši broj stepeni.",
+    "prompt": "U tabeli je zapisana jutarnja temperatura od ponedeljka do petka. Za koliko stepeni je u sredi bilo toplije nego u ponedeljak? Upiši broj stepeni.",
     "figure": {
       "kind": "table",
       "columns": [
@@ -830,16 +830,16 @@
       ],
       "alt": "Tabela sa kolonama Dan i Temperatura u stepenima i 5 redova sa podacima. Ponedeljak: -2 stepena. Utorak: 1 stepen. Sreda: 4 stepena. Četvrtak: -3 stepena. Petak: 0 stepeni."
     },
-    "answer": "-3",
-    "check": "-3",
-    "explanation": "Nađi red za četvrtak i pročitaj broj u koloni temperature. U četvrtak je bilo $-3$ stepena."
+    "answer": "6",
+    "check": "(- 4 -2)",
+    "explanation": "U sredi je bilo $4$ stepeni, a u ponedeljak $-2$ stepeni. Razlika je $4 - (-2) = 6$ stepeni, pa je u sredi bilo $6$ stepeni toplije."
   },
   {
     "id": "mat-citanje-tabele-i-grafikona-q2",
     "topic": "mat-citanje-tabele-i-grafikona",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Na stubičastom dijagramu je broj sladoleda prodatih od ponedeljka do petka. Koliko sladoleda je prodato u četvrtak?",
+    "prompt": "Na stubičastom dijagramu je broj sladoleda prodatih od ponedeljka do petka. Koliko je sladoleda više prodato u četvrtak nego u ponedeljak? Upiši broj.",
     "figure": {
       "kind": "bars",
       "title": "Prodato sladoleda",
@@ -859,9 +859,9 @@
       ],
       "alt": "Stubičasti dijagram Prodato sladoleda sa 5 stubića. Ponedeljak: 20 sladoleda. Utorak: 30 sladoleda. Sreda: 25 sladoleda. Četvrtak: 35 sladoleda. Petak: 30 sladoleda."
     },
-    "answer": "35",
-    "check": "35",
-    "explanation": "Nađi stubić za četvrtak. Njegova visina odgovara broju $35$, pa je u četvrtak prodato $35$ sladoleda."
+    "answer": "15",
+    "check": "(- 35 20)",
+    "explanation": "U četvrtak je prodato $35$ sladoleda, a u ponedeljak $20$ sladoleda. Više je prodato $35 - 20 = 15$ sladoleda."
   },
   {
     "id": "mat-citanje-tabele-i-grafikona-q3",
@@ -1882,65 +1882,65 @@
           0
         ],
         [
-          8.5454,
-          5.9836
-        ],
-        [
-          12,
+          8,
           0
         ],
         [
-          4.4412,
-          -6.3426
+          4.5,
+          6.0622
+        ],
+        [
+          0,
+          4.4243
         ]
       ],
       "labels": [
         {
           "text": "A",
-          "x": -1.6742,
-          "y": 0.2952
+          "x": -1.2,
+          "y": -0.5
         },
         {
           "text": "B",
-          "x": 8.8917,
-          "y": 7.5456
+          "x": 8.8,
+          "y": -0.5
         },
         {
           "text": "C",
-          "x": 13.6742,
-          "y": -0.2952
+          "x": 4.9,
+          "y": 7.1
         },
         {
           "text": "D",
-          "x": 4.2323,
-          "y": -7.9289
+          "x": -1.1,
+          "y": 4.9
         },
         {
           "text": "90°",
-          "x": 3.3483,
-          "y": -0.5904
+          "x": 1.2,
+          "y": 1.0
         },
         {
-          "text": "85°",
-          "x": 7.8528,
-          "y": 2.8594
+          "text": "60°",
+          "x": 6.4,
+          "y": 0.9
         },
         {
           "text": "100°",
-          "x": 8.8486,
-          "y": 0.5557
+          "x": 3.9,
+          "y": 4.3
         },
         {
           "text": "?",
-          "x": 4.8588,
-          "y": -3.17
+          "x": 1.5,
+          "y": 3.4
         }
       ],
-      "alt": "Četvorougao ABCD. Ugao pri temenu A je 90 stepeni, pri temenu B 85 stepeni, pri temenu C 100 stepeni, a ugao pri temenu D označen je upitnikom."
+      "alt": "Četvorougao ABCD. Ugao pri temenu A je 90 stepeni, pri temenu B 60 stepeni, pri temenu C 100 stepeni, a ugao pri temenu D označen je upitnikom."
     },
-    "answer": "85",
-    "check": "(- 360 90 85 100)",
-    "explanation": "Zbir uglova četvorougla je $360^\\circ$. Ugao pri temenu $D$ iznosi $360^\\circ - 90^\\circ - 85^\\circ - 100^\\circ = 85^\\circ$."
+    "answer": "110",
+    "check": "(- 360 90 60 100)",
+    "explanation": "Zbir uglova četvorougla je $360^\\circ$. Ugao pri temenu $D$ iznosi $360^\\circ - 90^\\circ - 60^\\circ - 100^\\circ = 110^\\circ$."
   },
   {
     "id": "mat-cetvorougao-i-zbir-uglova-q3",

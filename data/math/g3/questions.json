@@ -14,21 +14,10 @@
     "topic": "mat-brojevi-do-1000",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Na brojevnoj pravoj od $300$ do $900$ crtice su na svakih $100$, a brojevi su upisani samo uz neke crtice. Koji broj je označen tačkom?",
-    "figure": {
-      "kind": "numberline",
-      "min": 300,
-      "max": 900,
-      "step": 200,
-      "subticks": 2,
-      "marks": [
-        600
-      ],
-      "alt": "Brojevna prava od 300 do 900 na kojoj su upisani samo brojevi 300, 500, 700 i 900. Između svaka dva susedna upisana broja je po jedna kraća crtica. Tačka stoji iznad prve crtice desno od broja 500."
-    },
-    "answer": "600",
-    "check": "600",
-    "explanation": "Tačka stoji iznad prve crtice desno od broja $500$. Crtice su na svakih $100$, pa je broj pod tačkom $500 + 100 = 600$."
+    "prompt": "Koji broj dolazi odmah posle $699$? Upiši ga ciframa.",
+    "answer": "700",
+    "check": "(+ 699 1)",
+    "explanation": "Devet desetica i devet jedinica uz još jednu jedinicu prelaze u novu stotinu, pa je $699 + 1 = 700$. Posle $699$ dolazi $700$."
   },
   {
     "id": "mat-brojevi-do-1000-q3",
@@ -399,34 +388,34 @@
     "topic": "mat-izraz-sa-tri-operacije",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Luka je imao $150$ dinara. Kupio je $4$ sličice po $12$ dinara, a od dede je dobio još $20$ dinara. Koliko dinara ima sada?",
-    "answer": "122",
-    "check": "(+ (- 150 (* 4 12)) 20)",
-    "explanation": "Prvo se računa množenje: $4 \\cdot 12 = 48$. Zatim $150 - 48 = 102$, pa $102 + 20 = 122$. Luka sada ima $122$ dinara."
+    "prompt": "Luka je imao $150$ dinara. Kupio je $4$ sličice po $12$ dinara, a od dede je dobio još $20$ dinara. Izraz $150 - 4 \\cdot 12 + 20$ kazuje koliko dinara Luka ima sada. Koliko je Luka imao dinara posle kupovine, a pre dedinog poklona?",
+    "answer": "102",
+    "check": "(- 150 (* 4 12))",
+    "explanation": "Kupovina je koštala $4 \\cdot 12 = 48$ dinara. Posle kupovine Luka je imao $150 - 48 = 102$ dinara. Deda mu je $20$ dinara dao tek posle toga: $102 + 20 = 122$."
   },
   {
     "id": "mat-izraz-sa-tri-operacije-q4",
     "topic": "mat-izraz-sa-tri-operacije",
     "level": "standard",
     "type": "choice",
-    "prompt": "Pera je izračunao $60 - 5 \\cdot 7 + 18$ i dobio $403$. Koliko zaista iznosi taj izraz?",
+    "prompt": "Pera je izračunao $60 - 5 \\cdot 7 + 18$ i dobio $403$. Koliko je pravi rezultat manji od Perinog?",
     "choices": [
       {
         "id": "a",
-        "text": "$113$"
+        "text": "$43$"
       },
       {
         "id": "b",
-        "text": "$403$"
+        "text": "$360$"
       },
       {
         "id": "c",
-        "text": "$43$"
+        "text": "$403$"
       }
     ],
-    "answer": "c",
-    "check": "(+ (- 60 (* 5 7)) 18)",
-    "explanation": "Prvo se računa množenje: $5 \\cdot 7 = 35$. Zatim $60 - 35 = 25$, pa $25 + 18 = 43$. Pera je prvo oduzeo: $55 \\cdot 7 = 385$, pa je dodao $18$ i dobio $403$."
+    "answer": "b",
+    "check": "(- 403 (+ (- 60 (* 5 7)) 18))",
+    "explanation": "Prvo se računa množenje: $5 \\cdot 7 = 35$, zatim $60 - 35 = 25$, pa $25 + 18 = 43$. Pravi rezultat je $43$, pa je manji od Perinog za $403 - 43 = 360$."
   },
   {
     "id": "mat-jednacine-do-1000-q1",
@@ -463,10 +452,10 @@
     "topic": "mat-jednacine-do-1000",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Isti broj $x$ ispunjava obe jednačine: $x + 150 = 420$ i $x - 80 = 190$. Koliko iznosi $x$?",
-    "answer": "270",
-    "check": "(- 420 150)",
-    "explanation": "Iz prve jednačine: $420 - 150 = 270$. Provera u drugoj: $270 - 80 = 190$. Broj $270$ ispunjava obe jednačine."
+    "prompt": "Broj $x$ ispunjava jednačinu $x + 150 = 420$, a broj $y$ jednačinu $y - 45 = 155$. Koliko iznosi zbir $x + y$?",
+    "answer": "470",
+    "check": "(+ (- 420 150) (+ 155 45))",
+    "explanation": "Iz prve jednačine: $x = 420 - 150 = 270$. Iz druge: $y = 155 + 45 = 200$. Zbir je $270 + 200 = 470$."
   },
   {
     "id": "mat-nejednacine-sa-sabiranjem-i-oduzimanjem-q1",
@@ -503,34 +492,38 @@
     "topic": "mat-nejednacine-sa-sabiranjem-i-oduzimanjem",
     "level": "standard",
     "type": "choice",
-    "prompt": "Da li broj $28$ ispunjava nejednačinu $x + 35 < 60$?",
+    "prompt": "U tramvaju je bilo $x$ putnika. Na stanici je izašlo $15$ putnika, a ušlo $26$. Posle stanice su svi putnici sedeli, a neka mesta su ostala prazna, pa važi $x - 15 + 26 < 60$. Koliko je najviše putnika bilo u tramvaju na početku?",
     "choices": [
       {
         "id": "a",
-        "text": "Ne, jer je $28 + 35 = 63$, a $63$ je veće od $60$."
+        "text": "$33$"
       },
       {
         "id": "b",
-        "text": "Da, jer je $28 + 35 = 53$, a $53$ je manje od $60$."
+        "text": "$34$"
       },
       {
         "id": "c",
-        "text": "Da, jer je $28$ manje od $60$, pa zbir nije bitan."
+        "text": "$48$"
+      },
+      {
+        "id": "d",
+        "text": "$49$"
       }
     ],
-    "answer": "a",
-    "check": "Ne, jer je $28 + 35 = 63$, a $63$ je veće od $60$.",
-    "explanation": "Upiši $28$ umesto $x$: $28 + 35 = 63$. Kako je $63$ veće od $60$, broj $28$ ne ispunjava nejednačinu."
+    "answer": "c",
+    "check": "(- (- (+ 60 15) 26) 1)",
+    "explanation": "Posle stanice ima najviše $59$ putnika. Pre ulaska ih je bilo najviše $59 - 26 = 33$, a pre izlaska najviše $33 + 15 = 48$. Provera: $48 - 15 + 26 = 59$, a $59 < 60$; sa $49$ bi bilo $60$, a to nije manje od $60$."
   },
   {
     "id": "mat-zadaci-sa-izrazom-ili-jednacinom-q1",
     "topic": "mat-zadaci-sa-izrazom-ili-jednacinom",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Ana je kupila $3$ sveske po $85$ dinara i lenjir od $60$ dinara. Koliko dinara je platila?",
-    "answer": "315",
-    "check": "(+ (* 3 85) 60)",
-    "explanation": "Izraz je $3 \\cdot 85 + 60$. Sveske stoje $3 \\cdot 85 = 255$ dinara, a sa lenjirom od $60$ dinara to je $255 + 60 = 315$ dinara."
+    "prompt": "Ana je kupila $3$ sveske po $85$ dinara. Koliko dinara je platila?",
+    "answer": "255",
+    "check": "(* 3 85)",
+    "explanation": "Izraz je $3 \\cdot 85$. Sveske stoje $3 \\cdot 85 = 255$ dinara, pa je Ana platila $255$ dinara."
   },
   {
     "id": "mat-zadaci-sa-izrazom-ili-jednacinom-q2",
@@ -658,10 +651,17 @@
     "topic": "mat-uporedjivanje-razlomaka",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Koji je veći: $\\frac{3}{8}$ ili polovina? Upiši veći razlomak.",
-    "answer": "1/2",
-    "check": "(/ 1 2)",
-    "explanation": "Polovina je $\\frac{1}{2}$: od $8$ jednakih delova polovina ih je $4$, pa je polovina isto i $\\frac{4}{8}$. Imenioci su jednaki, pa se porede brojioci: $4 > 3$. Zato je $\\frac{4}{8} > \\frac{3}{8}$, a veći razlomak je $\\frac{1}{2}$."
+    "prompt": "Ana je obojila $\\frac{3}{8}$ trake, a deo trake koji je obojila Mila prikazan je na slici. Koji deo trake je veći? Upiši razlomak većeg dela.",
+    "figure": {
+      "kind": "fractionbar",
+      "numerator": 5,
+      "denominator": 8,
+      "shaded": 5,
+      "alt": "Traka podeljena na 8 jednakih delova, od kojih je 5 obojeno."
+    },
+    "answer": "5/8",
+    "check": "(/ 5 8)",
+    "explanation": "Mila je obojila $5$ od $8$ delova trake, to jest $\\frac{5}{8}$ trake. Imenioci su jednaki, pa se porede brojioci: $5 > 3$. Veći deo trake je $\\frac{5}{8}$."
   },
   {
     "id": "mat-uporedjivanje-razlomaka-q3",
@@ -692,28 +692,28 @@
     "topic": "mat-uporedjivanje-razlomaka",
     "level": "standard",
     "type": "choice",
-    "prompt": "Poredaj od najmanjeg do najvećeg razlomke $\\frac{4}{9}$, $\\frac{8}{9}$ i $\\frac{2}{9}$. Koji je tačan redosled?",
+    "prompt": "Ana, Luka i Mila su svaki dobili čokoladu podeljenu na $8$ jednakih delova. Ana je pojela $\\frac{5}{8}$ svoje čokolade, Luka $\\frac{2}{8}$ svoje, a Mila onoliko delova koliko je Ana ostavila. Poredaj njihove delove od najmanjeg do najvećeg. Koji je tačan redosled?",
     "choices": [
       {
         "id": "a",
-        "text": "$\\frac{8}{9}$, $\\frac{4}{9}$, $\\frac{2}{9}$"
+        "text": "Mila, Luka, Ana"
       },
       {
         "id": "b",
-        "text": "$\\frac{2}{9}$, $\\frac{8}{9}$, $\\frac{4}{9}$"
+        "text": "Luka, Ana, Mila"
       },
       {
         "id": "c",
-        "text": "$\\frac{2}{9}$, $\\frac{4}{9}$, $\\frac{8}{9}$"
+        "text": "Ana, Mila, Luka"
       },
       {
         "id": "d",
-        "text": "$\\frac{4}{9}$, $\\frac{2}{9}$, $\\frac{8}{9}$"
+        "text": "Luka, Mila, Ana"
       }
     ],
-    "answer": "c",
-    "check": "$\\frac{2}{9}$, $\\frac{4}{9}$, $\\frac{8}{9}$",
-    "explanation": "Imenilac je svuda $9$, pa se porede brojioci: $2 < 4 < 8$. Redosled od najmanjeg do najvećeg je $\\frac{2}{9}$, $\\frac{4}{9}$, $\\frac{8}{9}$.",
+    "answer": "d",
+    "check": "Luka, Mila, Ana",
+    "explanation": "Ana je od $8$ delova ostavila $8 - 5 = 3$ dela, pa je Mila pojela $\\frac{3}{8}$ svoje čokolade. Imenioci su jednaki, pa se porede brojioci: $2 < 3 < 5$. Redosled od najmanjeg do najvećeg je Luka, Mila, Ana.",
     "points_to": {
       "a": "mat-razlomci-oblika-m-preko-n"
     }
@@ -985,24 +985,24 @@
     "topic": "mat-ugao-i-vrste-uglova",
     "level": "basic",
     "type": "choice",
-    "prompt": "Ana je nacrtala ugao čiji su krakovi dugački po $3\\text{ cm}$. Pera je nacrtao ugao sa istim otvorom između krakova, ali su njegovi krakovi dugački po $7\\text{ cm}$. Koji je od ta dva ugla veći?",
+    "prompt": "Mila je nacrtala ugao od $85$ stepeni. Kakav je taj ugao?",
     "choices": [
       {
         "id": "a",
-        "text": "Pera je, jer ima duže krakove"
+        "text": "oštri"
       },
       {
         "id": "b",
-        "text": "Ana je, jer ima kraće krakove"
+        "text": "pravi"
       },
       {
         "id": "c",
-        "text": "Jednaki su, jer je otvor isti"
+        "text": "tupi"
       }
     ],
-    "answer": "c",
-    "check": "Jednaki su, jer je otvor isti",
-    "explanation": "Veličinu ugla određuje otvor između krakova, a ne dužina krakova. Otvor je kod oba ugla isti, pa su uglovi jednaki."
+    "answer": "a",
+    "check": "oštri",
+    "explanation": "Pravi ugao ima $90$ stepeni. Broj $85$ je manji od $90$, pa je Milin ugao manji od pravog. Ugao manji od pravog zove se oštri ugao."
   },
   {
     "id": "mat-ugao-i-vrste-uglova-q3",

@@ -378,8 +378,18 @@ def run_cueing(args: argparse.Namespace) -> int:
     if _opaque_without_key(answers, corpus, key):
         print(OPAQUE_HINT)
         return 1
+    replica = None
+    if args.replica is not None:
+        replica, error = _merge_answer_files([args.replica], "„id zadatka“ → objekat {pick, pattern, why}")
+        if error:
+            print(error)
+            return 1
+        if _opaque_without_key(replica, corpus, key):
+            print(OPAQUE_HINT)
+            return 1
     try:
         result = cueing.judge(corpus, args.grade, answers, key=key)
+        second = None if replica is None else cueing.judge(corpus, args.grade, replica, key=key)
     except ValueError as exc:
         print(exc)
         return 1
@@ -401,7 +411,16 @@ def run_cueing(args: argparse.Namespace) -> int:
         print(f"p < 1/20: ponude odaju odgovor; kandidati za prepravku: {', '.join(result['cued'])}")
         return 1
     if result["findings"]:
-        return 1  # a structural nalaz sends its question to the rework list even when p passes
+        # p passes, so a single reader's structural hits may be chance: a nalaz stands only when a
+        # second independent reader, on the same sheet, also hits that question with a structural pattern
+        if second is None:
+            print("nalazi čekaju drugog čitaoca: pokreni ponovo sa --replica <odgovori drugog čitaoca na istom listu>")
+            return 1
+        repeated = cueing.replicated(result, second)
+        if repeated:
+            print(f"ponovljeni nalazi (prepravka): {', '.join(repeated)}")
+            return 1
+        print("drugi čitalac nije ponovio nijedan nalaz")
     print("OK")
     return 0
 
@@ -667,6 +686,12 @@ def build_parser() -> argparse.ArgumentParser:
     cueing_diff.add_argument("--grade", type=int, required=True)
     cueing_diff.add_argument("--answers", type=Path, required=True, nargs="+", help="jedan ili više fajlova; kasniji pobeđuje; vrednost je slovo ponude ili {pick, pattern, why}")
     cueing_diff.add_argument("--key", type=Path, default=None, help="ključ lista (<list>.key.json) kad su id-ovi šifrovani")
+    cueing_diff.add_argument(
+        "--replica",
+        type=Path,
+        default=None,
+        help="odgovori drugog nezavisnog čitaoca na istom listu; kad p prolazi, nalaz važi samo ako ga i on pogodi s obrascem",
+    )
     edges = sub.add_parser("edges", help="pregled grana: paketi za protivnički pregled preduslova jednog razreda")
     edges_action = edges.add_subparsers(dest="action", required=True)
     edges_packet = edges_action.add_parser("packet", help="upiši pakete grana razreda za protivnički pregled")

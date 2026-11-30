@@ -259,6 +259,14 @@ class PatternJudgeTest(unittest.TestCase):
         self.assertIn(f"{first}: nepoznat obrazac „magija“", str(raised.exception))
 
 
+class ReplicatedTest(unittest.TestCase):
+    def test_only_findings_both_readers_hit_count_in_the_first_readers_order(self):
+        first = {"findings": [{"id": "x"}, {"id": "y"}, {"id": "z"}]}
+        second = {"findings": [{"id": "z"}, {"id": "x"}]}
+        self.assertEqual(cueing.replicated(first, second), ["x", "z"])
+        self.assertEqual(cueing.replicated(first, {"findings": []}), [])
+
+
 class CliTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -334,6 +342,7 @@ class CliTest(unittest.TestCase):
         self.assertIn(f"nalazi (obrazac): {ids[0]} — račun — zbir se može proveriti među ponudama.", out)
         self.assertNotIn("p < 1/20", out)
         self.assertNotIn("OK", out)
+        self.assertIn("--replica", out)  # one reader's hit while p passes waits for a second reader
 
     def test_diff_says_when_no_hit_carries_a_pattern(self):
         ids = [q["id"] for q in choice_questions(self.corpus, 1)]
@@ -398,6 +407,40 @@ class CliTest(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("n = 5, pogodaka = 5, u testu: 4 od 4, p = 0.0039", out)
         self.assertIn(f"kandidati za prepravku: {', '.join(ids[:4])}\n", out)  # the line ends before the coin
+
+    def replica_case(self, second_pick):
+        """First reader: one račun hit while p passes; the second reader picks ``second_pick`` there."""
+        ids = [q["id"] for q in choice_questions(self.corpus, 1)]
+        wrong = wrong_answers(self.corpus, 1)
+        first = {qid: {"pick": wrong[qid], "pattern": "oblik", "why": "najduža."} for qid in ids}
+        first[ids[0]] = {"pick": "b", "pattern": "račun", "why": "zbir se proverava."}
+        second = dict(first)
+        second[ids[0]] = {"pick": second_pick, "pattern": "račun", "why": "zbir se proverava."}
+        paths = []
+        for name, answers in (("first.json", first), ("second.json", second)):
+            path = self.root / name
+            path.write_text(json.dumps(answers, ensure_ascii=False), encoding="utf-8")
+            paths.append(str(path))
+        return ids, self.run_cli("--root", str(self.root), "cueing", "diff", "--grade", "1", "--answers", paths[0], "--replica", paths[1])
+
+    def test_a_finding_repeated_by_a_second_reader_stands(self):
+        ids, (code, out) = self.replica_case("b")  # b is the right option of the first question
+        self.assertEqual(code, 1)
+        self.assertIn(f"ponovljeni nalazi (prepravka): {ids[0]}", out)
+        self.assertNotIn("OK", out)
+
+    def test_a_finding_the_second_reader_does_not_repeat_is_chance(self):
+        ids, (code, out) = self.replica_case("a")
+        self.assertEqual(code, 0, out)
+        self.assertIn("drugi čitalac nije ponovio nijedan nalaz", out)
+        self.assertIn("OK", out)
+
+    def test_a_replica_does_not_rescue_a_grade_whose_p_fails(self):
+        answers = self.root / "answers.json"
+        answers.write_text(json.dumps(right_answers(self.corpus, 1)), encoding="utf-8")
+        code, out = self.run_cli("--root", str(self.root), "cueing", "diff", "--grade", "1", "--answers", str(answers), "--replica", str(answers))
+        self.assertEqual(code, 1)
+        self.assertIn("p < 1/20", out)
 
     def test_diff_rejects_an_object_without_a_pattern(self):
         path = self.root / "answers.json"

@@ -7,7 +7,8 @@ and names, for every pick, the pattern they used from a closed list — or ``nov
 with one sentence why; a pick without a pattern is a format error, never a silent coin. ``judge``
 counts the hits, computes the exact probability of that many hits or more by chance over the picks that
 carry a real pattern, and turns the hits with one of the four structural patterns into findings about
-the question; below ``ALPHA`` the options give the answer away.
+the question; below ``ALPHA`` the options give the answer away. When the grade passes, a structural
+hit is a finding only if a second reader on the same sheet repeats it (``replicated``).
 """
 
 from __future__ import annotations
@@ -135,6 +136,17 @@ def judge(corpus: Corpus, grade: int, answers: dict, key: dict | None = None) ->
         "cued": cued,
         "findings": findings,
     }
+
+
+def replicated(first: dict, second: dict) -> list[str]:
+    """The questions both readers hit with a structural pattern, in ``first``'s order.
+
+    When a grade passes the chance test, one reader's structural hits are what chance alone gives a
+    reader who names a pattern on every pick; only a hit that a second independent reader repeats on
+    the same sheet is a finding about the question. ``first`` and ``second`` are ``judge`` results.
+    """
+    again = {finding["id"] for finding in second["findings"]}
+    return [finding["id"] for finding in first["findings"] if finding["id"] in again]
 
 
 def _parts(entry) -> tuple[object, str | None, str, bool]:

@@ -269,10 +269,10 @@
     "topic": "mat-svojstva-racunskih-operacija",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Koristeći svojstva množenja, dopuni jednakost: $37 \\cdot 125 \\cdot 8 = 37 \\cdot$ ____. Upiši broj koji nedostaje.",
-    "answer": "1000",
-    "check": "(* 125 8)",
-    "explanation": "Združi činioce $125 \\cdot 8 = 1000$, jer im je proizvod okrugao broj. Onda je $37 \\cdot 125 \\cdot 8 = 37 \\cdot 1000 = 37000$."
+    "prompt": "Izračunaj koristeći svojstva računskih operacija: $37 \\cdot 125 + 37 \\cdot 8$.",
+    "answer": "4921",
+    "check": "(* 37 (+ 125 8))",
+    "explanation": "Oba proizvoda imaju zajednički činilac $37$, pa po raspoređivanju množenja u odnosu na sabiranje važi $37 \\cdot 125 + 37 \\cdot 8 = 37 \\cdot (125 + 8) = 37 \\cdot 133$. Pisanim množenjem $37 \\cdot 133 = 4921$."
   },
   {
     "id": "mat-izrazi-sa-promenljivom-q1",

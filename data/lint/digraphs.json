@@ -313,6 +313,7 @@
   "putovanja": "digraph",
   "raspolaganju": "digraph",
   "raspoređivanje": "digraph",
+  "raspoređivanju": "digraph",
   "raspoznavanje": "digraph",
   "rastavlja": "digraph",
   "rastavljanja": "digraph",

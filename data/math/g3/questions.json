@@ -388,34 +388,34 @@
     "topic": "mat-izraz-sa-tri-operacije",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Luka je imao $150$ dinara. Kupio je $4$ sličice po $12$ dinara, a od dede je dobio još $20$ dinara. Koliko dinara ima sada?",
-    "answer": "122",
-    "check": "(+ (- 150 (* 4 12)) 20)",
-    "explanation": "Prvo se računa množenje: $4 \\cdot 12 = 48$. Zatim $150 - 48 = 102$, pa $102 + 20 = 122$. Luka sada ima $122$ dinara."
+    "prompt": "Luka je imao $150$ dinara. Kupio je $4$ sličice po $12$ dinara, a od dede je dobio još $20$ dinara. Izraz $150 - 4 \\cdot 12 + 20$ kazuje koliko dinara Luka ima sada. Koliko je Luka imao dinara posle kupovine, a pre dedinog poklona?",
+    "answer": "102",
+    "check": "(- 150 (* 4 12))",
+    "explanation": "Kupovina je koštala $4 \\cdot 12 = 48$ dinara. Posle kupovine Luka je imao $150 - 48 = 102$ dinara. Deda mu je $20$ dinara dao tek posle toga: $102 + 20 = 122$."
   },
   {
     "id": "mat-izraz-sa-tri-operacije-q4",
     "topic": "mat-izraz-sa-tri-operacije",
     "level": "standard",
     "type": "choice",
-    "prompt": "Pera je izračunao $60 - 5 \\cdot 7 + 18$ i dobio $403$. Koliko zaista iznosi taj izraz?",
+    "prompt": "Pera je izračunao $60 - 5 \\cdot 7 + 18$ i dobio $403$. Koliko je pravi rezultat manji od Perinog?",
     "choices": [
       {
         "id": "a",
-        "text": "$113$"
+        "text": "$43$"
       },
       {
         "id": "b",
-        "text": "$403$"
+        "text": "$360$"
       },
       {
         "id": "c",
-        "text": "$43$"
+        "text": "$403$"
       }
     ],
-    "answer": "c",
-    "check": "(+ (- 60 (* 5 7)) 18)",
-    "explanation": "Prvo se računa množenje: $5 \\cdot 7 = 35$. Zatim $60 - 35 = 25$, pa $25 + 18 = 43$. Pera je prvo oduzeo: $55 \\cdot 7 = 385$, pa je dodao $18$ i dobio $403$."
+    "answer": "b",
+    "check": "(- 403 (+ (- 60 (* 5 7)) 18))",
+    "explanation": "Prvo se računa množenje: $5 \\cdot 7 = 35$, zatim $60 - 35 = 25$, pa $25 + 18 = 43$. Pravi rezultat je $43$, pa je manji od Perinog za $403 - 43 = 360$."
   },
   {
     "id": "mat-jednacine-do-1000-q1",

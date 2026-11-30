@@ -314,6 +314,29 @@ class CliTest(unittest.TestCase):
         self.assertEqual(status["grades"]["1"]["gates"]["verify"]["verified"], 15)
         self.assertEqual(status["grades"]["1"]["gates"]["verify"]["stale"], ["mat-brojevi-do-10-q1"])
 
+    def test_ledger_marks_only_the_ids_a_gate_passed(self):
+        root = self.fixture_root()
+        passed = root / "passed.json"
+        jsonio.dump(["mat-brojevi-do-10-q1", "mat-brojevi-do-10-q2", "mat-brojevi-do-10-q3"], passed)
+        code, out = self.run_cli("--root", str(root), "ledger", "mark", "--gate", "classify", "--grade", "1", "--only-ids", str(passed))
+        self.assertEqual(code, 0, out)
+        self.assertIn("zabeleženo: 3 zapisa", out)
+        status = json.loads(self.run_cli("--root", str(root), "status")[1])
+        gate = status["grades"]["1"]["gates"]["classify"]
+        self.assertEqual(gate["verified"], 3)
+        self.assertEqual(len(gate["stale"]), 13)  # the other questions of the grade: the gate ran and did not pass them
+        self.assertFalse(gate.get("never_run"))
+        # an id from another grade is refused, and nothing is marked
+        jsonio.dump(["mat-brojevi-do-10-q1", "mat-sabiranje-do-100-q1"], passed)
+        code, out = self.run_cli("--root", str(root), "ledger", "mark", "--gate", "classify", "--grade", "1", "--only-ids", str(passed))
+        self.assertEqual(code, 1)
+        self.assertIn("mat-sabiranje-do-100-q1: nije zapis 1. razreda", out)
+        # an empty list marks nothing
+        jsonio.dump([], passed)
+        code, out = self.run_cli("--root", str(root), "ledger", "mark", "--gate", "classify", "--grade", "1", "--only-ids", str(passed))
+        self.assertEqual(code, 1)
+        self.assertIn("ništa za beleženje", out)
+
     def test_unmapped_sync_follows_the_corpus(self):
         root = self.fixture_root()
         jsonio.dump({}, root / "data" / "curriculum" / "unmapped.json")

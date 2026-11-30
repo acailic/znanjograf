@@ -448,6 +448,26 @@ def run_ledger(args: argparse.Namespace) -> int:
         ids = [ledger.edge_id(edge) for edge in corpus.edge_list if grade_of(edge.get("topic")) == args.grade]
     else:
         ids = [qid for qid, question in corpus.questions.items() if grade_of(question.get("topic")) == args.grade]
+    if args.only_ids is not None:
+        # The gate ran on the grade and passed some of it: record exactly those, so the ledger says
+        # "verified: n, stale: the rest" instead of pretending the gate never ran.
+        try:
+            wanted = jsonio.load(args.only_ids)
+        except jsonio.JsonError as exc:
+            print(str(exc))
+            return 1
+        if not isinstance(wanted, list) or not all(isinstance(qid, str) for qid in wanted):
+            print(f"{args.only_ids}: mora biti JSON niz id-ova")
+            return 1
+        strangers = [qid for qid in wanted if qid not in ids]
+        if strangers:
+            for qid in strangers:
+                print(f"{qid}: nije zapis {args.grade}. razreda za kapiju „{args.gate}“")
+            return 1
+        if not wanted:
+            print("ništa za beleženje: spisak je prazan")
+            return 1
+        ids = wanted
     if args.gate == "verify":
         issues = issues_module.Issues()
         _load("zg.mathcheck").verify(corpus, issues)
@@ -601,6 +621,7 @@ def build_parser() -> argparse.ArgumentParser:
     mark = ledger_action.add_parser("mark")
     mark.add_argument("--gate", choices=("verify", "blind-solve", "classify", "cueing", "edges"), required=True)
     mark.add_argument("--grade", type=int, required=True)
+    mark.add_argument("--only-ids", type=Path, default=None, help="JSON niz id-ova koje je kapija prošla; ostali zapisi razreda ostaju nezabeleženi")
     scan = sub.add_parser("scan", help="sken odgovora vidljivog u tekstu: kandidate sudi čitalac s odgovorom pred sobom")
     scan.add_argument("--grade", type=int, required=True)
     scan.add_argument("--stale", action="store_true", help="samo zadaci promenjeni od poslednjeg slepog prolaza")

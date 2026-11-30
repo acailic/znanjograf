@@ -14,21 +14,10 @@
     "topic": "mat-brojevi-do-1000",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Na brojevnoj pravoj od $300$ do $900$ crtice su na svakih $100$, a brojevi su upisani samo uz neke crtice. Koji broj je označen tačkom?",
-    "figure": {
-      "kind": "numberline",
-      "min": 300,
-      "max": 900,
-      "step": 200,
-      "subticks": 2,
-      "marks": [
-        600
-      ],
-      "alt": "Brojevna prava od 300 do 900 na kojoj su upisani samo brojevi 300, 500, 700 i 900. Između svaka dva susedna upisana broja je po jedna kraća crtica. Tačka stoji iznad prve crtice desno od broja 500."
-    },
-    "answer": "600",
-    "check": "600",
-    "explanation": "Tačka stoji iznad prve crtice desno od broja $500$. Crtice su na svakih $100$, pa je broj pod tačkom $500 + 100 = 600$."
+    "prompt": "Koji broj dolazi odmah posle $699$? Upiši ga ciframa.",
+    "answer": "700",
+    "check": "(+ 699 1)",
+    "explanation": "Devet desetica i devet jedinica uz još jednu jedinicu prelaze u novu stotinu, pa je $699 + 1 = 700$. Posle $699$ dolazi $700$."
   },
   {
     "id": "mat-brojevi-do-1000-q3",
@@ -527,10 +516,10 @@
     "topic": "mat-zadaci-sa-izrazom-ili-jednacinom",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Ana je kupila $3$ sveske po $85$ dinara i lenjir od $60$ dinara. Koliko dinara je platila?",
-    "answer": "315",
-    "check": "(+ (* 3 85) 60)",
-    "explanation": "Izraz je $3 \\cdot 85 + 60$. Sveske stoje $3 \\cdot 85 = 255$ dinara, a sa lenjirom od $60$ dinara to je $255 + 60 = 315$ dinara."
+    "prompt": "Ana je kupila $3$ sveske po $85$ dinara. Koliko dinara je platila?",
+    "answer": "255",
+    "check": "(* 3 85)",
+    "explanation": "Izraz je $3 \\cdot 85$. Sveske stoje $3 \\cdot 85 = 255$ dinara, pa je Ana platila $255$ dinara."
   },
   {
     "id": "mat-zadaci-sa-izrazom-ili-jednacinom-q2",
@@ -985,24 +974,24 @@
     "topic": "mat-ugao-i-vrste-uglova",
     "level": "basic",
     "type": "choice",
-    "prompt": "Ana je nacrtala ugao čiji su krakovi dugački po $3\\text{ cm}$. Pera je nacrtao ugao sa istim otvorom između krakova, ali su njegovi krakovi dugački po $7\\text{ cm}$. Koji je od ta dva ugla veći?",
+    "prompt": "Mila je nacrtala ugao od $85$ stepeni. Kakav je taj ugao?",
     "choices": [
       {
         "id": "a",
-        "text": "Pera je, jer ima duže krakove"
+        "text": "oštri"
       },
       {
         "id": "b",
-        "text": "Ana je, jer ima kraće krakove"
+        "text": "pravi"
       },
       {
         "id": "c",
-        "text": "Jednaki su, jer je otvor isti"
+        "text": "tupi"
       }
     ],
-    "answer": "c",
-    "check": "Jednaki su, jer je otvor isti",
-    "explanation": "Veličinu ugla određuje otvor između krakova, a ne dužina krakova. Otvor je kod oba ugla isti, pa su uglovi jednaki."
+    "answer": "a",
+    "check": "oštri",
+    "explanation": "Pravi ugao ima $90$ stepeni. Broj $85$ je manji od $90$, pa je Milin ugao manji od pravog. Ugao manji od pravog zove se oštri ugao."
   },
   {
     "id": "mat-ugao-i-vrste-uglova-q3",

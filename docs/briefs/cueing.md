@@ -25,7 +25,30 @@ Ne dobijaš tekst zadatka, sliku, odgovor, objašnjenje, nivo ni temu. To je poe
 
 ## Šta upisuješ
 
-Fajl `_work/blind/g<R>-cueing-answers.json` je JSON objekat: ključ je `id` zadatka sa lista (`q001`, …), vrednost je `id` jedne ponude iz njegovog `choices`. Za svaki zadatak upiši jednu ponudu, onu koja ti najviše liči na tačan odgovor. Ako nijedna ne izdvaja, upiši bilo koju: i to je podatak.
+Fajl `_work/blind/g<R>-cueing-answers.json` je JSON objekat: ključ je `id` zadatka sa lista (`q001`, …), vrednost je objekat s poljima:
+
+- `pick` — `id` jedne ponude iz `choices` zadatka, ona koja ti najviše liči na tačan odgovor;
+- `pattern` — obrazac po kome si birao, jedan sa zatvorenog spiska ispod, ili `novčić`;
+- `why` — jedna rečenica: po čemu se baš ta ponuda izdvaja.
+
+Na primer:
+
+```json
+{"q001": {"pick": "a", "pattern": "račun", "why": "Dve pogrešne ponude daju isti zbir pa otpadaju."}}
+```
+
+Izbor bez obrasca računa se kao `novčić`, pa uz svaki izbor upiši obrazac ili `novčić`. Stari format (samo slovo ponude, `"a"`) i dalje se čita i računa kao ranije: takav pogodak se broji, a obrazac se ne zna.
+
+### Zatvoreni spisak obrazaca
+
+Za svaki zadatak proveri, redom, da li važi neki od obrazaca; upiši prvi koji stoji, a `novčić` ako nijedan ne stoji.
+
+- `račun` — samoproverljiv račun među ponudama: vrednosti ponuda se mogu proveriti međusobnim računom, pa tačna ostaje jedina moguća. Primer: ponude $18$, $20$, $2$ i $38$ — $18 + 20 = 38$ i $20 - 18 = 2$, pa se prava bira bez teme.
+- `formula` — porodica formula: sve ponude su funkcije istog podatka, pa se „najizvedenija“ izdvaja. Primer: ponude $2(a + b)$, $a \cdot b$, $4a$ i $a^2$ — sve od istih podataka, a obim izgleda kao pravi odgovor jer je najteže izveden.
+- `tvrdnja` — jedina očigledno tačna tvrdnja među očigledno netačnima: tačna ponuda doslovno ponavlja naučeno, a pogrešne su očigledno netačne tvrdnje. Primer: „Zbir dva parna broja je paran broj“ naspram „…je neparan“, „…je nula“, „…zavisi od redosleda“.
+- `nalepnica` — nalepnica zablude: pogrešna ponuda glasno izgovara zabludu, dok je tačna neutralna. Primer: mamac „Množenje uvek povećava broj“ uz neutralnu tačnu ponudu „Množenje brojem manjim od $1$ umanjuje broj“.
+- `oblik` — znak oblika: tačna se izdvaja po obliku — najduža je, najokruglija, jedina s jedinicom, jedina rastuća. Primer: ponude $12\,\mathrm{cm}$, $10$, $14$ i $8$ — samo jedna nosi jedinicu.
+- `novčić` — puk pogodak: nijedan obrazac ne stoji, birao si po osećaju.
 
 Nemoj pogađati po rasporedu (`b` za sve) niti po slovu: gledaj samo tekst ponuda.
 
@@ -39,9 +62,12 @@ Zatim pokreni, iz korena repozitorijuma:
 python3 -m zg cueing diff --grade <R> --key _work/blind/g<R>-cueing.key.json --answers _work/blind/g<R>-cueing-answers.json
 ```
 
-Alat ispisuje koliko je zadataka bilo (`n`), koliko si pogodio (`pogodaka`) i kolika je tačna verovatnoća da si toliko pogodio slučajno (`p`). Ako je `p` ispod `1/20` (0.0500), ispisuje `p < 1/20: ponude odaju odgovor` i spisak zadataka koje si pogodio, kao kandidate za prepravku. Nema presude: svaki ispisani kandidat se prepravlja, dok alat ne izbaci `OK`.
+Alat ispisuje koliko je zadataka bilo (`n`), koliko si pogodio (`pogodaka`) i kolika je tačna verovatnoća da si toliko pogodio slučajno (`p`), uz napomenu `nema pogodaka s obrascem` kad nijedan pogodak ne nosi obrazac. Verovatnoća `p` računa se **samo na pogođke s obrascem** (bez `novčić`): sreća čitaoca se ne nagrađuje ni ne kažnjava, pa ni puk pogodak ne diže ni ne spušta meru.
+
+Red `nalazi (obrazac): …` je spisak pogođenih zadataka sa strukturnim obrascem (`račun`, `formula`, `tvrdnja`, `nalepnica`) — to su nalazi o samim zadacima: njihove ponude odaju odgovor i idu na prepravku **bez obzira na `p`**. Pogodak s obrascem `oblik` broji se u `p`, a njegove ponude se prepisuju samo ako razred pada. Ako je `p` ispod $1/20$ ($0{,}0500$), alat ispisuje `p < 1/20: ponude odaju odgovor` i spisak zadataka koje si pogodio, kao kandidate za prepravku. Nema presude: svaki ispisani nalaz i kandidat se prepravlja, dok alat ne izbaci `OK`.
 
 Zadatak koji nije odgovoren računa se kao promašaj, pa ne koristi ništa da preskočiš one koje ne umeš da pogodiš.
+
 ## Završni izveštaj (kratko)
 
-Broj zadataka, broj pogodaka i `p`; za svaki pogođeni zadatak jednu rečenicu o tome po čemu se tačna ponuda izdvajala.
+Broj zadataka, broj pogodaka i `p`; koliko pogodaka nosi koji obrazac. Rečenica `why` za svaki pogođeni zadatak već stoji u fajlu s odgovorima, pa je izveštaj samo zbirno.

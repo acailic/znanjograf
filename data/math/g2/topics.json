@@ -509,6 +509,7 @@
     "kind": "procedure",
     "name": "Čitanje vremena",
     "summary": "Sa časovnika čita koliko je sati i minuta i zapisuje to vreme: mala kazaljka pokazuje sate, a velika minute.",
+    "root_reason": "Čitanje sata polazi od opažanja položaja kazaljki i zapisa sati i minuta; ta veština ne zahteva prethodnu računsku temu.",
     "mastery": [
       "odredi koliko je sati i minuta pokazano na časovniku",
       "zapiše vreme koje pokazuje časovnik"

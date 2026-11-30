@@ -26,8 +26,8 @@
   {
     "topic": "mat-oduzimanje-do-100-u-glavi",
     "requires": "mat-oduzimanje-do-100-bez-prelaska",
-    "strength": "hard",
-    "reason": "Oduzimanje u glavi polazi od oduzimanja do $100$ bez prelaska."
+    "strength": "soft",
+    "reason": "Oduzimanje do $100$ bez prelaska pomaže u međukoraku $74-40$, ali tekstualni zadaci i brojevna prava iz standardnog nivoa te teme nisu potrebni."
   },
   {
     "topic": "mat-oduzimanje-do-100-u-glavi",
@@ -50,14 +50,14 @@
   {
     "topic": "mat-tablicno-mnozenje",
     "requires": "mat-brojevi-do-100",
-    "strength": "hard",
-    "reason": "Proizvodi tabličnog množenja su brojevi do $100$."
+    "strength": "soft",
+    "reason": "Brojevi do $100$ pomažu pri zapisivanju dvocifrenog proizvoda, ali se proizvod može izračunati sabiranjem jednakih sabiraka bez standardnih zadataka te teme."
   },
   {
     "topic": "mat-tablicno-deljenje",
     "requires": "mat-tablicno-mnozenje",
-    "strength": "hard",
-    "reason": "Deljenje je obrnuto množenje: $42 : 6$ se nalazi iz $6 \\cdot 7 = 42$."
+    "strength": "soft",
+    "reason": "Množenje pomaže da se količnik nađe kao obrnuti proizvod, ali učenik može da reši zadatke i brojanjem jednakih grupa bez naučenih proizvoda iz standardnih zadataka množenja."
   },
   {
     "topic": "mat-tablicno-deljenje",
@@ -129,13 +129,13 @@
     "topic": "mat-prikaz-podataka",
     "requires": "mat-citanje-dijagrama-tabela",
     "strength": "soft",
-    "reason": "Čitanje stubičastog dijagrama pomaže u zadatku o voću, jer se s dijagrama očitavaju vrednosti $8$, $5$ i $6$, čiji zbir $19$ ide u red ukupno, ali u zadatku o igračkama podaci stoje u tekstu, pa za njega čitanje dijagrama i tabela nije potrebno, nego samo zbir $9 + 5 = 14$ kvadrata."
+    "reason": "Čitanje stubičastog dijagrama pomaže u zadatku o voću, jer se s dijagrama očitavaju vrednosti $8$, $5$ i $6$, čiji zbir $19$ ide u red ukupno, ali u zadatku o ljubimcima podaci stoje u tekstu, pa za njega čitanje dijagrama i tabela nije potrebno, nego samo polovine $10$, $8$ i $4$ sabrane u $11$ kvadrata."
   },
   {
     "topic": "mat-prikaz-podataka",
     "requires": "mat-sabiranje-preko-desetice",
     "strength": "soft",
-    "reason": "Sabiranje s prelaskom preko desetice pomaže kod oba zbira, $8 + 5$ i $9 + 5$, ali prikazivanje zbira na brojevnoj pravoj nije potrebno, jer se oba zadatka rešavaju običnim zbirom dva jednocifrena broja, kao $7 + 5$."
+    "reason": "Sabiranje s prelaskom preko desetice pomaže u q3 pri sabiranju očitanih vrednosti $8+5+6=19$ i u q4 pri sabiranju kvadrata $5+4+2=11$, ali kretanje po brojevnoj pravoj iz standardnog zadatka te teme nije potrebno."
   },
   {
     "topic": "mat-prava-poluprava-duz",
@@ -171,7 +171,7 @@
     "topic": "mat-dopunjavanje-simetricne-figure",
     "requires": "mat-simetricne-figure",
     "strength": "soft",
-    "reason": "Pojam simetrije i ose simetrije pomaže da se razume da svako polje levo od ose ima svoj odraz s druge strane, ali prepoznavanje simetričnih figura i nalaženje ose simetrije nisu potrebni, jer je osa data, a broj polja se dobija brojanjem, odnosno oduzimanjem $5 - 2$."
+    "reason": "Pojam ose simetrije pomaže da se polja preslikaju na isto rastojanje s druge strane date ose. Prepoznavanje simetričnosti figure i samostalno nalaženje ose nisu potrebni, jer je osa u zadacima data."
   },
   {
     "topic": "mat-jedinice-duzine",
@@ -180,22 +180,10 @@
     "reason": "Brojevi do $100$ pomažu u oba zadatka, jer traci od $30\\text{ cm}$ do metra nedostaje $100 - 30 = 70\\text{ cm}$, a metar ($100\\text{ cm}$) duži je od $90\\text{ cm}$, ali standardni zadaci te teme (prebrojati $46$ tačaka, zapisati devedeset tri) nisu potrebni, jer se radi samo s okruglim deseticama."
   },
   {
-    "topic": "mat-jedinice-duzine",
-    "requires": "mat-merenje-nestandardnom-jedinicom",
-    "strength": "soft",
-    "reason": "Merenje različitim jedinicama u 1. razredu pokazuje zašto je potrebna ista jedinica za sve."
-  },
-  {
     "topic": "mat-merenje-duzine",
     "requires": "mat-brojevna-prava",
     "strength": "soft",
     "reason": "Brojevna prava pomaže jer je i lenjir s upisanim brojevima red brojeva, ali u zadacima učenik samo očita obeležene brojeve i izračuna $8 - 3 = 5$, odnosno $2 + 6 = 8$, pa čitanje brojeva koji nisu upisani i pomeranje tačke za nekoliko mesta iz standardnih zadataka te teme nisu potrebni."
-  },
-  {
-    "topic": "mat-citanje-vremena",
-    "requires": "mat-tablicno-mnozenje",
-    "strength": "soft",
-    "reason": "Minuti se čitaju u koracima od po $5$, što je tablica množenja brojem $5$."
   },
   {
     "topic": "mat-jedinice-vremena",
@@ -207,7 +195,7 @@
     "topic": "mat-rimske-cifre",
     "requires": "mat-sabiranje-do-100-bez-prelaska",
     "strength": "soft",
-    "reason": "Sabiranje bez prelaska desetice pomaže kod zbira $XII + XV$, to jest $12 + 15 = 27$, ali prikaz na brojevnoj pravoj nije potreban, jer je dovoljno obično sabiranje dva dvocifrena broja bez prelaska, kao $42 + 35$."
+    "reason": "Sabiranje do 100 bez prelaska pomaže pri računanju $XII + XV = 27$, ali se drugi zadatak rešava računanjem $12 + 9 = 21$ uz prelazak preko desetice, pa brojevna prava nije potrebna."
   },
   {
     "topic": "mat-simetricne-figure",
@@ -225,6 +213,6 @@
     "topic": "mat-redosled-operacija",
     "requires": "mat-sabiranje-do-100-bez-prelaska",
     "strength": "soft",
-    "reason": "Treći zadatak na kraju sabira $36 + 30$ bez prelaska desetice."
+    "reason": "Sabiranje do $100$ bez prelaska pomaže pri završnom računu $30 + 36$ u zadatku s bojicama i sveskama, ali tekstualni zadaci i prikaz sabiranja na brojevnoj pravoj iz standardnih zadataka te teme nisu potrebni."
   }
 ]

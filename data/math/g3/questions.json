@@ -397,23 +397,9 @@
     "id": "mat-izraz-sa-tri-operacije-q4",
     "topic": "mat-izraz-sa-tri-operacije",
     "level": "standard",
-    "type": "choice",
-    "prompt": "Pera je izračunao $60 - 5 \\cdot 7 + 18$ i dobio $403$. Koliko je Pera pogrešio?",
-    "choices": [
-      {
-        "id": "a",
-        "text": "$43$"
-      },
-      {
-        "id": "b",
-        "text": "$360$"
-      },
-      {
-        "id": "c",
-        "text": "$403$"
-      }
-    ],
-    "answer": "b",
+    "type": "numeric",
+    "prompt": "Pera je izračunao $60 - 5 \\cdot 7 + 18$ i dobio $403$. Za koliko je njegov rezultat veći od tačne vrednosti izraza?",
+    "answer": "360",
     "check": "(- 403 (+ (- 60 (* 5 7)) 18))",
     "explanation": "Prvo se računa množenje: $5 \\cdot 7 = 35$, zatim $60 - 35 = 25$, pa $25 + 18 = 43$. Pravi rezultat je $43$, pa je Pera pogrešio za $403 - 43 = 360$."
   },

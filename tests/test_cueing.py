@@ -137,16 +137,20 @@ class JudgeTest(unittest.TestCase):
         answers["mat-nema-q9"] = "a"
         result = cueing.judge(self.corpus, 1, answers)
         self.assertEqual((result["n"], result["hits"]), (5, 4))
-        # four of five right by chance: 5·(1/4)⁴·(3/4) + (1/4)⁵ = 16/1024, still below ALPHA
-        self.assertEqual(result["p"], Fraction(1, 64))
+        # the four answered picks are the whole test: an unanswered question is not a trial, so it no
+        # longer dilutes p; four right of four is (1/4)⁴, still below ALPHA
+        self.assertEqual(result["p"], Fraction(1, 256))
         self.assertFalse(result["passed"])
         self.assertNotIn("mat-nema-q9", result["guessed"])
 
     def test_three_of_five_passes(self):
-        answers = right_answers(self.corpus, 1)
-        answers = dict(list(answers.items())[:3])
+        ids = [q["id"] for q in choice_questions(self.corpus, 1)]
+        right, wrong = right_answers(self.corpus, 1), wrong_answers(self.corpus, 1)
+        answers = {qid: (right if number < 3 else wrong)[qid] for number, qid in enumerate(ids)}
         result = cueing.judge(self.corpus, 1, answers)
         self.assertEqual((result["n"], result["hits"]), (5, 3))
+        # three of five right by chance: 10·(1/4)³·(3/4)² + 5·(1/4)⁴·(3/4) + (1/4)⁵ = 106/1024
+        self.assertEqual(result["p"], Fraction(53, 512))
         self.assertTrue(result["passed"])
 
     def test_guessed_lists_hits_in_file_order(self):
@@ -162,11 +166,90 @@ class JudgeTest(unittest.TestCase):
         from zg.corpus import Corpus
         corpus = Corpus.from_raw("math", raw)
         result = cueing.judge(corpus, 1, {})
-        self.assertEqual(result, {"n": 0, "hits": 0, "p": Fraction(1), "passed": True, "guessed": []})
+        self.assertEqual(result, {"n": 0, "hits": 0, "p": Fraction(1), "passed": True, "guessed": [], "findings": []})
 
     def test_result_is_json(self):
         result = cueing.judge(self.corpus, 1, right_answers(self.corpus, 1))
-        self.assertEqual(set(result), {"n", "hits", "p", "passed", "guessed"})
+        self.assertEqual(set(result), {"n", "hits", "p", "passed", "guessed", "findings"})
+
+
+class PatternJudgeTest(unittest.TestCase):
+    """The pattern protocol: the closed list, p on the picks that name a pattern, and the findings."""
+
+    def setUp(self):
+        self.corpus = helpers.fixture_corpus()
+        self.ids = [q["id"] for q in choice_questions(self.corpus, 1)]
+
+    def test_p_is_computed_only_on_picks_that_name_a_real_pattern(self):
+        answers = {
+            self.ids[0]: {"pick": "b", "pattern": "račun", "why": "zbir se može proveriti među ponudama."},
+            self.ids[1]: {"pick": "b", "pattern": "novčić", "why": "puk pogodak."},
+            self.ids[2]: {"pick": "b", "pattern": "novčić", "why": "puk pogodak."},
+            self.ids[3]: {"pick": "a", "pattern": "oblik", "why": "najduža ponuda."},
+            self.ids[4]: "a",  # old format: a trial that names no pattern
+        }
+        result = cueing.judge(self.corpus, 1, answers)
+        self.assertEqual((result["n"], result["hits"]), (5, 2))
+        self.assertEqual(result["guessed"], [self.ids[0], self.ids[1]])
+        # the chance test bites on three picks — the račun hit, the oblik miss and the old-format
+        # miss — and one hit of three is chance 1 − (3/4)³; the novčić hit counts, but not in p
+        self.assertEqual(result["p"], 1 - Fraction(3, 4) ** 3)
+        self.assertTrue(result["passed"])
+
+    def test_a_structural_hit_is_a_finding_even_when_p_passes(self):
+        result = cueing.judge(self.corpus, 1, {
+            self.ids[0]: {"pick": "b", "pattern": "račun", "why": "zbir se može proveriti među ponudama."},
+            self.ids[1]: {"pick": "a", "pattern": "oblik", "why": "najduža ponuda."},
+            self.ids[2]: "b",
+            self.ids[3]: "a",
+            self.ids[4]: "a",
+        })
+        self.assertTrue(result["passed"])  # p = 1 − (3/4)⁵, far above ALPHA…
+        self.assertEqual(
+            result["findings"],
+            [{"id": self.ids[0], "pattern": "račun", "why": "zbir se može proveriti među ponudama."}],
+        )  # …yet the structural hit stands as a finding about the question
+
+    def test_an_oblik_hit_feeds_p_but_is_not_a_finding(self):
+        answers = {qid: {"pick": "a", "pattern": "oblik", "why": "najduža ponuda."} for qid in self.ids}
+        result = cueing.judge(self.corpus, 1, answers)
+        self.assertEqual((result["n"], result["hits"]), (5, 1))
+        self.assertEqual(result["p"], 1 - Fraction(3, 4) ** 5)  # five trials, one hit
+        self.assertEqual(result["findings"], [])
+
+    def test_a_patternless_object_counts_as_a_novcic(self):
+        answers = {qid: {"pick": answer} for qid, answer in right_answers(self.corpus, 1).items()}
+        result = cueing.judge(self.corpus, 1, answers)
+        self.assertEqual((result["n"], result["hits"]), (5, 5))
+        self.assertEqual(result["p"], 1)  # no pick names a pattern: the chance test has nothing to bite on
+        self.assertTrue(result["passed"])
+        self.assertEqual(result["findings"], [])
+
+    def test_a_pattern_outside_the_list_is_an_error(self):
+        answers = {self.ids[0]: {"pick": "a", "pattern": "magija", "why": "nije na spisku."}}
+        with self.assertRaises(ValueError) as raised:
+            cueing.judge(self.corpus, 1, answers)
+        self.assertEqual(str(raised.exception), f"{self.ids[0]}: nepoznat obrazac „magija“")
+
+    def test_an_entry_that_is_not_a_pick_is_an_error(self):
+        answers = {self.ids[0]: 7, self.ids[1]: {"pattern": "račun", "why": "nema izbora."}}
+        with self.assertRaises(ValueError) as raised:
+            cueing.judge(self.corpus, 1, answers)
+        self.assertEqual(
+            str(raised.exception),
+            "\n".join(
+                f"{qid}: odgovor mora biti slovo ponude ili objekat {{pick, pattern, why}}"
+                for qid in (self.ids[0], self.ids[1])
+            ),
+        )
+
+    def test_errors_name_the_id_as_written(self):
+        key = cueing.make_sheet_and_key(self.corpus, 1, script="lat", seed=3)[1]
+        first = next(opaque for opaque, rid in key.items() if rid == self.ids[0])
+        answers = {first: {"pick": "a", "pattern": "magija", "why": "nije na spisku."}}
+        with self.assertRaises(ValueError) as raised:
+            cueing.judge(self.corpus, 1, answers, key=key)
+        self.assertIn(f"{first}: nepoznat obrazac „magija“", str(raised.exception))
 
 
 class CliTest(unittest.TestCase):
@@ -226,6 +309,75 @@ class CliTest(unittest.TestCase):
         code, out = self.run_cli("--root", str(self.root), "cueing", "diff", "--grade", "1", "--answers", str(answers))
         self.assertEqual(code, 1)
         self.assertIn("mora biti objekat", out)
+
+    def test_diff_lists_a_structural_finding_even_when_p_passes(self):
+        ids = [q["id"] for q in choice_questions(self.corpus, 1)]
+        answers = {
+            ids[0]: {"pick": "b", "pattern": "račun", "why": "zbir se može proveriti među ponudama."},
+            ids[1]: {"pick": "b", "pattern": "novčić", "why": "puk pogodak."},
+            ids[2]: {"pick": "b", "pattern": "oblik", "why": "najduža ponuda."},
+            ids[3]: "a",
+            ids[4]: "a",
+        }
+        path = self.root / "answers.json"
+        path.write_text(json.dumps(answers, ensure_ascii=False), encoding="utf-8")
+        code, out = self.run_cli("--root", str(self.root), "cueing", "diff", "--grade", "1", "--answers", str(path))
+        self.assertEqual(code, 1)  # the nalaz sends the question to the rework list although p passes
+        self.assertIn("n = 5, pogodaka = 2, p = 0.6836", out)
+        self.assertIn(f"nalazi (obrazac): {ids[0]} — račun — zbir se može proveriti među ponudama.", out)
+        self.assertNotIn("p < 1/20", out)
+        self.assertNotIn("OK", out)
+
+    def test_diff_says_when_no_hit_carries_a_pattern(self):
+        ids = [q["id"] for q in choice_questions(self.corpus, 1)]
+        answers = {qid: {"pick": pick, "pattern": "novčić", "why": "puk pogodak."}
+                   for qid, pick in zip(ids, ["b", "b", "b", "a", "a"])}
+        path = self.root / "answers.json"
+        path.write_text(json.dumps(answers, ensure_ascii=False), encoding="utf-8")
+        code, out = self.run_cli("--root", str(self.root), "cueing", "diff", "--grade", "1", "--answers", str(path))
+        self.assertEqual(code, 0)
+        self.assertIn("n = 5, pogodaka = 2, p = 1.0000", out)  # two lucky hits, both declared coins
+        self.assertIn("nema pogodaka s obrascem", out)
+        self.assertIn("OK", out)
+
+    def test_diff_rejects_a_pattern_outside_the_list(self):
+        path = self.root / "answers.json"
+        path.write_text(json.dumps({"mat-brojevi-do-10-q3": {"pick": "a", "pattern": "magija", "why": "nije na spisku."}}), encoding="utf-8")
+        code, out = self.run_cli("--root", str(self.root), "cueing", "diff", "--grade", "1", "--answers", str(path))
+        self.assertEqual(code, 1)
+        self.assertIn("mat-brojevi-do-10-q3: nepoznat obrazac „magija“", out)
+        self.assertNotIn("n = ", out)  # nothing else is computed
+
+    def test_diff_rejects_an_entry_that_is_not_a_pick(self):
+        path = self.root / "answers.json"
+        path.write_text(json.dumps({"mat-brojevi-do-10-q3": 7, "mat-geometrijski-oblici-q1": ["a"]}), encoding="utf-8")
+        code, out = self.run_cli("--root", str(self.root), "cueing", "diff", "--grade", "1", "--answers", str(path))
+        self.assertEqual(code, 1)
+        for qid in ("mat-brojevi-do-10-q3", "mat-geometrijski-oblici-q1"):
+            self.assertIn(f"{qid}: odgovor mora biti slovo ponude ili objekat {{pick, pattern, why}}", out)
+        self.assertNotIn("n = ", out)
+
+    def test_diff_reads_the_new_format_through_the_key(self):
+        sheet = self.root / "sheet.json"
+        code, out = self.run_cli("--root", str(self.root), "cueing", "sheet", "--grade", "1", "--script", "lat", "--out", str(sheet))
+        self.assertEqual(code, 0, out)
+        key_file = self.root / "sheet.key.json"
+        key = json.loads(key_file.read_text(encoding="utf-8"))
+        inverse = {rid: opaque for opaque, rid in key.items()}
+        ids = [q["id"] for q in choice_questions(self.corpus, 1)]
+        answers = {
+            inverse[ids[0]]: {"pick": "b", "pattern": "račun", "why": "zbir se može proveriti među ponudama."},
+            inverse[ids[1]]: {"pick": "b", "pattern": "novčić", "why": "puk pogodak."},
+            inverse[ids[2]]: {"pick": "b", "pattern": "oblik", "why": "najduža ponuda."},
+            inverse[ids[3]]: "a",
+            inverse[ids[4]]: "a",
+        }
+        path = self.root / "answers.json"
+        path.write_text(json.dumps(answers, ensure_ascii=False), encoding="utf-8")
+        code, out = self.run_cli("--root", str(self.root), "cueing", "diff", "--grade", "1", "--answers", str(path), "--key", str(key_file))
+        self.assertEqual(code, 1)
+        self.assertIn("n = 5, pogodaka = 2, p = 0.6836", out)
+        self.assertIn(f"nalazi (obrazac): {ids[0]} — račun — zbir se može proveriti među ponudama.", out)
 
 
 if __name__ == "__main__":

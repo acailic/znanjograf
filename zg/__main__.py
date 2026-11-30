@@ -367,7 +367,7 @@ def run_cueing(args: argparse.Namespace) -> int:
             return 0
         _write_blind_sheet(args.out, sheet, key)
         return 0
-    answers, error = _merge_answer_files(args.answers, "„id zadatka“ → id ponude")
+    answers, error = _merge_answer_files(args.answers, "„id zadatka“ → slovo ponude ili objekat {pick, pattern, why}")
     if error:
         print(error)
         return 1
@@ -378,14 +378,24 @@ def run_cueing(args: argparse.Namespace) -> int:
     if _opaque_without_key(answers, corpus, key):
         print(OPAQUE_HINT)
         return 1
-    result = cueing.judge(corpus, args.grade, answers, key=key)
+    try:
+        result = cueing.judge(corpus, args.grade, answers, key=key)
+    except ValueError as exc:
+        print(exc)
+        return 1
     print(f"n = {result['n']}, pogodaka = {result['hits']}, p = {_decimal(result['p'])}")
     if result["n"] == 0:
         print("nema zadataka s ponudama u ovom razredu; nema šta da se testira")
         return 0
+    if result["p"] == Fraction(1):
+        print("nema pogodaka s obrascem")
+    for finding in result["findings"]:
+        print(f"nalazi (obrazac): {finding['id']} — {finding['pattern']} — {finding['why']}")
     if not result["passed"]:
         print(f"p < 1/20: ponude odaju odgovor; kandidati za prepravku: {', '.join(result['guessed'])}")
         return 1
+    if result["findings"]:
+        return 1  # a structural nalaz sends its question to the rework list even when p passes
     print("OK")
     return 0
 
@@ -621,9 +631,9 @@ def build_parser() -> argparse.ArgumentParser:
     cueing_sheet.add_argument("--script", choices=("cyr", "lat"), default="cyr")
     cueing_sheet.add_argument("--seed", type=int, default=None)
     cueing_sheet.add_argument("--out", type=Path, default=None, help="upiši list u fajl umesto na standardni izlaz")
-    cueing_diff = cueing_action.add_parser("diff", help="poredi pogođaje sa slučajem")
+    cueing_diff = cueing_action.add_parser("diff", help="poredi pogođaje sa slučajem; p se računa samo na pogođke s obrascem")
     cueing_diff.add_argument("--grade", type=int, required=True)
-    cueing_diff.add_argument("--answers", type=Path, required=True, nargs="+", help="jedan ili više fajlova; kasniji pobeđuje")
+    cueing_diff.add_argument("--answers", type=Path, required=True, nargs="+", help="jedan ili više fajlova; kasniji pobeđuje; vrednost je slovo ponude ili {pick, pattern, why}")
     cueing_diff.add_argument("--key", type=Path, default=None, help="ključ lista (<list>.key.json) kad su id-ovi šifrovani")
     edges = sub.add_parser("edges", help="pregled grana: paketi za protivnički pregled preduslova jednog razreda")
     edges_action = edges.add_subparsers(dest="action", required=True)

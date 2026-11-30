@@ -226,11 +226,11 @@
     "topic": "mat-mnozenje-i-deljenje-celih-brojeva",
     "level": "standard",
     "type": "choice",
-    "prompt": "Nivo vode u jezeru meri se u odnosu na uobičajeni nivo. Na početku sušnog perioda bio je $5$ centimetara iznad njega, a posle $8$ dana $43$ centimetra ispod njega. Svaki je dan nivo padao za isto toliko. Kolika je dnevna promena nivoa u centimetrima? Pad upiši negativnim brojem.",
+    "prompt": "Nivo vode u jezeru meri se u odnosu na uobičajeni nivo. Na početku sušnog perioda bio je $16$ centimetara iznad njega, a posle $8$ dana $32$ centimetra ispod njega. Svaki je dan nivo padao za isto toliko. Kolika je dnevna promena nivoa u centimetrima? Pad upiši negativnim brojem.",
     "choices": [
       {
         "id": "a",
-        "text": "$-48$"
+        "text": "$-2$"
       },
       {
         "id": "b",
@@ -246,8 +246,8 @@
       }
     ],
     "answer": "c",
-    "check": "(/ (- -43 5) 8)",
-    "explanation": "Pet centimetara iznad uobičajenog nivoa je $+5$, a $43$ centimetara ispod je $-43$, pa je ukupna promena $-43 - 5 = -48$ centimetara. Promena je ravnomerna, pa je dnevna promena $-48 : 8 = -6$ centimetara: nivo svakog dana padne $6$ centimetara."
+    "check": "(/ (- -32 16) 8)",
+    "explanation": "Šesnaest centimetara iznad uobičajenog nivoa je $+16$, a $32$ centimetra ispod je $-32$. Nivo je pao s jedne strane uobičajenog nivoa na drugu, pa se rastojanja sabiraju: ukupna promena je $-32 - 16 = -48$ centimetara. Promena je ravnomerna, pa je dnevna promena $-48 : 8 = -6$ centimetara: nivo svakog dana padne $6$ centimetara."
   },
   {
     "id": "mat-racionalni-brojevi-q1",

@@ -105,11 +105,11 @@ Odluke iz odeljka 7 izvršavali su agenti, po jedan po razredu i po prolazu, sva
 - **7.1, 7.4, 3b i sken:** po jedan agent po razredu izmenio je 144 zadatka (po razredu 40, 25, 9, 10, 12, 26, 14, 8). Nijednom zadatku nisu promenjeni nivo ni tip; zadaci konstrukcije 5. i 6. razreda dobili su oblik „sledeći korak“.
 - **Slepi prolaz izmenjenih zadataka:** upisan za 2–4. razred (`bc00d7a`) i 6–8. razred (`0cd6d15`). U istom komitu `blind diff` počinje da poredi odgovor rešavača po vrednosti, kao sajt, pa isti broj zapisan na drugi način više nije drugi odgovor.
 - **Pregled grana:** 1. razred — dve grane omekšane, jedna rečenica prepisana, jedna suvišna grana ukinuta (`21c19c4`); 3. razred — dve rečenice prepisane (`84c03ee`).
-- **Popravke po slepom rešavaču:** tri zadatka 1. razreda, jedan zadatak 2. razreda i dva zadatka 3. razreda iz `agent/fixblind-g1/g2/g3` spojeni posle `zg validate`, punih testova i `zg all`; zapise slepog pregleda još treba ponoviti po izmenama.
+- **Popravke po slepom rešavaču:** tri zadatka 1. razreda, jedan zadatak 2. razreda, dva zadatka 3. razreda i jedan zadatak 6. razreda iz `agent/fixblind-g1/g2/g3/g6` spojeni posle `zg validate`, punih testova, `zg build` i `zg all`; zapise slepog pregleda još treba ponoviti po izmenama.
 
 ### 8.2 Urađeno, ali nije spojeno ili upisano
 
-- **Popravke po nalazima rešavača**, grana `agent/fixblind-g6` (1 zadatak) čeka spajanje. U 5. razredu je 12 zadataka zastarelo za slepi prolaz; rešavač je jedan od njih označio (`mat-paralelogram-osobine-q2`: `check`, branjiva ponuda).
+- **5. razred — slepi prolaz:** 12 zadataka je zastarelo; rešavač je `mat-paralelogram-osobine-q2` označio zbog `check`-a koji dopušta branjivu ponudu. Potrebna je izmena zadatka i novi slepi prolaz.
 - **Klasifikator, drugi krug** (posle prepisivanja i s ispravljenim uputstvom), pada po razredu: 1. razred 46 od 148 (tema 21, nivo 37), 2. razred 9 od 100, 3. razred 20 od 112, 4. razred 2 od 88, 5. razred 10 od 132 (samo nivo), 6. razred 32 od 140 (tema 13, nivo 21), 7. razred 13 od 120, 8. razred 14 od 92. Ukupno pada 146 od 932 zadatka; u prvom prolazu palo je 205. Najveći ostatak su 1. i 6. razred.
 - **Test ponuda s protokolom** (pogođeno od ukupno): 1. razred 24 od 52 ($p = 0{,}204$), 2. razred 12 od 21 ($p = 0{,}010$), 3. razred 18 od 34 ($p = 0{,}042$), 4. razred 10 od 24 ($p = 0{,}063$), 5. razred 25 od 38 ($p < 0{,}0001$), 8. razred 11 od 19 ($p = 0{,}002$). Svaki razred ima pogotke sa strukturnim obrascem (2. razred: svih 12; 4. razred: 7), pa po 7.3 nijedan još ne prolazi, ni 1. i 4. razred kojima je $p$ iznad praga. U 6. razredu agent je stao na ograničenju broja zahteva API-ja, a ponovno pokretanje je zapelo na interaktivnom pitanju („Fork this session into current directory?“); 7. razred je u toku.
 - **Pregled grana posle prepisivanja, presude nisu primenjene:** 2. razred 2 prejake grane i 2 netačna razloga; 4. razred 3 prejake, 3 netačna razloga i 1 meka koja treba da bude čvrsta; 8. razred 2 meke koje treba da budu čvrste (od 24). U 5. i 6. razredu agenti su stali u 8.12 na petočasovnom ograničenju naloga modela (novi zahtevi posle 16.26); 7. razred je u toku.
@@ -123,12 +123,13 @@ Odluke iz odeljka 7 izvršavali su agenti, po jedan po razredu i po prolazu, sva
 
 ### 8.4 Sledeći koraci, redom
 
-1. Spojiti grane `agent/fixblind-g1`, `-g2`, `-g3` i `-g6`; popraviti `mat-paralelogram-osobine-q2` i upisati slepi prolaz 5. razreda.
-2. `python3 -m zg ledger mark --gate verify` za 1–5. razred: posle prepisivanja tamo je zastarelo 40, 25, 9, 10 i 12 zapisa, a `zg verify` prolazi.
-3. Popraviti heš grana (8.3), pa primeniti presude grana 2, 4. i 8. razreda; dovršiti pregled 5, 6. i 7. razreda.
-4. Upisati klasifikator drugog kruga (`ledger mark --gate classify --only-ids`) za zadatke koji su prošli. Preostali nalazi idu u treći krug popravki po 7.1 i 3b. Za par tema koji posle razdvojenih sažetaka i dalje pada uvodi se spisak dozvoljenih suseda (7.2, opcija b).
-5. Prepisati ponude svih zadataka sa strukturnim nalazom, pa novi čitalac s protokolom za ceo razred; dovršiti 6. i 7. razred. Tek tada `ledger mark --gate cueing`.
-6. Kad sve kapije budu tekuće: ažurirati „Šta mašina proverava“ u [`poznata-ogranicenja.md`](../../poznata-ogranicenja.md). Rečenica „u evidenciji nema zastarelog zapisa“ (odeljak o kapijama) danas nije tačna.
+1. [x] Spojiti grane `agent/fixblind-g1`, `-g2`, `-g3` i `-g6`; svi prolaze `zg validate`, testove, build i `zg all`.
+2. Popraviti `mat-paralelogram-osobine-q2` i upisati novi slepi prolaz za 5. razred.
+3. `python3 -m zg ledger mark --gate verify` za 1–5. razred: posle prepisivanja tamo je zastarelo 40, 25, 9, 10 i 12 zapisa, a `zg verify` prolazi.
+4. Popraviti heš grana (8.3), pa primeniti presude grana 2, 4. i 8. razreda; dovršiti pregled 5, 6. i 7. razreda.
+5. Upisati klasifikator drugog kruga (`ledger mark --gate classify --only-ids`) za zadatke koji su prošli. Preostali nalazi idu u treći krug popravki po 7.1 i 3b. Za par tema koji posle razdvojenih sažetaka i dalje pada uvodi se spisak dozvoljenih suseda (7.2, opcija b).
+6. Prepisati ponude svih zadataka sa strukturnim nalazom, pa novi čitalac s protokolom za ceo razred; dovršiti 6. i 7. razred. Tek tada `ledger mark --gate cueing`.
+7. Kad sve kapije budu tekuće: ažurirati „Šta mašina proverava“ u [`poznata-ogranicenja.md`](../../poznata-ogranicenja.md). Rečenica „u evidenciji nema zastarelog zapisa“ (odeljak o kapijama) danas nije tačna.
 
 ## Prilog: nalazi po razredu (sa napomenama čitalaca)
 

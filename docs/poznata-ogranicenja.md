@@ -121,7 +121,7 @@ Pravila notacije u `data/lint/notation.json` navode ishode pravih izdanja za sve
 
 ### Ono što nijedna kapija ne vidi
 
-- **Značenje.** Nijedna programska kapija ne zna da li zadatak zaista ispituje temu kojoj je dodeljen, ni da li mu je nivo dobro dodeljen. To meri slepi klasifikator, čitalac koji vidi samo tekst zadatka (`python3 -m zg classify`, uputstvo [`briefs/classifier.md`](briefs/classifier.md)): 30. novembra 2026. potvrdio je 727 od 932 etikete; na 103 zadatka imenovao je susednu temu čiji sažetak pokriva isti zadatak, na 65 je nivo pročitao drugačije, i na nijednom nije našao da tekst zahteva viši razred od razreda teme. Spisak i predloge čuva plan [`2026-11-30-labels-and-offers.md`](superpowers/plans/2026-11-30-labels-and-offers.md).
+- **Značenje.** Nijedna programska kapija ne zna da li zadatak zaista ispituje temu kojoj je dodeljen, ni da li mu je nivo dobro dodeljen. To meri slepi klasifikator, čitalac koji vidi samo tekst zadatka (`python3 -m zg classify`, uputstvo [`briefs/classifier.md`](briefs/classifier.md)): 30. novembra 2026. potvrdio je 747 od 932 etikete (posle drugog prolaza za 3. i 6. razred); na 103 zadatka imenovao je susednu temu čiji sažetak pokriva isti zadatak, na 65 je nivo pročitao drugačije, i na nijednom nije našao da tekst zahteva viši razred od razreda teme. Spisak i predloge čuva plan [`2026-11-30-labels-and-offers.md`](superpowers/plans/2026-11-30-labels-and-offers.md).
 - **Primerenost uzrastu.** Nijedna kapija ne procenjuje da li su reči, kontekst i način postavljanja razumljivi detetu tog uzrastu.
 - **Dvosmislenost.** Jedina provera je slepi prolaz iz odeljka 2, a on ima svoje ograničenje: rešavač je iz iste porodice modela.
 

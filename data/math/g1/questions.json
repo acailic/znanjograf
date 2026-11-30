@@ -4,24 +4,24 @@
     "topic": "mat-polozaj-u-prostoru",
     "level": "basic",
     "type": "choice",
-    "prompt": "Mila stoji iza Pere. Gde je Pera u odnosu na Milu?",
+    "prompt": "Pera stoji prvi u redu, a Mila stoji odmah za njim. Gde je Mila u odnosu na Peru?",
     "choices": [
       {
         "id": "a",
-        "text": "iza Mile"
+        "text": "ispred Pere"
       },
       {
         "id": "b",
-        "text": "ispred Mile"
+        "text": "iza Pere"
       },
       {
         "id": "c",
-        "text": "pored Mile"
+        "text": "pored Pere"
       }
     ],
     "answer": "b",
-    "check": "ispred Mile",
-    "explanation": "Mila stoji iza Pere, pa je Pera ispred Mile."
+    "check": "iza Pere",
+    "explanation": "Mila stoji odmah za Perom: to znači iza njega. Mila je iza Pere."
   },
   {
     "id": "mat-polozaj-u-prostoru-q2",
@@ -548,76 +548,72 @@
     "topic": "mat-geometrijske-figure",
     "level": "standard",
     "type": "choice",
-    "prompt": "Luka je nacrtao figuru sa $4$ strane. Dve strane su duže, a dve kraće. Koju je od ovih figura Luka nacrtao?",
+    "prompt": "Luka je nacrtao dve figure. Prva ima $4$ strane i sve su jednake. Druga ima $4$ strane, ali nisu sve jednake. Koje su to dve figure?",
     "choices": [
       {
         "id": "a",
-        "text": "kvadrat"
+        "text": "dva kvadrata"
       },
       {
         "id": "b",
-        "text": "trougao"
+        "text": "kvadrat i pravougaonik"
       },
       {
         "id": "c",
-        "text": "pravougaonik"
-      },
-      {
-        "id": "d",
-        "text": "krug"
+        "text": "dva pravougaonika"
       }
     ],
-    "answer": "c",
-    "check": "pravougaonik",
-    "explanation": "Figura ima četiri strane, ali nisu sve jednake: dve su duže, a dve kraće. To je pravougaonik, a ne kvadrat."
+    "answer": "b",
+    "check": "kvadrat i pravougaonik",
+    "explanation": "Figura s $4$ jednake strane je kvadrat. Figura s $4$ strane koje nisu sve jednake je pravougaonik. Luka je nacrtao kvadrat i pravougaonik."
   },
   {
     "id": "mat-grupisanje-q1",
     "topic": "mat-grupisanje",
     "level": "basic",
     "type": "choice",
-    "prompt": "Mila je grupisala igračke po boji. U grupi su crvena lopta, crveni autić i plava kocka. Koja igračka ne pripada grupi?",
+    "prompt": "Pera pravi grupu igračaka koje imaju točkove. Koja igračka ide u tu grupu?",
     "choices": [
       {
         "id": "a",
-        "text": "crvena lopta"
+        "text": "meda"
       },
       {
         "id": "b",
-        "text": "crveni autić"
+        "text": "autić"
       },
       {
         "id": "c",
-        "text": "plava kocka"
+        "text": "lopta"
       }
     ],
-    "answer": "c",
-    "check": "plava kocka",
-    "explanation": "Lopta i autić su crveni, a kocka je plava. Zato plava kocka ne pripada grupi."
+    "answer": "b",
+    "check": "autić",
+    "explanation": "Autić ima točkove, pa ide u Perinu grupu. Meda i lopta nemaju točkove."
   },
   {
     "id": "mat-grupisanje-q2",
     "topic": "mat-grupisanje",
     "level": "basic",
     "type": "choice",
-    "prompt": "U prvoj grupi su velika crvena lopta i mali crveni autić. U drugoj grupi su mali plavi meda i velika plava kocka. Po kojoj je osobini Mila podelila igračke?",
+    "prompt": "U prvoj grupi su velika lopta i veliki meda. U drugoj grupi su mali autić i mala kocka. Po kojoj je osobini Mila podelila igračke?",
     "choices": [
       {
         "id": "a",
-        "text": "po obliku"
-      },
-      {
-        "id": "b",
         "text": "po boji"
       },
       {
-        "id": "c",
+        "id": "b",
         "text": "po veličini"
+      },
+      {
+        "id": "c",
+        "text": "po obliku"
       }
     ],
     "answer": "b",
-    "check": "po boji",
-    "explanation": "U prvoj grupi sve igračke su crvene, a u drugoj su sve plave. Mila je podelila igračke po boji."
+    "check": "po veličini",
+    "explanation": "U prvoj grupi sve igračke su velike, a u drugoj male. Zajednička osobina svake grupe je veličina, pa je Mila podelila igračke po veličini."
   },
   {
     "id": "mat-grupisanje-q3",
@@ -648,24 +644,24 @@
     "topic": "mat-grupisanje",
     "level": "standard",
     "type": "choice",
-    "prompt": "Na polici su mala crvena lopta, mali crveni autić, velika crvena kocka i mali plavi meda. Pera pravi grupu malih crvenih igračaka. Koje igračke ne pripadaju toj grupi?",
+    "prompt": "U kutiji su lopta, kocka, autić i meda. Pera je izvadio sve igračke koje se kotrljaju. Šta je ostalo u kutiji?",
     "choices": [
       {
         "id": "a",
-        "text": "mala crvena lopta i mali crveni autić"
+        "text": "lopta i autić"
       },
       {
         "id": "b",
-        "text": "velika crvena kocka i mali plavi meda"
+        "text": "kocka i meda"
       },
       {
         "id": "c",
-        "text": "samo velika crvena kocka"
+        "text": "samo meda"
       }
     ],
     "answer": "b",
-    "check": "velika crvena kocka i mali plavi meda",
-    "explanation": "U grupi su mala crvena lopta i mali crveni autić. Velika kocka nije mala, a plavi meda nije crven, pa toj grupi ne pripadaju velika kocka i plavi meda."
+    "check": "kocka i meda",
+    "explanation": "Lopta se kotrlja, a autić se kotrlja na točkovima, pa ih je Pera izvadio. U kutiji su ostali kocka i meda."
   },
   {
     "id": "mat-slaganje-figura-q1",
@@ -760,24 +756,24 @@
     "topic": "mat-slaganje-figura",
     "level": "standard",
     "type": "choice",
-    "prompt": "Kvadrat je presečen pravo kroz sredinu, od gore do dole. Na koje dve figure je presečen?",
+    "prompt": "Ana je presekla kvadrat pravo kroz sredinu, od gore do dole. Onda je jednu polovinu presekla kroz sredinu, s leva na desno. Koje figure ima Ana sada?",
     "choices": [
       {
         "id": "a",
-        "text": "na dva trougla"
+        "text": "dva pravougaonika"
       },
       {
         "id": "b",
-        "text": "na dva kvadrata"
+        "text": "tri pravougaonika"
       },
       {
         "id": "c",
-        "text": "na dva pravougaonika"
+        "text": "četiri pravougaonika"
       }
     ],
-    "answer": "c",
-    "check": "na dva pravougaonika",
-    "explanation": "Linija preseca kvadrat od gore do dole kroz sredinu. Svaki deo ima četiri ugla, a duži je nego što je širi: to je pravougaonik."
+    "answer": "b",
+    "check": "tri pravougaonika",
+    "explanation": "Prvi presek deli kvadrat na dva pravougaonika. Drugi presek deli jednu polovinu na dva manja pravougaonika. Zajedno s nepresečenom polovinom Ana ima tri pravougaonika."
   },
   {
     "id": "mat-prava-kriva-izlomljena-q1",
@@ -1052,24 +1048,24 @@
     "topic": "mat-tacka-linija-duz",
     "level": "standard",
     "type": "choice",
-    "prompt": "Pera je nacrtao liniju koja ide pravo kroz dve tačke i nastavio ju je na obe strane dalje od njih. Koju liniju je nacrtao?",
+    "prompt": "Pera je nacrtao duž između dve tačke. Onda je olovkom produžio crtu na obe strane, daleko preko tačaka. Koju liniju je sada nacrtao?",
     "choices": [
       {
         "id": "a",
-        "text": "pravu liniju"
+        "text": "duž"
       },
       {
         "id": "b",
-        "text": "duž"
+        "text": "pravu liniju"
       },
       {
         "id": "c",
         "text": "krivu liniju"
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "check": "pravu liniju",
-    "explanation": "Linija ide kroz obe tačke i nastavlja se dalje na obe strane. Nema početak ni kraj: to je prava linija."
+    "explanation": "Duž ima početak i kraj u dve tačke. Kad se crta produži na obe strane preko njih, nema više ni početak ni kraj: to je prava linija."
   },
   {
     "id": "mat-crtanje-lenjirom-q1",
@@ -1208,16 +1204,18 @@
     "prompt": "Koji broj je označen tačkom na brojevnoj pravoj? Upiši ga.",
     "figure": {
       "kind": "numberline",
-      "alt": "Na brojevnoj pravoj od 0 do 10 jedna tačka je iznad broja 6.",
+      "alt": "Brojevna prava od 0 do 10 na kojoj su upisani brojevi 0, 5 i 10. Tačka je iznad prve crtice desno od broja 5.",
       "min": 0,
       "max": 10,
+      "step": 5,
+      "subticks": 5,
       "marks": [
         6
       ]
     },
     "answer": "6",
     "check": "6",
-    "explanation": "Tačka stoji tačno iznad broja $6$ na pravoj, pa je označen broj $6$."
+    "explanation": "Na pravoj su upisani $0$, $5$ i $10$. Tačka je na prvoj crtici desno od $5$: to je broj $6$."
   },
   {
     "id": "mat-brojevna-prava-q2",
@@ -1263,7 +1261,7 @@
     "topic": "mat-brojevna-prava",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Luka je na brojevnoj pravoj označio tačkom broj $3$. Ana je svoju tačku stavila dva mesta udesno od Lukine. Koji je broj Ana označila? Upiši ga.",
+    "prompt": "Luka je na brojevnoj pravoj označio tačkom broj $3$. Ana je svoju tačku stavila dva mesta udesno od Lukine, a Mila tri mesta udesno od Anine. Koji je broj Mila označila? Upiši ga.",
     "figure": {
       "kind": "numberline",
       "alt": "Brojevna prava od 0 do 10 s tačkom iznad broja 3.",
@@ -1273,9 +1271,9 @@
         3
       ]
     },
-    "answer": "5",
-    "check": "(+ 3 2)",
-    "explanation": "Od broja $3$ krećemo dva mesta udesno: prvo do $4$, pa do $5$. Ana je označila broj $5$."
+    "answer": "8",
+    "check": "(+ 3 2 3)",
+    "explanation": "Od broja $3$ dva mesta udesno je broj $5$. Od broja $5$ još tri mesta udesno je broj $8$. Mila je označila broj $8$."
   },
   {
     "id": "mat-poredjenje-do-10-q1",
@@ -1306,34 +1304,34 @@
     "topic": "mat-poredjenje-do-10",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Uporedi brojeve $6$ i $9$ sa brojem $8$. Koliko od ta dva broja je veće od $8$? Upiši broj.",
-    "answer": "1",
-    "check": "1",
-    "explanation": "Broj $6$ je manji od $8$. Broj $9$ dolazi posle broja $8$ u nizu brojeva, pa je veći. Samo je jedan od ta dva broja veći od $8$."
+    "prompt": "Ana je napuhala $6$ balona, a Pera $9$. Koliko je balona Pera napuhao više od Ane? Upiši broj.",
+    "answer": "3",
+    "check": "(- 9 6)",
+    "explanation": "Pera je napuhao $9$ balona, a Ana $6$. Broj $9$ je veći od $6$ za $9 - 6 = 3$, pa je Pera napuhao $3$ balona više."
   },
   {
     "id": "mat-poredjenje-do-10-q3",
     "topic": "mat-poredjenje-do-10",
     "level": "standard",
     "type": "choice",
-    "prompt": "Mila ima $8$ sličica, Ana ima $6$ sličica, a Pera ima $3$ sličice. Ko ima najmanje sličica?",
+    "prompt": "Mila ima $8$ sličica, Ana ima $6$ sličica, a Pera ima $3$ sličice. Koliko dece ima manje sličica od Mile?",
     "choices": [
       {
         "id": "a",
-        "text": "Mila"
+        "text": "$1$"
       },
       {
         "id": "b",
-        "text": "Ana"
+        "text": "$2$"
       },
       {
         "id": "c",
-        "text": "Pera"
+        "text": "$3$"
       }
     ],
-    "answer": "c",
-    "check": "Pera",
-    "explanation": "Najmanji od brojeva $8$, $6$ i $3$ je $3$. Pera ima $3$ sličice, pa on ima najmanje."
+    "answer": "b",
+    "check": "2",
+    "explanation": "Ana ima $6$ sličica, a Pera $3$: oba broja su manja od $8$. Manje sličica od Mile imaju Ana i Pera, to su $2$ deteta."
   },
   {
     "id": "mat-poredjenje-do-10-q4",
@@ -1392,30 +1390,10 @@
     "topic": "mat-redni-brojevi",
     "level": "basic",
     "type": "numeric",
-    "prompt": "U redu stoje Luka, Mila, Pera, Ana i Jovan. Luka je prvi, a Jovan je poslednji. Koliko dece stoji posle Pere? Upiši broj.",
-    "figure": {
-      "kind": "table",
-      "alt": "Tabela koja pokazuje red: ispod 1 stoji Luka, ispod 2 Mila, ispod 3 Pera, ispod 4 Ana i ispod 5 Jovan.",
-      "columns": [
-        "1",
-        "2",
-        "3",
-        "4",
-        "5"
-      ],
-      "rows": [
-        [
-          "Luka",
-          "Mila",
-          "Pera",
-          "Ana",
-          "Jovan"
-        ]
-      ]
-    },
-    "answer": "2",
-    "check": "2",
-    "explanation": "Pera je treći u redu. Posle njega stoje Ana i Jovan, to su $2$ deteta."
+    "prompt": "U redu za sladoled Ana je četvrta po redu. Koliko dece čeka ispred Ane? Upiši broj.",
+    "answer": "3",
+    "check": "(- 4 1)",
+    "explanation": "Ana je četvrta po redu, pa ispred nje stoje deca na prvom, drugom i trećem mestu: to su $3$ deteta."
   },
   {
     "id": "mat-redni-brojevi-q3",
@@ -1449,29 +1427,7 @@
     "prompt": "U redu stoji $6$ automobila: crveni, plavi, zeleni, žuti, crni i beli. Koliko automobila stoji između zelenog i belog? Upiši broj.",
     "answer": "2",
     "check": "2",
-    "explanation": "Zeleni je treći, a beli je šesti. Između njih stoje žuti i crni, to su $2$ automobila.",
-    "figure": {
-      "kind": "table",
-      "alt": "Tabela koja pokazuje red automobila: ispod 1 crveni, ispod 2 plavi, ispod 3 zeleni, ispod 4 žuti, ispod 5 crni i ispod 6 beli.",
-      "columns": [
-        "1",
-        "2",
-        "3",
-        "4",
-        "5",
-        "6"
-      ],
-      "rows": [
-        [
-          "crveni",
-          "plavi",
-          "zeleni",
-          "žuti",
-          "crni",
-          "beli"
-        ]
-      ]
-    }
+    "explanation": "Zeleni je treći, a beli je šesti. Između njih stoje žuti i crni, to su $2$ automobila."
   },
   {
     "id": "mat-rastavljanje-na-sabirke-q1",
@@ -1498,7 +1454,7 @@
     "topic": "mat-rastavljanje-na-sabirke",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Mila ima $9$ sličica. Od toga su $2$ male, a ostale su velike. Koliko velikih sličica ima Mila?",
+    "prompt": "Mila je rastavila svojih $9$ sličica na male i velike: $2$ su male, a ostale su velike. Koliko velikih sličica ima Mila?",
     "answer": "7",
     "check": "(- 9 2)",
     "explanation": "Broj $9$ je $2$ i $7$: $2$ sličice su male, a $7$ je velikih."
@@ -1660,10 +1616,10 @@
     "topic": "mat-nepoznati-broj-u-jednakosti",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Jednakost $5 + 3 = 7$ nije tačna. Koji broj treba da stoji umesto $7$ da bi jednakost bila tačna? Upiši taj broj.",
-    "answer": "8",
-    "check": "(+ 5 3)",
-    "explanation": "Leva strana je $5 + 3 = 8$. Da bi jednakost bila tačna, desna strana mora biti jednaka levoj, pa umesto $7$ treba da stoji $8$."
+    "prompt": "Koji broj treba upisati u kvadratić: $\\square - 6 = 4 + 3$? Upiši ga.",
+    "answer": "13",
+    "check": "(+ (+ 4 3) 6)",
+    "explanation": "Prvo izračunaj desnu stranu: $4 + 3 = 7$. Broj $13$ se rastavlja na $6$ i $7$, pa je $13 - 6 = 7$. U kvadratić treba upisati $13$."
   },
   {
     "id": "mat-brojevi-do-20-q1",
@@ -1690,7 +1646,7 @@
     "topic": "mat-brojevi-do-20",
     "level": "standard",
     "type": "numeric",
-    "prompt": "U jednoj kutiji je $10$ olovaka, a u drugoj kutiji su $4$ olovke. Koliko je sve olovaka?",
+    "prompt": "Olovke su u dve kutije: u prvoj je jedna desetica olovaka, a u drugoj još $4$ olovke. Koliko je sve olovaka? Upiši broj.",
     "answer": "14",
     "check": "(+ 10 4)",
     "explanation": "$10$ olovaka je jedna desetica. Uz to još $4$: zajedno je $14$ olovaka."
@@ -1700,7 +1656,7 @@
     "topic": "mat-brojevi-do-20",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Koliko polja je obojeno na slici? Prebroj ih i upiši broj.",
+    "prompt": "Mila hoće da na slici bude obojeno $18$ polja. Koliko polja još treba da oboji? Upiši broj.",
     "figure": {
       "kind": "grid",
       "alt": "Mreža od dva reda po deset polja. Prvi red je ceo obojen, a u drugom redu su obojena prva tri polja.",
@@ -1761,9 +1717,9 @@
         ]
       ]
     },
-    "answer": "13",
-    "check": "(+ 10 3)",
-    "explanation": "U prvom redu je $10$ obojenih polja, to je jedna desetica. U drugom redu su još $3$ polja. Zajedno je $13$ polja."
+    "answer": "5",
+    "check": "(- 18 (+ 10 3))",
+    "explanation": "Obojeno je $10$ polja u prvom redu i još $3$ u drugom: ukupno $13$ polja. Mila treba da oboji još $18 - 13 = 5$ polja."
   },
   {
     "id": "mat-sabiranje-preko-desetice-q1",
@@ -1790,7 +1746,7 @@
     "topic": "mat-sabiranje-preko-desetice",
     "level": "standard",
     "type": "numeric",
-    "prompt": "U korpi su $9$ jabuka. Ana doda još $6$ jabuka. Koliko jabuka ima u korpi?",
+    "prompt": "U korpi je $9$ jabuka. Ana je dodala još $6$, pa će ih u korpi biti više od $10$. Koliko jabuka ima u korpi? Upiši broj.",
     "answer": "15",
     "check": "(+ 9 6)",
     "explanation": "$9 + 1 = 10$, pa još $5$: $15$ jabuka."
@@ -1800,7 +1756,7 @@
     "topic": "mat-sabiranje-preko-desetice",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Na brojevnoj pravoj označen je broj $8$. Od njega idi $6$ koraka udesno. Na kom broju staješ?",
+    "prompt": "Na brojevnoj pravoj označen je broj $8$. Od njega idi $6$ koraka udesno, preko desetice. Na kom broju staješ? Upiši broj.",
     "figure": {
       "kind": "numberline",
       "alt": "Brojevna prava na kojoj su upisani brojevi od 0 do 20, a tačka stoji iznad broja 8.",
@@ -1839,7 +1795,7 @@
     "topic": "mat-oduzimanje-preko-desetice",
     "level": "standard",
     "type": "numeric",
-    "prompt": "U kutiji je $16$ loptica. Nikola iz kutije uzme $7$ loptica. Koliko loptica ostane u kutiji?",
+    "prompt": "U kutiji je $16$ loptica. Nikola uzme $7$, pa će ih u kutiji ostati manje od $10$. Koliko loptica ostane u kutiji? Upiši broj.",
     "answer": "9",
     "check": "(- 16 7)",
     "explanation": "$16 - 6 = 10$, pa još $1$: $10 - 1 = 9$ loptica."
@@ -1897,10 +1853,10 @@
     "topic": "mat-osobine-sabiranja",
     "level": "basic",
     "type": "numeric",
-    "prompt": "U zbiru $3 + 9 + 7$ Luka združuje dva broja koja zajedno daju $10$. Koji broj združuje sa brojem $7$? Upiši taj broj.",
-    "answer": "3",
-    "check": "(- 10 7)",
-    "explanation": "$7 + 3 = 10$, pa se $7$ i $3$ združuju. Zatim se doda $9$: $10 + 9 = 19$."
+    "prompt": "U zbiru $3 + 9 + 7$ Luka prvo združuje dva broja koja zajedno daju $10$, pa dodaje treći. Koliki je zbir? Upiši broj.",
+    "answer": "19",
+    "check": "(+ 3 9 7)",
+    "explanation": "Luka združuje $3$ i $7$, jer je $3 + 7 = 10$. Zatim dodaje $9$: $10 + 9 = 19$."
   },
   {
     "id": "mat-osobine-sabiranja-q3",
@@ -1917,7 +1873,7 @@
     "topic": "mat-osobine-sabiranja",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Na stolu su $4$ crvene, $6$ plavih i $7$ zelenih olovaka. Koliko olovaka ima na stolu?",
+    "prompt": "Na stolu su $4$ crvene, $6$ plavih i $7$ zelenih olovaka. Ana prvo združuje crvene i plave olovke, pa dodaje zelene. Koliko olovaka ima na stolu? Upiši broj.",
     "answer": "17",
     "check": "(+ 4 6 7)",
     "explanation": "Združi $4 + 6 = 10$, pa dodaj $7$: $10 + 7 = 17$ olovaka."
@@ -1982,10 +1938,10 @@
     "topic": "mat-brojevi-do-100",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Jovan je hteo da napiše devedeset tri, a napisao je $39$. Koji broj je trebao da napiše? Upiši ga.",
-    "answer": "93",
-    "check": "93",
-    "explanation": "Devedeset tri ima $9$ desetica i $3$ jedinice, pa se piše $93$. Jovan je zamenio mesta ciframa."
+    "prompt": "Mila je zamislila broj od $8$ desetica i nekoliko jedinica. Jedinica ima za $2$ manje od desetica. Koji je broj Mila zamislila? Upiši ga.",
+    "answer": "86",
+    "check": "(+ (* 8 10) (- 8 2))",
+    "explanation": "Broj ima $8$ desetica. Jedinica ima $8 - 2 = 6$, pa je Milin broj $86$."
   },
   {
     "id": "mat-brojanje-unapred-unazad-q1",
@@ -2012,17 +1968,17 @@
     "topic": "mat-brojanje-unapred-unazad",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Nastavi da brojiš za po pet: $40$, $45$, $50$, ____.",
+    "prompt": "Ana svaki dan ubaci u kasicu kovanicu od $5$ dinara. Prekjuče je u kasi bilo $40$ dinara, juče $45$, a danas $50$. Koliko dinara će biti u kasi sutra? Upiši broj.",
     "answer": "55",
     "check": "(+ 50 5)",
-    "explanation": "Brojevi rastu za po $5$: $40$, $45$, $50$, pa $55$."
+    "explanation": "Svaki dan u kasi je $5$ dinara više: $40$, $45$, $50$, pa sutra $55$."
   },
   {
     "id": "mat-brojanje-unapred-unazad-q4",
     "topic": "mat-brojanje-unapred-unazad",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Na brojevnoj pravoj označen je broj $60$. Od njega idi unazad $4$ koraka. Na kom broju staješ?",
+    "prompt": "Na brojevnoj pravoj označen je broj $60$. Broji unazak: prvo četiri broja, pa još tri. Na kom broju staješ? Upiši broj.",
     "figure": {
       "kind": "numberline",
       "alt": "Brojevna prava na kojoj su upisani brojevi od 55 do 65, a tačka stoji iznad broja 60.",
@@ -2032,9 +1988,9 @@
         60
       ]
     },
-    "answer": "56",
-    "check": "(- 60 4)",
-    "explanation": "Broji unazad: $60$, $59$, $58$, $57$, $56$. Posle $4$ koraka staješ na $56$."
+    "answer": "53",
+    "check": "(- 60 4 3)",
+    "explanation": "Prva četiri broja unazad od $60$ su $59$, $58$, $57$ i $56$. Još tri broja: $55$, $54$ i $53$. Staješ na broju $53$."
   },
   {
     "id": "mat-desetice-i-jedinice-q1",
@@ -2121,10 +2077,10 @@
     "topic": "mat-parni-neparni",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Koji je od brojeva $7$, $4$ i $2$ neparan? Upiši taj broj.",
-    "answer": "7",
-    "check": "7",
-    "explanation": "Broj $7$ je neparan: kad ga ređaš u parove, ostane jedan višak. Brojevi $4$ i $2$ su parni."
+    "prompt": "Koliko je neparnih brojeva među $7$, $4$ i $2$? Upiši broj.",
+    "answer": "1",
+    "check": "1",
+    "explanation": "Broj $7$ je neparan: kad se ređa u parove, ostane jedan višak. Brojevi $4$ i $2$ su parni, pa je neparan samo jedan broj."
   },
   {
     "id": "mat-parni-neparni-q2",
@@ -2141,10 +2097,10 @@
     "topic": "mat-parni-neparni",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Nastavi niz parnih brojeva: $34$, $36$, $38$, ____.",
+    "prompt": "Ana slaže čarape u parovima, pa je broj čarapa uvek paran: $34$, $36$, $38$. Koliko čarapa ima kad doda još jedan par? Upiši broj.",
     "answer": "40",
     "check": "(+ 38 2)",
-    "explanation": "Brojevi rastu za po $2$: posle $38$ dolazi $40$. Brojevi $34$, $36$, $38$ i $40$ završavaju cifrom $0$, $4$, $6$ ili $8$, pa su parni."
+    "explanation": "Svaki par dodaje dve čarape, pa broj čarapa ostaje paran: posle $38$ dolazi $40$."
   },
   {
     "id": "mat-parni-neparni-q4",
@@ -2175,20 +2131,20 @@
     "topic": "mat-poredjenje-do-100",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Uporedi brojeve $58$ i $52$ sa brojem $55$. Koliko od ta dva broja je veće od $55$? Upiši broj.",
-    "answer": "1",
-    "check": "1",
-    "explanation": "Sva tri broja imaju $5$ desetica, pa se porede jedinice. Broj $58$ ima $8$ jedinica, a to je više od $5$, pa je veći od $55$. Broj $52$ ima $2$ jedinice, a to je manje od $5$, pa je manji od $55$. Samo je jedan broj veći od $55$."
+    "prompt": "Ana je ubrala $58$ jabuka, a Pera $52$. Koliko je jabuka Ana ubrala više od Pere? Upiši broj.",
+    "answer": "6",
+    "check": "(- 58 52)",
+    "explanation": "Oba broja imaju $5$ desetica, pa se porede jedinice: $8$ prema $2$. Ana je ubrala $8 - 2 = 6$ jabuka više."
   },
   {
     "id": "mat-poredjenje-do-100-q2",
     "topic": "mat-poredjenje-do-100",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Koliko je od brojeva $67$, $76$ i $59$ manje od $70$? Upiši broj.",
-    "answer": "2",
-    "check": "2",
-    "explanation": "Broj $59$ ima $5$ desetica, a broj $67$ ima $6$ desetica; to je manje od $7$ desetica, pa su oba manja od $70$. Broj $76$ ima $7$ desetica i $6$ jedinica, pa je veći od $70$. Manja od $70$ su dva broja."
+    "prompt": "Mila ima $71$ sličicu, a Pera $92$. Koliko sličica Mila ima manje od Pere? Upiši broj.",
+    "answer": "21",
+    "check": "(- 92 71)",
+    "explanation": "Pera ima $92$ sličice, a Mila $71$. Razlika je $92 - 71 = 21$, pa Mila ima $21$ sličicu manje."
   },
   {
     "id": "mat-poredjenje-do-100-q3",
@@ -2235,7 +2191,7 @@
     "topic": "mat-sabiranje-do-100-bez-prelaska",
     "level": "standard",
     "type": "numeric",
-    "prompt": "U školskoj biblioteci je $52$ knjige o životinjama i $36$ knjige o biljkama. Koliko knjiga o životinjama i biljkama ima ukupno u biblioteci?",
+    "prompt": "U školskoj biblioteci je $52$ knjige o životinjama i $36$ knjiga o biljkama. Ana sabira desetice s deseticama, a jedinice s jedinicama. Koliko knjiga ima ukupno u biblioteci? Upiši broj.",
     "answer": "88",
     "check": "(+ 52 36)",
     "explanation": "Desetice: $50 + 30 = 80$. Jedinice: $2 + 6 = 8$. Zajedno je $88$ knjiga."
@@ -2245,10 +2201,7 @@
     "topic": "mat-sabiranje-do-100-bez-prelaska",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Na brojevnoj pravoj označen je broj $30$. Treba dodati $15$. Na kom broju se staje?",
-    "answer": "45",
-    "check": "(+ 30 15)",
-    "explanation": "Na pravoj je od $30$ do $40$ razmak od $10$. Zatim još $5$: $40 + 5 = 45$. Staje se na $45$.",
+    "prompt": "Na brojevnoj pravoj označen je broj $30$. Treba dodati $15$: to je jedna desetica i $5$ jedinica. Na kom broju se staje? Upiši broj.",
     "figure": {
       "kind": "numberline",
       "min": 0,
@@ -2258,7 +2211,10 @@
         30
       ],
       "alt": "Brojevna prava od 0 do 100 na kojoj su upisani samo brojevi 0, 10, 20, 30, 40, 50, 60, 70, 80, 90 i 100. Tačka stoji iznad broja 30."
-    }
+    },
+    "answer": "45",
+    "check": "(+ 30 15)",
+    "explanation": "Na pravoj je od $30$ do $40$ razmak od $10$. Zatim još $5$: $40 + 5 = 45$. Staje se na $45$."
   },
   {
     "id": "mat-oduzimanje-do-100-bez-prelaska-q1",
@@ -2285,7 +2241,7 @@
     "topic": "mat-oduzimanje-do-100-bez-prelaska",
     "level": "standard",
     "type": "numeric",
-    "prompt": "U autobusu je bilo $68$ putnika. Na stanici je izašlo $35$ putnika. Koliko ih je ostalo u autobusu?",
+    "prompt": "U autobusu je bilo $68$ putnika. Na stanici je izašlo $35$ putnika. Ana oduzima u dva koraka: prvo desetice, pa jedinice. Koliko putnika ostaje u autobusu? Upiši broj.",
     "answer": "33",
     "check": "(- 68 35)",
     "explanation": "Desetice: $60 - 30 = 30$. Jedinice: $8 - 5 = 3$. U autobusu je ostalo $33$ putnika."
@@ -2295,10 +2251,7 @@
     "topic": "mat-oduzimanje-do-100-bez-prelaska",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Na brojevnoj pravoj označen je broj $60$. Treba oduzeti $15$. Na kom broju se staje?",
-    "answer": "45",
-    "check": "(- 60 15)",
-    "explanation": "Na pravoj je od $60$ do $50$ razmak od $10$. Zatim još $5$: $50 - 5 = 45$. Staje se na $45$.",
+    "prompt": "Na brojevnoj pravoj označen je broj $60$. Treba oduzeti $15$: to je jedna desetica i $5$ jedinica. Na kom broju se staje? Upiši broj.",
     "figure": {
       "kind": "numberline",
       "min": 0,
@@ -2308,7 +2261,10 @@
         60
       ],
       "alt": "Brojevna prava od 0 do 100 na kojoj su upisani samo brojevi 0, 10, 20, 30, 40, 50, 60, 70, 80, 90 i 100. Tačka stoji iznad broja 60."
-    }
+    },
+    "answer": "45",
+    "check": "(- 60 15)",
+    "explanation": "Na pravoj je od $60$ do $50$ razmak od $10$. Zatim još $5$: $50 - 5 = 45$. Staje se na $45$."
   },
   {
     "id": "mat-pravilo-u-nizu-q1",
@@ -2389,7 +2345,7 @@
     "topic": "mat-novac",
     "level": "standard",
     "type": "choice",
-    "prompt": "U kasi su tri kovanice od $20$ dinara i novčanica od $50$ dinara. Šta vredi više?",
+    "prompt": "U kasi su novčanica od $50$ dinara i tri kovanice: dve od $20$ dinara i jedna od $10$ dinara. Šta vredi više?",
     "choices": [
       {
         "id": "a",
@@ -2397,36 +2353,33 @@
       },
       {
         "id": "b",
-        "text": "tri kovanice od $20$ dinara"
+        "text": "tri kovanice"
       },
       {
         "id": "c",
         "text": "obe vrede jednako"
       }
     ],
-    "answer": "b",
-    "check": "tri kovanice od $20$ dinara",
-    "explanation": "Tri kovanice od $20$ dinara zajedno vrede $20 + 20 + 20 = 60$ dinara. $60$ je više od $50$, pa više vrede tri kovanice."
+    "answer": "c",
+    "check": "obe vrede jednako",
+    "explanation": "Tri kovanice zajedno vrede $20 + 20 + 10 = 50$ dinara. I novčanica vredi $50$ dinara, pa obe vrede jednako."
   },
   {
     "id": "mat-novac-q4",
     "topic": "mat-novac",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Na stolu su kovanica od $20$ dinara i novčanica od $100$ dinara. Koliko dinara novčanica vredi više od kovanice? Upiši broj.",
-    "answer": "80",
-    "check": "(- 100 20)",
-    "explanation": "Novčanica od $100$ dinara vredi više od kovanice od $20$ dinara. Razlika je $100 - 20 = 80$, pa novčanica vredi $80$ dinara više."
+    "prompt": "Luka ima tri kovanice: od $5$, od $10$ i od $20$ dinara. Ana ima novčanicu od $50$ dinara. Koliko dinara Ana ima više od Luke? Upiši broj.",
+    "answer": "15",
+    "check": "(- 50 (+ 5 10 20))",
+    "explanation": "Lukine kovanice zajedno vrede $5 + 10 + 20 = 35$ dinara. Ana ima $50$ dinara, pa ima više za $50 - 35 = 15$ dinara."
   },
   {
     "id": "mat-citanje-dijagrama-tabela-q1",
     "topic": "mat-citanje-dijagrama-tabela",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Slikovni dijagram pokazuje koliko je ko rešio zadataka. Svaki kružić je jedan zadatak. Koliko je zadataka rešila Mila?",
-    "answer": "6",
-    "check": "6",
-    "explanation": "U redu Mile su $6$ kružića, a svaki kružić je jedan zadatak. Mila je rešila $6$ zadataka.",
+    "prompt": "Slikovni dijagram pokazuje koliko je ko rešio zadataka. Svaki kružić je jedan zadatak. Koliko je više zadataka rešila Mila nego Ana? Upiši broj.",
     "figure": {
       "kind": "pictogram",
       "symbol": "●",
@@ -2441,17 +2394,17 @@
         }
       ],
       "alt": "Slikovni dijagram sa dva reda. U redu Ana stoje 4 kružića, a u redu Mila stoje 6 kružića. Svaki kružić je jedan zadatak."
-    }
+    },
+    "answer": "2",
+    "check": "(- 6 4)",
+    "explanation": "Mila je rešila $6$ zadataka, a Ana $4$. Mila je rešila $6 - 4 = 2$ zadatka više."
   },
   {
     "id": "mat-citanje-dijagrama-tabela-q2",
     "topic": "mat-citanje-dijagrama-tabela",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Tabela pokazuje koliko ko ima knjiga. Koliko knjiga ima Pera?",
-    "answer": "9",
-    "check": "9",
-    "explanation": "U redu Pere piše $9$. Pera ima $9$ knjiga.",
+    "prompt": "Tabela pokazuje koliko ko ima knjiga. Koliko knjiga manje ima Mila od Pere? Upiši broj.",
     "figure": {
       "kind": "table",
       "columns": [
@@ -2473,7 +2426,10 @@
         ]
       ],
       "alt": "Tabela sa dve kolone: Ko i Knjige. U njoj piše: Ana 7, Mila 5 i Pera 9."
-    }
+    },
+    "answer": "4",
+    "check": "(- 9 5)",
+    "explanation": "Pera ima $9$ knjiga, a Mila $5$. Mila ima $9 - 5 = 4$ knjige manje od Pere."
   },
   {
     "id": "mat-citanje-dijagrama-tabela-q3",
@@ -2653,12 +2609,12 @@
     "level": "basic",
     "type": "numeric",
     "prompt": "Gornja traka je jedinica mere. Koliko takvih traka stane na donjoj traci?",
-    "answer": "2",
-    "check": "2",
-    "explanation": "Donja traka duga je $4$ kvadrata, a gornja traka $2$ kvadrata. Na donju traku staju $2$ takve trake.",
+    "answer": "3",
+    "check": "(/ 6 2)",
+    "explanation": "Donja traka duga je $6$ kvadrata, a gornja traka $2$ kvadrata. Na donju traku staju $3$ takve trake.",
     "figure": {
       "kind": "grid",
-      "cols": 4,
+      "cols": 6,
       "rows": 2,
       "cells": [
         [
@@ -2684,9 +2640,17 @@
         [
           1,
           3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
         ]
       ],
-      "alt": "Sveukupno dve trake. Gornja traka, jedinica mere, duga je 2 kvadrata. Donja traka duga je 4 kvadrata."
+      "alt": "Sveukupno dve trake. Gornja traka, jedinica mere, duga je 2 kvadrata. Donja traka duga je 6 kvadrata."
     }
   },
   {
@@ -2695,12 +2659,12 @@
     "level": "basic",
     "type": "numeric",
     "prompt": "Gornja traka je jedinica mere. Koliko takvih traka stane na donjoj traci?",
-    "answer": "3",
-    "check": "3",
-    "explanation": "Donja traka duga je $9$ kvadrata, a gornja traka $3$ kvadrata. Na donju traku staju $3$ takve trake.",
+    "answer": "4",
+    "check": "(/ 12 3)",
+    "explanation": "Donja traka duga je $12$ kvadrata, a gornja traka $3$ kvadrata. Na donju traku staju $4$ takve trake.",
     "figure": {
       "kind": "grid",
-      "cols": 9,
+      "cols": 12,
       "rows": 2,
       "cells": [
         [
@@ -2750,9 +2714,21 @@
         [
           1,
           8
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          1,
+          11
         ]
       ],
-      "alt": "Sveukupno dve trake. Gornja traka, jedinica mere, duga je 3 kvadrata. Donja traka duga je 9 kvadrata."
+      "alt": "Sveukupno dve trake. Gornja traka, jedinica mere, duga je 3 kvadrata. Donja traka duga je 12 kvadrata."
     }
   },
   {
@@ -2924,21 +2900,21 @@
     "topic": "mat-kvadratna-mreza",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Obojeno polje je tačka u drugom redu i trećoj koloni. Pomeri tačku za dva polja nadole. U kom je redu tačka sada? Broji redove od gore. Upiši broj.",
-    "answer": "4",
-    "check": "(+ 2 2)",
-    "explanation": "Od drugog reda idi dva polja nadole: prvo treći red, pa četvrti red. Tačka je sada u četvrtom redu.",
+    "prompt": "Ana je pomerila tačku: dva polja nadole, pa dva polja udesno. Sada je tačka u četvrtom redu i šestoj koloni. U kom redu je bila pre pomeranja? Broji redove od gore. Upiši broj.",
     "figure": {
       "kind": "grid",
-      "cols": 5,
-      "rows": 5,
+      "cols": 7,
+      "rows": 6,
       "cells": [
         [
-          1,
-          2
+          3,
+          5
         ]
       ],
-      "alt": "Mreža ima 5 redova i 5 kolona. Obojeno je jedno polje: drugi red od gore i treća kolona s leva."
-    }
+      "alt": "Mreža ima 6 redova i 7 kolona. Obojeno je jedno polje: četvrti red od gore i šesta kolona s leva."
+    },
+    "answer": "2",
+    "check": "(- 4 2)",
+    "explanation": "Pomeranje nadole menja red, a pomeranje udesno menja kolonu. Tačka je sada u četvrtom redu, a pomerena je dva polja nadole, pa je pre pomeranja bila u redu $4 - 2 = 2$."
   }
 ]

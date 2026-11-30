@@ -526,6 +526,13 @@ Fajl je izborn. Zapisuje pregled nastavnika po temi; sajt ga prikazuje na strani
 - Zapis mora biti objekat (`V2-type`), a polje koje nije navedeno prijavljuje `V2-unknown-field`.
 - Oznaka je izjava onoga ko ju je upisao: nijedna kapija ne proverava da li je pregled zaista obavljen.
 - `name`, `role` i `note` prolaze kroz `lint` kao i svaki drugi tekst. Reč s `lj`, `nj` ili `dž` u imenu ili ulozi mora biti u `data/lint/digraphs.json`, inače `lint` prijavljuje `L3-digraph`.
+- Pregled se upisuje po jednoj temi, na primer:
+
+  ```
+  python3 -m zg review add --topic mat-brojevi-do-10 --name "Ime ili inicijali" --role "nastavnik matematike" --date 2026-11-30 [--note "Napomena"] [--replace]
+  ```
+
+  `--date` je stvaran datum u obliku `YYYY-MM-DD`. Stari id teme (alias) alat odbija; navedite današnji id. Ako zapis već postoji, alat ga ne menja bez opcije `--replace`. Pošto se ime objavljuje u repozitorijumu, unesite ga samo uz saglasnost osobe; mogu se koristiti inicijali.
 
 ## 14. `ledger.json`
 

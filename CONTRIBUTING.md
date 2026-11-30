@@ -8,6 +8,17 @@ Najkorisniji doprinos nastavnika i roditelja je prijava greške. Na svakoj temi 
 
 Prijava greške u zadatku znači da zadatak pada na slepom prolazu dok se ne ispravi.
 
+## Pregled nastavnika
+
+1. Na sajtu otvorite `pregled/`, izaberite razred i odštampajte list. List sadrži teme, prethodne teme, ishode, zadatke i odgovore; uz svaku temu ostavite oznaku i primedbe.
+2. Za svaku pregledanu temu upišite zaseban zapis:
+
+```
+python3 -m zg review add --topic mat-sabiranje-do-20 --name "Ime ili inicijali" --role "nastavnik matematike" --date 2026-11-30 --note "Primedba, ako je ima."
+```
+
+Pregled se javno objavljuje u repozitorijumu. Ime upišite samo uz saglasnost osobe; prihvatljivi su i njeni inicijali. Datum je dan pregleda u obliku `YYYY-MM-DD`. Postojeći zapis alat čuva dok ga izričito ne zamenite opcijom `--replace`.
+
 ## Dodajte ili ispravite sadržaj
 
 1. Pročitajte [autorski vodič](docs/autorski-vodic.md) i [format podataka](docs/format-podataka.md).

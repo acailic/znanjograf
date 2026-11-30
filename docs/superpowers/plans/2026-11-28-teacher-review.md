@@ -87,4 +87,4 @@
 
 - [x] **Step 1:** Updated the contribution guide, known limitations, and data format instructions with the print/mark/record workflow, consent and initials, and the `review add` command.
 - [x] **Step 2:** `python3 -m zg all` → `SVE PROŠLO`.
-- [ ] **Step 3:** `git add CONTRIBUTING.md docs/poznata-ogranicenja.md docs/format-podataka.md docs/superpowers/plans/2026-11-28-teacher-review.md && git commit -m "docs: kako nastavnik pregleda razred"`
+- [x] **Step 3:** `git add CONTRIBUTING.md docs/poznata-ogranicenja.md docs/format-podataka.md docs/superpowers/plans/2026-11-28-teacher-review.md && git commit -m "docs: kako nastavnik pregleda razred"` (committed 2026-11-30; push follows).

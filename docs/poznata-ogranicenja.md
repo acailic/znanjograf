@@ -14,18 +14,18 @@ Dok su neki razredi bili bez tema, na svakoj stranici sajta, odmah ispod zaglavl
 
 ## 1. Sadržaj pišu AI modeli, bez nastavnika
 
-Teme, grane, zadatke i parafraze ishoda pišu AI modeli po [autorskom vodiču](autorski-vodic.md), a proveravaju ih programske kapije opisane na kraju ovog dokumenta. Nijednu temu do sada nije pregledao nastavnik, jer evidencija pregleda (`data/review/teachers.json`) nije ni napravljena. Dok se ne upiše prvi nastavnički pregled, svaki zadatak, grana i opis teme treba čitati kao nacrt. Kad se ovde i u dnevniku promena spominju „čitaoci u ulozi nastavnika“, misli se na AI modele kojima su dati i odgovori i objašnjenja i zadatak da ocene zadatak sa stava nastavnika; to nisu nastavnici.
+Teme, grane, zadatke i parafraze ishoda pišu AI modeli po [autorskom vodiču](autorski-vodic.md), a proveravaju ih programske kapije opisane na kraju ovog dokumenta. Do sada nije upisan nijedan nastavnički pregled. Dok se ne upiše prvi, svaki zadatak, grana i opis teme treba čitati kao nacrt. Kad se ovde i u dnevniku promena spominju „čitaoci u ulozi nastavnika“, misli se na AI modele kojima su dati i odgovori i objašnjenja i zadatak da ocene zadatak sa stava nastavnika; to nisu nastavnici.
 
 Kako nastavnik može da pregleda sadržaj:
 
 - **Na sajtu.** Stranica svake teme na mapi pokazuje opis teme, kriterijume savladanosti, ishode programa sa stranicom akta, prethodne teme i jedan probni zadatak s odgovorom. Ostali zadaci te teme tu nisu.
 - **U repozitorijumu.** Svi zadaci jednog razreda stoje u `data/math/gN/questions.json`. To je običan tekst i može se čitati i bez znanja programiranja.
 - **Prijavom greške.** Dugme „Prijavi grešku“ na stranici teme otvara na GitHubu obrazac za novu prijavu, s upisanom oznakom teme. Postoje i obrazci „Greška u zadatku“ i „Greška u temi ili grani“ (`.github/ISSUE_TEMPLATE/`).
-- **Zapisom pregleda.** Kad nastavnik pregleda temu, pregled se upisuje u `data/review/teachers.json`: ime, uloga, datum i po želji napomena. Sajt tada na stranici teme prikazuje „Pregledao nastavnik: …“.
+- **Zapisom pregleda.** Kad nastavnik pregleda temu, `python3 -m zg review add` upisuje u `data/review/teachers.json` ime ili inicijale, ulogu, datum i po želji napomenu. Sajt tada na stranici teme prikazuje „Pregledao nastavnik: …“.
 
 Ta oznaka je izjava osobe koja je upisana, i ništa više. Alat proverava samo oblik zapisa i to da tema postoji; ne proverava da je pregled obavljen, ni da je osoba nastavnik.
 
-Danas ne postoji list za štampu sa svim zadacima jednog razreda: predviđen je planom, ali komanda koja ga pravi još nije napisana. Ne postoji ni automatska veza između prijave na GitHubu i provere; prijavljena greška se sama ne ubacuje u slepi prolaz.
+List za štampu za ceo razred dostupan je na `pregled/`; izabrani razred se prenosi u fragment adrese, na primer `pregled/#razred=5`. List prikazuje sve teme, ishode, prethodne teme, zadatke i odgovore. Samo štampanje ne upisuje pregled: nakon čitanja nastavnik označi pregledane teme i za svaku upiše zapis komandom `review add`. Ime osobe objavljuje se samo uz njenu saglasnost; mogu se upisati inicijali. Ne postoji automatska veza između prijave na GitHubu i provere; prijavljena greška se sama ne ubacuje u slepi prolaz.
 
 ## 2. „Slepi“ rešavač je iz iste porodice modela
 

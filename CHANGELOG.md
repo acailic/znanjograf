@@ -4,6 +4,13 @@ Dnevnik beleži šta je promenjeno, koliko i kako je provereno, po danima, najno
 
 Sadržaj pišu AI modeli po [autorskom vodiču](docs/autorski-vodic.md), a provode ga programske kapije, slepi prolaz i protivnički pregled grana. Nijedan nastavnik ga do sada nije pregledao. „Čitalac u ulozi nastavnika“ u dnevniku je AI model kojem su dati odgovori i objašnjenja, ne nastavnik.
 
+## 2026-11-30
+
+**Alat i sajt: postupak pregleda u repozitorijumu**
+
+- Četiri paralelna agenta, svaki u svom worktree-u svedenom na jedan zadatak plana kapija pregleda, implementirala su ono što je do juče stajalo van repozitorijuma, u ignorisanom `_work/`: uputstva za rešavača, čitaoca u ulozi nastavnika i pregledača grana sada su u `docs/briefs/` (uz ona za klasifikator, test ponuda i sken: šest uputstava, bez apsolutnih putanja, datuma i brojeva krugova); `blind sheet --stale` daje samo zadatke promenjene od poslednjeg slepog prolaza, `--out-dir --slices K` deli list na delove, a `blind diff` prima više fajlova odgovora, prihvata račun drugačije napisan a iste vrednosti (samo kroz `dsl.parse` i `mathcheck.evaluate`, nikad `eval`) i račun koji je čovek prihvatio ručno (`--accept`), te prijavljuje id koji nije zadatak razreda kao `unknown` umesto da ga prećutkuje; `edges packet --grade R` piše pakete grana za protivnički pregled (`g<R>-edges-<k>.json`, po oblasti i redosledu u fajlu, sa standardnim zadacima teme i svim zadacima prethodne teme, bez objašnjenja i računa), a `scan --grade R` izlistava zadatke čiji je odgovor vidljiv u tekstu, u opisu slike, ili kao tekst tačne ponude u pitanju (u trenutku pisanja: 60 kandidata, po razredu 15, 8, 6, 4, 7, 12, 7, 1; sken nije kapija u evidenciji dok vlasnik ne odluči).
+- Listovi klasifikatora i testa ponuda šifruju oznaku zadatka (`q001`…): prava oznaka (`mat-obim-po-obrascu-q3`) nosi ime teme, pa je prvi probni prolaz klasifikatora bio slep samo nominalno. Ključ koji prevodi oznake upisuje se pored lista (`<list>.key.json`), a čitalac ga ne otvara. Zbog toga su probni prolazi 3. i 4. razreda izvedeni pre popravke odbačeni i ponovljeni.
+
 ## 2026-11-29
 
 **Alat i sajt**

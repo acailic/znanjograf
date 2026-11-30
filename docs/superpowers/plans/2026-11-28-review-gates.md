@@ -35,10 +35,12 @@
 - Create: `docs/briefs/solver.md` (from `_work/blind/SOLVER-BRIEF.md`), `docs/briefs/reader.md` (from `READER-BRIEF.md`: reading the questions as a teacher, answers in view), `docs/briefs/edge-review.md` with three sections: first round (`EDGE-REVIEW-BRIEF.md`), second round on one packet (`EDGE-REAUDIT-BRIEF.md`; the numbered variants `EDGE-REAUDIT6-`/`EDGE-REAUDIT16-` are round-specific and add nothing general), review of every hard edge (`HARD-REVIEW-BRIEF.md`; `HARD-REVIEW-WRITER-BRIEF.md` only adds "write the report after each edge", keep that as one sentence)
 - Modify: `docs/autorski-vodic.md` (one paragraph linking the briefs from the section on review passes)
 
-- [ ] **Step 1:** Copy the briefs; replace the absolute repository path with „koren repozitorijuma“; drop dates and round numbers from titles; keep `_work/blind/…` paths as the scratch location; replace references to `_work/blind/*.py` with the `zg` commands from Tasks 2–3 (`python3 -m zg blind sheet …`, `python3 -m zg edges packet …`). Take the latest copy at execution time: these files are still being edited by review sessions.
-- [ ] **Step 2:** `grep -rn "/Users/" docs/briefs` → no output.
-- [ ] **Step 3:** `python3 -m zg all` → `SVE PROŠLO` (lint does not read `docs/`, this is a guard against unrelated breakage).
-- [ ] **Step 4:** `git add docs/briefs docs/autorski-vodic.md && git commit -m "docs(briefs): uputstva za slepe pregledače u repozitorijumu"`
+- [x] **Step 1:** Copy the briefs; replace the absolute repository path with „koren repozitorijuma“; drop dates and round numbers from titles; keep `_work/blind/…` paths as the scratch location; replace references to `_work/blind/*.py` with the `zg` commands from Tasks 2–3 (`python3 -m zg blind sheet …`, `python3 -m zg edges packet …`). Take the latest copy at execution time: these files are still being edited by review sessions.
+- [x] **Step 2:** `grep -rn "/Users/" docs/briefs` → no output.
+- [x] **Step 3:** `python3 -m zg all` → `SVE PROŠLO` (lint does not read `docs/`, this is a guard against unrelated breakage).
+- [x] **Step 4:** `git add docs/briefs docs/autorski-vodic.md && git commit -m "docs(briefs): uputstva za slepe pregledače u repozitorijumu"`
+
+Done in `8131a64` by a parallel agent, merged into `main` on 29. 11. 2026.; the report of that agent noted its deviations at merge time (opaque ids on the `classify`/`cueing` sheets came afterwards, in `001798c`).
 
 ### Task 2: Blind pass: stale-only sheets, slices, equivalent checks
 
@@ -54,7 +56,7 @@
   - `diff(corpus, grade, answers, only: set[str] | None = None) -> list[dict]` — new reason `unknown` for answered ids that are not questions of the grade
 - CLI: `blind sheet --grade N [--script] [--seed] [--stale] [--out-dir DIR [--slices K]]` writes `DIR/g<N>-slice-<k>.json` for k = 1…K (K defaults to 1); without `--out-dir` it prints one sheet as today; `blind diff --grade N --answers F [F …] [--accept HAND.json] [--stale]` merges answer files in order, applies `accept_equivalent`, prints accepted count and failures by reason.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```python
 def test_only_limits_sheet(self):
@@ -87,10 +89,14 @@ def test_unknown_id_reported(self):
 
 (`solver_entry(q)` and `all_correct_answers(grade)` are small helpers in the test module that build a perfect entry from the bank: same `answer`, same `check`, `unique: True`, `assumptions: []`, every wrong option rated 0.) CLI tests: `blind sheet --stale` on a temp corpus whose ledger has every id but one marked prints a sheet with exactly that id; with nothing stale it prints `nema zastarelih zadataka` and exits 0.
 
-- [ ] **Step 2:** `python3 -m unittest tests.test_blind tests.test_cli -v` → new tests FAIL.
-- [ ] **Step 3:** Implement. `--stale` uses `ledger.stale("blind-solve", corpus, path)` restricted to the grade's question ids.
-- [ ] **Step 4:** `python3 -m unittest discover -s tests -q && python3 -m zg all` → PASS.
-- [ ] **Step 5:** `git add zg/blind.py zg/__main__.py tests/test_blind.py tests/test_cli.py && git commit -m "feat(blind): zastareli zadaci, delovi lista i prijem istog računa"`
+- [x] **Step 2:** `python3 -m unittest tests.test_blind tests.test_cli -v` → new tests FAIL.
+- [x] **Step 3:** Implement. `--stale` uses `ledger.stale("blind-solve", corpus, path)` restricted to the grade's question ids.
+- [x] **Step 4:** `python3 -m unittest discover -s tes
+
+Done in `b5fe86d` by a parallel agent, merged into `main` on 29. 11. 2026.; the report of that agent noted its deviations at merge time (opaque ids on the `classify`/`cueing` sheets came afterwards, in `001798c`).
+
+ts -q && python3 -m zg all` → PASS.
+- [x] **Step 5:** `git add zg/blind.py zg/__main__.py tests/test_blind.py tests/test_cli.py && git commit -m "feat(blind): zastareli zadaci, delovi lista i prijem istog računa"`
 
 ### Task 3: Edge-review packets
 
@@ -103,7 +109,11 @@ def test_unknown_id_reported(self):
 - Produces: `packets(corpus, grade: int, size: int = 24, only: set[str] | None = None) -> list[list[dict]]`. One item per edge of the grade (edge id as in `ledger.edge_id`): `{"edge", "strength", "reason", "topic": {"id","name","summary","mastery"}, "requires": {…same…}, "topic_questions": [standard questions of the topic: "id","prompt","choices","answer"], "requires_questions": [every question of the prerequisite, same keys]}`. Order: area `numbers`, then `geometry`, then `data`, then file order.
 - CLI: `edges packet --grade N [--size 24] [--stale] [--out-dir _work/blind]` writes `g<N>-edges-<k>.json`; `--stale` uses `ledger.stale("edges", …)`.
 
-- [ ] **Step 1: Write the failing tests:** on the fixture, `packets(corpus, 2, size=4)` has `ceil(6/4) = 2` packets of 4 and 2 items; every item's `topic_questions` are all `level == "standard"`; no item carries `explanation` or `check`; `only={first edge id}` gives one packet with one item.
+- [x] **Step 1: Write the failing tests:** on the fixture, `packets(corpus, 2, size=4)` has `ceil(6/4) = 2` packets of 4 and 2 items; every item's `topic_questions` are all `level == "standard"`; no item carries `explanation` or `check`; `only={first edge id}` gives one
+
+Done in `488c166` by a parallel agent, merged into `main` on 29. 11. 2026.; the report of that agent noted its deviations at merge time (opaque ids on the `classify`/`cueing` sheets came afterwards, in `001798c`).
+
+ packet with one item.
 - [ ] **Step 2:** `python3 -m unittest tests.test_edgereview -v` → FAIL.
 - [ ] **Step 3:** Implement (port of `_work/blind/edge_packet.py`, reading only the `Corpus`).
 - [ ] **Step 4:** `python3 -m unittest discover -s tests -q && python3 -m zg all` → PASS.
@@ -191,7 +201,7 @@ A question whose right answer is a number the pupil already sees can be passed b
 - CLI: `scan --grade N [--stale] [--out FILE]` prints `kandidata: <n>` and writes the sheet (stdout without `--out`); `--stale` keeps the ids of `ledger.stale("blind-solve", …)`, i.e. questions changed since their last blind pass.
 - Not a ledger gate: adding `scan` to `ledger.GATES` waits for the owner's decision (comparison spec §5.4) and a spec §9 amendment.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```python
 def test_numbers_in(self):
@@ -221,7 +231,11 @@ def test_larger_number_not_found(self):
 
 Plus: a `figure` whose alt text holds the answer gives `where == ["figure"]`; `make_sheet` items carry `answer` and `check`; `scan --grade 1 --stale` on a temp root with every blind-solve id marked prints `kandidata: 0` and exits 0.
 
-- [ ] **Step 2:** `python3 -m unittest tests.test_answerscan -v` → FAIL.
+- [x] **Step 2:** `python3 -m unittest te
+
+Done in `9ad8aa7` by a parallel agent, merged into `main` on 29. 11. 2026.; the report of that agent noted its deviations at merge time (opaque ids on the `classify`/`cueing` sheets came afterwards, in `001798c`).
+
+sts.test_answerscan -v` → FAIL.
 - [ ] **Step 3:** Implement. Port the token forms from `../_work/scan-g5-8.py` (`MATH_NUM`), not its file list or output paths.
 - [ ] **Step 4:** Cross-check on the real data: `python3 -m zg scan --grade 5 --out _work/blind/g5-scan.json`; every candidate id is in the old scanner's report `../_work/scan-g5-8-report.txt` or is explained by a form the old scanner did not read. `python3 -m unittest discover -s tests -q && python3 -m zg all` → PASS.
 - [ ] **Step 5:** `git add zg/answerscan.py zg/__main__.py docs/briefs/scan.md tests/test_answerscan.py && git commit -m "feat(zg): sken odgovora vidljivog u tekstu"`

@@ -167,19 +167,19 @@
     "choices": [
       {
         "id": "a",
-        "text": "$936 \\cdot 24$"
+        "text": "Množenjem deljenika i delioca"
       },
       {
         "id": "b",
-        "text": "$39 \\cdot 24$"
+        "text": "Množenjem deljenika i količnika"
       },
       {
         "id": "c",
-        "text": "$936 \\cdot 39$"
+        "text": "Množenjem količnika i delioca"
       }
     ],
-    "answer": "b",
-    "check": "39 \\cdot 24",
+    "answer": "c",
+    "check": "Množenjem količnika i delioca",
     "explanation": "Količnik pomnoži deliocem: $39 \\cdot 24 = 936$. Dobija se deljenik, pa je rezultat tačan."
   },
   {
@@ -590,7 +590,7 @@
       },
       {
         "id": "c",
-        "text": "$\\frac{3}{10}$, $\\frac{3}{4}$, $\\frac{3}{8}$"
+        "text": "$\\frac{3}{8}$, $\\frac{3}{4}$, $\\frac{3}{10}$"
       },
       {
         "id": "d",
@@ -879,19 +879,23 @@
     "choices": [
       {
         "id": "a",
-        "text": "Kocka ima više strana od kvadra."
+        "text": "Kocka ima više strana, a sve strane su kvadrati samo kod kvadra."
       },
       {
         "id": "b",
-        "text": "Kocka ima više temena od kvadra."
+        "text": "Imaju isti broj strana, a sve strane su kvadrati samo kod kvadra."
       },
       {
         "id": "c",
-        "text": "Sve strane kocke su kvadrati."
+        "text": "Imaju isti broj strana, a sve strane su kvadrati samo kod kocke."
+      },
+      {
+        "id": "d",
+        "text": "Kocka ima više strana, a sve strane su kvadrati samo kod kocke."
       }
     ],
     "answer": "c",
-    "check": "Sve strane kocke su kvadrati.",
+    "check": "Imaju isti broj strana, a sve strane su kvadrati samo kod kocke.",
     "explanation": "Kocka i kvadar imaju jednako strana, ivica i temena. Kocka je kvadar kome su sve ivice jednake, pa su sve njene strane kvadrati."
   },
   {
@@ -933,18 +937,22 @@
     "choices": [
       {
         "id": "a",
-        "text": "Od $6$ pravougaonika"
+        "text": "Od $6$ kvadrata"
       },
       {
         "id": "b",
-        "text": "Od $6$ kvadrata"
+        "text": "Od $6$ pravougaonika"
       },
       {
         "id": "c",
         "text": "Od $12$ pravougaonika"
+      },
+      {
+        "id": "d",
+        "text": "Od $12$ kvadrata"
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "check": "Od $6$ pravougaonika",
     "explanation": "Kvadar ima $6$ strana, a svaka strana je pravougaonik. Zato je mreža kvadra sastavljena od $6$ pravougaonika."
   },
@@ -1333,18 +1341,22 @@
     "choices": [
       {
         "id": "a",
-        "text": "$36$"
+        "text": "$729$"
       },
       {
         "id": "b",
-        "text": "$81$"
+        "text": "$36$"
       },
       {
         "id": "c",
+        "text": "$81$"
+      },
+      {
+        "id": "d",
         "text": "$18$"
       }
     ],
-    "answer": "b",
+    "answer": "c",
     "check": "81",
     "explanation": "$P = a \\cdot a = 9 \\cdot 9 = 81$. Površina kvadrata je $81\\text{ dm}^2$."
   },
@@ -1421,18 +1433,22 @@
     "choices": [
       {
         "id": "a",
-        "text": "$432\\text{ dm}^2$ stakla i $5760\\text{ dl}$ vode"
+        "text": "$360\\text{ dm}^2$ stakla i $5760\\text{ dl}$ vode"
       },
       {
         "id": "b",
-        "text": "$336\\text{ dm}^2$ stakla i $5760\\text{ dl}$ vode"
+        "text": "$336\\text{ dm}^2$ stakla i $576\\text{ dl}$ vode"
       },
       {
         "id": "c",
-        "text": "$336\\text{ dm}^2$ stakla i $576\\text{ dl}$ vode"
+        "text": "$360\\text{ dm}^2$ stakla i $576\\text{ dl}$ vode"
+      },
+      {
+        "id": "d",
+        "text": "$336\\text{ dm}^2$ stakla i $5760\\text{ dl}$ vode"
       }
     ],
-    "answer": "b",
+    "answer": "d",
     "check": "$336\\text{ dm}^2$ stakla i $5760\\text{ dl}$ vode",
     "explanation": "Akvarijum je dugačak $12\\text{ dm}$, a staklo ima $5$ strana: $12 \\cdot 8 = 96$, dve po $12 \\cdot 6 = 72$ i dve po $8 \\cdot 6 = 48$, što je ukupno $336\\text{ dm}^2$. Zapremina je $V = 12 \\cdot 8 \\cdot 6 = 576\\text{ dm}^3$, a to je $576$ litara, odnosno $5760$ decilitara vode."
   }

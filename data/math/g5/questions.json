@@ -694,24 +694,24 @@
     "topic": "mat-paralelna-prava-konstrukcija",
     "level": "basic",
     "type": "choice",
-    "prompt": "Data je prava $p$ i tačka $T$ van nje. Pravu kroz $T$ paralelnu s $p$ crtaš lenjirom i pravouglim trouglom. Kako?",
+    "prompt": "Data je prava $p$ i tačka $T$ van nje. Pravu kroz $T$ paralelnu s $p$ crtaš lenjirom i pravouglim trouglom. Kraću stranicu trougla prislonio si uz pravu $p$, a lenjir uz dužu stranicu trougla. Koji je sledeći korak?",
     "choices": [
       {
         "id": "a",
-        "text": "Kraću stranicu trougla postavim uz pravu $p$, a lenjir uz dužu stranicu trougla. Držeći lenjir, pomerim trougao duž njega dok kraća stranica ne dođe do tačke $T$, pa uz nju povučem pravu."
+        "text": "Držim lenjir mirno i pomeram trougao duž lenjira dok kraća stranica ne dođe do tačke $T$, pa uz kraću stranicu trougla povučem pravu."
       },
       {
         "id": "b",
-        "text": "Kraću stranicu trougla postavim uz pravu $p$, a lenjir uz dužu stranicu trougla. Držeći lenjir, pomerim trougao duž njega dok kraća stranica ne dođe do tačke $T$, pa povučem pravu uz dužu stranicu trougla."
+        "text": "Držim trougao mirno i pomeram lenjir dok ne dođe do tačke $T$, pa uz lenjir povučem pravu."
       },
       {
         "id": "c",
-        "text": "Vrh pravog ugla trougla postavim u tačku $T$, a lenjir prislonim uz dužu stranicu trougla. Povučem pravu uz dužu stranicu trougla, bez pomeranja trougla po lenjiru."
+        "text": "Pomeram trougao duž lenjira dok kraća stranica ne dođe do tačke $T$, pa uz dužu stranicu trougla povučem pravu."
       }
     ],
     "answer": "a",
-    "check": "Kraću stranicu trougla postavim uz pravu $p$, a lenjir uz dužu stranicu trougla. Držeći lenjir, pomerim trougao duž njega dok kraća stranica ne dođe do tačke $T$, pa uz nju povučem pravu.",
-    "explanation": "Lenjir uz dužu stranicu trougla vodi trougao dok se pomera, pa kraća stranica ostaje paralelna s pravom $p$. Kad dođe do tačke $T$, uz nju se povlači prava paralelna s $p$."
+    "check": "Držim lenjir mirno i pomeram trougao duž lenjira dok kraća stranica ne dođe do tačke $T$, pa uz kraću stranicu trougla povučem pravu.",
+    "explanation": "Lenjir stoji mirno, a trougao se pomera duž njega, pa kraća stranica ostaje paralelna s pravom $p$. Kad ona dođe do tačke $T$, uz nju povučem pravu kroz $T$ paralelnu s $p$. Pomeranjem lenjira ili crtanjem uz dužu stranicu ne bi se dobila prava paralelna s $p$."
   },
   {
     "id": "mat-paralelna-prava-konstrukcija-q2",
@@ -1024,24 +1024,24 @@
     "topic": "mat-merenje-ugla-i-crtanje-ugla",
     "level": "basic",
     "type": "choice",
-    "prompt": "Zadat je jedan krak ugla i na njemu je obeležen vrh $O$. Treba nacrtati ugao od $60^\\circ$ s tim vrhom i tim krakom, ugaonim merilom (transporterom). Kako nastavljaš?",
+    "prompt": "Zadat je jedan krak ugla i na njemu je obeležen vrh $O$. Treba nacrtati ugao od $60^\\circ$ s tim vrhom i tim krakom, ugaonim merilom (transporterom). Sredinu merila stavio si na $O$, a nultu crticu na zadati krak. Koji je sledeći korak?",
     "choices": [
       {
         "id": "a",
-        "text": "Postavim merilo da mu sredina bude na $O$, a nulta crtica na kraku, pa obeležim $60^\\circ$ i spojim tu tačku s $O$."
+        "text": "Obeležim tačku kod broja $60$ na drugoj skali, onoj čija nula nije na zadanom kraku, i spojim je s $O$."
       },
       {
         "id": "b",
-        "text": "Postavim merilo kako treba, ali očitam broj na drugoj skali, pa obeležim $120^\\circ$."
+        "text": "Obeležim tačku kod broja $60$ na skali čija nula leži na zadanom kraku i spojim je s $O$."
       },
       {
         "id": "c",
-        "text": "Šestarom opišem oko $O$ krug i spojim $O$ s bilo kojom tačkom na tom krugu."
+        "text": "Obeležim bilo koju tačku na kružnoj skali merila i spojim je s $O$."
       }
     ],
-    "answer": "a",
-    "check": "Postavim merilo da mu sredina bude na $O$, a nulta crtica na kraku, pa obeležim $60^\\circ$ i spojim tu tačku s $O$.",
-    "explanation": "Sredina merila ide na vrh $O$, a nulta crtica na krak. Uz oznaku $60$ obeleži se tačka i lenjirom spoji s tačkom $O$."
+    "answer": "b",
+    "check": "Obeležim tačku kod broja $60$ na skali čija nula leži na zadanom kraku i spojim je s $O$.",
+    "explanation": "Mera ugla se očitava na skali čija nula leži na zadanom kraku: obeležim $60$ na toj skali i spojim tu tačku s vrhom $O$. Broj $60$ na drugoj skali dao bi ugao od $120^\\circ$, a bilo koja druga tačka ne daje ugao od $60^\\circ$."
   },
   {
     "id": "mat-merenje-ugla-i-crtanje-ugla-q3",
@@ -2182,24 +2182,24 @@
     "topic": "mat-simetrala-duzi-i-simetrala-ugla",
     "level": "basic",
     "type": "choice",
-    "prompt": "Nacrtao si duž $AB$. Kako lenjirom i šestarom konstruišeš njenu simetralu?",
+    "prompt": "Nacrtao si duž $AB$ i treba ti njena simetrala. Šestarom si otvorio otvor veći od pola duži, stavio iglu u $A$ i opisao luk; istim otvorom si sa centrom u $B$ opisao drugi luk. Koji je sledeći korak?",
     "choices": [
       {
         "id": "a",
-        "text": "Šestarom opišem jednake lukove sa centrima u $A$ i u $B$, pa lenjirom spojim njihove presečne tačke."
+        "text": "Lenjirom spojim dve tačke u kojima se lukovi seku; ta prava je simetrala duži $AB$."
       },
       {
         "id": "b",
-        "text": "Lenjirom nađem sredinu duži i kroz nju povučem bilo koju pravu."
+        "text": "Lenjirom nađem sredinu duži $AB$ i kroz nju povučem bilo koju pravu."
       },
       {
         "id": "c",
-        "text": "Šestarom opišem krug sa centrom u $A$ i obeležim gde on seče duž $AB$."
+        "text": "Lenjirom spojim jednu tačku u kojoj se lukovi seku s temenom $A$; ta prava je simetrala duži $AB$."
       }
     ],
     "answer": "a",
-    "check": "Šestarom opišem jednake lukove sa centrima u $A$ i u $B$, pa lenjirom spojim njihove presečne tačke.",
-    "explanation": "Sa centrima u krajevima duži opišu se jednaki lukovi, širi od polovine duži. Lenjirom se spoje njihove dve presečne tačke i to je simetrala duži."
+    "check": "Lenjirom spojim dve tačke u kojima se lukovi seku; ta prava je simetrala duži $AB$.",
+    "explanation": "Lukovi sa centrima u $A$ i $B$, opisani istim otvorom, seku se u dve tačke. Svaka od njih jednako je udaljena od $A$ i od $B$, pa prava kroz obe tačke seče duž $AB$ u sredini i normalna je na nju: to je simetrala."
   },
   {
     "id": "mat-simetrala-duzi-i-simetrala-ugla-q3",

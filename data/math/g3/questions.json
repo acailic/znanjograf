@@ -1701,6 +1701,10 @@
       },
       {
         "id": "c",
+        "text": "$100$"
+      },
+      {
+        "id": "d",
         "text": "$2000$"
       }
     ],
@@ -1737,11 +1741,11 @@
     "choices": [
       {
         "id": "a",
-        "text": "$30$"
+        "text": "$60$"
       },
       {
         "id": "b",
-        "text": "$300$"
+        "text": "$120$"
       },
       {
         "id": "c",
@@ -1791,20 +1795,20 @@
     "choices": [
       {
         "id": "a",
-        "text": "kesa od $1900\\text{ g}$"
+        "text": "teža je druga kesa"
       },
       {
         "id": "b",
-        "text": "kesa od $2\\text{ kg}$"
+        "text": "teža je prva kesa"
       },
       {
         "id": "c",
-        "text": "ne može se uporediti, jer su jedinice različite"
+        "text": "ne može se uporediti"
       }
     ],
     "answer": "b",
-    "check": "kesa od $2\\text{ kg}$",
-    "explanation": "$2\\text{ kg}$ je $2000\\text{ g}$, a $2000$ je više od $1900$. Teža je kesa od $2\\text{ kg}$."
+    "check": "teža je prva kesa",
+    "explanation": "$2\\text{ kg}$ je $2000\\text{ g}$, a $2000$ je više od $1900$. Teža je prva kesa, ona od $2\\text{ kg}$."
   },
   {
     "id": "mat-uporedjivanje-velicina-q2",

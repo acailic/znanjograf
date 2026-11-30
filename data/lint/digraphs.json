@@ -498,5 +498,6 @@
   "krajnjeg": "digraph",
   "proizvoljnom": "digraph",
   "proizvoljnu": "digraph",
-  "zaustavlja": "digraph"
+  "zaustavlja": "digraph",
+  "imenovanja": "digraph"
 }

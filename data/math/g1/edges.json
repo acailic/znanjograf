@@ -14,8 +14,8 @@
   {
     "topic": "mat-slaganje-figura",
     "requires": "mat-geometrijske-figure",
-    "strength": "hard",
-    "reason": "Da bi rastavio složenu figuru, učenik mora da imenuje kvadrat, trougao i pravougaonik."
+    "strength": "soft",
+    "reason": "Prepoznavanje kvadrata, trougla i pravougaonika pomaže učeniku da imenuje delove složene figure, ali oba standardna zadatka rešava prebrojavanjem delova posle preseka, pa standardni zadaci imenovanja figura nisu potrebni."
   },
   {
     "topic": "mat-zatvorena-otvorena-linija",
@@ -75,7 +75,7 @@
     "topic": "mat-nepoznati-broj-u-jednakosti",
     "requires": "mat-oduzimanje-do-10",
     "strength": "soft",
-    "reason": "Jednakosti s oduzimanjem traže poznavanje odnosa oduzimanja i sabiranja, ali se nepoznati broj može naći i iz samih sabiraka."
+    "reason": "Poznavanje oduzimanja do $10$ pomaže učeniku da brže nađe nepoznati broj u jednakosti s oduzimanjem, ali se oba standardna zadatka rešavaju brojanjem unapred, pa standardni zadaci oduzimanja nisu potrebni."
   },
   {
     "topic": "mat-brojevi-do-20",
@@ -98,8 +98,8 @@
   {
     "topic": "mat-oduzimanje-preko-desetice",
     "requires": "mat-oduzimanje-do-10",
-    "strength": "hard",
-    "reason": "Da bi oduzeo s prelaskom preko desetice, učenik u drugom koraku oduzima u okviru $10$ ($16 - 6 = 10$, pa $10 - 1 = 9$), a rečeni zadatak je istog oblika kao standardni zadaci te teme."
+    "strength": "soft",
+    "reason": "Oduzimanje do $10$ pomaže u drugom koraku oduzimanja preko desetice ($16 - 6 = 10$, pa $10 - 1 = 9$), ali učenik taj korak radi i kao nedostajući deo ili brojanjem unapred, pa standardni zadaci oduzimanja do $10$ nisu potrebni."
   },
   {
     "topic": "mat-oduzimanje-preko-desetice",
@@ -136,12 +136,6 @@
     "requires": "mat-brojevi-do-100",
     "strength": "soft",
     "reason": "Brojevi do $100$ pomažu pri sastavljanju broja od desetica i jedinica, jer se pri tome čitaju i zapisuju dvocifreni brojevi, ali su u zadacima desetice i jedinice date ($6$ desetica i $4$ jedinice su $64$), pa prebrojavanje predmeta deseticama i zapisivanje broja izrečenog rečima iz standardnih zadataka te teme nisu potrebni."
-  },
-  {
-    "topic": "mat-prethodnik-sledbenik",
-    "requires": "mat-brojevi-do-100",
-    "strength": "hard",
-    "reason": "Prethodnika i sledbenika u okviru $100$ učenik nalazi među brojevima do $100$ i mora da ih zapiše."
   },
   {
     "topic": "mat-prethodnik-sledbenik",

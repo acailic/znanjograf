@@ -4,24 +4,24 @@
     "topic": "mat-polozaj-u-prostoru",
     "level": "basic",
     "type": "choice",
-    "prompt": "Mila stoji iza Pere. Gde je Pera u odnosu na Milu?",
+    "prompt": "Pera stoji prvi u redu, a Mila stoji odmah za njim. Gde je Mila u odnosu na Peru?",
     "choices": [
       {
         "id": "a",
-        "text": "iza Mile"
+        "text": "ispred Pere"
       },
       {
         "id": "b",
-        "text": "ispred Mile"
+        "text": "iza Pere"
       },
       {
         "id": "c",
-        "text": "pored Mile"
+        "text": "pored Pere"
       }
     ],
     "answer": "b",
-    "check": "ispred Mile",
-    "explanation": "Mila stoji iza Pere, pa je Pera ispred Mile."
+    "check": "iza Pere",
+    "explanation": "Mila stoji odmah za Perom: to znači iza njega. Mila je iza Pere."
   },
   {
     "id": "mat-polozaj-u-prostoru-q2",
@@ -596,24 +596,24 @@
     "topic": "mat-grupisanje",
     "level": "basic",
     "type": "choice",
-    "prompt": "U prvoj grupi su velika crvena lopta i mali crveni autić. U drugoj grupi su mali plavi meda i velika plava kocka. Po kojoj je osobini Mila podelila igračke?",
+    "prompt": "U prvoj grupi su velika lopta i veliki meda. U drugoj grupi su mali autić i mala kocka. Po kojoj je osobini Mila podelila igračke?",
     "choices": [
       {
         "id": "a",
-        "text": "po obliku"
-      },
-      {
-        "id": "b",
         "text": "po boji"
       },
       {
-        "id": "c",
+        "id": "b",
         "text": "po veličini"
+      },
+      {
+        "id": "c",
+        "text": "po obliku"
       }
     ],
     "answer": "b",
-    "check": "po boji",
-    "explanation": "U prvoj grupi sve igračke su crvene, a u drugoj su sve plave. Mila je podelila igračke po boji."
+    "check": "po veličini",
+    "explanation": "U prvoj grupi sve igračke su velike, a u drugoj male. Zajednička osobina svake grupe je veličina, pa je Mila podelila igračke po veličini."
   },
   {
     "id": "mat-grupisanje-q3",
@@ -1302,10 +1302,10 @@
     "topic": "mat-poredjenje-do-10",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Uporedi brojeve $6$ i $9$ sa brojem $8$. Koliko od ta dva broja je veće od $8$? Upiši broj.",
-    "answer": "1",
-    "check": "1",
-    "explanation": "Broj $6$ je manji od $8$. Broj $9$ dolazi posle broja $8$ u nizu brojeva, pa je veći. Samo je jedan od ta dva broja veći od $8$."
+    "prompt": "Ana je napuhala $6$ balona, a Pera $9$. Koliko je balona Pera napuhao više od Ane? Upiši broj.",
+    "answer": "3",
+    "check": "(- 9 6)",
+    "explanation": "Pera je napuhao $9$ balona, a Ana $6$. Broj $9$ je veći od $6$ za $9 - 6 = 3$, pa je Pera napuhao $3$ balona više."
   },
   {
     "id": "mat-poredjenje-do-10-q3",
@@ -2171,20 +2171,20 @@
     "topic": "mat-poredjenje-do-100",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Uporedi brojeve $58$ i $52$ sa brojem $55$. Koliko od ta dva broja je veće od $55$? Upiši broj.",
-    "answer": "1",
-    "check": "1",
-    "explanation": "Sva tri broja imaju $5$ desetica, pa se porede jedinice. Broj $58$ ima $8$ jedinica, a to je više od $5$, pa je veći od $55$. Broj $52$ ima $2$ jedinice, a to je manje od $5$, pa je manji od $55$. Samo je jedan broj veći od $55$."
+    "prompt": "Ana je ubrala $58$ jabuka, a Pera $52$. Koliko je jabuka Ana ubrala više od Pere? Upiši broj.",
+    "answer": "6",
+    "check": "(- 58 52)",
+    "explanation": "Oba broja imaju $5$ desetica, pa se porede jedinice: $8$ prema $2$. Ana je ubrala $8 - 2 = 6$ jabuka više."
   },
   {
     "id": "mat-poredjenje-do-100-q2",
     "topic": "mat-poredjenje-do-100",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Koliko je od brojeva $67$, $76$ i $59$ manje od $70$? Upiši broj.",
-    "answer": "2",
-    "check": "2",
-    "explanation": "Broj $59$ ima $5$ desetica, a broj $67$ ima $6$ desetica; to je manje od $7$ desetica, pa su oba manja od $70$. Broj $76$ ima $7$ desetica i $6$ jedinica, pa je veći od $70$. Manja od $70$ su dva broja."
+    "prompt": "Mila ima $71$ sličicu, a Pera $92$. Koliko sličica Mila ima manje od Pere? Upiši broj.",
+    "answer": "21",
+    "check": "(- 92 71)",
+    "explanation": "Pera ima $92$ sličice, a Mila $71$. Razlika je $92 - 71 = 21$, pa Mila ima $21$ sličicu manje."
   },
   {
     "id": "mat-poredjenje-do-100-q3",

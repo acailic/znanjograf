@@ -1592,7 +1592,7 @@
     "topic": "mat-dopunjavanje-simetricne-figure",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Osa simetrije je uspravna prava kroz sredinu treće kolone mreže na slici. Lik treba dopuniti s desne strane ose tako da bude simetričan. Koliko polja će tada biti obojeno? Upiši broj.",
+    "prompt": "Osa simetrije je uspravna prava kroz sredinu treće kolone mreže. Dopuni lik s desne strane ose. Polje koje osa seče po sredini odraz je samo sebi. Koliko će polja ukupno biti obojeno? Upiši broj.",
     "answer": "7",
     "check": "(+ (* 3 2) 1)",
     "explanation": "Levo od ose su tri obojena polja, pa desno treba njihova tri odraza. Polje u trećoj koloni leži na osi i odraz je samo sebi: $3 + 3 + 1 = 7$ polja.",

@@ -24,20 +24,10 @@
     "topic": "mat-najbliza-desetica",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Na brojevnoj pravoj označena je tačka. Koja joj je desetica najbliža? Upiši broj.",
-    "answer": "90",
-    "check": "90",
-    "explanation": "Broj $86$ nalazi se između $80$ i $90$, a bliži je broju $90$.",
-    "figure": {
-      "kind": "numberline",
-      "min": 60,
-      "max": 100,
-      "step": 10,
-      "marks": [
-        86
-      ],
-      "alt": "Brojevna prava od 60 do 100 na kojoj su upisani brojevi 60, 70, 80, 90 i 100. Tačka označava broj 86 i stoji između brojeva 80 i 90."
-    }
+    "prompt": "Pera je osvojio $86$ poena, a Mila $15$ manje. Koja je desetica najbliža Milinom broju poena? Upiši je.",
+    "answer": "70",
+    "check": "70",
+    "explanation": "Mila ima $86 - 15 = 71$ poen. Broj $71$ je između $70$ i $80$, a bliži je broju $70$."
   },
   {
     "id": "mat-najbliza-desetica-q4",
@@ -663,7 +653,7 @@
     "topic": "mat-prikaz-podataka",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Mila je izbrojala igračke: $7$ kocki, $4$ lutke i $9$ autića. Šta treba upisati na prazno mesto u tabeli?",
+    "prompt": "Mila je izbrojala igračke i popunila tabelu. Šta treba da upiše u redu ukupno? Upiši broj.",
     "figure": {
       "kind": "table",
       "columns": [
@@ -672,30 +662,34 @@
       ],
       "rows": [
         [
-          "lutke",
-          "____"
-        ],
-        [
           "kocke",
           "7"
         ],
         [
+          "lutke",
+          "4"
+        ],
+        [
           "autići",
           "9"
+        ],
+        [
+          "ukupno",
+          "____"
         ]
       ],
-      "alt": "Tabela sa dve kolone, Igračka i Broj. U redu lutke mesto je prazno, u redu kocke piše 7, a u redu autići piše 9."
+      "alt": "Tabela sa dve kolone, Igračka i Broj. U njoj piše: kocke 7, lutke 4, autići 9, a red ukupno je prazan."
     },
-    "answer": "4",
-    "check": "4",
-    "explanation": "U redu lutke upisuje se koliko Mila ima lutki. Ona ima $4$ lutke, pa na prazno mesto treba upisati $4$."
+    "answer": "20",
+    "check": "(+ 7 4 9)",
+    "explanation": "Red ukupno je zbir sve tri vrste igračaka: $7 + 4 + 9 = 20$."
   },
   {
     "id": "mat-prikaz-podataka-q2",
     "topic": "mat-prikaz-podataka",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Tabela pokazuje koliko dece ima psa, macu ili ribu. Luka crta stubičasti dijagram. Jedan kvadrat je jedno dete. Koliko kvadrata je visok stub za pse?",
+    "prompt": "Tabela pokazuje koliko dece ima psa, macu ili ribu. Luka crta stubičasti dijagram u kome jedan kvadrat predstavlja dvoje dece. Koliko kvadrata je visok stub za pse? Upiši broj.",
     "figure": {
       "kind": "table",
       "columns": [
@@ -705,22 +699,22 @@
       "rows": [
         [
           "pas",
-          "7"
+          "8"
         ],
         [
           "maca",
-          "5"
+          "6"
         ],
         [
           "riba",
           "2"
         ]
       ],
-      "alt": "Tabela sa dve kolone, Životinja i Deca. U njoj piše: pas 7, maca 5 i riba 2."
+      "alt": "Tabela sa dve kolone, Životinja i Deca. U njoj piše: pas 8, maca 6 i riba 2."
     },
-    "answer": "7",
-    "check": "7",
-    "explanation": "Za pse u tabeli piše $7$. Stub za pse treba da bude visok $7$ kvadrata, jer je svaki kvadrat jedno dete."
+    "answer": "4",
+    "check": "(/ 8 2)",
+    "explanation": "Za pse u tabeli piše $8$. Kako jedan kvadrat predstavlja dvoje dece, stub za pse je visok $8 : 2 = 4$ kvadrata."
   },
   {
     "id": "mat-prikaz-podataka-q3",
@@ -996,7 +990,7 @@
           4
         ]
       ],
-      "alt": "Mreža ima 6 kolona i 5 redova. Pravougaonik čije su stranice duž linija mreže zauzima od druge do pete kolone i od drugog do četvrtog reda: širok je 4 polja, a visok 3 polja."
+      "alt": "Mreža ima 6 kolona i 5 redova. Pravougaonik čije su stranice duž linija mreže zauzima od druge do pete kolone i od drugog do četvrtog reda."
     }
   },
   {
@@ -1499,21 +1493,17 @@
     "level": "standard",
     "type": "numeric",
     "prompt": "Kroz koju kolonu mreže prolazi uspravna osa simetrije lika na slici? Kolone broji s leva.",
-    "answer": "3",
-    "check": "3",
-    "explanation": "Lik je jednak s leve i s desne strane treće kolone: kroz nju prolazi osa simetrije.",
+    "answer": "4",
+    "check": "4",
+    "explanation": "Lik obuhvata kolone od $2$ do $6$, a sredina mu je četvrta kolona. Levo i desno od nje lik je isti, pa kroz nju prolazi osa simetrije.",
     "figure": {
       "kind": "grid",
-      "cols": 5,
+      "cols": 8,
       "rows": 3,
       "cells": [
         [
           0,
-          2
-        ],
-        [
-          1,
-          0
+          3
         ],
         [
           1,
@@ -1532,11 +1522,15 @@
           4
         ],
         [
+          1,
+          5
+        ],
+        [
           2,
-          2
+          3
         ]
       ],
-      "alt": "Mreža ima 5 kolona i 3 reda. Obojena su polja u prvom redu treća kolona, u drugom redu prva, druga, treća, četvrta i peta kolona, i u trećem redu treća kolona."
+      "alt": "Mreža ima 8 kolona i 3 reda. Obojena su polja u prvom redu četvrta kolona, u drugom redu od druge do šeste kolone, i u trećem redu četvrta kolona."
     }
   },
   {
@@ -1565,9 +1559,9 @@
     "level": "standard",
     "type": "numeric",
     "prompt": "Osa simetrije je uspravna prava kroz srednju kolonu mreže na slici. Lik se dopunjuje s desne strane ose. Koliko polja treba obojiti s desne strane?",
-    "answer": "3",
-    "check": "3",
-    "explanation": "Svako obojeno polje levo od ose ima svoj odraz desno: tri polja levo znače i tri polja desno.",
+    "answer": "2",
+    "check": "(- 3 1)",
+    "explanation": "Levo od ose su tri obojena polja, a desno je za sada obojeno jedno, odraz polja iz prvog reda. Svako polje levo ima odraz desno, pa treba obojiti još $3 - 1 = 2$ polja.",
     "figure": {
       "kind": "grid",
       "cols": 5,
@@ -1578,6 +1572,10 @@
           0
         ],
         [
+          0,
+          4
+        ],
+        [
           1,
           0
         ],
@@ -1586,7 +1584,7 @@
           1
         ]
       ],
-      "alt": "Mreža ima 5 kolona i 3 reda. Obojena su polja u prvom redu prva kolona, te u drugom redu prva i druga kolona. Srednja, treća kolona je prazna."
+      "alt": "Mreža ima 5 kolona i 3 reda. Obojena su polja u prvom redu prva i peta kolona, te u drugom redu prva i druga kolona. Srednja, treća kolona je prazna."
     }
   },
   {
@@ -1671,17 +1669,17 @@
     "prompt": "Pogledaj lenjir. Dve tačke obeležavaju početak i kraj duži. Koliko centimetara je dugačka duž?",
     "figure": {
       "kind": "numberline",
-      "alt": "Lenjir sa brojevima od 0 do 10. Jedna tačka stoji iznad broja 0, a druga iznad broja 6.",
       "min": 0,
       "max": 10,
       "marks": [
-        0,
-        6
-      ]
+        2,
+        8
+      ],
+      "alt": "Lenjir sa brojevima od 0 do 10. Jedna tačka stoji iznad broja 2, a druga iznad broja 8."
     },
     "answer": "6",
-    "check": "6",
-    "explanation": "Duž počinje kod broja $0$, a završava se kod broja $6$. Dugačka je $6\\text{ cm}$."
+    "check": "(- 8 2)",
+    "explanation": "Duž počinje kod broja $2$, a završava se kod broja $8$. Dugačka je $8 - 2 = 6$ centimetara."
   },
   {
     "id": "mat-merenje-duzine-q2",
@@ -1747,16 +1745,16 @@
     "topic": "mat-citanje-vremena",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Koliko je sati na časovniku? Upiši broj.",
+    "prompt": "Koliko je minuta na časovniku? Upiši broj.",
     "figure": {
       "kind": "clock",
-      "alt": "Časovnik na kojem velika kazaljka pokazuje na broj 12, a mala kazaljka na broj 4.",
-      "hour": 4,
-      "minute": 0
+      "hour": 2,
+      "minute": 15,
+      "alt": "Časovnik na kojem velika kazaljka pokazuje na broj 3, a mala kazaljka je malo posle broja 2."
     },
-    "answer": "4",
-    "check": "4",
-    "explanation": "Mala kazaljka pokazuje sate. Ona stoji na broju $4$, pa je tačno $4$ sata."
+    "answer": "15",
+    "check": "(* 3 5)",
+    "explanation": "Minute pokazuje velika kazaljka. Ona stoji na broju $3$, a to je $3 \\cdot 5 = 15$ minuta."
   },
   {
     "id": "mat-citanje-vremena-q2",

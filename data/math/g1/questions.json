@@ -2008,10 +2008,10 @@
     "topic": "mat-brojanje-unapred-unazad",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Nastavi da brojiš za po pet: $40$, $45$, $50$, ____.",
+    "prompt": "Ana svaki dan ubaci u kasicu kovanicu od $5$ dinara. Prekjuče je u kasi bilo $40$ dinara, juče $45$, a danas $50$. Koliko dinara će biti u kasi sutra? Upiši broj.",
     "answer": "55",
     "check": "(+ 50 5)",
-    "explanation": "Brojevi rastu za po $5$: $40$, $45$, $50$, pa $55$."
+    "explanation": "Svaki dan u kasi je $5$ dinara više: $40$, $45$, $50$, pa sutra $55$."
   },
   {
     "id": "mat-brojanje-unapred-unazad-q4",
@@ -2137,10 +2137,10 @@
     "topic": "mat-parni-neparni",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Nastavi niz parnih brojeva: $34$, $36$, $38$, ____.",
+    "prompt": "Ana slaže čarape u parovima, pa je broj čarapa uvek paran: $34$, $36$, $38$. Koliko čarapa ima kad doda još jedan par? Upiši broj.",
     "answer": "40",
     "check": "(+ 38 2)",
-    "explanation": "Brojevi rastu za po $2$: posle $38$ dolazi $40$. Brojevi $34$, $36$, $38$ i $40$ završavaju cifrom $0$, $4$, $6$ ili $8$, pa su parni."
+    "explanation": "Svaki par dodaje dve čarape, pa broj čarapa ostaje paran: posle $38$ dolazi $40$."
   },
   {
     "id": "mat-parni-neparni-q4",

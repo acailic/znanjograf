@@ -388,10 +388,10 @@
     "topic": "mat-redosled-operacija",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Ana je kupila $4$ sveske po $9$ dinara i bojice za $30$ dinara. Zapisala je $4 \\cdot 9 + 30$. Koliko dinara je platila?",
+    "prompt": "Ana je kupila bojice za $30$ dinara i $4$ sveske po $9$ dinara. Zapisala je izraz $30 + 4 \\cdot 9$. Koliko dinara je platila?",
     "answer": "66",
-    "check": "(+ (* 4 9) 30)",
-    "explanation": "Prvo se računa množenje: $4 \\cdot 9 = 36$. Zatim $36 + 30 = 66$. Ana je platila $66$ dinara."
+    "check": "(+ 30 (* 4 9))",
+    "explanation": "Prvo se računa množenje: $4 \\cdot 9 = 36$, pa $30 + 36 = 66$. Ako bi se prvo sabralo $30 + 4$, rezultat ne bi bio $66$: redosled je važan."
   },
   {
     "id": "mat-redosled-operacija-q4",
@@ -535,10 +535,10 @@
     "topic": "mat-razlomci-oblika-jedna-n",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Ana ima $36$ kockica. Crvene su $\\frac{1}{3}$ kockica. Koliko crvenih kockica ima Ana?",
+    "prompt": "Ana je $36$ kockica podelila na tri jednaka dela. Crveno je obojila $\\frac{1}{3}$ kockica. Koliko crvenih kockica ima Ana? Upiši broj.",
     "answer": "12",
     "check": "(/ 36 3)",
-    "explanation": "Jedna trećina od $36$ kockica: $36 : 3 = 12$. Ana ima $12$ crvenih kockica."
+    "explanation": "Celinu od $36$ kockica delimo na $3$ jednaka dela, a crveni je jedan deo: $\\frac{1}{3}$. U jednom delu je $36 : 3 = 12$ kockica."
   },
   {
     "id": "mat-razlomci-oblika-jedna-n-q4",
@@ -918,10 +918,10 @@
     "topic": "mat-obim-figure",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Trougao ima stranice od $9\\text{ cm}$, $12\\text{ cm}$ i $15\\text{ cm}$. Koliki mu je obim?",
+    "prompt": "Travnjak ima oblik trougla sa stranicama $9\\text{ m}$, $12\\text{ m}$ i $15\\text{ m}$. Koliko je dugačak put oko travnjaka? Upiši broj.",
     "answer": "36",
     "check": "(+ 9 12 15)",
-    "explanation": "Obim je zbir triju stranica: $9 + 12 + 15 = 36\\text{ cm}$."
+    "explanation": "Put oko travnjaka ide duž svih triju stranica. Zbir stranica je $9 + 12 + 15 = 36$, pa je put dugačak $36$ metara."
   },
   {
     "id": "mat-obim-figure-q4",
@@ -1358,19 +1358,19 @@
     "choices": [
       {
         "id": "a",
-        "text": "trougao s stranicama $4\\text{ cm}$, $5\\text{ cm}$ i $7\\text{ cm}$"
+        "text": "trougao sa stranicama $4\\text{ cm}$, $5\\text{ cm}$ i $7\\text{ cm}$"
       },
       {
         "id": "b",
-        "text": "trougao s stranicama $6\\text{ cm}$, $5\\text{ cm}$ i $4\\text{ cm}$"
+        "text": "trougao sa stranicama $6\\text{ cm}$, $5\\text{ cm}$ i $4\\text{ cm}$"
       },
       {
         "id": "c",
-        "text": "trougao s stranicama $5\\text{ cm}$, $5\\text{ cm}$ i $6\\text{ cm}$"
+        "text": "trougao sa stranicama $5\\text{ cm}$, $5\\text{ cm}$ i $6\\text{ cm}$"
       }
     ],
     "answer": "b",
-    "check": "trougao s stranicama $6\\text{ cm}$, $5\\text{ cm}$ i $4\\text{ cm}$",
+    "check": "trougao sa stranicama $6\\text{ cm}$, $5\\text{ cm}$ i $4\\text{ cm}$",
     "explanation": "Podudaran je trougao s istim trima stranicama, ma u kom redosledu bile navedene."
   },
   {

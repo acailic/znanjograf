@@ -1576,15 +1576,19 @@
     "choices": [
       {
         "id": "a",
-        "text": "Sa temena $A$ konstruiši normalu na polupravu."
+        "text": "Nacrtaj polupravu sa temenom $A$ i iz $A$ opiši luk koji seče polupravu u tački $B$. Iz $B$, manjim poluprečnikom, opiši drugi luk koji seče prvi u tački $C$. Spoji $A$ i $C$."
       },
       {
         "id": "b",
-        "text": "Nacrtaj pravi ugao i konstruiši njegovu simetralu."
+        "text": "Nacrtaj polupravu sa temenom $A$ i konstruiši uz nju pravi ugao u $A$. Opiši luk sa centrom u $A$ koji seče kracove pravog ugla u dve tačke, pa iz njih opiši jednake lukove i spoji $A$ sa njihovim presekom."
       },
       {
         "id": "c",
         "text": "Nacrtaj polupravu sa temenom $A$ i iz $A$ opiši luk koji seče polupravu u tački $B$. Iz $B$, istim poluprečnikom, opiši drugi luk koji seče prvi u tački $C$. Spoji $A$ i $C$."
+      },
+      {
+        "id": "d",
+        "text": "Nacrtaj polupravu sa temenom $A$ i iz $A$ opiši luk koji seče polupravu u tački $B$. Iz $B$, istim poluprečnikom, opiši drugi luk koji seče prvi u tački $C$. Spoji $B$ i $C$."
       }
     ],
     "answer": "c",
@@ -1610,19 +1614,23 @@
     "choices": [
       {
         "id": "a",
-        "text": "Transporterom nacrtaj ugao od $100^\\circ$, pa transporterom uz jedan krak nacrtaj ugao od $55^\\circ$ i smatraj da je ugao podeljen na pola."
+        "text": "Transporterom nacrtaj ugao od $100^\\circ$. Iz temena opiši luk koji seče krakove u dve tačke, pa iz njih opiši lukove različitih poluprečnika i spoji teme sa njihovim presekom."
       },
       {
         "id": "b",
-        "text": "Transporterom nacrtaj ugao od $100^\\circ$, pa šestarom konstruiši simetralu tog ugla."
+        "text": "Transporterom nacrtaj ugao od $100^\\circ$. Iz temena opiši luk koji seče krakove u dve tačke, pa iz njih opiši jednake lukove i spoji teme sa njihovim presekom."
       },
       {
         "id": "c",
-        "text": "Šestarom nacrtaj ugao od $60^\\circ$ i nadoveži polovinu pravog ugla ($60^\\circ + 45^\\circ$), pa šestarom konstruiši simetralu tako dobijenog ugla."
+        "text": "Transporterom nacrtaj ugao od $100^\\circ$, pa transporterom uz jedan krak nacrtaj približno pola ugla i smatraj da je ugao podeljen na dva jednaka dela."
+      },
+      {
+        "id": "d",
+        "text": "Šestarom i lenjirom nadoveži poznate uglove iz konstrukcija dok ne dobiješ ugao od $100^\\circ$, pa šestarom konstruiši simetralu."
       }
     ],
     "answer": "b",
-    "check": "Transporterom nacrtaj ugao od $100^\\circ$, pa šestarom konstruiši simetralu tog ugla.",
+    "check": "Transporterom nacrtaj ugao od $100^\\circ$. Iz temena opiši luk koji seče krakove u dve tačke, pa iz njih opiši jednake lukove i spoji teme sa njihovim presekom.",
     "explanation": "Iz uglova od $90^\\circ$ i $60^\\circ$ i njihovih simetrala ne može se dobiti ugao od $100^\\circ$, pa se on crta transporterom. Simetrala ga zatim deli na dva jednaka ugla, po $50^\\circ$."
   },
   {

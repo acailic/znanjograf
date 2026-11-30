@@ -622,7 +622,7 @@
     "topic": "mat-grafik-funkcije-y-kx",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Ronilac polazi sa površine mora i silazi istom brzinom. Na slici su označene tačke grafika koje pokazuju njegovu visinu $y$ u metrima u odnosu na površinu posle $x$ minuta; dubina se beleži negativnim brojem. Kroz koliko minuta od polaska dostiže dubinu od $10$ m? Upiši broj minuta.",
+    "prompt": "Ronilac polazi sa površine mora i silazi istom brzinom. Na slici su označene tačke grafika funkcije $y = kx$: pokazuju njegovu visinu $y$ u metrima u odnosu na površinu posle $x$ minuta; dubina se beleži negativnim brojem. Ronilac silazi do broda na dubini od $20$ m, pa se vraća na površinu sporije: penje se $1$ m u minutu. Koliko ukupno minuta provodi ispod vode? Upiši broj minuta.",
     "figure": {
       "kind": "axes",
       "xmin": -1,
@@ -633,24 +633,30 @@
         {
           "x": 1,
           "y": -2,
-          "label": "(1; -2)"
+          "label": ""
         },
         {
           "x": 2,
           "y": -4,
-          "label": "(2; -4)"
+          "label": ""
         },
         {
           "x": 3,
           "y": -6,
-          "label": "(3; -6)"
+          "label": ""
         }
       ],
-      "alt": "Koordinatni sistem sa osom x od -1 do 4 i osom y od -7 do 1. Označene su 3 tačke: (1; -2), (2; -4) i (3; -6)."
+      "lines": [
+        {
+          "k": -2,
+          "n": 0
+        }
+      ],
+      "alt": "Koordinatni sistem sa osom x od -1 do 4 i osom y od -7 do 1. Kroz koordinatni početak prolazi prava, a na njoj su označene tri tačke."
     },
-    "answer": "5",
-    "check": "(/ -10 (/ -4 2))",
-    "explanation": "Sa grafika: posle $2$ minuta visina je $-4$ m, pa ronilac u jednom minutu silazi $2$ m. Za dubinu od $10$ m treba $10 : 2 = 5$ minuta."
+    "answer": "30",
+    "check": "(+ (/ 20 (/ 4 2)) (/ 20 1))",
+    "explanation": "Sa grafika: posle $2$ minuta visina je $-4$ m, pa ronilac u jednom minutu silazi $2$ m. Do broda na dubini od $20$ m silazi $20 : 2 = 10$ minuta, a na površinu se penje $20 \\cdot 1 = 20$ minuta. Ukupno je ispod vode $10 + 20 = 30$ minuta."
   },
   {
     "id": "mat-produzena-proporcija-q1",

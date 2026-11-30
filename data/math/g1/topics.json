@@ -186,7 +186,7 @@
     "unit": "Geometrija",
     "kind": "concept",
     "name": "Tačka, linija i duž",
-    "summary": "Duž je deo prave linije koji ima početak i kraj, a prava linija nema početak ni kraj.",
+    "summary": "Duž je deo prave linije koji ima početak i kraj, a prava linija nema početak ni kraj. Ovde se prepoznaje i imenuje šta je duž, a šta prava linija; sam postupak crtanja lenjirom je tema Crtanje lenjirom.",
     "mastery": [
       "prepoznaje duž među drugim linijama",
       "određuje početak i kraj duži",
@@ -207,7 +207,7 @@
     "unit": "Geometrija",
     "kind": "procedure",
     "name": "Crtanje lenjirom",
-    "summary": "Lenjirom crta pravu liniju kroz dve tačke i duž između dve tačke. Od toga polazi svako crtanje u kvadratnoj mreži.",
+    "summary": "Lenjirom crta pravu liniju kroz dve tačke i duž između dve tačke: obeleži dve tačke, prisloni lenjir i povuče olovku. Ova tema je o pomagalu i postupku — čime i kojim redom se crta; koja linija je duž, a koja prava, uči se u temi Tačka, linija i duž. Od toga polazi svako crtanje u kvadratnoj mreži.",
     "mastery": [
       "povlači lenjirom pravu liniju kroz dve zadate tačke",
       "povlači lenjirom duž između dve zadate tačke",
@@ -337,7 +337,7 @@
     "unit": "Brojevi",
     "kind": "procedure",
     "name": "Sabiranje do 10",
-    "summary": "Sabira dva jednocifrena broja sa zbirom do $10$, u glavi, bez zapisivanja postupka. Uz to upoznaje znakove $+$ i $=$ i nazive sabirak i zbir.",
+    "summary": "Sabira dva jednocifrena broja sa zbirom do $10$, u glavi, bez zapisivanja postupka. Uz to upoznaje znakove $+$ i $=$ i nazive sabirak i zbir. Priča u zadatku je ovde samo okvir, a zbir nikad ne prelazi $10$; tekstualni zadaci s većim brojevima su tema Zadaci sa sabiranjem.",
     "mastery": [
       "sabira dva broja sa zbirom do $10$",
       "imenuje sabirke i zbir u zapisu sabiranja"
@@ -362,7 +362,7 @@
     "unit": "Brojevi",
     "kind": "procedure",
     "name": "Oduzimanje do 10",
-    "summary": "Oduzima u okviru $10$, u glavi, bez zapisivanja postupka. Uz to upoznaje znak $-$ i nazive umanjenik, umanjilac i razlika.",
+    "summary": "Oduzima u okviru $10$, u glavi, bez zapisivanja postupka. Uz to upoznaje znak $-$ i nazive umanjenik, umanjilac i razlika. Priča u zadatku je ovde samo okvir, a brojevi ostaju u okviru $10$; tekstualni zadaci s većim brojevima su tema Zadaci sa oduzimanjem.",
     "mastery": [
       "oduzima dva broja u okviru $10$",
       "imenuje umanjenik, umanjilac i razliku u zapisu oduzimanja"
@@ -523,7 +523,7 @@
     "unit": "Brojevi",
     "kind": "procedure",
     "name": "Brojanje unapred, unazad i sa preskokom",
-    "summary": "Nabraja brojeve unapred i unazad od bilo kog broja do $100$, i sa preskokom: za dva ($2$, $4$, $6$), za pet ili za deset ($10$, $20$, $30$). Od toga su lakši sledbenik, parni brojevi i pravila u nizu.",
+    "summary": "Nabraja brojeve unapred i unazad od bilo kog broja do $100$, i sa preskokom: za dva ($2$, $4$, $6$), za pet ili za deset ($10$, $20$, $30$). Preskok je uvek rečen u zadatku („broji za po dva“); kad preskok nije rečen, nego se pravilo niza traži iz samih brojeva, to je tema Pravilo u nizu.",
     "mastery": [
       "nastavlja brojati unapred od zadatog broja",
       "nastavlja brojati unazad od zadatog broja",
@@ -679,7 +679,7 @@
     "unit": "Brojevi",
     "kind": "reasoning",
     "name": "Pravilo u nizu",
-    "summary": "U započetom nizu brojeva, oblika ili slika uoči pravilo (na primer: svaki put dodaj $3$ ili oduzmi $2$) i odredi koji je sledeći član: posle $6$, $9$, $12$ dolazi $15$.",
+    "summary": "U započetom nizu brojeva, oblika ili slika uoči pravilo (na primer: svaki put dodaj $3$ ili oduzmi $2$) i odredi koji je sledeći član: posle $6$, $9$, $12$ dolazi $15$. Pravilo ovde nije rečeno u zadatku — zaključuje se iz datih članova; brojanje unapred, unazad i po unapred rečenom preskoku je tema Brojanje unapred, unazad i sa preskokom.",
     "mastery": [
       "uoči pravilo u započetom nizu",
       "određuje sledeći član niza",
@@ -761,7 +761,7 @@
     "unit": "Brojevi",
     "kind": "problem",
     "name": "Zadaci sa sabiranjem",
-    "summary": "Rešava tekstualni zadatak jednim sabiranjem: razume šta je dato i šta se traži, zapiše sabiranje i odgovori na pitanje iz zadatka.",
+    "summary": "Rešava tekstualni zadatak jednim sabiranjem: razume šta je dato i šta se traži, zapiše sabiranje i odgovori na pitanje iz zadatka. Potez je u razumevanju teksta, a brojevi mogu i da pređu $10$; sabiranje u glavi sa zbirom do $10$ je tema Sabiranje do 10.",
     "mastery": [
       "prepoznaje da se zadatak rešava sabiranjem",
       "zapisuje sabiranje i izračunava odgovor",
@@ -782,7 +782,7 @@
     "unit": "Brojevi",
     "kind": "problem",
     "name": "Zadaci sa oduzimanjem",
-    "summary": "Rešava tekstualni zadatak jednim oduzimanjem: koliko je ostalo kada se nešto uzme ili potroši, ili koliko čega ima više, a koliko manje.",
+    "summary": "Rešava tekstualni zadatak jednim oduzimanjem: koliko je ostalo kada se nešto uzme ili potroši, ili koliko čega ima više, a koliko manje. Potez je u razumevanju teksta, a brojevi mogu i da pređu $10$; oduzimanje u okviru $10$ u glavi je tema Oduzimanje do 10.",
     "mastery": [
       "prepoznaje da se zadatak rešava oduzimanjem",
       "zapisuje oduzimanje i izračunava odgovor",

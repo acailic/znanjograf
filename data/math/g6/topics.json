@@ -126,7 +126,7 @@
     "unit": "Racionalni brojevi",
     "kind": "procedure",
     "name": "Množenje i deljenje razlomaka",
-    "summary": "Proizvod razlomaka je razlomak čiji je brojilac proizvod brojilaca, a imenilac proizvod imenilaca; količnik se množi recipročnim razlomkom: $\\frac{2}{3} : \\frac{4}{5} = \\frac{2}{3} \\cdot \\frac{5}{4} = \\frac{5}{6}$.",
+    "summary": "Proizvod razlomaka je razlomak čiji je brojilac proizvod brojilaca, a imenilac proizvod imenilaca; količnik se množi recipročnim razlomkom: $\\frac{2}{3} : \\frac{4}{5} = \\frac{2}{3} \\cdot \\frac{5}{4} = \\frac{5}{6}$. Ovde se množe i dele dva data razlomka, bez stepena; kvadrat razlomka — broj pomnožen samim sobom, s izložiocem — je tema 7. razreda (Kvadrat racionalnog broja).",
     "mastery": [
       "pomnoži dva razlomka i skrati proizvod",
       "podeli razlomak razlomkom"
@@ -246,7 +246,7 @@
     "unit": "Racionalni brojevi",
     "kind": "concept",
     "name": "Koordinatni sistem",
-    "summary": "Koordinatni sistem čine dve ose koje se seku pod pravim uglom u koordinatnom početku; svaka tačka ima uređen par koordinata $(x, y)$: prva se čita na horizontalnoj, a druga na vertikalnoj osi.",
+    "summary": "Koordinatni sistem čine dve ose koje se seku pod pravim uglom u koordinatnom početku; svaka tačka ima uređen par koordinata $(x, y)$: prva se čita na horizontalnoj, a druga na vertikalnoj osi. Ovde se traži mesto i koordinate pojedinačne tačke — gde leži, koja je najniža, kako se poredaju; prikazivanje skupa podataka stubićima, tačkama ili linijom je tema Stubičasti, tačkasti i linijski dijagram.",
     "mastery": [
       "u koordinatnom sistemu nacrta tačku zadatih koordinata",
       "očita koordinate date tačke"
@@ -271,7 +271,7 @@
     "unit": "Racionalni brojevi",
     "kind": "procedure",
     "name": "Stubičasti, tačkasti i linijski dijagram",
-    "summary": "U koordinatnom sistemu podaci se prikazuju stubićima, tačkama ili tačkama spojenim u liniju; linijski dijagram pokazuje kako se veličina menja, a stubičasti poredi veličine.",
+    "summary": "U koordinatnom sistemu podaci se prikazuju stubićima, tačkama ili tačkama spojenim u liniju; linijski dijagram pokazuje kako se veličina menja, a stubičasti poredi veličine. Potez je prevesti podatke na dijagram: koliki je stubić, na koju oznaku pada tačka, koliko čega stoji na jedan kvadratić; mesto i koordinate pojedinačne tačke su tema Koordinatni sistem.",
     "mastery": [
       "date podatke prikaže stubičastim ili tačkastim dijagramom",
       "zavisnost između dveju veličina prikaže linijskim dijagramom"
@@ -311,7 +311,7 @@
     "unit": "Racionalni brojevi",
     "kind": "concept",
     "name": "Proporcija",
-    "summary": "Proporcija je jednakost dve razmere ($\\frac{a}{b} = \\frac{c}{d}$); u njoj je proizvod krajnjih članova jednak proizvodu srednjih ($a \\cdot d = b \\cdot c$), pa se iz tri poznata člana nalazi četvrti.",
+    "summary": "Proporcija je jednakost dve razmere ($\\frac{a}{b} = \\frac{c}{d}$); u njoj je proizvod krajnjih članova jednak proizvodu srednjih ($a \\cdot d = b \\cdot c$), pa se iz tri poznata člana nalazi četvrti. Ovde se radi s razmerama i njihovim članovima: proveriti da su dve razmere proporcionalne i naći nepoznati član (kao $2 : 5 = 8 : x$); prepoznavanje da dve veličine zavise jedna od druge, iz opisa ili tabele, je tema Direktna proporcionalnost.",
     "mastery": [
       "proveri da li su dve razmere proporcionalne",
       "nađe nepoznati član proporcije"
@@ -341,7 +341,7 @@
     "unit": "Racionalni brojevi",
     "kind": "procedure",
     "name": "Direktna proporcionalnost",
-    "summary": "Dve veličine direktno su proporcionalne kad se uvećanjem jedne druga uveća isti put: njihov količnik je stalan ($\\frac{y}{x} = k$). Zadatak se rešava proporcijom: $3$ kg koštaju $540$ dinara, koliko $5$ kg?",
+    "summary": "Dve veličine direktno su proporcionalne kad se uvećanjem jedne druga uveća isti put: njihov količnik je stalan ($\\frac{y}{x} = k$). Ova tema tu zavisnost prepoznaje iz opisa ili tabele (cena i masa, vreme i put) i rešava zadatak s njom, proporcijom: $3$ kg koštaju $540$ dinara, koliko $5$ kg? Računanje s razmerama i članovima proporcije samo po sebi je tema Proporcija.",
     "mastery": [
       "prepozna direktnu proporcionalnost iz opisa ili tabele",
       "reši zadatak s direktnom proporcionalnošću pomoću proporcije"
@@ -496,7 +496,7 @@
     "unit": "Trougao",
     "kind": "procedure",
     "name": "Konstrukcija trougla po zadatim elementima",
-    "summary": "Trougao se konstruiše iz tri zadata elementa: tri stranice, dve stranice i ugao između njih, stranica i dva ugla; pre crtanja proveri se mogu li biti trougao.",
+    "summary": "Trougao se konstruiše šestarom i lenjirom iz tri zadata elementa: tri stranice, dve stranice i ugao između njih, stranica i dva ugla; pre crtanja proveri se mogu li biti trougao. Ova tema je o samom postupku — koji luk, iz kog temena, kojim poluprečnikom, kojim redom; provera da li se od tri duži uopšte može složiti trougao, bez crtanja, uči se u 3. razredu (Konstrukcija trougla).",
     "mastery": [
       "konstruiše trougao iz tri zadate stranice",
       "konstruiše trougao iz dve stranice i ugla između njih"
@@ -516,7 +516,7 @@
     "unit": "Trougao",
     "kind": "reasoning",
     "name": "Podudarnost trouglova",
-    "summary": "Trouglovi su podudarni ako se poklapaju; to se utvrđuje stavovima $SSS$, $SUS$, $USU$ i $UUS$ bez poklapanja, a poklapaju se i odgovarajući elementi: stranice, uglovi i visine.",
+    "summary": "Trouglovi su podudarni ako se poklapaju; to se utvrđuje stavovima $SSS$, $SUS$, $USU$ i $UUS$ bez poklapanja, a poklapaju se i odgovarajući elementi: stranice, uglovi i visine. Ovde su u pitanju dva zasebno data trougla — da li su podudarni, kojim stavom, koliki su im elementi; stavovi u dokazima i konstrukcijama, gde su trouglovi delovi veće slike, su tema 7. razreda (Stavovi podudarnosti u dokazima i konstrukcijama).",
     "mastery": [
       "uoči odgovarajuće elemente podudarnih trouglova",
       "stavom podudarnosti utvrdi da li su dva trougla podudarna"
@@ -596,7 +596,7 @@
     "unit": "Četvorougao",
     "kind": "reasoning",
     "name": "Paralelogram: osobine i uslovi",
-    "summary": "Paralelogram ima naspravne stranice jednake i paralelne, naspramne uglove jednake i dijagonale koje se polove; četvorougao je paralelogram ako ispunjava bar jedan od tih uslova.",
+    "summary": "Paralelogram ima naspravne stranice jednake i paralelne, naspramne uglove jednake i dijagonale koje se polove; četvorougao je paralelogram ako ispunjava bar jedan od tih uslova. Ovde se osobinama računa i prepoznaje, bez crtanja: kolika je stranica, ugao ili polovina dijagonale, da li je četvorougao paralelogram; konstrukcija paralelograma i trapeza šestarom i lenjirom je tema Konstrukcija paralelograma i trapeza.",
     "mastery": [
       "koristi osobine paralelograma da nađe stranice, uglove ili delove dijagonala",
       "utvrdi da li je četvorougao paralelogram po datim uslovima"
@@ -641,7 +641,7 @@
     "unit": "Četvorougao",
     "kind": "procedure",
     "name": "Konstrukcija paralelograma i trapeza",
-    "summary": "Paralelogram se konstruiše iz dve susedne stranice i ugla između njih ili iz stranica i dijagonala, a trapez iz stranica i uglova; crta se kao i trougao, šestarom i lenjirom.",
+    "summary": "Paralelogram se konstruiše iz dve susedne stranice i ugla između njih ili iz stranica i dijagonala, a trapez iz stranica i uglova; crta se kao i trougao, šestarom i lenjirom. Ova tema je o postupku crtanja iz zadatih elemenata i o merama koje iz crteža proizlaze (obim, polovina dijagonale); osobine paralelograma i prepoznavanje četvorougla po uslovima su tema Paralelogram: osobine i uslovi.",
     "mastery": [
       "konstruiše paralelogram iz zadatih stranica i ugla",
       "konstruiše trapez iz zadatih elemenata"

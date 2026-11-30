@@ -494,7 +494,7 @@
     "unit": "Geometrija",
     "kind": "procedure",
     "name": "Konstrukcija trougla",
-    "summary": "Trougao sastavlja (konstruiše) lenjirom i šestarom kad su mu zadate tri stranice, i prepoznaje da li se od datih duži trougao može sastaviti.",
+    "summary": "Trougao sastavlja (konstruiše) lenjirom i šestarom kad su mu zadate tri stranice, i prepoznaje da li se od datih duži trougao može sastaviti. Potez je u proveri bez crtanja — je li zbir dveju duži veći od treće; sam postupak konstrukcije po elementima (stranice i uglovi, lukovi šestara, redosled koraka) je tema 6. razreda (Konstrukcija trougla po zadatim elementima).",
     "mastery": [
       "kaže koja se pomagala koriste za konstrukciju trougla sa zadatim stranicama",
       "proveri zbir dužina stranica i kaže da li se trougao može sastaviti"

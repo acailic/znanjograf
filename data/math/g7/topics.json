@@ -6,7 +6,7 @@
     "unit": "Realni brojevi",
     "kind": "procedure",
     "name": "Kvadrat racionalnog broja",
-    "summary": "Kvadrat broja je njegov proizvod sa samim sobom: $\\left(\\frac{2}{3}\\right)^2 = \\frac{4}{9}$, a $(-5)^2 = 25$. Kvadrat nikad nije negativan.",
+    "summary": "Kvadrat broja je njegov proizvod sa samim sobom: $\\left(\\frac{2}{3}\\right)^2 = \\frac{4}{9}$, a $(-5)^2 = 25$. Kvadrat nikad nije negativan. Ovde se broj množi samim sobom, s izložiocem $2$; množenje i deljenje dva različita razlomka, bez stepena, uči se u 6. razredu (Množenje i deljenje razlomaka).",
     "mastery": [
       "izračuna kvadrat razlomka, decimalnog broja i negativnog broja",
       "nađe broj čiji je kvadrat dati pozitivni racionalan broj, ako postoji"
@@ -26,7 +26,7 @@
     "unit": "Realni brojevi",
     "kind": "concept",
     "name": "Jednačina x² = a i novi brojevi",
-    "summary": "Jednačina $x^2 = a$ za $a > 0$ ima dva rešenja, $\\sqrt{a}$ i $-\\sqrt{a}$, za $a = 0$ jedno, a za $a < 0$ nijedno. Za $a = 2$ rešenja nisu racionalni brojevi, pa nastaje potreba za novim brojevima.",
+    "summary": "Jednačina $x^2 = a$ za $a > 0$ ima dva rešenja, $\\sqrt{a}$ i $-\\sqrt{a}$, za $a = 0$ jedno, a za $a < 0$ nijedno. Za $a = 2$ rešenja nisu racionalni brojevi, pa nastaje potreba za novim brojevima. Ovde se traži koji broj na kvadrat daje $a$ — koliko rešenja ima i koja su (na primer stranica kvadrata iz površine); izračunavanje vrednosti korena datog broja je tema Kvadratni koren.",
     "mastery": [
       "reši jednačinu $x^2 = a$ kad je $a$ kvadrat racionalnog broja",
       "kaže za koje $a$ jednačina $x^2 = a$ nema rešenja među racionalnim brojevima"
@@ -46,7 +46,7 @@
     "unit": "Realni brojevi",
     "kind": "concept",
     "name": "Realni brojevi i brojevna prava",
-    "summary": "Realni brojevi su racionalni i iracionalni brojevi zajedno. Svaki realan broj ima tačno jednu tačku na brojevnoj pravoj i obrnuto; iracionalni se mogu zapisati samo beskonačnim neperiodičnim decimalama ($\\sqrt{2} = 1{,}4142\\ldots$).",
+    "summary": "Realni brojevi su racionalni i iracionalni brojevi zajedno. Svaki realan broj ima tačno jednu tačku na brojevnoj pravoj i obrnuto; iracionalni se mogu zapisati samo beskonačnim neperiodičnim decimalama ($\\sqrt{2} = 1{,}4142\\ldots$). Ovde se brojevi razvrstavaju — koji je racionalan, a koji iracionalan — i određuje gde na pravoj leži, pa i broj zapisan s korenom (između koja dva uzastopna cela broja, koji leži između ostalih); samo izračunavanje korena je tema Kvadratni koren.",
     "mastery": [
       "razlikuje racionalan od iracionalnog broja",
       "na brojevnoj pravoj nađe približno mesto datog iracionalnog broja"
@@ -66,7 +66,7 @@
     "unit": "Realni brojevi",
     "kind": "procedure",
     "name": "Kvadratni koren",
-    "summary": "Kvadratni koren nenegativnog broja $a$ je nenegativan broj čiji je kvadrat $a$ ($\\sqrt{25} = 5$). Za svaki realan broj važi $\\sqrt{a^2} = |a|$.",
+    "summary": "Kvadratni koren nenegativnog broja $a$ je nenegativan broj čiji je kvadrat $a$ ($\\sqrt{25} = 5$). Za svaki realan broj važi $\\sqrt{a^2} = |a|$. Ovde je odgovor vrednost korena datog broja — tačna, približna ili kroz pravilo $\\sqrt{a^2} = |a|$; koliko rešenja ima jednačina $x^2 = a$ je tema Jednačina $x^2 = a$ i novi brojevi, a racionalan ili iracionalan broj i njegovo mesto na brojevnoj pravoj — tema Realni brojevi i brojevna prava.",
     "mastery": [
       "izračuna koren potpunog kvadrata",
       "pojednostavi $\\sqrt{a^2}$ za dati pozitivan i negativan $a$"
@@ -106,7 +106,7 @@
     "unit": "Realni brojevi",
     "kind": "procedure",
     "name": "Stepen s prirodnim izložiocem",
-    "summary": "Stepen $a^n$ je proizvod $n$ jednakih činilaca $a$. Pri množenju stepeni istog osnova izložioci se sabiraju, pri deljenju oduzimaju, a stepen stepena ima proizvod izložilaca: $a^m \\cdot a^n = a^{m+n}$, $(a^m)^n = a^{mn}$.",
+    "summary": "Stepen $a^n$ je proizvod $n$ jednakih činilaca $a$. Pri množenju stepeni istog osnova izložioci se sabiraju, pri deljenju oduzimaju, a stepen stepena ima proizvod izložilaca: $a^m \\cdot a^n = a^{m+n}$, $(a^m)^n = a^{mn}$. U zadacima iz života odgovor je ovde sam stepen (zapremina kocke $a^3$, površina kvadrata $a^2$); sastavljanje izraza s korenom za meru u situaciji i zaokruživanje rezultata su tema Problem iz života izrazom s realnim brojevima.",
     "mastery": [
       "izračuna stepen realnog broja s prirodnim izložiocem",
       "pojednostavi izraz sa stepenima pomoću svojstava"
@@ -146,7 +146,7 @@
     "unit": "Realni brojevi",
     "kind": "problem",
     "name": "Problem iz života izrazom s realnim brojevima",
-    "summary": "Za problem iz života sastavlja se brojevni izraz s realnim brojevima (dijagonala kvadrata, visina trougla), izračuna se njegova vrednost i zaokruži onoliko koliko situacija traži.",
+    "summary": "Za problem iz života sastavlja se brojevni izraz s realnim brojevima (dijagonala kvadrata, visina trougla), izračuna se njegova vrednost i zaokruži onoliko koliko situacija traži. Potez je sastaviti izraz s korenom za meru u situaciji, uz zaokruživanje, a u izrazu su samo brojevi, bez slova; pravila o stepenima su tema Stepen s prirodnim izložiocem, a izrazi s promenljivom — monomi i polinomi — tema Monomi i polinomi.",
     "mastery": [
       "za dati problem sastavi izraz s kvadratom ili korenom i izračuna ga",
       "rezultat zaokruži i protumači u kontekstu problema"
@@ -301,7 +301,7 @@
     "unit": "Celi algebarski izrazi",
     "kind": "concept",
     "name": "Monomi i polinomi",
-    "summary": "Monom je proizvod broja i promenljivih ($-3x^2y$), a polinom zbir monoma ($2x^2 - 5x + 1$). Sređeni oblik ima po jedan monom svakog stepena, poredane od najvećeg.",
+    "summary": "Monom je proizvod broja i promenljivih ($-3x^2y$), a polinom zbir monoma ($2x^2 - 5x + 1$). Sređeni oblik ima po jedan monom svakog stepena, poredane od najvećeg. Ovde se sređuju i imenuju izrazi s promenljivom (slovom); brojevni izraz s korenom, za situaciju iz života, je tema Problem iz života izrazom s realnim brojevima.",
     "mastery": [
       "prepozna monom i polinom i imenuje njihove članove",
       "polinom dovede u sređeni oblik"
@@ -401,7 +401,7 @@
     "unit": "Mnogougao",
     "kind": "concept",
     "name": "Mnogougao i vrste mnogouglova",
-    "summary": "Mnogougao je deo ravni oivičen izlomljenom linijom; ima temena, stranice i uglove. Može biti konveksan ili nekonveksan, a pravilan je kad su mu sve stranice i svi uglovi jednaki.",
+    "summary": "Mnogougao je deo ravni oivičen izlomljenom linijom; ima temena, stranice i uglove. Može biti konveksan ili nekonveksan, a pravilan je kad su mu sve stranice i svi uglovi jednaki. Ovde se mnogougao prepoznaje i imenuje — koji je to oblik, konveksan ili nekonveksan, koliko ima čega — i određuje pojedinačni ugao u nekonveksnom ili složenom obliku; opšti obrasci za zbir svih uglova i za broj dijagonala su tema Zbir uglova i broj dijagonala mnogougla.",
     "mastery": [
       "imenuje mnogougao po broju stranica i njegove elemente",
       "razlikuje konveksan od nekonveksnog i pravilan od nepravilnog mnogougla"
@@ -421,7 +421,7 @@
     "unit": "Mnogougao",
     "kind": "reasoning",
     "name": "Zbir uglova i broj dijagonala mnogougla",
-    "summary": "Zbir unutrašnjih uglova mnogougla s $n$ stranica je $(n - 2) \\cdot 180^\\circ$, jer se dijagonalama iz jednog temena deli na $n - 2$ trougla; dijagonala ima $\\frac{n(n - 3)}{2}$.",
+    "summary": "Zbir unutrašnjih uglova mnogougla s $n$ stranica je $(n - 2) \\cdot 180^\\circ$, jer se dijagonalama iz jednog temena deli na $n - 2$ trougla; dijagonala ima $\\frac{n(n - 3)}{2}$. Ovde se računa po obrascu za ceo mnogougao: zbir svih uglova, koliko dijagonala, koliko stranica iz zbira, nedostajući ugao preko zbira; prepoznavanje i vrste mnogouglova su tema Mnogougao i vrste mnogouglova.",
     "mastery": [
       "izračuna zbir uglova mnogougla s $n$ stranica",
       "izračuna broj dijagonala i nađe broj stranica iz zbira uglova"
@@ -506,7 +506,7 @@
     "unit": "Mnogougao",
     "kind": "reasoning",
     "name": "Stavovi podudarnosti u dokazima i konstrukcijama",
-    "summary": "Stavovi o podudarnosti trouglova koriste se da se dokažu jednostavnija tvrđenja o jednakosti stranica ili uglova i pri konstrukcijama: prvo se nađe trougao po stavu, pa se zaključi o njegovim elementima.",
+    "summary": "Stavovi o podudarnosti trouglova koriste se da se dokažu jednostavnija tvrđenja o jednakosti stranica ili uglova i pri konstrukcijama: prvo se nađe trougao po stavu, pa se zaključi o njegovim elementima. Ovde su trouglovi delovi jedne slike ili korak u konstrukciji — dijagonala, simetrala, normale — i stav se iz slike prepoznaje i primenjuje; podudarnost dva zasebno data trougla, data sama za sebe, uči se u 6. razredu (Podudarnost trouglova).",
     "mastery": [
       "stavom podudarnosti dokaže jednostavno tvrđenje o jednakosti stranica ili uglova",
       "koristi stavove podudarnosti pri konstrukciji zadatog trougla"
@@ -526,7 +526,7 @@
     "unit": "Krug",
     "kind": "reasoning",
     "name": "Centralni i periferijski ugao",
-    "summary": "Centralni ugao ima vrh u centru kruga, a periferijski na kružnici. Periferijski ugao nad istim lukom jednak je polovini centralnog ugla, pa su svi periferijski uglovi nad istim lukom jednaki.",
+    "summary": "Centralni ugao ima vrh u centru kruga, a periferijski na kružnici. Periferijski ugao nad istim lukom jednak je polovini centralnog ugla, pa su svi periferijski uglovi nad istim lukom jednaki. Ovde je polazna veza uglova nad istim lukom — iz nje se nalazi ugao, ali i tetiva ili poluprečnik; obim kruga i dužina luka po obrascu su tema Obim kruga i dužina kružnog luka.",
     "mastery": [
       "iz mere centralnog ugla nađe meru periferijskog nad istim lukom i obrnuto",
       "primeni jednakost periferijskih uglova nad istim lukom u zadatku"
@@ -546,7 +546,7 @@
     "unit": "Krug",
     "kind": "procedure",
     "name": "Obim kruga i dužina kružnog luka",
-    "summary": "Obim kruga je $O = 2r\\pi$, gde je $\\pi$ odnos obima i prečnika. Luk od $n^\\circ$ ima dužinu $\\frac{n}{360} \\cdot 2r\\pi$.",
+    "summary": "Obim kruga je $O = 2r\\pi$, gde je $\\pi$ odnos obima i prečnika. Luk od $n^\\circ$ ima dužinu $\\frac{n}{360} \\cdot 2r\\pi$. Odgovor je ovde dužina — obim, luk, put obalom u metrima — makar se do ugla luka došlo preko periferijskog ugla; veza centralnog i periferijskog ugla nad istim lukom je tema Centralni i periferijski ugao.",
     "mastery": [
       "izračuna obim kruga iz poluprečnika ili prečnika",
       "izračuna dužinu kružnog luka"

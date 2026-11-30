@@ -3,11 +3,16 @@
     "id": "mat-deljivost-po-poslednjim-ciframa-q1",
     "topic": "mat-deljivost-po-poslednjim-ciframa",
     "level": "basic",
-    "type": "numeric",
-    "prompt": "Koliko od brojeva $3485$, $7060$, $8527$ i $9314$ je deljivo sa $5$? Upiši broj.",
-    "answer": "2",
-    "check": "(+ (- 1 (min 1 (mod 3485 5))) (- 1 (min 1 (mod 7060 5))) (- 1 (min 1 (mod 8527 5))) (- 1 (min 1 (mod 9314 5))))",
-    "explanation": "Broj je deljiv sa $5$ ako mu je poslednja cifra $0$ ili $5$. Poslednje cifre su $5$, $0$, $7$ i $4$, pa su $3485$ i $7060$ deljivi sa $5$, a $8527$ i $9314$ nisu. Deljivih brojeva ima $2$."
+    "type": "choice",
+    "prompt": "Da li je broj $3485$ deljiv sa $5$?",
+    "choices": [
+      {"id": "a", "text": "Da, jer se završava cifrom $5$."},
+      {"id": "b", "text": "Ne, jer se ne završava cifrom $0$."},
+      {"id": "c", "text": "Ne može se zaključiti iz poslednje cifre."}
+    ],
+    "answer": "a",
+    "check": "Da, jer se završava cifrom $5$.",
+    "explanation": "Broj je deljiv sa $5$ ako mu je poslednja cifra $0$ ili $5$. Broj $3485$ se završava cifrom $5$, pa je deljiv sa $5$."
   },
   {
     "id": "mat-deljivost-po-poslednjim-ciframa-q2",
@@ -120,10 +125,10 @@
     "topic": "mat-prosti-i-slozeni-brojevi",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Koliko prostih brojeva ima među brojevima $11$, $13$, $15$ i $19$? Upiši broj.",
+    "prompt": "Koji od brojeva $3$, $4$, $6$ i $8$ ima tačno dva pozitivna delioca? Upiši broj.",
     "answer": "3",
-    "check": "(+ 1 1 1)",
-    "explanation": "Prost broj ima tačno dva delioca: jedinicu i samog sebe. Brojevi $11$, $13$ i $19$ su prosti, a $15 = 3 \\cdot 5$ ima još delioce $3$ i $5$, pa je složen. Prostih brojeva ima $3$."
+    "check": "3",
+    "explanation": "Prost broj ima tačno dva pozitivna delioca: $1$ i samog sebe. Broj $3$ ima delioce $1$ i $3$, dok brojevi $4$, $6$ i $8$ imaju više od dva pozitivna delioca. Zato je odgovor $3$."
   },
   {
     "id": "mat-prosti-i-slozeni-brojevi-q2",
@@ -178,10 +183,10 @@
     "topic": "mat-rastavljanje-na-proste-cinioce",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Rastavi broj $24$ na proste činioce i saberi sve činioce iz tog zapisa. Upiši zbir.",
-    "answer": "9",
-    "check": "(+ 2 2 2 3)",
-    "explanation": "$24 = 2 \\cdot 12 = 2 \\cdot 2 \\cdot 6 = 2 \\cdot 2 \\cdot 2 \\cdot 3$. Zbir prostih činilaca je $2 + 2 + 2 + 3 = 9$."
+    "prompt": "U rastavljanju broja $24$ na proste činioce zapisano je $24 = 2 \\cdot 2 \\cdot 2 \\cdot 3$. Koliko puta je napisan činilac $2$? Upiši broj.",
+    "answer": "3",
+    "check": "(+ 1 1 1)",
+    "explanation": "U datom rastavljanju činilac $2$ je napisan tri puta."
   },
   {
     "id": "mat-rastavljanje-na-proste-cinioce-q2",
@@ -430,10 +435,10 @@
     "topic": "mat-linearna-jednacina-i-nejednacina",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Mila je u kiosku platila $135$ dinara za $3$ iste sveske i pribor za crtanje od $45$ dinara. Neka je $x$ cena jedne sveske; tada važi jednačina $3 \\cdot x + 45 = 135$. Reši je i izračunaj koliko koštaju $2$ takve sveske. Upiši broj dinara.",
+    "prompt": "Reši linearnu jednačinu $3 \\cdot x + 45 = 135$. Zatim izračunaj $2 \\cdot x$. Upiši broj.",
     "answer": "60",
     "check": "(* 2 (/ (- 135 45) 3))",
-    "explanation": "Iz jednačine je $3 \\cdot x = 135 - 45 = 90$, pa je $x = 90 : 3 = 30$: jedna sveska košta $30$ dinara. Dve sveske koštaju $2 \\cdot 30 = 60$ dinara. Provera: $3 \\cdot 30 + 45 = 135$."
+    "explanation": "Iz jednačine dobijamo $3 \\cdot x = 135 - 45 = 90$, pa je $x = 90 : 3 = 30$. Zato je $2 \\cdot x = 2 \\cdot 30 = 60$."
   },
   {
     "id": "mat-linearna-jednacina-i-nejednacina-q4",
@@ -449,39 +454,49 @@
     "id": "mat-zadaci-jednacinom-ili-nejednacinom-q1",
     "topic": "mat-zadaci-jednacinom-ili-nejednacinom",
     "level": "basic",
-    "type": "numeric",
-    "prompt": "Luka je na štandu kupio nekoliko sličica po $6$ dinara i platio ukupno $42$ dinara. Reši zadatak jednačinom i nađi koliko sličica je kupio. Upiši broj.",
-    "answer": "7",
-    "check": "(/ 42 6)",
-    "explanation": "Neka je $x$ broj sličica. Jednačina glasi $6 \\cdot x = 42$, pa je $x = 42 : 6 = 7$. Provera: $6 \\cdot 7 = 42$ dinara."
+    "type": "choice",
+    "prompt": "Mila kupuje sličice po $6$ dinara i ukupno plaća $42$ dinara. Važi jednačina $6 \\cdot x = 42$, gde je $x$ broj sličica. Da li je $x=7$ rešenje?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Da."
+      },
+      {
+        "id": "b",
+        "text": "Ne."
+      },
+      {
+        "id": "c",
+        "text": "Ne može se proveriti."
+      }
+    ],
+    "answer": "a",
+    "check": "Da.",
+    "explanation": "Uvrštavanjem dobijamo $6 \\cdot 7 = 42$, pa je $x=7$ rešenje jednačine."
   },
   {
     "id": "mat-zadaci-jednacinom-ili-nejednacinom-q2",
     "topic": "mat-zadaci-jednacinom-ili-nejednacinom",
     "level": "basic",
     "type": "choice",
-    "prompt": "Mila je kupila nekoliko jednakih sličica i jedan album od $120$ dinara. Sličica košta $15$ dinara, a Mila je ukupno platila $195$ dinara. Zadatak je rešen jednačinom $15 \\cdot x + 120 = 195$, čije je rešenje $x = 5$. Šta u zadatku odgovara broju $5$?",
+    "prompt": "Luka treba da skupi najmanje $12$ sličica. Uslov je $x \\ge 12$, gde je $x$ broj sličica koje je skupio. Da li $x=13$ zadovoljava uslov?",
     "choices": [
       {
         "id": "a",
-        "text": "Mila je kupila $5$ sličica."
+        "text": "Ne može se proveriti."
       },
       {
         "id": "b",
-        "text": "Jedna sličica košta $5$ dinara."
+        "text": "Ne."
       },
       {
         "id": "c",
-        "text": "Mila je za sličice platila $5$ dinara."
-      },
-      {
-        "id": "d",
-        "text": "Album košta $5$ dinara."
+        "text": "Da."
       }
     ],
-    "answer": "a",
-    "check": "Mila je kupila $5$ sličica.",
-    "explanation": "U jednačini se $15$, cena jedne sličice, množi sa $x$, pa $x$ označava broj sličica koje Mila kupuje. Rešenje $x = 5$ znači da je Mila kupila $5$ sličica, a provera je $15 \\cdot 5 + 120 = 195$."
+    "answer": "c",
+    "check": "Da.",
+    "explanation": "Pošto je $13 \\ge 12$, broj $13$ zadovoljava uslov."
   },
   {
     "id": "mat-zadaci-jednacinom-ili-nejednacinom-q3",
@@ -694,24 +709,24 @@
     "topic": "mat-paralelna-prava-konstrukcija",
     "level": "basic",
     "type": "choice",
-    "prompt": "Data je prava $p$ i tačka $T$ van nje. Pravu kroz $T$ paralelnu s $p$ crtaš lenjirom i pravouglim trouglom. Kraću stranicu trougla prislonio si uz pravu $p$, a lenjir uz dužu stranicu trougla. Koji je sledeći korak?",
+    "prompt": "Za konstrukciju paralele kroz tačku $T$ trougao klizi duž nepomičnog lenjira. Koji par pribora koristiš u tom postupku?",
     "choices": [
       {
         "id": "a",
-        "text": "Držim lenjir mirno i pomeram trougao duž lenjira dok kraća stranica ne dođe do tačke $T$, pa uz kraću stranicu trougla povučem pravu."
+        "text": "Pravouglim trouglom i lenjirom."
       },
       {
         "id": "b",
-        "text": "Držim trougao mirno i pomeram lenjir dok ne dođe do tačke $T$, pa uz lenjir povučem pravu."
+        "text": "Šestarom i ugaonim merilom."
       },
       {
         "id": "c",
-        "text": "Pomeram trougao duž lenjira dok kraća stranica ne dođe do tačke $T$, pa uz dužu stranicu trougla povučem pravu."
+        "text": "Dva šestara."
       }
     ],
     "answer": "a",
-    "check": "Držim lenjir mirno i pomeram trougao duž lenjira dok kraća stranica ne dođe do tačke $T$, pa uz kraću stranicu trougla povučem pravu.",
-    "explanation": "Lenjir stoji mirno, a trougao se pomera duž njega, pa kraća stranica ostaje paralelna s pravom $p$. Kad ona dođe do tačke $T$, uz nju povučem pravu kroz $T$ paralelnu s $p$. Pomeranjem lenjira ili crtanjem uz dužu stranicu ne bi se dobila prava paralelna s $p$."
+    "check": "Pravouglim trouglom i lenjirom.",
+    "explanation": "Pravougli trougao se pomera duž lenjira koji ostaje nepomičan. Tako njegova stranica zadržava pravac prave $p$ i može se kroz tačku $T$ povući paralela."
   },
   {
     "id": "mat-paralelna-prava-konstrukcija-q2",
@@ -912,10 +927,10 @@
     "topic": "mat-centralna-simetrija-i-translacija",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Duž $AB$ duga je $4\\text{ cm}$. Translacijom se ona pomera na drugo mesto, pa se dobija duž $CD$. Koliko su zajedno dugačke duži $AB$ i $CD$? Upiši broj u centimetrima.",
-    "answer": "8",
-    "check": "(+ 4 4)",
-    "explanation": "Translacijom svaka tačka prelazi isti put u istom smeru, pa duž menja mesto, ali ne i dužinu. Duž $CD$ je duga $4\\text{ cm}$ kao i duž $AB$, pa su zajedno dugačke $4 + 4 = 8\\text{ cm}$."
+    "prompt": "Duž $AB$ duga je $4\\text{ cm}$. Translacijom ona prelazi u duž $CD$. Koliko centimetara je duga duž $CD$? Upiši broj.",
+    "answer": "4",
+    "check": "4",
+    "explanation": "Translacija menja položaj duži, ali ne i njenu dužinu, pa je $CD = AB = 4\\text{ cm}$."
   },
   {
     "id": "mat-centralna-simetrija-i-translacija-q3",
@@ -1023,25 +1038,11 @@
     "id": "mat-merenje-ugla-i-crtanje-ugla-q2",
     "topic": "mat-merenje-ugla-i-crtanje-ugla",
     "level": "basic",
-    "type": "choice",
-    "prompt": "Zadat je jedan krak ugla i na njemu je obeležen vrh $O$. Treba nacrtati ugao od $60^\\circ$ s tim vrhom i tim krakom, ugaonim merilom (transporterom). Sredinu merila stavio si na $O$, a nultu crticu na zadati krak. Koji je sledeći korak?",
-    "choices": [
-      {
-        "id": "a",
-        "text": "Obeležim tačku kod broja $60$ na drugoj skali, onoj čija nula nije na zadatom kraku, i spojim je s $O$."
-      },
-      {
-        "id": "b",
-        "text": "Obeležim tačku kod broja $60$ na skali čija nula leži na zadatom kraku i spojim je s $O$."
-      },
-      {
-        "id": "c",
-        "text": "Obeležim bilo koju tačku na kružnoj skali merila i spojim je s $O$."
-      }
-    ],
-    "answer": "b",
-    "check": "Obeležim tačku kod broja $60$ na skali čija nula leži na zadatom kraku i spojim je s $O$.",
-    "explanation": "Mera ugla se očitava na skali čija nula leži na zadatom kraku: obeležim $60$ na toj skali i spojim tu tačku s vrhom $O$. Broj $60$ na drugoj skali dao bi ugao od $120^\\circ$, a bilo koja druga tačka ne daje ugao od $60^\\circ$."
+    "type": "numeric",
+    "prompt": "Jedan krak ugla leži na nultoj crti transportera. Drugi prolazi kroz oznaku $60^\\circ$ na istoj skali. Kolika je mera ugla? Upiši broj stepeni.",
+    "answer": "60",
+    "check": "60",
+    "explanation": "Drugi krak prolazi kroz oznaku $60^\\circ$ na skali, pa ugao meri $60^\\circ$."
   },
   {
     "id": "mat-merenje-ugla-i-crtanje-ugla-q3",
@@ -1222,7 +1223,7 @@
     "topic": "mat-razlomak-oblika-a-preko-b",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Lena je nacrtala deo brojevne poluprave od $0$ do $3$ i svaki ceo deo podeljila na četiri jednaka dela. Njena tačka označava jedan razlomak. Koji je to razlomak? Upiši razlomak čiji je imenilac $4$.",
+    "prompt": "Brojevna poluprava ima označene brojeve $0$, $1$, $2$ i $3$. Rastojanje između susednih celih brojeva podeljeno je na četiri jednaka dela. Tačka označava jedan razlomak. Dodaj tom broju $\\frac{3}{4}$. Upiši zbir kao razlomak čiji je imenilac $4$.",
     "figure": {
       "kind": "numberline",
       "min": 0,
@@ -1233,9 +1234,9 @@
       "alt": "Deo brojevne poluprave sa brojevima 0, 1, 2 i 3, sa crticama na svaku četvrtinu. Tačka stoji na trećoj crtici posle broja 1.",
       "subticks": 4
     },
-    "answer": "7/4",
-    "check": "(/ 7 4)",
-    "explanation": "Od $0$ do $1$ ima četiri četvrtine, to jest $\\frac{4}{4}$. Od $1$ do tačke ima još tri četvrtine. Zajedno je to $\\frac{7}{4}$."
+    "answer": "10/4",
+    "check": "(+ (/ 7 4) (/ 3 4))",
+    "explanation": "Tačka stoji na trećoj četvrtini posle $1$, pa označava $\\frac{7}{4}$. Kada dodamo $\\frac{3}{4}$, dobijamo $\\frac{7}{4} + \\frac{3}{4} = \\frac{10}{4}$."
   },
   {
     "id": "mat-mesoviti-broj-q1",
@@ -1286,28 +1287,28 @@
     "topic": "mat-mesoviti-broj",
     "level": "standard",
     "type": "choice",
-    "prompt": "Na slici je deo brojevne poluprave u kome je svaki ceo deo podeljen na pet jednakih delova. Tačka označava jedan razlomak. Koji mešoviti broj je jednak tom razlomku?",
+    "prompt": "Na slici je deo brojevne poluprave u kome je svaki ceo deo podeljen na pet jednakih delova. Tačka označava jedan razlomak. Pomerili smo je udesno za $\\frac{2}{5}$. Koji mešoviti broj označava novi položaj?",
     "choices": [
       {
         "id": "a",
-        "text": "$2\\frac{1}{5}$"
-      },
-      {
-        "id": "b",
-        "text": "$2\\frac{3}{5}$"
-      },
-      {
-        "id": "c",
         "text": "$2\\frac{2}{5}$"
       },
       {
+        "id": "b",
+        "text": "$2\\frac{4}{5}$"
+      },
+      {
+        "id": "c",
+        "text": "$2\\frac{1}{5}$"
+      },
+      {
         "id": "d",
-        "text": "$1\\frac{2}{5}$"
+        "text": "$3\\frac{2}{5}$"
       }
     ],
-    "answer": "c",
-    "check": "2\\frac{2}{5}",
-    "explanation": "Od $0$ do $2$ ima $10$ petina, a do tačke još $2$, pa tačka označava $\\frac{12}{5}$. $12 : 5 = 2$ i ostatak $2$, pa je $\\frac{12}{5} = 2\\frac{2}{5}$.",
+    "answer": "b",
+    "check": "2\\frac{4}{5}",
+    "explanation": "Od $0$ do $2$ ima $10$ petina, a do tačke još $2$, pa tačka označava $\\frac{12}{5}$. Kada dodamo $\\frac{2}{5}$, dobijamo $\\frac{14}{5}$. Pošto je $14 : 5 = 2$ i ostatak je $4$, to je mešoviti broj $2\\frac{4}{5}$.",
     "figure": {
       "kind": "numberline",
       "min": 0,
@@ -1334,10 +1335,10 @@
     "topic": "mat-prosirivanje-i-skracivanje-razlomka",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Skrati razlomak $\\frac{36}{48}$ najvećim zajedničkim deliocem. Koliki je zbir brojioca i imenioca razlomka koji si dobio? Upiši broj.",
-    "answer": "7",
-    "check": "(+ 3 4)",
-    "explanation": "Najveći zajednički delilac brojeva $36$ i $48$ je $12$. Podeli brojilac i imenilac sa $12$: $36 : 12 = 3$ i $48 : 12 = 4$. Dobija se $\\frac{3}{4}$, a zbir brojioca i imenioca je $3 + 4 = 7$."
+    "prompt": "Skrati razlomak $\\frac{36}{48}$ najvećim zajedničkim deliocem. Upiši dobijeni razlomak.",
+    "answer": "3/4",
+    "check": "(/ 3 4)",
+    "explanation": "Najveći zajednički delilac brojeva $36$ i $48$ je $12$. Podeli brojilac i imenilac sa $12$: $36 : 12 = 3$ i $48 : 12 = 4$. Dobija se razlomak $\\frac{3}{4}$."
   },
   {
     "id": "mat-prosirivanje-i-skracivanje-razlomka-q3",
@@ -1364,10 +1365,10 @@
     "topic": "mat-uporedjivanje-razlomaka-razliciti-imenioci",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Uporedi razlomke $\\frac{3}{4}$ i $\\frac{5}{6}$ tako što ćeš ih proširiti na imenilac $12$. Koliki je tada brojilac većeg razlomka? Upiši ga.",
-    "answer": "10",
-    "check": "(max (* 3 3) (* 5 2))",
-    "explanation": "Proširi oba razlomka na imenilac $12$: $\\frac{3}{4} = \\frac{9}{12}$, a $\\frac{5}{6} = \\frac{10}{12}$. Pošto je $10 > 9$, veći je $\\frac{5}{6}$, pa je brojilac većeg razlomka $10$."
+    "prompt": "Da bi uporedio razlomke $\\frac{3}{4}$ i $\\frac{5}{6}$, na koji najmanji zajednički imenilac možeš da ih proširiš? Upiši broj.",
+    "answer": "12",
+    "check": "(lcm 4 6)",
+    "explanation": "Broj $12$ je najmanji zajednički imenilac jer je deljiv i sa $4$ i sa $6$."
   },
   {
     "id": "mat-uporedjivanje-razlomaka-razliciti-imenioci-q2",
@@ -1703,10 +1704,10 @@
     "topic": "mat-razmera",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Ana i Luka imaju ukupno $35$ sličica i dele ih u razmeri $3 : 4$ (Ana dobija $3$ dela, a Luka $4$ takva dela). Koliko sličica ima u jednom delu? Upiši broj.",
-    "answer": "5",
-    "check": "(/ 35 (+ 3 4))",
-    "explanation": "Zajedno ima $3 + 4 = 7$ jednakih delova, pa jedan deo broji $35 : 7 = 5$ sličica."
+    "prompt": "Razmera je $3 : 4$. Koliko jednakih delova predstavlja celina? Upiši broj.",
+    "answer": "7",
+    "check": "(+ 3 4)",
+    "explanation": "U razmeri $3 : 4$ celina se sastoji od $3 + 4 = 7$ jednakih delova."
   },
   {
     "id": "mat-razmera-q3",
@@ -1743,7 +1744,7 @@
     "topic": "mat-aritmeticka-sredina",
     "level": "basic",
     "type": "choice",
-    "prompt": "Pet učenika je na kvizu osvojilo $8$, $6$, $10$, $6$ i $15$ poena. Kolika je aritmetička sredina tih poena?",
+    "prompt": "Zbir pet brojeva je $45$. Kolika je njihova aritmetička sredina?",
     "choices": [
       {
         "id": "a",
@@ -1751,7 +1752,7 @@
       },
       {
         "id": "b",
-        "text": "$8$"
+        "text": "$5$"
       },
       {
         "id": "c",
@@ -1759,8 +1760,8 @@
       }
     ],
     "answer": "c",
-    "check": "(mean 8 6 10 6 15)",
-    "explanation": "Zbir poena je $8 + 6 + 10 + 6 + 15 = 45$. Učenika ima $5$, pa je aritmetička sredina $45 : 5 = 9$ poena."
+    "check": "(/ 45 5)",
+    "explanation": "Aritmetička sredina je zbir podeljen brojem podataka: $45 : 5 = 9$."
   },
   {
     "id": "mat-aritmeticka-sredina-q3",
@@ -2181,25 +2182,11 @@
     "id": "mat-simetrala-duzi-i-simetrala-ugla-q2",
     "topic": "mat-simetrala-duzi-i-simetrala-ugla",
     "level": "basic",
-    "type": "choice",
-    "prompt": "Nacrtao si duž $AB$ i treba ti njena simetrala. Šestarom si otvorio otvor veći od pola duži, stavio iglu u $A$ i opišao luk; istim otvorom si sa centrom u $B$ opišao drugi luk. Koji je sledeći korak?",
-    "choices": [
-      {
-        "id": "a",
-        "text": "Lenjirom spojim dve tačke u kojima se lukovi seku; ta prava je simetrala duži $AB$."
-      },
-      {
-        "id": "b",
-        "text": "Lenjirom nađem sredinu duži $AB$ i kroz nju povučem bilo koju pravu."
-      },
-      {
-        "id": "c",
-        "text": "Lenjirom spojim jednu tačku u kojoj se lukovi seku s temenom $A$; ta prava je simetrala duži $AB$."
-      }
-    ],
-    "answer": "a",
-    "check": "Lenjirom spojim dve tačke u kojima se lukovi seku; ta prava je simetrala duži $AB$.",
-    "explanation": "Lukovi sa centrima u $A$ i $B$, opisani istim otvorom, seku se u dve tačke. Svaka od njih jednako je udaljena od $A$ i od $B$, pa prava kroz obe tačke seče duž $AB$ u sredini i normalna je na nju: to je simetrala."
+    "type": "numeric",
+    "prompt": "Tačka $P$ pripada simetrali duži $AB$. Ako je $PB=6\\text{ cm}$, koliko je duga duž $PA$? Upiši broj centimetara.",
+    "answer": "6",
+    "check": "6",
+    "explanation": "Svaka tačka simetrale duži jednako je udaljena od njenih krajeva, pa je $PA=PB=6\\text{ cm}$."
   },
   {
     "id": "mat-simetrala-duzi-i-simetrala-ugla-q3",

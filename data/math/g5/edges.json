@@ -69,7 +69,7 @@
     "topic": "mat-zadaci-jednacinom-ili-nejednacinom",
     "requires": "mat-zadaci-izraz-jednacina-nejednacina",
     "strength": "soft",
-    "reason": "Prevođenje teksta u izraz, jednačinu ili nejednačinu vežbano je u 4. razredu."
+    "reason": "Čitanje tekstualnog uslova pomaže da se u q3 i q4 izaberu računske operacije, ali se oba zadatka mogu rešiti oduzimanjem, deljenjem i proverom bez sastavljanja jednačine ili nejednačine."
   },
   {
     "topic": "mat-odnosi-medju-objektima",
@@ -96,18 +96,6 @@
     "reason": "Normala se crta kroz datu tačku, a odnos tačke i prave zapisuje se znakovima."
   },
   {
-    "topic": "mat-sabiranje-i-oduzimanje-duzi",
-    "requires": "mat-konstrukcija-trougla",
-    "strength": "soft",
-    "reason": "Prenošenje duži šestarom vežbano je pri konstrukciji trougla."
-  },
-  {
-    "topic": "mat-centralna-simetrija-i-translacija",
-    "requires": "mat-crtanje-figura-na-mrezi",
-    "strength": "soft",
-    "reason": "Preslikavanje figure prvo se vežba na mreži."
-  },
-  {
     "topic": "mat-susedni-uporedni-unakrsni-uglovi",
     "requires": "mat-paralelne-i-normalne-prave",
     "strength": "soft",
@@ -118,18 +106,6 @@
     "requires": "mat-ugao-i-vrste-uglova",
     "strength": "soft",
     "reason": "Vrsta ugla pomaže u zadatku o dveju skalama transportera, jer oštar ugao mora biti manji od pravog, ali je u zadatku o nacrtanoj meri zbir dveju očitavanja dat u tekstu, pa prepoznavanje pravog ugla na časovniku i polovine pravog ugla iz standardnih zadataka teme o vrstama uglova nije potrebno."
-  },
-  {
-    "topic": "mat-sabiranje-i-oduzimanje-uglova",
-    "requires": "mat-merenje-ugla-i-crtanje-ugla",
-    "strength": "soft",
-    "reason": "Crtanje ugla zadate mere transporterom pomaže kad se uglovi crtaju da bi se šestarom nadovezivali i oduzimali, ali zadaci daju sve mere u tekstu i traže samo obično računanje, pa merenje i crtanje ugla nije potrebno."
-  },
-  {
-    "topic": "mat-sabiranje-i-oduzimanje-uglova",
-    "requires": "mat-sabiranje-i-oduzimanje-duzi",
-    "strength": "soft",
-    "reason": "Ugao se prenosi šestarom istim postupkom kojim se nadovezuju duži."
   },
   {
     "topic": "mat-paralelogram-osobine",
@@ -165,7 +141,7 @@
     "topic": "mat-prosirivanje-i-skracivanje-razlomka",
     "requires": "mat-jednakost-razlomaka",
     "strength": "soft",
-    "reason": "Proširivanje i skraćivanje daju razlomke koji su jednaki, ali zadaci koriste samo osnovno prepoznavanje jednakosti razlomaka."
+    "reason": "Jednakost razlomaka pomaže da se u q3 skrati $16/24$, a u q4 prepozna da je $12/18=2/3$, ali standardni kontekstualni zadaci teme B nisu potrebni."
   },
   {
     "topic": "mat-uporedjivanje-razlomaka-razliciti-imenioci",
@@ -195,7 +171,7 @@
     "topic": "mat-mesna-vrednost-u-decimalnom-zapisu",
     "requires": "mat-decimalni-zapis-dve-decimale",
     "strength": "soft",
-    "reason": "Mesta desno od zareza dodaju se na zapis s dve decimale, ali zadaci koriste samo osnovno zapisivanje dužine s dve decimale."
+    "reason": "Zapisivanje centimetara i milimetara decimalno pomaže da se u q3 uporede dužine, a poznavanje decimalnih mesta da se u q4 cifra $7$ stavi na mesto stotih delova; složeniji zadaci o dužinama nisu potrebni."
   },
   {
     "topic": "mat-mesna-vrednost-u-decimalnom-zapisu",
@@ -243,19 +219,19 @@
     "topic": "mat-tabela-i-kruzni-dijagram",
     "requires": "mat-procenat-velicine",
     "strength": "soft",
-    "reason": "Udeli u kružnom dijagramu najčešće su izraženi procentima."
+    "reason": "Računanje procenta veličine pomaže da se u q3 odnos $8/40$ iskaže kao $20\\,\\%$, a u q4 odredi ugao za deo $10/40$ kruga, ali tekstualni zadaci s procentima nisu potrebni."
   },
   {
     "topic": "mat-osnosimetricna-figura-i-osa",
     "requires": "mat-dopunjavanje-simetricne-figure",
     "strength": "soft",
-    "reason": "Osu simetrije treba naći, a ne samo dopuniti figuru na mreži, ali jedan standardni zadatak traži samo odraz polja preko date ose."
+    "reason": "Dopunjavanje osnosimetrične figure pomaže da se odrede odrazi obojenih polja u oba zadatka, ali samostalno nalaženje ose nije potrebno jer je osa data."
   },
   {
     "topic": "mat-osna-simetrija",
     "requires": "mat-osnosimetricna-figura-i-osa",
     "strength": "soft",
-    "reason": "Preslikavanje u osnoj simetriji crta upravo ono što čini figuru osnosimetričnom, ali zadaci traže samo osnovni pojam osne simetrije."
+    "reason": "Prepoznavanje osne simetrije pomaže da se u q3 nađe osa strelice i položaj slike tačke $A$, a u q4 da se obim izračuna pomoću jednakih rastojanja od ose; složeno crtanje osa nije potrebno."
   },
   {
     "topic": "mat-simetrala-duzi-i-simetrala-ugla",

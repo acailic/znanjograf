@@ -172,10 +172,10 @@
     "unit": "Prirodni brojevi i deljivost",
     "kind": "problem",
     "name": "Svakodnevni zadatak jednačinom ili nejednačinom",
-    "summary": "Tekst zadatka prevede se u jednačinu ili nejednačinu: nepoznata se označi slovom, uslov iz teksta zapiše, rešenje se nađe i proveri u tekstu zadatka.",
+    "summary": "U kratkom zadatku može se proveriti da li predloženi broj zadovoljava već zapisanu jednačinu ili nejednačinu. Složeniji tekst zadatka prevodi se u jednačinu ili nejednačinu: nepoznata se označi slovom, uslov zapiše, rešenje nađe i protumači u kontekstu.",
     "mastery": [
-      "za tekst zadatka sastavi linearnu jednačinu i reši je",
-      "rešenje jednačine protumači u kontekstu zadatka"
+      "proveri da li dati broj zadovoljava jednačinu ili nejednačinu iz zadatka",
+      "za tekstualni zadatak sastavi linearnu jednačinu ili nejednačinu, reši je i protumači rešenje"
     ],
     "curriculum": [
       {
@@ -308,7 +308,8 @@
         "outcome": "g5-2026-011",
         "match": "exact"
       }
-    ]
+    ],
+    "root_reason": "Zbir i razlika datih duži mogu se naći neposrednim merenjem ili računanjem njihovih dužina; posebna geometrijska tema nije preduslov."
   },
   {
     "id": "mat-centralna-simetrija-i-translacija",
@@ -328,7 +329,8 @@
         "outcome": "g5-2026-012",
         "match": "exact"
       }
-    ]
+    ],
+    "root_reason": "Centralnu simetriju i translaciju možeš da savladaš posmatrajući položaj tačke u odnosu na centar ili pomeranje figure u zadatom smeru; posebna prethodna geometrijska tema nije uslov."
   },
   {
     "id": "mat-susedni-uporedni-unakrsni-uglovi",
@@ -393,7 +395,8 @@
         "outcome": "g5-2026-017",
         "match": "exact"
       }
-    ]
+    ],
+    "root_reason": "Zbir i razlika datih uglova dobijaju se neposrednim računanjem njihovih mera; posebna geometrijska tema nije preduslov."
   },
   {
     "id": "mat-paralelogram-osobine",

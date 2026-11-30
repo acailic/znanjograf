@@ -478,10 +478,10 @@
     "topic": "mat-zadaci-izrazom-sa-realnim-brojevima",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Stranica kvadrata duga je $2\\sqrt{3}\\text{ cm}$. Kolika je površina tog kvadrata u kvadratnim centimetrima? Upiši broj kvadratnih centimetara.",
+    "prompt": "Za školski vašar Mila pravi kvadratni pano od kartona. Stranica panoa duga je $2\\sqrt{3}$ dm. Koliko kvadratnih decimetara kartona treba da iseče? Upiši broj.",
     "answer": "12",
     "check": "(* 4 3)",
-    "explanation": "Površina kvadrata je $a^2$, pa je $\\left(2\\sqrt{3}\\right)^2 = 2^2 \\cdot \\left(\\sqrt{3}\\right)^2$. Koren i kvadrat se poništavaju, pa je površina $4 \\cdot 3 = 12\\text{ cm}^2$."
+    "explanation": "Za pano treba površina kvadrata stranice $2\\sqrt{3}$: $\\left(2\\sqrt{3}\\right)^2 = 2^2 \\cdot \\left(\\sqrt{3}\\right)^2$. Koren i kvadrat se poništavaju, pa je površina $4 \\cdot 3 = 12\\text{ dm}^2$."
   },
   {
     "id": "mat-zadaci-izrazom-sa-realnim-brojevima-q2",
@@ -582,35 +582,41 @@
     "topic": "mat-grafik-funkcije-y-kx",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Na slici su označene tačke grafika koje pokazuju koliko dinara ($y$) košta $x$ kilograma krompira na pijaci. Sa grafika očitaj koliko košta jedan kilogram i izračunaj koliko koštaju $4$ kilograma. Upiši iznos u dinarima.",
+    "prompt": "Na slici je grafik funkcije $y = kx$: pokazuje koliko dinara ($y$) košta $x$ kilograma krompira na pijaci. Sa grafika očitaj koliko košta jedan kilogram i izračunaj koliko koštaju $4$ kilograma. Upiši iznos u dinarima.",
     "figure": {
       "kind": "axes",
       "xmin": 0,
       "xmax": 5,
       "ymin": 0,
-      "ymax": 600,
+      "ymax": 500,
       "points": [
         {
           "x": 1,
           "y": 150,
-          "label": "(1; 150)"
+          "label": ""
         },
         {
           "x": 2,
           "y": 300,
-          "label": "(2; 300)"
+          "label": ""
         },
         {
           "x": 3,
           "y": 450,
-          "label": "(3; 450)"
+          "label": ""
         }
       ],
-      "alt": "Koordinatni sistem sa osom x od 0 do 5 i osom y od 0 do 600. Označene su 3 tačke: (1; 150), (2; 300) i (3; 450)."
+      "lines": [
+        {
+          "k": 150,
+          "n": 0
+        }
+      ],
+      "alt": "Koordinatni sistem sa osom x od 0 do 5 i osom y od 0 do 500. Kroz koordinatni početak prolazi prava, a na njoj su označene tri tačke."
     },
     "answer": "600",
     "check": "(* 4 150)",
-    "explanation": "Sa grafika: $2$ kilograma koštaju $300$ dinara, pa $1$ kilogram košta $150$ dinara. Zato $4$ kilograma koštaju $4 \\cdot 150 = 600$ dinara."
+    "explanation": "Sa grafika se očitava da $1$ kilogram košta $150$ dinara: prava kroz koordinatni početak prolazi kroz tačku ($1$; $150$). Zato $4$ kilograma koštaju $4 \\cdot 150 = 600$ dinara."
   },
   {
     "id": "mat-grafik-funkcije-y-kx-q4",
@@ -893,28 +899,28 @@
     "topic": "mat-konstrukcija-kvadratnih-korena",
     "level": "standard",
     "type": "choice",
-    "prompt": "Na brojevnoj pravoj s jedinicom $1\\text{ cm}$ Lena je kroz tačku $2$ nacrtala normalu $n$. Od te tačke nanela je na $n$ šestarom duž od $1\\text{ cm}$, pa nadovezala duž od $2\\text{ cm}$, do tačke $B$. Spojila je $B$ s nulom; ta duž zaklapa s pravom ugao od $56^\\circ$. Koji iskaz o trouglu s temenima u nuli, tački $2$ i tački $B$ je tačan?",
+    "prompt": "Na brojevnoj pravoj s jedinicom $1\\text{ cm}$ Lena je kroz tačku $2$ nacrtala normalu $n$. Od te tačke nanela je na $n$ šestarom duž od $1\\text{ cm}$, pa nadovezala duž od $2\\text{ cm}$, do tačke $B$. Spojila je $B$ s nulom i tu duž šestarom prenela na pravu, s iglom u tački $0$, nadesno. Koji iskaz o novoj tački na pravoj je tačan?",
     "choices": [
       {
         "id": "a",
-        "text": "Stranica od nule do $B$ duga je $5\\text{ cm}$, a ugao pri temenu $B$ iznosi $34^\\circ$."
+        "text": "Nova tačka leži između $3$ i $4$."
       },
       {
         "id": "b",
-        "text": "Stranica od nule do $B$ duga je $\\sqrt{13}\\text{ cm}$, a ugao pri temenu $B$ iznosi $34^\\circ$."
+        "text": "Nova tačka leži tačno na $5$."
       },
       {
         "id": "c",
-        "text": "Stranica od nule do $B$ duga je $\\sqrt{13}\\text{ cm}$, a ugao pri temenu $B$ iznosi $56^\\circ$."
+        "text": "Nova tačka leži između $4$ i $5$."
       },
       {
         "id": "d",
-        "text": "Stranica od nule do $B$ duga je $\\sqrt{8}\\text{ cm}$, a ugao pri temenu $B$ iznosi $56^\\circ$."
+        "text": "Nova tačka leži tačno na $13$."
       }
     ],
-    "answer": "b",
-    "check": "Stranica od nule do $B$ duga je $\\sqrt{13}\\text{ cm}$, a ugao pri temenu $B$ iznosi $34^\\circ$.",
-    "explanation": "Kateta od nule do tačke $2$ duga je $2\\text{ cm}$, a kateta uz normalu $1 + 2 = 3\\text{ cm}$. Stranica od nule do $B$ je hipotenuza, duga $\\sqrt{2^2 + 3^2} = \\sqrt{13}\\text{ cm}$. Normala je pod pravim uglom na pravu, pa ugao pri temenu $B$ iznosi $180^\\circ - 90^\\circ - 56^\\circ = 34^\\circ$."
+    "answer": "a",
+    "check": "Nova tačka leži između $3$ i $4$.",
+    "explanation": "Kateta od nule do tačke $2$ duga je $2\\text{ cm}$, a kateta uz normalu $1 + 2 = 3\\text{ cm}$. Prenesena duž je hipotenuza, duga $\\sqrt{2^2 + 3^2} = \\sqrt{13}\\text{ cm}$, a pošto je $3^2 = 9 < 13 < 16 = 4^2$, važi $3 < \\sqrt{13} < 4$. Zato nova tačka leži između $3$ i $4$."
   },
   {
     "id": "mat-rastojanje-dveju-tacaka-q1",
@@ -1060,10 +1066,10 @@
     "topic": "mat-stepen-dekadne-jedinice",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Akvarijum u obliku kocke ima dno kvadrat površine $2{,}25\\text{ dm}^2$ i napunjen je vodom do vrha. Koliko litara vode ima u akvarijumu? (Koristi da je jedna litra $10^{-3}$ kubnih metara.)",
-    "answer": "3.375",
-    "check": "(/ (pow (* (sqrt 2.25) (pow 10 -1)) 3) (pow 10 -3))",
-    "explanation": "Ivica akvarijuma je $\\sqrt{2{,}25} = 1{,}5$ dm, to jest $1{,}5 \\cdot 10^{-1}$ m, tj. $0{,}15$ m. Zapremina je $0{,}15^3 = 0{,}0225 \\cdot 0{,}15 = 0{,}003375\\text{ m}^3 = 3{,}375 \\cdot 10^{-3}\\text{ m}^3$. Kako je $10^{-3}\\text{ m}^3$ jedna litra, u akvarijumu je $3{,}375$ litre."
+    "prompt": "Ivica akvarijuma u obliku kocke duga je $3 \\cdot 10^{-1}$ metara, a akvarijum je napunjen vodom do vrha. Koliko litara vode staje u njega? (Koristi da je jedna litra $10^{-3}$ kubnih metara.)",
+    "answer": "27",
+    "check": "(/ (pow (* 3 (pow 10 -1)) 3) (pow 10 -3))",
+    "explanation": "Zapremina kocke je $\\left(3 \\cdot 10^{-1}\\right)^3 = 3^3 \\cdot 10^{-3} = 27 \\cdot 10^{-3}\\text{ m}^3$. Pošto je jedna litra $10^{-3}\\text{ m}^3$, u akvarijum staje $27$ litara vode."
   },
   {
     "id": "mat-monomi-i-polinomi-q1",
@@ -1314,7 +1320,7 @@
     "topic": "mat-rastavljanje-polinoma-na-cinioce",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Površina kvadratnog plakata je $x^2 + 10x + 25$ kvadratnih centimetara, a obim plakata je $100$ cm. Kolika je vrednost $x$? Upiši broj.",
+    "prompt": "Površina kvadratnog plakata je $x^2 + 10x + 25$ kvadratnih centimetara. Rastavi ovaj polinom na činioce i izračunaj vrednost $x$ ako je obim plakata $100$ cm. Upiši broj.",
     "answer": "20",
     "check": "(- (/ 100 4) 5)",
     "explanation": "$x^2 + 10x + 25 = x^2 + 2 \\cdot x \\cdot 5 + 5^2 = (x + 5)^2$, pa je stranica plakata $x + 5$. Obim je $4(x + 5) = 100$, to jest $x + 5 = 25$ i $x = 20$."
@@ -1733,7 +1739,7 @@
     "topic": "mat-pravilni-mnogouglovi",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Za školski vašar Nika izrađuje točak za igru kola sreće s jednakim poljima. U centru kruga nacrta dve prave normalne jedna na drugoj, pa u svakom od četiri prava ugla šestarom konstruiše ugao od $60^\\circ$ uz jedan krak tog pravog ugla i simetralom ga podeli na dva jednaka ugla. Polja određuju poluprave koje je nacrtala iz centra. Koliko jednakih polja ima točak? Upiši broj.",
+    "prompt": "Za školski vašar Nika izrađuje točak za igru kola sreće s jednakim poljima, kao kod pravilnog mnogougla upisanog u kružnicu: polja određuju poluprave iz centra. U centru kruga nacrta dve prave normalne jedna na drugoj, pa u svakom od četiri prava ugla šestarom konstruiše ugao od $60^\\circ$ uz jedan krak i simetralom ga podeli na dva jednaka ugla. Koliko jednakih polja ima točak? Upiši broj.",
     "answer": "12",
     "check": "(/ 360 (- 90 60))",
     "explanation": "Simetrala deli ugao od $60^\\circ$ na dva ugla od po $30^\\circ$, a u svakom pravom uglu, pored njih, ostaje još $90^\\circ - 60^\\circ = 30^\\circ$. Zato su svi uglovi u centru jednaki: pun ugao od $360^\\circ$ ima $360^\\circ : 30^\\circ = 12$ takvih uglova, pa točak ima $12$ jednakih polja."

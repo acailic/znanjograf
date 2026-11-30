@@ -230,6 +230,28 @@ class CliTest(unittest.TestCase):
         self.assertIn("nema zastarelih zadataka", out)
         self.assertFalse(sheet.exists())
 
+    def test_stale_diff_checks_only_the_stale_questions(self):
+        root = self.root
+        corpus = helpers.fixture_corpus()
+        ids = [q["id"] for q in grade_questions(corpus, 1)]
+        passed = root / "passed.json"
+        jsonio.dump(ids[:-1], passed)
+        self.run_cli("--root", str(root), "ledger", "mark", "--gate", "classify", "--grade", "1", "--only-ids", str(passed))
+        sheet = root / "stale.json"
+        self.run_cli("--root", str(root), "classify", "sheet", "--grade", "1", "--script", "lat", "--stale", "--out", str(sheet))
+        key = json.loads((root / "stale.key.json").read_text(encoding="utf-8"))
+        opaque = next(o for o, real in key.items() if real == ids[-1])
+        answers = root / "answers.json"
+        level = corpus.questions[ids[-1]]["level"]
+        jsonio.dump({opaque: {"topic": "mat-brojevi-do-10", "level": level, "grade": 1}}, answers)  # wrong topic on purpose
+        code, out = self.run_cli("--root", str(root), "classify", "diff", "--grade", "1", "--stale", "--key", str(root / "stale.key.json"), "--answers", str(answers))
+        self.assertEqual(code, 1)
+        self.assertEqual([line for line in out.splitlines() if line.startswith("mat-")], [f"{ids[-1]}: topic"])
+        # without --stale every other question of the grade is missing
+        code, out = self.run_cli("--root", str(root), "classify", "diff", "--grade", "1", "--key", str(root / "stale.key.json"), "--answers", str(answers))
+        self.assertEqual(code, 1)
+        self.assertIn("missing", out)
+
     def test_diff_reports_every_reason_and_exits_one(self):
         answers = perfect_answers(helpers.fixture_corpus(), 1)
         answers["mat-brojevi-do-10-q1"]["topic"] = "mat-sabiranje-do-10"

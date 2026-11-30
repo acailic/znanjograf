@@ -61,7 +61,7 @@ def _renamed(corpus: Corpus, grade: int, script: str, seed, only: set[str] | Non
     return renamed, key
 
 
-def diff(corpus: Corpus, grade: int, answers: dict, key: dict | None = None) -> list[dict]:
+def diff(corpus: Corpus, grade: int, answers: dict, key: dict | None = None, only: set[str] | None = None) -> list[dict]:
     """The questions of one grade whose labels the reader did not reproduce.
 
     ``answers`` maps question id to ``{"topic": str, "level": "basic"|"standard", "grade": int}``.
@@ -69,13 +69,16 @@ def diff(corpus: Corpus, grade: int, answers: dict, key: dict | None = None) -> 
     an opaque id the key does not know stays unknown. The result is ``[{"id", "reasons"}]`` in
     file order, then every answered id that is not a question of the grade. A reason is ``missing``
     (no entry, or one that is not an object), ``topic`` (another id), ``level`` (another level),
-    ``grade`` (not an integer 1–8, or above the grade of the topic) or ``unknown``.
+    ``grade`` (not an integer 1–8, or above the grade of the topic) or ``unknown``. ``only`` names
+    the only questions to check (the stale ones of a partial pass); the rest are skipped.
     """
     if key:
         answers = {key.get(question_id, question_id): entry for question_id, entry in answers.items()}
     failures = []
     for question in questions_of_grade(corpus, grade):
         question_id = question.get("id")
+        if only is not None and question_id not in only:
+            continue
         entry = answers.get(question_id)
         if not isinstance(entry, dict):
             failures.append({"id": question_id, "reasons": ["missing"]})

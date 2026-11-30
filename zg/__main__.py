@@ -342,7 +342,11 @@ def run_classify(args: argparse.Namespace) -> int:
     if _opaque_without_key(answers, corpus, key):
         print(OPAQUE_HINT)
         return 1
-    failures = classify.diff(corpus, args.grade, answers, key=key)
+    only = _stale_question_ids(corpus, args, "classify") if args.stale else None
+    if only is not None and not only:
+        print("nema zastarelih zadataka")
+        return 0
+    failures = classify.diff(corpus, args.grade, answers, key=key, only=only)
     for failure in failures:
         print(f"{failure['id']}: {', '.join(failure['reasons'])}")
     print(issues_module._summary(len(failures)))
@@ -609,6 +613,7 @@ def build_parser() -> argparse.ArgumentParser:
     classify_diff.add_argument("--grade", type=int, required=True)
     classify_diff.add_argument("--answers", type=Path, required=True, nargs="+", help="jedan ili više fajlova; kasniji pobeđuje")
     classify_diff.add_argument("--key", type=Path, default=None, help="ključ lista (<list>.key.json) kad su id-ovi šifrovani")
+    classify_diff.add_argument("--stale", action="store_true", help="poredi samo zadatke promenjene od poslednjeg prolaza klasifikatora")
     cueing = sub.add_parser("cueing", help="test ponuda: samo ponude, pogađanje tačne i probit slučaja")
     cueing_action = cueing.add_subparsers(dest="action", required=True)
     cueing_sheet = cueing_action.add_parser("sheet", help="samo ponude, bez teksta zadatka")

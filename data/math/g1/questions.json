@@ -420,20 +420,24 @@
     "choices": [
       {
         "id": "a",
-        "text": "samo baterija"
+        "text": "konzerva i lopta"
       },
       {
         "id": "b",
-        "text": "kornet i baterija"
+        "text": "samo konzerva"
       },
       {
         "id": "c",
+        "text": "baterija, konzerva i lopta"
+      },
+      {
+        "id": "d",
         "text": "baterija i konzerva"
       }
     ],
-    "answer": "c",
+    "answer": "d",
     "check": "baterija i konzerva",
-    "explanation": "Oblik valjka imaju baterija i konzerva. Kornet ima oblik kupe."
+    "explanation": "Oblik valjka imaju baterija i konzerva: baterija je tanka, ali je i ona valjak. Lopta se kotrlja kao valjak, ali ima oblik lopte, a ne valjka."
   },
   {
     "id": "mat-geometrijska-tela-q4",
@@ -943,21 +947,25 @@
     "level": "standard",
     "type": "choice",
     "prompt": "Luka je nacrtao kružić koji se zatvara, pa je izbrisao jedan mali deo kružića. Kakva je linija sada?",
-    "answer": "b",
-    "check": "otvorena, jer sada ima početak i kraj",
-    "explanation": "Posle brisanja kružić ima početak i kraj i ne zatvara se. Linija koja se ne zatvara zove se otvorena.",
+    "answer": "c",
+    "check": "otvorena kriva linija",
+    "explanation": "Posle brisanja kružić ima početak i kraj i ne zatvara se, pa je linija otvorena. Ostala je kriva kao deo kružića: nema uglova, pa nije izlomljena.",
     "choices": [
       {
         "id": "a",
-        "text": "zatvorena, jer je i dalje okrugla"
+        "text": "zatvorena kriva linija"
       },
       {
         "id": "b",
-        "text": "otvorena, jer sada ima početak i kraj"
+        "text": "otvorena izlomljena linija"
       },
       {
         "id": "c",
-        "text": "prava, jer ima prekid"
+        "text": "otvorena kriva linija"
+      },
+      {
+        "id": "d",
+        "text": "zatvorena izlomljena linija"
       }
     ]
   },
@@ -970,20 +978,20 @@
     "choices": [
       {
         "id": "a",
-        "text": "trougao kojem nedostaje deo jedne strane"
+        "text": "trougao kome je izbrisan mali deo jedne strane"
       },
       {
         "id": "b",
-        "text": "krug kojem je izbrisan mali deo oboda"
+        "text": "kvadrat kome je izbrisan mali deo crte unutra"
       },
       {
         "id": "c",
-        "text": "kvadrat kome su sve strane cele"
+        "text": "krug kome je izbrisan mali deo oboda"
       }
     ],
-    "answer": "c",
-    "check": "kvadrat kome su sve strane cele",
-    "explanation": "Kod kvadrata se sve strane spajaju bez prekida, pa je oivičen zatvorenom linijom. Trouglu i krugu nedostaje po jedan deo, pa su oivičeni otvorenim linijama."
+    "answer": "b",
+    "check": "kvadrat kome je izbrisan mali deo crte unutra",
+    "explanation": "Kvadratu je izbrisan deo crte unutra, a ne deo ivice: sve četiri strane su cele i spajaju se, pa je oivičen zatvorenom linijom. Trouglu i krugu nedostaje deo ivice, pa su oivičeni otvorenim linijama."
   },
   {
     "id": "mat-tacka-linija-duz-q1",
@@ -1073,21 +1081,21 @@
     "level": "basic",
     "type": "choice",
     "prompt": "Čime se crta prava linija na papiru?",
-    "answer": "a",
+    "answer": "b",
     "check": "lenjirom",
-    "explanation": "Prava linija crta se lenjirom: lenjir vodi olovku pravo.",
+    "explanation": "Prava linija crta se lenjirom: lenjir vodi olovku pravo. Šablonom kruga crta se krug, a slobodnom rukom linija ispadne kriva.",
     "choices": [
       {
         "id": "a",
-        "text": "lenjirom"
+        "text": "šablonom kruga"
       },
       {
         "id": "b",
-        "text": "rukom, bez pomagala"
+        "text": "lenjirom"
       },
       {
         "id": "c",
-        "text": "gumicom"
+        "text": "slobodnom rukom"
       }
     ]
   },
@@ -1488,20 +1496,20 @@
     "choices": [
       {
         "id": "a",
-        "text": "$5$ i $7$"
+        "text": "prvi i treći broj"
       },
       {
         "id": "b",
-        "text": "$5$ i $2$"
+        "text": "drugi i treći broj"
       },
       {
         "id": "c",
-        "text": "$2$ i $7$"
+        "text": "prvi i drugi broj"
       }
     ],
-    "answer": "b",
-    "check": "$5$ i $2$",
-    "explanation": "Brojevi $5$ i $2$ se sabiraju, pa su oni sabirci. Njihov zbir je $7$."
+    "answer": "c",
+    "check": "prvi i drugi broj",
+    "explanation": "Prvi i drugi broj, $5$ i $2$, sabiraju se, pa su oni sabirci. Treći broj, $7$, njihov je zbir."
   },
   {
     "id": "mat-sabiranje-do-10-q3",
@@ -1809,20 +1817,24 @@
     "choices": [
       {
         "id": "a",
-        "text": "$14 + 6 = 20$"
+        "text": "$10 + 4 = 14$"
       },
       {
         "id": "b",
-        "text": "$8 + 6 = 14$"
+        "text": "$8 + 2 = 10$"
       },
       {
         "id": "c",
-        "text": "$8 + 14 = 22$"
+        "text": "$8 + 6 = 14$"
+      },
+      {
+        "id": "d",
+        "text": "$4 + 2 = 6$"
       }
     ],
-    "answer": "b",
+    "answer": "c",
     "check": "8 + 6 = 14",
-    "explanation": "Rezultat oduzimanja proverava se sabiranjem: $8 + 6 = 14$. Kad se dobije broj od kog se krenulo, rezultat je tačan."
+    "explanation": "Rezultat oduzimanja proverava se sabiranjem: $8 + 6 = 14$. Kad se dobije broj od kog se krenulo, rezultat je tačan. Sabiranja $10 + 4$, $4 + 2$ i $8 + 2$ su koraci računa preko desetice, a ne provera."
   },
   {
     "id": "mat-osobine-sabiranja-q1",
@@ -1891,18 +1903,14 @@
       },
       {
         "id": "b",
-        "text": "osam"
+        "text": "osamdeset"
       },
       {
         "id": "c",
-        "text": "osam nula"
-      },
-      {
-        "id": "d",
-        "text": "osamdeset"
+        "text": "osam"
       }
     ],
-    "answer": "d",
+    "answer": "b",
     "check": "osamdeset",
     "explanation": "Broj $80$ čita se osamdeset. To je osam desetica: $10$, $20$, $30$, $40$, $50$, $60$, $70$, $80$."
   },
@@ -2312,21 +2320,21 @@
     "level": "basic",
     "type": "choice",
     "prompt": "Luka ima kovanicu od $10$ dinara i novčanicu od $50$ dinara. Šta vredi više?",
-    "answer": "b",
-    "check": "novčanica od $50$ dinara",
+    "answer": "c",
+    "check": "novčanica",
     "explanation": "$50$ dinara je više od $10$ dinara, pa novčanica vredi više.",
     "choices": [
       {
         "id": "a",
-        "text": "kovanica od $10$ dinara"
+        "text": "kovanica"
       },
       {
         "id": "b",
-        "text": "novčanica od $50$ dinara"
+        "text": "obe vrede jednako"
       },
       {
         "id": "c",
-        "text": "obe vrede jednako"
+        "text": "novčanica"
       }
     ]
   },
@@ -2740,20 +2748,20 @@
     "choices": [
       {
         "id": "a",
-        "text": "zato što je sto drugi put bio kraći"
+        "text": "zato što je Perin dlan manji od Milinog"
       },
       {
         "id": "b",
-        "text": "zato što su dlanovi različito veliki"
+        "text": "zato što je Perin sto kraći od Milinog"
       },
       {
         "id": "c",
-        "text": "zato što je $8$ manje od $10$"
+        "text": "zato što je Perin dlan veći od Milinog"
       }
     ],
-    "answer": "b",
-    "check": "zato što su dlanovi različito veliki",
-    "explanation": "Mada su merili isti sto, njihovi dlanovi nisu iste veličine. Perin dlan je veći, pa ga stane manje."
+    "answer": "c",
+    "check": "zato što je Perin dlan veći od Milinog",
+    "explanation": "Mada su merili isti sto, njihovi dlanovi nisu iste veličine. Perin dlan je veći, pa ga stane manje puta. Što je jedinica mere veća, to je broj manji."
   },
   {
     "id": "mat-merenje-nestandardnom-jedinicom-q4",

@@ -1661,6 +1661,10 @@
       {
         "id": "c",
         "text": "šestarom i lenjirom"
+      },
+      {
+        "id": "d",
+        "text": "samo šestarom"
       }
     ],
     "answer": "c",
@@ -1676,15 +1680,15 @@
     "choices": [
       {
         "id": "a",
-        "text": "Nacrtaj duž $AB = 5\\text{ cm}$, pa iz $A$ opiši luk poluprečnika $6\\text{ cm}$ i na njemu bilo gde uzmi teme $C$."
+        "text": "Nacrtaj duž $AB = 5\\text{ cm}$, pa iz $A$ opiši luk poluprečnika $6\\text{ cm}$ i na njemu uzmi teme $C$. Spoji $B$ i $C$."
       },
       {
         "id": "b",
-        "text": "Šestarom konstruiši pravi ugao sa temenom $A$, pa na krakovima odloži $5\\text{ cm}$ i $6\\text{ cm}$ i spoji krajeve."
+        "text": "Šestarom konstruiši pravi ugao sa temenom $A$. Lenjirom na krakovima odloži $AB = 5\\text{ cm}$ i $AC = 6\\text{ cm}$. Spoji $B$ i $C$."
       },
       {
         "id": "c",
-        "text": "Šestarom konstruiši ugao od $60^\\circ$ sa temenom $A$, pa na jednom kraku odloži $5\\text{ cm}$ i $6\\text{ cm}$ i spoji tako dobijene tačke."
+        "text": "Šestarom konstruiši ugao od $60^\\circ$ sa temenom $A$. Lenjirom na jednom kraku odloži $AB = 5\\text{ cm}$ i $AC = 6\\text{ cm}$. Spoji $B$ i $C$."
       },
       {
         "id": "d",
@@ -1704,11 +1708,11 @@
     "choices": [
       {
         "id": "a",
-        "text": "Konstruiši ugao od $60^\\circ$ tako da lukovi imaju poluprečnik $2\\text{ cm}$: presek lukova je već treće teme i trougao je gotov."
+        "text": "Konstruiši ugao od $30^\\circ$, pa na njegovim krakovima odloži po $4\\text{ cm}$ i spoji krajeve duži."
       },
       {
         "id": "b",
-        "text": "Konstruiši ugao od $30^\\circ$ (simetralom ugla od $60^\\circ$), pa na krakovima odloži po $4\\text{ cm}$ i spoji krajeve duži."
+        "text": "Konstruiši ugao od $60^\\circ$, pa na jednom kraku odloži $4\\text{ cm}$ i još $4\\text{ cm}$ i spoji dobijene tačke."
       },
       {
         "id": "c",

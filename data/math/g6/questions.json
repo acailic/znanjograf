@@ -984,11 +984,11 @@
     "choices": [
       {
         "id": "a",
-        "text": "$5 : 6$"
+        "text": "$12 : 9$"
       },
       {
         "id": "b",
-        "text": "$4 : 3$"
+        "text": "$12 : 8$"
       },
       {
         "id": "c",
@@ -997,7 +997,7 @@
     ],
     "answer": "c",
     "check": "9 : 12",
-    "explanation": "$9 : 12$ dobija se iz $3 : 4$ kada oba člana pomnožimo sa $3$. Proizvod krajnjih članova je $3 \\cdot 12 = 36$, a srednjih $4 \\cdot 9 = 36$, pa je proporcija tačna."
+    "explanation": "$9 : 12$ dobija se iz $3 : 4$ kada oba člana pomnožimo sa $3$: proizvod krajnjih članova je $3 \\cdot 12 = 36$, a srednjih $4 \\cdot 9 = 36$. Razmera $12 : 9$ odgovara obrnutoj razmeri $4 : 3$, a razmera $12 : 8$ nastaje kad se članovi pomnože različitim brojevima, pa nijedna nije proporcionalna razmeri $3 : 4$."
   },
   {
     "id": "mat-proporcija-q3",
@@ -1069,11 +1069,15 @@
       {
         "id": "c",
         "text": "Jeste, jer se svaka cena dobija množenjem mase nekim brojem."
+      },
+      {
+        "id": "d",
+        "text": "Nije, jer proizvod cene i mase nije uvek isti."
       }
     ],
     "answer": "b",
     "check": "Nije, jer količnik cene i mase nije uvek isti.",
-    "explanation": "Kad je cena direktno proporcionalna masi, količnik cene i mase je uvek isti. Ovde je $150 : 1 = 150$, a $280 : 2 = 140$, pa količnik nije stalan: cena nije direktno proporcionalna masi."
+    "explanation": "Kad je cena direktno proporcionalna masi, količnik cene i mase je uvek isti. Ovde je $150 : 1 = 150$, a $280 : 2 = 140$, pa količnik nije stalan: cena nije direktno proporcionalna masi. Proizvod cene i mase je kriterijum obrnute, a ne direktne proporcionalnosti."
   },
   {
     "id": "mat-direktna-proporcionalnost-q3",
@@ -1140,7 +1144,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Brzina i vreme su obrnuto proporcionalni, jer im je proizvod uvek $120$."
+        "text": "Brzina i vreme su obrnuto proporcionalni, jer im je proizvod uvek isti."
       },
       {
         "id": "b",
@@ -1149,11 +1153,15 @@
       {
         "id": "c",
         "text": "Brzina i vreme nisu ni direktno ni obrnuto proporcionalni, jer brzina raste, a vreme opada."
+      },
+      {
+        "id": "d",
+        "text": "Brzina i vreme su obrnuto proporcionalni, jer im je količnik uvek isti."
       }
     ],
     "answer": "a",
-    "check": "Brzina i vreme su obrnuto proporcionalni, jer im je proizvod uvek $120$.",
-    "explanation": "Kad se brzina uveća, vreme se umanji isti put: $30 \\cdot 4 = 40 \\cdot 3 = 60 \\cdot 2 = 80 \\cdot 1{,}5 = 120$. Proizvod je stalan, pa su brzina i vreme obrnuto proporcionalni."
+    "check": "Brzina i vreme su obrnuto proporcionalni, jer im je proizvod uvek isti.",
+    "explanation": "Kad se brzina uveća, vreme se umanji isti put: $30 \\cdot 4 = 40 \\cdot 3 = 60 \\cdot 2 = 80 \\cdot 1{,}5 = 120$. Proizvod je stalan, pa su brzina i vreme obrnuto proporcionalni. Količnik brzine i vremena nije stalan: $30 : 4 = 7{,}5$, a $60 : 2 = 30$."
   },
   {
     "id": "mat-obrnuta-proporcionalnost-q3",

@@ -1515,10 +1515,10 @@
     "topic": "mat-valjak",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Mreža pravog valjka sastoji se od dva jednaka kruga i pravougaonika. Poluprečnik krugova je $5\\text{ cm}$, a pravougaonik je visok $10\\text{ cm}$. Kolika je površina valjka? Uzmi $\\pi \\approx 3{,}14$ i upiši broj kvadratnih centimetara.",
+    "prompt": "Mreža pravog valjka sastoji se od dva jednaka kruga i pravougaonika. Poluprečnik krugova je $5\\text{ cm}$, a pravougaonik je dugačak $31{,}4\\text{ cm}$ i visok $10\\text{ cm}$. Kolika je površina valjka? Uzmi $\\pi \\approx 3{,}14$ i upiši broj kvadratnih centimetara.",
     "answer": "471",
-    "check": "(+ (* 2 25 3.14) (* 2 5 3.14 10))",
-    "explanation": "Dva kruga imaju površinu $2 \\cdot 5^2 \\cdot 3{,}14 = 157$. Pravougaonik ima širinu jednaku obimu osnove, $2 \\cdot 5 \\cdot 3{,}14 = 31{,}4\\text{ cm}$, i visinu $10\\text{ cm}$, pa mu je površina $314$. Površina valjka je $157 + 314 = 471$ kvadratnih centimetara."
+    "check": "(+ (* 2 25 3.14) (* 31.4 10))",
+    "explanation": "Dva kruga imaju površinu $2 \\cdot 5^2 \\cdot 3{,}14 = 157$. Pravougaonik mreže ima površinu $31{,}4 \\cdot 10 = 314$. Površina valjka je zbir površina svih delova mreže: $157 + 314 = 471$ kvadratnih centimetara."
   },
   {
     "id": "mat-valjak-q3",
@@ -1555,10 +1555,10 @@
     "topic": "mat-kupa",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Prava kupa ima poluprečnik osnove $3\\text{ cm}$ i visinu $4\\text{ cm}$. Kolika je površina kupe? Uzmi $\\pi \\approx 3{,}14$ i upiši broj kvadratnih centimetara.",
+    "prompt": "Prava kupa ima poluprečnik osnove $3\\text{ cm}$ i izvodnicu $5\\text{ cm}$. Kolika je površina kupe? Uzmi $\\pi \\approx 3{,}14$ i upiši broj kvadratnih centimetara.",
     "answer": "75.36",
-    "check": "(+ (* 9 3.14) (* 3 (sqrt (+ (pow 3 2) (pow 4 2))) 3.14))",
-    "explanation": "Izvodnica, poluprečnik $3\\text{ cm}$ i visina $4\\text{ cm}$ zaklapaju pravougli trougao, pa je izvodnica $\\sqrt{3^2 + 4^2} = 5\\text{ cm}$. Površina kupe je $P = r^2\\pi + rs\\pi = 28{,}26 + 47{,}1 = 75{,}36$ kvadratna centimetra."
+    "check": "(+ (* 9 3.14) (* 3 5 3.14))",
+    "explanation": "Površina kupe je zbir površine osnove i bočne plohe: $P = r^2\\pi + rs\\pi = 3^2 \\cdot 3{,}14 + 3 \\cdot 5 \\cdot 3{,}14 = 28{,}26 + 47{,}1 = 75{,}36$ kvadratna centimetra."
   },
   {
     "id": "mat-kupa-q3",

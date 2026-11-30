@@ -96,6 +96,20 @@ def stale(gate: str, corpus: Corpus, path: Path | str | None = None) -> list[str
     ]
 
 
+def passed(gate: str, corpus: Corpus, path: Path | str | None = None) -> set[str]:
+    """Ids of the gate's records the ledger holds a current hash for: marked, and unchanged since.
+
+    The complement of ``stale`` among the marked records, for the records the corpus still
+    holds. A gate without a section never ran, so it passes nothing.
+    """
+    _check_gate(gate)
+    section = load_ledger(path).get(gate)
+    if not isinstance(section, dict):
+        return set()
+    records = gate_records(corpus, gate)
+    return {record_id for record_id, record in records.items() if section.get(record_id) == content_hash(record)}
+
+
 def _check_gate(gate: str) -> None:
     """A misspelt gate must not pass as an empty list, nor land in the file as a section of its own."""
     if gate not in GATES:

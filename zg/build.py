@@ -16,7 +16,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from zg import corpus as corpus_module
-from zg import jsonio, paths, wording
+from zg import jsonio, ledger, paths, wording
 from zg.mathcheck import parse_answer, rational
 from zg.translit import rules as translit
 
@@ -55,6 +55,7 @@ def build_site(root: Path | str | None = None, out: Path | str | None = None, si
     if out.exists():
         shutil.rmtree(out)
     notice = draft_notice(corpus)
+    passed = _passed(corpus)
     notices = {LAT: notice, CYR: None if notice is None else translit.to_cyrillic(notice, corpus.lexicon)}
     for target, script in ((out, LAT), (out / MIRROR, CYR)):
         _copy_site(source, target)
@@ -62,8 +63,8 @@ def build_site(root: Path | str | None = None, out: Path | str | None = None, si
         if script == CYR:
             _adapt_tree(target, corpus.lexicon)
         _fill_draft(target, notices[script])
-        _write_bundles(target / DATA_DIR, corpus, script)
-    manifest = {"data": jsonio.sha256_obj(_index(corpus, _keep)), "script": _script_hash(source), "built": _now()}
+        _write_bundles(target / DATA_DIR, corpus, script, passed)
+    manifest = {"data": jsonio.sha256_obj(_index(corpus, _keep, passed)), "script": _script_hash(source), "built": _now()}
     jsonio.dump(manifest, out / MANIFEST)
     return manifest
 
@@ -293,13 +294,29 @@ def _text_factory(script: str, lexicon: dict[str, str]):
     return lambda text: "" if text is None else translit.to_cyrillic(str(text), lexicon)
 
 
-def _write_bundles(data_dir: Path, corpus: corpus_module.Corpus, script: str) -> None:
+def _write_bundles(data_dir: Path, corpus: corpus_module.Corpus, script: str, passed: dict) -> None:
     text = _text_factory(script, corpus.lexicon)
-    jsonio.dump(_index(corpus, text), data_dir / f"index.{script}.json")
+    jsonio.dump(_index(corpus, text, passed), data_dir / f"index.{script}.json")
     for grade in corpus.grades:
-        jsonio.dump(_grade(corpus, grade, text), data_dir / f"g{grade}.{script}.json")
+        jsonio.dump(_grade(corpus, grade, text, passed), data_dir / f"g{grade}.{script}.json")
     for edition_id, edition in corpus.editions.items():
         jsonio.dump(_outcomes(edition, text), data_dir / "ishodi" / f"{edition_id}.{script}.json")
+
+
+# The gates that look at questions; ``edges`` looks at edges and goes into the index.
+QUESTION_GATES = ("verify", "blind-solve", "classify", "cueing")
+
+
+def _passed(corpus: corpus_module.Corpus) -> dict:
+    """Per gate, the ids the ledger in the corpus root holds a current hash for; ``{}`` without a ledger.
+
+    The site shows these counts next to a topic (spec 12.1). A gate that never ran passes
+    nothing, which is what its empty set says.
+    """
+    path = corpus.root / "data" / "ledger.json"
+    if not path.exists():
+        return {}
+    return {gate: ledger.passed(gate, corpus, path) for gate in ledger.GATES}
 
 
 # In a figure, ``unit`` is a unit symbol ("cm"), not the name of a program theme.
@@ -317,7 +334,8 @@ def _deep(value, text, key=None, keep=KEEP_KEYS):
     return value
 
 
-def _index(corpus: corpus_module.Corpus, text) -> dict:
+def _index(corpus: corpus_module.Corpus, text, passed: dict | None = None) -> dict:
+    passed = passed or {}
     topics, units = [], {}
     for record in corpus.topic_list:
         topic_id = record.get("id")
@@ -340,13 +358,14 @@ def _index(corpus: corpus_module.Corpus, text) -> dict:
         "topics": topics,
         "edges": [[e.get("topic"), e.get("requires"), e.get("strength")] for e in corpus.edge_list],
         "edgeReasons": {f"{e.get('topic')}>{e.get('requires')}": text(e.get("reason", "")) for e in corpus.edge_list},
+        "passedEdges": None if not passed else [edge_id for edge_id in (ledger.edge_id(e) for e in corpus.edge_list) if edge_id in passed.get(ledger.EDGES, ())],
         "aliases": dict(corpus.aliases),
         "units": {grade: [text(name) for name in names] for grade, names in units.items()},
         "counts": {"topics": len(topics), "edges": len(corpus.edge_list), "questions": len(corpus.questions)},
     }
 
 
-def _grade(corpus: corpus_module.Corpus, grade: int, text) -> dict:
+def _grade(corpus: corpus_module.Corpus, grade: int, text, passed: dict | None = None) -> dict:
     topics = {}
     for topic_id, record in corpus.topics.items():
         if record.get("grade") != grade:
@@ -375,7 +394,10 @@ def _grade(corpus: corpus_module.Corpus, grade: int, text) -> dict:
             if value is not None:
                 item["answerRational"] = rational(value, record.get("round_to"))
         questions[question_id] = item
-    return {"topics": topics, "questions": questions}
+    bundle = {"topics": topics, "questions": questions}
+    if passed:
+        bundle["passed"] = {gate: [question_id for question_id in questions if question_id in passed.get(gate, ())] for gate in QUESTION_GATES}
+    return bundle
 
 
 def _outcomes(edition: corpus_module.Edition, text) -> dict:

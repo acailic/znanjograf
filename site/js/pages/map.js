@@ -22,6 +22,7 @@ const MATCH_KEYS = { exact: "match.exact", partial: "match.partial" };
 const STATUS_KEYS = { mastered: "status.mastered", shaky: "status.shaky", weak: "status.weak", inferred: "status.inferred", untested: "status.untested" };
 const PROGRESS_KEYS = { mastered: "map.progress.mastered", shaky: "map.progress.shaky", weak: "map.progress.weak", untested: "map.progress.untested" };
 const LEVEL_KEYS = { basic: "review.level.basic", standard: "review.level.standard" };
+const CHECK_KEYS = { verify: "map.detail.checks.verify", "blind-solve": "map.detail.checks.blind", classify: "map.detail.checks.classify", cueing: "map.detail.checks.cueing" };
 
 let main = null;
 let script = "lat";
@@ -34,6 +35,7 @@ let opened = new Map(); // groups of the list the reader opened or closed by han
 let ticket = 0; // guards the parts of the panel that arrive later
 let mastery = {}; // topic id -> the last verdict stored in this browser
 let edgeReasons = {}; // "topic>requires" -> why the dependent topic needs the prerequisite
+let passedEdges = null; // the edges the ledger holds a current review for; null when the data has no ledger
 
 /** Why `topic` needs `requires`; "" when the data says nothing. */
 const reasonOf = (topic, requires) => typeof edgeReasons[`${topic}>${requires}`] === "string" ? edgeReasons[`${topic}>${requires}`] : "";
@@ -51,6 +53,7 @@ async function boot() {
     graph = buildIndex(index.topics, index.edges, index.aliases);
     byId = new Map((index.topics || []).map((topic) => [topic.id, topic]));
     edgeReasons = index.edgeReasons && typeof index.edgeReasons === "object" ? index.edgeReasons : {};
+    passedEdges = Array.isArray(index.passedEdges) ? new Set(index.passedEdges) : null;
   } catch (error) {
     renderError(main, error);
     return;
@@ -300,7 +303,7 @@ function detailMarkup(topic, aliasFrom, targets) {
     <dt>${esc(t("map.detail.sample"))}</dt><dd data-zg-slot="sample"></dd>
     <dd data-zg-slot="review"></dd>
     <dt>${esc(t("map.detail.prereq"))}</dt><dd data-zg-slot="prereq">${edgeList(graph.prereqsOf(topic.id), "map.detail.prereq.none", (id) => reasonOf(topic.id, id))}</dd>
-    <dt>${esc(t("map.detail.required"))}</dt><dd>${edgeList(graph.dependentsOf(topic.id), "map.detail.required.none", (id) => reasonOf(id, topic.id))}</dd>
+    <dt>${esc(t("map.detail.required"))}</dt><dd data-zg-slot="required">${edgeList(graph.dependentsOf(topic.id), "map.detail.required.none", (id) => reasonOf(id, topic.id))}</dd>
   </dl>`;
 }
 
@@ -373,6 +376,27 @@ function reviewMarkup(review) {
   return `<p class="zg-note zg-note-ok">${t("map.detail.reviewHtml", { name: esc(review.name), role: esc(review.role ?? ""), date: esc(review.date ?? "") })}${review.note ? ` ${esc(review.note)}` : ""}</p>`;
 }
 
+/** What the ledger says about the topic: one chip per gate, green once everything of the topic passed it. */
+function checksMarkup(topic, questions, passed) {
+  if (!passed || typeof passed !== "object" || passedEdges === null) return "";
+  const chip = (done, total, key) => `<span class="zg-badge${total > 0 && done === total ? " zg-badge-ok" : ""}">${esc(t(key, { done, total }))}</span>`;
+  const chips = [];
+  for (const [gate, key] of Object.entries(CHECK_KEYS)) {
+    const pool = gate === "cueing" ? questions.filter((question) => question.type === "choice") : questions;
+    if (pool.length === 0) continue;
+    const ids = new Set(pool.map((question) => question.id));
+    const done = (Array.isArray(passed[gate]) ? passed[gate] : []).filter((id) => ids.has(id)).length;
+    chips.push(chip(done, pool.length, key));
+  }
+  const edges = [
+    ...graph.prereqsOf(topic.id).map((edge) => `${topic.id}>${edge.id}`),
+    ...graph.dependentsOf(topic.id).map((edge) => `${edge.id}>${topic.id}`),
+  ];
+  if (edges.length > 0) chips.push(chip(edges.filter((id) => passedEdges.has(id)).length, edges.length, "map.detail.checks.edges"));
+  if (chips.length === 0) return "";
+  return `<dt>${esc(t("map.detail.checks"))}</dt><dd data-zg-slot="checks"><p class="zg-checks">${chips.join("")}</p><p class="zg-hint">${esc(t("map.detail.checks.hint"))}</p></dd>`;
+}
+
 /** Fills what needs the grade bundle: summary, mastery, a sample question, the review, the outcomes. */
 async function fillDetail(panel, topic, my) {
   const put = (slot, html) => {
@@ -392,6 +416,7 @@ async function fillDetail(panel, topic, my) {
     const questions = Object.entries(bundle?.questions ?? {}).filter(([id]) => topicOfQuestion(id) === topic.id).map(([id, question]) => ({ ...question, id }));
     put("sample", sampleMarkup(pickSample(questions)));
     panel.querySelector('[data-zg-slot="sample"]')?.insertAdjacentHTML("afterend", bankMarkup(questions));
+    panel.querySelector('[data-zg-slot="required"]')?.insertAdjacentHTML("afterend", checksMarkup(topic, questions, bundle?.passed));
     put("review", reviewMarkup(record.review));
 
     const entries = (Array.isArray(record.curriculum) ? record.curriculum : []).filter((entry) => entry && entry.edition && entry.outcome);

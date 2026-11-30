@@ -552,7 +552,7 @@ Objekat „kapija“ → objekat „id zapisa“ → heš sadržaja zapisa. Kapi
 - Fajl piše `python3 -m zg ledger mark --gate <kapija> --grade <razred>`. Za kapiju `verify` komanda prvo ponovo pokreće `verify` i ništa ne zapisuje ako za taj razred ima grešaka; za ostale kapije samo zapisuje.
 - Fajl čita `python3 -m zg status`, koji po razredu pokazuje koliko zapisa je provereno, a koliko je zastarelo (izmenjeno posle beleženja). Kapija kojoj u fajlu nema sekcije nikad nije pokrenuta.
 - Fajl čiji vrh nije objekat sekcija po kapiji je greška: `python3 -m zg status` je ispisuje i završava se kodom 1.
-- Nijedna druga komanda ne čita ovaj fajl. `python3 -m zg all` ne pada na zastarelim zapisima; zastarelost se vidi samo kroz `status`.
+- Od ostalih komandi čita ga samo `python3 -m zg build`: od tekućih zapisa pravi brojače u paketima (`passed` po kapiji u paketu razreda, `passedEdges` u indeksu), koje stranica teme pokazuje kao „Provera sadržaja“. `python3 -m zg all` ne pada na zastarelim zapisima; zastarelost se vidi samo kroz `status`.
 
 ## 15. `lint/notation.json`
 

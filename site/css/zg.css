@@ -906,6 +906,13 @@ html::-webkit-scrollbar-thumb:hover {
   margin: 0 0 0 0.8rem;
 }
 
+.zg-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.15rem 0 0.4rem;
+}
+
 .zg-sample {
   margin: 0;
 }

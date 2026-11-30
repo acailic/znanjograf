@@ -242,9 +242,9 @@ _HTML_TEXT = re.compile(
     r'|<div class="zg-wrap zg-draft"[^>]*>(.*?)</div>',
     re.S | re.I,
 )
-# Values a machine reads: ids, enums, option ids. ``edges`` and ``points_to`` are lists of ids.
-_MACHINE_KEYS = frozenset({"id", "outcome", "edition", "area", "areas", "level", "kind", "type", "match", "answer", "strength", "subject", "edges", "symbol", "hours", "page", "applies_from"})
-_SKIP_SUBTREES = frozenset({"points_to", "aliases", "curriculum"})
+# Values a machine reads: ids, enums, option ids. ``edges``, ``points_to``, ``passed`` and ``passedEdges`` are lists of ids.
+_MACHINE_KEYS = frozenset({"id", "outcome", "edition", "area", "areas", "level", "kind", "type", "match", "answer", "strength", "subject", "edges", "symbol", "hours", "page", "applies_from", "passedEdges"})
+_SKIP_SUBTREES = frozenset({"points_to", "aliases", "curriculum", "passed"})
 
 
 def _text_strings(value, key=None, in_figure=False):

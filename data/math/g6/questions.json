@@ -561,11 +561,15 @@
       },
       {
         "id": "b",
-        "text": "$3{,}5 - x$"
+        "text": "$3{,}5 + x$"
       },
       {
         "id": "c",
         "text": "$x - 3{,}5$"
+      },
+      {
+        "id": "d",
+        "text": "$3{,}5 - x$"
       }
     ],
     "answer": "c",
@@ -804,7 +808,7 @@
       },
       {
         "id": "d",
-        "text": "Tačka za $14$ sati, $(7, -4)$"
+        "text": "Tačka za $16$ sati, $(16, -8)$"
       }
     ],
     "answer": "c",
@@ -980,11 +984,11 @@
     "choices": [
       {
         "id": "a",
-        "text": "$5 : 6$"
+        "text": "$12 : 9$"
       },
       {
         "id": "b",
-        "text": "$4 : 3$"
+        "text": "$12 : 8$"
       },
       {
         "id": "c",
@@ -993,7 +997,7 @@
     ],
     "answer": "c",
     "check": "9 : 12",
-    "explanation": "$9 : 12$ dobija se iz $3 : 4$ kada oba člana pomnožimo sa $3$. Proizvod krajnjih članova je $3 \\cdot 12 = 36$, a srednjih $4 \\cdot 9 = 36$, pa je proporcija tačna."
+    "explanation": "$9 : 12$ dobija se iz $3 : 4$ kada oba člana pomnožimo sa $3$: proizvod krajnjih članova je $3 \\cdot 12 = 36$, a srednjih $4 \\cdot 9 = 36$. Razmera $12 : 9$ odgovara obrnutoj razmeri $4 : 3$, a razmera $12 : 8$ nastaje kad se članovi pomnože različitim brojevima, pa nijedna nije proporcionalna razmeri $3 : 4$."
   },
   {
     "id": "mat-proporcija-q3",
@@ -1065,11 +1069,15 @@
       {
         "id": "c",
         "text": "Jeste, jer se svaka cena dobija množenjem mase nekim brojem."
+      },
+      {
+        "id": "d",
+        "text": "Nije, jer proizvod cene i mase nije uvek isti."
       }
     ],
     "answer": "b",
     "check": "Nije, jer količnik cene i mase nije uvek isti.",
-    "explanation": "Kad je cena direktno proporcionalna masi, količnik cene i mase je uvek isti. Ovde je $150 : 1 = 150$, a $280 : 2 = 140$, pa količnik nije stalan: cena nije direktno proporcionalna masi."
+    "explanation": "Kad je cena direktno proporcionalna masi, količnik cene i mase je uvek isti. Ovde je $150 : 1 = 150$, a $280 : 2 = 140$, pa količnik nije stalan: cena nije direktno proporcionalna masi. Proizvod cene i mase je kriterijum obrnute, a ne direktne proporcionalnosti."
   },
   {
     "id": "mat-direktna-proporcionalnost-q3",
@@ -1136,7 +1144,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Brzina i vreme su obrnuto proporcionalni, jer im je proizvod uvek $120$."
+        "text": "Brzina i vreme su obrnuto proporcionalni, jer im je proizvod uvek isti."
       },
       {
         "id": "b",
@@ -1145,11 +1153,15 @@
       {
         "id": "c",
         "text": "Brzina i vreme nisu ni direktno ni obrnuto proporcionalni, jer brzina raste, a vreme opada."
+      },
+      {
+        "id": "d",
+        "text": "Brzina i vreme su obrnuto proporcionalni, jer im je količnik uvek isti."
       }
     ],
     "answer": "a",
-    "check": "Brzina i vreme su obrnuto proporcionalni, jer im je proizvod uvek $120$.",
-    "explanation": "Kad se brzina uveća, vreme se umanji isti put: $30 \\cdot 4 = 40 \\cdot 3 = 60 \\cdot 2 = 80 \\cdot 1{,}5 = 120$. Proizvod je stalan, pa su brzina i vreme obrnuto proporcionalni."
+    "check": "Brzina i vreme su obrnuto proporcionalni, jer im je proizvod uvek isti.",
+    "explanation": "Kad se brzina uveća, vreme se umanji isti put: $30 \\cdot 4 = 40 \\cdot 3 = 60 \\cdot 2 = 80 \\cdot 1{,}5 = 120$. Proizvod je stalan, pa su brzina i vreme obrnuto proporcionalni. Količnik brzine i vremena nije stalan: $30 : 4 = 7{,}5$, a $60 : 2 = 30$."
   },
   {
     "id": "mat-obrnuta-proporcionalnost-q3",
@@ -1285,15 +1297,15 @@
     "choices": [
       {
         "id": "a",
-        "text": "Opiši luk sa centrom u $B$ koji seče stranicu $AC$ u dve tačke. Iz njih opiši jednake lukove i spoji $B$ sa njihovim presekom."
+        "text": "Opiši luk sa centrom u $A$ koji seče stranice $AB$ i $AC$ u po jednoj tački. Iz tih tačaka opiši jednake lukove i spoji $A$ sa njihovim presekom."
       },
       {
         "id": "b",
-        "text": "Nađi središte stranice $BC$ i spoji ga sa temenom $A$."
+        "text": "Opiši jednake lukove sa centrima u $B$ i $C$; prava kroz njihove preseke seče stranicu $BC$ u središtu. Spoji to središte sa temenom $A$."
       },
       {
         "id": "c",
-        "text": "Nacrtaj kroz teme $A$ pravu paralelnu sa stranicom $BC$."
+        "text": "Opiši iz $B$ i iz $C$ jednake lukove koji se seku u dve tačke. Spoji te dve tačke pravom."
       },
       {
         "id": "d",
@@ -1302,7 +1314,7 @@
     ],
     "answer": "d",
     "check": "Opiši luk sa centrom u $A$ koji seče pravu $BC$ u dve tačke. Iz tih dve tačke opiši lukove istog poluprečnika, sa druge strane prave od $A$. Spoji $A$ sa presekom tih lukova.",
-    "explanation": "Luk sa centrom u $A$ seče pravu $BC$ u dve tačke koje su jednako udaljene od $A$. Presek druga dva luka jednako je udaljen od tih tačaka, pa i $A$ i taj presek leže na simetrali duži između njih. Ta simetrala je normala na pravu $BC$, a duž od $A$ do te prave jeste visina."
+    "explanation": "Luk sa centrom u $A$ seče pravu $BC$ u dve tačke koje su jednako udaljene od $A$. Presek druga dva luka jednako je udaljen od tih tačaka, pa i $A$ i taj presek leže na simetrali duži između njih. Ta simetrala je normala na pravu $BC$, a duž od $A$ do te prave jeste visina, a ne težišnica, simetrala stranice ili simetrala ugla."
   },
   {
     "id": "mat-visina-trougla-q3",
@@ -1534,11 +1546,11 @@
       },
       {
         "id": "c",
-        "text": "Trougao je oštrougli, a $AB$ može da bude $24\\text{ cm}$, jer je naspram najvećeg ugla."
+        "text": "Trougao je oštrougli, a $AB$ treba da bude najkraća stranica, duža od $4\\text{ cm}$."
       },
       {
         "id": "d",
-        "text": "Trougao je oštrougli, a $AB$ treba da bude najkraća stranica, duža od $4\\text{ cm}$."
+        "text": "Trougao je tupougli, a $AB$ treba da bude najkraća stranica, duža od $4\\text{ cm}$."
       }
     ],
     "answer": "a",
@@ -1564,15 +1576,19 @@
     "choices": [
       {
         "id": "a",
-        "text": "Sa temena $A$ konstruiši normalu na polupravu."
+        "text": "Nacrtaj polupravu sa temenom $A$ i iz $A$ opiši luk koji seče polupravu u tački $B$. Iz $B$, manjim poluprečnikom, opiši drugi luk koji seče prvi u tački $C$. Spoji $A$ i $C$."
       },
       {
         "id": "b",
-        "text": "Nacrtaj pravi ugao i konstruiši njegovu simetralu."
+        "text": "Nacrtaj polupravu sa temenom $A$ i konstruiši uz nju pravi ugao u $A$. Opiši luk sa centrom u $A$ koji seče kracove pravog ugla u dve tačke, pa iz njih opiši jednake lukove i spoji $A$ sa njihovim presekom."
       },
       {
         "id": "c",
         "text": "Nacrtaj polupravu sa temenom $A$ i iz $A$ opiši luk koji seče polupravu u tački $B$. Iz $B$, istim poluprečnikom, opiši drugi luk koji seče prvi u tački $C$. Spoji $A$ i $C$."
+      },
+      {
+        "id": "d",
+        "text": "Nacrtaj polupravu sa temenom $A$ i iz $A$ opiši luk koji seče polupravu u tački $B$. Iz $B$, istim poluprečnikom, opiši drugi luk koji seče prvi u tački $C$. Spoji $B$ i $C$."
       }
     ],
     "answer": "c",
@@ -1598,19 +1614,23 @@
     "choices": [
       {
         "id": "a",
-        "text": "Transporterom nacrtaj ugao od $100^\\circ$, pa transporterom uz jedan krak nacrtaj ugao od $55^\\circ$ i smatraj da je ugao podeljen na pola."
+        "text": "Transporterom nacrtaj ugao od $100^\\circ$. Iz temena opiši luk koji seče krakove u dve tačke, pa iz njih opiši lukove različitih poluprečnika i spoji teme sa njihovim presekom."
       },
       {
         "id": "b",
-        "text": "Transporterom nacrtaj ugao od $100^\\circ$, pa šestarom konstruiši simetralu tog ugla."
+        "text": "Transporterom nacrtaj ugao od $100^\\circ$. Iz temena opiši luk koji seče krakove u dve tačke, pa iz njih opiši jednake lukove i spoji teme sa njihovim presekom."
       },
       {
         "id": "c",
-        "text": "Šestarom nacrtaj ugao od $60^\\circ$ i nadoveži polovinu pravog ugla ($60^\\circ + 45^\\circ$), pa šestarom konstruiši simetralu tako dobijenog ugla."
+        "text": "Transporterom nacrtaj ugao od $100^\\circ$, pa transporterom uz jedan krak nacrtaj približno pola ugla i smatraj da je ugao podeljen na dva jednaka dela."
+      },
+      {
+        "id": "d",
+        "text": "Šestarom i lenjirom nadoveži poznate uglove iz konstrukcija dok ne dobiješ ugao od $100^\\circ$, pa šestarom konstruiši simetralu."
       }
     ],
     "answer": "b",
-    "check": "Transporterom nacrtaj ugao od $100^\\circ$, pa šestarom konstruiši simetralu tog ugla.",
+    "check": "Transporterom nacrtaj ugao od $100^\\circ$. Iz temena opiši luk koji seče krakove u dve tačke, pa iz njih opiši jednake lukove i spoji teme sa njihovim presekom.",
     "explanation": "Iz uglova od $90^\\circ$ i $60^\\circ$ i njihovih simetrala ne može se dobiti ugao od $100^\\circ$, pa se on crta transporterom. Simetrala ga zatim deli na dva jednaka ugla, po $50^\\circ$."
   },
   {
@@ -1641,6 +1661,10 @@
       {
         "id": "c",
         "text": "šestarom i lenjirom"
+      },
+      {
+        "id": "d",
+        "text": "samo šestarom"
       }
     ],
     "answer": "c",
@@ -1656,15 +1680,15 @@
     "choices": [
       {
         "id": "a",
-        "text": "Nacrtaj duž $AB = 5\\text{ cm}$, pa iz $A$ opiši luk poluprečnika $6\\text{ cm}$ i na njemu bilo gde uzmi teme $C$."
+        "text": "Nacrtaj duž $AB = 5\\text{ cm}$, pa iz $A$ opiši luk poluprečnika $6\\text{ cm}$ i na njemu uzmi teme $C$. Spoji $B$ i $C$."
       },
       {
         "id": "b",
-        "text": "Šestarom konstruiši pravi ugao sa temenom $A$, pa na krakovima odloži $5\\text{ cm}$ i $6\\text{ cm}$ i spoji krajeve."
+        "text": "Šestarom konstruiši pravi ugao sa temenom $A$. Lenjirom na krakovima odloži $AB = 5\\text{ cm}$ i $AC = 6\\text{ cm}$. Spoji $B$ i $C$."
       },
       {
         "id": "c",
-        "text": "Šestarom konstruiši ugao od $60^\\circ$ sa temenom $A$, pa na jednom kraku odloži $5\\text{ cm}$ i $6\\text{ cm}$ i spoji tako dobijene tačke."
+        "text": "Šestarom konstruiši ugao od $60^\\circ$ sa temenom $A$. Lenjirom na jednom kraku odloži $AB = 5\\text{ cm}$ i $AC = 6\\text{ cm}$. Spoji $B$ i $C$."
       },
       {
         "id": "d",
@@ -1684,11 +1708,11 @@
     "choices": [
       {
         "id": "a",
-        "text": "Konstruiši ugao od $60^\\circ$ tako da lukovi imaju poluprečnik $2\\text{ cm}$: presek lukova je već treće teme i trougao je gotov."
+        "text": "Konstruiši ugao od $30^\\circ$, pa na njegovim krakovima odloži po $4\\text{ cm}$ i spoji krajeve duži."
       },
       {
         "id": "b",
-        "text": "Konstruiši ugao od $30^\\circ$ (simetralom ugla od $60^\\circ$), pa na krakovima odloži po $4\\text{ cm}$ i spoji krajeve duži."
+        "text": "Konstruiši ugao od $60^\\circ$, pa na jednom kraku odloži $4\\text{ cm}$ i još $4\\text{ cm}$ i spoji dobijene tačke."
       },
       {
         "id": "c",
@@ -1760,15 +1784,15 @@
     "choices": [
       {
         "id": "a",
-        "text": "Podudarni su po stavu $SUS$: data su dva para jednakih stranica i jedan par jednakih uglova."
+        "text": "Podudarni su po stavu $SUS$: podudarnost traži dva para jednakih stranica i jedan par jednakih uglova."
       },
       {
         "id": "b",
-        "text": "Podudarni su po stavu $SSS$: jednake su sve tri stranice u oba trougla."
+        "text": "Podudarni su po stavu $SSS$: treća stranica takođe je jednaka u oba trougla."
       },
       {
         "id": "c",
-        "text": "Podudarni su po stavu $UUS$: data su po dva ugla i jedna stranica u svakom trouglu."
+        "text": "Nisu podudarni, jer se iz datih podataka ne može dokazati podudarnost."
       },
       {
         "id": "d",
@@ -1777,7 +1801,7 @@
     ],
     "answer": "d",
     "check": "Podudarnost se ne može utvrditi: jednaki ugao nije između jednakih stranica.",
-    "explanation": "Za stav $SUS$ ugao mora biti između jednakih stranica, za stav $SSS$ moraju biti jednake sve tri stranice, a za stav $UUS$ su potrebna po dva ugla. Ovde su jednake samo dve stranice i jedan ugao koji nije između njih, pa se podudarnost ne može utvrditi."
+    "explanation": "Za stav $SUS$ ugao mora biti između jednakih stranica, a za stav $SSS$ moraju biti jednake sve tri stranice. Ovde su jednake dve stranice i jedan ugao koji nije između njih, pa nijedan stav ne odgovara: podudarnost se ne može utvrditi. Podaci ne pokazuju da trouglovi nisu podudarni, nego samo da se to ne može utvrditi."
   },
   {
     "id": "mat-centar-opisane-i-upisane-kruznice-q1",
@@ -1796,6 +1820,10 @@
       },
       {
         "id": "c",
+        "text": "presek visina trougla"
+      },
+      {
+        "id": "d",
         "text": "središte najduže stranice trougla"
       }
     ],
@@ -1850,11 +1878,11 @@
       },
       {
         "id": "c",
-        "text": "visina"
+        "text": "tetiva"
       },
       {
         "id": "d",
-        "text": "simetrala"
+        "text": "visina"
       }
     ],
     "answer": "b",
@@ -1974,20 +2002,24 @@
     "choices": [
       {
         "id": "a",
-        "text": "Četvorougao koji nema nijedan par paralelnih stranica."
+        "text": "Četvorougao koji ima samo jedan par paralelnih stranica."
       },
       {
         "id": "b",
-        "text": "Četvorougao koji ima samo jedan par paralelnih stranica."
+        "text": "Četvorougao čije su sve stranice jednake."
       },
       {
         "id": "c",
         "text": "Četvorougao koji ima dva para paralelnih stranica."
+      },
+      {
+        "id": "d",
+        "text": "Četvorougao čiji su svi uglovi pravi."
       }
     ],
     "answer": "c",
     "check": "Četvorougao koji ima dva para paralelnih stranica.",
-    "explanation": "Četvorougao kome se dijagonale međusobno polove ima dva para paralelnih stranica, pa je paralelogram. Četvorougao bez paralelnih stranica i onaj s jednim parom (trapez) nemaju tu osobinu dijagonala."
+    "explanation": "Četvorougao kome se dijagonale međusobno polove ima dva para paralelnih stranica, pa je paralelogram. Trapez s jednim parom paralelnih stranica tu osobinu nema. Iz toga što se dijagonale polove ne sledi da su sve stranice jednake niti da su svi uglovi pravi: to su osobine romba i pravougaonika."
   },
   {
     "id": "mat-paralelogram-osobine-i-uslovi-q3",
@@ -2264,7 +2296,7 @@
       },
       {
         "id": "d",
-        "text": "Uz $A$ nacrta ugao iz zadatka, na kraku odloži duž $AD$ i spoji $D$ sa $B$."
+        "text": "Uz $A$ nacrta ugao iz zadatka, na kraku odloži duž $AD$ i spoji dobijeno teme $D$ sa temenom $B$."
       }
     ],
     "answer": "a",
@@ -2344,7 +2376,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Dijagonale su mu jednake: $AC = BD$."
+        "text": "Susedne stranice su mu jednake: $AB = AD$ i $BC = CD$."
       },
       {
         "id": "b",
@@ -2352,16 +2384,16 @@
       },
       {
         "id": "c",
-        "text": "Dijagonale su mu normalne: seku se pod pravim uglom."
+        "text": "Dijagonale su mu jednake: $AC = BD$."
       },
       {
         "id": "d",
-        "text": "Svi uglovi su mu pravi: ugao kod temena $A$ iznosi $90^\\circ$."
+        "text": "Dijagonale su mu normalne: seku se pod pravim uglom."
       }
     ],
     "answer": "b",
     "check": "Naspravne stranice su mu jednake: $BC = AD$ i $CD = AB$.",
-    "explanation": "Lukovi daju $BC = 4\\text{ cm}$ i $CD = 6\\text{ cm}$, pa su obe dvojice naspramnih stranica jednake. Četvorougao s jednakim naspravnim stranicama jeste paralelogram."
+    "explanation": "Lukovi daju $BC = 4\\text{ cm}$ i $CD = 6\\text{ cm}$, pa su oba para naspramnih stranica jednaka: takav četvorougao je paralelogram. Jednake susedne stranice i normalne dijagonale imao bi romb, a jednake dijagonale pravougaonik, pa te osobine ne dokazuju paralelogram."
   },
   {
     "id": "mat-vektori-q1",

@@ -260,10 +260,10 @@
     "topic": "mat-mnozenje-nulom-i-jedinicom",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Mila ima $8$ praznih kutija za sličice. Koliko sličica ima u tim kutijama? Upiši broj.",
+    "prompt": "Koliko je $8$ pomnoženo nulom? Upiši broj.",
     "answer": "0",
     "check": "(* 8 0)",
-    "explanation": "U svakoj od $8$ kutija ima $0$ sličica. To je $8 \\cdot 0$, a broj pomnožen nulom uvek je nula: u kutijama nema ni jedne sličice."
+    "explanation": "Broj pomnožen nulom uvek je nula: $8 \\cdot 0 = 0$."
   },
   {
     "id": "mat-mnozenje-nulom-i-jedinicom-q2",
@@ -462,20 +462,20 @@
     "topic": "mat-zadaci-sa-dve-operacije",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Mila ima $3$ kutije. U svakoj kutiji su $4$ kocke. Ima i još $5$ kocki. Koliko kocki ima Mila?",
-    "answer": "17",
-    "check": "(+ (* 3 4) 5)",
-    "explanation": "U kutijama je $3 \\cdot 4 = 12$ kocki. Uz još $5$ kocki to je $12 + 5 = 17$ kocki."
+    "prompt": "Mila ima $3$ kutije, a u svakoj kutiji su $4$ kocke. Koliko kocki ima Mila?",
+    "answer": "12",
+    "check": "(* 3 4)",
+    "explanation": "Kocke su po $4$ u svakoj od $3$ kutija: $3 \\cdot 4 = 12$ kocki."
   },
   {
     "id": "mat-zadaci-sa-dve-operacije-q2",
     "topic": "mat-zadaci-sa-dve-operacije",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Luka je imao $12$ sličica. Dobio je još $7$, a $5$ je poklonio. Koliko sličica ima sada?",
-    "answer": "14",
-    "check": "(- (+ 12 7) 5)",
-    "explanation": "Prvo saberi: $12 + 7 = 19$. Zatim oduzmi $5$ sličica koje je poklonio: $19 - 5 = 14$. Luka ima $14$ sličica."
+    "prompt": "Luka je imao $25$ sličica, a $7$ je poklonio. Koliko sličica ima sada? Upiši broj.",
+    "answer": "18",
+    "check": "(- 25 7)",
+    "explanation": "Luka je imao $25$ sličica, a $7$ je poklonio: $25 - 7 = 18$ sličica."
   },
   {
     "id": "mat-zadaci-sa-dve-operacije-q3",
@@ -555,17 +555,17 @@
     "topic": "mat-sastavljanje-novca",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Mila hoće da složi $70$ dinara. Ima novčanicu od $50$ dinara. Koliko joj dinara još treba?",
+    "prompt": "Pera ima $4$ kovanice od $5$ dinara. Koliko dinara ima Pera? Upiši broj.",
     "answer": "20",
-    "check": "(- 70 50)",
-    "explanation": "Od $50$ do $70$ dinara treba još $20$ dinara: $70 - 50 = 20$. To je kovanica od $20$ dinara ili dve kovanice od $10$ dinara."
+    "check": "(* 4 5)",
+    "explanation": "Svaka kovanica vredi $5$ dinara, a ima ih $4$: $4 \\cdot 5 = 20$ dinara."
   },
   {
     "id": "mat-sastavljanje-novca-q2",
     "topic": "mat-sastavljanje-novca",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Pera je $30$ dinara složio od $3$ kovanice od $10$ dinara. Mila hoće $30$ dinara da složi od kovanica od $5$ dinara. Koliko kovanica joj treba?",
+    "prompt": "Mila hoće da složi tačno $30$ dinara od kovanica od $5$ dinara. Koliko kovanica joj treba? Upiši broj.",
     "answer": "6",
     "check": "(/ 30 5)",
     "explanation": "Kovanice od $5$ dinara idu: $5$, $10$, $15$, $20$, $25$, $30$. Do $30$ dinara treba $6$ kovanica."
@@ -1004,10 +1004,118 @@
     "topic": "mat-crtanje-figura-na-mrezi",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Na kvadratnoj mreži crta se pravougaonik čije su stranice $7$ i $4$ polja. Koliko ukupno polja mreže zauzimaju njegove dve duže stranice?",
-    "answer": "14",
-    "check": "(* 2 7)",
-    "explanation": "Dve duže stranice, svaka po $7$ polja: $2 \\cdot 7 = 14$ polja."
+    "prompt": "Kvadrat na slici nacrtan je na kvadratnoj mreži. Koliko polja zauzima jedna njegova stranica? Upiši broj.",
+    "answer": "5",
+    "check": "5",
+    "explanation": "Svaka stranica kvadrata zauzima $5$ polja mreže.",
+    "figure": {
+      "kind": "grid",
+      "cols": 8,
+      "rows": 6,
+      "cells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "alt": "Mreža ima 8 kolona i 6 redova. Kvadrat čije stranice idu duž linija mreže zauzima od druge do šeste kolone i od drugog do šestog reda."
+    }
   },
   {
     "id": "mat-crtanje-figura-na-mrezi-q3",
@@ -1234,12 +1342,12 @@
       },
       {
         "id": "c",
-        "text": "nisu, jer su možda različito okrenuti"
+        "text": "ne može se znati bez crteža"
       }
     ],
     "answer": "a",
     "check": "jesu, jer su istog oblika i iste veličine",
-    "explanation": "Kvadrati sa istim stranicama istog su oblika i iste veličine: podudarni su."
+    "explanation": "Oba kvadrata imaju stranicu od $5\\text{ cm}$: istog su oblika i iste veličine, pa su podudarni."
   },
   {
     "id": "mat-podudarne-figure-q3",

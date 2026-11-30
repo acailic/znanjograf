@@ -13,3 +13,5 @@ _work/
 
 # OS
 .DS_Store
+# Local Aider configuration, history and cache files.
+.aider*

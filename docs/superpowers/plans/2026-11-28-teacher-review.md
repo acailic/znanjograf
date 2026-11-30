@@ -38,11 +38,13 @@
 **Interfaces:**
 - Produces: `sheetOf(index, gradeData, grade) -> {grade, topics: [{id, name, unit, area, summary, mastery: string[], curriculum: [{edition, outcome, match}], prereqs: [{id, name, grade, strength}], questions: [{id, level, type, prompt, choices, answer, explanation, figure}]}]}`. Topics in index order (the order of `topics.json`); questions sorted by the number after `-q`; `prereqs` hard first, then soft, each in index order.
 
-- [ ] **Step 1: Write the failing tests:** on the fixture, `sheetOf(index, g2, 2).topics.map(t => t.id)` equals the grade-2 ids of `index.topics` in order; every question of `g2.questions` appears exactly once, under `topicOfQuestion(id)`; a topic's `prereqs` lists hard edges before soft ones; `sheetOf(index, g2, 9).topics` is `[]`; question `q10` sorts after `q9` (add one in the test's copy of the bundle).
-- [ ] **Step 2:** `node --test tests/node/review-sheet.test.js` → FAIL (module missing).
-- [ ] **Step 3:** Implement with `topicOfQuestion` from `site/js/data.js`.
-- [ ] **Step 4:** `node --test "tests/node/**/*.test.js"` → PASS.
-- [ ] **Step 5:** `git add site/js/review-sheet.js tests/node/review-sheet.test.js && git commit -m "feat(site): model lista za nastavnički pregled"`
+- [x] **Step 1: Write the tests:** on the fixture, `sheetOf(index, g2, 2).topics.map(t => t.id)` equals the grade-2 ids of `index.topics` in order; every question of `g2.questions` appears exactly once, under `topicOfQuestion(id)`; a topic's `prereqs` lists hard edges before soft ones; `sheetOf(index, g2, 9).topics` is `[]`; question `q10` sorts after `q9` (added in the test's copy of the bundle).
+- [x] **Step 2 (not applicable):** The model module already existed when tests were added, so the planned missing-module failure could not be reproduced.
+- [x] **Step 3:** Implemented with `topicOfQuestion` from `site/js/data.js` (present before this follow-up).
+- [x] **Step 4:** `node --test "tests/node/**/*.test.js"` → PASS; `python3 -m unittest discover -s tests -q`, `python3 -m zg all`, and `python3 -m zg build` also pass (2026-11-30).
+- [x] **Step 5:** `git add site/js/review-sheet.js tests/node/review-sheet.test.js && git commit -m "feat(site): model lista za nastavnički pregled"` (committed and pushed on 2026-11-30 at the user's request).
+
+**Follow-up:** Regression coverage was added on 2026-11-30 after static review; the verified implementation and plan updates were committed and pushed.
 
 ### Task 2: Print page
 

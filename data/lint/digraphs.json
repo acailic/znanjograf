@@ -492,5 +492,10 @@
   "šiljka": "digraph",
   "životinja": "digraph",
   "životinjama": "digraph",
-  "životinje": "digraph"
+  "životinje": "digraph",
+  "krajnje": "digraph",
+  "krajnjeg": "digraph",
+  "proizvoljnom": "digraph",
+  "proizvoljnu": "digraph",
+  "zaustavlja": "digraph"
 }

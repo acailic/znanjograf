@@ -143,20 +143,20 @@
     "choices": [
       {
         "id": "a",
-        "text": "$602 + 175$"
+        "text": "$602 + 175 = 777$"
       },
       {
         "id": "b",
-        "text": "$427 + 175$"
+        "text": "$427 + 175 = 602$"
       },
       {
         "id": "c",
-        "text": "$602 + 427$"
+        "text": "$427 + 602 = 1029$"
       }
     ],
     "answer": "b",
-    "check": "427 + 175",
-    "explanation": "Razliku sabere sa umanjiocem: $427 + 175 = 602$. Dobija se broj od kog se oduzimalo, pa je rezultat tačan."
+    "check": "427 + 175 = 602",
+    "explanation": "Razliku proverava sabiranjem sa umanjiocem: $427 + 175 = 602$. Dobija se broj od kog se oduzimalo, pa je rezultat tačan."
   },
   {
     "id": "mat-mnozenje-jednocifrenim-brojem-q1",
@@ -181,7 +181,7 @@
       },
       {
         "id": "b",
-        "text": "$44$"
+        "text": "$430$"
       },
       {
         "id": "c",
@@ -293,7 +293,7 @@
       },
       {
         "id": "c",
-        "text": "$760$"
+        "text": "$1000$"
       }
     ],
     "answer": "b",

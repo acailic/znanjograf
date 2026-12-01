@@ -5,6 +5,9 @@
 // log (spec 10.1); after every answer both go to storage, and every screen is drawn
 // again from what storage holds. So a reload, a second tab and a shared link all end in
 // the same place: the log is replayed and the engine says what comes next.
+//
+// Two views save nothing: a shared result (#rezultat=...) and a demo run (demo=1), which
+// lives only in this tab so that a demo never touches the pupil's own data.
 
 import {
   announce, esc, focusHeading, fold, formatHash, hrefTo, initCommon, parseHash, renderError, renderLoading, replaceHash, selfHref, t,
@@ -60,13 +63,17 @@ async function boot() {
 
 /** Draws the screen the fragment and storage call for. */
 async function route({ focus = false } = {}) {
+  const params = parseHash(location.hash);
+  // A demo run lives only in this tab: storage events and the same fragment arriving
+  // again must not replace it with what storage holds or start it over.
+  if (run?.demo && params.demo && !params.result && sameScope(run.scope, scopeFromHash(params))) return;
   const my = ++ticket;
   run = null;
-  const params = parseHash(location.hash);
   try {
     if (params.result) return await showShared(params.result, my); // awaited: a bundle that fails to load must reach the catch below
-    const saved = loadSession();
     const wanted = scopeFromHash(params);
+    if (params.demo && wanted) return await start(wanted, null, { demo: true }); // nothing saved or resumed: the pupil's session stays untouched
+    const saved = loadSession();
     let stale = false;
     const decision = plan({ saved, wanted });
     if (decision !== "start") {
@@ -268,10 +275,15 @@ export function changedSince(record, stored) {
  * changed nothing would keep them waking each other for good.
  */
 function save() {
-  if (!run) return;
+  if (!persistable(run)) return;
   const record = { v: 1, scope: run.scope, log: run.log, history: run.history, extensions: run.extensions, finished: run.finished };
   if (!changedSince(record, loadSession())) return;
   saveSession({ ...record, updated: Date.now() });
+}
+
+/** A demo run lives only in this tab: nothing it does may reach storage. */
+export function persistable(session) {
+  return session?.demo !== true;
 }
 
 // ----- starting and resuming -------------------------------------------------------------------
@@ -441,13 +453,13 @@ function startScreen({ wanted = null, other = null, stale = false, missing = fal
   if (focus) focusHeading(main);
 }
 
-async function start(scope, button) {
+async function start(scope, button, { demo = false } = {}) {
   const my = ++ticket;
   if (button) button.disabled = true;
   try {
     const engine = await makeEngine(gradesNeeded(scopeTopics(scope)));
     if (my !== ticket) return;
-    const history = loadHistory();
+    const history = demo ? {} : loadHistory(); // every visitor sees the same demo, untouched by rotation
     run = {
       scope,
       engine,
@@ -455,10 +467,11 @@ async function start(scope, button) {
       log: [],
       extensions: 0,
       finished: false,
+      demo,
       state: createSession({ scope, index: graph, bank: engine.bank, budget: BUDGET, history, curriculum: engine.curriculum }),
     };
     save();
-    replaceHash(scopeParams(scope)); // a reload finds the session again
+    replaceHash(demo ? { ...scopeParams(scope), demo: true } : scopeParams(scope)); // a reload finds the session again, or is a demo again
     advance(run);
   } catch (error) {
     if (my === ticket) renderError(main, error);
@@ -531,6 +544,7 @@ function advance(session) {
 function questionScreen(session, step) {
   main.innerHTML = `<div class="zg-wrap zg-narrow">
   <h1 class="zg-visually-hidden">${esc(t("diag.title"))}</h1>
+  ${session.demo ? note("diag.demo.banner", "ok") : ""}
   ${progressMarkup(progressOf(session))}
   ${renderQuestion(step.question, index, session.log.length + 1)}
 </div>`;
@@ -562,12 +576,14 @@ function answerReceived(session, question, { correct, value, dontKnow }) {
     return route(); // out of step with the engine: draw again from what storage holds
   }
   session.log = [...session.state.log];
-  pushHistory([question.id]);
-  save();
-  // Every answer, right or wrong, makes today an active day (the streak on the home page).
-  saveActivity(markActivity(loadActivity(), Date.now()));
-  // Every missed task (including "I don't know") waits in the notebook for a retest.
-  if (!correct) saveNotebook(addMiss(loadNotebook(), { questionId: question.id, topic: question.topic, grade: byId.get(question.topic)?.grade }, Date.now()));
+  if (!session.demo) {
+    pushHistory([question.id]);
+    save();
+    // Every answer, right or wrong, makes today an active day (the streak on the home page).
+    saveActivity(markActivity(loadActivity(), Date.now()));
+    // Every missed task (including "I don't know") waits in the notebook for a retest.
+    if (!correct) saveNotebook(addMiss(loadNotebook(), { questionId: question.id, topic: question.topic, grade: byId.get(question.topic)?.grade }, Date.now()));
+  }
   // A wrong choice may name the topic it points to (points_to): say so, as a link.
   const target = !correct && !dontKnow ? question.points_to?.[value] : null;
   const gap = target && byId.has(target) ? { name: byId.get(target).name, href: hrefTo("mapa/", { topic: target }) } : null;
@@ -584,6 +600,7 @@ function answerReceived(session, question, { correct, value, dontKnow }) {
 function pauseScreen(session, asked) {
   main.innerHTML = `<div class="zg-wrap zg-narrow">
   <h1 class="zg-visually-hidden">${esc(t("diag.title"))}</h1>
+  ${session.demo ? note("diag.demo.banner", "ok") : ""}
   ${progressMarkup(progressOf(session))}
   <section class="zg-card zg-stack">
     <h2 class="zg-subtitle" data-zg-focus>${esc(t("diag.pause.title"))}</h2>
@@ -644,22 +661,24 @@ async function showShared(text, my) {
 
 function showResult(session, { shared = false } = {}) {
   const summary = summarise(session.state);
-  // The verdicts color the map from now on; a shared result changes nothing on this device.
-  if (!shared) saveMastery(mergeMastery(loadMastery(), statusesOf(session.state), Date.now()));
+  const demo = !persistable(session);
+  // The verdicts color the map from now on; a shared or demo result changes nothing on this device.
+  if (!shared && !demo) saveMastery(mergeMastery(loadMastery(), statusesOf(session.state), Date.now()));
   // Stopped at a pause: the diagnosis can be taken up again where it left off.
-  const resumable = !shared && next(session.state).kind === "paused";
+  const resumable = !shared && !demo && next(session.state).kind === "paused";
   const disclaimer = t(session.log.length === 1 ? "diag.result.disclaimer.one" : "diag.result.disclaimer.many", { n: session.log.length });
   main.innerHTML = `<div class="zg-wrap">
-  <h1 class="zg-title" data-zg-focus>${esc(t(shared ? "diag.result.shared.title" : "diag.result.title"))}</h1>
+  <h1 class="zg-title" data-zg-focus>${esc(t(demo ? "diag.demo.result.title" : shared ? "diag.result.shared.title" : "diag.result.title"))}</h1>
   <p class="zg-lead">${esc(t("diag.result.scope", { scope: scopeLabel(session.scope) }))}</p>
   <p class="zg-hint">${esc(disclaimer)}</p>
-  ${shared ? `<p class="zg-note">${esc(t("diag.result.shared.text"))}</p>` : `<p class="zg-note zg-note-ok" role="status">${esc(t("diag.result.saved"))}</p>`}
+  ${demo ? `<p class="zg-note">${esc(t("diag.demo.result.text"))}</p>` : shared ? `<p class="zg-note">${esc(t("diag.result.shared.text"))}</p>` : `<p class="zg-note zg-note-ok" role="status">${esc(t("diag.result.saved"))}</p>`}
   ${resumable ? note("diag.result.stopped") : ""}
   <div class="zg-section" data-zg-result></div>
   <div class="zg-actions">
     ${resumable ? `<button type="button" class="zg-btn zg-btn-primary" data-zg-resume>${esc(t("diag.result.resume"))}</button>` : ""}
-    ${shared ? "" : `<a class="zg-btn zg-btn-primary" href="${esc(hrefTo("greske/"))}">${esc(t("diag.result.notebook"))}</a>`}
-    ${shared ? "" : `<button type="button" class="zg-btn zg-btn-secondary" data-zg-again>${esc(t("diag.result.again"))}</button>`}
+    ${shared || demo ? "" : `<a class="zg-btn zg-btn-primary" href="${esc(hrefTo("greske/"))}">${esc(t("diag.result.notebook"))}</a>`}
+    ${demo ? `<a class="zg-btn zg-btn-primary" href="${esc(selfHref({}))}">${esc(t("diag.demo.cta"))}</a>` : ""}
+    ${shared ? "" : demo ? `<button type="button" class="zg-btn zg-btn-secondary" data-zg-demo-again>${esc(t("diag.demo.again"))}</button>` : `<button type="button" class="zg-btn zg-btn-secondary" data-zg-again>${esc(t("diag.result.again"))}</button>`}
   </div>
 </div>`;
   mountResult(main.querySelector("[data-zg-result]"), summary, index, session.engine.gradeData, {
@@ -673,6 +692,13 @@ function showResult(session, { shared = false } = {}) {
     session.state = extend(session.state);
     save();
     advance(session);
+  });
+  main.querySelector("[data-zg-demo-again]")?.addEventListener("click", () => {
+    // Not restart, which would clear the stored session: a demo only starts over.
+    const scope = session.scope;
+    run = null;
+    replaceHash({ ...scopeParams(scope), demo: true });
+    route({ focus: true });
   });
   main.querySelector("[data-zg-again]")?.addEventListener("click", restart);
   focusHeading(main);

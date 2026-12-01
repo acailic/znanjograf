@@ -377,6 +377,11 @@ export const strings = {
   "diag.result.resume": "Nastavi dijagnostiku",
   "diag.result.saved": "Procene tema sačuvane su u ovom pregledaču. Mapa prikazuje napredak, a zadaci za dodatno vežbanje nalaze se u svesci.",
   "diag.result.notebook": "Otvori svesku za vežbanje",
+  "diag.demo.banner": "Ovo je demo proba. Odgovaraj kao đak — ništa se ne čuva u ovom pregledaču.",
+  "diag.demo.result.title": "Rezultat demo probe",
+  "diag.demo.result.text": "Ovo je bila demo proba i ništa nije sačuvano. Pokreni pravu proveru sa svojim detetom.",
+  "diag.demo.cta": "Probaj pravu proveru sa detetom",
+  "diag.demo.again": "Ponovi demo",
 
   "question.answer.label": "Odgovor",
   "question.answer.placeholder": "Upiši broj",

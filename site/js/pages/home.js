@@ -132,7 +132,7 @@ function fill(root, index) {
 
   const demo = demoTopic(index);
   const demoBox = root.querySelector("[data-zg-demo]");
-  if (demoBox && demo) demoBox.innerHTML = `<h3 class="zg-label">${esc(t("home.demo.title"))}</h3><a class="zg-btn zg-btn-secondary" href="${esc(hrefTo("dijagnostika/", { topic: demo.id }))}">${esc(t("home.demo.link", { name: demo.name }))}</a>`;
+  if (demoBox && demo) demoBox.innerHTML = `<h3 class="zg-label">${esc(t("home.demo.title"))}</h3><a class="zg-btn zg-btn-secondary" href="${esc(hrefTo("dijagnostika/", { topic: demo.id, demo: true }))}">${esc(t("home.demo.link", { name: demo.name }))}</a>`;
 
   const questions = countQuestions(index);
   const stats = [

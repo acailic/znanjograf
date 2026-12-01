@@ -228,7 +228,7 @@ test("clearSession ends the session but keeps the rotation history and the scrip
 // The decision is pure (it reads neither the DOM nor storage), so it is tested here, next to
 // the storage it is about. Importing the page module in Node draws nothing: without a
 // document its boot() returns at once.
-const { plan } = await import("../../site/js/pages/diagnose.js");
+const { persistable, plan } = await import("../../site/js/pages/diagnose.js");
 
 test("a stored session is shown again, resumed or left alone", () => {
   const topic = { kind: "topic", id: "mat-zadaci-sa-sabiranjem" };
@@ -260,6 +260,15 @@ test("a stored session is shown again, resumed or left alone", () => {
 
   // only an exact true counts as finished
   assert.equal(plan({ saved: { scope: topic, log: [], finished: "yes" }, wanted: topic }), "resume");
+});
+
+test("a demo session is never persisted", () => {
+  assert.equal(persistable({ scope: {}, demo: true }), false);
+  assert.equal(persistable({ scope: {}, demo: false }), true);
+  assert.equal(persistable({ scope: {} }), true);
+  assert.equal(persistable({ scope: {}, demo: "yes" }), true, "only an exact true marks a demo");
+  assert.equal(persistable(null), true);
+  assert.equal(persistable(undefined), true);
 });
 
 // ----- bringing a stored log back ------------------------------------------------------------

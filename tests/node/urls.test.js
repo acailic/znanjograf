@@ -31,6 +31,8 @@ test("formatHash is the inverse of parseHash", () => {
     "#razred=5&vrsta=procedure",
     "#razred=5&oblast=geometry&vrsta=problem&grane=cvrste",
     "#mat-poredjenje-do-100&rezultat=v1.abc_-123&pismo=cir",
+    "#mat-sabiranje-do-20&demo=1",
+    "#razred=5&sve=1&demo=1&pismo=cir",
     "#pismo=cir",
   ];
   for (const hash of hashes) {
@@ -48,6 +50,9 @@ test("parseHash maps the Serbian parameter names", () => {
   assert.deepEqual(parseHash("#oblast=geometry"), { area: "geometry" });
   assert.deepEqual(parseHash("#vrsta=procedure"), { kind: "procedure" });
   assert.deepEqual(parseHash("#rezultat=v1.abc"), { result: "v1.abc" });
+  assert.deepEqual(parseHash("#demo=1"), { demo: true });
+  assert.deepEqual(parseHash("#demo="), { demo: true });
+  assert.deepEqual(parseHash("#razred=5&demo=1"), { grade: 5, demo: true });
   assert.deepEqual(parseHash("#pismo=lat"), { script: "lat" });
   assert.deepEqual(parseHash("#pismo=cyr"), { script: "cyr" });
   assert.deepEqual(parseHash("#razred=2&razred=3"), { grade: 3 }, "the last value wins");
@@ -63,7 +68,7 @@ test("a value that happens to be a property name is no script", () => {
 });
 
 test("parseHash ignores what it cannot use", () => {
-  for (const junk of ["", "#", undefined, null, "#%zz&razred=pet&pismo=abc&jedinica=&rezultat=", "#razred=0", "#razred=-1", "#razred=2.5"]) {
+  for (const junk of ["", "#", undefined, null, "#%zz&razred=pet&pismo=abc&jedinica=&rezultat=", "#razred=0", "#razred=-1", "#razred=2.5", "#demo", "#demo=2", "#demo=x"]) {
     assert.deepEqual(parseHash(junk), {}, String(junk));
   }
   assert.deepEqual(parseHash("#Tema"), {}, "ids are lowercase");
@@ -74,9 +79,9 @@ test("formatHash orders the parts and escapes values", () => {
   assert.equal(formatHash({ topic: "mat-brojevi-do-10" }), "#mat-brojevi-do-10");
   assert.equal(
     formatHash({
-      script: "cyr", result: "v1.a", area: "numbers", unit: "Brojevi i merenje", all: true, grade: 4, topic: "mat-x",
+      script: "cyr", demo: true, result: "v1.a", area: "numbers", unit: "Brojevi i merenje", all: true, grade: 4, topic: "mat-x",
     }),
-    "#mat-x&razred=4&sve=1&jedinica=Brojevi%20i%20merenje&oblast=numbers&rezultat=v1.a&pismo=cir",
+    "#mat-x&razred=4&sve=1&jedinica=Brojevi%20i%20merenje&oblast=numbers&rezultat=v1.a&demo=1&pismo=cir",
   );
   assert.equal(formatHash({ topic: "not an id!" }), "", "junk is dropped");
   assert.equal(formatHash({ grade: "5" }), "", "a grade is an integer");

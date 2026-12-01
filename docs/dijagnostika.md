@@ -238,6 +238,15 @@ Stranica ne drži svoje stanje: posle svakog odgovora upisuje sesiju u skladišt
 - Odbijaju se više od 1000 događaja, tekst duži od 200 000 znakova i naziv celine ili id pitanja duži od 200 znakova.
 - Rezultat iz linka je samo za čitanje i računa se s praznom istorijom.
 
+### Demo veza
+
+`dijagnostika/#<tema>&demo=1` pokreće probnu dijagnostiku izabrane teme bez ijednog klika.
+
+- Demo ne čita sačuvanu sesiju i ne upisuje ništa: `zg.session.v1`, `zg.history.v1`, `zg.notebook.v1`, `zg.activity.v1` i `zg.mastery.v1` ostaju kakvi su bili, pa sačuvana dijagnostika deteta preživljava probu.
+- Rotacija zadataka je prazna, pa svaki posetilac dobija isti niz pitanja.
+- Ponovno učitavanje stranice započinje demo iznova; „Ponovi demo“ na rezultatu ne briše sačuvanu sesiju.
+- Rezultat demo probe nudi „Probaj pravu proveru sa detetom“, bez veze ka svesci.
+
 ### localStorage
 
 | Ključ | Šta drži |
@@ -246,7 +255,7 @@ Stranica ne drži svoje stanje: posle svakog odgovora upisuje sesiju u skladišt
 | `zg.history.v1` | `{ questionId: broj prikazivanja }` |
 | `zg.prefs.v1` | podešavanja; danas samo `script` (`"lat"` ili `"cyr"`) |
 
-Svaki pristup skladištu je obavijen u `try/catch`, pa sajt radi i kad je skladište zabranjeno. Dugme „Obriši istoriju“ briše sva tri ključa (`clearAll` u `site/js/storage.js`).
+Svaki pristup skladištu je obavijen u `try/catch`, pa sajt radi i kad je skladište zabranjeno. Dugme „Obriši istoriju“ briše sva tri ključa (`clearAll` u `site/js/storage.js`). Demo veza (`demo=1`) ne dira nijedan ključ.
 
 ### Primer
 

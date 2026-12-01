@@ -15,8 +15,8 @@ import { buildIndex } from "../engine/graph.js";
 import { statusesOf } from "../engine/result.js";
 import { apply, createSession, extend, next, reduce, summarise } from "../engine/session.js";
 import { verdictOf } from "../engine/verdict.js";
-import { addMiss, mergeMastery } from "../learn.js";
-import { KEYS, clearSession, loadHistory, loadMastery, loadNotebook, loadSession, pushHistory, saveMastery, saveNotebook, saveSession } from "../storage.js";
+import { addMiss, markActivity, mergeMastery } from "../learn.js";
+import { KEYS, clearSession, loadActivity, loadHistory, loadMastery, loadNotebook, loadSession, pushHistory, saveActivity, saveMastery, saveNotebook, saveSession } from "../storage.js";
 import { feedbackMarkup, renderQuestion, wireQuestion } from "../ui/question.js";
 import { progressMarkup } from "../ui/progress.js";
 import { mountResult, outcomeItemMarkup, shareBoxMarkup } from "../ui/result.js";
@@ -554,6 +554,8 @@ function answerReceived(session, question, { correct, value, dontKnow }) {
   session.log = [...session.state.log];
   pushHistory([question.id]);
   save();
+  // Every answer, right or wrong, makes today an active day (the streak on the home page).
+  saveActivity(markActivity(loadActivity(), Date.now()));
   // Every missed task (including "I don't know") waits in the notebook for a retest.
   if (!correct) saveNotebook(addMiss(loadNotebook(), { questionId: question.id, topic: question.topic, grade: byId.get(question.topic)?.grade }, Date.now()));
   // A wrong choice may name the topic it points to (points_to): say so, as a link.

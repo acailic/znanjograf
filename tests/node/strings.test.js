@@ -14,11 +14,11 @@ const read = (path) => readFileSync(new URL(path, root), "utf8");
 
 const STRINGS = "site/js/strings.js";
 const MODULES = [
-  "site/js/data.js", "site/js/storage.js", "site/js/common.js", "site/js/learn.js", "site/js/overview.js",
+  "site/js/data.js", "site/js/storage.js", "site/js/common.js", "site/js/learn.js", "site/js/overview.js", "site/js/plan.js",
   "site/js/ui/question.js", "site/js/ui/progress.js", "site/js/ui/result.js", "site/js/ui/mastery.js",
-  "site/js/pages/home.js", "site/js/pages/map.js", "site/js/pages/diagnose.js", "site/js/pages/about.js", "site/js/pages/review.js", "site/js/pages/notebook.js", "site/js/pages/grade.js",
+  "site/js/pages/home.js", "site/js/pages/map.js", "site/js/pages/diagnose.js", "site/js/pages/about.js", "site/js/pages/review.js", "site/js/pages/notebook.js", "site/js/pages/grade.js", "site/js/pages/plan.js",
 ];
-const PAGES = ["site/index.html", "site/mapa/index.html", "site/dijagnostika/index.html", "site/o-projektu/index.html", "site/pregled/index.html", "site/greske/index.html", "site/razred/index.html"];
+const PAGES = ["site/index.html", "site/mapa/index.html", "site/dijagnostika/index.html", "site/o-projektu/index.html", "site/pregled/index.html", "site/greske/index.html", "site/razred/index.html", "site/plan/index.html"];
 const STATIC_MARKERS = {
   "<!--zg:static:common.fallback.file-->": "common.fallback.file",
   "<!--zg:static:common.noscript-->": "common.noscript",
@@ -34,7 +34,7 @@ const KEY_LINE = /^  ("[A-Za-z0-9.]+"): "([^"\\\n]*)",?$/;
 const BUILD_LITERAL = /("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|`(?:[^`\\]|\\.)*`)(\s*:)?/gs;
 const TAG = /(<[^>]+>)/;
 const SIMPLE_TAG = /^<\/?(?:a|strong|em|code|br)(?: [a-z-]+='[^']*')?\/?>$/i;
-const NAMESPACES = "site|common|nav|script|home|map|diag|about|review|area|status|strength|match|progress|question|result|notebook|grade";
+const NAMESPACES = "site|common|nav|script|home|map|diag|about|review|area|status|strength|match|progress|question|result|notebook|grade|plan";
 const KEY_LITERAL = new RegExp(`"(${NAMESPACES})(\\.[A-Za-z0-9]+)+"`, "g");
 const HTML_COMMENTS = /<!--[\s\S]*?-->/g;
 const TITLE_OR_NOSCRIPT = /<(title|noscript)\b[^>]*>([\s\S]*?)<\/\1>/gi;

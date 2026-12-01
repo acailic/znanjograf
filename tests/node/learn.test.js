@@ -5,8 +5,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  DAY, GRADUATE_STREAK, activeEntries, addMiss, dueEntries, formatDate, graduatedEntries,
-  mergeMastery, nextDue, promoteOnGraduation, retest,
+  ACTIVITY_DAYS, DAY, GRADUATE_STREAK, activeEntries, activityOf, addMiss, buildPlan, dayKey, dueEntries, formatDate, graduatedEntries,
+  markActivity, mergeBackup, mergeMastery, nextDue, planDayIndex, promoteOnGraduation, retest, streakOf, togglePlanDone,
 } from "../../site/js/learn.js";
 import { loadMastery, loadNotebook, saveMastery, saveNotebook } from "../../site/js/storage.js";
 
@@ -110,6 +110,115 @@ test("a topic graduates to mastered only when its last active task does", () => 
 test("formatDate writes the date the Serbian way", () => {
   assert.equal(formatDate(NOW), "30. 11. 2026.");
   assert.equal(formatDate(Date.UTC(2027, 0, 5, 12)), "5. 1. 2027.");
+});
+
+// ----- active days and the streak -----------------------------------------------------------------
+
+const local = (year, month, day, hour = 12) => new Date(year, month - 1, day, hour).getTime();
+const noon = (time) => new Date(new Date(time).setHours(12, 0, 0, 0)).getTime();
+const midnight = (time) => new Date(new Date(time).setHours(0, 0, 0, 0)).getTime();
+const TODAY = local(2026, 11, 30); // a local midday, so that no time zone moves it to another date
+
+test("a day is keyed YYYY-MM-DD in local time; marking adds it once and keeps a year at most", () => {
+  assert.equal(dayKey(TODAY), "2026-11-30");
+  assert.equal(dayKey("soon"), "");
+  const activity = markActivity({ days: ["2026-11-29", "bad", "2026-11-29"] }, TODAY);
+  assert.deepEqual(activity, { days: ["2026-11-29", "2026-11-30"] });
+  assert.deepEqual(markActivity(activity, TODAY), activity, "marking the same day twice changes nothing");
+  assert.deepEqual(markActivity(null, TODAY), { days: ["2026-11-30"] });
+  const year = Array.from({ length: 400 }, (_, at) => dayKey(local(2025, 1, 1) + at * DAY));
+  assert.equal(activityOf(year).days.length, ACTIVITY_DAYS);
+  assert.equal(activityOf(year).days.at(-1), year.at(-1), "the newest days are the ones kept");
+});
+
+test("the streak counts back from today, or from yesterday while today has no answer yet", () => {
+  const days = [local(2026, 11, 27), local(2026, 11, 28), local(2026, 11, 29)].map(dayKey);
+  assert.equal(streakOf({ days }, TODAY), 3, "today is not active yet: yesterday's run still counts");
+  assert.equal(streakOf({ days: [...days, "2026-11-30"] }, TODAY), 4);
+  assert.equal(streakOf({ days: ["2026-11-29"] }, TODAY), 1);
+  assert.equal(streakOf({ days: ["2026-11-28"] }, TODAY), 0, "a skipped day ends the streak");
+  assert.equal(streakOf({ days: ["2026-11-30"] }, TODAY), 1);
+  assert.equal(streakOf(null, TODAY), 0);
+  assert.equal(streakOf({ days: ["2026-11-30"] }, NaN), 0);
+  // Across a month end and a year end the calendar steps, not 24-hour slices.
+  const newYear = local(2027, 1, 1);
+  assert.equal(streakOf({ days: ["2026-12-30", "2026-12-31"] }, newYear), 2);
+});
+
+// ----- the seven-day plan ----------------------------------------------------------------------------
+
+const topics = (count) => Array.from({ length: count }, (_, at) => ({ id: `mat-t${at}`, name: `Tema ${at}`, grade: 1 }));
+
+test("the plan spreads the topics over six days, five a day at most, and names the retest day", () => {
+  const plan = buildPlan(topics(13), noon(TODAY), { "mat-t0": 1 }, TODAY);
+  assert.deepEqual(plan.days.map((day) => day.topics.length), [3, 2, 2, 2, 2, 2], "balanced: the first day takes the odd one");
+  assert.equal(plan.days[0].date, midnight(TODAY), "a plan day is a calendar day, from midnight");
+  assert.equal(dayKey(plan.days[1].date), "2026-12-01");
+  assert.equal(dayKey(plan.retestDate), "2026-12-06", "the seventh day");
+  assert.equal(plan.left, 0);
+  assert.deepEqual(plan.days[0].topics[0], { id: "mat-t0", name: "Tema 0", grade: 1, done: true });
+  assert.equal(plan.days[0].topics[1].done, false);
+  assert.equal(plan.today, 0);
+  const long = buildPlan(topics(40), TODAY, {}, TODAY);
+  assert.deepEqual(long.days.map((day) => day.topics.length), [5, 5, 5, 5, 5, 5]);
+  assert.equal(long.left, 10);
+  assert.deepEqual(buildPlan([], TODAY, {}, TODAY).days, []);
+  assert.equal(buildPlan([{ id: 7 }, null], TODAY, {}, TODAY).days.length, 0, "what is not a topic is left out");
+});
+
+test("the plan knows which day is today's, before the first day and on the retest day", () => {
+  const started = noon(local(2026, 11, 28));
+  assert.equal(planDayIndex({ startedAt: started }, noon(local(2026, 11, 27))), -1);
+  assert.equal(planDayIndex({ startedAt: started }, local(2026, 11, 29, 23)), 1);
+  assert.equal(planDayIndex({ startedAt: started }, noon(local(2026, 12, 4))), 6);
+  assert.equal(planDayIndex({ startedAt: started }, noon(local(2027, 1, 9))), 42);
+  assert.equal(planDayIndex({}, TODAY), null);
+});
+
+test("a check-off toggles and leaves the plan it was given alone", () => {
+  const plan = { grade: 3, startedAt: 5, done: { "mat-a": 6 } };
+  const checked = togglePlanDone(plan, "mat-b", 7);
+  assert.deepEqual(checked, { grade: 3, startedAt: 5, done: { "mat-a": 6, "mat-b": 7 } });
+  assert.deepEqual(togglePlanDone(checked, "mat-a", 8), { grade: 3, startedAt: 5, done: { "mat-b": 7 } });
+  assert.deepEqual(plan, { grade: 3, startedAt: 5, done: { "mat-a": 6 } });
+});
+
+// ----- an imported copy -----------------------------------------------------------------------------
+
+test("an imported copy merges: newer verdicts, further-practised entries, larger counts, united days, newer plan", () => {
+  const mine = {
+    mastery: { "mat-a": { status: "mastered", at: 150 }, "mat-b": { status: "weak", at: 200 } },
+    notebook: [
+      { questionId: "mat-a-q1", topic: "mat-a", grade: 1, addedAt: 100, dueAt: null, streak: 2, graduatedAt: 120 },
+      { questionId: "mat-b-q1", topic: "mat-b", grade: 1, addedAt: 100, dueAt: 500, streak: 1, graduatedAt: null },
+    ],
+    history: { "mat-a-q1": 2 },
+    activity: { days: ["2026-11-30"] },
+    plan: { grade: 1, startedAt: 5, done: {} },
+    prefs: { script: "cyr", other: 1 },
+  };
+  const theirs = {
+    mastery: { "mat-a": { status: "weak", at: 100 }, "mat-c": { status: "shaky", at: 50 } },
+    notebook: [
+      { questionId: "mat-a-q1", topic: "mat-a", grade: 1, addedAt: 100, dueAt: 500, streak: 0, graduatedAt: null },
+      { questionId: "mat-b-q1", topic: "mat-b", grade: 1, addedAt: 90, dueAt: 500, streak: 1, graduatedAt: null },
+      { questionId: "mat-d-q1", topic: "mat-d", grade: 1, addedAt: 300, dueAt: 500, streak: 0, graduatedAt: null },
+    ],
+    history: { "mat-a-q1": 1, "mat-c-q1": 3 },
+    activity: { days: ["2026-11-29", "2026-11-30"] },
+    plan: { grade: 2, startedAt: 50, done: {} },
+    prefs: { script: "lat" },
+  };
+  const before = structuredClone({ mine, theirs });
+  const merged = mergeBackup(mine, theirs);
+  assert.deepEqual(merged.mastery, { "mat-a": { status: "mastered", at: 150 }, "mat-b": { status: "weak", at: 200 }, "mat-c": { status: "shaky", at: 50 } });
+  assert.deepEqual(merged.notebook.map((entry) => [entry.questionId, entry.streak, entry.graduatedAt]), [["mat-a-q1", 2, 120], ["mat-b-q1", 1, null], ["mat-d-q1", 0, null]]);
+  assert.deepEqual(merged.history, { "mat-a-q1": 2, "mat-c-q1": 3 });
+  assert.deepEqual(merged.activity, { days: ["2026-11-29", "2026-11-30"] });
+  assert.deepEqual(merged.plan, theirs.plan);
+  assert.deepEqual(merged.prefs, { script: "lat", other: 1 });
+  assert.deepEqual({ mine, theirs }, before, "neither side is changed");
+  assert.deepEqual(mergeBackup(null, null), { mastery: {}, notebook: [], history: {}, activity: { days: [] }, plan: null, prefs: {} });
 });
 
 // ----- the storage wrappers ------------------------------------------------------------------

@@ -1,10 +1,15 @@
-// site/js/pages/home.js - the promise, the three steps, the way in by grade or through
-// the map, and how large the graph is. Every number comes from the data index.
+// site/js/pages/home.js - the promise, what this browser has learned, the three steps, the way
+// in by grade or through the map, and how large the graph is. Every number comes from the data index.
 
 import { esc, hrefTo, initCommon, t } from "../common.js";
 import { currentScript, loadIndex } from "../data.js";
-import { activeEntries, dueEntries } from "../learn.js";
-import { KEYS, loadMastery, loadNotebook } from "../storage.js";
+import { activeEntries, dueEntries, streakOf } from "../learn.js";
+import { KEYS, loadActivity, loadMastery, loadNotebook } from "../storage.js";
+
+const BLIND_SHOWN = 6; // weak topics listed on the home page; the rest are counted
+
+let index = null; // the data index, once read
+const byId = new Map(); // topic id -> record of the data index, for the names of weak topics
 
 /** The grades the data covers, lowest first. */
 function gradesOf(index) {
@@ -75,25 +80,42 @@ function fill(root, index) {
   ].join("");
 }
 
-/** What this browser has learned so far: the notebook and the verdicts, no data needed. */
+/** What this browser has learned so far: the notebook, the verdicts, the streak and the weak topics, no data needed. */
 function fillLearn(root) {
   const box = root.querySelector("[data-zg-learn]");
   if (!box) return;
   const entries = loadNotebook();
   const due = dueEntries(entries, Date.now()).length;
   const active = activeEntries(entries).length;
-  const mastered = Object.values(loadMastery()).filter((record) => record?.status === "mastered").length;
-  if (active === 0 && mastered === 0) {
+  const mastery = loadMastery();
+  const mastered = Object.values(mastery).filter((record) => record?.status === "mastered").length;
+  const streak = streakOf(loadActivity(), Date.now());
+  const blind = Object.entries(mastery)
+    .filter(([id, record]) => (record?.status === "weak" || record?.status === "shaky") && byId.has(id))
+    .map(([id, record]) => ({ id, status: record.status, ...byId.get(id) }));
+  if (active === 0 && mastered === 0 && streak === 0 && blind.length === 0) {
     box.innerHTML = `<p class="zg-hint">${esc(t("home.learn.none"))}</p>
     <p><a class="zg-btn zg-btn-secondary" href="${esc(hrefTo("dijagnostika/"))}">${esc(t("diag.start"))}</a></p>`;
     return;
   }
+  const chip = (key, n, extra = "") => `<li class="zg-learn-item${extra}">${esc(t(key, { n }))}</li>`;
+  const shown = blind.slice(0, BLIND_SHOWN);
+  const planGrade = blind.reduce((top, topic) => Math.max(top, topic.grade ?? 0), 0) || gradesOf(index).at(-1);
   box.innerHTML = `<ul class="zg-learn-row">
-    <li class="zg-learn-item${due > 0 ? " zg-learn-item--due" : ""}">${esc(t("home.learn.due", { n: due }))}</li>
-    <li class="zg-learn-item">${esc(t("home.learn.active", { n: active }))}</li>
-    <li class="zg-learn-item">${esc(t("home.learn.mastered", { n: mastered }))}</li>
+    ${chip("home.learn.due", due, due > 0 ? " zg-learn-item--due" : "")}
+    ${chip("home.learn.active", active)}
+    ${chip("home.learn.mastered", mastered)}
+    ${chip("home.learn.streak", streak)}
   </ul>
-  <p><a class="zg-btn zg-btn-primary" href="${esc(hrefTo("greske/"))}">${esc(t("home.learn.link"))}</a></p>`;
+  ${blind.length > 0 ? `<section class="zg-blind" aria-labelledby="zg-blind-title">
+    <h3 class="zg-label" id="zg-blind-title">${esc(t("home.learn.blind.title"))}</h3>
+    <ul class="zg-blind-list">${shown.map((topic) => `<li><span class="zg-dot zg-dot--${topic.status}" aria-hidden="true"></span><a href="${esc(hrefTo("mapa/", { topic: topic.id }))}">${esc(topic.name)}</a><a class="zg-btn zg-btn-quiet" href="${esc(hrefTo("dijagnostika/", { topic: topic.id }))}">${esc(t("home.learn.blind.again"))}</a></li>`).join("")}</ul>
+    ${blind.length > shown.length ? `<p class="zg-hint">${esc(t("home.learn.blind.more", { n: blind.length - shown.length }))}</p>` : ""}
+  </section>` : ""}
+  <div class="zg-actions">
+    <a class="zg-btn zg-btn-primary" href="${esc(hrefTo("greske/"))}">${esc(t("home.learn.link"))}</a>
+    ${blind.length > 0 && planGrade ? `<a class="zg-btn zg-btn-secondary" href="${esc(hrefTo("plan/", { grade: planGrade }))}">${esc(t("home.learn.plan"))}</a>` : ""}
+  </div>`;
 }
 
 /** What the two data-driven sections say when the index could not be read. */
@@ -110,10 +132,13 @@ async function main() {
   fillLearn(root);
   window.addEventListener("zg:cleared", () => fillLearn(root));
   window.addEventListener("storage", (event) => {
-    if (event.key === null || event.key === KEYS.notebook || event.key === KEYS.mastery) fillLearn(root);
+    if (event.key === null || event.key === KEYS.notebook || event.key === KEYS.mastery || event.key === KEYS.activity || event.key === KEYS.plan) fillLearn(root);
   });
   try {
-    fill(root, await loadIndex(context.script || currentScript()));
+    index = await loadIndex(context.script || currentScript());
+    for (const topic of index?.topics ?? []) byId.set(topic.id, topic);
+    fillLearn(root); // now the weak topics can be named
+    fill(root, index);
   } catch (error) {
     console.error(error);
     failed(root);

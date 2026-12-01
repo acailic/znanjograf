@@ -1,11 +1,12 @@
 // Tests for site/js/storage.js: nothing here needs a DOM, only a storage object in place of
-// window.localStorage. The spec (10.5) asks for exactly five keys and for every write to be
+// window.localStorage. The spec (10.5) asks for exactly seven keys and for every write to be
 // wrapped so that a private window or a blocked origin cannot break the page.
 
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  KEYS, clearAll, clearSession, getPrefs, loadHistory, loadMastery, loadNotebook, loadSession, pushHistory, saveMastery, saveNotebook, saveSession, setPrefs,
+  KEYS, clearAll, clearSession, exportData, getPrefs, importData, loadActivity, loadHistory, loadMastery, loadNotebook, loadPlan, loadSession,
+  parseBackup, pushHistory, saveActivity, saveMastery, saveNotebook, savePlan, saveSession, setPrefs,
 } from "../../site/js/storage.js";
 
 function memoryStorage() {
@@ -35,6 +36,8 @@ test("the keys are the ones the spec names", () => {
     prefs: "zg.prefs.v1",
     mastery: "zg.mastery.v1",
     notebook: "zg.notebook.v1",
+    activity: "zg.activity.v1",
+    plan: "zg.plan.v1",
   });
   assert.ok(Object.isFrozen(KEYS));
 });
@@ -125,7 +128,7 @@ test("pushHistory counts every question it is given", () => {
   assert.deepEqual(loadHistory(), { "mat-a-q1": 2, "mat-a-q2": 2 }, "only arrays of strings count");
 });
 
-test("clearAll removes our five keys and nothing else", () => {
+test("clearAll removes our seven keys and nothing else", () => {
   const storage = memoryStorage();
   useStorage(storage);
   saveSession({ scope: { kind: "grade", grade: 1 }, log: [] });
@@ -133,8 +136,10 @@ test("clearAll removes our five keys and nothing else", () => {
   pushHistory(["mat-a-q1"]);
   saveMastery({ "mat-a": { status: "weak", at: 1 } });
   saveNotebook([{ questionId: "mat-a-q1", topic: "mat-a", grade: 1, addedAt: 1, dueAt: 2, streak: 0, graduatedAt: null }]);
+  saveActivity({ days: ["2026-11-30"] });
+  savePlan({ grade: 1, startedAt: 1, done: {} });
   storage.setItem("someone-else", "kept");
-  assert.deepEqual(Object.keys(storage.dump()).sort(), ["someone-else", KEYS.history, KEYS.mastery, KEYS.notebook, KEYS.prefs, KEYS.session].sort());
+  assert.deepEqual(Object.keys(storage.dump()).sort(), ["someone-else", ...Object.values(KEYS)].sort());
   clearAll();
   assert.deepEqual(storage.dump(), { "someone-else": "kept" });
   assert.equal(loadSession(), null);
@@ -142,6 +147,68 @@ test("clearAll removes our five keys and nothing else", () => {
   assert.deepEqual(getPrefs(), {});
   assert.deepEqual(loadMastery(), {});
   assert.deepEqual(loadNotebook(), []);
+  assert.deepEqual(loadActivity(), { days: [] });
+  assert.equal(loadPlan(), null);
+});
+
+test("active days and the plan round-trip; a broken plan is ignored", () => {
+  const storage = memoryStorage();
+  useStorage(storage);
+  saveActivity({ days: ["2026-11-28", "2026-11-30", "2026-11-30", "yesterday", 7] });
+  assert.deepEqual(loadActivity(), { days: ["2026-11-28", "2026-11-30"] });
+  savePlan({ grade: 4, startedAt: 10, done: { "mat-a": 11 } });
+  assert.deepEqual(loadPlan(), { grade: 4, startedAt: 10, done: { "mat-a": 11 } });
+  storage.setItem(KEYS.plan, JSON.stringify({ grade: 4, startedAt: 10, done: { "mat-a": "soon" } }));
+  assert.equal(loadPlan(), null, "a check-in that is not a time is not a plan");
+  savePlan(null);
+  assert.equal(storage.getItem(KEYS.plan), null);
+});
+
+test("a backup carries everything but the session; an imported copy merges in, newer verdicts first", () => {
+  const storage = memoryStorage();
+  useStorage(storage);
+  saveMastery({ "mat-a": { status: "weak", at: 100 } });
+  saveNotebook([{ questionId: "mat-a-q1", topic: "mat-a", grade: 1, addedAt: 100, dueAt: null, streak: 2, graduatedAt: 120 }]);
+  saveSession({ scope: { kind: "grade", grade: 1 }, log: [] });
+  pushHistory(["mat-a-q1"]);
+  saveActivity({ days: ["2026-11-30"] });
+  savePlan({ grade: 1, startedAt: 5, done: {} });
+  setPrefs({ script: "cyr" });
+  const text = JSON.stringify(exportData());
+  const file = JSON.parse(text);
+  assert.equal(file.app, "znanjograf");
+  assert.equal(file.version, 1);
+  assert.deepEqual(Object.keys(file.data).sort(), ["activity", "history", "mastery", "notebook", "plan", "prefs"]);
+  assert.equal(file.data.activity.days[0], "2026-11-30");
+  assert.equal(file.data.prefs.script, "cyr");
+  assert.equal(parseBackup("not json"), null);
+  assert.equal(parseBackup(JSON.stringify({ app: "someone-else", version: 1, data: {} })), null);
+  assert.equal(parseBackup(JSON.stringify({ app: "znanjograf", version: 2, data: {} })), null);
+
+  // The other browser went on since the copy was made; what it knows more of wins, the rest joins in.
+  const otherText = JSON.stringify({
+    app: "znanjograf", version: 1, exportedAt: 1,
+    data: {
+      mastery: { "mat-a": { status: "mastered", at: 150 }, "mat-b": { status: "weak", at: 200 }, "junk": { status: "nope", at: 1 } },
+      notebook: [
+        { questionId: "mat-a-q1", topic: "mat-a", grade: 1, addedAt: 100, dueAt: 500, streak: 0, graduatedAt: null },
+        { questionId: "mat-c-q1", topic: "mat-c", grade: 1, addedAt: 300, dueAt: 500, streak: 0, graduatedAt: null },
+      ],
+      history: { "mat-a-q1": 1, "mat-c-q1": 3 },
+      activity: { days: ["2026-11-29"] },
+      plan: { grade: 2, startedAt: 50, done: { "mat-b": 60 } },
+      prefs: { script: "lat" },
+    },
+  });
+  const summary = importData(parseBackup(otherText));
+  assert.deepEqual(summary, { mastery: 2, notebook: 2 });
+  assert.deepEqual(loadMastery(), { "mat-a": { status: "mastered", at: 150 }, "mat-b": { status: "weak", at: 200 } });
+  assert.equal(storage.getItem(KEYS.mastery).includes("junk"), false, "a verdict that is not one is not stored");
+  assert.deepEqual(loadNotebook().map((entry) => [entry.questionId, entry.streak, entry.graduatedAt]), [["mat-a-q1", 2, 120], ["mat-c-q1", 0, null]]);
+  assert.deepEqual(loadHistory(), { "mat-a-q1": 1, "mat-c-q1": 3 });
+  assert.deepEqual(loadActivity(), { days: ["2026-11-29", "2026-11-30"] });
+  assert.deepEqual(loadPlan(), { grade: 2, startedAt: 50, done: { "mat-b": 60 } });
+  assert.equal(getPrefs().script, "lat");
 });
 
 test("clearSession ends the session but keeps the rotation history and the script choice", () => {

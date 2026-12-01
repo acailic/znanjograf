@@ -1,9 +1,12 @@
-// site/js/storage.js - session, question rotation, preferences, last verdicts and the
-// wrong-answer notebook in window.localStorage.
+// site/js/storage.js - session, question rotation, preferences, last verdicts, the
+// wrong-answer notebook, the active days and the seven-day plan in window.localStorage,
+// plus the backup file that carries all of it from one browser to another.
 //
 // Every call is wrapped: in a private window, or on an origin where storage is blocked,
 // localStorage throws, and the site has to keep working without it (spec 10.5). Nothing
 // here touches the DOM at import time.
+
+import { activityOf, mergeBackup } from "./learn.js";
 
 export const KEYS = Object.freeze({
   session: "zg.session.v1",
@@ -11,11 +14,15 @@ export const KEYS = Object.freeze({
   prefs: "zg.prefs.v1",
   mastery: "zg.mastery.v1",
   notebook: "zg.notebook.v1",
+  activity: "zg.activity.v1",
+  plan: "zg.plan.v1",
 });
 
 const STATUSES = new Set(["mastered", "shaky", "weak", "inferred", "untested"]);
 
 const isRecord = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
+const list = (value) => (Array.isArray(value) ? value : []);
+const byId = (value) => (isRecord(value) ? value : {});
 
 /** The storage object, or null when there is none or reading it is not allowed. */
 function backend() {
@@ -170,4 +177,95 @@ export function loadNotebook() {
 export function saveNotebook(entries) {
   if (!Array.isArray(entries)) return false;
   return writeJson(KEYS.notebook, entries);
+}
+
+// ----- active days and the plan -----------------------------------------------------------------
+
+/** The days the pupil answered on, as { days: ["YYYY-MM-DD", ...] }; { days: [] } when there are none. */
+export function loadActivity() {
+  return activityOf(readJson(KEYS.activity)?.days);
+}
+
+/** Keeps the active days. Returns false when nothing could be written. */
+export function saveActivity(activity) {
+  return writeJson(KEYS.activity, activityOf(isRecord(activity) ? activity.days : activity));
+}
+
+function isPlan(value) {
+  return isRecord(value)
+    && Number.isInteger(value.grade)
+    && isTime(value.startedAt)
+    && isRecord(value.done)
+    && Object.values(value.done).every(isTime);
+}
+
+/** The plan ({ grade, startedAt, done }) or null. Never throws. */
+export function loadPlan() {
+  const value = readJson(KEYS.plan);
+  return isPlan(value) ? value : null;
+}
+
+/** Keeps the plan; null removes it. Returns false when nothing could be written. */
+export function savePlan(plan) {
+  if (plan === null || plan === undefined) {
+    remove(KEYS.plan);
+    return true;
+  }
+  return isPlan(plan) ? writeJson(KEYS.plan, plan) : false;
+}
+
+// ----- the backup file ------------------------------------------------------------------------------
+
+export const BACKUP_VERSION = 1;
+
+/** Everything a backup carries, as the file holds it: no live session (it belongs to this browser's rotation). */
+export function exportData() {
+  return {
+    app: "znanjograf",
+    version: BACKUP_VERSION,
+    exportedAt: Date.now(),
+    data: {
+      mastery: loadMastery(),
+      notebook: loadNotebook(),
+      history: loadHistory(),
+      activity: loadActivity(),
+      plan: loadPlan(),
+      prefs: getPrefs(),
+    },
+  };
+}
+
+/** The data of a backup file, every record checked the way the loaders check it; null when it is not one of ours. */
+export function parseBackup(text) {
+  let value;
+  try {
+    value = JSON.parse(text);
+  } catch {
+    return null;
+  }
+  if (!isRecord(value) || value.app !== "znanjograf" || value.version !== BACKUP_VERSION || !isRecord(value.data)) return null;
+  const data = value.data;
+  return {
+    mastery: Object.fromEntries(Object.entries(byId(data.mastery)).filter(([, record]) => isRecord(record) && STATUSES.has(record.status) && isTime(record.at))),
+    notebook: list(data.notebook).filter(isEntry),
+    history: Object.fromEntries(Object.entries(byId(data.history)).filter(([, count]) => typeof count === "number" && Number.isFinite(count) && count > 0)),
+    activity: activityOf(byId(data.activity).days),
+    plan: isPlan(data.plan) ? data.plan : null,
+    prefs: { ...byId(data.prefs) },
+  };
+}
+
+/**
+ * Merges an imported copy into what is stored (see learn.mergeBackup) and writes the result.
+ * Returns how many topics have a verdict and how many entries the notebook holds afterwards.
+ */
+export function importData(incoming) {
+  const merged = mergeBackup({ mastery: loadMastery(), notebook: loadNotebook(), history: loadHistory(), activity: loadActivity(), plan: loadPlan(), prefs: getPrefs() }, incoming);
+  saveMastery(merged.mastery);
+  saveNotebook(merged.notebook);
+  writeJson(KEYS.history, merged.history);
+  saveActivity(merged.activity);
+  if (merged.plan) savePlan(merged.plan);
+  setPrefs(merged.prefs);
+  return { mastery: Object.keys(merged.mastery).length, notebook: merged.notebook.length };
 }

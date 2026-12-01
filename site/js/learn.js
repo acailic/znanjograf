@@ -1,5 +1,7 @@
 // site/js/learn.js - the learn loop as pure functions: a missed task enters the notebook,
-// two right retests graduate it, and the last verdicts color the map.
+// two right retests graduate it, and the last verdicts color the map. The same file holds
+// the days the pupil was active (and the streak read off them), the seven-day plan built
+// from the weak topics, and the merge of an imported copy of the local data.
 //
 // An entry is { questionId, topic, grade, addedAt, dueAt, streak, graduatedAt }.
 // A mastery record is { status, at } per topic. Nothing here touches the DOM or storage;
@@ -7,10 +9,18 @@
 
 export const DAY = 86400000;
 export const GRADUATE_STREAK = 2;
+export const PLAN_DAYS = 6;
+export const PLAN_RETEST_DAY = 7;
+export const PLAN_PER_DAY = 5;
+export const PLAN_LIMIT = PLAN_DAYS * PLAN_PER_DAY;
+export const ACTIVITY_DAYS = 370;
 
 const STATUSES = new Set(["mastered", "shaky", "weak", "inferred", "untested"]);
+const DATE_KEY = /^\d{4}-\d{2}-\d{2}$/;
 
 const list = (value) => (Array.isArray(value) ? value : []);
+const isRecord = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
+const isTime = (value) => typeof value === "number" && Number.isFinite(value);
 const active = (entry) => entry && !entry.graduatedAt;
 
 /**
@@ -107,4 +117,148 @@ export function promoteOnGraduation(mastery, entries, topicId, now) {
 export function formatDate(time) {
   const date = new Date(time);
   return `${date.getDate()}. ${date.getMonth() + 1}. ${date.getFullYear()}.`;
+}
+
+// ----- activity: the days on which the pupil answered something ---------------------------------
+
+/** A local date as YYYY-MM-DD; "" for a time that is not one. */
+export function dayKey(time) {
+  if (!isTime(time)) return "";
+  const date = new Date(time);
+  const pad = (part) => String(part).padStart(2, "0");
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
+
+/** The days kept: unique YYYY-MM-DD keys, in order, at most the last ACTIVITY_DAYS of them. */
+export function activityOf(days) {
+  return { days: [...new Set(list(days).filter((key) => typeof key === "string" && DATE_KEY.test(key)))].sort().slice(-ACTIVITY_DAYS) };
+}
+
+/** The activity with the day of `now` added. */
+export function markActivity(activity, now) {
+  const today = dayKey(now);
+  const days = activityOf(isRecord(activity) ? activity.days : activity).days;
+  return activityOf(today ? [...days, today] : days);
+}
+
+/** Consecutive active days that end today, or yesterday when today has no answer yet. */
+export function streakOf(activity, now) {
+  const days = new Set(activityOf(isRecord(activity) ? activity.days : activity).days);
+  const today = new Date(isTime(now) ? now : NaN);
+  if (Number.isNaN(today.getTime())) return 0;
+  const year = today.getFullYear();
+  const month = today.getMonth();
+  let date = today.getDate() - (days.has(dayKey(today.getTime())) ? 0 : 1);
+  let streak = 0;
+  while (days.has(dayKey(new Date(year, month, date).getTime()))) {
+    streak += 1;
+    date -= 1;
+  }
+  return streak;
+}
+
+// ----- the seven-day plan ----------------------------------------------------------------------
+
+/** The index of today's day in the plan, from the day of `startedAt`; negative before, PLAN_RETEST_DAY on the retest day. */
+export function planDayIndex(plan, now) {
+  const first = new Date(isTime(plan?.startedAt) ? plan.startedAt : NaN);
+  const today = new Date(isTime(now) ? now : NaN);
+  if (Number.isNaN(first.getTime()) || Number.isNaN(today.getTime())) return null;
+  const from = Date.UTC(first.getFullYear(), first.getMonth(), first.getDate());
+  const at = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
+  return Math.round((at - from) / DAY);
+}
+
+/**
+ * The topics in the given order spread over PLAN_DAYS days from the day of `startedAt`, at most
+ * PLAN_PER_DAY a day and PLAN_LIMIT in all; the seventh day is the retest. `done` marks topics
+ * checked off. `left` says how many topics did not fit.
+ */
+export function buildPlan(topics, startedAt, done, now) {
+  const every = list(topics).filter((topic) => isRecord(topic) && typeof topic.id === "string");
+  const chosen = every.slice(0, PLAN_LIMIT);
+  // Balanced: the first `rest` days get one topic more than the others.
+  const base = Math.floor(chosen.length / PLAN_DAYS);
+  const rest = chosen.length % PLAN_DAYS;
+  const first = new Date(isTime(startedAt) ? startedAt : NaN);
+  const day = (offset) => new Date(first.getFullYear(), first.getMonth(), first.getDate() + offset).getTime();
+  const days = [];
+  for (let at = 0, index = 0; at < chosen.length; index += 1) {
+    const count = base + (index < rest ? 1 : 0);
+    days.push({ index, date: day(index), topics: chosen.slice(at, at + count).map((topic) => ({ ...topic, done: isTime(done?.[topic.id]) })) });
+    at += count;
+  }
+  return { startedAt, days, retestDate: day(PLAN_RETEST_DAY - 1), left: every.length - chosen.length, today: planDayIndex({ startedAt }, now) };
+}
+
+/** The plan with one topic checked or unchecked; a fresh object, the original untouched. */
+export function togglePlanDone(plan, topicId, now) {
+  const done = { ...(isRecord(plan?.done) ? plan.done : {}) };
+  if (isTime(done[topicId])) delete done[topicId];
+  else done[topicId] = now;
+  return { grade: plan?.grade, startedAt: plan?.startedAt, done };
+}
+
+// ----- an imported copy of the local data ----------------------------------------------------------
+
+const byId = (value) => (isRecord(value) ? value : {});
+
+/** Both sides' records by key; where both have one, `pick` decides. */
+function mergeRecords(left, right, pick) {
+  const out = { ...byId(left) };
+  for (const [id, record] of Object.entries(byId(right))) {
+    out[id] = isRecord(out[id]) && isRecord(record) ? pick(out[id], record) : isRecord(record) ? record : out[id];
+  }
+  return out;
+}
+
+const progressOf = (entry) => (entry.graduatedAt ? 2 : entry.streak > 0 ? 1 : 0);
+
+/** Two count maps (id -> number) united, the larger count standing. */
+function mergeCounts(mine, theirs) {
+  const out = { ...byId(mine) };
+  for (const [id, count] of Object.entries(byId(theirs))) out[id] = Math.max(out[id] ?? 0, count);
+  return out;
+}
+
+/** The notebook entry that got further: graduated, then a longer streak, then the newer one. */
+function furtherEntry(mine, theirs) {
+  if (progressOf(theirs) !== progressOf(mine)) return progressOf(theirs) > progressOf(mine) ? theirs : mine;
+  if (theirs.streak !== mine.streak) return theirs.streak > mine.streak ? theirs : mine;
+  return theirs.addedAt > mine.addedAt ? theirs : mine;
+}
+
+function mergeNotebook(mine, theirs) {
+  const out = [...list(mine)];
+  const at = new Map(out.map((entry, index) => [entry.questionId, index]));
+  for (const entry of list(theirs)) {
+    const mineAt = at.get(entry.questionId);
+    if (mineAt === undefined) {
+      at.set(entry.questionId, out.length);
+      out.push(entry);
+    } else {
+      out[mineAt] = furtherEntry(out[mineAt], entry);
+    }
+  }
+  return out;
+}
+
+const newer = (field) => (mine, theirs) => (isTime(theirs?.[field]) && (!isTime(mine?.[field]) || theirs[field] > mine[field]) ? theirs : mine);
+
+/**
+ * An imported copy merged into the local one: the newer mastery verdict wins, the further-practised
+ * notebook entry wins, rotation history keeps the larger count, active days unite, the newer plan
+ * wins and preferences take the imported values. Both sides are left as they were.
+ */
+export function mergeBackup(local, incoming) {
+  const mine = byId(local);
+  const theirs = byId(incoming);
+  return {
+    mastery: mergeRecords(mine.mastery, theirs.mastery, (x, y) => (y.at > x.at ? y : x)),
+    notebook: mergeNotebook(mine.notebook, theirs.notebook),
+    history: mergeCounts(mine.history, theirs.history),
+    activity: activityOf([...activityOf(byId(mine.activity).days).days, ...activityOf(byId(theirs.activity).days).days]),
+    plan: newer("startedAt")(mine.plan, theirs.plan) ?? null,
+    prefs: { ...byId(mine.prefs), ...byId(theirs.prefs) },
+  };
 }

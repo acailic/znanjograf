@@ -6,8 +6,8 @@
 
 import { esc, focusHeading, hrefTo, initCommon, renderError, renderLoading, t } from "../common.js";
 import { loadGrades, loadIndex, mergeGrades, topicOfQuestion } from "../data.js";
-import { activeEntries, dueEntries, formatDate, graduatedEntries, promoteOnGraduation, retest } from "../learn.js";
-import { KEYS, loadMastery, loadNotebook, saveMastery, saveNotebook } from "../storage.js";
+import { activeEntries, dueEntries, formatDate, graduatedEntries, markActivity, promoteOnGraduation, retest } from "../learn.js";
+import { KEYS, loadActivity, loadMastery, loadNotebook, saveActivity, saveMastery, saveNotebook } from "../storage.js";
 import { displayAnswer, feedbackMarkup, renderMath, renderPrompt, renderQuestion, wireQuestion } from "../ui/question.js";
 
 const FILTERS = ["due", "active", "graduated"];
@@ -183,6 +183,7 @@ function questionScreen() {
 
 function answerReceived(question, { correct, dontKnow }) {
   const now = Date.now();
+  saveActivity(markActivity(loadActivity(), now));
   const outcome = retest(loadNotebook(), question.id, correct, now);
   saveNotebook(outcome.entries);
   if (outcome.graduated) {

@@ -20,6 +20,7 @@ Znanjograf ima jasnu prednost: mali, otvoren i privatnost-prvi proizvod za matem
 | Nema nezavisnog nastavničkog pregleda | `data/review/teachers.json` ne postoji, iako sajt i komanda za evidenciju postoje. | Organizovati mali, plaćeni ili volonterski pregled reprezentativnog uzorka s jasnom saglasnošću i uputstvom; zatim proširiti na sve teme. Oznaku „pregledao nastavnik“ prikazati samo za evidentirane teme. |
 | Sadržaj za 2027/28. nije unet | Postoje izdanja g1–g8 za 2026, ali nema `g1-2027` ni `g5-2027`. | Završiti mapiranje pre šire objave za školsku 2027/28; očuvati sadašnje izdanje kao izvorni presek. |
 | Podatke nije moguće preuzeti kao verzionisan paket | Ne postoji `zg release` implementacija niti automatizacija za objavu taga. | Dodati ponovljiv ZIP s licencom, opisom, podacima i oba pisma; objavljivati samo uz zelene kapije. |
+| Pristupačnost je proverena automatski, ne sa stvarnim korisnicima | [`docs/pristupacnost.md`](../../pristupacnost.md) beleži da čitač ekrana i pravi Safari nisu probani; status teme na mapi zavisi samo od boje, a na uvećanom tekstu tri mesta klize vodoravno. | Dodati tekstualnu oznaku statusa koja radi bez boje, pa sprovesti pregled čitačem ekrana i Safari tastaturom. Sačuvati ograničenja koja ne mogu da se otklone u dokumentu pristupačnosti. |
 | Sajt ne zatvara petlju prijave | Postoje GitHub obrasci i prijava sa stranice teme; zadatak tokom dijagnostike nema direktan ulaz. | Dodati link „Prijavi grešku“ uz zadatak i u rezultat, s id-jem i razredom, bez odgovora deteta ili sesije u URL-u. |
 | Nema stvarnog testa toka s roditeljem/nastavnikom | Testovi proveravaju kod i stranice; uputstva projekta kažu da nastavnik nije pregledao sadržaj. | Posle P0 sprovesti kratke sesije uz odrasle korisnike, s lažnim primerima i bez prikupljanja odgovora dece. Proveriti mogu li pronaći rezultat, razumeti ograničenja i izabrati sledeći korak. |
 
@@ -47,6 +48,10 @@ Tačan broj zastarelih zapisa menja se pri svakoj izmeni. Za svaki radni blok tr
 ### P1 — Organizovati prvi nastavnički pregled
 
 **Izlaz:** najmanje jedan stručnjak pregleda dogovoreni uzorak tema i zadataka po razredu, a nalazi su zabeleženi samo uz saglasnost. Sastaviti listove kroz postojeću stranu `pregled/` i upisati ocene postojećom komandom. Pratiti [plan nastavničkog pregleda](2026-11-28-teacher-review.md); softver je gotoviji od samog pregleda.
+
+### P1 — Zatvoriti kritične nedostatke pristupačnosti
+
+**Izlaz:** stanja savladanosti na mapi imaju tekst ili simbol pored boje; osnovni tok je ručno proveren čitačem ekrana i tastaturom u Safariju. Beležiti korišćene čitače/pregledače i ne tvrditi usaglašenost WCAG-a bez punog pregleda. Pratiti [nalaze i ograničenja](../../pristupacnost.md).
 
 ### P2 — Smanjiti trenje posle rezultata
 

@@ -251,6 +251,7 @@ export const strings = {
   "question.next": "Dalje",
 
   "progress.label": "Napredak dijagnostike",
+  "progress.bar": "Proverene teme",
   "progress.topics": "Teme: ${done} od ${total}",
   "progress.questions": "Pitanja: ${asked}",
 

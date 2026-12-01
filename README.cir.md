@@ -105,6 +105,7 @@ node --test "tests/node/**/*.test.js"         # testovi motora dijagnostike
 - [Формат података](docs/format-podataka.md) — облик сваког фајла у `data/`, језик за проверу одговора и списак свих правила провере.
 - [Дијагностика: како ради](docs/dijagnostika.md) — мотор, редослед питања, пресуда, резултат.
 - [Позната ограничења](docs/poznata-ogranicenja.md) — шта машина проверава, а шта не може да види.
+- [Приступачност](docs/pristupacnost.md) — шта је на сајту проверено за тастатуру и читача екрана, а шта није.
 - [Ауторски водич](docs/autorski-vodic.md) — како се пишу теме, везе и задаци.
 - [Спецификација дизајна](docs/superpowers/specs/2026-11-26-znanjograf-design.md).
 

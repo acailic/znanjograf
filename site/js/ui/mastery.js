@@ -18,7 +18,7 @@ export function verdictsOf() {
 
 export function legendMarkup() {
   const chips = Object.entries(STATUS_KEYS).map(([status, key]) => `<span class="zg-legend-item"><span class="zg-swatch zg-swatch--${status}" aria-hidden="true"></span>${esc(t(key))}</span>`);
-  return `<div class="zg-legend" aria-label="${esc(t("map.legend.title"))}">
+  return `<div class="zg-legend" role="group" aria-label="${esc(t("map.legend.title"))}">
   <span class="zg-label">${esc(t("map.legend.title"))}</span>${chips.join("")}
   <span class="zg-hint">${esc(t("map.legend.hint"))}</span>
 </div>`;
@@ -34,7 +34,7 @@ export function progressMarkup(topics, mastery, grade) {
   }
   const chips = Object.keys(PROGRESS_KEYS).map((status) => `<span class="zg-legend-item"><span class="zg-swatch zg-swatch--${status}" aria-hidden="true"></span>${esc(t(PROGRESS_KEYS[status], { n: counts[status] }))}</span>`);
   const judged = counts.mastered + counts.shaky + counts.weak;
-  return `<div class="zg-legend zg-legend-progress" aria-label="${esc(t("map.progress.title"))}">
+  return `<div class="zg-legend zg-legend-progress" role="group" aria-label="${esc(t("map.progress.title"))}">
   <span class="zg-label">${esc(t("map.progress.title"))}</span>${chips.join("")}
   ${judged === 0 ? `<a class="zg-hint" href="${esc(hrefTo("dijagnostika/", { grade }))}">${esc(t("map.progress.hint"))}</a>` : ""}
 </div>`;

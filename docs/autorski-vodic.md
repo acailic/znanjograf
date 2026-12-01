@@ -74,7 +74,7 @@ Svaka tema ima **najmanje dva osnovna i dva standardna** zadatka.
 
 **Tipovi.** `numeric` (upis broja) je prvi izbor, jer se ne može pogoditi. `choice` služi tamo gde odgovor nije broj (naziv figure, znak poređenja) ili gde pojava pogrešnog odgovora govori o zabludi.
 
-**Jezik.** Kratke rečenice. Naredbe u drugom licu jednine: „Izračunaj.“, „Zaokruži.“, „Upiši broj.“. Konteksti su iz života dece: kuvanice, sličice, dinari, autobus, igralište, školsko dvorište. Bez termina iz viših razreda. Dužina teksta: najviše 200 znakova u 1–2. razredu, 300 u 3–4. i 400 u 5–8.
+**Jezik.** Kratke rečenice. Naredbe u drugom licu jednine: „Izračunaj.“, „Zaokruži.“, „Upiši broj.“. Konteksti su iz života dece: kuvanice, sličice, dinari, autobus, igralište, školsko dvorište. Bez termina iz viših razreda. Dužina teksta: najviše 200 znakova u 1–2. razredu, 300 u 3–4. i 400 u 5–8. Predlog s ispred reči koje počinju na s, z, š, ž piše se sa (sa sestrom, sa strane, sa satom), a ispred reči mnom uvek sa mnom. U ustaljenim izrazima redovno piše se s (s druge strane, s mukom), a u svim ostalim slučajevima s ili sa je po izboru. Isto pravilo važi za k: ispred k, g, h piše se ka (ka kući, ka hramu). Pravilo je iz Pravopisa Matice srpske 2010 (tačka 37a, podtačka 3).
 
 **Odgovor (`answer`).** Za `numeric`: kanonski broj — ceo broj (`15`), decimala s tačkom u podatku (`3.5`), razlomak (`3/4`), mešovit (`2 3/4`), predznak (`-7`). U podatku decimala uvek ide s tačkom i bez separatora hiljada: `0.125` je jedna osmina, a ne sto dvadeset pet. (Za ono što učenik ukuca važi drugo pravilo: tačka i tačno tri cifre na kraju znače hiljade.) Ako je tačan odgovor iracionalan, obavezno je `"round_to": 2` (ili koliko zadatak traži). Za `choice`: id tačne ponude. Tačan odgovor nije uvek `a`.
 

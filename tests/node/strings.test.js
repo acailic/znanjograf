@@ -15,7 +15,7 @@ const read = (path) => readFileSync(new URL(path, root), "utf8");
 const STRINGS = "site/js/strings.js";
 const MODULES = [
   "site/js/data.js", "site/js/storage.js", "site/js/common.js", "site/js/learn.js", "site/js/overview.js", "site/js/plan.js",
-  "site/js/ui/question.js", "site/js/ui/progress.js", "site/js/ui/result.js", "site/js/ui/mastery.js",
+  "site/js/explore.js", "site/js/ui/question.js", "site/js/ui/progress.js", "site/js/ui/result.js", "site/js/ui/mastery.js",
   "site/js/pages/home.js", "site/js/pages/map.js", "site/js/pages/diagnose.js", "site/js/pages/about.js", "site/js/pages/review.js", "site/js/pages/notebook.js", "site/js/pages/grade.js", "site/js/pages/plan.js",
 ];
 const PAGES = ["site/index.html", "site/mapa/index.html", "site/dijagnostika/index.html", "site/o-projektu/index.html", "site/pregled/index.html", "site/greske/index.html", "site/razred/index.html", "site/plan/index.html"];

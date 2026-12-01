@@ -5,6 +5,7 @@
 import { esc, formatHash, go, hrefTo, initCommon, parseHash, renderError, renderLoading, replaceHash, searchKey, t, withScript } from "../common.js";
 import { findOutcome, loadGrade, loadIndex, loadOutcomes, resolveAlias, topicOfQuestion } from "../data.js";
 import { buildIndex } from "../engine/graph.js";
+import { centerCamera, chainToRoot, expand, fitCamera, neighbourInDirection, panCamera, zoomAt } from "../explore.js";
 import { mount as mountGraph } from "../graph-view.js";
 import { layout } from "../layout.js";
 import { KEYS } from "../storage.js";
@@ -13,7 +14,6 @@ import { outcomeItemMarkup } from "../ui/result.js";
 import { dotMarkup, legendMarkup, progressMarkup, verdictsOf } from "../ui/mastery.js";
 
 const GRAPH_LIMIT = 60; // above this many topics around the selection only a list is shown
-const LEVELS_UP = 2; // hard prerequisites are followed this many levels up
 const ISSUES_URL = "https://github.com/acailic/znanjograf/issues/new?title=";
 const DOT = " \u00b7 "; // a spaced middle dot, written as an escape to keep this file ASCII
 
@@ -248,11 +248,50 @@ function aliasMarkup(aliasFrom, targets) {
 // The box is the landmark and carries the name; the section around it is not a
 // second landmark of the same name, which is what an aria-labelledby would make it.
 function graphMarkup() {
+  const option = (value, label, current) => `<option value="${esc(value)}"${value === current ? " selected" : ""}>${esc(label)}</option>`;
+  const depth = params.depth === Infinity ? "sve" : String(params.depth ?? 1);
+  const edges = params.soft === true ? "sve" : "cvrste";
   return `<section class="zg-detail-graph">
   <h3 class="zg-label">${esc(t("map.detail.graph.title"))}</h3>
   <p class="zg-hint">${esc(t("map.detail.graph.hint"))}</p>
+  <div class="zg-graph-tools">
+    <label class="zg-visually-hidden" for="zg-explore-depth">${esc(t("map.explore.depth.label"))}</label>
+    <select class="zg-select" id="zg-explore-depth" data-zg-depth>${option("1", t("map.explore.depth.direct"), depth)}${option("2", t("map.explore.depth.two"), depth)}${option("3", t("map.explore.depth.three"), depth)}${option("sve", t("map.explore.depth.all"), depth)}</select>
+    <label class="zg-visually-hidden" for="zg-explore-edges">${esc(t("map.explore.edges.label"))}</label>
+    <select class="zg-select" id="zg-explore-edges" data-zg-edges>${option("cvrste", t("map.explore.edges.hard"), edges)}${option("sve", t("map.explore.edges.all"), edges)}</select>
+    <span class="zg-graph-buttons">
+      <button type="button" class="zg-btn zg-btn-quiet" data-zg-zoom="in" aria-label="${esc(t("map.explore.zoom.in"))}">+</button>
+      <button type="button" class="zg-btn zg-btn-quiet" data-zg-zoom="out" aria-label="${esc(t("map.explore.zoom.out"))}">-</button>
+      <button type="button" class="zg-btn zg-btn-quiet" data-zg-zoom="fit">${esc(t("map.explore.fit"))}</button>
+    </span>
+  </div>
   <div class="zg-graph-box" data-zg-graph role="region" aria-label="${esc(t("map.detail.graph.title"))}" tabindex="0"></div>
+  <div class="zg-graph-card" data-zg-card hidden></div>
 </section>`;
+}
+
+/** The depth and edge controls of the detail panel; bound after the panel gets its markup. */
+function bindExploreControls(panel, id) {
+  const redraw = () => {
+    const topic = byId.get(id);
+    if (topic) drawGraph(panel, topic);
+  };
+  const depth = panel.querySelector("[data-zg-depth]");
+  depth?.addEventListener("change", () => {
+    const next = { ...params };
+    next.depth = depth.value === "sve" ? Infinity : Number(depth.value);
+    replaceHash(next);
+    params = parseHash(location.hash);
+    redraw();
+  });
+  const edges = panel.querySelector("[data-zg-edges]");
+  edges?.addEventListener("change", () => {
+    const next = { ...params };
+    next.soft = edges.value === "sve" ? true : undefined;
+    replaceHash(next);
+    params = parseHash(location.hash);
+    redraw();
+  });
 }
 
 function detailMarkup(topic, aliasFrom, targets) {
@@ -292,6 +331,7 @@ async function renderDetail(moveFocus) {
     return;
   }
   panel.innerHTML = detailMarkup(byId.get(id), requested !== id ? requested : null, targets);
+  bindExploreControls(panel, id);
   drawGraph(panel, byId.get(id));
   if (moveFocus) panel.querySelector("[data-zg-focus]").focus();
   await fillDetail(panel, byId.get(id), my);
@@ -404,26 +444,14 @@ async function fillDetail(panel, topic, my) {
 
 // ----- the graph --------------------------------------------------------------------------------
 
-/** The selected topic, its hard prerequisites two levels up and what is built on it one level down. */
-function neighbourhood(id) {
-  const nodes = new Set([id]);
-  let frontier = [id];
-  for (let level = 0; level < LEVELS_UP; level += 1) {
-    const next = [];
-    for (const topicId of frontier) {
-      for (const edge of graph.prereqsOf(topicId)) {
-        if (edge.strength === "hard" && !nodes.has(edge.id)) {
-          nodes.add(edge.id);
-          next.push(edge.id);
-        }
-      }
-    }
-    frontier = next;
-  }
-  for (const edge of graph.dependentsOf(id)) nodes.add(edge.id);
+/** The selected topic and its neighbourhood, as the explore controls ask for it. */
+function subgraphOf(id) {
+  const around = expand(graph, id, params.depth ?? 1, { soft: params.soft === true });
+  const shown = new Set(around.ids);
   return {
-    nodes: graph.learningOrder([...nodes]).map((topicId) => byId.get(topicId)).filter((topic) => Number.isInteger(topic?.grade)),
-    edges: (index.edges || []).filter(([topic, requires]) => nodes.has(topic) && nodes.has(requires)),
+    nodes: graph.learningOrder(around.ids).map((topicId) => byId.get(topicId)).filter((topic) => Number.isInteger(topic?.grade)),
+    edges: (index.edges || []).filter(([topic, requires, strength]) => shown.has(topic) && shown.has(requires) && (params.soft === true || strength !== "soft")),
+    truncated: around.truncated,
   };
 }
 
@@ -442,34 +470,176 @@ function listInsteadOfGraph(box, nodes) {
 function drawGraph(panel, topic) {
   const box = panel.querySelector("[data-zg-graph]");
   if (!box) return;
-  const around = neighbourhood(topic.id);
-  if (around.nodes.length === 0 || around.nodes.length > GRAPH_LIMIT) return listInsteadOfGraph(box, around.nodes);
+  const around = subgraphOf(topic.id);
+  box.parentElement?.querySelector(".zg-graph-note")?.remove();
+  const staleCard = box.parentElement?.querySelector("[data-zg-card]");
+  if (staleCard) staleCard.hidden = true;
+  if (around.nodes.length === 0 || around.nodes.length > GRAPH_LIMIT || (around.truncated > 0 && (params.depth ?? 1) === 1)) return listInsteadOfGraph(box, around.nodes);
+  let drawn;
   try {
-    mountGraph(box, layout({ nodes: around.nodes, edges: around.edges, focus: topic.id }), mastery, select);
+    drawn = layout({ nodes: around.nodes, edges: around.edges, focus: topic.id });
+    mountGraph(box, drawn, mastery, select);
   } catch (error) {
     console.error(error);
     box.hidden = true;
     return;
   }
+  if (around.truncated > 0) box.insertAdjacentHTML("afterend", `<p class="zg-graph-note" role="status">${esc(t("map.explore.truncated", { n: around.truncated }))}</p>`);
   for (const node of box.querySelectorAll(".zg-node")) {
     if (!byId.has(node.dataset.id)) continue; // a "+N" box that stands for topics left out
     node.setAttribute("tabindex", "0");
     node.setAttribute("role", "link");
     node.setAttribute("aria-label", byId.get(node.dataset.id).name);
   }
-  box.addEventListener("keydown", (event) => {
-    if (event.key !== "Enter" && event.key !== " ") return;
-    const node = event.target.closest?.(".zg-node");
-    if (!node || !byId.has(node.dataset.id)) return;
-    event.preventDefault();
-    select(node.dataset.id);
-  });
-  // Centre the selected topic in the box without moving the page itself (a wide graph
-  // scrolls sideways on a narrow screen).
-  const focus = box.querySelector(".zg-node--focus");
-  if (focus) {
-    box.scrollLeft += focus.getBoundingClientRect().left - box.getBoundingClientRect().left - (box.clientWidth - focus.getBoundingClientRect().width) / 2;
+
+  const chain = new Set(chainToRoot(graph, topic.id));
+  for (const node of box.querySelectorAll(".zg-node")) {
+    if (chain.has(node.dataset.id)) node.classList.add("zg-node--chain");
   }
+  for (const edge of box.querySelectorAll(".zg-edge")) {
+    if (chain.has(edge.dataset.from) && chain.has(edge.dataset.to)) edge.classList.add("zg-edge--chain");
+  }
+
+  const bounds = { width: drawn.width, height: drawn.height };
+  const focusNode = drawn.nodes.find((node) => node.id === topic.id);
+  const centerOf = (node) => ({ x: node.x + node.w / 2, y: node.y + node.h / 2 });
+  const svg = box.querySelector("svg.zg-graph");
+  let camera = fitCamera(bounds.width, bounds.height);
+  if (focusNode) camera = centerCamera(camera, centerOf(focusNode), bounds);
+  const apply = () => svg?.setAttribute("viewBox", `${camera.x} ${camera.y} ${camera.w} ${camera.h}`);
+  apply();
+  const center = () => focusNode ? centerOf(focusNode) : { x: camera.x + camera.w / 2, y: camera.y + camera.h / 2 };
+  const anchorAt = (event) => {
+    const matrix = svg?.getScreenCTM?.();
+    if (!matrix) return center();
+    const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
+    return { x: point.x, y: point.y };
+  };
+  const zoomBy = (factor, anchor) => { camera = zoomAt(camera, factor, anchor, bounds); apply(); };
+  const reset = () => { camera = fitCamera(bounds.width, bounds.height); if (focusNode) camera = centerCamera(camera, centerOf(focusNode), bounds); apply(); };
+
+  const card = box.parentElement?.querySelector("[data-zg-card]");
+  const hideCard = () => { if (card) card.hidden = true; };
+  const showCard = (id, x, y) => {
+    const topic = byId.get(id);
+    if (!card || !topic) return;
+    const place = [Number.isInteger(topic.grade) ? t("common.grade.n", { n: topic.grade }) : "", topic.unit].filter(Boolean).join(DOT);
+    card.innerHTML = `<span class="zg-graph-card-name">${dotMarkup(topic, mastery)}${esc(topic.name)}</span>${place ? `<span class="zg-hint">${esc(place)}</span>` : ""}`;
+    card.hidden = false;
+    const pad = 12;
+    card.style.left = `${Math.min(x + pad, window.innerWidth - card.offsetWidth - pad)}px`;
+    card.style.top = `${Math.min(y + pad, window.innerHeight - card.offsetHeight - pad)}px`;
+  };
+  svg?.addEventListener("pointerover", (event) => {
+    const node = event.target.closest?.(".zg-node");
+    if (!node || !box.contains(node)) return;
+    if (event.relatedTarget && node.contains(event.relatedTarget)) return;
+    showCard(node.dataset.id, event.clientX, event.clientY);
+  });
+  svg?.addEventListener("pointerout", (event) => {
+    const node = event.target.closest?.(".zg-node");
+    if (!node) return;
+    if (event.relatedTarget && node.contains(event.relatedTarget)) return;
+    hideCard();
+  });
+  box.addEventListener("focusin", (event) => {
+    const node = event.target.closest?.(".zg-node");
+    if (!node) return;
+    const rect = node.getBoundingClientRect();
+    showCard(node.dataset.id, rect.right, rect.bottom);
+  });
+  box.addEventListener("focusout", (event) => {
+    if (!event.target.closest?.(".zg-node")) return;
+    hideCard();
+  });
+
+  for (const button of box.parentElement?.querySelectorAll("[data-zg-zoom]") ?? []) {
+    button.onclick = () => {
+      const kind = button.dataset.zgZoom;
+      if (kind === "fit") reset();
+      else zoomBy(kind === "in" ? 1.25 : 0.8, center());
+    };
+  }
+
+  svg?.addEventListener("wheel", (event) => {
+    if (!event.ctrlKey && !event.metaKey) return;
+    event.preventDefault();
+    zoomBy(event.deltaY < 0 ? 1.2 : 1 / 1.2, anchorAt(event));
+  }, { passive: false });
+
+  const pointers = new Map();
+  let start = null;
+  svg?.addEventListener("pointerdown", (event) => {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    svg.setPointerCapture(event.pointerId);
+    if (pointers.size === 1) { start = { x: event.clientX, y: event.clientY }; delete box.dataset.zgDragged; box.classList.add("zg-graph-box--dragging"); }
+  });
+  svg?.addEventListener("pointermove", (event) => {
+    const previous = pointers.get(event.pointerId);
+    if (!previous) return;
+    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    if (pointers.size === 2) {
+      const [a, b] = [...pointers.values()];
+      const before = Math.hypot(a.x - b.x, a.y - b.y);
+      const past = new Map(pointers);
+      past.set(event.pointerId, previous);
+      const [c, d] = [...past.values()];
+      const was = Math.hypot(c.x - d.x, c.y - d.y);
+      if (was > 0 && before > 0) zoomBy(before / was, anchorAt(event));
+      return;
+    }
+    if (start && Math.hypot(event.clientX - start.x, event.clientY - start.y) > 3) box.dataset.zgDragged = "1";
+    camera = panCamera(camera, event.clientX - previous.x, event.clientY - previous.y, svg.getBoundingClientRect().width || bounds.width, bounds);
+    apply();
+  });
+  const finish = (event) => {
+    pointers.delete(event.pointerId);
+    if (pointers.size === 0) { box.classList.remove("zg-graph-box--dragging"); start = null; }
+  };
+  svg?.addEventListener("pointerup", finish);
+  svg?.addEventListener("pointercancel", finish);
+  if (!box.dataset.zgGuard) {
+    box.dataset.zgGuard = "1";
+    box.addEventListener("click", (event) => {
+      if (box.dataset.zgDragged !== "1") return;
+      event.preventDefault();
+      event.stopPropagation();
+      delete box.dataset.zgDragged;
+    }, true);
+  }
+
+  box.onkeydown = (event) => {
+    if (event.target.closest?.("select, button")) return;
+    if (event.key === "Escape") { hideCard(); return; }
+    const moves = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+    const move = moves[event.key];
+    if (move) {
+      const node = event.target.closest?.(".zg-node");
+      if (!node) return;
+      const next = neighbourInDirection(drawn.nodes, node.dataset.id, move[0], move[1]);
+      if (next && byId.has(next)) {
+        event.preventDefault();
+        const target = box.querySelector(`.zg-node[data-id="${CSS.escape(next)}"]`);
+        if (target) {
+          target.focus();
+          const rect = target.getBoundingClientRect();
+          showCard(next, rect.right, rect.bottom);
+        }
+      }
+      return;
+    }
+    if (event.key === "Enter" || event.key === " ") {
+      const node = event.target.closest?.(".zg-node");
+      if (!node || !byId.has(node.dataset.id)) return;
+      event.preventDefault();
+      select(node.dataset.id);
+      return;
+    }
+    if (event.key === "+" || event.key === "=") { event.preventDefault(); zoomBy(1.25, center()); }
+    else if (event.key === "-") { event.preventDefault(); zoomBy(0.8, center()); }
+    else if (event.key === "0" || event.key === "Home") { event.preventDefault(); reset(); }
+  };
 }
 
 boot();

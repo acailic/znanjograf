@@ -77,6 +77,42 @@ test("formatHash orders the parts and escapes values", () => {
   assert.equal(formatHash({ script: "klingon" }), "");
 });
 
+test("parseHash reads the depth as a number or as all of it", () => {
+  assert.deepEqual(parseHash("#mat-sabiranje-do-10&dubina=2"), { topic: "mat-sabiranje-do-10", depth: 2 });
+  assert.deepEqual(parseHash("#dubina=3"), { depth: 3 });
+  assert.deepEqual(parseHash("#dubina=1"), { depth: 1 });
+  assert.deepEqual(parseHash("#dubina=sve"), { depth: Infinity });
+  for (const junk of ["#dubina=9", "#dubina=", "#dubina=0", "#dubina=dva"]) {
+    assert.deepEqual(parseHash(junk), {}, junk);
+  }
+});
+
+test("parseHash reads the edge strength in grane", () => {
+  assert.deepEqual(parseHash("#mat-sabiranje-do-10&grane=sve"), { topic: "mat-sabiranje-do-10", soft: true });
+  assert.deepEqual(parseHash("#mat-sabiranje-do-10&grane=cvrste"), { topic: "mat-sabiranje-do-10", soft: false });
+  for (const junk of ["#grane=meksane", "#grane=", "#grane=CVRSTE"]) {
+    assert.deepEqual(parseHash(junk), {}, junk);
+  }
+});
+
+test("formatHash writes the depth and the soft edges only when they mean something", () => {
+  assert.equal(formatHash({ topic: "mat-sabiranje-do-10", depth: 2 }), "#mat-sabiranje-do-10&dubina=2");
+  assert.equal(formatHash({ topic: "mat-sabiranje-do-10", depth: 3 }), "#mat-sabiranje-do-10&dubina=3");
+  assert.equal(formatHash({ topic: "mat-sabiranje-do-10", depth: Infinity }), "#mat-sabiranje-do-10&dubina=sve");
+  assert.equal(formatHash({ topic: "mat-sabiranje-do-10", depth: 1 }), "#mat-sabiranje-do-10");
+  assert.equal(formatHash({ topic: "mat-sabiranje-do-10" }), "#mat-sabiranje-do-10");
+  assert.equal(formatHash({ topic: "mat-sabiranje-do-10", depth: 4 }), "#mat-sabiranje-do-10", "a depth is 1, 2, 3 or all");
+  assert.equal(formatHash({ topic: "mat-sabiranje-do-10", soft: true }), "#mat-sabiranje-do-10&grane=sve");
+  assert.equal(formatHash({ topic: "mat-sabiranje-do-10", soft: false }), "#mat-sabiranje-do-10");
+  assert.equal(formatHash({ topic: "mat-sabiranje-do-10", soft: undefined }), "#mat-sabiranje-do-10");
+});
+
+test("the depth and the soft edges survive a round trip", () => {
+  const params = { topic: "mat-sabiranje-do-10", depth: 3, soft: true };
+  assert.equal(formatHash(params), "#mat-sabiranje-do-10&dubina=3&grane=sve");
+  assert.deepEqual(parseHash(formatHash(params)), params);
+});
+
 // ----- the script switch ----------------------------------------------------------------
 
 test("resolveScript follows the fragment, then the stored choice, then the page", () => {

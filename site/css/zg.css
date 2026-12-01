@@ -730,7 +730,27 @@ svg {
   margin: 1.25rem 0;
 }
 
+.zg-graph-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.5rem;
+}
+
+.zg-graph-buttons {
+  display: inline-flex;
+  gap: 0.25rem;
+  margin-left: auto;
+}
+
+.zg-graph-note {
+  margin: 0.5rem 0 0;
+  font-size: 0.9rem;
+}
+
 .zg-graph-box {
+  position: relative;
   overflow-x: auto;
   padding: 0.5rem;
   border: 1px solid var(--zg-line);
@@ -785,6 +805,12 @@ html::-webkit-scrollbar-thumb:hover {
   display: block;
   max-width: none;
   font-family: var(--zg-font);
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.zg-graph-box--dragging svg.zg-graph {
+  cursor: grabbing;
 }
 
 .zg-edge {
@@ -844,6 +870,43 @@ html::-webkit-scrollbar-thumb:hover {
 
 .zg-node--inferred rect {
   stroke-dasharray: 4 3;
+}
+
+/* A card that follows the pointer over a node: name and verdict, never in the way. */
+.zg-graph-card {
+  position: fixed;
+  z-index: 40;
+  max-width: 16rem;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--zg-line);
+  border-radius: 0.5rem;
+  background: var(--zg-surface);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+  pointer-events: none;
+  font-size: 0.9rem;
+  display: grid;
+  gap: 0.15rem;
+}
+
+.zg-graph-card[hidden] {
+  display: none;
+}
+
+.zg-graph-card-name {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 600;
+}
+
+/* The chain from a root to the selected topic stands out from the rest of the drawing. */
+.zg-node--chain rect {
+  stroke-width: 2.5;
+}
+
+.zg-edge--chain {
+  stroke-width: 2.5;
+  opacity: 1;
 }
 
 .zg-props {

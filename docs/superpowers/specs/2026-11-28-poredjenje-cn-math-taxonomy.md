@@ -71,7 +71,7 @@ Stanje „kod nas“ je izmereno 29. 11. 2026. komandama `python3 -m zg status` 
 | **Višestruki numerički odgovor (`unordered`)** | U 8. razredu se pita jedna nepoznata (npr. „koliko je $x$“). Polje dodati tek ako slepi prolaz pokaže potrebu. |
 | **Slike u ponudama i slike tela** | Zadaci 8. razreda o telima pisani su tekstom. Slike tela i slike u ponudama su posebna odluka. |
 
-Jedna rupa nije iz cn nego naša: `points_to` se proverava, ali ga motor ne koristi. Pogrešna ponuda mogla bi da odvede dijagnostiku pravo na pretka na koga pokazuje. To je kandidat za posle stavke 1.
+Ranija napomena da se `points_to` ne koristi više ne važi: `site/js/pages/diagnose.js` sada prikazuje vezu ka temi na koju pogrešna ponuda ukazuje. Preporuke i redosled rada posle osvežavanja stanja zapisani su u [planu pregleda i preporuka](../plans/2026-12-01-product-review.md).
 
 ## 5. Odluke koje čekaju vlasnika
 

@@ -1320,13 +1320,6 @@ html::-webkit-scrollbar-thumb:hover {
   align-items: center;
 }
 
-@media (min-width: 64rem) {
-  .zg-hero-grid {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-    gap: 3rem;
-  }
-}
-
 .zg-hero-side {
   min-width: 0;
 }
@@ -1339,6 +1332,7 @@ html::-webkit-scrollbar-thumb:hover {
   border-radius: var(--zg-radius-lg);
   background: var(--zg-surface);
   box-shadow: var(--zg-shadow-deep);
+  overflow-x: auto;
 }
 
 .zg-hero-canvas {
@@ -1351,6 +1345,20 @@ html::-webkit-scrollbar-thumb:hover {
   height: auto;
   --zg-graph-line: rgba(0, 0, 0, 0.22);
   --zg-graph-soft: rgba(0, 0, 0, 0.16);
+}
+
+/* A narrow screen pans the drawing instead of shrinking its text below reading size;
+   the canvas stays the size of the board so the card's percentage positions still hold. */
+@media (max-width: 47.99rem) {
+  .zg-hero-canvas {
+    width: max-content;
+    min-width: 100%;
+  }
+
+  .zg-hero-graph {
+    width: auto;
+    max-width: none;
+  }
 }
 
 @media (prefers-color-scheme: dark) {

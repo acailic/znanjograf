@@ -148,9 +148,9 @@ function fill(root, index) {
   statsBox.innerHTML = stats.map(([key, value]) => metric(value, t(key))).join("");
   for (const value of statsBox.querySelectorAll(".zg-metric-value")) countUp(value, Number(value.textContent));
 
-  const slice = heroGraph(index, { limit: 26 });
+  const slice = heroGraph(index, { limit: 26 }); // the whole spine, for the story
   const figure = root.querySelector("[data-zg-hero-figure]");
-  if (figure) mountHero(figure, slice, (id) => { location.href = hrefTo("mapa/", { topic: id }); });
+  if (figure) mountHero(figure, heroGraph(index, { limit: 14, window: 5 }), (id) => { location.href = hrefTo("mapa/", { topic: id }); });
   const story = root.querySelector("[data-zg-story]");
   if (story) {
     if (slice.spine.length < 2) story.remove();

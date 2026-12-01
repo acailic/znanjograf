@@ -100,7 +100,7 @@ export function mountHero(figure, slice, open) {
       edge.classList.remove("zg-hero-edge--chain");
     }
   };
-  const show = (id) => {
+  const show = (id, reveal = false) => {
     const node = byId.get(id);
     if (!node) return;
     if (active !== id) {
@@ -118,9 +118,19 @@ export function mountHero(figure, slice, open) {
     }
     card.innerHTML = `<strong>${esc(node.label)}</strong>
       <span class="zg-hero-card-meta">${esc(t("common.grade.n", { n: node.band }))}</span>`;
-    card.style.left = `${((node.x + node.w / 2) / slice.board.width) * 100}%`;
-    card.style.top = `${((node.y + node.h / 2) / slice.board.height) * 100}%`;
     card.hidden = false;
+    card.style.left = `${((node.x + node.w / 2) / slice.board.width) * 100}%`;
+    // The card normally sits above the node; a node too close to the top gets it below,
+    // so a narrow figure that clips its overflow never cuts the card off.
+    const above = ((node.y + node.h / 2) / slice.board.height) * canvas.clientHeight;
+    if (above < card.offsetHeight + 10) {
+      card.style.top = `${((node.y + node.h) / slice.board.height) * 100}%`;
+      card.style.transform = "translate(-50%, 0.6rem)";
+    } else {
+      card.style.top = `${((node.y + node.h / 2) / slice.board.height) * 100}%`;
+      card.style.transform = "";
+    }
+    if (reveal) svg.querySelector(`.zg-hero-node--active`)?.scrollIntoView({ block: "nearest", inline: "nearest" });
   };
   const nodeAt = (target) => target?.closest?.(".zg-hero-node")?.dataset?.id ?? null;
 
@@ -142,7 +152,7 @@ export function mountHero(figure, slice, open) {
       const start = active ?? slice.focus ?? slice.ids[0];
       const [dx, dy] = moves[event.key];
       const next = neighbourInDirection(geometry, start, dx, dy) ?? start;
-      show(next);
+      show(next, true);
     } else if (event.key === "Enter" || event.key === " ") {
       if (active) {
         event.preventDefault();
@@ -153,7 +163,7 @@ export function mountHero(figure, slice, open) {
     }
   });
   svg.addEventListener("focus", () => {
-    if (active === null && slice.focus) show(slice.focus);
+    if (active === null && slice.focus) show(slice.focus, true);
   });
   svg.addEventListener("blur", clear);
   return { clear };

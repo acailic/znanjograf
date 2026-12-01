@@ -88,6 +88,7 @@ export function parseHash(hash) {
     const name = part.slice(0, eq);
     const value = part.slice(eq + 1);
     if (name === "razred" && GRADE.test(value)) params.grade = Number(value);
+    else if (name === "q" && value) params.query = value;
     else if (name === "sve" && (value === "1" || value === "")) params.all = true;
     else if (name === "jedinica" && value) params.unit = value;
     else if (name === "oblast" && value) params.area = value;
@@ -107,6 +108,7 @@ export function formatHash(params = {}) {
   const parts = [];
   if (typeof params.topic === "string" && TOPIC_ID.test(params.topic)) parts.push(params.topic);
   if (Number.isInteger(params.grade) && params.grade >= 1) parts.push(`razred=${params.grade}`);
+  if (typeof params.query === "string" && params.query) parts.push(`q=${encodeURIComponent(params.query)}`);
   if (params.all) parts.push("sve=1");
   if (params.unit) parts.push(`jedinica=${encodeURIComponent(params.unit)}`);
   if (params.area) parts.push(`oblast=${encodeURIComponent(params.area)}`);
@@ -250,7 +252,10 @@ export function focusHeading(root) {
 const NAV = [
   ["map", "mapa/", "nav.map"],
   ["diagnose", "dijagnostika/", "nav.diagnose"],
+  ["grade", "razred/", "nav.grade"],
+  ["catalog", "indeks/", "nav.catalog"],
   ["notebook", "greske/", "nav.notebook"],
+  ["plan", "plan/", "nav.plan"],
   ["about", "o-projektu/", "nav.about"],
 ];
 

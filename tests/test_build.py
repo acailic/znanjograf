@@ -87,6 +87,7 @@ class BuildTest(unittest.TestCase):
         self.build()
         index = jsonio.load(self.out / "podaci" / "index.lat.json")
         self.assertEqual(index["counts"], {"topics": 8, "edges": 8, "questions": 32})
+        self.assertEqual(index["questionsByGrade"], {"1": 16, "2": 16})
         self.assertEqual(index["topics"][1]["name"], "Sabiranje do 10")
         self.assertEqual(index["topics"][1]["area"], "numbers")
         self.assertEqual(index["units"], {"1": ["Brojevi", "Geometrija"], "2": ["Brojevi"]})
@@ -274,6 +275,6 @@ class DraftNoticeTest(unittest.TestCase):
     def test_every_page_of_the_site_carries_the_mark_between_the_header_and_the_main(self):
         pages = sorted(paths.SITE_SRC.rglob("*.html"))
         names = sorted("." if page.parent == paths.SITE_SRC else page.parent.name for page in pages)
-        self.assertEqual(names, [".", "dijagnostika", "greske", "mapa", "o-projektu", "plan", "pregled", "razred"])
+        self.assertEqual(names, [".", "dijagnostika", "greske", "indeks", "mapa", "o-projektu", "plan", "pregled", "razred"])
         for page in pages:
             self.assertRegex(page.read_text(encoding="utf-8"), r"</header>\n" + re.escape(build.DRAFT_MARK) + r"\n<main", page.name)

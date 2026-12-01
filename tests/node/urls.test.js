@@ -23,7 +23,9 @@ test("formatHash is the inverse of parseHash", () => {
     "#mat-sabiranje-do-20&pismo=cir",
     "#mat-brojevi-do-10",
     "#razred=5",
+    "#razred=5&q=deljenje",
     "#razred=5&sve=1",
+    "#razred=5&q=deljenje",
     "#razred=2&jedinica=Brojevi%20i%20merenje&pismo=lat",
     "#razred=3&oblast=geometry",
     "#mat-poredjenje-do-100&rezultat=v1.abc_-123&pismo=cir",
@@ -38,6 +40,7 @@ test("formatHash is the inverse of parseHash", () => {
 
 test("parseHash maps the Serbian parameter names", () => {
   assert.deepEqual(parseHash("#razred=5"), { grade: 5 });
+  assert.deepEqual(parseHash("#razred=5&q=deljenje"), { grade: 5, query: "deljenje" });
   assert.deepEqual(parseHash("#razred=5&sve=1"), { grade: 5, all: true });
   assert.deepEqual(parseHash("#razred=2&jedinica=Brojevi%20i%20algebra"), { grade: 2, unit: "Brojevi i algebra" });
   assert.deepEqual(parseHash("#oblast=geometry"), { area: "geometry" });

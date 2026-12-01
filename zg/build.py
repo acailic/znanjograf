@@ -350,6 +350,12 @@ def _index(corpus: corpus_module.Corpus, text, passed: dict | None = None) -> di
             names = units.setdefault(str(grade), [])
             if unit not in names:
                 names.append(unit)
+    grade_by_topic = {topic_id: record.get("grade") for topic_id, record in corpus.topics.items()}
+    questions_by_grade = {str(grade): 0 for grade in corpus.grades}
+    for question in corpus.questions.values():
+        grade = grade_by_topic.get(question.get("topic"))
+        if isinstance(grade, int):
+            questions_by_grade[str(grade)] = questions_by_grade.get(str(grade), 0) + 1
     return {
         "subject": corpus.subject,
         "name": text(corpus.meta.get("name", "Matematika")),
@@ -362,6 +368,7 @@ def _index(corpus: corpus_module.Corpus, text, passed: dict | None = None) -> di
         "aliases": dict(corpus.aliases),
         "units": {grade: [text(name) for name in names] for grade, names in units.items()},
         "counts": {"topics": len(topics), "edges": len(corpus.edge_list), "questions": len(corpus.questions)},
+        "questionsByGrade": questions_by_grade,
     }
 
 

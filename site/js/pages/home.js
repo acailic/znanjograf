@@ -1,12 +1,13 @@
 // site/js/pages/home.js - the promise, what this browser has learned, the three steps, the way
 // in by grade or through the map, and how large the graph is. Every number comes from the data index.
 
-import { esc, hrefTo, initCommon, t } from "../common.js";
+import { esc, hrefTo, initCommon, parseHash, t } from "../common.js";
 import { currentScript, loadIndex } from "../data.js";
 import { activeEntries, dueEntries, masteryCounts, streakOf } from "../learn.js";
 import { KEYS, loadActivity, loadMastery, loadNotebook } from "../storage.js";
 import { calendarMarkup } from "../ui/activity.js";
 import { verdictsOf } from "../ui/mastery.js";
+import { demoTopic, rootRedirect } from "../catalog.js";
 
 const BLIND_SHOWN = 6; // weak topics listed on the home page; the rest are counted
 
@@ -55,6 +56,7 @@ function markup() {
     <ul class="zg-grades" data-zg-grades></ul>
     <div class="zg-grade-progress" data-zg-grade-progress></div>
   </section>
+  <section class="zg-section" aria-labelledby="zg-home-demo"><h2 class="zg-subtitle" id="zg-home-demo">${esc(t("home.demo.title"))}</h2><p data-zg-demo></p></section>
   <section class="zg-section" aria-labelledby="zg-home-map">
     <h2 class="zg-subtitle" id="zg-home-map">${esc(t("home.map.title"))}</h2>
     <p>${esc(t("home.map.text"))}</p>
@@ -81,6 +83,10 @@ function fill(root, index) {
     const segment = (status) => counts[status] === 0 ? "" : `<span class="zg-unit-bar-seg zg-unit-bar-seg--${status}" style="width:${share(counts[status])}"></span>`;
     return `<section class="zg-grade-row"><a href="${esc(hrefTo("razred/", { grade }))}">${esc(t("common.grade.n", { n: grade }))}</a><div class="zg-unit-bar" aria-hidden="true">${segment("mastered")}${segment("shaky")}${segment("weak")}${segment("untested")}</div><span class="zg-hint">${esc(t("home.grades.progress", { done: counts.mastered, total: counts.total }))}</span></section>`;
   }).join("");
+
+  const demo = demoTopic(index);
+  const demoBox = root.querySelector("[data-zg-demo]");
+  if (demoBox && demo) demoBox.innerHTML = `<a class="zg-btn zg-btn-secondary" href="${esc(hrefTo("dijagnostika/", { topic: demo.id }))}">${esc(t("home.demo.link", { name: demo.name }))}</a>`;
 
   const questions = countQuestions(index);
   const stat = (key, value) => `<div><dt>${esc(t(key))}</dt><dd>${esc(value)}</dd></div>`;
@@ -145,7 +151,20 @@ async function main() {
   const context = initCommon();
   if (!context) return;
   const root = document.getElementById("zg-main") || document.body;
+  let loaded;
+  try {
+    loaded = await loadIndex(context.script || currentScript());
+  } catch (error) {
+    root.innerHTML = markup();
+    failed(root);
+    console.error(error);
+    return;
+  }
+  const redirect = rootRedirect(loaded, parseHash(location.hash));
+  if (redirect) { location.replace(hrefTo(redirect.path, redirect.params)); return; }
+  index = loaded;
   root.innerHTML = markup();
+  for (const topic of index?.topics ?? []) byId.set(topic.id, topic);
   fillLearn(root);
   window.addEventListener("zg:cleared", () => fillLearn(root));
   window.addEventListener("storage", (event) => {
@@ -153,9 +172,6 @@ async function main() {
     if (index && (event.key === null || event.key === KEYS.mastery)) fill(root, index);
   });
   try {
-    index = await loadIndex(context.script || currentScript());
-    for (const topic of index?.topics ?? []) byId.set(topic.id, topic);
-    fillLearn(root); // now the weak topics can be named
     fill(root, index);
   } catch (error) {
     console.error(error);

@@ -10,6 +10,7 @@ import {
   announce, esc, focusHeading, fold, formatHash, hrefTo, initCommon, parseHash, renderError, renderLoading, replaceHash, selfHref, t,
 } from "../common.js";
 import { bankOf, loadGrades, loadIndex, loadOutcomes, mergeGrades, resolveAlias } from "../data.js";
+import { filterTopics } from "../catalog.js";
 import { decodeSession, encodeSession } from "../engine/encode.js";
 import { buildIndex } from "../engine/graph.js";
 import { statusesOf } from "../engine/result.js";
@@ -324,7 +325,7 @@ function formMarkup(preset) {
       <span class="zg-label" id="zg-kind-label">${esc(t("diag.kind.label"))}</span>
       <div role="radiogroup" aria-labelledby="zg-kind-label">${radios.join("")}</div>
     </div>
-    ${field("topic", "diag.topic.label")}
+    ${field("topic", "diag.topic.label").replace("<select", `<label for="zg-topic-search">${esc(t("diag.topic.search"))}</label><input class="zg-input" id="zg-topic-search" type="search" data-zg-topic-search placeholder="${esc(t("diag.topic.search.placeholder"))}"><p class="zg-hint" data-zg-topic-search-count role="status" aria-live="polite"></p><p class="zg-hint" data-zg-topic-search-empty hidden>${esc(t("diag.topic.search.empty"))}</p><select`)}
     ${field("unit", "diag.unit.label")}
   </fieldset>
   <p class="zg-note zg-note-warn" id="zg-grade-empty" data-zg-empty role="status" hidden></p>
@@ -347,6 +348,9 @@ function wireForm(preset) {
   if (!form) return;
   const gradeSelect = form.querySelector("[data-zg-grade]");
   const topicSelect = form.querySelector("[data-zg-topic]");
+  const topicSearch = form.querySelector("[data-zg-topic-search]");
+  const topicSearchCount = form.querySelector("[data-zg-topic-search-count]");
+  const topicSearchEmpty = form.querySelector("[data-zg-topic-search-empty]");
   const unitSelect = form.querySelector("[data-zg-unit]");
   const count = form.querySelector("[data-zg-count]");
   let preselected = preset;
@@ -386,8 +390,13 @@ function wireForm(preset) {
 
   const rebuild = () => {
     const ofGrade = (index.topics || []).filter((topic) => topic.grade === grade());
-    const groups = [...groupBy(ofGrade, (topic) => topic.unit)].map(([unit, items]) => `<optgroup label="${esc(unit)}">${items.map((topic) => option(topic.id, topic.name, preselected?.kind === "topic" ? preselected.id : "")).join("")}</optgroup>`);
-    topicSelect.innerHTML = option("", t("diag.topic.any"), "") + groups.join("");
+    const matching = filterTopics(ofGrade, topicSearch.value);
+    const previous = topicSelect.value || (preselected?.kind === "topic" ? preselected.id : "");
+    const selected = matching.some((topic) => topic.id === previous) ? previous : "";
+    const groups = [...groupBy(matching, (topic) => topic.unit)].map(([unit, items]) => `<optgroup label="${esc(unit)}">${items.map((topic) => option(topic.id, topic.name, selected)).join("")}</optgroup>`);
+    topicSelect.innerHTML = option("", t("diag.topic.any"), selected) + groups.join("");
+    topicSearchCount.textContent = t("diag.topic.search.count", { n: matching.length });
+    topicSearchEmpty.hidden = matching.length > 0 || !topicSearch.value;
     unitSelect.innerHTML = option("", t("diag.unit.any"), "") + unitsOfGrade(grade()).map((unit) => option(unit, unit, preselected?.kind === "unit" && fold(unit) === fold(preselected.unit ?? "") ? unit : "")).join("");
     sync();
   };
@@ -398,6 +407,7 @@ function wireForm(preset) {
   });
   for (const radio of form.querySelectorAll("input[name=zg-kind]")) radio.addEventListener("change", sync);
   topicSelect.addEventListener("change", sync);
+  topicSearch.addEventListener("input", rebuild);
   unitSelect.addEventListener("change", sync);
   form.addEventListener("submit", (event) => {
     event.preventDefault();

@@ -2115,3 +2115,18 @@ html::-webkit-scrollbar-thumb:hover {
     scroll-behavior: auto !important;
   }
 }
+
+/* Public catalogue */
+.zg-catalog-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(10rem, 1fr);
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.zg-catalog-grade, .zg-catalog-unit { margin-block: 1.5rem; }
+.zg-catalog-unit ul { list-style: none; margin: 0; padding: 0; }
+.zg-catalog-unit li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; padding: 0.65rem 0; border-bottom: 1px solid var(--zg-line); }
+.zg-catalog-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; }
+@media (max-width: 36rem) {
+  .zg-catalog-filters { grid-template-columns: 1fr; }
+}

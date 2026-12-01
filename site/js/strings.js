@@ -62,6 +62,8 @@ export const strings = {
   "home.hero.item": "${name} · ${grade}",
   "home.hero.start": "Pokreni dijagnostiku",
   "home.hero.map": "Istraži mapu",
+  "home.personal.title": "Nastavi gde si stao",
+  "home.personal.plan": "Nastavi plan",
   "home.steps.title": "Kako radi",
   "home.steps.pickHtml": "<strong>Izaberite</strong> temu s mape ili ceo razred.",
   "home.steps.answerHtml": "<strong>Odgovorite</strong> na pitanja. Ako dete zapne, može da izabere „Ne znam“.",

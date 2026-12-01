@@ -295,6 +295,32 @@ svg {
   margin-top: 1.25rem;
 }
 
+/* What this browser already started, under the hero buttons; hidden until there is something. */
+.zg-personal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-top: 1rem;
+}
+
+.zg-personal[hidden] {
+  display: none;
+}
+
+.zg-personal-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.zg-personal .zg-pill a {
+  color: inherit;
+}
+
 /* Nothing that is still empty takes room: a note, a hint or a count line that is filled
    in later shows as nothing until it has something to say. */
 .zg-main p:empty,

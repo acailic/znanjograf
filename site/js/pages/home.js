@@ -4,8 +4,8 @@
 
 import { esc, hrefTo, initCommon, parseHash, t } from "../common.js";
 import { currentScript, loadIndex } from "../data.js";
-import { activeEntries, dueEntries, masteryCounts, streakOf } from "../learn.js";
-import { KEYS, loadActivity, loadMastery, loadNotebook } from "../storage.js";
+import { activeEntries, dueEntries, masteryCounts, planDayIndex, streakOf } from "../learn.js";
+import { KEYS, loadActivity, loadMastery, loadNotebook, loadPlan, loadSession } from "../storage.js";
 import { calendarMarkup } from "../ui/activity.js";
 import { verdictsOf } from "../ui/mastery.js";
 import { demoTopic, rootRedirect } from "../catalog.js";
@@ -65,6 +65,7 @@ function markup() {
         <a class="zg-btn zg-btn-primary" href="${esc(hrefTo("dijagnostika/"))}">${esc(t("home.hero.start"))}</a>
         <a class="zg-btn zg-btn-secondary" href="${esc(hrefTo("mapa/"))}">${esc(t("home.hero.map"))}</a>
       </div>
+      <div class="zg-personal" data-zg-personal hidden></div>
     </div>
     <div class="zg-hero-side" data-zg-hero-figure>${heroMarkup()}</div>
   </div>
@@ -201,6 +202,40 @@ function fillLearn(root) {
   ${calendar}`;
 }
 
+/** What this browser already started: an unfinished check, due reviews, the streak, the plan day. */
+function fillPersonal(root) {
+  const box = root.querySelector("[data-zg-personal]");
+  if (!box) return;
+  const now = Date.now();
+  const session = loadSession();
+  const due = dueEntries(loadNotebook(), now).length;
+  const streak = streakOf(loadActivity(), now);
+  const plan = loadPlan();
+  const day = plan ? planDayIndex(plan, now) : null;
+  const resume = session !== null && session.finished !== true;
+  if (!resume && due === 0 && !plan) {
+    box.hidden = true;
+    box.innerHTML = "";
+    return;
+  }
+  const chips = [];
+  if (due > 0) chips.push(`<li class="zg-pill zg-pill--warn">${esc(t("home.learn.due", { n: due }))}</li>`);
+  if (streak > 0) chips.push(`<li class="zg-pill zg-pill--ok">${esc(t("home.learn.streak", { n: streak }))}</li>`);
+  if (plan) {
+    const at = Number.isInteger(day) ? Math.min(Math.max(day + 1, 1), 7) : 1;
+    chips.push(`<li class="zg-pill zg-pill--neutral"><a href="${esc(hrefTo("plan/", { grade: plan.grade }))}">${esc(t("plan.day", { n: at }))}</a></li>`);
+  }
+  const action = resume
+    ? `<a class="zg-btn zg-btn-primary" href="${esc(hrefTo("dijagnostika/"))}">${esc(t("diag.result.resume"))}</a>`
+    : due > 0
+      ? `<a class="zg-btn zg-btn-primary" href="${esc(hrefTo("greske/"))}">${esc(t("home.learn.link"))}</a>`
+      : `<a class="zg-btn zg-btn-primary" href="${esc(hrefTo("plan/", { grade: plan.grade }))}">${esc(t("home.personal.plan"))}</a>`;
+  box.innerHTML = `<h2 class="zg-visually-hidden">${esc(t("home.personal.title"))}</h2>
+    ${chips.length > 0 ? `<ul class="zg-personal-chips">${chips.join("")}</ul>` : ""}
+    ${action}`;
+  box.hidden = false;
+}
+
 /** What the data-driven sections say when the index could not be read. */
 function failed(root) {
   root.querySelector("[data-zg-stats]").innerHTML = "";
@@ -226,10 +261,13 @@ async function main() {
   root.innerHTML = markup();
   for (const topic of index?.topics ?? []) byId.set(topic.id, topic);
   fillLearn(root);
-  window.addEventListener("zg:cleared", () => fillLearn(root));
+  fillPersonal(root);
+  window.addEventListener("zg:cleared", () => { fillLearn(root); fillPersonal(root); });
   window.addEventListener("storage", (event) => {
-    if (event.key === null || event.key === KEYS.notebook || event.key === KEYS.mastery || event.key === KEYS.activity || event.key === KEYS.plan) fillLearn(root);
-    if (index && (event.key === null || event.key === KEYS.mastery)) fill(root, index);
+    const changed = (keys) => event.key === null || keys.includes(event.key);
+    if (changed([KEYS.notebook, KEYS.mastery, KEYS.activity, KEYS.plan])) fillLearn(root);
+    if (changed([KEYS.session, KEYS.notebook, KEYS.activity, KEYS.plan])) fillPersonal(root);
+    if (index && changed([KEYS.mastery])) fill(root, index);
   });
   try {
     fill(root, index);

@@ -161,7 +161,7 @@ Da dve sesije ne bi menjale isto, posao je podeljen po kapiji i po zadatku:
 - [x] **5. razred — klasifikator:** popravljene su osnovne vežbe u tri teme i pojednostavljeni geometrijski q1/q2. Svež klasifikator je proverio 21 zastareli zadatak; završna provera je ponovljena i za q2. U temi konstrukcije paralele q1 sada opisuje klizanje pravouglog trougla duž nepomičnog lenjira, čime je razjašnjen traženi pribor.
 - [x] **Slepi rešavač:** zastareli zadaci 1, 2, 3, 5. i 6. razreda prošli su poređenje sa bankom. U 3. i 6. razredu q4 je prebačen na brojčani odgovor radi uklanjanja dvosmislenih ponuda. U G5 je q2 vraćen na ranije pregledano pitanje o susednom uglu $B$; svež pojedinačni prolaz potvrdio je jedinstven odgovor $110^\circ$.
 - [x] **5. razred — grane:** nakon provere obrazloženja izmenjeno je pet razloga i uklonjene četiri grane koje ne pomažu standardnim zadacima. Posle vraćanja osnovnog q2 ponovo su proverene tri pogođene grane; sve aktuelne grane G5 imaju svež prolaz.
-- [ ] **Grane 6–8. razreda:** svež pregled 40 zastarelih grana G6 podeljen je u dva paketa i u toku je; G7 ima 42, a G8 sedam zastarelih grana. Potrebno je još pregledati G7 i ponoviti čvrste grane G8.
+- [ ] **Grane 6–8. razreda:** G6 i G7 imaju sveže zapise za svaku granu; u G8 je ostalo 26 grana za ponovni pregled prema aktuelnim zadacima.
 
 ### 8.7 Nastavak rada i aktuelno stanje (30. 11. 2026.)
 
@@ -389,3 +389,9 @@ Ovaj dodatak ispravlja status iz 8.6, koji je postao zastareo posle novih prover
 Šavovi (tema u banci → tema čitaoca: broj): *Stubičasti, tačkasti i linijski dijagram* → *Koordinatni sistem*: 2; *Proporcija* → *Direktna proporcionalnost*: 2; *Konstrukcija trougla po zadatim elementima* → *Konstrukcija trougla*: 2; *Konstrukcija paralelograma i trapeza* → *Paralelogram: osobine i uslovi*: 2
 Šavovi (tema u banci → tema čitaoca: broj): *Kvadrat racionalnog broja* → *Množenje i deljenje razlomaka*: 2; *Jednačina x² = a i novi brojevi* → *Kvadratni koren*: 2; *Realni brojevi i brojevna prava* → *Kvadratni koren*: 2; *Stepen s prirodnim izložiocem* → *Problem iz života izrazom s realnim brojevima*: 2; *Monomi i polinomi* → *Problem iz života izrazom s realnim brojevima*: 2; *Mnogougao i vrste mnogouglova* → *Zbir uglova i broj dijagonala mnogougla*: 2; *Stavovi podudarnosti u dokazima i konstrukcijama* → *Podudarnost trouglova*: 2; *Obim kruga i dužina kružnog luka* → *Centralni i periferijski ugao*: 2
 Šavovi (tema u banci → tema čitaoca: broj): *Crtež odnosa u ravni i u prostoru* → *Ortogonalna projekcija i ugao prave s ravanju*: 2; *Linearna funkcija y = kx + n* → *Crtanje i čitanje grafika linearne funkcije*: 2; *Crtanje i čitanje grafika linearne funkcije* → *Linearna funkcija y = kx + n*: 2
+
+### 8.8 Provera grana 6–8. razreda (1. 12. 2026.)
+
+- G6 i G7 imaju sveže zapise za svaku granu. U G8 su ponovo pregledana tri razloga uz poređenje aktuelnih standardnih zadataka; 23 zapisa i dalje čekaju svež pregled.
+- Preformulisani su razlozi za projekciju, površinu mnogougla i poliedar. Sve tri grane ostaju meke: q3 svake teme A može se rešiti bez standardnog nivoa teme B.
+- Provera: `python3 -m zg build`, `python3 -m zg all`, svi Node testovi.

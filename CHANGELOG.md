@@ -4,6 +4,10 @@ Dnevnik beleži šta je promenjeno, koliko i kako je provereno, po danima, najno
 
 Sadržaj pišu AI modeli po [autorskom vodiču](docs/autorski-vodic.md), a provode ga programske kapije, slepi prolaz i protivnički pregled grana. Nijedan nastavnik ga do sada nije pregledao. „Čitalac u ulozi nastavnika“ u dnevniku je AI model kojem su dati odgovori i objašnjenja, ne nastavnik.
 
+## 2026-12-01
+
+- **Grane G8:** tri obrazloženja mekih grana precizirana su prema aktuelnim standardnim zadacima; preostala 23 zastarela zapisa čekaju svež pregled. Programske kapije i Node testovi prolaze.
+
 ## 2026-11-30
 
 **Popravke po odlukama vlasnika (od 5.30 do 8 h)**

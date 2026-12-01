@@ -57,7 +57,7 @@
     "topic": "mat-crtanje-odnosa-u-prostoru",
     "requires": "mat-ortogonalna-projekcija",
     "strength": "soft",
-    "reason": "Ortogonalna projekcija pomaže da se u q4 odredi ugao šibice s donjom ravni, jer se ugao prave s ravni meri prema njenoj projekciji; dužina trake u q3 nalazi se Pitagorinom teoremom na jednoj strani kocke, pa standardni zadaci o udaljenosti tačke od ravni nisu potrebni."
+    "reason": "Ortogonalna projekcija je potrebna u q4, gde se ugao šibice s donjom ravni određuje preko njene projekcije; q3 se rešava Pitagorinom teoremom na jednoj strani kocke, pa je zato grana meka, iako standardni zadatak o udaljenosti tačke od ravni nije potreban."
   },
   {
     "topic": "mat-poliedar",
@@ -99,7 +99,7 @@
     "topic": "mat-mreza-i-povrsina-prave-prizme",
     "requires": "mat-povrsina-mnogougla",
     "strength": "soft",
-    "reason": "Osnova prizme može biti mnogougao, pa se njegova površina rastavlja na pravougaonik i trougao, ali su u zadacima te rastave date opisom ili slikom s ucrtanom visinom, bez traženja ivica i uglova koje proveravaju standardni zadaci te teme."
+    "reason": "Površina mnogougla pomaže u q3, gde se osnova prizme rastavlja na trapez i trougao; obe površine mogu se naći razlaganjem na pravougaonike i trouglove, jer su dimenzije i visine date opisom ili na slici, dok traženje skrivenih duži i uglova iz standardnih zadataka te teme nije potrebno."
   },
   {
     "topic": "mat-zapremina-prave-prizme",
@@ -123,7 +123,7 @@
     "topic": "mat-piramida",
     "requires": "mat-poliedar",
     "strength": "soft",
-    "reason": "Piramida je poliedar, pa se iz broja njenih temena prepoznaje osnova i određuje broj bočnih ivica, ali se u zadatku s kuglicama ivice broje po definiciji piramide, pa prebrojavanje temena, ivica i stranica kutije i kućice od dva tela, koje traže standardni zadaci te teme, za taj zadatak nije potrebno."
+    "reason": "Poznavanje poliedara pomaže u q4 da se prebroje ivice prizme i piramide, ali se q3 rešava iz broja temena piramide i Pitagorine teoreme, bez brojanja temena, ivica i stranica kutije i kućice koje proveravaju standardni zadaci teme Poliedar."
   },
   {
     "topic": "mat-piramida",

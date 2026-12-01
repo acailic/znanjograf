@@ -88,3 +88,68 @@ Jedna rupa nije iz cn nego naša: `points_to` se proverava, ali ga motor ne kori
 4. [Klasifikator i test ponuda za 1–8. razred, izdanja 2027/28](../plans/2026-11-28-content-5-8-and-2027.md).
 5. [Nastavnički pregled](../plans/2026-11-28-teacher-review.md).
 6. Stavka 7 (prijava iz dijagnostike) u bilo kom trenutku; stavke 8–11 posle odluka iz §5.
+
+## 7. Osveženje izvora i vidljive funkcije (1. 12. 2026.)
+
+Prethodni presek iz §1–3 više nije aktuelna osnova za poređenje. Osvežen je prema javnom zvaničnom repozitorijumu autora i njegovom arhiviranom opisu sajta. Pregledani su README, `docs/site-features.md`, izvor HTML-a za `/explore/` i `/children/`, kao i aktuelni `CHANGELOG.md`. Direktno otvaranje stranica sajta kroz alat za pretraživanje nije uspelo; zato se stavke ispod oslanjaju na zvanični opis i objavljeni izvor stranica, a ne na interaktivni test uživo. Sajt i dalje javno navodi [math.pansgo.com](https://math.pansgo.com/) kao adresu za probu. Zvanični README sada navodi 11 predmeta, 4 234 teme, 6 671 granu i 17 104 zadatka; to su brojevi repozitorijuma, ne garantovani trenutni brojevi svake zasebno izgrađene stranice. [README](https://github.com/xiaoyang111222/cn-math-taxonomy/blob/main/README.md) · [opis sajta](https://github.com/xiaoyang111222/cn-math-taxonomy/blob/main/docs/site-features.md) · [promene podataka](https://github.com/xiaoyang111222/cn-math-taxonomy/blob/main/CHANGELOG.md)
+
+**Potvrđene funkcije sajta prema zvaničnom opisu/izvoru:**
+
+- Naslovna strana prikazuje postupak u tri koraka, brojače koji se računaju iz podataka, ulaze po predmetu i razredu, i prečice za dijagnostiku i graf. Navigacija i boje su zajedničke; tema prati tamni režim sistema.
+- Graf znanja ima pretragu, filtre po predmetu, uzrastu/razredu i oblasti, pregled po knjizi i poglavlju, lokalni graf oko izabrane teme, izbor dubine preduslova, razliku između čvrstih i mekih grana, i bočni detalj sa kriterijumima, programskim referencama, uzorkom pitanja i dolaznim/odlaznim vezama.
+- Dijagnostika može da krene od teme, poglavlja ili celog razreda/knjige; napredak se čuva lokalno i sesija može da se nastavi. Rezultat grupiše uzroke i put učenja, može da se odštampa ili izveze kao JSON, a put prikazuje i kao graf.
+- Rezultat se može sačuvati kao deljiva slika sa QR kodom; njen sažetak izostavlja ime deteta.
+- Postoje zasebne strane za profile dece i svesku pogrešnih odgovora. Strana profila podržava lokalni izvoz i uvoz rezervne kopije za više profila i evidencija dijagnostike.
+- Sajt je PWA: manifest, ikone i servisni radnik; stranice i zavisnosti se distribuiraju bez CDN-a. Objavljeni HTML za graf i profile potvrđuje zasebne rute, navigaciju i uvoz/izvoz profila. [HTML grafa](https://github.com/xiaoyang111222/cn-math-taxonomy/blob/main/explore/index.html) · [HTML profila](https://github.com/xiaoyang111222/cn-math-taxonomy/blob/main/children/index.html)
+
+Ovo je inventar za poređenje, ne predlog da se svaka funkcija prenese. Više predmeta, profili dece i sinhronizacija/backend ostaju van sadašnjeg obima Znanjografa; odluke o privatnosti i jednoj matematici iz projektne specifikacije imaju prednost nad sličnošću sa drugim sajtom.
+
+**Plan za osvežavanje matrice nedostataka:**
+
+1. Za svaku stavku iz §3 ponovo utvrditi stanje iz trenutnog repozitorijuma i njegovih planova; prethodni brojevi komita, kapija i „zatvoreno“ oznake iz 29. 11. ne predstavljaju današnji status.
+2. Razdvojiti stvarne razlike u funkcijama od namernih granica obima iz §4 (posebno nalozi, više predmeta i backend).
+3. Zatvorenu stavku ukloniti iz otvorenog plana uz link ka komitu ili datoteci koja dokazuje završetak; otvorenu stavku vezati za konkretan postojeći plan ili dopisati novi plan sa redosledom, izlaznim artefaktom i kapijama.
+4. Prioritete dodeliti po vrednosti za Znanjograf i uslovima projekta; ne koristiti broj funkcija sa inspiracionog sajta kao merilo uspeha.
+
+Sva poređenja iznad služe samo za funkcionalnu analizu. Ne preuzima se tuđi kod, tekst, graf znanja, pitanja, slike ni drugi podaci.
+
+## 8. Aktuelna razlika i plan rada (1. 12. 2026.)
+
+Ovaj odeljak zamenjuje staro stanje „kod nas“ iz §3. Stanje Znanjografa provereno je nad trenutnim `HEAD` komandama `python3 -m zg status`, `python3 -m zg report` i pregledom postojećih planova. Funkcionalnosti inspiracionog sajta navedene su u §7 prema zvaničnom repozitorijumu i objavljenom HTML-u; direktni interaktivni pregled uživo nije bio dostupan.
+
+### Šta je već urađeno, a stara tabela je pogrešno označila
+
+- **Sveska grešaka, lokalni plan i prenos podataka:** postoje u sajtu; izvoz/uvoz rezervne kopije spaja napredak u ovom pregledaču. Nema višestrukih profila ni sinhronizacije između uređaja, što ostaje namerna granica privatnosti.
+- **Nastavnički pregled:** postoje list za štampu i `zg review add`; nedostaje stvarni pregled nastavnika i zapisi u `data/review/teachers.json`, ne softver za evidenciju.
+- **Prijavljivanje:** sa stranice teme postoje GitHub obrasci, a README ih povezuje. Nedostaje direktna prijava iz samog pitanja u toku dijagnostike ili na rezultatu.
+- **Dijagnostika i mapa:** već podržavaju temu, celinu i razred; rezultat ima deljivu vezu sa sesijom. Inspiracioni sajt dodatno nudi graf puta popravke i sliku rezultata sa QR kodom; ta dva oblika deljenja ovde ne postoje.
+
+### Otvoreno stanje kapija
+
+| Oblast | Stanje u `zg status` | Sledeći korak |
+|---|---|---|
+| Odgovori i slepi rešavač | 75 zapisa `verify` i 75 `blind-solve` zastarelo; sve ostalo je tekuće | Posle svakog popravljenog pitanja prvo ponoviti računsku proveru, zatim slepo rešavanje tog pitanja; ne upisivati prolaz za neproverene odgovore. |
+| Klasifikacija zadatka | 241 etiketa zastarela u svih osam razreda | Proći `classify` po razredu, popraviti stvarno pogrešne etikete i upisati samo završen razred. |
+| Pogađanje ponuda | 747 zapisa zastarelo ili bez prolaza; G2–G6 i G8 nemaju svež prolaz | Sprovesti zaseban `cueing` prolaz po razredu, proveriti obrazac pogađanja i promeniti ponude kad test pokaže prepoznatljiv obrazac. |
+| Preduslovi | 23 zastarela zapisa u G8; G1–G7 su tekući | Završiti `edges packet --stale` za G8 prema `docs/briefs/edge-review.md`; svaki zapis dobija nezavisan razlog i prolaz tek posle provere standardnih zadataka. |
+
+Zbirni brojevi su presek evidencije na datum iznad i mogu se promeniti posle sledeće izmene banke. Tačan spisak uvek dolazi iz `python3 -m zg status`.
+
+### Prioritetni plan
+
+Redosled prati uslove kvaliteta ovog projekta, ne broj funkcija na drugom sajtu.
+
+| Prioritet | Šta nedostaje | Konkretan izlaz i završni uslov | Postojeći plan |
+|---|---|---|---|
+| P0 | Sveže kapije nad zadacima i granama | Za svaki razred nema `stale` ni `never_run` u `verify`, `blind-solve`, `classify`, `cueing` i `edges`; zatim `python3 -m zg all` prolazi. | [Pregledi 1–8](../plans/2026-11-28-content-5-8-and-2027.md), [uputstvo za kapije](../plans/2026-11-28-review-gates.md), [G8 grane](../plans/2026-11-30-labels-and-offers.md) |
+| P1 | Programi 2027/28. za prvi i peti razred | Upisani izvori, parafrazirani ishodi s kodom i stranom, preslikane teme, obrazloženi nepokriveni ishodi; provera čitaoca za svaki ishod. | [Izdanje 2027/28](../plans/2026-11-28-content-5-8-and-2027.md), deo B |
+| P1 | Verzija podataka koja može da se preuzme i citira | Napravljen deterministički ZIP s oba pisma, licencom i `PODACI.md`; GitHub Release se objavljuje tek kad su kapije tekuće. | [Izdanje podataka](../plans/2026-11-28-data-release.md) |
+| P1 | Nezavisan stručni pregled | Nastavnik pregleda teme i pitanja, a uz pristanak se beleži ime ili inicijali i datum. Do tada dokumentacija jasno kaže da nastavnički pregled nije sproveden. | [Nastavnički pregled](../plans/2026-11-28-teacher-review.md) |
+| P2 | Povratna informacija za konkretan zadatak | Dugme na pitanju i rezultatu otvara obrazac greške s id-jem pitanja i kontekstom razreda; potvrditi da obrasci ne otkrivaju detetov odgovor ili podatke. | Dopisati u plan pregleda kapija posle P0. |
+| P2 | Vizuelno deljenje nalaza | Graf putanje od rupe do izabrane teme i slika rezultata koja ne sadrži ime; deljiva veza sesije već postoji. QR kod je izbor implementacije, ne preduslov. | Dopisati zaseban plan sajta posle P0. |
+| P2 | Preslikavanje na izdanja udžbenika | Odluka o izdavačima i poljima (predlog: naziv poglavlja i strana uz bibliografski podatak), zatim odvojeni podaci bez prepisivanja teksta udžbenika. | Čeka odluku vlasnika iz §5. |
+| P3 | Javniji ulaz u projekat | README snimci ekrana i probna veza; zatim pregled potrebe za `CODE_OF_CONDUCT.md`, PR šablonom i prilagođenom stranom za prijave. | Dopisati u plan objave posle P1. |
+
+### Namerno van plana
+
+Ne dodavati više školskih predmeta, srednju školu, izazovne zadatke, profile dece, naloge, backend ni sinhronizaciju u oblaku. To su razlike prema cn-math-taxonomy, ali su u suprotnosti s ograničenim obimom i pravilom da odgovori učenika ostaju u njegovom pregledaču. PWA takođe nije cilj dok ne postoji potreba koja opravdava servisnog radnika i dodatno održavanje. Za dodatna pitanja po temi prvo proveriti postojeću odluku o četiri zadatka i potencijalni peti/šesti zadatak u §4.

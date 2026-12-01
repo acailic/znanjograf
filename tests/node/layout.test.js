@@ -87,6 +87,13 @@ test("labels longer than 18 characters are ellipsised and kept in full", () => {
   assertNoOverlap(nodes);
 });
 
+test("a node is only as wide as the text it shows, never as wide as the full label", () => {
+  const long = "Problemi linearnom jednačinom, nejednačinom ili sistemom";
+  const { nodes } = layout({ nodes: [node("long", 8, long), node("short", 8, "Ugao")], edges: [] });
+  assert.equal(nodes.find((n) => n.id === "long").w, 2 * 12 + 18 * 8); // 168 px, the ellipsised text
+  assert.equal(nodes.find((n) => n.id === "short").w, 2 * 12 + 4 * 8); // 56 px
+});
+
 test("a 40-node layered graph has no overlapping nodes and every edge goes left to right", () => {
   const { nodes, edges, width, height } = layout(layeredGraph(40));
   assert.equal(nodes.length, 40);

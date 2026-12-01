@@ -78,14 +78,14 @@ export function layout({ nodes = [], edges = [], focus } = {}) {
   };
 }
 
-/** The node as drawn: its band, its (ellipsised) label and the size that label needs. */
+/** The node as drawn: its band, its (ellipsised) label and the size that shown text needs. */
 function describe(node, order) {
   if (typeof node?.id !== "string" || !Number.isInteger(node.grade)) throw new TypeError("layout: every node needs a string id and an integer grade");
   const label = String(node.label ?? node.name ?? node.id);
   const letters = Array.from(label);
   // "\u2026" is the ellipsis the user sees; the file itself stays ASCII like the rest of site/js.
   const text = letters.length > MAX_CHARS ? `${letters.slice(0, MAX_CHARS - 1).join("")}\u2026` : label;
-  return { grade: node.grade, label, text, w: Math.max(40, 2 * PAD_X + letters.length * CHAR_W), order };
+  return { grade: node.grade, label, text, w: Math.max(40, 2 * PAD_X + Array.from(text).length * CHAR_W), order };
 }
 
 /** One edge of the input as { from, to, strength } with the left node first; null if it cannot exist. */

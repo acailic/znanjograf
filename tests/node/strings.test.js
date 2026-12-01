@@ -221,10 +221,10 @@ test("the result screen draws what the engine finds on the fixture", () => {
   assert.deepEqual(summary.roots.map((root) => root.id), [MISSING], "the engine reports the one missing topic");
 
   const html = resultSections(summary, dataIndex, gradeData);
-  assert.match(html, /Najverovatnije ovde je puklo/);
+  assert.match(html, /Gde prvo vredi proveriti/);
   assert.match(html, /Sabiranje do 10/, "the root by its name");
   assert.match(html, /href="mapa\/#mat-sabiranje-do-10"/, "as a link to its place on the map");
-  assert.match(html, /Put popravke/);
+  assert.match(html, /Predloženi redosled za vežbanje/);
   assert.match(html, /Pregled/);
   assert.match(html, /sabira dva jednocifrena broja/, "the outcome text is looked up in its edition");
   assert.match(html, /class="katex"/, "the missed tasks are typeset");
@@ -234,8 +234,8 @@ test("the result screen draws what the engine finds on the fixture", () => {
 
   // Nothing found wrong: the reader is told so instead of being shown an empty list.
   const clean = resultSections({ ...summary, roots: [], path: [], shaky: [], untested: [] }, dataIndex, gradeData);
-  assert.match(clean, /Nema rupe/);
-  assert.match(clean, /Nema tema za popravku\./);
+  assert.match(clean, /teškoća nije uočena/);
+  assert.match(clean, /Nema tema koje trenutno traže dodatno vežbanje\./);
   assert.doesNotMatch(clean, /<h2[^>]*>Neproverene teme<\/h2>/, "no section for topics left untested when there are none");
 });
 

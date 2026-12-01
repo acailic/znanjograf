@@ -1266,8 +1266,392 @@ html::-webkit-scrollbar-thumb:hover {
   margin-bottom: 1rem;
 }
 
+/* ----- landing: hero, story, explainer, bands ---------------------------------------- */
+
+.zg-band {
+  padding-block: var(--zg-space-section);
+}
+
+.zg-band--warm {
+  background: var(--zg-surface-2);
+}
+
+.zg-band--dark {
+  background: #31302e;
+  color: #f6f5f4;
+}
+
+@media (prefers-color-scheme: dark) {
+  .zg-band--dark {
+    background: #111110;
+    color: #eceae6;
+  }
+}
+
+.zg-band--dark .zg-subtitle {
+  color: inherit;
+}
+
+.zg-band--dark .zg-metric {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: transparent;
+  box-shadow: none;
+}
+
+.zg-band--dark .zg-metric-label {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.zg-display {
+  font-size: var(--zg-display);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: var(--zg-tracking-display);
+  margin-bottom: 0.4em;
+}
+
 .zg-hero {
-  padding-block: 0.5rem;
+  padding-block: clamp(1.25rem, 0.5rem + 3vw, 3.5rem) var(--zg-space-section);
+}
+
+.zg-hero-grid {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+
+@media (min-width: 64rem) {
+  .zg-hero-grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 3rem;
+  }
+}
+
+.zg-hero-side {
+  min-width: 0;
+}
+
+.zg-hero-figure {
+  position: relative;
+  margin: 0;
+  padding: 0.75rem;
+  border: 1px solid var(--zg-line);
+  border-radius: var(--zg-radius-lg);
+  background: var(--zg-surface);
+  box-shadow: var(--zg-shadow-deep);
+}
+
+.zg-hero-canvas {
+  position: relative;
+}
+
+.zg-hero-graph {
+  display: block;
+  width: 100%;
+  height: auto;
+  --zg-graph-line: rgba(0, 0, 0, 0.22);
+  --zg-graph-soft: rgba(0, 0, 0, 0.16);
+}
+
+@media (prefers-color-scheme: dark) {
+  .zg-hero-graph {
+    --zg-graph-line: rgba(255, 255, 255, 0.3);
+    --zg-graph-soft: rgba(255, 255, 255, 0.2);
+  }
+}
+
+.zg-hero-edge {
+  fill: none;
+  stroke: var(--zg-graph-line);
+  stroke-width: 1.2;
+}
+
+.zg-hero-edge--soft {
+  stroke: var(--zg-graph-soft);
+  stroke-dasharray: 5 4;
+}
+
+.zg-hero-edge--chain {
+  stroke: var(--zg-accent);
+  stroke-width: 2.2;
+  stroke-dasharray: none;
+}
+
+.zg-hero-node rect {
+  fill: var(--zg-surface);
+  stroke: var(--zg-line);
+  stroke-width: 1;
+}
+
+.zg-hero-node text {
+  fill: var(--zg-ink);
+  font-size: 13px;
+  letter-spacing: -0.01em;
+}
+
+.zg-hero-node--spine rect {
+  fill: var(--zg-accent-soft);
+  stroke: var(--zg-accent);
+}
+
+.zg-hero-node--chain rect {
+  stroke: var(--zg-accent);
+}
+
+.zg-hero-node--active rect {
+  stroke: var(--zg-accent);
+  stroke-width: 2.5;
+}
+
+.zg-hero-graph--active .zg-hero-node:not(.zg-hero-node--chain):not(.zg-hero-node--active) {
+  opacity: 0.45;
+}
+
+/* The drawing builds itself once; the final state is the plain rules above, so nothing is
+   left frozen by a filled animation. */
+@media (prefers-reduced-motion: no-preference) {
+  .zg-hero-edge--hard {
+    stroke-dasharray: 1;
+    animation: zg-hero-draw 0.7s ease backwards;
+    animation-delay: calc(var(--i, 0) * 30ms);
+  }
+
+  .zg-hero-edge--soft {
+    animation: zg-hero-fade 0.6s ease backwards;
+    animation-delay: calc(var(--i, 0) * 30ms + 180ms);
+  }
+
+  .zg-hero-node {
+    animation: zg-hero-fade 0.5s ease backwards;
+    animation-delay: calc(var(--i, 0) * 25ms + 140ms);
+  }
+}
+
+@keyframes zg-hero-draw {
+  from {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes zg-hero-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.zg-hero-card {
+  position: absolute;
+  z-index: 2;
+  transform: translate(-50%, calc(-100% - 0.6rem));
+  max-width: 16rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--zg-line);
+  border-radius: var(--zg-radius-sm);
+  background: var(--zg-surface);
+  box-shadow: var(--zg-shadow-deep);
+  pointer-events: none;
+}
+
+.zg-hero-card strong {
+  display: block;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+
+.zg-hero-card-meta {
+  font-size: 0.8125rem;
+  color: var(--zg-muted);
+}
+
+.zg-hero-caption {
+  margin-top: 0.5rem;
+}
+
+.zg-hero-details {
+  font-size: 0.9375rem;
+}
+
+.zg-hero-details summary {
+  cursor: pointer;
+  color: var(--zg-muted);
+}
+
+.zg-hero-list {
+  columns: 2;
+  margin: 0.5rem 0 0;
+  padding-left: 1.25rem;
+}
+
+@media (max-width: 40rem) {
+  .zg-hero-list {
+    columns: 1;
+  }
+}
+
+.zg-story-stage {
+  position: relative;
+}
+
+@media (min-width: 48rem) {
+  .zg-story-stage {
+    height: 260vh;
+  }
+
+  .zg-story-pin {
+    position: sticky;
+    top: 4.5rem;
+    display: grid;
+    gap: 1rem;
+    padding-block: 1.5rem;
+  }
+}
+
+.zg-story-flat .zg-story-stage {
+  height: auto;
+}
+
+.zg-story-chain {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.zg-story-step {
+  display: grid;
+  gap: 0.25rem;
+  max-width: 16rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--zg-line);
+  border-radius: var(--zg-radius);
+  background: var(--zg-surface);
+  opacity: 0.55;
+  transition: opacity 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.zg-story-step.is-path {
+  opacity: 1;
+}
+
+.zg-story-step.is-now {
+  border-color: var(--zg-accent);
+  box-shadow: 0 0 0 1px var(--zg-accent);
+}
+
+.zg-story-step.is-miss {
+  border-color: var(--zg-bad);
+}
+
+.zg-story-name {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.zg-story-caption {
+  max-width: 46rem;
+  min-height: 4.5rem;
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.zg-story-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.zg-story-dots {
+  display: inline-flex;
+  gap: 0.125rem;
+}
+
+.zg-story-dot {
+  position: relative;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.zg-story-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 0.6rem;
+  height: 0.6rem;
+  margin: auto;
+  border-radius: 50%;
+  background: var(--zg-line);
+}
+
+.zg-story-dot[aria-current="true"]::after {
+  background: var(--zg-accent);
+  transform: scale(1.4);
+}
+
+.zg-shape-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+}
+
+.zg-shape-grid h3 {
+  margin: 0.75rem 0 0.35rem;
+  font-size: 1.0625rem;
+}
+
+.zg-shape-grid p {
+  margin: 0;
+  color: var(--zg-muted);
+}
+
+.zg-shape-mini {
+  width: 100%;
+  max-width: 12rem;
+  height: auto;
+}
+
+.zg-shape-mini rect {
+  fill: none;
+  stroke: var(--zg-line);
+  stroke-width: 1.5;
+}
+
+.zg-shape-line {
+  fill: none;
+  stroke: var(--zg-ink);
+  stroke-width: 1.5;
+}
+
+.zg-shape-line--soft {
+  stroke-dasharray: 5 4;
+}
+
+.zg-shape-head {
+  fill: var(--zg-ink);
+}
+
+.zg-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 0.75rem;
+}
+
+.zg-demo:empty {
+  display: none;
 }
 
 .zg-section > .zg-actions:last-child,

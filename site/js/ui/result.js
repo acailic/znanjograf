@@ -11,9 +11,11 @@
 //              them, and optionally outcomes: { edition: the edition file }, without
 //              which the outcomes are listed by their ids
 
+import { chainModel } from "../chain.js";
 import { esc, hrefTo, t } from "../common.js";
 import { findOutcome } from "../data.js";
 import { displayAnswer, renderMath, renderPrompt } from "./question.js";
+import { reportLink } from "./report.js";
 
 const DOT = " \u00b7 "; // a spaced middle dot, written as an escape to keep this file ASCII
 const STATUS_KEYS = {
@@ -84,10 +86,11 @@ function answerLine(question) {
 }
 
 function missedItem(question, id) {
-  if (!question) return `<li><p class="zg-muted">${esc(id)}</p></li>`;
+  const report = `<p class="zg-report zg-missed-report">${reportLink(id)}</p>`;
+  if (!question) return `<li><p class="zg-muted">${esc(id)}</p>${report}</li>`;
   const lines = [renderPrompt(question), answerLine(question)];
   if (question.explanation) lines.push(`<p class="zg-hint">${renderMath(question.explanation)}</p>`);
-  return `<li>${lines.join("")}</li>`;
+  return `<li>${lines.join("")}${report}</li>`;
 }
 
 function rootMarkup(root, index, gradeData) {
@@ -113,27 +116,17 @@ function rootsMarkup(summary, index, gradeData) {
   return section("roots", esc(t("result.roots.title")), `<ul class="zg-roots">${roots.map((root) => rootMarkup(root, index, gradeData)).join("")}</ul>`);
 }
 
-/** The repair path, grade by grade from the lowest, numbered across the grades. */
+/** The repair path, as a chain of stations banded by grade. */
 function pathMarkup(summary, index) {
   const title = esc(t("result.path.title"));
-  const steps = list(summary?.path);
-  if (steps.length === 0) return section("path", title, `<p class="zg-hint">${esc(t("result.path.empty"))}</p>`);
-
-  const groups = new Map();
-  for (const step of steps) {
-    const grade = topicsOf(index).get(step?.id)?.grade;
-    if (!groups.has(grade)) groups.set(grade, []);
-    groups.get(grade).push(step);
-  }
-  let number = 0;
-  const blocks = [...groups].map(([grade, group]) => {
-    const items = group.map((step) => {
-      number += 1;
-      return `<li>${topicLink(step?.id, index, step?.status)}</li>`;
-    });
-    return `<li class="zg-path-group"><h3>${Number.isInteger(grade) ? esc(t("common.grade.n", { n: grade })) : ""}</h3><ol class="zg-path-list" start="${number - items.length + 1}">${items.join("")}</ol></li>`;
-  });
-  return section("path", title, `<p class="zg-hint">${esc(t("result.path.text"))}</p><ul class="zg-path">${blocks.join("")}</ul>`);
+  const { stations } = chainModel(summary, index);
+  if (stations.length === 0) return section("path", title, `<p class="zg-hint">${esc(t("result.path.empty"))}</p>`);
+  const steps = stations.map((station) => {
+    const extra = [station.root ? "zg-chain-step--root" : "", station.hole ? "zg-chain-step--hole" : "", station.shaky ? "zg-chain-step--shaky" : ""].filter(Boolean).join(" ");
+    const band = station.band && Number.isInteger(station.grade) ? `<span class="zg-chain-band">${esc(t("common.grade.n", { n: station.grade }))}</span>` : "";
+    return `<li class="zg-chain-step${extra ? ` ${extra}` : ""}">${band}<span class="zg-chain-name">${topicLink(station.id, index, station.status)}</span></li>`;
+  }).join("");
+  return section("path", title, `<p class="zg-hint">${esc(t("result.path.text"))}</p><div class="zg-chain-scroll" tabindex="0" role="group" aria-label="${title}"><ol class="zg-chain">${steps}</ol></div><p class="zg-hint">${esc(t("result.path.legend"))}</p>`);
 }
 
 function shakyMarkup(summary, index) {

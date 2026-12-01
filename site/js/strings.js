@@ -289,6 +289,8 @@ export const strings = {
   "question.feedback.gapHtml": "Ovaj odgovor ukazuje na prazninu u temi: ${name}.",
   "question.explanation": "Objašnjenje",
   "question.next": "Dalje",
+  "question.report": "Prijavi grešku u zadatku",
+  "question.report.label": "Prijavi grešku u zadatku ${id}",
 
   "progress.label": "Napredak dijagnostike",
   "progress.bar": "Proverene teme",
@@ -306,6 +308,7 @@ export const strings = {
   "result.path.title": "Put popravke",
   "result.path.text": "Idite od najnižeg razreda naviše; svaku temu savladajte pre nego što pređete na sledeću.",
   "result.path.empty": "Nema tema za popravku.",
+  "result.path.legend": "Isprekidana crta označava mesto gde znanje nedostaje.",
   "result.shaky.title": "Teme koje treba učvrstiti",
   "result.shaky.empty": "Nema takvih tema.",
   "result.counts.title": "Pregled",

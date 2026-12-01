@@ -10,6 +10,7 @@ import { isCorrect } from "../engine/answer.js";
 import { parseRat } from "../engine/rational.js";
 import { renderFigure } from "../figure.js";
 import { texToHtml } from "../katex.js";
+import { reportLink } from "./report.js";
 
 const MATH = /\$([^$]*)\$/g;
 let counter = 0;
@@ -139,6 +140,7 @@ export function renderQuestion(question, index, position = 0) {
     ${numeric ? numericMarkup(question) : ""}
     <div class="zg-actions"><button type="button" class="zg-btn zg-btn-secondary" data-zg-dontknow>${esc(t("question.dontKnow"))}</button></div>
   </form>
+  ${question?.id ? `<p class="zg-report zg-question-report">${reportLink(question.id)}</p>` : ""}
 </article>`;
 }
 

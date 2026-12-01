@@ -38,6 +38,16 @@ Uveče su provere ponovljene skriptom u sva tri pregledača, na gradnji s poprav
 
 Test `tests/node/a11y.test.js` drži tih pet popravaka na mestu.
 
+## Provera od 1. decembra 2026 (početna, priča i pregled grafa)
+
+Objavljena gradnja otvorena je u ugrađenom pregledaču (Chromium) i proverena strukturno, u oba pisma:
+
+- **Početna:** hero crtež ima 26 čvorova, a tekstualni spisak iste teme kao veze; kartica na prelaz mišem daje ime i razred (na čvoru u sredini lanca osvetljeno je 11 čvorova i 10 grana do korena); strelice pomeraju izbor, a Enter sa crteža vodi na `mapa/#<id>`; priča ima 20 stanica, a dugmad Prethodni/Sledeći menjaju korak bez greške u konzoli.
+- **Pregled grafa:** stranica se otvara jednim zahtevom; filter razreda daje 19 tema i `#razred=5`; izbor oblika preko 60 tema pada na spisak sa 124 stavke i obaveštenjem; izbor čvora puni detalj s naslovima „Treba znati pre“ i „Potrebna je za“; duboka veza `#razred=5&vrsta=procedure` vraća formu u isto stanje; svi čvorovi crteža imaju `tabindex` i ime.
+- **Oba pisma:** bez grešaka i upozorenja u konzoli; ćirilično stablo prikazuje prevedene naslove i stavku „Граф“ u navigaciji; Inter se učitao iz lokalnog podskupa (`document.fonts.check`).
+
+Šta u ovom prolazu nije provereno: alat axe-core, čitač ekrana, pravi Safari, 320 piksela, uvećan tekst, štampa i izgled na slici; crtež i stanice priče ocenjeni su po strukturi, ne vizuelno. Boja presude u crtežu heroja i pregleda grafa nosi isto ograničenje kao mapa (stanje se razlikuje nijansom); uz pregled grafa stoji legenda s tekstom, a pojedinačna tema se čita u detalju i na kartici.
+
 ## Šta nije provereno ili je ograničeno
 
 - **Čitač ekrana nije proban na živo.** Sve je provereno alatom i tasterima; kako VoiceOver, NVDA ili TalkBack zaista čitaju stranicu nije mereno.

@@ -317,13 +317,15 @@ CI na svaki push i `pull_request` za `main`: `python3 -m zg all`, `node --test`,
 
 ### 12.1 Stranice
 
-`/` (početna), `/mapa/`, `/dijagnostika/`, `/greske/` (sveska grešaka), `/razred/` (pregled jednog razreda: jedinice i teme s opisom, napredak, ulazi u dijagnostiku, mapu i list; bez `#razred=N` nudi razrede), `/plan/` (plan popravke: predlog ili tekući plan od šest dana i ponavljanje sedmog; bez `#razred=N` nudi razrede), `/o-projektu/` (izvori, licenca, ograničenja, privatnost, izvoz i uvoz rezervne kopije) i `/pregled/gN.html` (list za štampu za nastavnike, generisan). Svi parametri idu u `#` fragment: `mapa/#mat-…`, `dijagnostika/#mat-…`, `dijagnostika/#razred=5`, `dijagnostika/#rezultat=…`, `razred/#razred=5`, `plan/#razred=5`, uz `pismo=cir|lat`, `dubina=1|2|3|sve` i `grane=cvrste|sve` na mapi. Pločice razreda na početnoj vode na pregled razreda, a ne odmah u dijagnostiku.
+`/` (početna), `/mapa/`, `/graf/` (pregled celog grafa: filteri, crtež, nosioci, skokovi preko razreda, koreni, izlazi, matrice i upisan sadržaj), `/dijagnostika/`, `/greske/` (sveska grešaka), `/razred/` (pregled jednog razreda: jedinice i teme s opisom, napredak, ulazi u dijagnostiku, mapu i list; bez `#razred=N` nudi razrede), `/plan/` (plan popravke: predlog ili tekući plan od šest dana i ponavljanje sedmog; bez `#razred=N` nudi razrede), `/o-projektu/` (izvori, licenca, ograničenja, privatnost, izvoz i uvoz rezervne kopije) i `/pregled/gN.html` (list za štampu za nastavnike, generisan). Svi parametri idu u `#` fragment: `mapa/#mat-…`, `dijagnostika/#mat-…`, `dijagnostika/#razred=5`, `dijagnostika/#rezultat=…`, `razred/#razred=5`, `plan/#razred=5`, uz `pismo=cir|lat`, `dubina=1|2|3|sve` i `grane=cvrste|sve` na mapi. Pločice razreda na početnoj vode na pregled razreda, a ne odmah u dijagnostiku.
 
 Stranica teme na mapi pored probnog zadatka drži i celu banku zadataka teme (skupljeno, s nivoima `basic` i `standard`; odgovor i objašnjenje svakog zadatka skriveni su iza „Odgovor“). Svaka veza u spiskovima „Treba znati pre“ i „Potrebna je za“ nosi svoj `reason` (indeks ga izvozi kao `edgeReasons`, ključ `topic>requires` kao u evidenciji), a temu bez prethodnih tema, umesto prazne napomene, stoji njen `root_reason` iz paketa razreda. Red „Provera sadržaja“ pokazuje, iz `data/ledger.json`, koliko zadataka i veza teme je prošlo koju kapiju i nije menjano od tada (`passed` u paketu razreda po kapiji, `passedEdges` u indeksu); bez evidencije u korenu nema ga.
 
 Mapa se pomera prevlačenjem i zumira točkićem uz Ctrl, dugmadima +/− i „Cela slika“; na dodir rade prevlačenje i širenje prstiju. Iznad crteža bira se okolina teme (susedi, dva ili tri nivoa, sve povezano) i koje grane se crtaju (samo čvrste ili sve), a izbor stoji u fragmentu. Lanac čvrstih preduslova od korena do izabrane teme je istaknut; čvor na prelaz mišem ili fokus pokazuje karticu s imenom, razredom i presudom, a strelice na tastaturi vode na susedni čvor. Iznad 60 čvorova prikaz je skraćen uz broj izostavljenih, a kad je već prvi nivo veći od toga, umesto crteža stoji spisak.
 
-Početna strana crta kalendar poslednjih 370 dana učenja i traku napretka svakog razreda; pregled razreda crta po jedinici traku presuda. Rezultat prikazuje put popravke kao lanac stanica s rupama i nesigurnim koracima, a uz svako pitanje u dijagnostici i uz promašeni zadatak u rezultatu stoji veza „Prijavi grešku u zadatku“ s oznakom zadatka prema obrascu `pogresan-zadatak.yml`.
+Početna strana crta najduži lanac preduslova iz indeksa (hero crtež sa lancem do korena na prelaz mišem ili strelice), pet koraka primera dijagnoze na istom lancu, kalendar poslednjih 370 dana učenja i traku napretka svakog razreda; pregled razreda crta po jedinici traku presuda.
+
+Pregled grafa (`/graf/`) čita samo indeks. Filteri razred, oblast, jedinica, vrsta teme i jačina grana stoje u fragmentu (`razred`, `oblast`, `jedinica`, `vrsta`, `grane`); bez filtera crta se najduži lanac s okolinom, sa filterima izbor do 60 tema, a iznad toga spisak. Izbor čvora otvara detalj s preduslovima i zavisnim temama i njihovim obrazloženjima; kolone daju teme koje nose najviše drugih, najduže skokove preko razreda, korene, izlaze razreda, zbir presuda i tabele oblasti, vrsta i upisanih zadataka po razredu. Nijedno stanje nije samo boja. Rezultat prikazuje put popravke kao lanac stanica s rupama i nesigurnim koracima, a uz svako pitanje u dijagnostici i uz promašeni zadatak u rezultatu stoji veza „Prijavi grešku u zadatku“ s oznakom zadatka prema obrascu `pogresan-zadatak.yml`.
 
 ### 12.2 Moduli (`site/js`)
 
@@ -342,6 +344,10 @@ Početna strana crta kalendar poslednjih 370 dana učenja i traku napretka svako
 | `graph-view.js` | `toSvg(layout, verdicts)`, `mount(el, onSelect)` |
 | `explore.js` | `expand`, `chainToRoot`, `neighbourInDirection`, `fitCamera`, `clampCamera`, `zoomAt`, `panCamera`, `centerCamera` (čista logika istraživača mape) |
 | `chain.js` | `chainModel(summary, index)` → stanice puta popravke za lanac u rezultatu |
+| `hero.js` | `spineOf(index)`, `heroGraph(index, {limit})`, `chainOf(ids, edges, focus)` (najduži lanac preduslova i isečak za početnu) |
+| `insight.js` | `keyTopics`, `longestLeaps`, `rootsOf`, `exitsOf`, `areaMatrix`, `kindMix`, `shapeOf`, `coverageOf`, `filterTopics`, `edgesAmong` (model pregleda grafa) |
+| `ui/hero.js`, `ui/story.js` | crtež heroja s karticom i tastaturom; pet koraka primera preko lanca stanica |
+| `ui/badge.js`, `ui/motion.js` | pilula i metrička kartica; `reveal`, `countUp`, `prefersStill` i `steps` |
 | `ui/activity.js` | `calendarMarkup(activity, now)` → kalendar dana učenja |
 | `ui/report.js` | `reportHref`, `reportLink` (prijava greške u zadatku) |
 | `storage.js` | čuvanje i čitanje sesije, istorije, podešavanja, presuda, sveske grešaka, dana učenja i plana; izvoz i uvoz rezervne kopije (`exportData`, `parseBackup`, `importData`); `clearAll` |
@@ -350,7 +356,7 @@ Početna strana crta kalendar poslednjih 370 dana učenja i traku napretka svako
 | `overview.js` | `overviewOf(index, gradeData, grade)` → jedinice i teme razreda s opisom i brojem zadataka (model pregleda razreda) |
 | `common.js` | prekidač pisma, duboke veze, navigacija |
 | `ui/question.js`, `ui/progress.js`, `ui/result.js`, `ui/mastery.js` | prikaz jedinica interfejsa; `ui/mastery.js` crta presude iz memorije: legendu, napredak razreda, traku jedinice i tačku uz ime teme |
-| `pages/home.js`, `pages/map.js`, `pages/diagnose.js`, `pages/notebook.js`, `pages/grade.js`, `pages/plan.js`, `pages/about.js` | stranice |
+| `pages/home.js`, `pages/map.js`, `pages/dashboard.js`, `pages/diagnose.js`, `pages/notebook.js`, `pages/grade.js`, `pages/plan.js`, `pages/about.js` | stranice |
 
 ### 12.3 Slike, graf, formule, pisma
 
@@ -358,6 +364,7 @@ Početna strana crta kalendar poslednjih 370 dana učenja i traku napretka svako
 - **Graf:** ručni SVG. `x` je sloj po najdužem lokalnom putu (+1 po grani). `y` je pojas razreda s onoliko redova koliko najšira ćelija pojasa traži, do osam redova, s viškom prikazanim kao „+N“. Mapa crta izabranu okolinu (jedan do tri nivoa ili sve povezane teme) na platnu koje se pomera i zumira; iznad 60 čvorova prikaz je skraćen, a prevelik prvi nivo zamenjuje spisak. Čvrste grane su pune, meke isprekidane.
 - **Formule:** KaTeX 0.19.1 (MIT) u `site/vendor/katex/`. `throwOnError: true` u omotaču. MathML izlaz za čitače ekrana. Tri najčešća fonta predučitana. Licenca fontova uz paket.
 - **Pisma:** `zg build` emituje latinično stablo i `cir/` ogledalo s paketima po razredu za svako pismo. Prekidač pamti izbor i prenosi ga u veze.
+- **Font:** Inter (SIL OFL 1.1) u `site/vendor/inter/`, tri varijabilna woff2 podskupa (latin, latin-ext, ćirilica); `zg build` u svakom drvetu zadržava samo svoj preload. Hero i priča crtaju se iz indeksa u pregledaču, bez ijednog spoljnog zahteva.
 
 ## 13. Postupak rada s agentima
 

@@ -85,7 +85,7 @@ ${storyMarkup()}
       <article class="zg-card">${shapeMini("soft")}<h3>${esc(t("home.shape.soft.title"))}</h3><p>${esc(t("home.shape.soft.text"))}</p></article>
       <article class="zg-card">${shapeMini("root")}<h3>${esc(t("home.shape.root.title"))}</h3><p>${esc(t("home.shape.root.text"))}</p></article>
     </div>
-    <p class="zg-actions"><a class="zg-btn zg-btn-secondary" href="${esc(hrefTo("mapa/"))}">${esc(t("home.shape.link"))}</a></p>
+    <p class="zg-actions"><a class="zg-btn zg-btn-secondary" href="${esc(hrefTo("graf/"))}">${esc(t("home.shape.link"))}</a></p>
   </div>
 </section>
 <section class="zg-band zg-band--warm" data-zg-reveal aria-labelledby="zg-home-grades">

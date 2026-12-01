@@ -6,6 +6,10 @@ Sadržaj pišu AI modeli po [autorskom vodiču](docs/autorski-vodic.md), a provo
 
 ## 2026-12-01
 
+- **Početna strana:** novi ulaz u sajt. Hero crta najduži lanac preduslova iz indeksa (20 tema od 1. do 8. razreda, 26 čvorova s okolinom), linije se same crtaju, prelaz mišem ili strelice osvetli lanac do korena, a klik vodi na mapu; ispod su pet koraka primera dijagnoze na istom lancu, objašnjenje grafa, razredi, učenje i tamna traka s brojevima grafa. Postojeće ponašanje (kalendar, trake napretka, slabe teme, primer teme) ostaje.
+- **Graf znanja (`/graf/`):** nova stranica koja čita samo indeks. Filteri razred, oblast, jedinica, vrsta i jačina grana stoje u fragmentu; crtež se prikazuje do 60 tema, iznad toga spisak; izbor čvora daje preduslove i zavisne teme s obrazloženjima; kolone daju nosioce grafa, najduže skokove preko razreda, korene, izlaze, presude i tabele oblasti, vrsta i upisanih zadataka. Navigacija ima osmu stavku „Graf“.
+- **Font:** Inter (SIL OFL 1.1) u `site/vendor/inter/`, tri varijabilna woff2 podskupa; build zadržava preload samo za pismo drveta koje piše. Paleta i tipografija prelaze na toplu, notonovsku osnovu kroz sve stranice; tamna tema ostaje.
+- **Provera:** 333 Node testa, 762 Python testa, `zg all` i `zg build --check` prolaze. Objavljena gradnja proverena strukturno u ugrađenom pregledaču, u oba pisma; axe-core, čitač ekrana i 320 piksela nisu ponovljeni u ovom prolazu i to stoji u [Pristupačnosti](docs/pristupacnost.md).
 - **Grane G8:** tri obrazloženja mekih grana precizirana su prema aktuelnim standardnim zadacima; preostala 23 zastarela zapisa čekaju svež pregled. Programske kapije i Node testovi prolaze.
 
 ## 2026-11-30

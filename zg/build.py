@@ -38,6 +38,9 @@ _HTML_TEXT = re.compile(r"(<(?:title|noscript|main)\b[^>]*>)(.*?)(</(?:title|nos
 DRAFT_MARK = "<!--zg:draft-->"
 # The notice as the build writes it: a note, read once, in reading order (it is no landmark).
 DRAFT_BLOCK = '<div class="zg-wrap zg-draft" role="note"><p class="zg-note zg-note-warn">{notice}</p></div>\n'
+# A shell carries one font preload per script; each tree keeps only its own, so the Cyrillic
+# mirror never fetches the Latin subset and the Latin tree never fetches the Cyrillic one.
+FONT_LINK = re.compile(r'(?m)^[ \t]*<link\b[^>]*\bdata-zg-font="(lat|cyr)"[^>]*>[ \t]*\n')
 STATIC_TEXT_MARKERS = {
     "<!--zg:static:common.fallback.file-->": "common.fallback.file",
     "<!--zg:static:common.noscript-->": "common.noscript",
@@ -62,6 +65,7 @@ def build_site(root: Path | str | None = None, out: Path | str | None = None, si
         _fill_static_text(target)
         if script == CYR:
             _adapt_tree(target, corpus.lexicon)
+        _fill_fonts(target, script)
         _fill_draft(target, notices[script])
         _write_bundles(target / DATA_DIR, corpus, script, passed)
     manifest = {"data": jsonio.sha256_obj(_index(corpus, _keep, passed)), "script": _script_hash(source), "built": _now()}
@@ -153,6 +157,15 @@ def _fill_draft(target: Path, notice: str | None) -> None:
         content = file.read_text(encoding="utf-8")
         if DRAFT_MARK in content:
             file.write_text(content.replace(DRAFT_MARK, block), encoding="utf-8")
+
+
+def _fill_fonts(target: Path, script: str) -> None:
+    """Drop the font preload of the other script from every page of this tree."""
+    for file in target.rglob("*.html"):
+        content = file.read_text(encoding="utf-8")
+        updated = FONT_LINK.sub(lambda match: match.group(0) if match.group(1) == script else "", content)
+        if updated != content:
+            file.write_text(updated, encoding="utf-8")
 
 
 def _fill_static_text(target: Path) -> None:

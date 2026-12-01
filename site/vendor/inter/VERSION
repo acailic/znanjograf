@@ -1,0 +1,11 @@
+Inter v20 (variable, wght axis 400-700), unicode-range subsets latin, latin-ext and cyrillic.
+
+Fetched 2026-12-01 from Google Fonts:
+  stylesheet  https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap
+  files       https://fonts.gstatic.com/s/inter/v20/
+Upstream project: https://github.com/rsms/inter
+License: SIL Open Font License 1.1; the text is in LICENSE beside this file.
+
+Not vendored: cyrillic-ext, greek, greek-ext, vietnamese. Serbian Latin (U+0106, U+010C,
+U+0110, U+0160, U+017D) lives in latin-ext; Serbian Cyrillic (U+0402, U+0408-U+040F) lives
+inside cyrillic, so those four subsets are all this site needs.

@@ -9,6 +9,8 @@ from tests import helpers
 PAGE = """<!doctype html>
 <html lang="sr-Latn">
 <head><meta charset="utf-8"><title>Znanjograf — mapa znanja</title>
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../vendor/inter/inter-latin.woff2" data-zg-font="lat">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../vendor/inter/inter-cyrillic.woff2" data-zg-font="cyr">
 <link rel="stylesheet" href="../css/zg.css">
 <script type="module" src="../js/pages/map.js"></script>
 </head>
@@ -71,6 +73,15 @@ class BuildTest(unittest.TestCase):
         self.assertIn("Znanjograf radi samo kad je otvoren sa servera.", html)
         self.assertIn("Znanjograf radi samo sa uključenim JavaScriptom.", html)
         self.assertNotIn("<!--zg:static:", html)
+
+    def test_each_tree_preloads_only_its_own_font_subset(self):
+        self.build()
+        latin = (self.out / "mapa" / "index.html").read_text(encoding="utf-8")
+        cyrillic = (self.out / "cir" / "mapa" / "index.html").read_text(encoding="utf-8")
+        self.assertIn('href="../vendor/inter/inter-latin.woff2" data-zg-font="lat"', latin)
+        self.assertNotIn('data-zg-font="cyr"', latin)
+        self.assertIn('href="../vendor/inter/inter-cyrillic.woff2" data-zg-font="cyr"', cyrillic)
+        self.assertNotIn('data-zg-font="lat"', cyrillic)
 
     def test_static_shell_marker_requires_a_string_key(self):
         strings = self.site / "js" / "strings.js"

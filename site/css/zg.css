@@ -3,55 +3,94 @@
    Every colour is a custom property with a light and a dark value; every control is at
    least 44 px high; nothing is wider than the viewport at 360 px. */
 
+/* Inter (SIL OFL 1.1), vendored under site/vendor/inter/. One variable file per unicode-range
+   subset, so a reader in the Latin tree fetches latin and latin-ext while the Cyrillic mirror
+   fetches cyrillic only. */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../vendor/inter/inter-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../vendor/inter/inter-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../vendor/inter/inter-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
 :root {
   color-scheme: light dark;
 
-  --zg-font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --zg-font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
   --zg-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 
-  --zg-bg: #f6f4ef;
+  --zg-bg: #ffffff;
   --zg-surface: #ffffff;
-  --zg-surface-2: #efece5;
-  --zg-ink: #1d1c1a;
-  --zg-muted: #59564f;
-  --zg-line: #d8d4cb;
-  --zg-accent: #14507d;
+  --zg-surface-2: #f6f5f4;
+  --zg-ink: #000000f2;
+  --zg-muted: #615d59;
+  --zg-line: rgba(0, 0, 0, 0.1);
+  --zg-accent: #0075de;
   --zg-on-accent: #ffffff;
-  --zg-accent-soft: #e2edf6;
+  --zg-accent-soft: #f2f9ff;
   --zg-ok: #17683f;
-  --zg-ok-soft: #dff1e6;
+  --zg-ok-soft: #e6f4ec;
   --zg-bad: #a3241c;
-  --zg-bad-soft: #fae3e1;
+  --zg-bad-soft: #fbeae8;
   --zg-warn: #754f00;
-  --zg-warn-soft: #fff0cf;
-  --zg-focus: #c2410c;
+  --zg-warn-soft: #fdf3e2;
+  --zg-focus: #097fe8;
 
   --zg-target: 44px;
   --zg-radius: 12px;
   --zg-radius-sm: 8px;
-  --zg-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
-  --zg-wrap: 66rem;
+  --zg-radius-xs: 4px;
+  --zg-radius-lg: 16px;
+  --zg-shadow-card: 0 4px 18px rgba(0, 0, 0, 0.04), 0 2.025px 7.85px rgba(0, 0, 0, 0.027), 0 0.8px 2.93px rgba(0, 0, 0, 0.02), 0 0.175px 1.04px rgba(0, 0, 0, 0.01);
+  --zg-shadow-deep: 0 1px 3px rgba(0, 0, 0, 0.01), 0 3px 7px rgba(0, 0, 0, 0.02), 0 7px 15px rgba(0, 0, 0, 0.02), 0 14px 28px rgba(0, 0, 0, 0.04), 0 23px 52px rgba(0, 0, 0, 0.05);
+  --zg-shadow: var(--zg-shadow-card);
+  --zg-display: clamp(2.5rem, 1.2rem + 5vw, 4rem);
+  --zg-tracking-display: -0.03em;
+  --zg-space-section: clamp(2.5rem, 1.5rem + 4vw, 6rem);
+  --zg-wrap: 70rem;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --zg-bg: #121417;
-    --zg-surface: #1b1e23;
-    --zg-surface-2: #24282e;
-    --zg-ink: #ecebe6;
-    --zg-muted: #aba89f;
-    --zg-line: #353940;
-    --zg-accent: #86c4f5;
+    --zg-bg: #1c1b1a;
+    --zg-surface: #262523;
+    --zg-surface-2: #2e2d2b;
+    --zg-ink: #eceae6;
+    --zg-muted: #a8a49d;
+    --zg-line: rgba(255, 255, 255, 0.14);
+    --zg-accent: #62aef0;
     --zg-on-accent: #0a2540;
-    --zg-accent-soft: #17304a;
+    --zg-accent-soft: #182b3d;
     --zg-ok: #74d6a0;
     --zg-ok-soft: #15301f;
     --zg-bad: #ff9389;
     --zg-bad-soft: #3c1b18;
     --zg-warn: #f5c451;
     --zg-warn-soft: #3b2d0d;
-    --zg-focus: #ffb020;
+    --zg-focus: #7cc0f7;
     --zg-shadow: none;
+    --zg-shadow-card: none;
+    --zg-shadow-deep: none;
   }
 }
 
@@ -72,9 +111,10 @@ body {
   margin: 0;
   font-family: var(--zg-font);
   font-size: 1.0625rem;
-  line-height: 1.6;
+  line-height: 1.55;
   background: var(--zg-bg);
   color: var(--zg-ink);
+  font-feature-settings: "lnum" 1;
 }
 
 h1,
@@ -82,7 +122,8 @@ h2,
 h3,
 h4 {
   margin: 0 0 0.5em;
-  line-height: 1.25;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
 }
 
 p,
@@ -198,12 +239,16 @@ svg {
 
 .zg-title {
   font-size: clamp(1.75rem, 1.2rem + 2.6vw, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
   margin-bottom: 0.35em;
   overflow-wrap: anywhere;
 }
 
 .zg-subtitle {
-  font-size: 1.375rem;
+  font-size: 1.5rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
 }
 
 .zg-lead {
@@ -230,7 +275,7 @@ svg {
   border: 1px solid var(--zg-line);
   border-radius: var(--zg-radius);
   background: var(--zg-surface);
-  box-shadow: var(--zg-shadow);
+  box-shadow: var(--zg-shadow-card);
 }
 
 .zg-section {
@@ -402,15 +447,16 @@ svg {
   justify-content: center;
   gap: 0.5rem;
   min-height: var(--zg-target);
-  padding: 0.5rem 1.1rem;
+  padding: 0.5rem 1rem;
   border: 1px solid transparent;
-  border-radius: 999px;
+  border-radius: var(--zg-radius-xs);
   font-weight: 600;
   text-align: center;
   text-decoration: none;
   cursor: pointer;
   background: var(--zg-surface-2);
   color: var(--zg-ink);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .zg-btn:hover {
@@ -422,6 +468,16 @@ svg {
 .zg-btn-primary {
   background: var(--zg-accent);
   color: var(--zg-on-accent);
+}
+
+.zg-btn-primary:hover {
+  background: #005bab;
+}
+
+@media (prefers-color-scheme: dark) {
+  .zg-btn-primary:hover {
+    background: #86c4f5;
+  }
 }
 
 .zg-btn-secondary {
@@ -472,7 +528,7 @@ svg {
   min-height: var(--zg-target);
   padding: 0.5rem 0.75rem;
   border: 1px solid var(--zg-line);
-  border-radius: var(--zg-radius-sm);
+  border-radius: var(--zg-radius-xs);
   background: var(--zg-surface);
   color: var(--zg-ink);
 }
@@ -551,6 +607,7 @@ svg {
   border: 1px solid var(--zg-line);
   border-radius: var(--zg-radius);
   background: var(--zg-surface);
+  box-shadow: var(--zg-shadow-card);
   counter-increment: step;
 }
 
@@ -2020,6 +2077,8 @@ html::-webkit-scrollbar-thumb:hover {
     --zg-bad-soft: #ffffff;
     --zg-warn: #000000;
     --zg-warn-soft: #ffffff;
+    --zg-shadow-card: none;
+    --zg-shadow-deep: none;
   }
 
   .zg-header,

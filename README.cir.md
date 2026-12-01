@@ -1,8 +1,17 @@
 # Знањограф
 
+[![CI](https://github.com/acailic/znanjograf/actions/workflows/ci.yml/badge.svg)](https://github.com/acailic/znanjograf/actions/workflows/ci.yml)
+[![Сајт](https://img.shields.io/badge/sajt-acailic.github.io%2Fznanjograf-2ea44f)](https://acailic.github.io/znanjograf/)
+[![Код: MIT](https://img.shields.io/badge/kod-MIT-blue)](LICENSE)
+[![Подаци: CC BY 4.0](https://img.shields.io/badge/podaci-CC%20BY%204.0-lightgrey)](LICENSE-DATA)
+[![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-3776ab)](https://www.python.org/)
+[![Цитирање](https://img.shields.io/badge/citiranje-CITATION.cff-orange)](CITATION.cff)
+
 Дијагностички граф знања из математике за основну школу у Србији (1–8. разред): теме, везе које кажу шта треба знати пре чега, банка задатака и дијагностика која од изабране теме одлази уназад док не нађе највероватније место где је знање пукло.
 
-Сајт: <https://acailic.github.io/znanjograf/>, на латиници и на ћирилици. Исти текст на ћирилици: [README на ћирилици](README.cir.md).
+**[Отвори сајт →](https://acailic.github.io/znanjograf/)** · [Мапа знања](https://acailic.github.io/znanjograf/mapa/) · [Дијагностика](https://acailic.github.io/znanjograf/dijagnostika/) · [Преглед разреда](https://acailic.github.io/znanjograf/razred/) · [О пројекту](https://acailic.github.io/znanjograf/o-projektu/) · [Пријави грешку](https://github.com/acailic/znanjograf/issues/new/choose) · [README на ћирилици](README.cir.md)
+
+Сајт ради у прегледачу, без налога и без инсталације, на латиници и на ћирилици.
 
 > **Статус: рана верзија.** Алат, мотор дијагностике и сајт су направљени и проверени тестовима. Теме с задацима уписане су за 1–8. разред (табела испод). Садржај пишу AI модели и док га наставник не прегледа, треба га читати као нацрт.
 
@@ -116,6 +125,10 @@ node --test "tests/node/**/*.test.js"         # testovi motora dijagnostike
 - Код (алат и сајт): [MIT](LICENSE).
 - Подаци (теме, везе, задаци, исходи програма): [CC BY 4.0](LICENSE-DATA).
 - Формуле приказује [KaTeX](https://katex.org/), под MIT лиценцом.
+
+## Цитирање
+
+Ако користите Знањограф у свом раду, подаци за цитирање су у [CITATION.цфф](CITATION.cff); GitHub из њега прави APA и BibTeX запис (дугме за цитирање у бочној траци репозиторијума).
 
 ## Порекло
 

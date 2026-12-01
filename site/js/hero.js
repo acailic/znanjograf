@@ -96,7 +96,10 @@ export function spineOf(index) {
 
 /**
  * The landing-page slice: the spine plus neighbours, at most `limit` topics and at most
- * MAX_PER_GRADE per grade, laid out. `focus` is the end of the spine.
+ * MAX_PER_GRADE per grade, laid out. `focus` is the deepest drawn spine topic.
+ * With `options.window`, only that many consecutive spine topics are drawn, centred on the
+ * spine, so the picture stays a few columns wide; their neighbours sit one hop away and never
+ * extend the chain. Omit it to draw the whole spine, which is what the story needs.
  */
 export function heroGraph(index, options = {}) {
   const limit = Number.isInteger(options.limit) && options.limit > 0 ? options.limit : DEFAULT_LIMIT;
@@ -105,6 +108,9 @@ export function heroGraph(index, options = {}) {
     const empty = layout({ nodes: [], edges: [], focus: undefined });
     return { ids: [], spine: [], focus: undefined, nodes: [], edges: [], board: empty };
   }
+  const windowSize = Number.isInteger(options.window) && options.window >= 2 ? Math.min(options.window, spine.length) : spine.length;
+  const start = Math.floor((spine.length - windowSize) / 2);
+  const seed = windowSize < spine.length ? spine.slice(start, start + windowSize) : spine;
   const chosen = [];
   const taken = new Set();
   const perGrade = new Map();
@@ -117,18 +123,34 @@ export function heroGraph(index, options = {}) {
     perGrade.set(grade, (perGrade.get(grade) ?? 0) + 1);
     return true;
   };
-  for (const id of spine) add(id);
+  for (const id of seed) add(id);
 
-  let frontier = spine.slice();
-  while (frontier.length > 0 && chosen.length < limit) {
-    const next = [];
-    for (const id of frontier) {
+  if (seed !== spine) {
+    // One hop only; prerequisites of the window root and dependents of its tail would add columns.
+    const outside = new Set([
+      ...graph.prereqsOf(seed[0]).map((edge) => edge.id),
+      ...graph.dependentsOf(seed.at(-1)).map((edge) => edge.id),
+    ]);
+    for (const id of seed) {
+      if (chosen.length >= limit) break;
       for (const edge of [...graph.prereqsOf(id), ...graph.dependentsOf(id)]) {
-        if (taken.has(edge.id)) continue;
-        if (add(edge.id)) next.push(edge.id);
+        if (chosen.length >= limit) break;
+        if (outside.has(edge.id) || taken.has(edge.id)) continue;
+        add(edge.id);
       }
     }
-    frontier = next;
+  } else {
+    let frontier = spine.slice();
+    while (frontier.length > 0 && chosen.length < limit) {
+      const next = [];
+      for (const id of frontier) {
+        for (const edge of [...graph.prereqsOf(id), ...graph.dependentsOf(id)]) {
+          if (taken.has(edge.id)) continue;
+          if (add(edge.id)) next.push(edge.id);
+        }
+      }
+      frontier = next;
+    }
   }
 
   const byId = new Map((Array.isArray(index?.topics) ? index.topics : []).map((topic) => [topic.id, topic]));
@@ -139,6 +161,6 @@ export function heroGraph(index, options = {}) {
   const edges = (Array.isArray(index?.edges) ? index.edges : []).filter(
     (edge) => Array.isArray(edge) && taken.has(edge[0]) && taken.has(edge[1]),
   );
-  const focus = [...spine].reverse().find((id) => taken.has(id));
+  const focus = [...seed].reverse().find((id) => taken.has(id));
   return { ids: chosen, spine, focus, nodes, edges, board: layout({ nodes, edges, focus }) };
 }

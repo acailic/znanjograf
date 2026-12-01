@@ -84,3 +84,49 @@ test("edges of the slice are only the ones between drawn topics", () => {
     assert.ok(drawn.has(topicId) && drawn.has(requires), `${topicId}>${requires}`);
   }
 });
+
+/* the centred window: what the hero draws */
+
+/** A 12-topic chain with a long-named side topic hanging off n3 through n6. */
+const longChain = (() => {
+  const topics = [];
+  const edges = [];
+  for (let i = 0; i < 12; i += 1) topics.push(topic(`n${i}`, 1 + Math.floor(i / 2)));
+  for (let i = 1; i < 12; i += 1) edges.push([`n${i}`, `n${i - 1}`, "soft"]);
+  for (let i = 3; i <= 6; i += 1) {
+    topics.push({ ...topic(`side${i}`, 1 + Math.floor(i / 2)), name: `Veoma dugacko ime teme broj ${i}` });
+    edges.push([`side${i}`, `n${i}`, "hard"]);
+  }
+  return { topics, edges };
+})();
+
+test("a window draws that many consecutive spine topics, centred, with the tail in focus", () => {
+  const slice = heroGraph(longChain, { limit: 14, window: 5 });
+  assert.equal(slice.spine.length, 12);
+  assert.deepEqual(slice.ids.slice(0, 5), ["n3", "n4", "n5", "n6", "n7"]);
+  assert.equal(slice.focus, "n7");
+});
+
+test("the window stays a few columns wide and never hides a topic behind +N", () => {
+  const slice = heroGraph(longChain, { limit: 14, window: 5 });
+  const columns = new Set(slice.board.nodes.map((node) => node.x));
+  assert.ok(columns.size <= 6, `${columns.size} columns`);
+  assert.ok(slice.board.width <= 7 * 168 + 6 * 56 + 24, `board is ${slice.board.width} px wide`);
+  for (const node of slice.board.nodes) assert.doesNotMatch(node.id, /^\+/);
+  assert.ok(slice.ids.includes("side4"), "a neighbour one hop away is drawn");
+});
+
+test("the window never extends the chain: no prerequisite of its root, no dependent of its tail", () => {
+  const slice = heroGraph(longChain, { limit: 14, window: 5 });
+  assert.ok(!slice.ids.includes("n2"));
+  assert.ok(!slice.ids.includes("n8"));
+});
+
+test("a window at least as long as the spine falls back to the whole slice", () => {
+  assert.deepEqual(heroGraph(small, { window: 99 }), heroGraph(small));
+  assert.deepEqual(heroGraph(longChain, { window: 12 }), heroGraph(longChain));
+});
+
+test("a windowed slice is deterministic", () => {
+  assert.deepEqual(heroGraph(longChain, { limit: 14, window: 5 }), heroGraph(longChain, { limit: 14, window: 5 }));
+});

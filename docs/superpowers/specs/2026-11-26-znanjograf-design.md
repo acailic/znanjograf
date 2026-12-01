@@ -285,7 +285,7 @@ Motor je skup čistih funkcija bez DOM-a, zajednički pregledaču i Node testovi
 
 - Nastavak je ponovno preslikavanje dnevnika. Događaj čije pitanje više ne postoji, ili ne odgovara temi i nivou koje motor traži, odbacuje se od tog mesta; sve pre toga ostaje.
 - Deljenje rezultata ide u `#` fragment adrese, nikad u upit koji odlazi u logove servera. Sadržaj je verzionisan i nosi samo opseg i dnevnik.
-- LocalStorage ključevi: `zg.session.v1`, `zg.history.v1` (rotacija zadataka), `zg.prefs.v1`, `zg.mastery.v1` (poslednja presuda po temi), `zg.notebook.v1` (sveska grešaka). `setItem` je obavijen u `try/catch` (Safari privatni režim). `storage` događaj iz drugog jezička ponovo učitava sesiju. Postoji vidljivo „Obriši istoriju“ koje briše svih pet ključeva.
+- LocalStorage ključevi: `zg.session.v1`, `zg.history.v1` (rotacija zadataka), `zg.prefs.v1`, `zg.mastery.v1` (poslednja presuda po temi), `zg.notebook.v1` (sveska grešaka), `zg.activity.v1` (dani učenja), `zg.plan.v1` (plan popravke). `setItem` je obavijen u `try/catch` (Safari privatni režim). `storage` događaj iz drugog jezička ponovo učitava sesiju. Postoji vidljivo „Obriši istoriju“ koje briše svih sedam ključeva.
 - Izbor zadatka: prvi nekorišćen traženog nivoa; za ponovni test najduže nekorišćen iz istorije.
 
 ### 10.6 Petlja učenja: sveska grešaka i boje mape
@@ -297,6 +297,13 @@ Motor je skup čistih funkcija bez DOM-a, zajednički pregledaču i Node testovi
 - Sveska (`/greske/`) prikazuje aktivne zadatke, zadatke za danas i savladane, s rokovima i nizom tačnih odgovora; ponavljanje pita iste promašene zadatke iz lokalne banke, uvek s objašnjenjem uz presudu. Štampa lista zadataka s odvojenim ključem odgovora. Zadatak koji više ne postoji u banci uklanja se iz sveske pri učitavanju.
 - Netačan izbor kod zadatka s `points_to` uz presudu ispisuje temu na koju odgovor ukazuje, kao vezu ka mapi.
 - Sve je lokalno: nema naloga ni servera; „Obriši istoriju“ briše i svesku i presude.
+
+### 10.7 Dani učenja, plan popravke i rezervna kopija
+
+- Svaki odgovor u dijagnostici i svako ponavljanje iz sveske upisuje današnji lokalni dan (`YYYY-MM-DD`) u `zg.activity.v1`: `{ days: [...] }`, bez ponavljanja, najviše 370 dana. Niz uzastopnih dana broji se unazad od danas ili juče, kalendarski (ne po 24 sata), pa prelaz meseca i zimsko vreme ne kidaju niz.
+- Početna strana čita samo lokalne podatke: broj zadataka za ponavljanje danas, aktivnih stavki sveske, savladanih tema, uzastopnih dana učenja i spisak slabih i nesigurnih tema iz presuda (najviše šest imenovanih, ostale samo brojem). Teme kojih nema u indeksu se ne prikazuju.
+- Plan popravke (`/plan/`, `#razred=N`) pravi se od `weak` i `shaky` tema razreda N i nižih, poređanih po redosledu učenja. Teme se ravnomerno dele na šest dana (najviše pet dnevno i trideset ukupno); sedmi dan je ponavljanje iz sveske. Plan čuva `zg.plan.v1`: `{ grade, startedAt, done }`, gde `done` preslikava id teme u vreme štikliranja. Štikliranje je ručno i ne dira presude; „Napusti plan“ briše ključ. Dok plan ne postoji, strana nudi predlog s brojem tema i dugmetom „Započni plan danas“.
+- Rezervna kopija (`/o-projektu/`) izvozi `{ app: "znanjograf", version: 1, exportedAt, data }` u datoteku `znanjograf-data-YYYY-MM-DD.json`; `data` nosi presude, svesku, istoriju zadataka, dane učenja, plan i podešavanja, ali ne sesiju. Uvoz proverava oblik i spaja: novija presuda pobeđuje, dalje ponavljana stavka sveske pobeđuje, istorija uzima veći broj, dani učenja se spajaju, noviji plan pobeđuje, uvezena podešavanja zamenjuju lokalna. Datoteka koja nije kopija Znanjografa se odbija s porukom; posle uvoza sve otvorene strane ponovo čitaju podatke.
 
 ## 11. Testovi i CI
 
@@ -310,7 +317,7 @@ CI na svaki push i `pull_request` za `main`: `python3 -m zg all`, `node --test`,
 
 ### 12.1 Stranice
 
-`/` (početna), `/mapa/`, `/dijagnostika/`, `/greske/` (sveska grešaka), `/razred/` (pregled jednog razreda: jedinice i teme s opisom, napredak, ulazi u dijagnostiku, mapu i list; bez `#razred=N` nudi razrede), `/o-projektu/` (izvori, licenca, ograničenja, privatnost) i `/pregled/gN.html` (list za štampu za nastavnike, generisan). Svi parametri idu u `#` fragment: `mapa/#mat-…`, `dijagnostika/#mat-…`, `dijagnostika/#razred=5`, `dijagnostika/#rezultat=…`, uz `pismo=cir|lat`. Pločice razreda na početnoj vode na pregled razreda, a ne odmah u dijagnostiku.
+`/` (početna), `/mapa/`, `/dijagnostika/`, `/greske/` (sveska grešaka), `/razred/` (pregled jednog razreda: jedinice i teme s opisom, napredak, ulazi u dijagnostiku, mapu i list; bez `#razred=N` nudi razrede), `/plan/` (plan popravke: predlog ili tekući plan od šest dana i ponavljanje sedmog; bez `#razred=N` nudi razrede), `/o-projektu/` (izvori, licenca, ograničenja, privatnost, izvoz i uvoz rezervne kopije) i `/pregled/gN.html` (list za štampu za nastavnike, generisan). Svi parametri idu u `#` fragment: `mapa/#mat-…`, `dijagnostika/#mat-…`, `dijagnostika/#razred=5`, `dijagnostika/#rezultat=…`, `razred/#razred=5`, `plan/#razred=5`, uz `pismo=cir|lat`. Pločice razreda na početnoj vode na pregled razreda, a ne odmah u dijagnostiku.
 
 Stranica teme na mapi pored probnog zadatka drži i celu banku zadataka teme (skupljeno, s nivoima `basic` i `standard`; odgovor i objašnjenje svakog zadatka skriveni su iza „Odgovor“). Svaka veza u spiskovima „Treba znati pre“ i „Potrebna je za“ nosi svoj `reason` (indeks ga izvozi kao `edgeReasons`, ključ `topic>requires` kao u evidenciji), a temu bez prethodnih tema, umesto prazne napomene, stoji njen `root_reason` iz paketa razreda. Red „Provera sadržaja“ pokazuje, iz `data/ledger.json`, koliko zadataka i veza teme je prošlo koju kapiju i nije menjano od tada (`passed` u paketu razreda po kapiji, `passedEdges` u indeksu); bez evidencije u korenu nema ga.
 
@@ -329,12 +336,13 @@ Stranica teme na mapi pored probnog zadatka drži i celu banku zadataka teme (sk
 | `katex.js` | `renderInto(el, tex)` |
 | `data.js` | `loadIndex()`, `loadGrades([...])`, `resolveAlias` |
 | `graph-view.js` | `toSvg(layout, verdicts)`, `mount(el, onSelect)` |
-| `storage.js` | čuvanje i čitanje sesije, istorije, podešavanja, presuda i sveske grešaka; `clearAll` |
-| `learn.js` | `addMiss`, `retest`, `dueEntries`, `mergeMastery`, `promoteOnGraduation` (čista logika petlje učenja) |
+| `storage.js` | čuvanje i čitanje sesije, istorije, podešavanja, presuda, sveske grešaka, dana učenja i plana; izvoz i uvoz rezervne kopije (`exportData`, `parseBackup`, `importData`); `clearAll` |
+| `learn.js` | `addMiss`, `retest`, `dueEntries`, `mergeMastery`, `promoteOnGraduation`, `dayKey`, `markActivity`, `streakOf`, `buildPlan`, `planDayIndex`, `togglePlanDone`, `mergeBackup` (čista logika petlje učenja, dana učenja, plana i uvoza) |
+| `plan.js` | `weakTopics(mastery, topics, grade)` → `weak` i `shaky` teme razreda i nižih, u redosledu indeksa |
 | `overview.js` | `overviewOf(index, gradeData, grade)` → jedinice i teme razreda s opisom i brojem zadataka (model pregleda razreda) |
 | `common.js` | prekidač pisma, duboke veze, navigacija |
 | `ui/question.js`, `ui/progress.js`, `ui/result.js`, `ui/mastery.js` | prikaz jedinica interfejsa; `ui/mastery.js` crta presude iz memorije: legendu, napredak razreda i tačku uz ime teme |
-| `pages/home.js`, `pages/map.js`, `pages/diagnose.js`, `pages/notebook.js`, `pages/grade.js`, `pages/about.js` | stranice |
+| `pages/home.js`, `pages/map.js`, `pages/diagnose.js`, `pages/notebook.js`, `pages/grade.js`, `pages/plan.js`, `pages/about.js` | stranice |
 
 ### 12.3 Slike, graf, formule, pisma
 

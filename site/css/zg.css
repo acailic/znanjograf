@@ -48,6 +48,7 @@
   --zg-accent: #0075de;
   --zg-on-accent: #ffffff;
   --zg-accent-soft: #f2f9ff;
+  --zg-accent-ink: #0b5cab;
   --zg-ok: #17683f;
   --zg-ok-soft: #e6f4ec;
   --zg-bad: #a3241c;
@@ -81,6 +82,7 @@
     --zg-accent: #62aef0;
     --zg-on-accent: #0a2540;
     --zg-accent-soft: #182b3d;
+    --zg-accent-ink: #86c4f5;
     --zg-ok: #74d6a0;
     --zg-ok-soft: #15301f;
     --zg-bad: #ff9389;
@@ -2050,6 +2052,86 @@ html::-webkit-scrollbar-thumb:hover {
 
 .zg-print-only {
   display: none;
+}
+
+/* ----- shared surfaces: pills, metric cards, reveal ---------------------------------- */
+
+.zg-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.1rem 0.65rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.zg-pill--neutral {
+  border-color: var(--zg-line);
+  background: var(--zg-surface-2);
+  color: var(--zg-muted);
+}
+
+.zg-pill--accent {
+  background: var(--zg-accent-soft);
+  color: var(--zg-accent-ink);
+}
+
+.zg-pill--ok {
+  background: var(--zg-ok-soft);
+  color: var(--zg-ok);
+}
+
+.zg-pill--warn {
+  background: var(--zg-warn-soft);
+  color: var(--zg-warn);
+}
+
+.zg-pill--bad {
+  background: var(--zg-bad-soft);
+  color: var(--zg-bad);
+}
+
+.zg-metric {
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+  padding: 1.25rem;
+  border: 1px solid var(--zg-line);
+  border-radius: var(--zg-radius);
+  background: var(--zg-surface);
+  box-shadow: var(--zg-shadow-card);
+}
+
+.zg-metric-value {
+  font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-feature-settings: "lnum" 1;
+}
+
+.zg-metric-label {
+  font-size: 0.875rem;
+  color: var(--zg-muted);
+}
+
+/* The hidden state only exists for readers who allow motion; everyone else sees the page. */
+@media (prefers-reduced-motion: no-preference) {
+  .zg-reveal {
+    opacity: 0;
+    transform: translateY(0.75rem);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .zg-reveal-in {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* ----- print and motion -------------------------------------------------------------- */

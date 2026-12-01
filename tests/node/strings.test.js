@@ -16,6 +16,7 @@ const STRINGS = "site/js/strings.js";
 const MODULES = [
   "site/js/data.js", "site/js/storage.js", "site/js/common.js", "site/js/learn.js", "site/js/overview.js", "site/js/plan.js",
   "site/js/explore.js", "site/js/ui/question.js", "site/js/ui/progress.js", "site/js/ui/result.js", "site/js/ui/mastery.js", "site/js/ui/activity.js",
+  "site/js/ui/badge.js", "site/js/ui/motion.js",
   "site/js/chain.js", "site/js/ui/report.js", "site/js/catalog.js",
   "site/js/pages/home.js", "site/js/pages/map.js", "site/js/pages/diagnose.js", "site/js/pages/about.js", "site/js/pages/review.js", "site/js/pages/notebook.js", "site/js/pages/grade.js", "site/js/pages/plan.js", "site/js/pages/catalog.js",
 ];

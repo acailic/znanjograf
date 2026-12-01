@@ -157,6 +157,93 @@ export function streakOf(activity, now) {
   return streak;
 }
 
+// ----- the verdict tally and the calendar of active days ----------------------------------------
+
+/** Weeks start on Monday; getDay() is 0 for Sunday, so a date's offset in its week is (getDay() + 6) % 7. */
+export const WEEK_START = 1;
+
+const JUDGED = new Set(["mastered", "shaky", "weak"]);
+
+const statusOf = (value) => (typeof value === "string" ? value : isRecord(value) ? value.status : undefined);
+
+/**
+ * How many topics stand where: `judged` is mastered, shaky and weak together, `untested` covers
+ * topics never met and those only "inferred", and `total` is every topic passed in.
+ */
+export function masteryCounts(topics, verdicts) {
+  const byTopic = isRecord(verdicts) ? verdicts : {};
+  const counts = { mastered: 0, shaky: 0, weak: 0, untested: 0, total: 0, judged: 0 };
+  for (const topic of list(topics)) {
+    const id = isRecord(topic) ? topic.id : topic;
+    const status = typeof id === "string" ? statusOf(byTopic[id]) : undefined;
+    counts.total += 1;
+    if (JUDGED.has(status)) counts[status] += 1;
+    else counts.untested += 1;
+  }
+  counts.judged = counts.mastered + counts.shaky + counts.weak;
+  return counts;
+}
+
+/**
+ * The last `limit` days ending on the day of `now`, as Monday-first weeks of seven cells for a
+ * calendar of squares: a cell is null outside the window, otherwise { key, on, today }. `labels`
+ * marks each week where a new month starts, `monthly` counts the active days a month in the order
+ * first seen, and `span` is the window's first and last day. Dates are stepped by calendar day in
+ * local time, never by milliseconds, so a change to or from summer time cannot shift a square.
+ */
+export function activityCalendar(activity, now, limit = ACTIVITY_DAYS) {
+  const days = activityOf(isRecord(activity) ? activity.days : activity).days;
+  if (days.length === 0 || !isTime(now)) return { weeks: [], labels: [], monthly: [], total: 0, span: { from: "", to: "" } };
+  const width = Number.isInteger(limit) && limit > 0 ? limit : ACTIVITY_DAYS;
+  const today = new Date(now);
+  today.setHours(0, 0, 0, 0);
+  const start = new Date(today.getFullYear(), today.getMonth(), today.getDate() - (width - 1));
+  const aligned = new Date(start.getFullYear(), start.getMonth(), start.getDate() - ((start.getDay() + 6) % 7));
+  const startKey = dayKey(start.getTime());
+  const todayKey = dayKey(today.getTime());
+  const onSet = new Set(days);
+  const cells = [];
+  const cursor = new Date(aligned.getFullYear(), aligned.getMonth(), aligned.getDate());
+  let key = dayKey(cursor.getTime());
+  while (key <= todayKey) {
+    cells.push(key >= startKey ? { key, on: onSet.has(key), today: key === todayKey } : null);
+    cursor.setDate(cursor.getDate() + 1);
+    key = dayKey(cursor.getTime());
+  }
+  const weeks = [];
+  for (let at = 0; at < cells.length; at += 7) {
+    const week = cells.slice(at, at + 7);
+    while (week.length < 7) week.push(null);
+    weeks.push(week);
+  }
+  const labels = [];
+  let previous = -1;
+  cells.forEach((cell, at) => {
+    if (!cell) return;
+    const month = Number(cell.key.slice(5, 7)) - 1;
+    if (month !== previous) {
+      labels.push({ week: Math.floor(at / 7), month });
+      previous = month;
+    }
+  });
+  const monthly = [];
+  const seen = new Map();
+  let total = 0;
+  for (const cell of cells) {
+    if (!cell || !cell.on) continue;
+    total += 1;
+    const month = Number(cell.key.slice(5, 7)) - 1;
+    const at = seen.get(month);
+    if (at === undefined) {
+      seen.set(month, monthly.length);
+      monthly.push({ month, count: 1 });
+    } else {
+      monthly[at].count += 1;
+    }
+  }
+  return { weeks, labels, monthly, total, span: { from: startKey, to: todayKey } };
+}
+
 // ----- the seven-day plan ----------------------------------------------------------------------
 
 /** The index of today's day in the plan, from the day of `startedAt`; negative before, PLAN_RETEST_DAY on the retest day. */

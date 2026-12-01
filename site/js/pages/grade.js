@@ -6,7 +6,7 @@ import { esc, focusHeading, hrefTo, initCommon, parseHash, renderError, renderLo
 import { loadGrade, loadIndex } from "../data.js";
 import { overviewOf } from "../overview.js";
 import { KEYS } from "../storage.js";
-import { dotMarkup, progressMarkup, verdictsOf } from "../ui/mastery.js";
+import { dotMarkup, progressMarkup, unitBarMarkup, verdictsOf } from "../ui/mastery.js";
 import { renderMath } from "../ui/question.js";
 
 let main = null;
@@ -75,7 +75,7 @@ function topicMarkup(topic, mastery) {
 function overviewMarkup(overview, mastery) {
   const stat = (key, value) => `<div><dt>${esc(t(key))}</dt><dd>${esc(value)}</dd></div>`;
   const units = overview.units
-    .map((unit, at) => `<section class="zg-unit" aria-labelledby="zg-unit-${at}"><h3 class="zg-label" id="zg-unit-${at}">${esc(unit.name)}</h3><ul class="zg-overview">${unit.topics.map((topic) => topicMarkup(topic, mastery)).join("")}</ul></section>`)
+    .map((unit, at) => `<section class="zg-unit" aria-labelledby="zg-unit-${at}"><h3 class="zg-label" id="zg-unit-${at}">${esc(unit.name)}</h3>${unitBarMarkup(unit.topics, mastery)}<ul class="zg-overview">${unit.topics.map((topic) => topicMarkup(topic, mastery)).join("")}</ul></section>`)
     .join("");
   const gradeTopics = (index.topics || []).filter((topic) => topic.grade === overview.grade);
   return `<div class="zg-wrap">

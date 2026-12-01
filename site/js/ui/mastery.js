@@ -2,6 +2,7 @@
 // the legend of the five statuses, the per-grade progress row and the dot before a topic name.
 
 import { esc, hrefTo, t } from "../common.js";
+import { masteryCounts } from "../learn.js";
 import { loadMastery } from "../storage.js";
 
 const STATUS_KEYS = { mastered: "status.mastered", shaky: "status.shaky", weak: "status.weak", inferred: "status.inferred", untested: "status.untested" };
@@ -37,6 +38,19 @@ export function progressMarkup(topics, mastery, grade) {
   return `<div class="zg-legend zg-legend-progress" role="group" aria-label="${esc(t("map.progress.title"))}">
   <span class="zg-label">${esc(t("map.progress.title"))}</span>${chips.join("")}
   ${judged === 0 ? `<a class="zg-hint" href="${esc(hrefTo("dijagnostika/", { grade }))}">${esc(t("map.progress.hint"))}</a>` : ""}
+</div>`;
+}
+
+/** The verdicts over a unit's topics as one bar with a chip per status; "" for a unit without topics. */
+export function unitBarMarkup(topics, mastery) {
+  const counts = masteryCounts(topics, mastery);
+  if (counts.total === 0) return "";
+  const share = (n) => `${Math.round((n / counts.total) * 1000) / 10}%`;
+  const segment = (status) => counts[status] === 0 ? "" : `<span class="zg-unit-bar-seg zg-unit-bar-seg--${status}" style="width:${share(counts[status])}"></span>`;
+  const chips = Object.keys(PROGRESS_KEYS).map((status) => `<span class="zg-legend-item"><span class="zg-swatch zg-swatch--${status}" aria-hidden="true"></span>${esc(t(PROGRESS_KEYS[status], { n: counts[status] }))}</span>`).join("");
+  return `<div class="zg-unit-progress">
+  <div class="zg-unit-bar" aria-hidden="true">${segment("mastered")}${segment("shaky")}${segment("weak")}${segment("untested")}</div>
+  <p class="zg-unit-counts">${chips}</p>
 </div>`;
 }
 

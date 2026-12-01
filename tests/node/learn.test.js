@@ -5,8 +5,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  ACTIVITY_DAYS, DAY, GRADUATE_STREAK, activeEntries, activityOf, addMiss, buildPlan, dayKey, dueEntries, formatDate, graduatedEntries,
-  markActivity, mergeBackup, mergeMastery, nextDue, planDayIndex, promoteOnGraduation, retest, streakOf, togglePlanDone,
+  ACTIVITY_DAYS, DAY, GRADUATE_STREAK, activeEntries, activityCalendar, activityOf, addMiss, buildPlan, dayKey,
+  dueEntries, formatDate, graduatedEntries, markActivity, masteryCounts, mergeBackup, mergeMastery, nextDue,
+  planDayIndex, promoteOnGraduation, retest, streakOf, togglePlanDone,
 } from "../../site/js/learn.js";
 import { loadMastery, loadNotebook, saveMastery, saveNotebook } from "../../site/js/storage.js";
 
@@ -143,6 +144,75 @@ test("the streak counts back from today, or from yesterday while today has no an
   // Across a month end and a year end the calendar steps, not 24-hour slices.
   const newYear = local(2027, 1, 1);
   assert.equal(streakOf({ days: ["2026-12-30", "2026-12-31"] }, newYear), 2);
+});
+
+// ----- the verdict tally and the calendar ---------------------------------------------------------------
+
+test("masteryCounts tallies the judged topics and counts the rest as untested", () => {
+  const zero = { mastered: 0, shaky: 0, weak: 0, untested: 0, total: 0, judged: 0 };
+  assert.deepEqual(masteryCounts([], {}), zero, "no topics");
+  const verdicts = {
+    "mat-a": { status: "mastered", at: 1 },
+    "mat-b": { status: "shaky", at: 1 },
+    "mat-c": { status: "weak", at: 1 },
+    "mat-d": { status: "inferred", at: 1 },
+    "mat-e": { status: "unknown", at: 1 },
+    "mat-f": null,
+  };
+  const ids = ["mat-a", "mat-b", "mat-c", "mat-d", "mat-e", "mat-f", "mat-g"];
+  const expected = { mastered: 1, shaky: 1, weak: 1, untested: 4, total: 7, judged: 3 };
+  assert.deepEqual(masteryCounts(ids, verdicts), expected, "topics as ids");
+  assert.deepEqual(masteryCounts(ids.map((id) => ({ id, grade: 1 })), verdicts), expected, "topics as records");
+  assert.deepEqual(masteryCounts(ids, null), { mastered: 0, shaky: 0, weak: 0, untested: 7, total: 7, judged: 0 }, "no verdicts at all");
+});
+
+const DEC = local(2026, 12, 1); // a Tuesday, midday, so no time zone moves it to another date
+
+test("an empty activity or a time that is not one gives an empty calendar", () => {
+  const empty = { weeks: [], labels: [], monthly: [], total: 0, span: { from: "", to: "" } };
+  assert.deepEqual(activityCalendar(null, DEC), empty);
+  assert.deepEqual(activityCalendar({ days: [] }, DEC), empty);
+  assert.deepEqual(activityCalendar({ days: ["2026-12-01"] }, NaN), empty);
+  assert.deepEqual(activityCalendar({ days: ["2026-12-01"] }, "2026-12-01"), empty);
+});
+
+test("the last seven days are Monday-first weeks, one today, with a month label and tally", () => {
+  const calendar = activityCalendar({ days: ["2026-11-29", "2026-12-01"] }, DEC, 7);
+  assert.deepEqual(calendar.span, { from: "2026-11-25", to: "2026-12-01" });
+  assert.ok(calendar.weeks.every((week) => week.length === 7), "each week is a row of seven squares");
+  assert.deepEqual(calendar.weeks.map((week) => week.map((cell) => (cell ? cell.key : null))), [
+    [null, null, "2026-11-25", "2026-11-26", "2026-11-27", "2026-11-28", "2026-11-29"],
+    ["2026-11-30", "2026-12-01", null, null, null, null, null],
+  ], "the Monday and Tuesday before the window are empty squares");
+  assert.deepEqual(calendar.weeks.flat().filter((cell) => cell && cell.today).map((cell) => cell.key), ["2026-12-01"], "exactly one today");
+  assert.deepEqual(calendar.weeks.flat().filter((cell) => cell && cell.on).map((cell) => cell.key), ["2026-11-29", "2026-12-01"]);
+  assert.equal(calendar.total, 2);
+  assert.deepEqual(calendar.monthly, [{ month: 10, count: 1 }, { month: 11, count: 1 }], "November first, then December");
+  assert.deepEqual(calendar.labels, [{ week: 0, month: 10 }, { week: 1, month: 11 }], "each month starts in its week");
+});
+
+test("the calendar is aligned so that every week begins on a Monday", () => {
+  const calendar = activityCalendar({ days: ["2026-11-29", "2026-12-01"] }, DEC, 7);
+  assert.equal(calendar.weeks[1][0].key, "2026-11-30", "the second week starts on a Monday");
+  for (const week of calendar.weeks) {
+    const at = week.findIndex((cell) => cell !== null);
+    const first = new Date(`${week[at].key}T12:00:00`);
+    first.setDate(first.getDate() - at);
+    assert.equal(first.getDay(), 1, `the week of ${week[at].key} starts on a Monday`);
+  }
+});
+
+test("a year of active days fills the calendar and leaves the activity it was given alone", () => {
+  const days = Array.from({ length: 400 }, (_, at) => dayKey(new Date(2026, 11, 1 - (399 - at)).getTime()));
+  const activity = { days };
+  const before = structuredClone(activity);
+  const calendar = activityCalendar(activity, DEC);
+  assert.equal(calendar.span.from, "2025-11-27", "the first of the last 370 days");
+  assert.equal(calendar.span.to, "2026-12-01");
+  assert.equal(calendar.total, 370);
+  assert.equal(calendar.weeks.flat().filter((cell) => cell !== null).length, 370, "one square per active day");
+  assert.equal(calendar.monthly.reduce((sum, month) => sum + month.count, 0), 370, "the months add up");
+  assert.deepEqual(activity, before, "the activity object is not changed");
 });
 
 // ----- the seven-day plan ----------------------------------------------------------------------------

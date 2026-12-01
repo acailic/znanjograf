@@ -54,7 +54,7 @@ export const strings = {
   "match.exact": "pokriva ceo ishod",
   "match.partial": "pokriva deo ishoda",
 
-  "home.title": "Otkrijte šta detetu otežava matematiku — i odakle da krene.",
+  "home.title": "Gde je zapelo u matematici?",
   "home.lead": "Kroz nekoliko kratkih pitanja saznaćete šta dete već zna, gde mu treba podrška i šta može sledeće da uvežba.",
   "home.hero.eyebrow": "Mapa znanja matematike · 1–8. razred",
   "home.hero.label": "Graf znanja: najduži lanac preduslova kroz razrede. Strelice na tastaturi vode kroz teme, Enter otvara mapu.",

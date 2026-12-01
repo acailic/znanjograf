@@ -399,7 +399,6 @@ Lekcije i vežbe. Nalozi, sinhronizacija i pregledi za nastavnike na mreži. Mob
 ## 16. Poznata ograničenja (stajaće na sajtu)
 
 - Sadržaj pišu AI modeli bez nastavnika, dok ga neki nastavnik ne pregleda.
-- „Slepi“ rešavač je ista porodica modela, pa slepoća nije potpuna.
 - Nema kalibracije na stvarnoj deci; težina zadataka i jačina grana su pedagoške procene.
 - Rezultat dijagnostike je trag, ne ocena.
 - Sadržaj prati programe koji važe u 2026/27; za 1. i 5. razred postoji i izdanje 2027/28.

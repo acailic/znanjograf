@@ -8,7 +8,7 @@ import { dayKey } from "../learn.js";
 import { exportData, importData, parseBackup } from "../storage.js";
 
 const NAMES = { mit: "MIT", ccby: "CC BY 4.0", katex: "KaTeX" };
-const LIMITS = ["about.limits.1", "about.limits.2", "about.limits.3", "about.limits.4", "about.limits.5", "about.limits.6"];
+const LIMITS = ["about.limits.1", "about.limits.2", "about.limits.3", "about.limits.4", "about.limits.5"];
 
 // Keys ending in Html hold simple markup from strings.js and go in unescaped.
 const html = (key, params) => t(key, params);

@@ -406,3 +406,23 @@ the new namespaces, module lists and the nav item once, at the end.
       axe-core were not repeated in this pass and that gap is written down in `docs/pristupacnost.md`.)
 - [x] Spec §12, `docs/pristupacnost.md` and `CHANGELOG.md` describe what shipped.
 - [x] All four gates are green and the work is committed in reviewable slices.
+
+## Follow-up pass (2026-12-01, after the first review of the live page)
+
+The first review found the hero graph unreadable (a 6888 x 820 board shrunk into a 568 px
+column, text at about 1 px) and the useful content four screens down. What changed:
+
+- `layout.js` sizes a node by the text it shows, not by the full label (cap 168 px); the map and
+  the dashboard inherit the narrower boards.
+- `heroGraph(index, { window })` draws a centred window of consecutive spine topics; the story
+  still receives the full slice. The landing uses five window topics, fourteen in all.
+- The hero stacks copy above a full-width figure; below 48 rem the figure pans horizontally and
+  the keyboard walk scrolls the active node into view. The hover card flips below nodes too close
+  to the top edge.
+- A personal strip under the hero buttons shows an unfinished check, due reviews, the streak and
+  the plan day from this browser, with one primary step.
+- Order is now hero, grades, steps plus graph explainer, story, learning, numbers, limits;
+  `--zg-space-section` peaks at 4 rem.
+- Deviation from this plan: the story stage is 180 vh, not 140 vh. At 140 vh the scroll range is
+  only 40 vh, so each of the five beats lasted about 8 vh of scrolling and a wheel notch skipped
+  beats; 180 vh keeps one beat per notch and is still 30 % shorter than the original 260 vh.

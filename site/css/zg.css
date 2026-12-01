@@ -67,7 +67,7 @@
   --zg-shadow: var(--zg-shadow-card);
   --zg-display: clamp(2.5rem, 1.2rem + 5vw, 4rem);
   --zg-tracking-display: -0.03em;
-  --zg-space-section: clamp(2.5rem, 1.5rem + 4vw, 6rem);
+  --zg-space-section: clamp(2rem, 1.25rem + 2.5vw, 4rem);
   --zg-wrap: 70rem;
 }
 
@@ -1337,7 +1337,7 @@ html::-webkit-scrollbar-thumb:hover {
 }
 
 .zg-hero {
-  padding-block: clamp(1.25rem, 0.5rem + 3vw, 3.5rem) var(--zg-space-section);
+  padding-block: clamp(1.25rem, 0.5rem + 3vw, 3.5rem) clamp(1.5rem, 1rem + 2vw, 2.5rem);
 }
 
 .zg-hero-grid {
@@ -1534,7 +1534,7 @@ html::-webkit-scrollbar-thumb:hover {
 
 @media (min-width: 48rem) {
   .zg-story-stage {
-    height: 260vh;
+    height: 180vh;
   }
 
   .zg-story-pin {

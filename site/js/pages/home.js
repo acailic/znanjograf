@@ -7,7 +7,7 @@ import { currentScript, loadIndex } from "../data.js";
 import { activeEntries, dueEntries, masteryCounts, planDayIndex, streakOf } from "../learn.js";
 import { KEYS, loadActivity, loadMastery, loadNotebook, loadPlan, loadSession } from "../storage.js";
 import { calendarMarkup } from "../ui/activity.js";
-import { verdictsOf } from "../ui/mastery.js";
+import { barMarkup, verdictsOf } from "../ui/mastery.js";
 import { demoTopic, rootRedirect } from "../catalog.js";
 import { heroGraph } from "../hero.js";
 import { heroMarkup, mountHero } from "../ui/hero.js";
@@ -70,25 +70,6 @@ function markup() {
     <div class="zg-hero-side" data-zg-hero-figure>${heroMarkup()}</div>
   </div>
 </section>
-<section class="zg-band" data-zg-reveal aria-labelledby="zg-home-steps">
-  <div class="zg-wrap">
-    <h2 class="zg-subtitle" id="zg-home-steps">${esc(t("home.steps.title"))}</h2>
-    <ol class="zg-steps">${step("home.steps.pickHtml")}${step("home.steps.answerHtml")}${step("home.steps.seeHtml")}</ol>
-  </div>
-</section>
-${storyMarkup()}
-<section class="zg-band" data-zg-reveal aria-labelledby="zg-home-shape">
-  <div class="zg-wrap">
-    <h2 class="zg-subtitle" id="zg-home-shape">${esc(t("home.shape.title"))}</h2>
-    <p class="zg-lead">${esc(t("home.shape.lead"))}</p>
-    <div class="zg-shape-grid">
-      <article class="zg-card">${shapeMini("hard")}<h3>${esc(t("home.shape.hard.title"))}</h3><p>${esc(t("home.shape.hard.text"))}</p></article>
-      <article class="zg-card">${shapeMini("soft")}<h3>${esc(t("home.shape.soft.title"))}</h3><p>${esc(t("home.shape.soft.text"))}</p></article>
-      <article class="zg-card">${shapeMini("root")}<h3>${esc(t("home.shape.root.title"))}</h3><p>${esc(t("home.shape.root.text"))}</p></article>
-    </div>
-    <p class="zg-actions"><a class="zg-btn zg-btn-secondary" href="${esc(hrefTo("graf/"))}">${esc(t("home.shape.link"))}</a></p>
-  </div>
-</section>
 <section class="zg-band zg-band--warm" data-zg-reveal aria-labelledby="zg-home-grades">
   <div class="zg-wrap">
     <h2 class="zg-subtitle" id="zg-home-grades">${esc(t("home.grades.title"))}</h2>
@@ -98,6 +79,23 @@ ${storyMarkup()}
     <div class="zg-demo" data-zg-demo></div>
   </div>
 </section>
+<section class="zg-band" data-zg-reveal aria-labelledby="zg-home-steps">
+  <div class="zg-wrap">
+    <h2 class="zg-subtitle" id="zg-home-steps">${esc(t("home.steps.title"))}</h2>
+    <ol class="zg-steps">${step("home.steps.pickHtml")}${step("home.steps.answerHtml")}${step("home.steps.seeHtml")}</ol>
+    <section class="zg-section" aria-labelledby="zg-home-shape">
+      <h3 class="zg-subtitle" id="zg-home-shape">${esc(t("home.shape.title"))}</h3>
+      <p class="zg-lead">${esc(t("home.shape.lead"))}</p>
+      <div class="zg-shape-grid">
+        <article class="zg-card">${shapeMini("hard")}<h4>${esc(t("home.shape.hard.title"))}</h4><p>${esc(t("home.shape.hard.text"))}</p></article>
+        <article class="zg-card">${shapeMini("soft")}<h4>${esc(t("home.shape.soft.title"))}</h4><p>${esc(t("home.shape.soft.text"))}</p></article>
+        <article class="zg-card">${shapeMini("root")}<h4>${esc(t("home.shape.root.title"))}</h4><p>${esc(t("home.shape.root.text"))}</p></article>
+      </div>
+      <p class="zg-actions"><a class="zg-btn zg-btn-secondary" href="${esc(hrefTo("graf/"))}">${esc(t("home.shape.link"))}</a></p>
+    </section>
+  </div>
+</section>
+${storyMarkup()}
 <section class="zg-band" data-zg-reveal aria-labelledby="zg-home-learn">
   <div class="zg-wrap">
     <h2 class="zg-subtitle" id="zg-home-learn">${esc(t("home.learn.title"))}</h2>
@@ -129,9 +127,7 @@ function fill(root, index) {
   root.querySelector("[data-zg-grade-progress]").innerHTML = gradesOf(index).map((grade) => {
     const topics = (index.topics || []).filter((topic) => topic.grade === grade);
     const counts = masteryCounts(topics, mastery);
-    const share = (n) => counts.total === 0 ? "0%" : `${Math.round((n / counts.total) * 1000) / 10}%`;
-    const segment = (status) => counts[status] === 0 ? "" : `<span class="zg-unit-bar-seg zg-unit-bar-seg--${status}" style="width:${share(counts[status])}"></span>`;
-    return `<section class="zg-grade-row"><a href="${esc(hrefTo("razred/", { grade }))}">${esc(t("common.grade.n", { n: grade }))}</a><div class="zg-unit-bar" aria-hidden="true">${segment("mastered")}${segment("shaky")}${segment("weak")}${segment("untested")}</div><span class="zg-hint">${esc(t("home.grades.progress", { done: counts.mastered, total: counts.total }))}</span></section>`;
+    return `<section class="zg-grade-row"><a href="${esc(hrefTo("razred/", { grade }))}">${esc(t("common.grade.n", { n: grade }))}</a>${barMarkup(counts)}<span class="zg-hint">${esc(t("home.grades.progress", { done: counts.mastered, total: counts.total }))}</span></section>`;
   }).join("");
 
   const demo = demoTopic(index);

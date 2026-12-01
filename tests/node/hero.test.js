@@ -5,7 +5,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { heroGraph, spineOf } from "../../site/js/hero.js";
+import { chainOf, heroGraph, spineOf } from "../../site/js/hero.js";
 
 const topic = (id, grade) => ({ id, grade, name: `Tema ${id}`, unit: "Jedinica", area: "numbers", kind: "concept" });
 
@@ -20,22 +20,38 @@ const small = {
   ],
 };
 
-test("the spine is the longest chain of hard prerequisites, root first", () => {
+test("the spine is the longest chain of prerequisites, root first", () => {
   const { ids } = spineOf(small);
-  assert.deepEqual(ids, ["a", "b", "c"], "the soft edges to d, e and f add no depth");
+  assert.deepEqual(ids, ["a", "b", "c", "d"], "d reaches a through c and b, which is the longest path");
 });
 
-test("a soft edge never extends the spine", () => {
-  const index = { topics: [topic("a", 1), topic("b", 2)], edges: [["b", "a", "soft"]] };
-  assert.deepEqual(spineOf(index).ids, ["a"]);
+test("a soft edge extends the spine too, because most of this graph is soft", () => {
+  const index = { topics: [topic("a", 1), topic("b", 2), topic("c", 3)], edges: [["b", "a", "soft"], ["c", "b", "soft"]] };
+  assert.deepEqual(spineOf(index).ids, ["a", "b", "c"]);
+});
+
+test("on an equal depth the hard step is the one walked back", () => {
+  const index = {
+    topics: [topic("p", 1), topic("q", 2), topic("r", 2), topic("s", 3)],
+    edges: [["q", "p", "soft"], ["r", "p", "hard"], ["s", "q", "soft"], ["s", "r", "hard"]],
+  };
+  assert.deepEqual(spineOf(index).ids, ["p", "r", "s"]);
+});
+
+test("chainOf walks every strength inside a slice and ends at a root", () => {
+  assert.deepEqual(chainOf(["a", "b", "c", "d"], small.edges, "d"), ["a", "b", "c", "d"]);
+  assert.deepEqual(chainOf(["a", "b"], small.edges, "b"), ["a", "b"]);
+  assert.deepEqual(chainOf(["a", "d"], small.edges, "a"), ["a"]);
+  assert.deepEqual(chainOf(["x"], [], "x"), ["x"]);
+  assert.deepEqual(chainOf([], small.edges, "c"), []);
 });
 
 test("heroGraph keeps the cap, one topic per grade rule included", () => {
   const slice = heroGraph(small, { limit: 4 });
   assert.equal(slice.ids.length, 4);
-  assert.deepEqual(slice.spine, ["a", "b", "c"]);
-  assert.ok(slice.ids.includes("c"), "the end of the spine is always drawn");
-  assert.equal(slice.focus, "c");
+  assert.deepEqual(slice.spine, ["a", "b", "c", "d"]);
+  assert.ok(slice.ids.includes("d"), "the end of the spine is always drawn");
+  assert.equal(slice.focus, "d");
   const nodes = new Set(slice.board.nodes.map((node) => node.id));
   for (const id of slice.ids) assert.ok(nodes.has(id), id);
   for (const node of slice.board.nodes) assert.doesNotMatch(node.id, /^\+/, "a hidden-count node appeared");

@@ -3,7 +3,7 @@
 // hero.js; this module is the only part that touches the DOM.
 
 import { esc, hrefTo, t } from "../common.js";
-import { hardChainOf } from "../hero.js";
+import { chainOf } from "../hero.js";
 import { neighbourInDirection } from "../explore.js";
 
 const NS = "http://www.w3.org/2000/svg";
@@ -84,7 +84,7 @@ export function mountHero(figure, slice, open) {
   list.innerHTML = slice.ids.map((id) => {
     const node = byId.get(id);
     const name = node?.label ?? id;
-    return `<li><a href="${esc(hrefTo("mapa/", { topic: id }))}">${esc(t("home.hero.item", { name, grade: t("common.grade.n", { n: node?.grade }) }))}</a></li>`;
+    return `<li><a href="${esc(hrefTo("mapa/", { topic: id }))}">${esc(t("home.hero.item", { name, grade: t("common.grade.n", { n: node?.band }) }))}</a></li>`;
   }).join("");
 
   let active = null;
@@ -107,17 +107,17 @@ export function mountHero(figure, slice, open) {
       clear();
       active = id;
       svg.classList.add("zg-hero-graph--active");
-      const chain = new Set(hardChainOf(slice.ids, slice.edges, id));
+      const chain = new Set(chainOf(slice.ids, slice.edges, id));
       for (const element of svg.querySelectorAll(".zg-hero-node")) {
         element.classList.toggle("zg-hero-node--active", element.dataset.id === id);
         element.classList.toggle("zg-hero-node--chain", chain.has(element.dataset.id));
       }
-      for (const edge of svg.querySelectorAll(".zg-hero-edge--hard")) {
+      for (const edge of svg.querySelectorAll(".zg-hero-edge")) {
         edge.classList.toggle("zg-hero-edge--chain", chain.has(edge.dataset.from) && chain.has(edge.dataset.to));
       }
     }
     card.innerHTML = `<strong>${esc(node.label)}</strong>
-      <span class="zg-hero-card-meta">${esc(t("common.grade.n", { n: node.grade }))}</span>`;
+      <span class="zg-hero-card-meta">${esc(t("common.grade.n", { n: node.band }))}</span>`;
     card.style.left = `${((node.x + node.w / 2) / slice.board.width) * 100}%`;
     card.style.top = `${((node.y + node.h / 2) / slice.board.height) * 100}%`;
     card.hidden = false;

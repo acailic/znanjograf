@@ -28,6 +28,8 @@ test("formatHash is the inverse of parseHash", () => {
     "#razred=5&q=deljenje",
     "#razred=2&jedinica=Brojevi%20i%20merenje&pismo=lat",
     "#razred=3&oblast=geometry",
+    "#razred=5&vrsta=procedure",
+    "#razred=5&oblast=geometry&vrsta=problem&grane=cvrste",
     "#mat-poredjenje-do-100&rezultat=v1.abc_-123&pismo=cir",
     "#pismo=cir",
   ];
@@ -44,6 +46,7 @@ test("parseHash maps the Serbian parameter names", () => {
   assert.deepEqual(parseHash("#razred=5&sve=1"), { grade: 5, all: true });
   assert.deepEqual(parseHash("#razred=2&jedinica=Brojevi%20i%20algebra"), { grade: 2, unit: "Brojevi i algebra" });
   assert.deepEqual(parseHash("#oblast=geometry"), { area: "geometry" });
+  assert.deepEqual(parseHash("#vrsta=procedure"), { kind: "procedure" });
   assert.deepEqual(parseHash("#rezultat=v1.abc"), { result: "v1.abc" });
   assert.deepEqual(parseHash("#pismo=lat"), { script: "lat" });
   assert.deepEqual(parseHash("#pismo=cyr"), { script: "cyr" });
@@ -106,7 +109,7 @@ test("formatHash writes the depth and the soft edges only when they mean somethi
   assert.equal(formatHash({ topic: "mat-sabiranje-do-10" }), "#mat-sabiranje-do-10");
   assert.equal(formatHash({ topic: "mat-sabiranje-do-10", depth: 4 }), "#mat-sabiranje-do-10", "a depth is 1, 2, 3 or all");
   assert.equal(formatHash({ topic: "mat-sabiranje-do-10", soft: true }), "#mat-sabiranje-do-10&grane=sve");
-  assert.equal(formatHash({ topic: "mat-sabiranje-do-10", soft: false }), "#mat-sabiranje-do-10");
+  assert.equal(formatHash({ topic: "mat-sabiranje-do-10", soft: false }), "#mat-sabiranje-do-10&grane=cvrste");
   assert.equal(formatHash({ topic: "mat-sabiranje-do-10", soft: undefined }), "#mat-sabiranje-do-10");
 });
 

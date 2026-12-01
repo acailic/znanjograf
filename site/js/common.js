@@ -64,10 +64,10 @@ const SCRIPTS = { lat: "lat", cir: "cyr", cyr: "cyr" };
 
 /**
  * "#mat-sabiranje-do-20&pismo=cir" -> { topic: "mat-sabiranje-do-20", script: "cyr" }.
- * Names: razred (grade), sve (all), jedinica (unit), oblast (area), dubina (depth:
- * 1, 2, 3 or "sve" for Infinity), grane (edge strength: "cvrste" for hard edges only,
- * "sve" for soft ones too), rezultat (result), pismo (script). Whatever cannot be used
- * is ignored.
+ * Names: razred (grade), sve (all), jedinica (unit), oblast (area), vrsta (kind of
+ * topic), dubina (depth: 1, 2, 3 or "sve" for Infinity), grane (edge strength:
+ * "cvrste" for hard edges only, "sve" for soft ones too), rezultat (result), pismo
+ * (script). Whatever cannot be used is ignored.
  */
 export function parseHash(hash) {
   const params = {};
@@ -92,6 +92,7 @@ export function parseHash(hash) {
     else if (name === "sve" && (value === "1" || value === "")) params.all = true;
     else if (name === "jedinica" && value) params.unit = value;
     else if (name === "oblast" && value) params.area = value;
+    else if (name === "vrsta" && value) params.kind = value;
     else if (name === "dubina" && (value === "1" || value === "2" || value === "3")) params.depth = Number(value);
     else if (name === "dubina" && value === "sve") params.depth = Infinity;
     else if (name === "grane" && value === "cvrste") params.soft = false;
@@ -112,10 +113,12 @@ export function formatHash(params = {}) {
   if (params.all) parts.push("sve=1");
   if (params.unit) parts.push(`jedinica=${encodeURIComponent(params.unit)}`);
   if (params.area) parts.push(`oblast=${encodeURIComponent(params.area)}`);
+  if (params.kind) parts.push(`vrsta=${encodeURIComponent(params.kind)}`);
   if (params.depth === 2 || params.depth === 3 || params.depth === Infinity) {
     parts.push(`dubina=${params.depth === Infinity ? "sve" : params.depth}`);
   }
   if (params.soft === true) parts.push("grane=sve");
+  else if (params.soft === false) parts.push("grane=cvrste");
   if (params.result) parts.push(`rezultat=${encodeURIComponent(params.result)}`);
   if (params.script === "lat" || params.script === "cyr") parts.push(`pismo=${params.script === "cyr" ? "cir" : "lat"}`);
   return parts.length > 0 ? `#${parts.join("&")}` : "";
@@ -251,6 +254,7 @@ export function focusHeading(root) {
 
 const NAV = [
   ["map", "mapa/", "nav.map"],
+  ["dashboard", "graf/", "nav.dashboard"],
   ["diagnose", "dijagnostika/", "nav.diagnose"],
   ["grade", "razred/", "nav.grade"],
   ["catalog", "indeks/", "nav.catalog"],

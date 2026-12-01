@@ -1,9 +1,10 @@
 // site/js/hero.js - which slice of the graph the landing page draws, as pure logic.
 //
-// spineOf(index) finds the longest chain of hard prerequisites: a root, then what that
-// unlocks, and so on to the topic the rest of the chain leads to. heroGraph() takes that
-// spine, adds neighbouring topics for texture without letting any grade overflow the map's
-// row limit, and lays the whole slice out with the same layout() the map page uses.
+// spineOf(index) finds the longest chain of prerequisites: a root, then what that unlocks,
+// and so on to the topic the rest of the chain leads to. Both strengths count, because most
+// of this graph is soft; where two steps are equally deep, the hard one wins. heroGraph()
+// takes that spine, adds neighbouring topics for texture without letting any grade overflow
+// the map's row limit, and lays the whole slice out with the same layout() the map page uses.
 //
 // Deterministic by construction: every tie falls back to learning order, so the same index
 // draws the same picture in both scripts.
@@ -15,12 +16,13 @@ const DEFAULT_LIMIT = 28;
 const MAX_PER_GRADE = 7; // one below the layout's MAX_ROWS, so no "+N" node can appear
 
 /**
- * The hard-prerequisite chain inside an already chosen slice, root first, ending at `focusId`.
- * Edges are the bundle's [topic, requires, strength]; a node without a hard prerequisite ends
- * the chain, which is what makes a topic its own root.
+ * The prerequisite chain inside an already chosen slice, root first, ending at `focusId`.
+ * Edges are the bundle's [topic, requires, strength]; both strengths are followed, and a
+ * node without a prerequisite ends the chain, which is what makes a topic its own root.
  */
-export function hardChainOf(ids, edges, focusId) {
+export function chainOf(ids, edges, focusId) {
   const chosen = new Set(Array.isArray(ids) ? ids : []);
+  const list = Array.isArray(edges) ? edges : [];
   const chain = [];
   const seen = new Set();
   let id = focusId;
@@ -28,10 +30,15 @@ export function hardChainOf(ids, edges, focusId) {
     seen.add(id);
     chain.push(id);
     let step;
-    for (const edge of Array.isArray(edges) ? edges : []) {
-      if (!Array.isArray(edge) || edge[0] !== id || edge[2] !== "hard") continue;
+    let stepHard = false;
+    for (const edge of list) {
+      if (!Array.isArray(edge) || edge[0] !== id) continue;
       if (!chosen.has(edge[1]) || seen.has(edge[1])) continue;
-      if (step === undefined) step = edge[1];
+      const hard = edge[2] === "hard";
+      if (step === undefined || (hard && !stepHard)) {
+        step = edge[1];
+        stepHard = hard;
+      }
     }
     id = step;
   }
@@ -46,18 +53,16 @@ function graphOf(index) {
 }
 
 /**
- * The longest hard-prerequisite chain of the graph, root first.
+ * The longest prerequisite chain of the graph, root first; on an equal depth the hard step wins.
  * Returns { graph, ids }; `ids` is empty when the index has no topics.
  */
 export function spineOf(index) {
   const graph = graphOf(index);
   const order = graph.topicIds;
-  const place = new Map(order.map((id, at) => [id, at]));
   const depth = new Map();
   for (const id of order) {
     let best = -1;
     for (const edge of graph.prereqsOf(id)) {
-      if (edge.strength !== "hard") continue;
       best = Math.max(best, depth.get(edge.id) ?? 0);
     }
     depth.set(id, best + 1);
@@ -74,9 +79,15 @@ export function spineOf(index) {
     seen.add(id);
     ids.push(id);
     let step;
+    let stepHard = false;
     for (const edge of graph.prereqsOf(id)) {
-      if (edge.strength !== "hard" || seen.has(edge.id)) continue;
-      if (step === undefined || (depth.get(edge.id) ?? 0) > (depth.get(step) ?? 0)) step = edge.id;
+      if (seen.has(edge.id)) continue;
+      const hard = edge.strength === "hard";
+      const deeper = (depth.get(edge.id) ?? 0) > (depth.get(step) ?? 0);
+      if (step === undefined || deeper || (depth.get(edge.id) ?? 0) === (depth.get(step) ?? 0) && hard && !stepHard) {
+        step = edge.id;
+        stepHard = hard;
+      }
     }
     id = step;
   }

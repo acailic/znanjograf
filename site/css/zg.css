@@ -2518,6 +2518,144 @@ html::-webkit-scrollbar-thumb:hover {
   }
 }
 
+/* ----- dashboard: /graf/ -------------------------------------------------------------- */
+
+.zg-dash-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: 0.75rem 1rem;
+  align-items: end;
+  margin: 1.5rem 0 2rem;
+  padding: 1rem;
+  border: 1px solid var(--zg-line);
+  border-radius: var(--zg-radius);
+  background: var(--zg-surface);
+  box-shadow: var(--zg-shadow-card);
+}
+
+.zg-dash-filters .zg-field {
+  margin-bottom: 0;
+}
+
+.zg-dash-filters .zg-actions {
+  margin-top: 0;
+}
+
+.zg-dash-grid {
+  display: grid;
+  gap: 2rem;
+}
+
+@media (min-width: 64rem) {
+  .zg-dash-grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  }
+}
+
+.zg-dash-main {
+  min-width: 0;
+}
+
+.zg-dash-canvas {
+  max-height: 34rem;
+  overflow: auto;
+  margin-block: 0.5rem 1rem;
+  padding: 0.5rem;
+  border: 1px solid var(--zg-line);
+  border-radius: var(--zg-radius);
+  background: var(--zg-surface);
+}
+
+.zg-dash-canvas .zg-node {
+  cursor: pointer;
+}
+
+.zg-dash-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  columns: 2;
+}
+
+@media (max-width: 40rem) {
+  .zg-dash-list {
+    columns: 1;
+  }
+}
+
+.zg-dash-detail-card {
+  margin-top: 1rem;
+}
+
+.zg-dash-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.zg-dash-links {
+  margin: 0 0 0.75rem;
+  padding-left: 1.25rem;
+}
+
+.zg-dash-links li {
+  margin-bottom: 0.25rem;
+}
+
+.zg-dash-links li .zg-hint {
+  display: block;
+}
+
+.zg-dash-ranked {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.zg-dash-table-wrap {
+  overflow-x: auto;
+  margin-top: 0.75rem;
+}
+
+.zg-dash-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.zg-dash-table th,
+.zg-dash-table td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--zg-line);
+  font-size: 0.9375rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.zg-dash-table th[scope="row"],
+.zg-dash-table thead th:first-child {
+  text-align: left;
+}
+
+.zg-dash-table thead th {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--zg-muted);
+}
+
+.zg-dash-table .zg-heat {
+  background: rgba(0, 117, 222, calc(var(--zg-heat, 0) * 0.16));
+}
+
+@media (prefers-color-scheme: dark) {
+  .zg-dash-table .zg-heat {
+    background: rgba(98, 174, 240, calc(var(--zg-heat, 0) * 0.22));
+  }
+}
+
+.zg-wrap > section[data-zg-reveal] {
+  margin-top: 2.5rem;
+}
+
 /* ----- print and motion -------------------------------------------------------------- */
 
 @media print {

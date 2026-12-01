@@ -39,6 +39,10 @@ Sadržaj pišu AI modeli po [autorskom vodiču](docs/autorski-vodic.md), a provo
 
 - Listovi klasifikatora i testa ponuda šifruju oznaku zadatka (`q001`…): prava oznaka (`mat-obim-po-obrascu-q3`) nosi ime teme, pa je prvi probni prolaz klasifikatora bio slep samo nominalno. Ključ koji prevodi oznake upisuje se pored lista (`<list>.key.json`), a čitalac ga ne otvara. Zbog toga su probni prolazi 3. i 4. razreda izvedeni pre popravke odbačeni i ponovljeni.
 
+**CI**
+
+- Akcije u automatskoj proveri prebačene su na verzije koje rade na Node 24 (`checkout` v6, `setup-python` v6, `setup-node` v6, `upload-pages-artifact` v5, `deploy-pages` v5). Do sada je GitHub uz svako pokretanje javljao da su stare verzije na Node 20 zastarele i da ih prisilno pokreće na Node 24; ista zamena vredi za korak koji pakuje sajt, jer stara verzija te akcije zove još stariju akciju za otpremanje.
+
 ## 2026-11-29
 
 **Alat i sajt**

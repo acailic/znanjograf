@@ -1889,6 +1889,202 @@ html::-webkit-scrollbar-thumb:hover {
   display: none;
 }
 
+/* ----- landing: the atlas plate, its legend and the grade index ---------------------- */
+
+@media (min-width: 60rem) {
+  .zg-hero-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  }
+}
+
+.zg-hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem 2.5rem;
+  margin-top: 1.6rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--zg-line);
+}
+
+.zg-hero-stats .zg-metric {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.zg-hero-stats .zg-metric-value {
+  font-family: var(--zg-serif);
+  letter-spacing: 0;
+  font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.6rem);
+}
+
+.zg-hero-stats .zg-metric-label {
+  font-family: var(--zg-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.zg-plate .zg-hero-figure {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.zg-plate-graph {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.zg-plate-node {
+  stroke: var(--zg-surface);
+  stroke-width: 0.8;
+}
+
+.zg-plate-node[data-grade="1"] { fill: var(--zg-g1); }
+.zg-plate-node[data-grade="2"] { fill: var(--zg-g2); }
+.zg-plate-node[data-grade="3"] { fill: var(--zg-g3); }
+.zg-plate-node[data-grade="4"] { fill: var(--zg-g4); }
+.zg-plate-node[data-grade="5"] { fill: var(--zg-g5); }
+.zg-plate-node[data-grade="6"] { fill: var(--zg-g6); }
+.zg-plate-node[data-grade="7"] { fill: var(--zg-g7); }
+.zg-plate-node[data-grade="8"] { fill: var(--zg-g8); }
+
+.zg-plate-node--active {
+  stroke: var(--zg-ink);
+  stroke-width: 2;
+}
+
+.zg-plate-node--chain {
+  stroke: var(--zg-ink);
+  stroke-width: 1.4;
+}
+
+.zg-hero-graph.zg-hero-graph--active .zg-plate-node:not(.zg-plate-node--active):not(.zg-plate-node--chain) {
+  opacity: 0.35;
+}
+
+.zg-hero-graph.zg-hero-graph--active .zg-hero-edge:not(.zg-hero-edge--chain) {
+  opacity: 0.3;
+}
+
+.zg-plate-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.9rem;
+  margin-top: 0.7rem;
+  font-family: var(--zg-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  color: var(--zg-muted);
+}
+
+.zg-plate-legend-grades {
+  display: inline-flex;
+  gap: 0.3rem;
+}
+
+.zg-plate-legend-swatch {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.zg-plate-legend-line {
+  display: inline-block;
+  width: 20px;
+  border-top: 2px solid var(--zg-ink);
+  vertical-align: 3px;
+}
+
+.zg-plate-legend-line--soft {
+  border-top-style: dashed;
+}
+
+.zg-atlas-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.zg-atlas-card {
+  border: 1px solid var(--zg-line);
+  background: var(--zg-surface);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.zg-atlas-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--zg-ink);
+  box-shadow: var(--zg-shadow-deep);
+}
+
+.zg-atlas-card-main {
+  display: block;
+  min-height: 100%;
+  padding: 1rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.zg-atlas-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.6rem;
+}
+
+.zg-atlas-card-grade {
+  font-family: var(--zg-serif);
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.zg-atlas-card-meta {
+  font-family: var(--zg-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--zg-muted);
+  text-align: right;
+}
+
+.zg-atlas-card-units {
+  list-style: none;
+  margin: 0 0 0.8rem;
+  padding: 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--zg-muted);
+}
+
+.zg-atlas-card-units li {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.zg-atlas-card-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  font-size: 0.78rem;
+  color: var(--zg-muted);
+}
+
 .zg-section > .zg-actions:last-child,
 .zg-card > .zg-actions:last-child {
   margin-bottom: 0;

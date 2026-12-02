@@ -5,9 +5,11 @@
 // of this graph is soft; where two steps are equally deep, the hard one wins. heroGraph()
 // takes that spine, adds neighbouring topics for texture without letting any grade overflow
 // the map's row limit, and lays the whole slice out with the same layout() the map page uses.
+// plateOf() is the landing plate instead of the slice: every topic of the index as an
+// unlabelled dot in its grade column, so the whole atlas is one calm picture.
 //
-// Deterministic by construction: every tie falls back to learning order, so the same index
-// draws the same picture in both scripts.
+// Deterministic by construction: every tie falls back to learning order and every jitter to
+// the topic id, so the same index draws the same picture in both scripts.
 
 import { buildIndex } from "./engine/graph.js";
 import { layout } from "./layout.js";
@@ -163,4 +165,57 @@ export function heroGraph(index, options = {}) {
   );
   const focus = [...seed].reverse().find((id) => taken.has(id));
   return { ids: chosen, spine, focus, nodes, edges, board: layout({ nodes, edges, focus }) };
+}
+
+const PLATE_WIDTH = 1000;
+const PLATE_HEIGHT = 620;
+const PLATE_PAD = 46;
+
+/** FNV-1a over the topic id: a stable pseudo-random seed for the plate, equal in both scripts. */
+function hashId(id) {
+  let h = 2166136261;
+  for (let i = 0; i < id.length; i++) {
+    h ^= id.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+/**
+ * The landing plate: every topic of the index in an unlabelled dot map, one column per grade,
+ * with deterministic jitter inside the column. No labels - the hover card and the written list
+ * carry the names - so the full graph stays one calm picture. `focus` is the deepest spine
+ * topic, the entry point for the keyboard walk. Coordinates are rounded so two runs, and both
+ * scripts, compare equal.
+ */
+export function plateOf(index) {
+  const topics = Array.isArray(index?.topics) ? index.topics : [];
+  const grades = Array.isArray(index?.grades)
+    ? index.grades.filter((grade) => Number.isInteger(grade)).sort((a, b) => a - b)
+    : [...new Set(topics.map((topic) => topic.grade))].sort((a, b) => a - b);
+  const colW = PLATE_WIDTH / Math.max(grades.length, 1);
+  const nodes = [];
+  for (const [column, grade] of grades.entries()) {
+    const list = topics.filter((topic) => topic.grade === grade);
+    list.forEach((topic, i) => {
+      const h = hashId(topic.id);
+      const x = column * colW + colW / 2 + (((h % 100) - 50) / 100) * colW * 0.52;
+      const y = PLATE_PAD
+        + ((i + 0.5) * (PLATE_HEIGHT - 2 * PLATE_PAD)) / Math.max(list.length, 1)
+        + (((((h >> 7) % 100) - 50) / 100) * 14);
+      nodes.push({ id: topic.id, grade, name: topic.name ?? topic.id, unit: topic.unit ?? "", x: Math.round(x * 100) / 100, y: Math.round(y * 100) / 100 });
+    });
+  }
+  const known = new Set(topics.map((topic) => topic.id));
+  const edges = (Array.isArray(index?.edges) ? index.edges : [])
+    .filter((edge) => Array.isArray(edge) && known.has(edge[0]) && known.has(edge[1]));
+  const { ids: spineIds } = spineOf(index);
+  return {
+    ids: topics.map((topic) => topic.id),
+    nodes,
+    edges,
+    focus: spineIds.length > 0 ? spineIds[spineIds.length - 1] : undefined,
+    width: PLATE_WIDTH,
+    height: PLATE_HEIGHT,
+  };
 }

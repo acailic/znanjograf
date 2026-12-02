@@ -11,7 +11,7 @@ import { readyToTry } from "../unlock.js";
 import { calendarMarkup } from "../ui/activity.js";
 import { barMarkup, verdictsOf } from "../ui/mastery.js";
 import { demoTopic, rootRedirect } from "../catalog.js";
-import { heroGraph } from "../hero.js";
+import { heroGraph, plateOf } from "../hero.js";
 import { heroMarkup, mountHero } from "../ui/hero.js";
 import { storyMarkup, mountStory } from "../ui/story.js";
 import { badge, metric } from "../ui/badge.js";
@@ -62,23 +62,29 @@ function markup() {
   <div class="zg-wrap zg-hero-grid">
     <div class="zg-hero-copy">
       <p class="zg-eyebrow">${badge(t("home.hero.eyebrow"), { tone: "accent" })}</p>
-      <h1 class="zg-display" id="zg-home-title" data-zg-focus>${esc(t("home.title"))}</h1>
+      <h1 class="zg-display" id="zg-home-title" data-zg-focus>${t("home.titleHtml")}</h1>
       <p class="zg-lead">${esc(t("home.lead"))}</p>
       <div class="zg-actions">
         <a class="zg-btn zg-btn-primary" href="${esc(hrefTo("dijagnostika/"))}">${esc(t("home.hero.start"))}</a>
         <a class="zg-btn zg-btn-secondary" href="${esc(hrefTo("mapa/"))}">${esc(t("home.hero.map"))}</a>
       </div>
+      <div class="zg-hero-stats" data-zg-hero-stats></div>
       <div class="zg-personal" data-zg-personal hidden></div>
     </div>
-    <div class="zg-hero-side" data-zg-hero-figure>${heroMarkup()}</div>
+    <div class="zg-hero-side">
+      <div class="zg-plate">
+        <p class="zg-plate-cap"><span>${esc(t("home.hero.plateCaption"))}</span><span data-zg-plate-counts></span></p>
+        <div data-zg-hero-figure>${heroMarkup()}</div>
+        <div class="zg-plate-legend" data-zg-plate-legend></div>
+      </div>
+    </div>
   </div>
 </section>
 <section class="zg-band zg-band--warm" data-zg-reveal aria-labelledby="zg-home-grades">
   <div class="zg-wrap">
     <h2 class="zg-subtitle" id="zg-home-grades">${esc(t("home.grades.title"))}</h2>
     <p>${esc(t("home.grades.text"))}</p>
-    <ul class="zg-grades" data-zg-grades></ul>
-    <div class="zg-grade-progress" data-zg-grade-progress></div>
+    <div class="zg-atlas-cards" data-zg-atlas></div>
     <div class="zg-demo" data-zg-demo></div>
   </div>
 </section>
@@ -121,17 +127,23 @@ ${storyMarkup()}
 }
 
 function fill(root, index) {
-  root.querySelector("[data-zg-grades]").innerHTML = gradesOf(index).map((grade) => {
-    const label = t("home.grades.link", { n: grade });
-    return `<li><a class="zg-grade" href="${esc(hrefTo("razred/", { grade }))}" aria-label="${esc(label)}">${esc(t("common.grade.n", { n: grade }))}</a></li>`;
-  }).join("");
-
   const mastery = verdictsOf();
-  root.querySelector("[data-zg-grade-progress]").innerHTML = gradesOf(index).map((grade) => {
+  root.querySelector("[data-zg-atlas]").innerHTML = gradesOf(index).map((grade) => {
     const topics = (index.topics || []).filter((topic) => topic.grade === grade);
+    const units = [...new Set(topics.map((topic) => topic.unit))];
     const counts = masteryCounts(topics, mastery);
     const done = counts.total > 0 && counts.mastered === counts.total ? badge(t("home.grades.done"), { tone: "ok" }) : "";
-    return `<section class="zg-grade-row"><a href="${esc(hrefTo("razred/", { grade }))}">${esc(t("common.grade.n", { n: grade }))}</a>${barMarkup(counts)}<span class="zg-hint">${esc(t("home.grades.progress", { done: counts.mastered, total: counts.total }))}</span>${done}</section>`;
+    return `<article class="zg-atlas-card">
+      <a class="zg-atlas-card-main" href="${esc(hrefTo("razred/", { grade }))}" aria-label="${esc(t("home.grades.link", { n: grade }))}">
+        <span class="zg-atlas-card-head">
+          <span class="zg-atlas-card-grade" style="color:var(--zg-g${grade}-ink)">${grade}</span>
+          <span class="zg-atlas-card-meta">${esc(t("home.grades.card", { topics: topics.length, units: units.length }))}</span>
+        </span>
+        <ul class="zg-atlas-card-units">${units.map((unit) => `<li>${esc(unit)}</li>`).join("")}</ul>
+        ${barMarkup(counts)}
+        <span class="zg-atlas-card-foot"><span>${esc(t("home.grades.progress", { done: counts.mastered, total: counts.total }))}</span>${done}</span>
+      </a>
+    </article>`;
   }).join("");
 
   const demo = demoTopic(index);
@@ -149,9 +161,30 @@ function fill(root, index) {
   statsBox.innerHTML = stats.map(([key, value]) => metric(value, t(key))).join("");
   for (const value of statsBox.querySelectorAll(".zg-metric-value")) countUp(value, Number(value.textContent));
 
+  const heroStats = root.querySelector("[data-zg-hero-stats]");
+  if (heroStats) {
+    const metrics = stats.slice(0, 3);
+    heroStats.innerHTML = metrics.map(([key, value]) => metric(value, t(key))).join("");
+    for (const value of heroStats.querySelectorAll(".zg-metric-value")) countUp(value, Number(value.textContent));
+  }
+  const plateCounts = root.querySelector("[data-zg-plate-counts]");
+  if (plateCounts) {
+    plateCounts.textContent = t("home.hero.plateCounts", {
+      topics: Array.isArray(index?.topics) ? index.topics.length : 0,
+      edges: Array.isArray(index?.edges) ? index.edges.length : 0,
+    });
+  }
+  const legend = root.querySelector("[data-zg-plate-legend]");
+  if (legend) {
+    legend.innerHTML = `<span class="zg-plate-legend-grades" aria-hidden="true">${gradesOf(index).map((grade) => `<span class="zg-plate-legend-swatch" style="background:var(--zg-g${grade})"></span>`).join("")}</span>
+      <span>${esc(t("home.hero.legend.grades"))}</span>
+      <span class="zg-plate-legend-line" aria-hidden="true"></span><span>${esc(t("strength.hard"))}</span>
+      <span class="zg-plate-legend-line zg-plate-legend-line--soft" aria-hidden="true"></span><span>${esc(t("strength.soft"))}</span>`;
+  }
+
   const slice = heroGraph(index, { limit: 26 }); // the whole spine, for the story
   const figure = root.querySelector("[data-zg-hero-figure]");
-  if (figure) mountHero(figure, heroGraph(index, { limit: 14, window: 5 }), (id) => { location.href = hrefTo("mapa/", { topic: id }); });
+  if (figure) mountHero(figure, plateOf(index), (id) => { location.href = hrefTo("mapa/", { topic: id }); });
   const story = root.querySelector("[data-zg-story]");
   if (story) {
     if (slice.spine.length < 2) story.remove();

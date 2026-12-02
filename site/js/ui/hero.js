@@ -1,6 +1,6 @@
-// site/js/ui/hero.js - the landing hero: the graph slice drawn as SVG, the card that follows the
-// pointer or the keyboard, and the list that stands in for the drawing. Geometry comes from
-// hero.js; this module is the only part that touches the DOM.
+// site/js/ui/hero.js - the landing plate: every topic as a dot in its grade column, the card
+// that follows the pointer or the keyboard, and the list that stands in for the drawing.
+// Geometry comes from plateOf() in hero.js; this module is the only part that touches the DOM.
 
 import { esc, hrefTo, t } from "../common.js";
 import { chainOf } from "../hero.js";
@@ -21,70 +21,63 @@ export function heroMarkup() {
 </figure>`;
 }
 
-function svgOf(slice) {
+function svgOf(plate) {
   const svg = document.createElementNS(NS, "svg");
-  svg.setAttribute("class", "zg-hero-graph");
-  svg.setAttribute("viewBox", `0 0 ${slice.board.width} ${slice.board.height}`);
-  svg.setAttribute("width", String(slice.board.width));
-  svg.setAttribute("height", String(slice.board.height));
+  svg.setAttribute("class", "zg-hero-graph zg-plate-graph");
+  svg.setAttribute("viewBox", `0 0 ${plate.width} ${plate.height}`);
   svg.setAttribute("role", "region");
   svg.setAttribute("aria-label", t("home.hero.label"));
   svg.setAttribute("tabindex", "0");
-  const spine = new Set(slice.spine);
-  slice.board.edges.forEach((edge, at) => {
-    const line = document.createElementNS(NS, "polyline");
-    const strength = edge.strength === "soft" ? "soft" : "hard";
-    line.setAttribute("class", `zg-hero-edge zg-hero-edge--${strength}`);
-    line.setAttribute("points", edge.points.map((point) => point.map((px) => Number(px.toFixed(2))).join(",")).join(" "));
-    line.setAttribute("pathLength", "1");
-    line.dataset.from = edge.from;
-    line.dataset.to = edge.to;
-    line.style.setProperty("--i", String(at));
+  const at = new Map(plate.nodes.map((node) => [node.id, node]));
+  for (const [from, to, strength] of plate.edges) {
+    const a = at.get(from);
+    const b = at.get(to);
+    if (!a || !b) continue;
+    const line = document.createElementNS(NS, "line");
+    line.setAttribute("class", `zg-hero-edge zg-hero-edge--${strength === "soft" ? "soft" : "hard"}`);
+    line.setAttribute("x1", String(a.x));
+    line.setAttribute("y1", String(a.y));
+    line.setAttribute("x2", String(b.x));
+    line.setAttribute("y2", String(b.y));
+    line.dataset.from = from;
+    line.dataset.to = to;
     svg.append(line);
-  });
-  for (const node of slice.board.nodes) {
-    const group = document.createElementNS(NS, "g");
-    group.setAttribute("class", `zg-hero-node${spine.has(node.id) ? " zg-hero-node--spine" : ""}`);
-    group.dataset.id = node.id;
-    group.style.setProperty("--i", String(slice.ids.indexOf(node.id)));
+  }
+  for (const node of plate.nodes) {
+    const dot = document.createElementNS(NS, "circle");
+    dot.setAttribute("class", "zg-plate-node");
+    dot.dataset.id = node.id;
+    dot.dataset.grade = String(node.grade);
+    dot.setAttribute("cx", String(node.x));
+    dot.setAttribute("cy", String(node.y));
+    dot.setAttribute("r", "5.5");
     const title = document.createElementNS(NS, "title");
-    title.textContent = node.label;
-    const rect = document.createElementNS(NS, "rect");
-    rect.setAttribute("x", String(node.x));
-    rect.setAttribute("y", String(node.y));
-    rect.setAttribute("width", String(node.w));
-    rect.setAttribute("height", String(node.h));
-    rect.setAttribute("rx", "8");
-    const text = document.createElementNS(NS, "text");
-    text.setAttribute("x", String(node.x + node.w / 2));
-    text.setAttribute("y", String(node.y + node.h / 2 + 5));
-    text.setAttribute("text-anchor", "middle");
-    text.textContent = node.text;
-    group.append(title, rect, text);
-    svg.append(group);
+    title.textContent = node.name;
+    dot.append(title);
+    svg.append(dot);
   }
   return svg;
 }
 
 /**
- * Draws the slice into the page. `open(id)` receives the topic a click or Enter chooses; the
- * caller decides where that goes.
+ * Draws the plate into the page. `open(id)` receives the topic a click or Enter chooses; the
+ * caller decides where that goes. Hover or the arrow keys walk the dots; the card carries the
+ * name, grade and unit, and the details list repeats every topic for readers without a pointer.
  */
-export function mountHero(figure, slice, open) {
+export function mountHero(figure, plate, open) {
   const canvas = figure.querySelector("[data-zg-hero-canvas]");
   const card = figure.querySelector("[data-zg-hero-card]");
   const list = figure.querySelector("[data-zg-hero-list]");
-  if (!canvas || !card || !list || !slice || slice.ids.length === 0) return null;
+  if (!canvas || !card || !list || !plate || plate.nodes.length === 0) return null;
 
-  canvas.insertBefore(svgOf(slice), canvas.firstChild);
+  canvas.insertBefore(svgOf(plate), canvas.firstChild);
   const svg = canvas.querySelector("svg");
-  const nodes = slice.board.nodes;
+  const nodes = plate.nodes;
   const byId = new Map(nodes.map((node) => [node.id, node]));
 
-  list.innerHTML = slice.ids.map((id) => {
+  list.innerHTML = plate.ids.map((id) => {
     const node = byId.get(id);
-    const name = node?.label ?? id;
-    return `<li><a href="${esc(hrefTo("mapa/", { topic: id }))}">${esc(t("home.hero.item", { name, grade: t("common.grade.n", { n: node?.band }) }))}</a></li>`;
+    return `<li><a href="${esc(hrefTo("mapa/", { topic: id }))}">${esc(t("home.hero.item", { name: node?.name ?? id, grade: t("common.grade.n", { n: node?.grade }) }))}</a></li>`;
   }).join("");
 
   let active = null;
@@ -93,8 +86,8 @@ export function mountHero(figure, slice, open) {
     active = null;
     card.hidden = true;
     svg.classList.remove("zg-hero-graph--active");
-    for (const node of svg.querySelectorAll(".zg-hero-node")) {
-      node.classList.remove("zg-hero-node--active", "zg-hero-node--chain");
+    for (const dot of svg.querySelectorAll(".zg-plate-node")) {
+      dot.classList.remove("zg-plate-node--active", "zg-plate-node--chain");
     }
     for (const edge of svg.querySelectorAll(".zg-hero-edge")) {
       edge.classList.remove("zg-hero-edge--chain");
@@ -107,32 +100,32 @@ export function mountHero(figure, slice, open) {
       clear();
       active = id;
       svg.classList.add("zg-hero-graph--active");
-      const chain = new Set(chainOf(slice.ids, slice.edges, id));
-      for (const element of svg.querySelectorAll(".zg-hero-node")) {
-        element.classList.toggle("zg-hero-node--active", element.dataset.id === id);
-        element.classList.toggle("zg-hero-node--chain", chain.has(element.dataset.id));
+      const chain = new Set(chainOf(plate.ids, plate.edges, id));
+      for (const dot of svg.querySelectorAll(".zg-plate-node")) {
+        dot.classList.toggle("zg-plate-node--active", dot.dataset.id === id);
+        dot.classList.toggle("zg-plate-node--chain", chain.has(dot.dataset.id));
       }
       for (const edge of svg.querySelectorAll(".zg-hero-edge")) {
         edge.classList.toggle("zg-hero-edge--chain", chain.has(edge.dataset.from) && chain.has(edge.dataset.to));
       }
     }
-    card.innerHTML = `<strong>${esc(node.label)}</strong>
-      <span class="zg-hero-card-meta">${esc(t("common.grade.n", { n: node.band }))}</span>`;
+    card.innerHTML = `<strong>${esc(node.name)}</strong>
+      <span class="zg-hero-card-meta">${esc(t("home.hero.card", { grade: t("common.grade.n", { n: node.grade }), unit: node.unit }))}</span>`;
     card.hidden = false;
-    card.style.left = `${((node.x + node.w / 2) / slice.board.width) * 100}%`;
+    card.style.left = `${(node.x / plate.width) * 100}%`;
     // The card normally sits above the node; a node too close to the top gets it below,
     // so a narrow figure that clips its overflow never cuts the card off.
-    const above = ((node.y + node.h / 2) / slice.board.height) * canvas.clientHeight;
+    const above = (node.y / plate.height) * canvas.clientHeight;
     if (above < card.offsetHeight + 10) {
-      card.style.top = `${((node.y + node.h) / slice.board.height) * 100}%`;
+      card.style.top = `${(node.y / plate.height) * 100}%`;
       card.style.transform = "translate(-50%, 0.6rem)";
     } else {
-      card.style.top = `${((node.y + node.h / 2) / slice.board.height) * 100}%`;
+      card.style.top = `${(node.y / plate.height) * 100}%`;
       card.style.transform = "";
     }
-    if (reveal) svg.querySelector(`.zg-hero-node--active`)?.scrollIntoView({ block: "nearest", inline: "nearest" });
+    if (reveal) svg.querySelector(".zg-plate-node--active")?.scrollIntoView({ block: "nearest", inline: "nearest" });
   };
-  const nodeAt = (target) => target?.closest?.(".zg-hero-node")?.dataset?.id ?? null;
+  const nodeAt = (target) => target?.closest?.(".zg-plate-node")?.dataset?.id ?? null;
 
   svg.addEventListener("pointerover", (event) => {
     const id = nodeAt(event.target);
@@ -143,13 +136,13 @@ export function mountHero(figure, slice, open) {
     const id = nodeAt(event.target);
     if (id) open(id);
   });
-  // Chrome fires no focus events for SVG groups, so the keyboard walk lives here.
+  // Chrome fires no focus events for SVG circles, so the keyboard walk lives here.
   svg.addEventListener("keydown", (event) => {
-    const geometry = nodes.map((node) => ({ id: node.id, x: node.x, y: node.y, w: node.w, h: node.h }));
+    const geometry = nodes.map((node) => ({ id: node.id, x: node.x, y: node.y, w: 0, h: 0 }));
     const moves = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
     if (event.key in moves) {
       event.preventDefault();
-      const start = active ?? slice.focus ?? slice.ids[0];
+      const start = active ?? plate.focus ?? plate.ids[0];
       const [dx, dy] = moves[event.key];
       const next = neighbourInDirection(geometry, start, dx, dy) ?? start;
       show(next, true);
@@ -163,7 +156,7 @@ export function mountHero(figure, slice, open) {
     }
   });
   svg.addEventListener("focus", () => {
-    if (active === null && slice.focus) show(slice.focus, true);
+    if (active === null && plate.focus) show(plate.focus, true);
   });
   svg.addEventListener("blur", clear);
   return { clear };

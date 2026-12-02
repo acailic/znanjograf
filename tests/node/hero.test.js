@@ -5,7 +5,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { chainOf, heroGraph, spineOf } from "../../site/js/hero.js";
+import { chainOf, heroGraph, plateOf, spineOf } from "../../site/js/hero.js";
 
 const topic = (id, grade) => ({ id, grade, name: `Tema ${id}`, unit: "Jedinica", area: "numbers", kind: "concept" });
 
@@ -129,4 +129,36 @@ test("a window at least as long as the spine falls back to the whole slice", () 
 
 test("a windowed slice is deterministic", () => {
   assert.deepEqual(heroGraph(longChain, { limit: 14, window: 5 }), heroGraph(longChain, { limit: 14, window: 5 }));
+});
+
+test("the plate places every topic once, in learning order", () => {
+  const plate = plateOf(small);
+  assert.deepEqual(plate.ids, small.topics.map((entry) => entry.id));
+  assert.deepEqual(new Set(plate.nodes.map((node) => node.id)), new Set(plate.ids));
+  const a = plate.nodes.find((node) => node.id === "a");
+  assert.equal(a.grade, 1);
+  assert.equal(a.name, "Tema a");
+});
+
+test("the plate is deterministic: the same index draws the same map", () => {
+  assert.deepEqual(plateOf(small), plateOf(small));
+});
+
+test("each dot stays inside its own grade column and on the board", () => {
+  const plate = plateOf(small);
+  const grades = [1, 2, 3, 4];
+  const colW = plate.width / grades.length;
+  for (const node of plate.nodes) {
+    const left = grades.indexOf(node.grade) * colW;
+    assert.ok(node.x > left && node.x < left + colW, `${node.id} at ${node.x}`);
+    assert.ok(node.y >= 0 && node.y <= plate.height, `${node.id} at ${node.y}`);
+  }
+});
+
+test("the plate mirrors the index edges with their strengths", () => {
+  assert.deepEqual(plateOf(small).edges, small.edges);
+});
+
+test("the keyboard starts at the deepest spine topic", () => {
+  assert.equal(plateOf(small).focus, spineOf(small).ids.at(-1));
 });

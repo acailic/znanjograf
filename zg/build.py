@@ -42,9 +42,10 @@ DRAFT_MARK = "<!--zg:draft-->"
 HEAD_MARK = "<!--zg:head-->"
 # The notice as the build writes it: a note, read once, in reading order (it is no landmark).
 DRAFT_BLOCK = '<div class="zg-wrap zg-draft" role="note"><p class="zg-note zg-note-warn">{notice}</p></div>\n'
-# A shell carries one font preload per script; each tree keeps only its own, so the Cyrillic
-# mirror never fetches the Latin subset and the Latin tree never fetches the Cyrillic one.
-FONT_LINK = re.compile(r'(?m)^[ \t]*<link\b[^>]*\bdata-zg-font="(lat|cyr)"[^>]*>[ \t]*\n')
+# A shell carries a font preload per subset, tagged with who needs it: "shared" is the Latin
+# base where digits and punctuation live, kept by both trees; "lat" is the Latin extended
+# subset (Serbian diacritics), kept by the Latin tree only; "cyr" belongs to the mirror alone.
+FONT_LINK = re.compile(r'(?m)^[ \t]*<link\b[^>]*\bdata-zg-font="(shared|lat|cyr)"[^>]*>[ \t]*\n')
 STATIC_TEXT_MARKERS = {
     "<!--zg:static:common.fallback.file-->": "common.fallback.file",
     "<!--zg:static:common.noscript-->": "common.noscript",
@@ -170,10 +171,12 @@ def _fill_draft(target: Path, notice: str | None) -> None:
 
 
 def _fill_fonts(target: Path, script: str) -> None:
-    """Drop the font preload of the other script from every page of this tree."""
+    """Drop every font preload this tree does not render: keep the shared Latin base and its own script."""
     for file in target.rglob("*.html"):
         content = file.read_text(encoding="utf-8")
-        updated = FONT_LINK.sub(lambda match: match.group(0) if match.group(1) == script else "", content)
+        updated = FONT_LINK.sub(
+            lambda match: match.group(0) if match.group(1) in ("shared", script) else "", content
+        )
         if updated != content:
             file.write_text(updated, encoding="utf-8")
 

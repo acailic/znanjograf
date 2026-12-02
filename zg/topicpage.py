@@ -323,11 +323,17 @@ def _shell(title: str, parts: list[str], labels: dict[str, str], script: str, de
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 {FAVICON}
-<link rel="preload" as="font" type="font/woff2" crossorigin href="{up}vendor/inter/inter-latin.woff2" data-zg-font="lat">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="{up}vendor/inter/inter-latin.woff2" data-zg-font="shared">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="{up}vendor/inter/inter-latin-ext.woff2" data-zg-font="lat">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="{up}vendor/inter/inter-cyrillic.woff2" data-zg-font="cyr">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="{up}vendor/playfair/playfair-latin.woff2" data-zg-font="lat">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="{up}vendor/playfair/playfair-latin.woff2" data-zg-font="shared">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="{up}vendor/playfair/playfair-latin-ext.woff2" data-zg-font="lat">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="{up}vendor/playfair/playfair-cyrillic.woff2" data-zg-font="cyr">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="{up}vendor/plexmono/plexmono-400-latin.woff2" data-zg-font="lat">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="{up}vendor/playfair/playfair-italic-latin.woff2" data-zg-font="shared">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="{up}vendor/playfair/playfair-italic-latin-ext.woff2" data-zg-font="lat">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="{up}vendor/playfair/playfair-italic-cyrillic.woff2" data-zg-font="cyr">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="{up}vendor/plexmono/plexmono-400-latin.woff2" data-zg-font="shared">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="{up}vendor/plexmono/plexmono-400-latin-ext.woff2" data-zg-font="lat">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="{up}vendor/plexmono/plexmono-400-cyrillic.woff2" data-zg-font="cyr">
 <link rel="stylesheet" href="{up}css/zg.css">
 <script type="module" src="{up}js/pages/tema.js"></script>

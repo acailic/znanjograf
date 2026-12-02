@@ -9,11 +9,17 @@ from tests import helpers
 PAGE = """<!doctype html>
 <html lang="sr-Latn">
 <head><meta charset="utf-8"><title>Znanjograf — mapa znanja</title>
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../vendor/inter/inter-latin.woff2" data-zg-font="lat">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../vendor/inter/inter-latin.woff2" data-zg-font="shared">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../vendor/inter/inter-latin-ext.woff2" data-zg-font="lat">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../vendor/inter/inter-cyrillic.woff2" data-zg-font="cyr">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../vendor/playfair/playfair-latin.woff2" data-zg-font="lat">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../vendor/playfair/playfair-latin.woff2" data-zg-font="shared">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../vendor/playfair/playfair-latin-ext.woff2" data-zg-font="lat">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../vendor/playfair/playfair-cyrillic.woff2" data-zg-font="cyr">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../vendor/plexmono/plexmono-400-latin.woff2" data-zg-font="lat">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../vendor/playfair/playfair-italic-latin.woff2" data-zg-font="shared">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../vendor/playfair/playfair-italic-latin-ext.woff2" data-zg-font="lat">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../vendor/playfair/playfair-italic-cyrillic.woff2" data-zg-font="cyr">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../vendor/plexmono/plexmono-400-latin.woff2" data-zg-font="shared">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../vendor/plexmono/plexmono-400-latin-ext.woff2" data-zg-font="lat">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../vendor/plexmono/plexmono-400-cyrillic.woff2" data-zg-font="cyr">
 <link rel="stylesheet" href="../css/zg.css">
 <script type="module" src="../js/pages/map.js"></script>
@@ -102,22 +108,24 @@ class BuildTest(unittest.TestCase):
         for page in pages:
             self.assertEqual(page.read_text(encoding="utf-8").count("<!--zg:head-->"), 1, page)
 
-    def test_each_tree_preloads_only_its_own_font_subset(self):
+    def test_each_tree_preloads_the_subsets_it_renders(self):
         self.build()
         latin = (self.out / "mapa" / "index.html").read_text(encoding="utf-8")
         cyrillic = (self.out / "cir" / "mapa" / "index.html").read_text(encoding="utf-8")
-        self.assertIn('href="../vendor/inter/inter-latin.woff2" data-zg-font="lat"', latin)
-        self.assertIn('href="../vendor/playfair/playfair-latin.woff2" data-zg-font="lat"', latin)
-        self.assertIn('href="../vendor/plexmono/plexmono-400-latin.woff2" data-zg-font="lat"', latin)
+        self.assertIn('href="../vendor/inter/inter-latin.woff2" data-zg-font="shared"', latin)
+        self.assertIn('href="../vendor/inter/inter-latin-ext.woff2" data-zg-font="lat"', latin)
+        self.assertIn('href="../vendor/playfair/playfair-italic-latin.woff2" data-zg-font="shared"', latin)
+        self.assertIn('href="../vendor/plexmono/plexmono-400-latin-ext.woff2" data-zg-font="lat"', latin)
         self.assertNotIn('data-zg-font="cyr"', latin)
-        self.assertNotIn("playfair-cyrillic.woff2", latin)
-        self.assertNotIn("plexmono-400-cyrillic.woff2", latin)
+        self.assertNotIn("-cyrillic.woff2", latin)
+        self.assertIn('href="../vendor/inter/inter-latin.woff2" data-zg-font="shared"', cyrillic)
         self.assertIn('href="../vendor/inter/inter-cyrillic.woff2" data-zg-font="cyr"', cyrillic)
-        self.assertIn('href="../vendor/playfair/playfair-cyrillic.woff2" data-zg-font="cyr"', cyrillic)
+        self.assertIn('href="../vendor/playfair/playfair-italic-cyrillic.woff2" data-zg-font="cyr"', cyrillic)
         self.assertIn('href="../vendor/plexmono/plexmono-400-cyrillic.woff2" data-zg-font="cyr"', cyrillic)
+        self.assertNotIn("latin-ext.woff2", cyrillic)
         self.assertNotIn('data-zg-font="lat"', cyrillic)
-        self.assertNotIn("playfair-latin.woff2", cyrillic)
-        self.assertNotIn("plexmono-400-latin.woff2", cyrillic)
+        self.assertEqual(latin.count("data-zg-font="), 8)
+        self.assertEqual(cyrillic.count("data-zg-font="), 8)
 
     def test_static_shell_marker_requires_a_string_key(self):
         strings = self.site / "js" / "strings.js"

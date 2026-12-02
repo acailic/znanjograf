@@ -5,7 +5,7 @@
 import { esc, formatHash, go, hrefTo, initCommon, parseHash, renderError, renderLoading, replaceHash, searchKey, t, withScript } from "../common.js";
 import { findOutcome, loadGrade, loadIndex, loadOutcomes, resolveAlias, topicOfQuestion } from "../data.js";
 import { buildIndex } from "../engine/graph.js";
-import { centerCamera, chainToRoot, expand, fitCamera, neighbourInDirection, panCamera, zoomAt } from "../explore.js";
+import { centerCamera, chainToRoot, depthAddsNothing, expand, fitCamera, neighbourInDirection, panCamera, zoomAt } from "../explore.js";
 import { mount as mountGraph } from "../graph-view.js";
 import { layout } from "../layout.js";
 import { KEYS } from "../storage.js";
@@ -273,7 +273,7 @@ function aliasMarkup(aliasFrom, targets) {
 function graphMarkup() {
   const option = (value, label, current) => `<option value="${esc(value)}"${value === current ? " selected" : ""}>${esc(label)}</option>`;
   const depth = params.depth === Infinity ? "sve" : String(params.depth ?? 1);
-  const edges = params.soft === true ? "sve" : "cvrste";
+  const edges = params.soft === false ? "cvrste" : "sve";
   return `<section class="zg-detail-graph">
   <h3 class="zg-label">${esc(t("map.detail.graph.title"))}</h3>
   <p class="zg-hint">${esc(t("map.detail.graph.hint"))}</p>
@@ -310,7 +310,7 @@ function bindExploreControls(panel, id) {
   const edges = panel.querySelector("[data-zg-edges]");
   edges?.addEventListener("change", () => {
     const next = { ...params };
-    next.soft = edges.value === "sve" ? true : undefined;
+    next.soft = edges.value === "sve" ? true : false;
     replaceHash(next);
     params = parseHash(location.hash);
     redraw();
@@ -469,11 +469,11 @@ async function fillDetail(panel, topic, my) {
 
 /** The selected topic and its neighbourhood, as the explore controls ask for it. */
 function subgraphOf(id) {
-  const around = expand(graph, id, params.depth ?? 1, { soft: params.soft === true });
+  const around = expand(graph, id, params.depth ?? 1, { soft: params.soft !== false });
   const shown = new Set(around.ids);
   return {
     nodes: graph.learningOrder(around.ids).map((topicId) => byId.get(topicId)).filter((topic) => Number.isInteger(topic?.grade)),
-    edges: (index.edges || []).filter(([topic, requires, strength]) => shown.has(topic) && shown.has(requires) && (params.soft === true || strength !== "soft")),
+    edges: (index.edges || []).filter(([topic, requires, strength]) => shown.has(topic) && shown.has(requires) && (params.soft !== false || strength !== "soft")),
     truncated: around.truncated,
   };
 }
@@ -494,7 +494,7 @@ function drawGraph(panel, topic) {
   const box = panel.querySelector("[data-zg-graph]");
   if (!box) return;
   const around = subgraphOf(topic.id);
-  box.parentElement?.querySelector(".zg-graph-note")?.remove();
+  box.parentElement?.querySelectorAll(".zg-graph-note")?.forEach((note) => note.remove());
   const staleCard = box.parentElement?.querySelector("[data-zg-card]");
   if (staleCard) staleCard.hidden = true;
   if (around.nodes.length === 0 || around.nodes.length > GRAPH_LIMIT || (around.truncated > 0 && (params.depth ?? 1) === 1)) return listInsteadOfGraph(box, around.nodes);
@@ -508,6 +508,9 @@ function drawGraph(panel, topic) {
     return;
   }
   if (around.truncated > 0) box.insertAdjacentHTML("afterend", `<p class="zg-graph-note" role="status">${esc(t("map.explore.truncated", { n: around.truncated }))}</p>`);
+  if (params.soft === false && depthAddsNothing(graph, topic.id, params.depth ?? 1, { soft: false })) {
+    box.insertAdjacentHTML("afterend", `<p class="zg-graph-note" role="status">${esc(t("map.detail.graph.hardOnly"))}</p>`);
+  }
   for (const node of box.querySelectorAll(".zg-node")) {
     if (!byId.has(node.dataset.id)) continue; // a "+N" box that stands for topics left out
     node.setAttribute("tabindex", "0");

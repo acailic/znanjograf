@@ -5,7 +5,7 @@
 
 import test from "node:test";
 import assert from "node:assert/strict";
-import { centerCamera, chainToRoot, clampCamera, expand, fitCamera, neighbourInDirection, panCamera, zoomAt } from "../../site/js/explore.js";
+import { centerCamera, chainToRoot, clampCamera, depthAddsNothing, expand, fitCamera, neighbourInDirection, panCamera, zoomAt } from "../../site/js/explore.js";
 import { buildIndex } from "../../site/js/engine/graph.js";
 
 const topic = (id, grade) => ({ id, grade, area: "algebra", unit: "Brojevi", kind: "topic", name: id.toUpperCase() });
@@ -75,6 +75,14 @@ test("a fan bigger than the cap keeps 60 ids with the root and reports the trunc
   assert.equal(result.ids.at(-1), "t58", "the first leaves in learning order fill the cap");
   assert.equal(result.ids.includes("t59"), false);
   assert.deepEqual(result.ids, fan.learningOrder(result.ids));
+});
+
+test("depthAddsNothing spots a neighbourhood that cannot grow", () => {
+  assert.equal(depthAddsNothing(graph, "e", 1), false, "depth 1 is the guard");
+  assert.equal(depthAddsNothing(graph, "e", 2), true, "e has only a soft edge; hard depth 2 adds nothing");
+  assert.equal(depthAddsNothing(graph, "e", 2, { soft: true }), false, "soft edges reach d");
+  assert.equal(depthAddsNothing(graph, "z", 2), false, "x appears at depth 2");
+  assert.equal(depthAddsNothing(graph, "z", 3), false, "x already joins over depth 1");
 });
 
 // ----- the chain to a root -------------------------------------------------------------------

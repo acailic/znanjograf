@@ -323,6 +323,7 @@ export const strings = {
   "map.detail.diagnose": "Proveri ovu temu",
   "map.detail.graph.title": "Okolina u grafu",
   "map.detail.graph.hint": "Pune veze su obavezne, isprekidane pomažu. Klik na temu u grafu otvara nju.",
+  "map.detail.graph.hardOnly": "Nema daljih čvrstih veza. Izaberite „Sve grane“ da vidite širu okolinu.",
   "map.detail.graph.tooBig": "Graf oko ove teme ima više od ${n} tema, pa je prikazan samo spisak.",
   "map.detail.reviewHtml": "<strong>Pregledao nastavnik:</strong> ${name}, ${role}, ${date}.",
   "map.detail.reviewSheet": "Otvori list za pregled ovog razreda",

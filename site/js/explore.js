@@ -50,6 +50,13 @@ export function expand(graph, rootId, depth, options = {}) {
   return { ids: graph.learningOrder(kept), truncated: truncated ? seen.size - kept.length : 0 };
 }
 
+/** True when asking for more levels than one adds no topic to the direct neighbourhood. */
+export function depthAddsNothing(graph, rootId, depth, options = {}) {
+  if (!(depth > 1)) return false;
+  const direct = new Set(expand(graph, rootId, 1, options).ids);
+  return expand(graph, rootId, depth, options).ids.every((id) => direct.has(id));
+}
+
 /** Distinct ancestors of `id` through hard prerequisites, memoised per chain call. */
 function hardDepth(graph, id, memo) {
   const cached = memo.get(id);

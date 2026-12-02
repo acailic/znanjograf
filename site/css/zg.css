@@ -2081,9 +2081,39 @@ html::-webkit-scrollbar-thumb:hover {
   height: auto;
 }
 
-.zg-plate-node {
+.zg-plate-dot {
   stroke: var(--zg-surface);
   stroke-width: 0.8;
+}
+
+/* An invisible ring around the dot: the stylesheet grows it with the camera, so a tap is
+   possible once the plate is zoomed in, and never larger than half the closest neighbour. */
+.zg-plate-hit {
+  fill: transparent;
+  r: min(calc(22px / var(--zg-k, 1)), 8.5px);
+}
+
+.zg-plate-tag {
+  display: none;
+  transform: scale(calc(1 / var(--zg-k, 1)));
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+.zg-plate-num,
+.zg-plate-name {
+  font-family: var(--zg-mono);
+  font-size: 10px;
+  fill: var(--zg-ink);
+  stroke: var(--zg-surface);
+  stroke-width: 3px;
+  paint-order: stroke fill;
+  user-select: none;
+}
+
+.zg-plate-name {
+  display: none;
+  font-size: 11px;
 }
 
 .zg-plate-node[data-grade="1"] { fill: var(--zg-g1); }
@@ -2095,12 +2125,12 @@ html::-webkit-scrollbar-thumb:hover {
 .zg-plate-node[data-grade="7"] { fill: var(--zg-g7); }
 .zg-plate-node[data-grade="8"] { fill: var(--zg-g8); }
 
-.zg-plate-node--active {
+.zg-plate-node--active .zg-plate-dot {
   stroke: var(--zg-ink);
   stroke-width: 2;
 }
 
-.zg-plate-node--chain {
+.zg-plate-node--chain .zg-plate-dot {
   stroke: var(--zg-ink);
   stroke-width: 1.4;
 }

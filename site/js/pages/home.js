@@ -12,7 +12,7 @@ import { calendarMarkup } from "../ui/activity.js";
 import { barMarkup, verdictsOf } from "../ui/mastery.js";
 import { demoTopic, rootRedirect } from "../catalog.js";
 import { heroGraph, plateOf } from "../hero.js";
-import { heroMarkup, mountHero } from "../ui/hero.js";
+import { heroMarkup, legendPlateMarkup, mountHero } from "../ui/hero.js";
 import { storyMarkup, mountStory } from "../ui/story.js";
 import { badge, metric } from "../ui/badge.js";
 import { countUp, reveal } from "../ui/motion.js";
@@ -176,12 +176,7 @@ function fill(root, index) {
     });
   }
   const legend = root.querySelector("[data-zg-plate-legend]");
-  if (legend) {
-    legend.innerHTML = `<span class="zg-plate-legend-grades" aria-hidden="true">${gradesOf(index).map((grade) => `<span class="zg-plate-legend-swatch" style="background:var(--zg-g${grade})"></span>`).join("")}</span>
-      <span>${esc(t("home.hero.legend.grades"))}</span>
-      <span class="zg-plate-legend-line" aria-hidden="true"></span><span>${esc(t("strength.hard"))}</span>
-      <span class="zg-plate-legend-line zg-plate-legend-line--soft" aria-hidden="true"></span><span>${esc(t("strength.soft"))}</span>`;
-  }
+  if (legend) legend.innerHTML = legendPlateMarkup(gradesOf(index));
 
   const slice = heroGraph(index, { limit: 26 }); // the whole spine, for the story
   const figure = root.querySelector("[data-zg-hero-figure]");

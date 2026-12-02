@@ -46,19 +46,86 @@ export function plateSvg(plate, label = t("home.hero.label")) {
     svg.append(line);
   }
   for (const node of plate.nodes) {
+    const group = document.createElementNS(NS, "g");
+    group.setAttribute("class", "zg-plate-node");
+    group.dataset.id = node.id;
+    group.dataset.grade = String(node.grade);
+    group.setAttribute("transform", `translate(${node.x} ${node.y})`);
+    // A transparent ring makes the dot easier to hit; the stylesheet grows it as the camera
+    // zooms in, so a tap stays possible without the rings of neighbours overlapping.
+    const hit = document.createElementNS(NS, "circle");
+    hit.setAttribute("class", "zg-plate-hit");
+    hit.setAttribute("r", "8.5");
     const dot = document.createElementNS(NS, "circle");
-    dot.setAttribute("class", "zg-plate-node");
-    dot.dataset.id = node.id;
-    dot.dataset.grade = String(node.grade);
-    dot.setAttribute("cx", String(node.x));
-    dot.setAttribute("cy", String(node.y));
+    dot.setAttribute("class", "zg-plate-dot");
     dot.setAttribute("r", "5.5");
+    const tag = document.createElementNS(NS, "g");
+    tag.setAttribute("class", "zg-plate-tag");
+    const num = document.createElementNS(NS, "text");
+    num.setAttribute("class", "zg-plate-num");
+    num.setAttribute("x", "9");
+    num.setAttribute("y", "4");
+    num.textContent = `${node.grade}\u00b7${node.ordinal ?? ""}`;
+    const name = document.createElementNS(NS, "text");
+    name.setAttribute("class", "zg-plate-name");
+    name.setAttribute("x", "9");
+    name.setAttribute("y", "17");
+    name.textContent = node.name;
+    tag.append(num, name);
     const title = document.createElementNS(NS, "title");
     title.textContent = node.name;
-    dot.append(title);
-    svg.append(dot);
+    group.append(hit, dot, tag, title);
+    svg.append(group);
   }
   return svg;
+}
+
+/** The plate legend: the grade hues and the two edge strengths; shared by the landing hero and the atlas. */
+export function legendPlateMarkup(grades) {
+  return `<span class="zg-plate-legend-grades" aria-hidden="true">${grades.map((grade) => `<span class="zg-plate-legend-swatch" style="background:var(--zg-g${grade})"></span>`).join("")}</span>
+      <span>${esc(t("home.hero.legend.grades"))}</span>
+      <span class="zg-plate-legend-line" aria-hidden="true"></span><span>${esc(t("strength.hard"))}</span>
+      <span class="zg-plate-legend-line zg-plate-legend-line--soft" aria-hidden="true"></span><span>${esc(t("strength.soft"))}</span>`;
+}
+
+/**
+ * The classes that mark the chosen dot and its chain of prerequisites. Shared by the landing
+ * hero and the atlas so a selection lights up the same picture on both pages; `show` returns
+ * the chosen node, or null when the id is not on the plate.
+ */
+export function plateSelection(svg, plate) {
+  const byId = new Map(plate.nodes.map((node) => [node.id, node]));
+  let active = null;
+  const clear = () => {
+    if (active === null) return;
+    active = null;
+    svg.classList.remove("zg-hero-graph--active");
+    for (const dot of svg.querySelectorAll(".zg-plate-node")) {
+      dot.classList.remove("zg-plate-node--active", "zg-plate-node--chain");
+    }
+    for (const edge of svg.querySelectorAll(".zg-hero-edge")) {
+      edge.classList.remove("zg-hero-edge--chain");
+    }
+  };
+  const show = (id) => {
+    const node = byId.get(id);
+    if (!node) return null;
+    if (active !== id) {
+      clear();
+      active = id;
+      svg.classList.add("zg-hero-graph--active");
+      const chain = new Set(chainOf(plate.ids, plate.edges, id));
+      for (const dot of svg.querySelectorAll(".zg-plate-node")) {
+        dot.classList.toggle("zg-plate-node--active", dot.dataset.id === id);
+        dot.classList.toggle("zg-plate-node--chain", chain.has(dot.dataset.id));
+      }
+      for (const edge of svg.querySelectorAll(".zg-hero-edge")) {
+        edge.classList.toggle("zg-hero-edge--chain", chain.has(edge.dataset.from) && chain.has(edge.dataset.to));
+      }
+    }
+    return node;
+  };
+  return { show, clear, active: () => active };
 }
 
 /**
@@ -82,35 +149,18 @@ export function mountHero(figure, plate, open) {
     return `<li><a href="${esc(hrefTo("mapa/", { topic: id }))}">${esc(t("home.hero.item", { name: node?.name ?? id, grade: t("common.grade.n", { n: node?.grade }) }))}</a></li>`;
   }).join("");
 
+  const selection = plateSelection(svg, plate);
   let active = null;
   const clear = () => {
     if (active === null) return;
     active = null;
     card.hidden = true;
-    svg.classList.remove("zg-hero-graph--active");
-    for (const dot of svg.querySelectorAll(".zg-plate-node")) {
-      dot.classList.remove("zg-plate-node--active", "zg-plate-node--chain");
-    }
-    for (const edge of svg.querySelectorAll(".zg-hero-edge")) {
-      edge.classList.remove("zg-hero-edge--chain");
-    }
+    selection.clear();
   };
   const show = (id, reveal = false) => {
-    const node = byId.get(id);
+    const node = selection.show(id);
     if (!node) return;
-    if (active !== id) {
-      clear();
-      active = id;
-      svg.classList.add("zg-hero-graph--active");
-      const chain = new Set(chainOf(plate.ids, plate.edges, id));
-      for (const dot of svg.querySelectorAll(".zg-plate-node")) {
-        dot.classList.toggle("zg-plate-node--active", dot.dataset.id === id);
-        dot.classList.toggle("zg-plate-node--chain", chain.has(dot.dataset.id));
-      }
-      for (const edge of svg.querySelectorAll(".zg-hero-edge")) {
-        edge.classList.toggle("zg-hero-edge--chain", chain.has(edge.dataset.from) && chain.has(edge.dataset.to));
-      }
-    }
+    active = id;
     card.innerHTML = `<strong>${esc(node.name)}</strong>
       <span class="zg-hero-card-meta">${esc(t("home.hero.card", { grade: t("common.grade.n", { n: node.grade }), unit: node.unit }))}</span>`;
     card.hidden = false;

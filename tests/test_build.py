@@ -47,6 +47,7 @@ class BuildTest(unittest.TestCase):
         helpers.write_corpus(self.root, self.raw)
         self.site = self.root / "site-src"
         (self.site / "mapa").mkdir(parents=True)
+        (self.site / "CNAME").write_text("znanjograf.com\n", encoding="utf-8")
         (self.site / "mapa" / "index.html").write_text(PAGE, encoding="utf-8")
         (self.site / "js" / "pages").mkdir(parents=True)
         (self.site / "js" / "strings.js").write_text(STRINGS_JS, encoding="utf-8")
@@ -88,6 +89,12 @@ class BuildTest(unittest.TestCase):
         self.assertNotIn("<!--zg:head-->", latin)
         cyrillic = (self.out / "cir" / "mapa" / "index.html").read_text(encoding="utf-8")
         self.assertIn(f'<link rel="canonical" href="{paths.SITE_ORIGIN}/cir/mapa/">', cyrillic)
+
+    def test_cname_survives_the_build_into_both_trees(self):
+        self.build()
+        self.assertEqual((self.out / "CNAME").read_text(encoding="utf-8"), "znanjograf.com\n")
+        self.assertEqual((self.out / "cir" / "CNAME").read_text(encoding="utf-8"), "znanjograf.com\n")
+        self.assertEqual(build.check_site(self.root, self.out, self.site), [], "the copied CNAME is not drift")
 
     def test_every_shell_carries_one_head_marker(self):
         pages = [paths.SITE_SRC / "index.html", *sorted(paths.SITE_SRC.glob("*/index.html"))]

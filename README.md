@@ -1,7 +1,7 @@
 # Znanjograf
 
 [![CI](https://github.com/acailic/znanjograf/actions/workflows/ci.yml/badge.svg)](https://github.com/acailic/znanjograf/actions/workflows/ci.yml)
-[![Sajt](https://img.shields.io/badge/sajt-acailic.github.io%2Fznanjograf-2ea44f)](https://acailic.github.io/znanjograf/)
+[![Sajt](https://img.shields.io/badge/sajt-znanjograf.com-2ea44f)](https://znanjograf.com/)
 [![Kod: MIT](https://img.shields.io/badge/kod-MIT-blue)](LICENSE)
 [![Podaci: CC BY 4.0](https://img.shields.io/badge/podaci-CC%20BY%204.0-lightgrey)](LICENSE-DATA)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-3776ab)](https://www.python.org/)
@@ -9,7 +9,7 @@
 
 Dijagnostički graf znanja iz matematike za osnovnu školu u Srbiji (1–8. razred): teme, veze koje kažu šta treba znati pre čega, banka zadataka i dijagnostika koja od izabrane teme odlazi unazad dok ne nađe najverovatnije mesto gde je znanje puklo.
 
-**[Otvori sajt →](https://acailic.github.io/znanjograf/)** · [Mapa znanja](https://acailic.github.io/znanjograf/mapa/) · [Dijagnostika](https://acailic.github.io/znanjograf/dijagnostika/) · [Pregled razreda](https://acailic.github.io/znanjograf/razred/) · [O projektu](https://acailic.github.io/znanjograf/o-projektu/) · [Prijavi grešku](https://github.com/acailic/znanjograf/issues/new/choose) · [README na ćirilici](README.cir.md)
+**[Otvori sajt →](https://znanjograf.com/)** · [Mapa znanja](https://znanjograf.com/mapa/) · [Dijagnostika](https://znanjograf.com/dijagnostika/) · [Pregled razreda](https://znanjograf.com/razred/) · [O projektu](https://znanjograf.com/o-projektu/) · [Prijavi grešku](https://github.com/acailic/znanjograf/issues/new/choose) · [README na ćirilici](README.cir.md)
 
 Sajt radi u pregledaču, bez naloga i bez instalacije, na latinici i na ćirilici.
 

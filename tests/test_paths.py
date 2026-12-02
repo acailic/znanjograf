@@ -2,6 +2,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from urllib.parse import urlparse
 
 from zg import paths
 
@@ -17,6 +18,10 @@ class SiteOriginTest(unittest.TestCase):
 
     def test_the_site_lives_on_its_own_domain(self):
         self.assertEqual(paths.SITE_ORIGIN, "https://znanjograf.com")
+
+    def test_the_cname_names_the_same_domain_the_origin_does(self):
+        cname = (paths.SITE_SRC / "CNAME").read_text(encoding="utf-8").strip()
+        self.assertEqual(urlparse(paths.SITE_ORIGIN).hostname, cname)
 
     def test_default(self):
         self.assertEqual(paths.site_origin(self.root), paths.SITE_ORIGIN)

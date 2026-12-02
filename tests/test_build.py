@@ -80,10 +80,10 @@ class BuildTest(unittest.TestCase):
         self.build()
         latin = (self.out / "mapa" / "index.html").read_text(encoding="utf-8")
         self.assertIn('<meta name="description" content="Mapa znanja za probu.">', latin)
-        self.assertIn('<link rel="canonical" href="https://znanjograf.com/mapa/">', latin)
+        self.assertIn('<link rel="canonical" href="https://acailic.github.io/znanjograf/mapa/">', latin)
         self.assertNotIn("<!--zg:head-->", latin)
         cyrillic = (self.out / "cir" / "mapa" / "index.html").read_text(encoding="utf-8")
-        self.assertIn('<link rel="canonical" href="https://znanjograf.com/cir/mapa/">', cyrillic)
+        self.assertIn('<link rel="canonical" href="https://acailic.github.io/znanjograf/cir/mapa/">', cyrillic)
 
     def test_every_shell_carries_one_head_marker(self):
         pages = [paths.SITE_SRC / "index.html", *sorted(paths.SITE_SRC.glob("*/index.html"))]

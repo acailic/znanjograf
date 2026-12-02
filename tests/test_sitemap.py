@@ -6,7 +6,7 @@ from pathlib import Path
 from zg import build, meta, paths
 from tests import helpers
 
-ORIGIN = "https://znanjograf.com"
+ORIGIN = paths.SITE_ORIGIN
 SITEMAP_NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
 XHTML_NS = "http://www.w3.org/1999/xhtml"
 

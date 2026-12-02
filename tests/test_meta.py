@@ -4,7 +4,7 @@ from zg import meta
 
 
 class HeadMarkupTest(unittest.TestCase):
-    ORIGIN = "https://znanjograf.com"
+    ORIGIN = "https://acailic.github.io/znanjograf"
 
     def test_latin_page_links(self):
         head = meta.head_markup("mapa/index.html", "Znanjograf — mapa znanja", "Opis mape.", "lat", self.ORIGIN)

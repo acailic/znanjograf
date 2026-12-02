@@ -139,12 +139,12 @@ class PageTest(unittest.TestCase):
         self.assertEqual(NO_PROSE_ATTRIBUTES.findall(html), [])
 
     def test_the_topic_jsonld_points_at_the_same_tree(self):
-        payload = topicpage.jsonld_topic(self.corpus.topics["mat-brojevi-do-10"], "https://znanjograf.com", "cyr", "Странице тема")
+        payload = topicpage.jsonld_topic(self.corpus.topics["mat-brojevi-do-10"], "https://acailic.github.io/znanjograf", "cyr", "Странице тема")
         crumb = payload["@graph"][0]["itemListElement"]
-        self.assertEqual(crumb[0]["item"], "https://znanjograf.com/cir/")
-        self.assertEqual(crumb[1]["item"], "https://znanjograf.com/cir/tema/")
-        self.assertEqual(crumb[2]["item"], "https://znanjograf.com/cir/tema/mat-brojevi-do-10/")
-        self.assertEqual(payload["@graph"][1]["isPartOf"]["url"], "https://znanjograf.com/cir/")
+        self.assertEqual(crumb[0]["item"], "https://acailic.github.io/znanjograf/cir/")
+        self.assertEqual(crumb[1]["item"], "https://acailic.github.io/znanjograf/cir/tema/")
+        self.assertEqual(crumb[2]["item"], "https://acailic.github.io/znanjograf/cir/tema/mat-brojevi-do-10/")
+        self.assertEqual(payload["@graph"][1]["isPartOf"]["url"], "https://acailic.github.io/znanjograf/cir/")
 
     def test_fill_template_leaves_unknown_placeholders(self):
         self.assertEqual(topicpage.fill_template("a ${x} b ${y}", {"x": "1"}), "a 1 b ${y}")
@@ -182,23 +182,23 @@ class BuiltSiteTest(unittest.TestCase):
     def test_the_head_is_filled_and_the_marker_is_gone(self):
         self.build()
         latin = (self.out / "tema" / "mat-brojevi-do-10" / "index.html").read_text(encoding="utf-8")
-        self.assertIn('<link rel="canonical" href="https://znanjograf.com/tema/mat-brojevi-do-10/">', latin)
-        self.assertIn('<link rel="alternate" hreflang="sr-Cyrl" href="https://znanjograf.com/cir/tema/mat-brojevi-do-10/">', latin)
+        self.assertIn('<link rel="canonical" href="https://acailic.github.io/znanjograf/tema/mat-brojevi-do-10/">', latin)
+        self.assertIn('<link rel="alternate" hreflang="sr-Cyrl" href="https://acailic.github.io/znanjograf/cir/tema/mat-brojevi-do-10/">', latin)
         self.assertIn('"@type":"BreadcrumbList"', latin)
         self.assertNotIn("<!--zg:head-->", latin)
         cyrillic = (self.out / "cir" / "tema" / "mat-brojevi-do-10" / "index.html").read_text(encoding="utf-8")
-        self.assertIn('<link rel="canonical" href="https://znanjograf.com/cir/tema/mat-brojevi-do-10/">', cyrillic)
+        self.assertIn('<link rel="canonical" href="https://acailic.github.io/znanjograf/cir/tema/mat-brojevi-do-10/">', cyrillic)
         self.assertIn("Бројеви до 10", cyrillic)
         self.assertNotIn("<!--zg:head-->", cyrillic)
 
     def test_a_single_target_alias_canonicalises_to_its_target(self):
         self.build()
         latin = (self.out / "tema" / "mat-brojevi" / "index.html").read_text(encoding="utf-8")
-        self.assertIn('<link rel="canonical" href="https://znanjograf.com/tema/mat-brojevi-do-10/">', latin)
+        self.assertIn('<link rel="canonical" href="https://acailic.github.io/znanjograf/tema/mat-brojevi-do-10/">', latin)
         self.assertNotIn('rel="alternate"', latin)
         self.assertNotIn('name="robots"', latin)
         cyrillic = (self.out / "cir" / "tema" / "mat-brojevi" / "index.html").read_text(encoding="utf-8")
-        self.assertIn('<link rel="canonical" href="https://znanjograf.com/cir/tema/mat-brojevi-do-10/">', cyrillic)
+        self.assertIn('<link rel="canonical" href="https://acailic.github.io/znanjograf/cir/tema/mat-brojevi-do-10/">', cyrillic)
         self.assertNotIn('name="robots"', cyrillic)
 
     def test_an_alias_with_two_targets_leaves_canonical_and_alternates_out(self):

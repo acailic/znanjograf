@@ -9,7 +9,7 @@ before changing anything structural; it is the source of truth for the design.
 
 ```
 python3 -m zg all        # every gate CI runs; must be green before any commit
-python3 -m zg validate   # structural rules V1–V11
+python3 -m zg validate   # structural rules V1–V12
 python3 -m zg verify     # recompute every answer from its `check`
 python3 -m zg lint
 python3 -m zg build      # writes _site/ in both scripts

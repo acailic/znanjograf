@@ -16,7 +16,7 @@ export function toSvg(layoutResult, verdicts) {
   const lines = edges.map((edge) => {
     const strength = edge.strength === "soft" ? "soft" : "hard";
     const points = edge.points.map((point) => point.map(px).join(",")).join(" ");
-    return `<polyline class="zg-edge zg-edge--${strength}" data-from="${escapeXml(edge.from)}" data-to="${escapeXml(edge.to)}" points="${points}" fill="none" stroke="currentColor"${strength === "soft" ? DASHED : ""}/>`;
+    return `<polyline class="zg-edge zg-edge--${strength}" data-from="${escapeXml(edge.from)}" data-to="${escapeXml(edge.to)}" points="${points}" pathLength="1" fill="none" stroke="currentColor"${strength === "soft" ? DASHED : ""}/>`;
   });
   const boxes = nodes.map((node) => {
     const verdict = VERDICTS.includes(verdicts?.[node.id]) ? verdicts[node.id] : "untested";

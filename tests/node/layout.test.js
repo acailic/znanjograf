@@ -236,6 +236,7 @@ test("toSvg draws hard edges solid and soft edges with stroke-dasharray", () => 
   const byStrength = Object.fromEntries(polylines.map((tag) => [/zg-edge--(hard|soft)/.exec(tag)[1], tag]));
   assert.doesNotMatch(byStrength.hard, /stroke-dasharray/);
   assert.match(byStrength.soft, /stroke-dasharray="[^"]+"/);
+  for (const tag of polylines) assert.match(tag, /pathLength="1"/, "the open-edge draw animation measures the whole line as 1");
   assert.match(svg, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" [\s\S]*viewBox="0 0 \d+ \d+"/);
 });
 

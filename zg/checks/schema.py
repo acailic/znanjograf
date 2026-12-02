@@ -36,6 +36,7 @@ ENUMS: dict[str, frozenset[str]] = {
     "strength": frozenset({"hard", "soft"}),
     "match": frozenset({"exact", "partial"}),
     "outcome_level": frozenset({"basic", "medium", "advanced"}),
+    "source_kind": frozenset({"book", "toc"}),
 }
 
 # Every field a record of each kind may have, and which of them may be left out.
@@ -48,6 +49,9 @@ FIELDS: dict[str, set[str]] = {
     "outcome": {"id", "text", "page", "code", "level", "area", "unit"},
     "theme": {"name", "area", "hours", "content", "page"},
     "curriculum_ref": {"edition", "outcome", "match"},
+    "publisher": {"id", "name"},
+    "textbook_mapping": {"topic", "publisher", "grade", "edition", "chapter", "page", "source"},
+    "textbook_source": {"kind", "pointer", "retrieved"},
 }
 OPTIONAL: dict[str, set[str]] = {
     "topic": {"root_reason"},
@@ -57,6 +61,9 @@ OPTIONAL: dict[str, set[str]] = {
     "outcome": {"code", "level", "area", "unit"},
     "theme": {"area", "hours", "content", "page"},
     "curriculum_ref": set(),
+    "publisher": set(),
+    "textbook_mapping": {"edition", "page"},
+    "textbook_source": set(),
 }
 REQUIRED: dict[str, set[str]] = {kind: fields - OPTIONAL[kind] for kind, fields in FIELDS.items()}
 # Top level of an edition file (spec §5.3): the header plus the two lists.
@@ -112,8 +119,12 @@ _TEXT_FIELDS = {
     "outcome": {"id", "text", "code", "unit"},
     "theme": {"name"},
     "curriculum_ref": {"edition", "outcome"},
+    "publisher": {"id", "name"},
+    "textbook_mapping": {"topic", "publisher", "edition", "chapter"},
+    "textbook_source": {"kind", "pointer", "retrieved"},
 }
-_INT_FIELDS = {"topic": {"grade"}, "question": {"round_to"}, "outcome": {"page"}, "theme": {"page"}}
+_INT_FIELDS = {"topic": {"grade"}, "question": {"round_to"}, "outcome": {"page"}, "theme": {"page"},
+               "textbook_mapping": {"grade", "page"}}
 _ENUM_FIELDS = {
     "topic": {"area": "area", "kind": "kind"},
     "edge": {"strength": "strength"},
@@ -121,6 +132,7 @@ _ENUM_FIELDS = {
     "curriculum_ref": {"match": "match"},
     "outcome": {"level": "outcome_level", "area": "area"},
     "theme": {"area": "area"},
+    "textbook_source": {"kind": "source_kind"},
 }
 _STRUCTURE_FIELDS: dict[tuple[str, str], tuple[Predicate, str]] = {
     ("topic", "mastery"): (_mastery, "mora biti niz od 2 do 3 neprazna teksta"),
@@ -130,6 +142,7 @@ _STRUCTURE_FIELDS: dict[tuple[str, str], tuple[Predicate, str]] = {
     ("question", "points_to"): (_points_to, "mora biti rečnik „id ponude“ → id teme, s nepraznim vrednostima"),
     ("theme", "hours"): (_hours, "mora biti broj koji nije negativan"),
     ("theme", "content"): (_texts, "mora biti niz nepraznih tekstova"),
+    ("textbook_mapping", "source"): (_is_dict, "mora biti objekat, pokazivač na izvor"),
 }
 
 # A field that holds records of another kind; each one is checked as that kind.

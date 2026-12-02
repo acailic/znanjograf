@@ -1,0 +1,11 @@
+{
+  "publishers": [
+    {"id": "klett", "name": "Klett"},
+    {"id": "novi-logos", "name": "Novi Logos"},
+    {"id": "zavod-za-udzbenike", "name": "Zavod za udžbenike"},
+    {"id": "bigz", "name": "BIGZ"},
+    {"id": "eduka", "name": "Eduka"},
+    {"id": "kreativni-centar", "name": "Kreativni centar"},
+    {"id": "gerundijum", "name": "Gerundijum"}
+  ]
+}

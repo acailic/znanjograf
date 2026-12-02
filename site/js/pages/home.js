@@ -4,8 +4,10 @@
 
 import { esc, hrefTo, initCommon, parseHash, t } from "../common.js";
 import { currentScript, loadIndex } from "../data.js";
+import { buildIndex } from "../engine/graph.js";
 import { activeEntries, dueEntries, masteryCounts, planDayIndex, streakOf } from "../learn.js";
 import { KEYS, loadActivity, loadMastery, loadNotebook, loadPlan, loadSession } from "../storage.js";
+import { readyToTry } from "../unlock.js";
 import { calendarMarkup } from "../ui/activity.js";
 import { barMarkup, verdictsOf } from "../ui/mastery.js";
 import { demoTopic, rootRedirect } from "../catalog.js";
@@ -18,6 +20,7 @@ import { countUp, reveal } from "../ui/motion.js";
 const BLIND_SHOWN = 6; // weak topics listed on the home page; the rest are counted
 
 let index = null; // the data index, once read
+let graph = null; // what buildIndex makes of it, for the topics ready to try
 const byId = new Map(); // topic id -> record of the data index, for the names of weak topics
 
 /** The grades the data covers, lowest first. */
@@ -127,7 +130,8 @@ function fill(root, index) {
   root.querySelector("[data-zg-grade-progress]").innerHTML = gradesOf(index).map((grade) => {
     const topics = (index.topics || []).filter((topic) => topic.grade === grade);
     const counts = masteryCounts(topics, mastery);
-    return `<section class="zg-grade-row"><a href="${esc(hrefTo("razred/", { grade }))}">${esc(t("common.grade.n", { n: grade }))}</a>${barMarkup(counts)}<span class="zg-hint">${esc(t("home.grades.progress", { done: counts.mastered, total: counts.total }))}</span></section>`;
+    const done = counts.total > 0 && counts.mastered === counts.total ? badge(t("home.grades.done"), { tone: "ok" }) : "";
+    return `<section class="zg-grade-row"><a href="${esc(hrefTo("razred/", { grade }))}">${esc(t("common.grade.n", { n: grade }))}</a>${barMarkup(counts)}<span class="zg-hint">${esc(t("home.grades.progress", { done: counts.mastered, total: counts.total }))}</span>${done}</section>`;
   }).join("");
 
   const demo = demoTopic(index);
@@ -209,7 +213,8 @@ function fillPersonal(root) {
   const plan = loadPlan();
   const day = plan ? planDayIndex(plan, now) : null;
   const resume = session !== null && session.finished !== true;
-  if (!resume && due === 0 && !plan) {
+  const tryNext = graph ? readyToTry(graph, verdictsOf()) : [];
+  if (!resume && due === 0 && !plan && tryNext.length === 0) {
     box.hidden = true;
     box.innerHTML = "";
     return;
@@ -217,6 +222,7 @@ function fillPersonal(root) {
   const chips = [];
   if (due > 0) chips.push(`<li class="zg-pill zg-pill--warn">${esc(t("home.learn.due", { n: due }))}</li>`);
   if (streak > 0) chips.push(`<li class="zg-pill zg-pill--ok">${esc(t("home.learn.streak", { n: streak }))}</li>`);
+  if (tryNext.length > 0) chips.push(`<li class="zg-pill zg-pill--accent"><a href="${esc(hrefTo("dijagnostika/", { topic: tryNext[0] }))}">${esc(t("home.personal.ready", { n: tryNext.length }))}</a></li>`);
   if (plan) {
     const at = Number.isInteger(day) ? Math.min(Math.max(day + 1, 1), 7) : 1;
     chips.push(`<li class="zg-pill zg-pill--neutral"><a href="${esc(hrefTo("plan/", { grade: plan.grade }))}">${esc(t("plan.day", { n: at }))}</a></li>`);
@@ -225,7 +231,9 @@ function fillPersonal(root) {
     ? `<a class="zg-btn zg-btn-primary" href="${esc(hrefTo("dijagnostika/"))}">${esc(t("diag.result.resume"))}</a>`
     : due > 0
       ? `<a class="zg-btn zg-btn-primary" href="${esc(hrefTo("greske/"))}">${esc(t("home.learn.link"))}</a>`
-      : `<a class="zg-btn zg-btn-primary" href="${esc(hrefTo("plan/", { grade: plan.grade }))}">${esc(t("home.personal.plan"))}</a>`;
+      : plan
+        ? `<a class="zg-btn zg-btn-primary" href="${esc(hrefTo("plan/", { grade: plan.grade }))}">${esc(t("home.personal.plan"))}</a>`
+        : `<a class="zg-btn zg-btn-primary" href="${esc(hrefTo("dijagnostika/", { topic: tryNext[0] }))}">${esc(t("result.unlock.try"))}</a>`;
   box.innerHTML = `<h2 class="zg-visually-hidden">${esc(t("home.personal.title"))}</h2>
     ${chips.length > 0 ? `<ul class="zg-personal-chips">${chips.join("")}</ul>` : ""}
     ${action}`;
@@ -254,6 +262,7 @@ async function main() {
   const redirect = rootRedirect(loaded, parseHash(location.hash));
   if (redirect) { location.replace(hrefTo(redirect.path, redirect.params)); return; }
   index = loaded;
+  graph = buildIndex(index.topics, index.edges, index.aliases);
   root.innerHTML = markup();
   for (const topic of index?.topics ?? []) byId.set(topic.id, topic);
   fillLearn(root);
@@ -262,7 +271,7 @@ async function main() {
   window.addEventListener("storage", (event) => {
     const changed = (keys) => event.key === null || keys.includes(event.key);
     if (changed([KEYS.notebook, KEYS.mastery, KEYS.activity, KEYS.plan])) fillLearn(root);
-    if (changed([KEYS.session, KEYS.notebook, KEYS.activity, KEYS.plan])) fillPersonal(root);
+    if (changed([KEYS.session, KEYS.notebook, KEYS.activity, KEYS.plan, KEYS.mastery])) fillPersonal(root);
     if (index && changed([KEYS.mastery])) fill(root, index);
   });
   try {

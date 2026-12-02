@@ -60,6 +60,8 @@ class RawCorpus:
         sources: dict,
         lexicon: dict[str, str] | None = None,
         notation: list[dict] | None = None,
+        publishers: dict | None = None,
+        textbooks: dict | None = None,
     ) -> None:
         self.grades = grades
         self.topics = topics
@@ -73,6 +75,8 @@ class RawCorpus:
         # None means: read the real rule files under data/lint/.
         self.lexicon = lexicon
         self.notation = notation
+        self.publishers = publishers
+        self.textbooks = textbooks
 
     def copy(self) -> RawCorpus:
         return copy.deepcopy(self)
@@ -94,6 +98,8 @@ class Corpus:
         self.unmapped: dict[str, str] = {}
         self.sources: dict = {}
         self.review: dict = {}
+        self.publishers: dict | None = None
+        self.textbooks: dict | None = None
         self.meta: dict = {}
         self.lexicon: dict[str, str] = {}
         self.notation: list[dict] = []
@@ -139,6 +145,8 @@ class Corpus:
         corpus.aliases = copy.deepcopy(raw.aliases)
         corpus.unmapped = copy.deepcopy(raw.unmapped)
         corpus.sources = copy.deepcopy(raw.sources)
+        corpus.publishers = copy.deepcopy(raw.publishers)
+        corpus.textbooks = copy.deepcopy(raw.textbooks)
         corpus.lexicon = {} if raw.lexicon is None else dict(raw.lexicon)
         corpus.notation = [] if raw.notation is None else copy.deepcopy(raw.notation)
         if raw.lexicon is None or raw.notation is None:
@@ -201,6 +209,8 @@ class Corpus:
         corpus.registry = set(registry.get("topics", [])) if registry else set()
         corpus.aliases = _optional(root / "data" / "aliases.json", corpus, dict)
         corpus.review = _optional(root / "data" / "review" / "teachers.json", corpus, dict)
+        corpus.publishers = _optional(root / "data" / "textbooks" / "publishers.json", corpus, dict)
+        corpus.textbooks = _optional(root / "data" / "textbooks" / "mappings.json", corpus, dict)
         corpus.load_lint_rules()
         return corpus
 

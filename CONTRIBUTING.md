@@ -59,6 +59,10 @@ Uz izmenu recite odakle znate ono što ste upisali:
 
 Ako ne možete da nađete izvor, nemojte da ga izmišljate: to napišite u prijavi.
 
+## Izdanja podataka
+
+Izdanje se pravi tagom `vGGGG.MM.DD` (drugo izdanje istog dana `vGGGG.MM.DD.1`). Tag sme da ide samo kad `python3 -m zg status` ne pokazuje nijedan zastareo zapis i kad je `python3 -m zg all` zelen. Radni tok na tag gradi sajt, pravi zip i objavljuje ga; `CITATION.cff` ne nosi verziju, jer je nosi ime izdanja.
+
 ## Pomoć veštačke inteligencije
 
 Sadržaj i alat ovog projekta do sada su pisali AI modeli. Ako je i vaš doprinos nastao uz pomoć modela, napišite to u opisu povlačenja, zajedno s time kako ste proverili ono što je model napisao. To nije mana doprinosa; skrivanje jeste.

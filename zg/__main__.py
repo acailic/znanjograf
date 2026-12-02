@@ -10,11 +10,11 @@ from pathlib import Path
 
 from zg import corpus as corpus_module
 from zg import issues as issues_module
-from zg import build, jsonio, paths
+from zg import build, jsonio, paths, release as release_module
 
 # A gate is a module with ``run(corpus, issues)`` (mathcheck names it ``verify``).
 GATES: dict[str, list[str]] = {
-    "validate": ["zg.checks.schema", "zg.checks.graph", "zg.checks.coverage", "zg.checks.bank", "zg.checks.figure"],
+    "validate": ["zg.checks.schema", "zg.checks.graph", "zg.checks.coverage", "zg.checks.bank", "zg.checks.figure", "zg.checks.textbooks"],
     "verify": ["zg.mathcheck"],
     "lint": ["zg.lint.notation", "zg.lint.text"],
 }
@@ -638,6 +638,26 @@ def run_all(args: argparse.Namespace) -> int:
     return 0 if not failed else 1
 
 
+def run_release(args: argparse.Namespace) -> int:
+    try:
+        release_module.check_version(args.version)
+    except ValueError as exc:
+        print(str(exc))
+        return 1
+    if run_all(_with(args, skip_site=False)) != 0:
+        print("izdanje odbijeno: kapije nisu prošle")
+        return 1
+    root = paths.ROOT if args.root is None else Path(args.root)
+    out_dir = args.out if args.out is not None else root / "_release"
+    try:
+        path = release_module.package(root, root / "_site", args.version, out_dir, force=args.force)
+    except FileExistsError as exc:
+        print(str(exc))
+        return 1
+    print(f"upisano: {path}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="python3 -m zg", description="Znanjograf: provera podataka i izgradnja sajta.")
     parser.add_argument("--root", type=Path, default=None, help="koren repozitorijuma (podrazumevano: ovaj repo)")
@@ -730,6 +750,10 @@ def build_parser() -> argparse.ArgumentParser:
     review_add.add_argument("--replace", action="store_true", help="zameni postojeći pregled")
     everything = sub.add_parser("all", help="sve kapije; jedina komanda koju pokreće CI")
     everything.add_argument("--skip-site", action="store_true", help="preskoči izveštaj i izgradnju (testovi)")
+    release = sub.add_parser("release", help="izdanje podataka: zip sa izvorom, paketima i opisom")
+    release.add_argument("--version", required=True, help="verzija oblika vGGGG.MM.DD")
+    release.add_argument("--out", type=Path, default=None, help="gde se zip upisuje (podrazumevano _release)")
+    release.add_argument("--force", action="store_true", help="zameni postojeći zip iste verzije")
     return parser
 
 
@@ -741,6 +765,7 @@ def main(argv: list[str] | None = None) -> int:
         "edges": run_edges,
         "scan": run_scan,
         "review": run_review,
+        "release": run_release,
     }
     if args.command in GATES:
         return run_gate(args.command, args)

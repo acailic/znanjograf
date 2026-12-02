@@ -13,6 +13,7 @@ PAGE = """<!doctype html>
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../vendor/inter/inter-cyrillic.woff2" data-zg-font="cyr">
 <link rel="stylesheet" href="../css/zg.css">
 <script type="module" src="../js/pages/map.js"></script>
+<!--zg:head-->
 </head>
 <body data-pismo="lat" data-podaci="../podaci/">
 <main><p class="zg-noscript" id="zg-fallback" hidden><!--zg:static:common.fallback.file--></p></main>
@@ -28,6 +29,7 @@ STRINGS_JS = (
     "  greeting: `Zdravo, ${name}!`,\n"
     '  "common.fallback.file": "Znanjograf radi samo kad je otvoren sa servera.",\n'
     '  "common.noscript": "Znanjograf radi samo sa uključenim JavaScriptom.",\n'
+    '  "page.map.description": "Mapa znanja za probu.",\n'
     "};\n"
 )
 MATH = re.compile(r"\$[^$]*\$")
@@ -73,6 +75,21 @@ class BuildTest(unittest.TestCase):
         self.assertIn("Znanjograf radi samo kad je otvoren sa servera.", html)
         self.assertIn("Znanjograf radi samo sa uključenim JavaScriptom.", html)
         self.assertNotIn("<!--zg:static:", html)
+
+    def test_head_is_filled_from_strings_and_origin(self):
+        self.build()
+        latin = (self.out / "mapa" / "index.html").read_text(encoding="utf-8")
+        self.assertIn('<meta name="description" content="Mapa znanja za probu.">', latin)
+        self.assertIn('<link rel="canonical" href="https://znanjograf.com/mapa/">', latin)
+        self.assertNotIn("<!--zg:head-->", latin)
+        cyrillic = (self.out / "cir" / "mapa" / "index.html").read_text(encoding="utf-8")
+        self.assertIn('<link rel="canonical" href="https://znanjograf.com/cir/mapa/">', cyrillic)
+
+    def test_every_shell_carries_one_head_marker(self):
+        pages = [paths.SITE_SRC / "index.html", *sorted(paths.SITE_SRC.glob("*/index.html"))]
+        self.assertEqual(len(pages), 10)
+        for page in pages:
+            self.assertEqual(page.read_text(encoding="utf-8").count("<!--zg:head-->"), 1, page)
 
     def test_each_tree_preloads_only_its_own_font_subset(self):
         self.build()

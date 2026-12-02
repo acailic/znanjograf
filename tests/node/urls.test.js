@@ -5,7 +5,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  esc, fold, formatHash, hrefTo, pageHref, parseHash, resolveScript, searchKey, t, twinPath,
+  esc, fold, formatHash, hrefTo, initCommon, pageHref, parseHash, resolveScript, searchKey, t, twinPath,
 } from "../../site/js/common.js";
 import {
   DataError, bankOf, currentScript, dataBase, dataUrl, loadGrade, loadIndex, loadOutcomes,
@@ -208,6 +208,68 @@ test("pageHref is relative to the depth of the current page", () => {
   assert.equal(currentScript(), "lat");
   assert.equal(dataBase(), "podaci/");
   assert.equal(dataUrl("ishodi/g1-2026.lat.json"), "podaci/ishodi/g1-2026.lat.json");
+});
+
+test("pageHref climbs two levels from a topic page", () => {
+  globalThis.document = {
+    baseURI: "https://example.org/tema/mat-x/",
+    body: { dataset: { pismo: "lat", podaci: "../../podaci/" } },
+  };
+  try {
+    assert.equal(pageHref("mapa/"), "../../mapa/");
+    assert.equal(pageHref(""), "../../");
+  } finally {
+    delete globalThis.document;
+  }
+});
+
+/** The few DOM parts initCommon touches; enough to watch the description being written. */
+function standInPage(existing = null) {
+  const element = () => ({
+    id: "", className: "", textContent: "", innerHTML: "", href: "",
+    setAttribute() {}, addEventListener() {}, focus() {}, append() {}, prepend() {},
+    querySelector: () => ({ addEventListener() {} }),
+  });
+  const head = {
+    meta: existing,
+    querySelector: () => head.meta,
+    append(node) { head.meta = node; },
+  };
+  const body = element();
+  body.dataset = { pismo: "lat", page: "map", podaci: "podaci/" };
+  body.insertBefore = () => {};
+  return { page: { head, body, documentElement: {}, getElementById: () => null, createElement: element }, head };
+}
+
+function withStandIn(existing, run) {
+  const savedDocument = globalThis.document;
+  const savedLocation = globalThis.location;
+  const { page, head } = standInPage(existing);
+  globalThis.document = page;
+  globalThis.location = { hash: "" };
+  try {
+    run(head);
+  } finally {
+    if (savedDocument === undefined) delete globalThis.document;
+    else globalThis.document = savedDocument;
+    if (savedLocation === undefined) delete globalThis.location;
+    else globalThis.location = savedLocation;
+  }
+}
+
+test("initCommon keeps a description the build wrote", () => {
+  withStandIn({ name: "description", content: "Opis iz gradnje." }, (head) => {
+    initCommon();
+    assert.equal(head.meta.content, "Opis iz gradnje.");
+  });
+});
+
+test("initCommon writes the site description when the page has none", () => {
+  withStandIn(null, (head) => {
+    initCommon();
+    assert.equal(head.meta.name, "description");
+    assert.match(head.meta.content, /Znanjograf/);
+  });
 });
 
 test("hrefTo links to the review sheet and keeps the grade in the fragment", () => {

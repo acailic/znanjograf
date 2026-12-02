@@ -1,0 +1,5 @@
+{
+  "rule": "pointer",
+  "evidence": "Red preslikavanja vezuje temu za mesto u udžbeniku i mora da nosi pokazivač na izvor: vrstu izvora, mesto u knjizi ili u sadržaju i datum čitanja. Repozitorijum ne čuva nijedan tekst udžbenika: polje „chapter“ nosi samo kratak, činjenični naslov poglavlja, a ne prepisan sadržaj. Red bez pokazivača se odbija.",
+  "mappings": []
+}

@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 SITE_SRC = ROOT / "site"
 SITE_OUT = ROOT / "_site"
+SITE_ORIGIN = "https://znanjograf.com"
 
 SOURCES_FILE = DATA / "curriculum" / "sources.json"
 UNMAPPED_FILE = DATA / "curriculum" / "unmapped.json"
@@ -17,6 +19,19 @@ REVIEW_FILE = DATA / "review" / "teachers.json"
 LEDGER_FILE = DATA / "ledger.json"
 NOTATION_FILE = DATA / "lint" / "notation.json"
 DIGRAPHS_FILE = DATA / "lint" / "digraphs.json"
+
+
+def site_origin(root: Path | None = None) -> str:
+    """The absolute address of the site; an optional ``site.json`` at the root may override it."""
+    base = ROOT if root is None else Path(root)
+    try:
+        data = json.loads((base / "site.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return SITE_ORIGIN
+    origin = data.get("origin") if isinstance(data, dict) else None
+    if not isinstance(origin, str) or not origin.strip():
+        return SITE_ORIGIN
+    return origin.strip().rstrip("/")
 
 
 def classify_neighbors_file(root: Path | None = None) -> Path:

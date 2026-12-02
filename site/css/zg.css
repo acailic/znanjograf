@@ -994,6 +994,57 @@ html::-webkit-scrollbar-thumb:hover {
   opacity: 1;
 }
 
+/* The unlock trail: a bridge whose prerequisite is mastered draws itself open once, and the
+   mastered node gives one soft pulse. The final state is the plain rules above and below, so
+   a still reader sees the same map without motion. */
+.zg-edge--open {
+  stroke: var(--zg-ok);
+  stroke-width: 2.2;
+  opacity: 1;
+}
+
+.zg-unlock {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.zg-unlock-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.zg-unlock-lead,
+.zg-unlock-try {
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .zg-edge--open {
+    stroke-dasharray: 1;
+    animation: zg-hero-draw 0.7s ease backwards;
+  }
+
+  .zg-spark rect {
+    animation: zg-spark-pulse 0.9s ease;
+  }
+}
+
+@keyframes zg-spark-pulse {
+  0% {
+    stroke-width: 1.5;
+  }
+
+  40% {
+    stroke-width: 4;
+  }
+
+  100% {
+    stroke-width: 1.5;
+  }
+}
+
 .zg-props {
   margin: 0;
 }

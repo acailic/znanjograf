@@ -231,7 +231,40 @@ def run_built(issues: Issues, site_out: Path | None = None) -> int:
             for index, match in enumerate(_HTML_TEXT.finditer(html)):
                 checked += 1
                 _check_cyrillic(next(part for part in match.groups() if part is not None), f"{rel}:text[{index}]", issues)
+            checked += check_attributes(html, rel, issues)
     return checked
+
+
+# L8: values of these attributes are seen by a reader (screen reader, tooltip, search result),
+# and the build transliterates only page text, so prose in them must be caught here.
+_META_PROSE = re.compile(r'<meta\b[^>]*\b(?:name="description"|property="og:[^"]*")[^>]*\bcontent="([^"]*)"', re.I)
+_PROSE_ATTRIBUTE = re.compile(r'\b(aria-label|alt|title)="([^"]*)"', re.I)
+_MACHINE_VALUE = re.compile(
+    r"^(?:sr[-_](?:Latn|Cyrl)(?:_[A-Z]{2})?|website|article|noindex(?:,follow)?|https?://\S+|\d+; url=\S+)$",
+    re.I,
+)
+_LATIN_WORD = re.compile(r"[A-Za-zČĆŠŽĐčćšžđ]{3,}")
+
+
+def check_attributes(html: str, rel: str, issues: Issues) -> int:
+    """L8: no attribute of a Cyrillic page carries Latin prose. Returns how many values were read."""
+    checked = 0
+    for match in _META_PROSE.finditer(html):
+        checked += 1
+        _check_attribute("content", match.group(1), rel, issues)
+    for match in _PROSE_ATTRIBUTE.finditer(html):
+        checked += 1
+        _check_attribute(match.group(1), match.group(2), rel, issues)
+    return checked
+
+
+def _check_attribute(name: str, value: str, rel: str, issues: Issues) -> None:
+    value = value.strip()
+    if not value or _CYRILLIC.search(value) or _MACHINE_VALUE.match(value):
+        return
+    word = _LATIN_WORD.search(value)
+    if word:
+        issues.add(rel, "-", "L8-latin-attribute", f"„{name}“ nosi latinski tekst: „{value[:60]}“")
 
 
 _JS_LITERAL = re.compile(r"""(?:"((?:[^"\\\n]|\\.)*)"|'((?:[^'\\\n]|\\.)*)'|`((?:[^`\\\n]|\\.)*)`)(\s*:)?""")

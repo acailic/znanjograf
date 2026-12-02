@@ -459,7 +459,8 @@ class SchemaContractTest(unittest.TestCase):
     """Names and shapes the other gates import."""
 
     def test_record_kinds_and_required_fields(self):
-        self.assertEqual(set(schema.FIELDS), {"topic", "edge", "question", "choice", "outcome", "theme", "curriculum_ref"})
+        self.assertEqual(set(schema.FIELDS), {"topic", "edge", "question", "choice", "outcome", "theme", "curriculum_ref",
+                                              "publisher", "textbook_mapping", "textbook_source"})
         self.assertEqual({kind: fields - schema.REQUIRED[kind] for kind, fields in schema.FIELDS.items()}, {
             "topic": {"root_reason"},
             "edge": set(),
@@ -468,12 +469,15 @@ class SchemaContractTest(unittest.TestCase):
             "outcome": {"code", "level", "area", "unit"},
             "theme": {"area", "hours", "content", "page"},
             "curriculum_ref": set(),
+            "publisher": set(),
+            "textbook_mapping": {"edition", "page"},
+            "textbook_source": set(),
         })
         for kind in schema.FIELDS:
             self.assertLessEqual(schema.REQUIRED[kind], schema.FIELDS[kind])
 
     def test_enums(self):
-        self.assertEqual(set(schema.ENUMS), {"area", "kind", "level", "type", "strength", "match", "outcome_level"})
+        self.assertEqual(set(schema.ENUMS), {"area", "kind", "level", "type", "strength", "match", "outcome_level", "source_kind"})
         self.assertEqual(schema.ENUMS["area"], {"numbers", "geometry", "data"})
         self.assertEqual(schema.ENUMS["kind"], {"concept", "procedure", "problem", "reasoning"})
         self.assertEqual(schema.ENUMS["level"], {"basic", "standard"})
@@ -481,6 +485,7 @@ class SchemaContractTest(unittest.TestCase):
         self.assertEqual(schema.ENUMS["strength"], {"hard", "soft"})
         self.assertEqual(schema.ENUMS["match"], {"exact", "partial"})
         self.assertEqual(schema.ENUMS["outcome_level"], {"basic", "medium", "advanced"})
+        self.assertEqual(schema.ENUMS["source_kind"], {"book", "toc"})
 
     def test_id_patterns(self):
         self.assertRegex("mat-sabiranje-do-20", schema.TOPIC_ID)

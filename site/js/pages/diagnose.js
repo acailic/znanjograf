@@ -21,6 +21,8 @@ import { apply, createSession, extend, next, reduce, summarise } from "../engine
 import { verdictOf } from "../engine/verdict.js";
 import { addMiss, markActivity, mergeMastery } from "../learn.js";
 import { KEYS, clearSession, loadActivity, loadHistory, loadMastery, loadNotebook, loadSession, pushHistory, saveActivity, saveMastery, saveNotebook, saveSession } from "../storage.js";
+import { newlyUnlocked } from "../unlock.js";
+import { mountUnlock } from "../ui/celebrate.js";
 import { feedbackMarkup, renderQuestion, wireQuestion } from "../ui/question.js";
 import { progressMarkup } from "../ui/progress.js";
 import { mountResult, outcomeItemMarkup, shareBoxMarkup } from "../ui/result.js";
@@ -663,7 +665,11 @@ function showResult(session, { shared = false } = {}) {
   const summary = summarise(session.state);
   const demo = !persistable(session);
   // The verdicts color the map from now on; a shared or demo result changes nothing on this device.
-  if (!shared && !demo) saveMastery(mergeMastery(loadMastery(), statusesOf(session.state), Date.now()));
+  const before = loadMastery();
+  const after = mergeMastery(before, statusesOf(session.state), Date.now());
+  if (!shared && !demo) saveMastery(after);
+  // A bridge opens only for what this run genuinely made ready; a replay opens nothing.
+  const unlocked = !shared && !demo ? newlyUnlocked(graph, before, after) : [];
   // Stopped at a pause: the diagnosis can be taken up again where it left off.
   const resumable = !shared && !demo && next(session.state).kind === "paused";
   const disclaimer = t(session.log.length === 1 ? "diag.result.disclaimer.one" : "diag.result.disclaimer.many", { n: session.log.length });
@@ -673,6 +679,7 @@ function showResult(session, { shared = false } = {}) {
   <p class="zg-hint">${esc(disclaimer)}</p>
   ${demo ? `<p class="zg-note">${esc(t("diag.demo.result.text"))}</p>` : shared ? `<p class="zg-note">${esc(t("diag.result.shared.text"))}</p>` : `<p class="zg-note zg-note-ok" role="status">${esc(t("diag.result.saved"))}</p>`}
   ${resumable ? note("diag.result.stopped") : ""}
+  ${unlocked.length > 0 ? `<div data-zg-unlock></div>` : ""}
   <div class="zg-section" data-zg-result></div>
   <div class="zg-actions">
     ${resumable ? `<button type="button" class="zg-btn zg-btn-primary" data-zg-resume>${esc(t("diag.result.resume"))}</button>` : ""}
@@ -681,6 +688,7 @@ function showResult(session, { shared = false } = {}) {
     ${shared ? "" : demo ? `<button type="button" class="zg-btn zg-btn-secondary" data-zg-demo-again>${esc(t("diag.demo.again"))}</button>` : `<button type="button" class="zg-btn zg-btn-secondary" data-zg-again>${esc(t("diag.result.again"))}</button>`}
   </div>
 </div>`;
+  if (unlocked.length > 0) mountUnlock(main.querySelector("[data-zg-unlock]"), { ids: unlocked, index });
   mountResult(main.querySelector("[data-zg-result]"), summary, index, session.engine.gradeData, {
     onShare: () => share(session),
     onPrint: () => window.print(),

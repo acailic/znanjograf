@@ -659,6 +659,14 @@ Transliteracija bez rečnika čita svaki par kao jedno slovo, pa pogrešna klasi
 | `V10-dollar` | neparan broj znakova `$` u tekstu, ili prazna formula `$…$` |
 | `V11-alias-chain` | alias je cilj drugog aliasa |
 | `V11-alias-target` | vrednost aliasa nije neprazan niz postojećih tema |
+| `V12-chapter-shape` | `chapter` je duži od 80 znakova, sadrži `$` ili prelom reda |
+| `V12-duplicate` | isti red preslikavanja naveden je više puta |
+| `V12-grade-mismatch` | razred u redu nije razred teme koju red navodi |
+| `V12-mappings-shape` | polje `mappings` nije niz |
+| `V12-publisher-unknown` | `publisher` nije id nijednog izdavača iz `publishers.json` |
+| `V12-publishers-shape` | id izdavača nije mala latinična reč s crticama ili se ponavlja |
+| `V12-source-pointer` | `source.pointer` nedostaje ili je prazan, ili `source.retrieved` nije stvaran datum |
+| `V12-topic-missing` | `topic` ne postoji |
 
 ### `verify`
 
@@ -684,6 +692,7 @@ Transliteracija bez rečnika čita svaki par kao jedno slovo, pa pogrešna klasi
 | `L5-length` | tekst zadatka ili objašnjenje je duže od dozvoljenog |
 | `L6-near-duplicate` | naziv teme isti je kao ili skoro isti kao naziv druge teme |
 | `L7-mixed-script` | reč meša ćirilicu i latinicu, ili je srpska reč ostala na latinici u ćiriličnom tekstu |
+| `L8-latin-attribute` | obeležje ćirilične stranice (`aria-label`, `alt`, `title`, opis ili Open Graph) nosi latinski tekst |
 
 Pravila `lint` čitaju ove tekstove: kod teme `name`, `summary`, `unit`, `root_reason` i `mastery`; kod grane `reason`; kod zadatka `prompt`, `explanation`, tekst ponuda i `alt` slike; kod teme programa `name` i `content`; kod ishoda `text` i `unit`; kod pregleda `name`, `role` i `note`.
 
@@ -700,11 +709,19 @@ Pored stranica iz `site/`, izgradnja piše:
 ```
 _site/
   manifest.json
+  sitemap.xml
+  robots.txt
   podaci/
     index.lat.json
     gN.lat.json
     ishodi/<izdanje>.lat.json
+  tema/
+    index.html
+    <id>/index.html
   cir/
+    tema/
+      index.html
+      <id>/index.html
     podaci/
       index.cyr.json
       gN.cyr.json
@@ -714,6 +731,8 @@ _site/
 - `gN` je po jedan paket za svaki razred iz `meta.json` (`g1.lat.json`, `g2.lat.json`…), a `ishodi/` nosi po jedan paket za svako izdanje.
 - Latinični paketi imaju nastavak `.lat.json` i stoje u `_site/podaci/`; ćirilični imaju nastavak `.cyr.json` i stoje u `_site/cir/podaci/`.
 - `_site/cir/` je celo stablo sajta na ćirilici; naslovi i tekstovi stranica i sve rečenice interfejsa su transliterovani, a veze unutar njega ostaju u `cir/`.
+- `tema/<id>/index.html` je statična stranica teme; nosi kanonsku adresu, parove `hreflang` za oba pisma, opis, Open Graph i JSON-LD. Stari id iz `aliases` dobija svoju stranicu: s jednim ciljem nosi kanonsku adresu tog cilja i trenutno preusmerenje, bez `noindex`; s više ciljeva nosi `noindex` i veze ka svima, bez kanonske adrese.
+- `sitemap.xml` nabraja sve indeksirane stranice oba pisma s `hreflang` parovima; `robots.txt` upućuje na njega.
 - `manifest.json` nosi `data` (heš latiničnog indeksnog paketa), `script` (heš izvornih fajlova sajta) i `built` (vreme izgradnje).
 
 | Paket | Šta sadrži |
@@ -733,3 +752,54 @@ _site/
 - **Vrednosti nabrajanja nikad se ne transliterišu.** `numeric`, `choice`, `basic`, `standard`, `hard`, `soft`, `exact`, `partial` i ostale iste su u oba paketa, pa se motor ponaša isto u oba pisma.
 - Reč koja sadrži slovo koje srpski nema (`x`, `y`, `q`, `w`) ili veliko slovo usred reči (akronimi, `JavaScript`) ostaje na latinici.
 - **U paketima nema** `root_reason`, `reason` grana, `check`, `data/curriculum/unmapped.json`, `data/curriculum/sources.json`, `notes` izdanja ni `data/ledger.json`.
+
+## 19. `textbooks/publishers.json` i `textbooks/mappings.json`
+
+`data/textbooks/publishers.json` je zatvoren spisak izdavača čije se knjige smeju navesti:
+
+```json
+{"publishers": [{"id": "klett", "name": "Klett"}]}
+```
+
+`data/textbooks/mappings.json` preslikava temu na mesto u udžbeniku:
+
+```json
+{
+  "rule": "pointer",
+  "evidence": "Red mora da nosi pokazivač na izvor; repozitorijum ne čuva tekst udžbenika.",
+  "mappings": [
+    {
+      "topic": "mat-brojevi-do-10",
+      "publisher": "klett",
+      "grade": 1,
+      "edition": "2024",
+      "chapter": "Brojevi do 10",
+      "page": 12,
+      "source": {"kind": "book", "pointer": "udžbenik, str. 12", "retrieved": "2026-12-02"}
+    }
+  ]
+}
+```
+
+- Obavezno je `topic`, `publisher`, `grade`, `chapter` i `source`; opciono `edition` i `page`.
+- `source.kind` je `book` (knjiga) ili `toc` (sadržaj); `source.pointer` je mesto u knjizi ili sadržaju; `source.retrieved` je datum čitanja.
+- **Red bez pokazivača se odbija.** `chapter` je kratak, činjenični naslov poglavlja (do 80 znakova, bez `$`), pa se tekst udžbenika ne može prepisati.
+- Pravila su `V12-…` u tabeli iz §17. Danas je `mappings` prazan: šema postoji da bi se redovi dodavali s izvorom, a ne da bi se prepisivali udžbenici.
+
+## 20. Izdanje podataka
+
+`python3 -m zg release --version vGGGG.MM.DD` prvo pušta sve kapije (`python3 -m zg all`); ako neka padne, ispisuje `izdanje odbijeno` i ne piše zip. Zatim pravi `znanjograf-podaci-<verzija>.zip` u `_release/` (ili u `--out`):
+
+```
+znanjograf-podaci-vGGGG.MM.DD/
+  PODACI.md
+  LICENSE-DATA
+  CITATION.cff
+  izvor/data/**/*.json
+  lat/podaci/**
+  cir/podaci/**
+```
+
+- Zip je deterministički: isti sadržaj uvek daje iste bajtove (fiksno vreme unosa, sortiran spisak); postojeći zip iste verzije odbija se bez `--force`.
+- `PODACI.md` je na srpskoj latinici; brojevi u njemu dolaze iz `zg report`, a stanje provera po razredima iz `zg status`. Sadrži licencu, red za citiranje i upozorenje da sadržaj nije pregledao nastavnik.
+- Izdanje se objavljuje tagom `v*`: `.github/workflows/release.yml` gradi sajt, pravi zip i objavljuje ga kao GitHub Release.

@@ -16,7 +16,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from zg import corpus as corpus_module
-from zg import jsonio, ledger, paths, wording
+from zg import jsonio, ledger, meta, paths, topicpage, wording
 from zg.mathcheck import parse_answer, rational
 from zg.translit import rules as translit
 
@@ -33,9 +33,13 @@ _JS_INTERP = re.compile(r"(\$\{[^}]*\})")  # the capturing group keeps each ${�
 # The static text of a page: its title, its <noscript> sentence and the fallback inside <main>
 # that the page script replaces (it must be readable before, or without, the script).
 _HTML_TEXT = re.compile(r"(<(?:title|noscript|main)\b[^>]*>)(.*?)(</(?:title|noscript|main)>)", re.S | re.I)
+_TITLE_TEXT = re.compile(r"<title\b[^>]*>(.*?)</title>", re.S | re.I)
 # A page carries this mark where the notice about unfinished content belongs (right after the
 # header). The build replaces it with the notice, or with nothing once every grade has questions.
 DRAFT_MARK = "<!--zg:draft-->"
+# A page carries this mark in its head where the build writes the description, canonical link,
+# alternates between the scripts, Open Graph tags and JSON-LD.
+HEAD_MARK = "<!--zg:head-->"
 # The notice as the build writes it: a note, read once, in reading order (it is no landmark).
 DRAFT_BLOCK = '<div class="zg-wrap zg-draft" role="note"><p class="zg-note zg-note-warn">{notice}</p></div>\n'
 # A shell carries one font preload per script; each tree keeps only its own, so the Cyrillic
@@ -59,15 +63,21 @@ def build_site(root: Path | str | None = None, out: Path | str | None = None, si
         shutil.rmtree(out)
     notice = draft_notice(corpus)
     passed = _passed(corpus)
+    origin = paths.site_origin(root)
     notices = {LAT: notice, CYR: None if notice is None else translit.to_cyrillic(notice, corpus.lexicon)}
     for target, script in ((out, LAT), (out / MIRROR, CYR)):
         _copy_site(source, target)
         _fill_static_text(target)
         if script == CYR:
             _adapt_tree(target, corpus.lexicon)
+        _write_pages(target, corpus, script, passed, origin)
+        _fill_head(target, script, origin, corpus)
         _fill_fonts(target, script)
         _fill_draft(target, notices[script])
         _write_bundles(target / DATA_DIR, corpus, script, passed)
+    pages = meta.sitemap_urls(corpus, origin)
+    (out / "sitemap.xml").write_text(meta.sitemap_xml(pages), encoding="utf-8")
+    (out / "robots.txt").write_text(meta.robots_txt(origin), encoding="utf-8")
     manifest = {"data": jsonio.sha256_obj(_index(corpus, _keep, passed)), "script": _script_hash(source), "built": _now()}
     jsonio.dump(manifest, out / MANIFEST)
     return manifest
@@ -168,6 +178,22 @@ def _fill_fonts(target: Path, script: str) -> None:
             file.write_text(updated, encoding="utf-8")
 
 
+def _has_string(source: str, key: str) -> bool:
+    return re.search(rf'(?m)^\s*(?:"{re.escape(key)}"|{re.escape(key)}): "', source) is not None
+
+
+def _string_values(source: str, keys, where: str = "strings.js") -> dict[str, str]:
+    """The values of ``keys`` as strings.js writes them: one quoted key and one plain value per line."""
+    values = {}
+    for key in keys:
+        pattern = rf'(?m)^\s*(?:"{re.escape(key)}"|{re.escape(key)}): "([^"\\\n]*)",?$'
+        match = re.search(pattern, source)
+        if match is None:
+            raise ValueError(f"{where}: nedostaje tekst za ključ {key}")
+        values[key] = match.group(1)
+    return values
+
+
 def _fill_static_text(target: Path) -> None:
     """Expand shell-message markers from strings.js before building either script tree."""
     files = list(target.rglob("*.html"))
@@ -181,13 +207,7 @@ def _fill_static_text(target: Path) -> None:
     if not strings_file.is_file():
         raise ValueError(f"{strings_file}: nedostaje izvor statičkih poruka")
     source = strings_file.read_text(encoding="utf-8")
-    values = {}
-    for key in STATIC_TEXT_MARKERS.values():
-        pattern = rf'(?m)^\s*(?:"{re.escape(key)}"|{re.escape(key)}): "([^"\\\n]*)",?$'
-        match = re.search(pattern, source)
-        if match is None:
-            raise ValueError(f"{strings_file}: nedostaje tekst za ključ {key}")
-        values[key] = match.group(1)
+    values = _string_values(source, STATIC_TEXT_MARKERS.values(), str(strings_file))
 
     for file in files:
         content = file.read_text(encoding="utf-8")
@@ -211,6 +231,91 @@ def _adapt_tree(target: Path, lexicon: dict[str, str]) -> None:
     strings = target / "js" / "strings.js"
     if strings.exists():
         strings.write_text(_translit_js_strings(strings.read_text(encoding="utf-8"), lexicon), encoding="utf-8")
+
+
+def _fill_head(target: Path, script: str, origin: str, corpus: corpus_module.Corpus) -> None:
+    """Put the head block where each page carries ``HEAD_MARK`` (see zg/meta.py)."""
+    strings_file = target / "js" / "strings.js"
+    source = None
+    text = _text_factory(script, corpus.lexicon)
+    for file in target.rglob("*.html"):
+        content = file.read_text(encoding="utf-8")
+        if HEAD_MARK not in content:
+            continue
+        if source is None:
+            if not strings_file.is_file():
+                raise ValueError(f"{strings_file}: nedostaje izvor opisa stranica")
+            source = strings_file.read_text(encoding="utf-8")
+        rel = file.relative_to(target).as_posix()
+        title = _TITLE_TEXT.search(content)
+        page_title = html.unescape(title.group(1)) if title else ""
+        canonical, alternates = None, True
+        if rel.startswith("tema/"):
+            description, jsonld, canonical, alternates = _tema_head(rel, source, str(strings_file), corpus, text, origin, script)
+        else:
+            page = meta.page_id(rel)
+            if page is None:
+                raise ValueError(f"{file}: nepoznata stranica za {HEAD_MARK}")
+            key = f"page.{page}.description"
+            description = _string_values(source, (key,), str(strings_file))[key]
+            jsonld = None
+            if page in meta.JSONLD_PAGES:
+                site = _string_values(source, ("site.name", "site.description"), str(strings_file))
+                jsonld = meta.jsonld_page(origin, script, site["site.name"], site["site.description"])
+        block = meta.head_markup(rel, page_title, description, script, origin, jsonld, text,
+                                 canonical=canonical, alternates=alternates)
+        file.write_text(content.replace(HEAD_MARK, block), encoding="utf-8")
+
+
+def _tema_head(rel: str, source: str, where: str, corpus: corpus_module.Corpus, text, origin: str,
+               script: str) -> tuple[str, dict | None, str | None, bool]:
+    """The description, JSON-LD and canonical overrides of a generated topic page, a hub or an alias page."""
+    if rel == "tema/index.html":
+        description = _string_values(source, ("topic.hub.description",), where)["topic.hub.description"]
+        return description, None, None, True
+    topic_id = rel.split("/")[1]
+    if topic_id in corpus.topics:
+        labels = _string_values(source, ("topic.meta.description", "topic.hub.title"), where)
+        topic = corpus.topics[topic_id]
+        description = topicpage.fill_template(labels["topic.meta.description"], {
+            "name": text(topic.get("name") or ""),
+            "grade": topic.get("grade") or "",
+            "unit": text(topic.get("unit") or ""),
+        })
+        return description, topicpage.jsonld_topic(topic, origin, script, labels["topic.hub.title"]), None, True
+    if topic_id in corpus.aliases:
+        description = _string_values(source, ("topic.alias.description",), where)["topic.alias.description"]
+        targets = corpus.aliases[topic_id]
+        if isinstance(targets, list) and len(targets) == 1 and targets[0] in corpus.topics:
+            prefix = "/cir" if script == "cyr" else ""
+            return description, None, f"{origin}{prefix}/tema/{targets[0]}/", False
+        return description, None, "", False
+    raise ValueError(f"{rel}: nepoznata stranica teme")
+
+
+def _write_pages(target: Path, corpus: corpus_module.Corpus, script: str, passed: dict, origin: str) -> None:
+    """Write one static page per topic, a page per alias and the hub (see zg/topicpage.py)."""
+    strings_file = target / "js" / "strings.js"
+    if not strings_file.is_file():
+        return
+    source = strings_file.read_text(encoding="utf-8")
+    if not _has_string(source, "topic.title"):
+        return  # a tree whose site has no topic sentences gets no generated pages
+    labels = _string_values(source, topicpage.TOPIC_KEYS, str(strings_file))
+    text = _text_factory(script, corpus.lexicon)
+    records = topicpage.records(corpus, passed)
+    for record in records.values():
+        file = target / "tema" / record["id"] / "index.html"
+        file.parent.mkdir(parents=True, exist_ok=True)
+        file.write_text(topicpage.page_html(record, records, labels, script, text), encoding="utf-8")
+    for alias, targets in sorted(corpus.aliases.items()):
+        if not isinstance(targets, list) or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", alias):
+            raise ValueError(f"alias „{alias}“ nije bezbedan za adresu stranice")
+        file = target / "tema" / alias / "index.html"
+        file.parent.mkdir(parents=True, exist_ok=True)
+        file.write_text(topicpage.alias_html(alias, targets, records, labels, script, text), encoding="utf-8")
+    hub = target / "tema" / "index.html"
+    hub.write_text(topicpage.hub_html(records, labels, script, text), encoding="utf-8")
 
 
 def _translit_js_strings(text: str, lexicon: dict[str, str]) -> str:

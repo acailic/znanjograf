@@ -76,6 +76,28 @@ class MirrorBuildTest(unittest.TestCase):
     def test_nothing_is_checked_when_nothing_is_built(self):
         self.assertEqual(text.run_built(Issues(), Path(self.tmp.name) / "no-site"), 0)
 
+    def write_page(self, html):
+        file = self.out / "cir" / "tema" / "mat-x" / "index.html"
+        file.parent.mkdir(parents=True, exist_ok=True)
+        file.write_text(html, encoding="utf-8")
+
+    def test_latin_prose_in_an_attribute_of_a_cyrillic_page_is_reported(self):
+        self.write_page('<html lang="sr-Cyrl"><body><h1 aria-label="Tema">Тема</h1><img alt="Brojevi do 10"></body></html>')
+        issues = Issues()
+        text.run_built(issues, self.out)
+        self.assertEqual({(issue.path, issue.code) for issue in issues}, {("cir/tema/mat-x/index.html", "L8-latin-attribute")})
+        self.assertEqual(len(issues), 2)
+
+    def test_machine_attributes_and_cyrillic_prose_are_not_reported(self):
+        self.write_page(
+            '<html lang="sr-Cyrl"><head><meta property="og:locale" content="sr_Cyrl_RS">'
+            '<meta property="og:type" content="website"><meta name="viewport" content="width=device-width, initial-scale=1">'
+            '<meta name="description" content="Тема Бројеви"></head><body aria-label="Тема"></body></html>'
+        )
+        issues = Issues()
+        text.run_built(issues, self.out)
+        self.assertEqual(list(issues), [])
+
     def test_lint_runs_the_mirror_check_only_for_the_repository_itself(self):
         issues = Issues()
         text.run(Corpus.from_raw("math", self.raw), issues)  # an in-memory corpus has no site

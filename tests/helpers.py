@@ -23,6 +23,8 @@ def fixture_raw() -> RawCorpus:
         sources=copy.deepcopy(raw.SOURCES),
         lexicon=dict(raw.DIGRAPHS),
         notation=copy.deepcopy(raw.NOTATION),
+        publishers=copy.deepcopy(raw.PUBLISHERS),
+        textbooks=copy.deepcopy(raw.TEXTBOOKS),
     )
 
 
@@ -71,6 +73,10 @@ def write_corpus(root: Path, raw_corpus: RawCorpus) -> Path:
     jsonio.dump(raw_corpus.unmapped, root / "data" / "curriculum" / "unmapped.json")
     jsonio.dump({"topics": raw_corpus.registry}, root / "data" / "registry.json")
     jsonio.dump(raw_corpus.aliases, root / "data" / "aliases.json")
+    if raw_corpus.publishers is not None:
+        jsonio.dump(raw_corpus.publishers, root / "data" / "textbooks" / "publishers.json")
+    if raw_corpus.textbooks is not None:
+        jsonio.dump(raw_corpus.textbooks, root / "data" / "textbooks" / "mappings.json")
     jsonio.dump(raw_corpus.lexicon, root / "data" / "lint" / "digraphs.json")
     if raw_corpus.notation is not None:
         jsonio.dump(raw_corpus.notation, root / "data" / "lint" / "notation.json")

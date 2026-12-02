@@ -361,3 +361,43 @@ class CliTest(unittest.TestCase):
         self.assertEqual(code, 1)
         # the list is now right; what remains is the topic I emptied, which is a different rule
         self.assertEqual([line.split(": ")[-2] for line in out.splitlines() if line.startswith("data/")], ["V7-topic-without-outcome"])
+
+
+class ReleaseCliTest(unittest.TestCase):
+    """The release command refuses a site that is not current and writes a dated zip when it is."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = helpers.write_corpus(Path(self.tmp.name), helpers.fixture_raw())
+        (self.root / "LICENSE-DATA").write_text("CC BY 4.0\n", encoding="utf-8")
+
+    def run_cli(self, *argv):
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            code = cli.main(list(argv))
+        return code, output.getvalue()
+
+    def prepare(self):
+        (self.root / "README.md").write_text("# Probni README\n", encoding="utf-8")
+        self.assertEqual(self.run_cli("--root", str(self.root), "report", "--write")[0], 0)
+        self.assertEqual(self.run_cli("--root", str(self.root), "build")[0], 0)
+
+    def test_a_stale_site_refuses_the_release(self):
+        code, out = self.run_cli("--root", str(self.root), "release", "--version", "v2026.12.02")
+        self.assertEqual(code, 1, out)
+        self.assertIn("izdanje odbijeno", out)
+        self.assertFalse((self.root / "_release").exists())
+
+    def test_a_current_site_makes_the_zip(self):
+        self.prepare()
+        code, out = self.run_cli("--root", str(self.root), "release", "--version", "v2026.12.02")
+        self.assertEqual(code, 0, out)
+        self.assertIn("upisano:", out)
+        self.assertTrue((self.root / "_release" / "znanjograf-podaci-v2026.12.02.zip").is_file())
+
+    def test_a_bad_version_stops_before_the_gates(self):
+        code, out = self.run_cli("--root", str(self.root), "release", "--version", "x")
+        self.assertEqual(code, 1, out)
+        self.assertIn("oblik", out)
+        self.assertFalse((self.root / "_release").exists())

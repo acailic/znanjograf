@@ -249,6 +249,9 @@ REGISTRY = [record["id"] for grade in GRADES for record in TOPICS[grade]]
 
 ALIASES = {"mat-brojevi": ["mat-brojevi-do-10"]}
 
+PUBLISHERS = {"publishers": [{"id": "klett", "name": "Klett"}]}
+TEXTBOOKS = {"rule": "pointer", "evidence": "Probni red nosi pokazivač na izvor i ne čuva tekst knjige.", "mappings": []}
+
 UNMAPPED: dict[str, str] = {}
 
 SOURCES = {

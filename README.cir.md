@@ -1,7 +1,7 @@
 # Знањограф
 
 [![CI](https://github.com/acailic/znanjograf/actions/workflows/ci.yml/badge.svg)](https://github.com/acailic/znanjograf/actions/workflows/ci.yml)
-[![Сајт](https://img.shields.io/badge/sajt-acailic.github.io%2Fznanjograf-2ea44f)](https://acailic.github.io/znanjograf/)
+[![Сајт](https://img.shields.io/badge/sajt-znanjograf.com-2ea44f)](https://znanjograf.com/)
 [![Код: MIT](https://img.shields.io/badge/kod-MIT-blue)](LICENSE)
 [![Подаци: CC BY 4.0](https://img.shields.io/badge/podaci-CC%20BY%204.0-lightgrey)](LICENSE-DATA)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-3776ab)](https://www.python.org/)
@@ -9,7 +9,7 @@
 
 Дијагностички граф знања из математике за основну школу у Србији (1–8. разред): теме, везе које кажу шта треба знати пре чега, банка задатака и дијагностика која од изабране теме одлази уназад док не нађе највероватније место где је знање пукло.
 
-**[Отвори сајт →](https://acailic.github.io/znanjograf/)** · [Мапа знања](https://acailic.github.io/znanjograf/mapa/) · [Дијагностика](https://acailic.github.io/znanjograf/dijagnostika/) · [Преглед разреда](https://acailic.github.io/znanjograf/razred/) · [О пројекту](https://acailic.github.io/znanjograf/o-projektu/) · [Пријави грешку](https://github.com/acailic/znanjograf/issues/new/choose) · [README на ћирилици](README.cir.md)
+**[Отвори сајт →](https://znanjograf.com/)** · [Мапа знања](https://znanjograf.com/mapa/) · [Дијагностика](https://znanjograf.com/dijagnostika/) · [Преглед разреда](https://znanjograf.com/razred/) · [О пројекту](https://znanjograf.com/o-projektu/) · [Пријави грешку](https://github.com/acailic/znanjograf/issues/new/choose) · [README на ћирилици](README.cir.md)
 
 Сајт ради у прегледачу, без налога и без инсталације, на латиници и на ћирилици.
 
@@ -50,6 +50,12 @@
 <!-- /zg:stats -->
 
 „Исходи програма“ су исходи наставног програма уписани у репозиторијум. Тема сме да стоји само с бар два основна и два стандардна задатка, а одговор сваког задатка алат посебно израчуна и пореди с уписаним; ако се не поклапа, провера пада.
+
+## Преузимање података
+
+Свако издање података је један зип на [страници издања](https://github.com/acailic/znanjograf/releases/latest): у њему су извор из `data/`, спремљени пакети у оба писма и `PODACI.md` с бројевима и стањем провера. Верзија има облик `vGGGG.MM.DD`, а друго издање истог дана додаје `.N`.
+
+Исти садржај доступан је и кроз сајт: свака тема има своју страницу под `/tema/` (на латиници и на `/cir/tema/`), а `sitemap.xml` набраја све странице оба писма.
 
 ## Како се покреће
 

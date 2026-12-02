@@ -157,9 +157,10 @@ export function twinPath(pagePath, rootPath, target) {
 
 // ----- links -------------------------------------------------------------------------------
 
-/** The path from this page to `path` in the same tree: "../mapa/" from a subpage, "mapa/" from the root. */
+/** The path from this page to `path` in the same tree: "../mapa/" from a subpage, "../../mapa/" two levels down. */
 export function pageHref(path = "") {
-  return /^\.\.[/\\]/.test(dataBase()) ? `../${path}` : path;
+  const prefix = /^(?:\.\.[/\\])+/.exec(String(dataBase()));
+  return prefix === null ? path : `${prefix[0].replace(/\\/g, "/")}${path}`;
 }
 
 /** The folder of the tree the page is in, taken from where the page says the bundles are. */
@@ -325,17 +326,14 @@ function buildChrome(script, pageId) {
   header.querySelector("[data-zg-clear]").addEventListener("click", onClear);
 }
 
-/** The sentence a search engine shows under the title. The page sets it, so that it follows the script. */
+/** The sentence a search engine shows under the title, unless the build has already written one for this page. */
 function setDescription(text) {
   const head = document.head;
-  if (!head) return;
-  let meta = head.querySelector('meta[name="description"]');
-  if (!meta) {
-    meta = document.createElement("meta");
-    meta.name = "description";
-    head.append(meta);
-  }
+  if (!head || head.querySelector('meta[name="description"]')) return;
+  const meta = document.createElement("meta");
+  meta.name = "description";
   meta.content = text;
+  head.append(meta);
 }
 
 /**

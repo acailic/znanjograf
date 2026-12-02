@@ -426,3 +426,15 @@ column, text at about 1 px) and the useful content four screens down. What chang
 - Deviation from this plan: the story stage is 180 vh, not 140 vh. At 140 vh the scroll range is
   only 40 vh, so each of the five beats lasted about 8 vh of scrolling and a wheel notch skipped
   beats; 180 vh keeps one beat per notch and is still 30 % shorter than the original 260 vh.
+
+## Unlock trail (2026-12-02)
+
+A follow-up feature on the same seams: mastering a topic visibly opens bridges to what it
+unlocks. Readiness follows hard prerequisites only (`site/js/unlock.js`, pure, tested); the
+result screen counts what a run genuinely opened (`ui/celebrate.js`, before/after diff, so a
+replay, a shared link and a demo celebrate nothing), the notebook says what a graduation
+opened, the map marks locked/unlocked dependents in words and draws open edges once, and the
+landing carries a "ready to try" pill and a per-grade milestone. All motion lives under
+`prefers-reduced-motion: no-preference`; the spark is guarded by a per-page Set so zoom and
+depth redraws never re-pulse. Verified end-to-end in the built site in both scripts; the
+checks and their gaps are recorded in `docs/pristupacnost.md` and the changelog.

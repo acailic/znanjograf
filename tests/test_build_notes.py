@@ -24,6 +24,7 @@ STRINGS_JS = (
     "export const strings = {\n"
     '  "common.fallback.file": "Znanjograf radi samo kad je otvoren sa servera.",\n'
     '  "common.noscript": "Znanjograf radi samo sa uključenim JavaScriptom.",\n'
+    '  "page.map.description": "Mapa znanja za probu.",\n'
     "};\n"
 )
 EDGE = "mat-sabiranje-do-10>mat-brojevi-do-10"

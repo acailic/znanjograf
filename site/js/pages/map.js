@@ -9,6 +9,7 @@ import { centerCamera, chainToRoot, expand, fitCamera, neighbourInDirection, pan
 import { mount as mountGraph } from "../graph-view.js";
 import { layout } from "../layout.js";
 import { KEYS } from "../storage.js";
+import { lockedPrereqs, readyIds } from "../unlock.js";
 import { displayAnswer, renderMath, renderPrompt } from "../ui/question.js";
 import { outcomeItemMarkup } from "../ui/result.js";
 import { dotMarkup, legendMarkup, progressMarkup, verdictsOf } from "../ui/mastery.js";
@@ -33,6 +34,8 @@ let query = ""; // what the search box holds
 let opened = new Map(); // groups of the list the reader opened or closed by hand
 let ticket = 0; // guards the parts of the panel that arrive later
 let mastery = {}; // topic id -> the last verdict stored in this browser
+let ready = new Set(); // topics whose every hard prerequisite is mastered
+const sparked = new Set(); // mastered nodes that already pulsed once on this page
 let edgeReasons = {}; // "topic>requires" -> why the dependent topic needs the prerequisite
 let passedEdges = null; // the edges the ledger holds a current review for; null when the data has no ledger
 
@@ -59,7 +62,7 @@ async function boot() {
   }
   window.addEventListener("hashchange", () => render(true));
   // A diagnosis in another tab (or a cleared history) changes the colours of the map.
-  window.addEventListener("zg:cleared", () => render());
+  window.addEventListener("zg:cleared", () => { sparked.clear(); render(); });
   window.addEventListener("storage", (event) => {
     if (event.key === null || event.key === KEYS.mastery || event.key === KEYS.notebook) render();
   });
@@ -134,6 +137,7 @@ function render() {
   const before = selectedId();
   params = parseHash(location.hash);
   mastery = verdictsOf();
+  ready = readyIds(graph, mastery);
   // The panel takes the focus when the fragment newly names a topic.
   const moveFocus = selectedId() !== null && selectedId() !== before;
   main.innerHTML = `<div class="zg-wrap">
@@ -230,13 +234,32 @@ function renderList() {
 
 // ----- the panel -------------------------------------------------------------------------------
 
-function edgeList(edges, emptyKey, reasonOf) {
+function edgeList(edges, emptyKey, reasonOf, stateOf = () => ({})) {
   if (edges.length === 0) return `<p class="zg-hint">${esc(t(emptyKey))}</p>`;
   const items = edges.map((edge) => {
     const reason = reasonOf(edge.id);
-    return `<li class="zg-edge"><span class="zg-edge-head"><a class="zg-topiclink" href="${esc(topicHref(edge.id))}">${esc(byId.get(edge.id)?.name ?? edge.id)}</a><span class="zg-badge">${esc(t(STRENGTH_KEYS[edge.strength] ?? "strength.soft"))}</span></span>${reason ? `<p class="zg-hint zg-edge-reason">${renderMath(reason)}</p>` : ""}</li>`;
+    const { badge = "", hint = "" } = stateOf(edge);
+    return `<li class="zg-edge"><span class="zg-edge-head"><a class="zg-topiclink" href="${esc(topicHref(edge.id))}">${esc(byId.get(edge.id)?.name ?? edge.id)}</a><span class="zg-badge">${esc(t(STRENGTH_KEYS[edge.strength] ?? "strength.soft"))}</span>${badge}</span>${hint ? `<p class="zg-hint zg-edge-reason">${esc(hint)}</p>` : ""}${reason ? `<p class="zg-hint zg-edge-reason">${renderMath(reason)}</p>` : ""}</li>`;
   });
   return `<ul class="zg-edges">${items.join("")}</ul>`;
+}
+
+/** An unmet hard prerequisite says so in words, not only in colour. */
+function prereqState(edge) {
+  return edge.strength === "hard" && mastery[edge.id] !== "mastered"
+    ? { badge: `<span class="zg-badge zg-badge-warn">${esc(t("map.detail.prereq.needed"))}</span>` }
+    : {};
+}
+
+/** A dependent topic is an open bridge once its hard prerequisites are mastered; otherwise it says what is missing. */
+function dependentState(edge) {
+  if (ready.has(edge.id)) {
+    return ["mastered", "shaky", "weak"].includes(mastery[edge.id])
+      ? {}
+      : { badge: `<span class="zg-badge zg-badge-ok">${esc(t("map.detail.unlocked"))}</span>` };
+  }
+  const names = lockedPrereqs(graph, mastery, edge.id).map((prereq) => byId.get(prereq.id)?.name ?? prereq.id).join(", ");
+  return { hint: t("map.detail.locked", { names }) };
 }
 
 function aliasMarkup(aliasFrom, targets) {
@@ -311,8 +334,8 @@ function detailMarkup(topic, aliasFrom, targets) {
     <dt>${esc(t("map.detail.outcomes"))}</dt><dd data-zg-slot="outcomes"></dd>
     <dt>${esc(t("map.detail.sample"))}</dt><dd data-zg-slot="sample"></dd>
     <dd data-zg-slot="review"></dd>
-    <dt>${esc(t("map.detail.prereq"))}</dt><dd data-zg-slot="prereq">${edgeList(graph.prereqsOf(topic.id), "map.detail.prereq.none", (id) => reasonOf(topic.id, id))}</dd>
-    <dt>${esc(t("map.detail.required"))}</dt><dd data-zg-slot="required">${edgeList(graph.dependentsOf(topic.id), "map.detail.required.none", (id) => reasonOf(id, topic.id))}</dd>
+    <dt>${esc(t("map.detail.prereq"))}</dt><dd data-zg-slot="prereq">${edgeList(graph.prereqsOf(topic.id), "map.detail.prereq.none", (id) => reasonOf(topic.id, id), prereqState)}</dd>
+    <dt>${esc(t("map.detail.required"))}</dt><dd data-zg-slot="required">${edgeList(graph.dependentsOf(topic.id), "map.detail.required.none", (id) => reasonOf(id, topic.id), dependentState)}</dd>
   </dl>`;
 }
 
@@ -498,6 +521,14 @@ function drawGraph(panel, topic) {
   }
   for (const edge of box.querySelectorAll(".zg-edge")) {
     if (chain.has(edge.dataset.from) && chain.has(edge.dataset.to)) edge.classList.add("zg-edge--chain");
+    if (mastery[edge.dataset.from] === "mastered" && ready.has(edge.dataset.to)) edge.classList.add("zg-edge--open");
+  }
+  // A mastered node pulses once per page; a zoom or depth redraw must not pulse it again.
+  for (const node of box.querySelectorAll(".zg-node")) {
+    if (mastery[node.dataset.id] === "mastered" && !sparked.has(node.dataset.id)) {
+      sparked.add(node.dataset.id);
+      node.classList.add("zg-spark");
+    }
   }
 
   const bounds = { width: drawn.width, height: drawn.height };

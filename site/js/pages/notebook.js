@@ -6,8 +6,10 @@
 
 import { esc, focusHeading, hrefTo, initCommon, renderError, renderLoading, t } from "../common.js";
 import { loadGrades, loadIndex, mergeGrades, topicOfQuestion } from "../data.js";
+import { buildIndex } from "../engine/graph.js";
 import { activeEntries, dueEntries, formatDate, graduatedEntries, markActivity, promoteOnGraduation, retest } from "../learn.js";
 import { KEYS, loadActivity, loadMastery, loadNotebook, saveActivity, saveMastery, saveNotebook } from "../storage.js";
+import { newlyUnlocked } from "../unlock.js";
 import { displayAnswer, feedbackMarkup, renderMath, renderPrompt, renderQuestion, wireQuestion } from "../ui/question.js";
 
 const FILTERS = ["due", "active", "graduated"];
@@ -18,6 +20,7 @@ const DOT = " \u00b7 "; // a spaced middle dot, written as an escape to keep thi
 let main = null;
 let script = "lat";
 let index = null; // the data index
+let graph = null; // what buildIndex makes of it
 let byId = new Map(); // topic id -> record of the data index
 let qById = new Map(); // question id -> the question, with its topic
 let filter = null; // what the reader picked; until then: due when there is due work, else active
@@ -42,6 +45,7 @@ async function boot() {
   renderLoading(main);
   try {
     index = await loadIndex(script);
+    graph = buildIndex(index.topics, index.edges, index.aliases);
     byId = new Map((index.topics || []).map((topic) => [topic.id, topic]));
   } catch (error) {
     renderError(main, error);
@@ -186,9 +190,13 @@ function answerReceived(question, { correct, dontKnow }) {
   saveActivity(markActivity(loadActivity(), now));
   const outcome = retest(loadNotebook(), question.id, correct, now);
   saveNotebook(outcome.entries);
+  let unlocked = [];
   if (outcome.graduated) {
     run.graduated += 1;
-    saveMastery(promoteOnGraduation(loadMastery(), outcome.entries, question.topic, now));
+    const before = loadMastery();
+    const after = promoteOnGraduation(before, outcome.entries, question.topic, now);
+    saveMastery(after);
+    unlocked = newlyUnlocked(graph, before, after);
   }
   const line = outcome.graduated ? "notebook.retest.graduated" : correct ? "notebook.retest.wait" : "notebook.retest.again";
   main.querySelector("[data-zg-feedback]")?.remove();
@@ -196,6 +204,10 @@ function answerReceived(question, { correct, dontKnow }) {
   main.querySelector("[data-zg-question]").insertAdjacentHTML("afterend", feedbackMarkup({ correct, dontKnow, explanation: question.explanation ?? "" }));
   const box = main.querySelector("[data-zg-feedback]");
   box.querySelector(".zg-feedback-verdict").insertAdjacentHTML("afterend", `<p class="zg-hint">${esc(t(line))}</p>`);
+  if (unlocked.length > 0) {
+    const names = unlocked.map((id) => byId.get(id)?.name ?? id).join(", ");
+    box.querySelector(".zg-actions").insertAdjacentHTML("beforebegin", `<p class="zg-hint">${esc(t("notebook.unlock.opened", { names }))}</p>`);
+  }
   box.querySelector("[data-zg-next]").addEventListener("click", () => {
     run.at += 1;
     if (run.at >= run.queue.length) doneScreen();

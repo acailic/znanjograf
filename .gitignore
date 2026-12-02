@@ -1,6 +1,9 @@
 # Build output of `python3 -m zg build`
 _site/
 
+# Data releases of `python3 -m zg release`
+_release/
+
 # Python
 __pycache__/
 *.pyc

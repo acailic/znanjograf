@@ -1,5 +1,5 @@
 # Kako citirati Znanjograf (Citation File Format, https://citation-file-format.github.io/).
-# „version“ i „date-released“ prate zadnje izdanje podataka: menjaju se u istom komitu kojim izlazi sadržaj novog razreda.
+# Verziju i datum nose ime i datum izdanja na GitHubu; ovaj fajl se ne menja pri svakom izdanju.
 cff-version: 1.2.0
 message: >-
   Ako ste koristili Znanjograf u svom radu, citirajte ga na ovaj način.
@@ -9,7 +9,7 @@ authors:
   - family-names: "Ilić"
     given-names: "Aleksandar"
 repository-code: "https://github.com/acailic/znanjograf"
-url: "https://acailic.github.io/znanjograf/"
+url: "https://znanjograf.com/"
 abstract: >-
   Dijagnostički graf znanja iz matematike za srpsku osnovnu školu (1–8. razred):
   teme poravnate s nastavnim programom, grane koje kažu šta treba znati pre čega,
@@ -17,8 +17,6 @@ abstract: >-
   najverovatnije mesto gde je znanje puklo. Kod je pod MIT licencom, podaci pod
   CC BY 4.0. Sadržaj pišu AI modeli i dok ga nastavnik ne pregleda treba ga čitati kao nacrt.
 license: MIT
-version: "2026.11.28"
-date-released: "2026-11-28"
 keywords:
   - "znanjograf"
   - "graf znanja"

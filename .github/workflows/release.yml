@@ -1,0 +1,39 @@
+name: Izdanje podataka
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+
+      - name: Python testovi
+        run: python3 -m unittest discover -s tests -q
+
+      - name: Node testovi
+        run: node --test "tests/node/**/*.test.js"
+
+      - name: Izgradnja sajta
+        run: python3 -m zg build
+
+      - name: Paket izdanja
+        run: python3 -m zg release --version "$GITHUB_REF_NAME"
+
+      - name: Objavi izdanje
+        run: gh release create "$GITHUB_REF_NAME" "_release/znanjograf-podaci-$GITHUB_REF_NAME.zip" --title "Podaci $GITHUB_REF_NAME" --notes "Opis podataka je u PODACI.md unutar paketa."
+        env:
+          GH_TOKEN: ${{ github.token }}

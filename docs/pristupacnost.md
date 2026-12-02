@@ -50,6 +50,30 @@ Objavljena gradnja otvorena je u ugrađenom pregledaču (Chromium) i proverena s
 
 **Dopuna istog dana (posle prvog pregleda početne).** Početna je prerađena: hero crta prozor od 14 tema umesto 26, kutije čvorova su uže (do 168 piksela), crtež stoji u punoj širini ispod kopije, a ispod 48 rem se pomera vodoravno; traka „Nastavi gde si stao“ donosi stanje iz ovog pregledača. Strukturno je provereno u ugrađenom pregledaču: 14 čvorova u oba pisma; kartica se prebacuje pod čvor kad iznad njega nema mesta i ne izlazi iz platna; fokus na crtež prikazuje karticu fokusirane teme, strelica pomera izbor i dovlači ga u vidno polje, Escape čisti; traka se pojavljuje sa započetom proverom, ponavljanjem, nizom dana i danom plana, glavni korak je „Nastavi dijagnostiku“, a posle brisanja skladišta i događaja `zg:cleared` ostaje skrivena; redosled traka je hero, razredi, koraci s objašnjenjem grafa, priča, učenje, brojevi, ograničenja; priča je skraćena na 180 vh i dugmad Prethodni/Sledeći menjaju korake 0, 1, 2, 1 bez greške. Sve rute (deset, oba pisma) otvorene su bez ijedne greške u konzoli. Nije ponovljeno: axe-core, čitač ekrana, 320 piksela, uvećan tekst, štampa, smanjeno kretanje i pravi Safari; pomeranje crteža provereno je na širini panela od 620 piksela (ispod granice od 48 rem), a sam prelaz koraka priče vožnjom skrolom nije ponovljen jer je panel pregledača bio skriven i `requestAnimationFrame` ne ide; mehanizam je nepromenjen, menja se samo visina pozornice.
 
+## Provera od 2. decembra 2026 (staza otključavanja)
+
+Gradnja s trakom otključavanja proverena je strukturno i ponašajno u ugrađenom pregledaču (Chromium), u oba pisma:
+
+- **Rezultat:** traka „Otključano!“ ima `role="status"`, broj u piluli nosi pristupačno ime („Novih tema spremnih za probu: N“), a svaka nova tema je veza s imenom (ciljevi od 44 piksela); ponovljeni rezultat, deljena veza i demo proba ne prikazuju traku i ne menjaju sačuvane presude.
+- **Mapa:** oznake „Otključano — spremno za probu“, „Treba još: …“ i „Treba savladati“ stoje kao tekst, ne samo kao boja; ćirilično stablo prikazuje prevedene oznake.
+- **Sveska:** poruka o otvorenim temama ulazi u istu povratnu kutiju koja već dobija fokus posle odgovora.
+- **Kretanje:** iscrtaavanje grane i puls čvora stoje pod `prefers-reduced-motion: no-preference`; puls se pamti po čvoru i ne ponavlja se pri zumu ni promeni dubine (provereno: dva pulsa pri prvom crtanju, nula posle promene dubine). Broj u traci broji se od nule samo za čitača koji dopušta kretanje; bez njega se ispisuje odmah.
+- **Konzola:** šest ruta (početna, mapa s temom, dijagnostika, sveska, i ćirilične početna i mapa) bez ijedne greške ili upozorenja.
+
+Šta u ovom prolazu nije provereno: axe-core, čitač ekrana, pravi Safari, 320 piksela, uvećan tekst, štampa i živo uključeno smanjeno kretanje (provereno je samo da pravila stoje pod upitom medija); traka i oznake ocenjeni su po strukturi, ne vizuelno.
+
+## Provera od 2. decembra 2026 (stranice tema i mapa sajta)
+
+Gradnja sada piše po jednu stranicu za svaku temu, u oba pisma, i stranicu `/tema/` koja ih nabraja. Provereno je strukturno, bez pregledača:
+
+- **Oba pisma:** svaka tema ima stranicu `/tema/<id>/` i `/cir/tema/<id>/`; ćirilična nosi `lang="sr-Cyrl"`, `data-pismo="cyr"` i transliterisane naslove, opise i veze ka susednim temama.
+- **Bez skripta:** naslov, razred i celina, sažetak, ključne veštine, preduslovi, ishodi, spisak provera i licenca stoje u HTML-u; `tema.js` samo pokreće zajedničko zaglavlje i ispisuje formule pisane u `$…$`.
+- **Obeležja:** `aria-label`, `alt`, `title`, opis i Open Graph ne nose latinski tekst na ćiriličnim stranicama (pravilo `L8-latin-attribute`); svaka stranica ima jedan `h1` i naslove po nivoima.
+- **Kanonske adrese:** stranica ima `rel=canonical`, tri `hreflang` para i opis; `sitemap.xml` nabraja stranice oba pisma, svaka adresa i svaki alternativ vodi na stvarnu datoteku u izgradnji (test `tests/test_sitemap.py`), a stari id-jevi ostaju izvan mape sajta uz `noindex`.
+- **Istinitost:** brojevi u spisku provera dolaze iz evidencije; kapija koja nema tekući zapis čita se „0 od N“, a bez evidencije stoji rečenica da provere nisu zabeležene. Stranica ne tvrdi da ju je pregledao nastavnik.
+
+Šta u ovom prolazu nije provereno: axe-core, čitač ekrana, pravi pregledači, 320 piksela, uvećan tekst, štampa i izgled na slici; stranice su ocenjene po strukturi i sadržaju HTML-a, ne vizuelno.
+
 ## Šta nije provereno ili je ograničeno
 
 - **Čitač ekrana nije proban na živo.** Sve je provereno alatom i tasterima; kako VoiceOver, NVDA ili TalkBack zaista čitaju stranicu nije mereno.

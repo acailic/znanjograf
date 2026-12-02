@@ -35,6 +35,7 @@ function svgOf(plate) {
     if (!a || !b) continue;
     const line = document.createElementNS(NS, "line");
     line.setAttribute("class", `zg-hero-edge zg-hero-edge--${strength === "soft" ? "soft" : "hard"}`);
+    line.setAttribute("pathLength", "1");
     line.setAttribute("x1", String(a.x));
     line.setAttribute("y1", String(a.y));
     line.setAttribute("x2", String(b.x));

@@ -1751,38 +1751,9 @@ html::-webkit-scrollbar-thumb:hover {
   stroke-dasharray: none;
 }
 
-.zg-hero-node rect {
-  fill: var(--zg-surface);
-  stroke: var(--zg-line);
-  stroke-width: 1;
-}
-
-.zg-hero-node text {
-  fill: var(--zg-ink);
-  font-size: 13px;
-  letter-spacing: -0.01em;
-}
-
-.zg-hero-node--spine rect {
-  fill: var(--zg-accent-soft);
-  stroke: var(--zg-accent);
-}
-
-.zg-hero-node--chain rect {
-  stroke: var(--zg-accent);
-}
-
-.zg-hero-node--active rect {
-  stroke: var(--zg-accent);
-  stroke-width: 2.5;
-}
-
-.zg-hero-graph--active .zg-hero-node:not(.zg-hero-node--chain):not(.zg-hero-node--active) {
-  opacity: 0.45;
-}
-
 /* The drawing builds itself once; the final state is the plain rules above, so nothing is
-   left frozen by a filled animation. */
+   left frozen by a filled animation. pathLength="1" on each line makes the dash a single
+   run of the whole edge. */
 @media (prefers-reduced-motion: no-preference) {
   .zg-hero-edge--hard {
     stroke-dasharray: 1;
@@ -1793,11 +1764,6 @@ html::-webkit-scrollbar-thumb:hover {
   .zg-hero-edge--soft {
     animation: zg-hero-fade 0.6s ease backwards;
     animation-delay: calc(var(--i, 0) * 30ms + 180ms);
-  }
-
-  .zg-hero-node {
-    animation: zg-hero-fade 0.5s ease backwards;
-    animation-delay: calc(var(--i, 0) * 25ms + 140ms);
   }
 }
 
@@ -2831,27 +2797,6 @@ html::-webkit-scrollbar-thumb:hover {
   border-color: var(--zg-warn);
   background: var(--zg-warn-soft);
   color: var(--zg-warn);
-}
-
-.zg-grade-progress {
-  display: grid;
-  gap: 0.5rem;
-  margin: 1rem 0;
-}
-
-.zg-grade-row {
-  display: grid;
-  grid-template-columns: auto minmax(6rem, 1fr) auto;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.zg-grade-row .zg-unit-bar {
-  margin: 0;
-}
-
-.zg-grade-row a {
-  font-weight: 600;
 }
 
 .zg-cal {

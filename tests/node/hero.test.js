@@ -144,6 +144,17 @@ test("the plate is deterministic: the same index draws the same map", () => {
   assert.deepEqual(plateOf(small), plateOf(small));
 });
 
+test("each topic carries its position among the topics of its grade", () => {
+  const plate = plateOf(small);
+  const at = new Map(plate.nodes.map((node) => [node.id, node]));
+  assert.equal(at.get("a").ordinal, 1);
+  assert.equal(at.get("b").ordinal, 1, "a new grade starts again at one");
+  assert.equal(at.get("e").ordinal, 2, "the second topic of grade 2");
+  assert.equal(at.get("f").ordinal, 2, "the order follows the index, not the alphabet");
+  assert.equal(at.get("c").ordinal, 1);
+  assert.equal(at.get("d").ordinal, 1);
+});
+
 test("each dot stays inside its own grade column and on the board", () => {
   const plate = plateOf(small);
   const grades = [1, 2, 3, 4];

@@ -203,7 +203,7 @@ export function plateOf(index) {
       const y = PLATE_PAD
         + ((i + 0.5) * (PLATE_HEIGHT - 2 * PLATE_PAD)) / Math.max(list.length, 1)
         + (((((h >> 7) % 100) - 50) / 100) * 14);
-      nodes.push({ id: topic.id, grade, name: topic.name ?? topic.id, unit: topic.unit ?? "", x: Math.round(x * 100) / 100, y: Math.round(y * 100) / 100 });
+      nodes.push({ id: topic.id, grade, ordinal: i + 1, name: topic.name ?? topic.id, unit: topic.unit ?? "", x: Math.round(x * 100) / 100, y: Math.round(y * 100) / 100 });
     });
   }
   const known = new Set(topics.map((topic) => topic.id));

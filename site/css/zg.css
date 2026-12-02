@@ -2116,6 +2116,44 @@ html::-webkit-scrollbar-thumb:hover {
   font-size: 11px;
 }
 
+/* The zoom levels: the plate stays bare until the camera is close enough for labels to read. */
+.zg-plate-graph--nums .zg-plate-tag {
+  display: inline;
+}
+
+.zg-plate-graph--names .zg-plate-name {
+  display: inline;
+}
+
+.zg-plate-graph--nums .zg-plate-node--nolabel .zg-plate-tag {
+  display: none;
+}
+
+/* The grade of a column, pinned to the top of the canvas; it moves with its column but never
+   with the vertical pan and never grows with the zoom. */
+.zg-karta-axis {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1.6rem;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.zg-karta-axis span {
+  position: absolute;
+  top: 0.3rem;
+  transform: translateX(-50%);
+  padding: 0.05rem 0.45rem;
+  border: 1px solid var(--zg-line);
+  border-radius: 999px;
+  background: var(--zg-surface);
+  font-family: var(--zg-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  color: var(--zg-muted);
+  white-space: nowrap;
+}
+
 .zg-plate-node[data-grade="1"] { fill: var(--zg-g1); }
 .zg-plate-node[data-grade="2"] { fill: var(--zg-g2); }
 .zg-plate-node[data-grade="3"] { fill: var(--zg-g3); }

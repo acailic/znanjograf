@@ -5,6 +5,7 @@
 import { esc, hrefTo, t } from "../common.js";
 import { chainOf } from "../hero.js";
 import { neighbourInDirection } from "../explore.js";
+import { shortName } from "../plate-labels.js";
 
 const NS = "http://www.w3.org/2000/svg";
 
@@ -70,7 +71,7 @@ export function plateSvg(plate, label = t("home.hero.label")) {
     name.setAttribute("class", "zg-plate-name");
     name.setAttribute("x", "9");
     name.setAttribute("y", "17");
-    name.textContent = node.name;
+    name.textContent = shortName(node.name);
     tag.append(num, name);
     const title = document.createElementNS(NS, "title");
     title.textContent = node.name;

@@ -6,7 +6,8 @@ import { esc, hrefTo, initCommon, renderError, renderLoading, t } from "../commo
 import { currentScript, loadIndex } from "../data.js";
 import { clampCamera, fitCamera, panCamera, zoomAt } from "../explore.js";
 import { plateOf } from "../hero.js";
-import { plateSvg } from "../ui/hero.js";
+import { labelLevel, visibleLabels } from "../plate-labels.js";
+import { legendPlateMarkup, plateSvg } from "../ui/hero.js";
 
 let main = null;
 let plate = null;
@@ -15,6 +16,8 @@ let card = null;
 let svg = null;
 let camera = null;
 const byId = new Map();
+let grades = [];
+const columnWidth = () => plate.width / Math.max(grades.length, 1);
 
 const bounds = () => ({ width: plate.width, height: plate.height });
 
@@ -32,6 +35,7 @@ async function boot() {
   }
   plate = plateOf(index);
   for (const node of plate.nodes) byId.set(node.id, node);
+  grades = [...new Set(plate.nodes.map((node) => node.grade))].sort((a, b) => a - b);
   main.innerHTML = `<div class="zg-wrap">
   <section class="zg-hero">
     <p class="zg-eyebrow">${esc(t("home.hero.eyebrow"))}</p>
@@ -47,9 +51,12 @@ async function boot() {
     </div>
     <div class="zg-plate zg-graph-plate">
       <p class="zg-plate-cap"><span>${esc(t("home.hero.plateCaption"))}</span><span>${esc(t("home.hero.plateCounts", { topics: plate.nodes.length, edges: plate.edges.length }))}</span></p>
-      <div class="zg-karta-canvas" data-zg-canvas role="region" aria-label="${esc(t("karta.label"))}" tabindex="0"></div>
+      <div class="zg-karta-canvas" data-zg-canvas role="region" aria-label="${esc(t("karta.label"))}" tabindex="0">
+        <div class="zg-karta-axis" data-zg-axis aria-hidden="true">${grades.map((grade) => `<span hidden>${grade}</span>`).join("")}</div>
+      </div>
       <div class="zg-graph-card" data-zg-card hidden></div>
     </div>
+    <div class="zg-plate-legend" data-zg-legend></div>
     <details class="zg-karta-list">
       <summary>${esc(t("home.hero.list"))}</summary>
       <ul class="zg-hero-list">${plate.ids.map((id) => `<li><a href="${esc(hrefTo("mapa/", { topic: id }))}">${esc(t("home.hero.item", { name: byId.get(id)?.name ?? id, grade: t("common.grade.n", { n: byId.get(id)?.grade }) }))}</a></li>`).join("")}</ul>
@@ -65,7 +72,33 @@ function mount() {
   svg = plateSvg(plate, t("karta.label"));
   canvas.append(svg);
   camera = fitCamera(plate.width, plate.height);
-  const apply = () => svg.setAttribute("viewBox", `${camera.x.toFixed(1)} ${camera.y.toFixed(1)} ${camera.w.toFixed(1)} ${camera.h.toFixed(1)}`);
+  const legend = main.querySelector("[data-zg-legend]");
+  if (legend) legend.innerHTML = legendPlateMarkup(grades);
+  const axis = [...main.querySelectorAll("[data-zg-axis] span")];
+  const apply = () => {
+    svg.setAttribute("viewBox", `${camera.x.toFixed(1)} ${camera.y.toFixed(1)} ${camera.w.toFixed(1)} ${camera.h.toFixed(1)}`);
+    const matrix = svg.getScreenCTM?.();
+    if (!matrix) return;
+    // One custom property feeds both the label scale and the hit ring in the stylesheet.
+    svg.style.setProperty("--zg-k", String(Math.round(matrix.a * 1000) / 1000));
+    const scale = plate.width / camera.w;
+    const level = labelLevel(scale);
+    svg.classList.toggle("zg-plate-graph--nums", level !== "none");
+    svg.classList.toggle("zg-plate-graph--names", level === "names");
+    if (level !== "none") {
+      const shown = visibleLabels(plate.nodes, { level, scale, camera });
+      for (const node of svg.querySelectorAll(".zg-plate-node")) {
+        node.classList.toggle("zg-plate-node--nolabel", !shown.has(node.dataset.id));
+      }
+    }
+    const rect = canvas.getBoundingClientRect();
+    axis.forEach((span, column) => {
+      const left = matrix.a * (column * columnWidth() + columnWidth() / 2) + matrix.e - rect.left;
+      span.hidden = left < -24 || left > rect.width + 24;
+      if (!span.hidden) span.style.left = `${left.toFixed(1)}px`;
+    });
+  };
+  window.addEventListener("resize", apply);
   apply();
   const center = () => ({ x: camera.x + camera.w / 2, y: camera.y + camera.h / 2 });
   const anchorAt = (event) => {

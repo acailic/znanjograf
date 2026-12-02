@@ -1,0 +1,120 @@
+<!doctype html>
+<!--
+  PROTOTIP — baciti posle izbora. Pitanje: „Koja ikonica/logo za Znanjograf?"
+  Četiri koncepta (L1–L4), svi ručni SVG u atlas stilu: papir + noćna karta,
+  favicon veličine 16/32/48 i wordmark lockup. Pobednik ulazi u fazu 1
+  (favicon + wordmark u headeru). Pokretanje: dvoklik na fajl.
+-->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PROTOTIP — Znanjograf logo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#faf7f0;--ink:#1d1a14;--muted:#6d6553;--accent:#0b5cab;
+  --night:#17150f;--night-ink:#ece7db;--night-accent:#7cc0f7;
+  --serif:"Playfair Display",Georgia,serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--mono);
+  background-image:linear-gradient(rgba(29,26,20,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(29,26,20,.045) 1px,transparent 1px);background-size:28px 28px}
+.wrap{max-width:1180px;margin:0 auto;padding:2rem 4vw 4rem}
+header{border-bottom:1px solid rgba(29,26,20,.3);padding-bottom:1.2rem;margin-bottom:2rem}
+h1{font-family:var(--serif);font-weight:700;font-size:2.2rem;margin:0 0 .4rem}
+header p{margin:0;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.tag{background:#f5c451;color:#241a00;font-weight:500;border-radius:999px;padding:.2rem .7rem;font-size:.62rem;letter-spacing:.1em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(430px,1fr));gap:1.4rem}
+.card{border:1px solid rgba(29,26,20,.35);background:#fffdf8;padding:1.4rem;box-shadow:0 14px 34px rgba(29,26,20,.08)}
+.card h2{font-family:var(--serif);font-size:1.35rem;margin:0 0 .3rem}
+.card .story{font-size:.72rem;line-height:1.7;color:var(--muted);margin:0 0 1.2rem;min-height:3.4em}
+.row{display:flex;gap:1.2rem;align-items:stretch;flex-wrap:wrap}
+.big{flex:1;min-width:150px;display:grid;place-items:center;padding:1.4rem;border:1px solid rgba(29,26,20,.2)}
+.big.night{background:var(--night);border-color:rgba(236,231,219,.25)}
+.icon{color:var(--ink);--la:var(--accent);display:block}
+.night .icon{color:var(--night-ink);--la:var(--night-accent)}
+.sizes{display:flex;gap:1.4rem;align-items:flex-end;margin:1.2rem 0;padding:.9rem 1rem;border:1px dashed rgba(29,26,20,.3)}
+.sizes figure{margin:0;text-align:center}
+.sizes figcaption{font-size:.6rem;color:var(--muted);margin-top:.4rem;letter-spacing:.1em}
+.lockup{display:flex;align-items:center;gap:.9rem;border-top:1px solid rgba(29,26,20,.2);padding-top:1.1rem}
+.lockup .word{font-family:var(--serif);font-weight:700;font-size:1.3rem;letter-spacing:.14em;line-height:1}
+.lockup .sub{font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-top:.35rem}
+.ref{margin-top:1.4rem;border:1px dashed rgba(29,26,20,.35);padding:1.2rem;display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap}
+.ref p{margin:0;font-size:.7rem;line-height:1.7;color:var(--muted);max-width:60ch}
+footer{margin-top:2rem;font-size:.68rem;color:var(--muted);letter-spacing:.08em;line-height:1.8}
+@media (max-width:560px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="tag">PROTOTIP</span>
+  <h1>Znak Znanjografa</h1>
+  <p>četiri koncepta · atlas znanja · pobednik ide u favicon i header</p>
+</header>
+<div class="grid" id="grid"></div>
+<div class="ref" id="ref"></div>
+<footer>
+  Svi znaci su ručni SVG (currentColor + jedan akcenat) — isti fajl radi na papiru i na noćnoj karti,
+  kao favicon data-URI i u headeru. Pobednik se prepisuje produkciono u fazi 1 atlas plana.
+</footer>
+</div>
+<script>
+"use strict";
+const Z = `<g stroke="currentColor" stroke-width="5" stroke-linecap="round">
+  <line x1="14" y1="15" x2="50" y2="15"/><line x1="50" y1="15" x2="14" y2="49"/><line x1="14" y1="49" x2="50" y2="49"/></g>
+  <g fill="currentColor"><circle cx="14" cy="15" r="6.5"/><circle cx="50" cy="15" r="6.5"/><circle cx="14" cy="49" r="6.5"/></g>
+  <circle cx="50" cy="49" r="7.5" fill="var(--la)"/>`;
+const ICONS = {
+  L1: { name: "L1 — Z-sazvežđe",
+    story: "Slovo Z kao lanac preduslova: tri čvora mastilom i jedan plavi — tema do koje se stiže. Graf i monogram u jednom potezu; čitljiv i na 16 px.",
+    svg: Z },
+  L2: { name: "L2 — Kompas-graf",
+    story: "Kartografov kompas: četiri vrha kao čvorovi oko središnjeg čvora znanja. „Znanjograf” kao kartograf — smer kroz graf.",
+    svg: `<path d="M32 4 L37 27 L60 32 L37 37 L32 60 L27 37 L4 32 L27 27 Z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/>
+      <g fill="currentColor"><circle cx="32" cy="10" r="3"/><circle cx="54" cy="32" r="3"/><circle cx="32" cy="54" r="3"/><circle cx="10" cy="32" r="3"/></g>
+      <circle cx="32" cy="32" r="5.5" fill="var(--la)"/>` },
+  L3: { name: "L3 — Izohipse znanja",
+    story: "Topografske linije jednog brda i put učenja koji se penje do vrha — plavi čvor na temenu. Atlas u pravom smislu: karta terena znanja.",
+    svg: `<g fill="none" stroke="currentColor" stroke-width="3">
+      <path d="M10 40 C10 22 22 10 36 10 C52 10 58 24 56 38 C54 52 44 58 30 56 C18 54 10 50 10 40 Z"/>
+      <path d="M20 40 C20 30 27 21 36 21 C46 21 49 29 47 38 C45 46 39 49 32 48 C25 47 20 46 20 40 Z"/></g>
+      <path d="M14 54 L26 42 L34 46 L42 28" fill="none" stroke="var(--la)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <g fill="currentColor"><circle cx="14" cy="54" r="3.6"/><circle cx="26" cy="42" r="3.6"/><circle cx="34" cy="46" r="3.6"/></g>
+      <circle cx="42" cy="28" r="5.4" fill="var(--la)"/>` },
+  L4: { name: "L4 — Z na ploči",
+    story: "Z-sazvežđe u ramu atlas ploče s unutrašnjom linijom — znak koji se pojavljuje na svakoj karti sajta. Najdirektnija veza s potpisom „Karta 1:8”.",
+    svg: `<rect x="4" y="4" width="56" height="56" fill="none" stroke="currentColor" stroke-width="3"/>
+      <rect x="10.5" y="10.5" width="43" height="43" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/>
+      <g transform="translate(8.5,8.5) scale(0.73)">${Z}</g>` },
+};
+const icon = (key, size, label) =>
+  `<svg class="icon" width="${size}" height="${size}" viewBox="0 0 64 64"${label ? ` role="img" aria-label="${label}"` : ' aria-hidden="true"'}>${ICONS[key].svg}</svg>`;
+document.getElementById("grid").innerHTML = Object.keys(ICONS).map(k => `
+  <article class="card">
+    <h2>${ICONS[k].name}</h2>
+    <p class="story">${ICONS[k].story}</p>
+    <div class="row">
+      <div class="big">${icon(k, 128, ICONS[k].name)}</div>
+      <div class="big night">${icon(k, 128)}</div>
+    </div>
+    <div class="sizes">
+      ${[16, 32, 48].map(s => `<figure>${icon(k, s)}<figcaption>${s} px</figcaption></figure>`).join("")}
+    </div>
+    <div class="lockup">${icon(k, 44)}
+      <div><div class="word">ZNANJOGRAF</div><div class="sub">atlas znanja · 1–8. razred</div></div>
+    </div>
+  </article>`).join("");
+document.getElementById("ref").innerHTML = `
+  <svg width="48" height="48" viewBox="0 0 32 32" role="img" aria-label="Trenutna ikonica">
+    <rect width="32" height="32" rx="7" fill="#14507d"/>
+    <path d="M9 23 16 9l7 14" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <g fill="#fff"><circle cx="9" cy="23" r="3.4"/><circle cx="16" cy="9" r="3.4"/><circle cx="23" cy="23" r="3.4"/></g>
+  </svg>
+  <p><b>Trenutna ikonica</b> — plavi zaobljeni kvadrat s trouglom od tri čvora. Korektna, ali generička:
+  mogla bi pripadati bilo kom edukativnom sajtu. Novi znak treba da nosi atlas priču i monogram.</p>`;
+</script>
+</body>
+</html>

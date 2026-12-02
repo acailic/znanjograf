@@ -1,0 +1,642 @@
+<!doctype html>
+<!--
+  PROTOTIP — baciti posle izbora. Pitanje: „Kako treba da izgleda novi hero naslovne?"
+  Tri varijante na jednoj stranici, ?variant=A|B|C (donja traka ili strelice ←/→):
+    A — Zvezdana karta: tamna skrol-priča, kamera leti duž najdužeg lanca preduslova 1→8.
+    B — Atlas: svetla urednička podela, serifni display, „karta 1:8" u ramu + sadržaj po razredima.
+    C — Kontrolna tabla: HUD konzola, radarski sweep preko grafa, bočne trake sa statistikom.
+  Pokretanje: dvoklik na fajl (podaci su ugrađeni, server nije potreban).
+  Pravi podaci iz _site/podaci/index.lat.json (233 teme, 359 grana, 932 zadatka).
+  Fontovi sa Google Fonts (svi imaju ćirilicu); u produkciji bi se vendirali.
+-->
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PROTOTIP — Znanjograf hero</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ---------- zajedničko ---------- */
+:root{
+  --g1:#f4a259; --g2:#e9c46a; --g3:#8ab17d; --g4:#2a9d8f;
+  --g5:#4cc9f0; --g6:#4895ef; --g7:#7b6cf6; --g8:#b56cf0;
+  --disp:"Unbounded", system-ui, sans-serif;
+  --serif:"Playfair Display", Georgia, serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --sans:system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);background:#070b14;color:#e8ecf4}
+body[data-v="B"]{background:#faf7f0;color:#1d1a14}
+[hidden]{display:none!important}
+a{color:inherit}
+.tip{position:fixed;z-index:60;pointer-events:none;background:#10141c;color:#eef2fa;
+  border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:.5rem .7rem;
+  font-size:.8rem;line-height:1.35;max-width:240px;box-shadow:0 8px 24px rgba(0,0,0,.4);opacity:0;transition:opacity .12s}
+.tip.on{opacity:1}
+.tip b{display:block;font-size:.86rem}
+.tip span{color:#9fb0c8}
+.g-edge{stroke:rgba(120,140,175,.22);stroke-width:1}
+.g-edge.hard{stroke:rgba(140,160,195,.45);stroke-width:1.5}
+.g-edge.soft{stroke-dasharray:4 4}
+.g-node{cursor:pointer;transition:r .12s}
+.g-node:hover{stroke:#fff;stroke-width:2}
+
+/* ---------- prekidač (nije deo dizajna koji se ocenjuje) ---------- */
+#switcher{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:100;
+  display:flex;align-items:center;gap:.4rem;background:#0c0f16;color:#fff;
+  border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:.35rem .5rem;
+  box-shadow:0 10px 30px rgba(0,0,0,.5);font-family:var(--mono);font-size:.8rem}
+#switcher button{all:unset;cursor:pointer;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;font-size:1rem}
+#switcher button:hover{background:rgba(255,255,255,.14)}
+#switcher .lbl{min-width:210px;text-align:center;white-space:nowrap}
+#switcher .tag{background:#f5c451;color:#241a00;font-weight:600;border-radius:999px;padding:.15rem .55rem;font-size:.62rem;letter-spacing:.08em}
+#switcher .keys{color:#8b97ab;font-size:.62rem}
+
+/* ---------- A: zvezdana karta ---------- */
+#variant-A .a-space{height:560vh}
+#variant-A .a-stage{position:sticky;top:0;height:100vh;overflow:hidden;
+  background:radial-gradient(1200px 700px at 70% 20%, #0d1526 0%, #070b14 60%)}
+#variant-A .a-stars{position:absolute;inset:0}
+#variant-A .a-stars i{position:absolute;border-radius:50%;background:#cfe0ff;animation:tw 3s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.15}50%{opacity:.8}}
+#variant-A svg{position:absolute;inset:0;width:100%;height:100%}
+#variant-A .a-edge{stroke:rgba(140,165,205,.14);stroke-width:1;fill:none}
+#variant-A .a-edge.hard{stroke:rgba(160,185,225,.28);stroke-width:1.4}
+#variant-A .a-edge.soft{stroke-dasharray:4 4}
+#variant-A .a-spine{fill:none;stroke-width:2.6;stroke-linecap:round;filter:url(#aGlow)}
+#variant-A .a-node{stroke:rgba(255,255,255,.35);stroke-width:.6}
+#variant-A .a-node.spine{stroke:#fff;stroke-width:1.4;filter:url(#aGlow)}
+#variant-A .a-label{font-family:var(--mono);font-size:11px;fill:#dfe8f8;paint-order:stroke;stroke:#070b14;stroke-width:3px}
+#variant-A .a-comet{fill:#fff;filter:url(#aGlow)}
+#variant-A .a-hud{position:absolute;top:22px;left:26px;font-family:var(--mono);color:#9fb0c8;
+  font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+#variant-A .a-grade{position:absolute;top:14px;right:30px;text-align:right;font-family:var(--disp)}
+#variant-A .a-grade small{display:block;font-family:var(--mono);font-size:.66rem;letter-spacing:.3em;color:#8fa2bf}
+#variant-A .a-grade b{font-size:clamp(3rem,7vw,5.4rem);font-weight:800;line-height:1;
+  background:linear-gradient(180deg,#fff,#7f9cc9);-webkit-background-clip:text;background-clip:text;color:transparent}
+#variant-A .a-grade.tick b{animation:tick .45s ease}
+@keyframes tick{0%{transform:translateY(10px);opacity:0}100%{transform:none;opacity:1}}
+#variant-A .a-intro,#variant-A .a-outro{position:absolute;inset:0;display:flex;flex-direction:column;
+  justify-content:center;padding:0 8vw;pointer-events:none}
+#variant-A .a-intro .in,#variant-A .a-outro .in{max-width:660px;pointer-events:auto}
+#variant-A .eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;
+  color:#8fd0ff;border:1px solid rgba(120,190,255,.35);border-radius:999px;padding:.4rem .9rem;display:inline-block;margin:0 0 1.2rem}
+#variant-A h1{font-family:var(--disp);font-weight:800;font-size:clamp(2.4rem,5.6vw,4.6rem);
+  line-height:1.04;letter-spacing:-.01em;margin:0 0 1.1rem;color:#fff}
+#variant-A .lead{font-size:clamp(1rem,1.4vw,1.2rem);line-height:1.6;color:#b9c6dc;max-width:46ch;margin:0 0 1.8rem}
+#variant-A .cta{display:flex;gap:.8rem;flex-wrap:wrap}
+#variant-A .btn{font-family:var(--mono);font-size:.86rem;text-decoration:none;border-radius:10px;
+  padding:.85rem 1.4rem;border:1px solid transparent;transition:transform .15s,box-shadow .15s}
+#variant-A .btn:hover{transform:translateY(-2px)}
+#variant-A .btn.p{background:#4cc9f0;color:#04121e;font-weight:600;box-shadow:0 0 28px rgba(76,201,240,.35)}
+#variant-A .btn.s{border-color:rgba(255,255,255,.35);color:#e8ecf4}
+#variant-A .a-outro{align-items:flex-end;text-align:right}
+#variant-A .a-stats{display:flex;gap:2.2rem;justify-content:flex-end;margin:0 0 1.6rem;flex-wrap:wrap}
+#variant-A .a-stats div b{display:block;font-family:var(--disp);font-weight:800;font-size:clamp(1.8rem,3.4vw,2.8rem);color:#fff}
+#variant-A .a-stats div span{font-family:var(--mono);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:#8fa2bf}
+#variant-A .a-rail{position:absolute;left:8vw;right:8vw;bottom:26px}
+#variant-A .a-rail .bar{height:2px;background:rgba(255,255,255,.14);border-radius:2px;overflow:hidden}
+#variant-A .a-rail .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--g1),var(--g4),var(--g6),var(--g8))}
+#variant-A .a-rail .ticks{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.66rem;color:#7487a3;margin-top:.4rem}
+#variant-A .a-hint{position:absolute;bottom:64px;left:50%;transform:translateX(-50%);
+  font-family:var(--mono);font-size:.68rem;letter-spacing:.2em;color:#7487a3;text-transform:uppercase;animation:bob 2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,6px)}}
+
+/* ---------- B: atlas ---------- */
+#variant-B{background:#faf7f0;color:#1d1a14;min-height:100vh;
+  background-image:linear-gradient(rgba(29,26,20,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(29,26,20,.045) 1px,transparent 1px);
+  background-size:28px 28px}
+#variant-B .b-top{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;
+  padding:1.1rem 4vw;border-bottom:1px solid rgba(29,26,20,.25)}
+#variant-B .b-word{font-family:var(--disp);font-weight:800;font-size:1.05rem;letter-spacing:.14em}
+#variant-B .b-meta{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:#6d6553}
+#variant-B .b-hero{display:grid;grid-template-columns:1fr 1.15fr;gap:3.5rem;align-items:center;
+  padding:clamp(2.5rem,6vw,5.5rem) 4vw;max-width:1400px;margin:0 auto}
+#variant-B .b-chip{font-family:var(--mono);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;
+  border:1px solid rgba(29,26,20,.4);border-radius:999px;padding:.4rem .9rem;display:inline-block;margin:0 0 1.4rem;color:#4c4636}
+#variant-B h1{font-family:var(--serif);font-weight:700;font-size:clamp(2.7rem,5vw,4.5rem);
+  line-height:1.05;letter-spacing:-.015em;margin:0 0 1.2rem}
+#variant-B h1 em{font-style:italic;color:#0b5cab}
+#variant-B .b-lead{font-size:1.1rem;line-height:1.65;color:#4c4636;max-width:44ch;margin:0 0 2rem}
+#variant-B .b-cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:2.6rem}
+#variant-B .btn{font-family:var(--mono);font-size:.85rem;text-decoration:none;border-radius:3px;
+  padding:.9rem 1.5rem;transition:transform .15s,box-shadow .15s}
+#variant-B .btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(29,26,20,.15)}
+#variant-B .btn.p{background:#1d1a14;color:#faf7f0}
+#variant-B .btn.s{border:1px solid #1d1a14;color:#1d1a14}
+#variant-B .b-stats{display:flex;gap:2.6rem;flex-wrap:wrap;border-top:1px solid rgba(29,26,20,.25);padding-top:1.4rem}
+#variant-B .b-stats div b{display:block;font-family:var(--serif);font-weight:700;font-size:2.4rem;line-height:1}
+#variant-B .b-stats div span{font-family:var(--mono);font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;color:#6d6553}
+#variant-B .b-plate{position:relative;border:1px solid #1d1a14;padding:14px;background:#fffdf8;
+  box-shadow:0 24px 60px rgba(29,26,20,.12)}
+#variant-B .b-plate::before{content:"";position:absolute;inset:5px;border:1px solid rgba(29,26,20,.35);pointer-events:none}
+#variant-B .b-plate .cap{display:flex;justify-content:space-between;font-family:var(--mono);
+  font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:#6d6553;padding:2px 4px 10px}
+#variant-B .b-plate svg{display:block;width:100%;height:auto;background:
+  linear-gradient(rgba(29,26,20,.05) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(29,26,20,.05) 1px,transparent 1px);background-size:25px 25px}
+#variant-B .b-plate .g-edge{stroke:rgba(29,26,20,.28)}
+#variant-B .b-plate .g-edge.hard{stroke:rgba(29,26,20,.55)}
+#variant-B .b-plate .g-node{stroke:#fffdf8;stroke-width:1.2}
+#variant-B .b-plate .g-node:hover{stroke:#1d1a14}
+#variant-B .b-legend{display:flex;flex-wrap:wrap;gap:.5rem 1.1rem;align-items:center;
+  font-family:var(--mono);font-size:.62rem;color:#6d6553;padding:10px 4px 2px}
+#variant-B .b-legend i{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:.3rem;vertical-align:-1px}
+#variant-B .b-legend .ln{display:inline-block;width:22px;height:0;border-top:2px solid #4c4636;margin-right:.3rem;vertical-align:3px}
+#variant-B .b-legend .ln.soft{border-top-style:dashed}
+#variant-B .b-index{max-width:1400px;margin:0 auto;padding:0 4vw clamp(3rem,6vw,5rem)}
+#variant-B .b-index h2{font-family:var(--serif);font-weight:700;font-size:1.9rem;margin:0 0 .4rem}
+#variant-B .b-index .sub{font-family:var(--mono);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:#6d6553;margin:0 0 1.6rem}
+#variant-B .b-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem}
+#variant-B .b-card{border:1px solid rgba(29,26,20,.3);background:#fffdf8;padding:1rem;
+  transition:transform .18s,box-shadow .18s}
+#variant-B .b-card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(29,26,20,.12)}
+#variant-B .b-card b{font-family:var(--serif);font-size:2rem;line-height:1;display:block}
+#variant-B .b-card .n{font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:#6d6553;display:block;margin:.5rem 0 .7rem}
+#variant-B .b-card ul{list-style:none;margin:0;padding:0;font-size:.78rem;line-height:1.5;color:#4c4636}
+#variant-B .b-card .swatch{height:4px;border-radius:2px;margin-bottom:.8rem}
+#variant-B .rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+#variant-B .rv.in{opacity:1;transform:none}
+
+/* ---------- C: kontrolna tabla ---------- */
+#variant-C{background:#0a0e12;color:#d7e0ee;min-height:100vh;font-family:var(--mono);
+  background-image:linear-gradient(rgba(120,150,200,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(120,150,200,.05) 1px,transparent 1px);background-size:36px 36px}
+#variant-C .c-bar{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center;
+  padding:.7rem 1.4rem;border-bottom:1px solid rgba(120,150,200,.25);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:#8fa2bf}
+#variant-C .c-bar b{color:#e8ecf4;font-weight:600}
+#variant-C .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#4cc9f0;margin-right:.5rem;animation:blink 1.6s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+#variant-C .c-grid{display:grid;grid-template-columns:230px 1fr 290px;min-height:calc(100vh - 96px)}
+#variant-C .c-rail{border-right:1px solid rgba(120,150,200,.25);padding:1.2rem 1.1rem;font-size:.72rem}
+#variant-C .c-rail.right{border-right:0;border-left:1px solid rgba(120,150,200,.25)}
+#variant-C .c-rail h3{font-size:.64rem;letter-spacing:.24em;text-transform:uppercase;color:#7487a3;margin:0 0 1rem;font-weight:500}
+#variant-C .c-grade{display:grid;grid-template-columns:26px 1fr 30px;gap:.6rem;align-items:center;margin-bottom:.75rem}
+#variant-C .c-grade .id{font-weight:600}
+#variant-C .c-grade .track{height:6px;background:rgba(120,150,200,.15);border-radius:3px;overflow:hidden}
+#variant-C .c-grade .track i{display:block;height:100%;border-radius:3px}
+#variant-C .c-grade .ct{text-align:right;color:#8fa2bf}
+#variant-C .c-main{position:relative;padding:1.4rem;display:flex;flex-direction:column}
+#variant-C .c-main::before,#variant-C .c-main::after{content:"";position:absolute;width:26px;height:26px;border:2px solid rgba(76,201,240,.6)}
+#variant-C .c-main::before{top:8px;left:8px;border-right:0;border-bottom:0}
+#variant-C .c-main::after{bottom:8px;right:8px;border-left:0;border-top:0}
+#variant-C .c-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1.5rem;flex-wrap:wrap;margin-bottom:1rem}
+#variant-C h1{font-family:var(--disp);font-weight:800;font-size:clamp(1.7rem,3.2vw,2.9rem);line-height:1.08;margin:0;color:#fff;max-width:22ch}
+#variant-C .c-cta{display:flex;gap:.7rem;flex-wrap:wrap}
+#variant-C .btn{font-family:var(--mono);font-size:.78rem;text-decoration:none;border-radius:4px;
+  padding:.75rem 1.2rem;border:1px solid rgba(120,150,200,.4);color:#d7e0ee;letter-spacing:.06em;transition:all .15s}
+#variant-C .btn:hover{border-color:#4cc9f0;color:#fff;box-shadow:0 0 18px rgba(76,201,240,.25)}
+#variant-C .btn.p{background:#4cc9f0;border-color:#4cc9f0;color:#04121e;font-weight:600}
+#variant-C .c-plot{position:relative;flex:1;border:1px solid rgba(120,150,200,.25);overflow:hidden;
+  background:radial-gradient(700px 420px at 50% 45%,rgba(20,32,52,.9),rgba(10,14,18,.95))}
+#variant-C .c-plot svg{display:block;width:100%;height:100%;min-height:420px}
+#variant-C .c-plot .g-edge{stroke:rgba(120,150,200,.2)}
+#variant-C .c-plot .g-edge.hard{stroke:rgba(140,170,215,.42)}
+#variant-C .c-plot .g-node{stroke:rgba(255,255,255,.3);stroke-width:.6}
+#variant-C .c-plot .g-node.spine{stroke:#fff;stroke-width:1.4;filter:url(#cGlow)}
+#variant-C .c-halo{fill:none;stroke-width:1;opacity:.5;animation:halo 2.6s ease-out infinite}
+@keyframes halo{0%{opacity:.6;r:7}100%{opacity:0;r:16}}
+#variant-C .c-radar{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;
+  background:conic-gradient(from 0deg at 50% 50%,transparent 0deg 330deg,rgba(76,201,240,.14) 355deg,transparent 360deg);
+  animation:sweep 9s linear infinite}
+@keyframes sweep{to{transform:rotate(360deg)}}
+#variant-C .c-scan{position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,0,0,.14) 3px 4px)}
+#variant-C .c-stat{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px dashed rgba(120,150,200,.25);padding:.55rem 0}
+#variant-C .c-stat b{font-family:var(--disp);font-weight:600;font-size:1.25rem;color:#fff}
+#variant-C .c-stat span{color:#8fa2bf;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase}
+#variant-C .c-chain{list-style:none;margin:0 0 1.4rem;padding:0;max-height:190px;overflow:auto;font-size:.68rem;line-height:1.9}
+#variant-C .c-chain li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#b9c6dc}
+#variant-C .c-chain li::before{content:"→ ";color:#4cc9f0}
+#variant-C .c-chain li:first-child::before{content:"◉ ";color:#4cc9f0}
+#variant-C .c-insp{border:1px solid rgba(120,150,200,.3);padding:.8rem;font-size:.7rem;line-height:1.7;min-height:110px;background:rgba(15,22,34,.6)}
+#variant-C .c-insp b{display:block;color:#fff;font-size:.8rem;margin-bottom:.3rem}
+#variant-C .c-insp .k{color:#7487a3}
+#variant-C .c-marquee{border-top:1px solid rgba(120,150,200,.25);overflow:hidden;white-space:nowrap;padding:.55rem 0;font-size:.66rem;color:#7487a3;letter-spacing:.08em}
+#variant-C .c-marquee div{display:inline-block;animation:mq 90s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- zajedničko: pokret i širine ---------- */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  #variant-B .rv{opacity:1;transform:none}
+}
+@media (max-width:1060px){
+  #variant-B .b-hero{grid-template-columns:1fr;gap:2.5rem}
+  #variant-C .c-grid{grid-template-columns:1fr}
+  #variant-C .c-rail{border-right:0;border-bottom:1px solid rgba(120,150,200,.25)}
+  #variant-C .c-rail.right{border-left:0;border-top:1px solid rgba(120,150,200,.25)}
+}
+</style>
+</head>
+<body data-v="A">
+<main id="variant-A" aria-label="Varijanta A: Zvezdana karta"></main>
+<main id="variant-B" aria-label="Varijanta B: Atlas" hidden></main>
+<main id="variant-C" aria-label="Varijanta C: Kontrolna tabla" hidden></main>
+<div class="tip" id="tip" role="status"></div>
+<nav id="switcher" aria-label="Prekidač varijanti prototipa">
+  <span class="tag">PROTOTIP</span>
+  <button id="sw-prev" aria-label="Prethodna varijanta">‹</button>
+  <span class="lbl" id="sw-lbl"></span>
+  <button id="sw-next" aria-label="Sledeća varijanta">›</button>
+  <span class="keys">←/→</span>
+</nav>
+<script>
+"use strict";
+/* Pravi presek indeksa (latinski), ugrađen da fajl radi dvoklikom. */
+const DATA = {"grades":[1,2,3,4,5,6,7,8],"topics":[{"id":"mat-polozaj-u-prostoru","grade":1,"area":"geometry","unit":"Geometrija","name":"Položaj predmeta u prostoru"},{"id":"mat-uporedjivanje-po-velicini","grade":1,"area":"geometry","unit":"Geometrija","name":"Upoređivanje po veličini"},{"id":"mat-geometrijska-tela","grade":1,"area":"geometry","unit":"Geometrija","name":"Geometrijska tela"},{"id":"mat-geometrijske-figure","grade":1,"area":"geometry","unit":"Geometrija","name":"Geometrijske figure"},{"id":"mat-grupisanje","grade":1,"area":"geometry","unit":"Geometrija","name":"Grupisanje predmeta"},{"id":"mat-slaganje-figura","grade":1,"area":"geometry","unit":"Geometrija","name":"Slaganje i rastavljanje figura"},{"id":"mat-prava-kriva-izlomljena","grade":1,"area":"geometry","unit":"Geometrija","name":"Prava, kriva i izlomljena linija"},{"id":"mat-zatvorena-otvorena-linija","grade":1,"area":"geometry","unit":"Geometrija","name":"Zatvorena i otvorena linija"},{"id":"mat-tacka-linija-duz","grade":1,"area":"geometry","unit":"Geometrija","name":"Tačka, linija i duž"},{"id":"mat-crtanje-lenjirom","grade":1,"area":"geometry","unit":"Geometrija","name":"Crtanje lenjirom"},{"id":"mat-brojevi-do-10","grade":1,"area":"numbers","unit":"Brojevi","name":"Brojevi do 10"},{"id":"mat-brojevna-prava","grade":1,"area":"numbers","unit":"Brojevi","name":"Brojevna prava"},{"id":"mat-poredjenje-do-10","grade":1,"area":"numbers","unit":"Brojevi","name":"Poređenje brojeva do 10"},{"id":"mat-redni-brojevi","grade":1,"area":"numbers","unit":"Brojevi","name":"Redni brojevi"},{"id":"mat-rastavljanje-na-sabirke","grade":1,"area":"numbers","unit":"Brojevi","name":"Rastavljanje broja na sabirke"},{"id":"mat-sabiranje-do-10","grade":1,"area":"numbers","unit":"Brojevi","name":"Sabiranje do 10"},{"id":"mat-oduzimanje-do-10","grade":1,"area":"numbers","unit":"Brojevi","name":"Oduzimanje do 10"},{"id":"mat-nepoznati-broj-u-jednakosti","grade":1,"area":"numbers","unit":"Brojevi","name":"Nepoznati broj u jednakosti"},{"id":"mat-brojevi-do-20","grade":1,"area":"numbers","unit":"Brojevi","name":"Brojevi do 20"},{"id":"mat-sabiranje-preko-desetice","grade":1,"area":"numbers","unit":"Brojevi","name":"Sabiranje s prelaskom preko desetice"},{"id":"mat-oduzimanje-preko-desetice","grade":1,"area":"numbers","unit":"Brojevi","name":"Oduzimanje s prelaskom preko desetice"},{"id":"mat-osobine-sabiranja","grade":1,"area":"numbers","unit":"Brojevi","name":"Osobine sabiranja"},{"id":"mat-brojevi-do-100","grade":1,"area":"numbers","unit":"Brojevi","name":"Brojevi do 100"},{"id":"mat-brojanje-unapred-unazad","grade":1,"area":"numbers","unit":"Brojevi","name":"Brojanje unapred, unazad i sa preskokom"},{"id":"mat-desetice-i-jedinice","grade":1,"area":"numbers","unit":"Brojevi","name":"Desetice i jedinice"},{"id":"mat-prethodnik-sledbenik","grade":1,"area":"numbers","unit":"Brojevi","name":"Prethodnik i sledbenik"},{"id":"mat-parni-neparni","grade":1,"area":"numbers","unit":"Brojevi","name":"Parni i neparni brojevi"},{"id":"mat-poredjenje-do-100","grade":1,"area":"numbers","unit":"Brojevi","name":"Poređenje brojeva do 100"},{"id":"mat-sabiranje-do-100-bez-prelaska","grade":1,"area":"numbers","unit":"Brojevi","name":"Sabiranje do 100 bez prelaska"},{"id":"mat-oduzimanje-do-100-bez-prelaska","grade":1,"area":"numbers","unit":"Brojevi","name":"Oduzimanje do 100 bez prelaska"},{"id":"mat-pravilo-u-nizu","grade":1,"area":"numbers","unit":"Brojevi","name":"Pravilo u nizu"},{"id":"mat-novac","grade":1,"area":"numbers","unit":"Brojevi","name":"Novac"},{"id":"mat-citanje-dijagrama-tabela","grade":1,"area":"data","unit":"Brojevi","name":"Čitanje dijagrama i tabela"},{"id":"mat-zadaci-sa-sabiranjem","grade":1,"area":"numbers","unit":"Brojevi","name":"Zadaci sa sabiranjem"},{"id":"mat-zadaci-sa-oduzimanjem","grade":1,"area":"numbers","unit":"Brojevi","name":"Zadaci sa oduzimanjem"},{"id":"mat-merenje-nestandardnom-jedinicom","grade":1,"area":"geometry","unit":"Merenje i mere","name":"Merenje dužine nestandardnom jedinicom"},{"id":"mat-kvadratna-mreza","grade":1,"area":"geometry","unit":"Merenje i mere","name":"Precrtavanje u kvadratnu mrežu"},{"id":"mat-najbliza-desetica","grade":2,"area":"numbers","unit":"Brojevi","name":"Najbliža desetica"},{"id":"mat-sabiranje-do-100-u-glavi","grade":2,"area":"numbers","unit":"Brojevi","name":"Sabiranje do 100 u glavi"},{"id":"mat-oduzimanje-do-100-u-glavi","grade":2,"area":"numbers","unit":"Brojevi","name":"Oduzimanje do 100 u glavi"},{"id":"mat-tablicno-mnozenje","grade":2,"area":"numbers","unit":"Brojevi","name":"Tablično množenje"},{"id":"mat-tablicno-deljenje","grade":2,"area":"numbers","unit":"Brojevi","name":"Tablično deljenje"},{"id":"mat-mnozenje-nulom-i-jedinicom","grade":2,"area":"numbers","unit":"Brojevi","name":"Množenje nulom i jedinicom"},{"id":"mat-osobine-mnozenja","grade":2,"area":"numbers","unit":"Brojevi","name":"Osobine množenja"},{"id":"mat-redosled-operacija","grade":2,"area":"numbers","unit":"Brojevi","name":"Redosled računskih operacija"},{"id":"mat-jednacine-sa-jednom-operacijom","grade":2,"area":"numbers","unit":"Brojevi","name":"Jednačine s jednom operacijom"},{"id":"mat-zadaci-sa-dve-operacije","grade":2,"area":"numbers","unit":"Brojevi","name":"Zadaci s dve računske operacije"},{"id":"mat-razlomci-oblika-jedna-n","grade":2,"area":"numbers","unit":"Brojevi","name":"Razlomci oblika 1/n"},{"id":"mat-sastavljanje-novca","grade":2,"area":"numbers","unit":"Brojevi","name":"Sastavljanje sume novca"},{"id":"mat-rimske-cifre","grade":2,"area":"numbers","unit":"Brojevi","name":"Rimske cifre"},{"id":"mat-prikaz-podataka","grade":2,"area":"numbers","unit":"Brojevi","name":"Prikaz podataka tabelom i dijagramom"},{"id":"mat-prava-poluprava-duz","grade":2,"area":"geometry","unit":"Geometrija","name":"Prava, poluprava i duž"},{"id":"mat-duzina-izlomljene-linije","grade":2,"area":"geometry","unit":"Geometrija","name":"Dužina izlomljene linije"},{"id":"mat-obim-figure","grade":2,"area":"geometry","unit":"Geometrija","name":"Obim figure"},{"id":"mat-crtanje-figura-na-mrezi","grade":2,"area":"geometry","unit":"Geometrija","name":"Crtanje figura na mreži"},{"id":"mat-podudarne-figure","grade":2,"area":"geometry","unit":"Geometrija","name":"Podudarne figure"},{"id":"mat-simetricne-figure","grade":2,"area":"geometry","unit":"Geometrija","name":"Simetrične figure"},{"id":"mat-dopunjavanje-simetricne-figure","grade":2,"area":"geometry","unit":"Geometrija","name":"Dopunjavanje simetrične figure"},{"id":"mat-jedinice-duzine","grade":2,"area":"geometry","unit":"Merenje i mere","name":"Jedinice dužine"},{"id":"mat-merenje-duzine","grade":2,"area":"geometry","unit":"Merenje i mere","name":"Merenje dužine lenjirom"},{"id":"mat-citanje-vremena","grade":2,"area":"geometry","unit":"Merenje i mere","name":"Čitanje vremena"},{"id":"mat-jedinice-vremena","grade":2,"area":"geometry","unit":"Merenje i mere","name":"Jedinice vremena"},{"id":"mat-brojevi-do-1000","grade":3,"area":"numbers","unit":"Brojevi","name":"Brojevi do 1000"},{"id":"mat-pismeno-sabiranje","grade":3,"area":"numbers","unit":"Brojevi","name":"Pismeno sabiranje do 1000"},{"id":"mat-pismeno-oduzimanje","grade":3,"area":"numbers","unit":"Brojevi","name":"Pismeno oduzimanje do 1000"},{"id":"mat-mnozenje-jednocifrenim-brojem","grade":3,"area":"numbers","unit":"Brojevi","name":"Množenje jednocifrenim brojem"},{"id":"mat-deljenje-sa-ostatkom","grade":3,"area":"numbers","unit":"Brojevi","name":"Deljenje s ostatkom"},{"id":"mat-najbliza-desetica-i-stotina","grade":3,"area":"numbers","unit":"Brojevi","name":"Najbliža desetica i stotina"},{"id":"mat-procena-vrednosti-izraza","grade":3,"area":"numbers","unit":"Brojevi","name":"Procena vrednosti izraza"},{"id":"mat-izraz-sa-tri-operacije","grade":3,"area":"numbers","unit":"Brojevi","name":"Izraz s tri operacije"},{"id":"mat-jednacine-do-1000","grade":3,"area":"numbers","unit":"Brojevi","name":"Jednačine do 1000"},{"id":"mat-nejednacine-sa-sabiranjem-i-oduzimanjem","grade":3,"area":"numbers","unit":"Brojevi","name":"Nejednačine sa sabiranjem i oduzimanjem"},{"id":"mat-zadaci-sa-izrazom-ili-jednacinom","grade":3,"area":"numbers","unit":"Brojevi","name":"Zadaci s izrazom ili jednačinom"},{"id":"mat-razlomci-oblika-m-preko-n","grade":3,"area":"numbers","unit":"Brojevi","name":"Razlomci s više delova celine"},{"id":"mat-uporedjivanje-razlomaka","grade":3,"area":"numbers","unit":"Brojevi","name":"Upoređivanje razlomaka s istim imeniocem"},{"id":"mat-decimalni-zapis-jedne-decimale","grade":3,"area":"numbers","unit":"Brojevi","name":"Decimalni zapis s jednom decimalom"},{"id":"mat-paralelne-i-normalne-prave","grade":3,"area":"geometry","unit":"Geometrija","name":"Paralelne i normalne prave"},{"id":"mat-ugao-i-vrste-uglova","grade":3,"area":"geometry","unit":"Geometrija","name":"Ugao i vrste uglova"},{"id":"mat-elementi-figura","grade":3,"area":"geometry","unit":"Geometrija","name":"Elementi geometrijskih figura"},{"id":"mat-vrste-trouglova","grade":3,"area":"geometry","unit":"Geometrija","name":"Vrste trouglova"},{"id":"mat-krug-i-kruznica","grade":3,"area":"geometry","unit":"Geometrija","name":"Krug i kružnica"},{"id":"mat-osobine-pravougaonika-i-kvadrata","grade":3,"area":"geometry","unit":"Geometrija","name":"Osobine pravougaonika i kvadrata"},{"id":"mat-obim-po-obrascu","grade":3,"area":"geometry","unit":"Geometrija","name":"Obim po obrascu"},{"id":"mat-konstrukcija-trougla","grade":3,"area":"geometry","unit":"Geometrija","name":"Konstrukcija trougla"},{"id":"mat-jedinice-mase","grade":3,"area":"geometry","unit":"Merenje i mere","name":"Jedinice mase"},{"id":"mat-jedinice-duzine-mm-i-km","grade":3,"area":"geometry","unit":"Merenje i mere","name":"Milimetar i kilometar"},{"id":"mat-jedinice-zapremine","grade":3,"area":"geometry","unit":"Merenje i mere","name":"Jedinice zapremine tečnosti"},{"id":"mat-jedinice-vremena-vek-i-sekund","grade":3,"area":"geometry","unit":"Merenje i mere","name":"Vek, decenija i sekund"},{"id":"mat-uporedjivanje-velicina","grade":3,"area":"geometry","unit":"Merenje i mere","name":"Upoređivanje jedinica"},{"id":"mat-povrsina-zadatom-merom","grade":3,"area":"geometry","unit":"Merenje i mere","name":"Površina zadatom merom"},{"id":"mat-prirodni-brojevi-do-milion","grade":4,"area":"numbers","unit":"Brojevi","name":"Prirodni brojevi do milion"},{"id":"mat-mesna-vrednost-cifre","grade":4,"area":"numbers","unit":"Brojevi","name":"Mesna vrednost cifre"},{"id":"mat-pismeno-mnozenje","grade":4,"area":"numbers","unit":"Brojevi","name":"Pismeno množenje"},{"id":"mat-pismeno-deljenje","grade":4,"area":"numbers","unit":"Brojevi","name":"Pismeno deljenje"},{"id":"mat-svojstva-racunskih-operacija","grade":4,"area":"numbers","unit":"Brojevi","name":"Svojstva računskih operacija"},{"id":"mat-izrazi-sa-promenljivom","grade":4,"area":"numbers","unit":"Brojevi","name":"Izrazi s promenljivom"},{"id":"mat-jednacine-i-nejednacine-u-n0","grade":4,"area":"numbers","unit":"Brojevi","name":"Jednačine i nejednačine u skupu N₀"},{"id":"mat-zadaci-izraz-jednacina-nejednacina","grade":4,"area":"numbers","unit":"Brojevi","name":"Zadaci s izrazom, jednačinom ili nejednačinom"},{"id":"mat-visestruke-dekadne-jedinice","grade":4,"area":"numbers","unit":"Brojevi","name":"Višestruke dekadne jedinice"},{"id":"mat-uporedjivanje-razlomaka-po-brojiocu","grade":4,"area":"numbers","unit":"Brojevi","name":"Upoređivanje razlomaka s jednakim brojiocima"},{"id":"mat-jednakost-razlomaka","grade":4,"area":"numbers","unit":"Brojevi","name":"Jednakost razlomaka"},{"id":"mat-sabiranje-razlomaka-jednaki-imenioci","grade":4,"area":"numbers","unit":"Brojevi","name":"Sabiranje i oduzimanje razlomaka s jednakim imeniocima"},{"id":"mat-decimalni-zapis-dve-decimale","grade":4,"area":"numbers","unit":"Brojevi","name":"Decimalni zapis s dve decimale"},{"id":"mat-sabiranje-decimalnih-brojeva","grade":4,"area":"numbers","unit":"Brojevi","name":"Sabiranje decimalnih brojeva"},{"id":"mat-oduzimanje-decimalnih-brojeva","grade":4,"area":"numbers","unit":"Brojevi","name":"Oduzimanje decimalnih brojeva"},{"id":"mat-kvadar-i-kocka","grade":4,"area":"geometry","unit":"Geometrija","name":"Kvadar i kocka"},{"id":"mat-mreze-kvadra-i-kocke","grade":4,"area":"geometry","unit":"Geometrija","name":"Mreže kvadra i kocke"},{"id":"mat-pogled-na-telo","grade":4,"area":"geometry","unit":"Geometrija","name":"Pogled na telo sa različitih strana"},{"id":"mat-jedinice-povrsine","grade":4,"area":"geometry","unit":"Merenje i mere","name":"Jedinice površine"},{"id":"mat-jedinice-zapremine-tela","grade":4,"area":"geometry","unit":"Merenje i mere","name":"Jedinice zapremine tela"},{"id":"mat-povrsina-kvadrata-i-pravougaonika","grade":4,"area":"geometry","unit":"Merenje i mere","name":"Površina kvadrata i pravougaonika"},{"id":"mat-povrsina-i-zapremina-kvadra-i-kocke","grade":4,"area":"geometry","unit":"Merenje i mere","name":"Površina i zapremina kvadra i kocke"},{"id":"mat-deljivost-po-poslednjim-ciframa","grade":5,"area":"numbers","unit":"Prirodni brojevi i deljivost","name":"Deljivost po poslednjim ciframa"},{"id":"mat-deljivost-po-zbiru-cifara","grade":5,"area":"numbers","unit":"Prirodni brojevi i deljivost","name":"Deljivost po zbiru cifara"},{"id":"mat-prosti-i-slozeni-brojevi","grade":5,"area":"numbers","unit":"Prirodni brojevi i deljivost","name":"Prosti i složeni brojevi"},{"id":"mat-rastavljanje-na-proste-cinioce","grade":5,"area":"numbers","unit":"Prirodni brojevi i deljivost","name":"Rastavljanje na proste činioce"},{"id":"mat-nzss-i-nzd","grade":5,"area":"numbers","unit":"Prirodni brojevi i deljivost","name":"Najveći zajednički delilac i najmanji zajednički sadržalac"},{"id":"mat-skupovi-unija-presek-razlika","grade":5,"area":"numbers","unit":"Prirodni brojevi i deljivost","name":"Unija, presek i razlika skupova"},{"id":"mat-reci-i-ili-ne-svaki","grade":5,"area":"numbers","unit":"Prirodni brojevi i deljivost","name":"Reči „i“, „ili“, „ne“ i „svaki“ u matematičkom značenju"},{"id":"mat-linearna-jednacina-i-nejednacina","grade":5,"area":"numbers","unit":"Prirodni brojevi i deljivost","name":"Jednostavna linearna jednačina i nejednačina"},{"id":"mat-zadaci-jednacinom-ili-nejednacinom","grade":5,"area":"numbers","unit":"Prirodni brojevi i deljivost","name":"Svakodnevni zadatak jednačinom ili nejednačinom"},{"id":"mat-odnosi-medju-objektima","grade":5,"area":"geometry","unit":"Osnovni pojmovi geometrije","name":"Odnosi među geometrijskim objektima"},{"id":"mat-krug-tangenta-i-tetiva","grade":5,"area":"geometry","unit":"Osnovni pojmovi geometrije","name":"Krug, tangenta i tetiva"},{"id":"mat-paralelna-prava-konstrukcija","grade":5,"area":"geometry","unit":"Osnovni pojmovi geometrije","name":"Prava paralelna s datom pravom"},{"id":"mat-normala-na-pravu","grade":5,"area":"geometry","unit":"Osnovni pojmovi geometrije","name":"Prava normalna na datu pravu"},{"id":"mat-sabiranje-i-oduzimanje-duzi","grade":5,"area":"geometry","unit":"Osnovni pojmovi geometrije","name":"Sabiranje i oduzimanje duži"},{"id":"mat-centralna-simetrija-i-translacija","grade":5,"area":"geometry","unit":"Osnovni pojmovi geometrije","name":"Centralna simetrija i translacija"},{"id":"mat-susedni-uporedni-unakrsni-uglovi","grade":5,"area":"geometry","unit":"Ugao","name":"Susedni, uporedni i unakrsni uglovi"},{"id":"mat-merenje-ugla-i-crtanje-ugla","grade":5,"area":"geometry","unit":"Ugao","name":"Merenje ugla i crtanje ugla zadate mere"},{"id":"mat-sabiranje-i-oduzimanje-uglova","grade":5,"area":"geometry","unit":"Ugao","name":"Sabiranje i oduzimanje uglova"},{"id":"mat-paralelogram-osobine","grade":5,"area":"geometry","unit":"Ugao","name":"Osnovna svojstva paralelograma"},{"id":"mat-razlomak-oblika-a-preko-b","grade":5,"area":"numbers","unit":"Razlomci","name":"Razlomak a/b i brojevna poluprava"},{"id":"mat-mesoviti-broj","grade":5,"area":"numbers","unit":"Razlomci","name":"Mešoviti broj"},{"id":"mat-prosirivanje-i-skracivanje-razlomka","grade":5,"area":"numbers","unit":"Razlomci","name":"Proširivanje i skraćivanje razlomka"},{"id":"mat-uporedjivanje-razlomaka-razliciti-imenioci","grade":5,"area":"numbers","unit":"Razlomci","name":"Upoređivanje razlomaka s različitim imeniocima"},{"id":"mat-decimalni-zapis-razlomka","grade":5,"area":"numbers","unit":"Razlomci","name":"Decimalni zapis razlomka"},{"id":"mat-mesna-vrednost-u-decimalnom-zapisu","grade":5,"area":"numbers","unit":"Razlomci","name":"Mesna vrednost u decimalnom zapisu"},{"id":"mat-zaokruzivanje-i-greska","grade":5,"area":"numbers","unit":"Razlomci","name":"Zaokruživanje broja i greška zaokruživanja"},{"id":"mat-procenat-velicine","grade":5,"area":"numbers","unit":"Razlomci","name":"Procenat date veličine"},{"id":"mat-razmera","grade":5,"area":"numbers","unit":"Razlomci","name":"Razmera"},{"id":"mat-aritmeticka-sredina","grade":5,"area":"numbers","unit":"Razlomci","name":"Aritmetička sredina"},{"id":"mat-tabela-i-kruzni-dijagram","grade":5,"area":"data","unit":"Razlomci","name":"Tabela i kružni dijagram"},{"id":"mat-osnosimetricna-figura-i-osa","grade":5,"area":"geometry","unit":"Osna simetrija","name":"Osnosimetrična figura i njena osa"},{"id":"mat-osna-simetrija","grade":5,"area":"geometry","unit":"Osna simetrija","name":"Osna simetrija tačke, duži i figure"},{"id":"mat-simetrala-duzi-i-simetrala-ugla","grade":5,"area":"geometry","unit":"Osna simetrija","name":"Simetrala duži i simetrala ugla"},{"id":"mat-celi-brojevi","grade":6,"area":"numbers","unit":"Racionalni brojevi","name":"Celi brojevi"},{"id":"mat-apsolutna-vrednost","grade":6,"area":"numbers","unit":"Racionalni brojevi","name":"Apsolutna vrednost celog broja"},{"id":"mat-sabiranje-i-oduzimanje-celih-brojeva","grade":6,"area":"numbers","unit":"Racionalni brojevi","name":"Sabiranje i oduzimanje celih brojeva"},{"id":"mat-mnozenje-i-deljenje-celih-brojeva","grade":6,"area":"numbers","unit":"Racionalni brojevi","name":"Množenje i deljenje celih brojeva"},{"id":"mat-racionalni-brojevi","grade":6,"area":"numbers","unit":"Racionalni brojevi","name":"Racionalni brojevi"},{"id":"mat-sabiranje-i-oduzimanje-racionalnih-brojeva","grade":6,"area":"numbers","unit":"Racionalni brojevi","name":"Sabiranje i oduzimanje racionalnih brojeva"},{"id":"mat-mnozenje-i-deljenje-razlomaka","grade":6,"area":"numbers","unit":"Racionalni brojevi","name":"Množenje i deljenje razlomaka"},{"id":"mat-suprotan-broj-apsolutna-reciprocna","grade":6,"area":"numbers","unit":"Racionalni brojevi","name":"Suprotan broj, apsolutna i recipročna vrednost"},{"id":"mat-izraz-sa-racionalnim-brojevima","grade":6,"area":"numbers","unit":"Racionalni brojevi","name":"Vrednost izraza s racionalnim brojevima"},{"id":"mat-jednacina-i-nejednacina-u-q","grade":6,"area":"numbers","unit":"Racionalni brojevi","name":"Jednačina i nejednačina u skupu racionalnih brojeva"},{"id":"mat-zadaci-izrazom-jednacinom-ili-nejednacinom","grade":6,"area":"numbers","unit":"Racionalni brojevi","name":"Problem iz života jednačinom, nejednačinom ili izrazom"},{"id":"mat-koordinatni-sistem","grade":6,"area":"numbers","unit":"Racionalni brojevi","name":"Koordinatni sistem"},{"id":"mat-stubicasti-tackasti-linijski-dijagram","grade":6,"area":"data","unit":"Racionalni brojevi","name":"Stubičasti, tačkasti i linijski dijagram"},{"id":"mat-citanje-tabele-i-grafikona","grade":6,"area":"data","unit":"Racionalni brojevi","name":"Čitanje tabele i grafikona"},{"id":"mat-proporcija","grade":6,"area":"numbers","unit":"Racionalni brojevi","name":"Proporcija"},{"id":"mat-direktna-proporcionalnost","grade":6,"area":"numbers","unit":"Racionalni brojevi","name":"Direktna proporcionalnost"},{"id":"mat-obrnuta-proporcionalnost","grade":6,"area":"numbers","unit":"Racionalni brojevi","name":"Obrnuta proporcionalnost"},{"id":"mat-jednakokraki-i-jednakostranicni-trougao","grade":6,"area":"geometry","unit":"Trougao","name":"Jednakokraki i jednakostranični trougao"},{"id":"mat-visina-trougla","grade":6,"area":"geometry","unit":"Trougao","name":"Visina trougla"},{"id":"mat-uglovi-trougla","grade":6,"area":"geometry","unit":"Trougao","name":"Uglovi trougla i zbir uglova"},{"id":"mat-odnos-stranica-i-uglova","grade":6,"area":"geometry","unit":"Trougao","name":"Odnos stranica i uglova i nejednakost trougla"},{"id":"mat-konstrukcija-uglova","grade":6,"area":"geometry","unit":"Trougao","name":"Konstrukcija uglova od 90° i 60° i njihovih delova"},{"id":"mat-konstrukcija-trougla-po-elementima","grade":6,"area":"geometry","unit":"Trougao","name":"Konstrukcija trougla po zadatim elementima"},{"id":"mat-podudarnost-trouglova","grade":6,"area":"geometry","unit":"Trougao","name":"Podudarnost trouglova"},{"id":"mat-centar-opisane-i-upisane-kruznice","grade":6,"area":"geometry","unit":"Trougao","name":"Centar opisane i upisane kružnice trougla"},{"id":"mat-cetvorougao-i-zbir-uglova","grade":6,"area":"geometry","unit":"Četvorougao","name":"Četvorougao i zbir njegovih uglova"},{"id":"mat-paralelogram-osobine-i-uslovi","grade":6,"area":"geometry","unit":"Četvorougao","name":"Paralelogram: osobine i uslovi"},{"id":"mat-romb-pravougaonik-i-kvadrat","grade":6,"area":"geometry","unit":"Četvorougao","name":"Romb, pravougaonik i kvadrat"},{"id":"mat-konstrukcija-paralelograma-i-trapeza","grade":6,"area":"geometry","unit":"Četvorougao","name":"Konstrukcija paralelograma i trapeza"},{"id":"mat-vektori","grade":6,"area":"geometry","unit":"Četvorougao","name":"Sabiranje i oduzimanje vektora i množenje vektora brojem"},{"id":"mat-trapez","grade":6,"area":"geometry","unit":"Četvorougao","name":"Trapez i njegove osobine"},{"id":"mat-srednja-linija-trougla-i-trapeza","grade":6,"area":"geometry","unit":"Četvorougao","name":"Srednja linija trougla i trapeza"},{"id":"mat-deltoid","grade":6,"area":"geometry","unit":"Četvorougao","name":"Deltoid"},{"id":"mat-povrsina-paralelograma-trougla-i-trapeza","grade":6,"area":"geometry","unit":"Površina četvorougla i trougla","name":"Površina paralelograma, trougla i trapeza"},{"id":"mat-povrsina-cetvorougla-normalne-dijagonale","grade":6,"area":"geometry","unit":"Površina četvorougla i trougla","name":"Površina četvorougla s normalnim dijagonalama"},{"id":"mat-kvadrat-racionalnog-broja","grade":7,"area":"numbers","unit":"Realni brojevi","name":"Kvadrat racionalnog broja"},{"id":"mat-jednacina-x2-jednako-a","grade":7,"area":"numbers","unit":"Realni brojevi","name":"Jednačina x² = a i novi brojevi"},{"id":"mat-realni-brojevi","grade":7,"area":"numbers","unit":"Realni brojevi","name":"Realni brojevi i brojevna prava"},{"id":"mat-kvadratni-koren","grade":7,"area":"numbers","unit":"Realni brojevi","name":"Kvadratni koren"},{"id":"mat-priblizna-vrednost-i-greska","grade":7,"area":"numbers","unit":"Realni brojevi","name":"Približna vrednost i apsolutna greška"},{"id":"mat-stepen-s-prirodnim-izloziocem","grade":7,"area":"numbers","unit":"Realni brojevi","name":"Stepen s prirodnim izložiocem"},{"id":"mat-izraz-sa-realnim-brojevima","grade":7,"area":"numbers","unit":"Realni brojevi","name":"Računanje izraza s korenima i stepenima"},{"id":"mat-zadaci-izrazom-sa-realnim-brojevima","grade":7,"area":"numbers","unit":"Realni brojevi","name":"Problem iz života izrazom s realnim brojevima"},{"id":"mat-grafik-funkcije-y-kx","grade":7,"area":"numbers","unit":"Realni brojevi","name":"Grafik funkcije y = kx"},{"id":"mat-produzena-proporcija","grade":7,"area":"numbers","unit":"Realni brojevi","name":"Produžena proporcija"},{"id":"mat-pitagorina-teorema","grade":7,"area":"geometry","unit":"Pitagorina teorema","name":"Pitagorina teorema"},{"id":"mat-konstrukcija-kvadratnih-korena","grade":7,"area":"geometry","unit":"Pitagorina teorema","name":"Tačke za kvadratne korene na brojevnoj pravoj"},{"id":"mat-rastojanje-dveju-tacaka","grade":7,"area":"geometry","unit":"Pitagorina teorema","name":"Rastojanje dveju tačaka u koordinatnom sistemu"},{"id":"mat-stepen-dekadne-jedinice","grade":7,"area":"numbers","unit":"Celi algebarski izrazi","name":"Stepen dekadne jedinice s celobrojnim izložiocem"},{"id":"mat-monomi-i-polinomi","grade":7,"area":"numbers","unit":"Celi algebarski izrazi","name":"Monomi i polinomi"},{"id":"mat-zbir-razlika-i-proizvod-polinoma","grade":7,"area":"numbers","unit":"Celi algebarski izrazi","name":"Zbir, razlika i proizvod polinoma"},{"id":"mat-kvadrat-binoma-i-razlika-kvadrata","grade":7,"area":"numbers","unit":"Celi algebarski izrazi","name":"Kvadrat binoma i razlika kvadrata"},{"id":"mat-rastavljanje-polinoma-na-cinioce","grade":7,"area":"numbers","unit":"Celi algebarski izrazi","name":"Rastavljanje polinoma na činioce"},{"id":"mat-jednacine-preobrazavanjem-polinoma","grade":7,"area":"numbers","unit":"Celi algebarski izrazi","name":"Jednačine preobrazavanjem polinoma"},{"id":"mat-mnogougao-i-vrste","grade":7,"area":"geometry","unit":"Mnogougao","name":"Mnogougao i vrste mnogouglova"},{"id":"mat-zbir-uglova-i-dijagonale-mnogougla","grade":7,"area":"geometry","unit":"Mnogougao","name":"Zbir uglova i broj dijagonala mnogougla"},{"id":"mat-pravilni-mnogouglovi","grade":7,"area":"geometry","unit":"Mnogougao","name":"Pravilni mnogouglovi"},{"id":"mat-povrsina-mnogougla","grade":7,"area":"geometry","unit":"Mnogougao","name":"Površina mnogougla"},{"id":"mat-tezisna-duz-ortocentar-i-teziste","grade":7,"area":"geometry","unit":"Mnogougao","name":"Težišna duž, ortocentar i težište trougla"},{"id":"mat-primena-podudarnosti-u-dokazima","grade":7,"area":"geometry","unit":"Mnogougao","name":"Stavovi podudarnosti u dokazima i konstrukcijama"},{"id":"mat-centralni-i-periferijski-ugao","grade":7,"area":"geometry","unit":"Krug","name":"Centralni i periferijski ugao"},{"id":"mat-obim-kruga-i-duzina-luka","grade":7,"area":"geometry","unit":"Krug","name":"Obim kruga i dužina kružnog luka"},{"id":"mat-povrsina-kruga-isecka-i-prstena","grade":7,"area":"geometry","unit":"Krug","name":"Površina kruga, kružnog isečka i prstena"},{"id":"mat-rotacija","grade":7,"area":"geometry","unit":"Krug","name":"Rotacija"},{"id":"mat-srednja-vrednost-medijana-i-mod","grade":7,"area":"data","unit":"Obrada podataka","name":"Srednja vrednost, medijana i mod"},{"id":"mat-proporcionalne-velicine","grade":8,"area":"numbers","unit":"Sličnost","name":"Proporcionalne veličine"},{"id":"mat-talesova-teorema","grade":8,"area":"geometry","unit":"Sličnost","name":"Talesova teorema"},{"id":"mat-slicnost-trouglova","grade":8,"area":"geometry","unit":"Sličnost","name":"Sličnost trouglova"},{"id":"mat-odnosi-tacke-prave-i-ravni","grade":8,"area":"geometry","unit":"Tačka, prava i ravan","name":"Tačka, prava i ravan u prostoru"},{"id":"mat-ortogonalna-projekcija","grade":8,"area":"geometry","unit":"Tačka, prava i ravan","name":"Ortogonalna projekcija i ugao prave s ravanju"},{"id":"mat-crtanje-odnosa-u-prostoru","grade":8,"area":"geometry","unit":"Tačka, prava i ravan","name":"Crtež odnosa u ravni i u prostoru"},{"id":"mat-poliedar","grade":8,"area":"geometry","unit":"Tačka, prava i ravan","name":"Poliedar"},{"id":"mat-linearna-jednacina-sa-jednom-nepoznatom","grade":8,"area":"numbers","unit":"Linearne jednačine i nejednačine s jednom nepoznatom","name":"Linearna jednačina i nejednačina s jednom nepoznatom"},{"id":"mat-prizma","grade":8,"area":"geometry","unit":"Prizma","name":"Prizma: pojam, vrste i elementi"},{"id":"mat-mreza-i-povrsina-prave-prizme","grade":8,"area":"geometry","unit":"Prizma","name":"Mreža i površina prave prizme"},{"id":"mat-zapremina-prave-prizme","grade":8,"area":"geometry","unit":"Prizma","name":"Zapremina prave prizme"},{"id":"mat-piramida","grade":8,"area":"geometry","unit":"Piramida","name":"Piramida: pojam, vrste i elementi"},{"id":"mat-mreza-i-povrsina-piramide","grade":8,"area":"geometry","unit":"Piramida","name":"Mreža i površina piramide"},{"id":"mat-zapremina-piramide","grade":8,"area":"geometry","unit":"Piramida","name":"Zapremina piramide"},{"id":"mat-linearna-funkcija","grade":8,"area":"numbers","unit":"Linearna funkcija","name":"Linearna funkcija y = kx + n"},{"id":"mat-grafik-linearne-funkcije","grade":8,"area":"numbers","unit":"Linearna funkcija","name":"Crtanje i čitanje grafika linearne funkcije"},{"id":"mat-linearna-jednacina-sa-dve-nepoznate","grade":8,"area":"numbers","unit":"Sistemi linearnih jednačina s dve nepoznate","name":"Linearna jednačina s dve nepoznate"},{"id":"mat-sistem-dve-linearne-jednacine","grade":8,"area":"numbers","unit":"Sistemi linearnih jednačina s dve nepoznate","name":"Sistem dve linearne jednačine s dve nepoznate"},{"id":"mat-zadaci-linearnom-jednacinom-ili-nejednacinom","grade":8,"area":"numbers","unit":"Sistemi linearnih jednačina s dve nepoznate","name":"Problemi linearnom jednačinom, nejednačinom ili sistemom"},{"id":"mat-valjak","grade":8,"area":"geometry","unit":"Valjak, kupa i lopta","name":"Valjak"},{"id":"mat-kupa","grade":8,"area":"geometry","unit":"Valjak, kupa i lopta","name":"Kupa"},{"id":"mat-lopta-i-sfera","grade":8,"area":"geometry","unit":"Valjak, kupa i lopta","name":"Lopta i sfera"},{"id":"mat-zadaci-sa-telima","grade":8,"area":"geometry","unit":"Valjak, kupa i lopta","name":"Obrasci za površinu i zapreminu tela u situacijama iz života"}],"edges":[["mat-geometrijske-figure","mat-geometrijska-tela","soft"],["mat-grupisanje","mat-uporedjivanje-po-velicini","soft"],["mat-slaganje-figura","mat-geometrijske-figure","soft"],["mat-zatvorena-otvorena-linija","mat-prava-kriva-izlomljena","soft"],["mat-tacka-linija-duz","mat-prava-kriva-izlomljena","soft"],["mat-crtanje-lenjirom","mat-tacka-linija-duz","hard"],["mat-brojevna-prava","mat-brojevi-do-10","soft"],["mat-poredjenje-do-10","mat-brojevna-prava","soft"],["mat-redni-brojevi","mat-brojevi-do-10","soft"],["mat-rastavljanje-na-sabirke","mat-brojevi-do-10","soft"],["mat-sabiranje-do-10","mat-rastavljanje-na-sabirke","soft"],["mat-oduzimanje-do-10","mat-sabiranje-do-10","soft"],["mat-nepoznati-broj-u-jednakosti","mat-oduzimanje-do-10","soft"],["mat-brojevi-do-20","mat-brojevi-do-10","soft"],["mat-sabiranje-preko-desetice","mat-sabiranje-do-10","soft"],["mat-sabiranje-preko-desetice","mat-brojevi-do-20","soft"],["mat-oduzimanje-preko-desetice","mat-oduzimanje-do-10","soft"],["mat-oduzimanje-preko-desetice","mat-sabiranje-preko-desetice","soft"],["mat-osobine-sabiranja","mat-sabiranje-do-10","soft"],["mat-osobine-sabiranja","mat-brojevi-do-20","hard"],["mat-brojevi-do-100","mat-brojevi-do-20","hard"],["mat-brojanje-unapred-unazad","mat-brojevi-do-100","soft"],["mat-desetice-i-jedinice","mat-brojevi-do-100","soft"],["mat-prethodnik-sledbenik","mat-brojanje-unapred-unazad","soft"],["mat-parni-neparni","mat-brojanje-unapred-unazad","soft"],["mat-poredjenje-do-100","mat-poredjenje-do-10","soft"],["mat-poredjenje-do-100","mat-desetice-i-jedinice","soft"],["mat-sabiranje-do-100-bez-prelaska","mat-sabiranje-do-10","soft"],["mat-sabiranje-do-100-bez-prelaska","mat-desetice-i-jedinice","soft"],["mat-oduzimanje-do-100-bez-prelaska","mat-oduzimanje-do-10","soft"],["mat-oduzimanje-do-100-bez-prelaska","mat-desetice-i-jedinice","soft"],["mat-pravilo-u-nizu","mat-sabiranje-do-100-bez-prelaska","soft"],["mat-pravilo-u-nizu","mat-oduzimanje-do-100-bez-prelaska","soft"],["mat-pravilo-u-nizu","mat-brojanje-unapred-unazad","soft"],["mat-novac","mat-poredjenje-do-100","soft"],["mat-novac","mat-sabiranje-do-100-bez-prelaska","soft"],["mat-citanje-dijagrama-tabela","mat-poredjenje-do-10","soft"],["mat-citanje-dijagrama-tabela","mat-oduzimanje-do-10","soft"],["mat-zadaci-sa-sabiranjem","mat-sabiranje-preko-desetice","soft"],["mat-zadaci-sa-sabiranjem","mat-sabiranje-do-100-bez-prelaska","soft"],["mat-zadaci-sa-oduzimanjem","mat-oduzimanje-do-100-bez-prelaska","soft"],["mat-merenje-nestandardnom-jedinicom","mat-brojevi-do-10","soft"],["mat-merenje-nestandardnom-jedinicom","mat-tacka-linija-duz","soft"],["mat-kvadratna-mreza","mat-polozaj-u-prostoru","soft"],["mat-kvadratna-mreza","mat-redni-brojevi","soft"],["mat-sabiranje-preko-desetice","mat-brojevna-prava","soft"],["mat-sabiranje-do-100-bez-prelaska","mat-brojevna-prava","soft"],["mat-oduzimanje-do-100-bez-prelaska","mat-brojevna-prava","soft"],["mat-prethodnik-sledbenik","mat-brojevna-prava","soft"],["mat-citanje-dijagrama-tabela","mat-grupisanje","soft"],["mat-merenje-nestandardnom-jedinicom","mat-uporedjivanje-po-velicini","soft"],["mat-novac","mat-oduzimanje-do-100-bez-prelaska","soft"],["mat-najbliza-desetica","mat-brojevi-do-100","soft"],["mat-najbliza-desetica","mat-brojevna-prava","soft"],["mat-sabiranje-do-100-u-glavi","mat-sabiranje-do-100-bez-prelaska","soft"],["mat-sabiranje-do-100-u-glavi","mat-sabiranje-preko-desetice","soft"],["mat-oduzimanje-do-100-u-glavi","mat-oduzimanje-do-100-bez-prelaska","soft"],["mat-oduzimanje-do-100-u-glavi","mat-oduzimanje-preko-desetice","soft"],["mat-oduzimanje-do-100-u-glavi","mat-sabiranje-do-100-u-glavi","soft"],["mat-tablicno-mnozenje","mat-sabiranje-do-10","soft"],["mat-tablicno-mnozenje","mat-brojevi-do-100","soft"],["mat-tablicno-deljenje","mat-tablicno-mnozenje","soft"],["mat-tablicno-deljenje","mat-oduzimanje-do-10","soft"],["mat-mnozenje-nulom-i-jedinicom","mat-tablicno-mnozenje","soft"],["mat-osobine-mnozenja","mat-tablicno-mnozenje","soft"],["mat-osobine-mnozenja","mat-osobine-sabiranja","soft"],["mat-jednacine-sa-jednom-operacijom","mat-nepoznati-broj-u-jednakosti","soft"],["mat-jednacine-sa-jednom-operacijom","mat-tablicno-deljenje","soft"],["mat-zadaci-sa-dve-operacije","mat-redosled-operacija","soft"],["mat-zadaci-sa-dve-operacije","mat-zadaci-sa-sabiranjem","soft"],["mat-zadaci-sa-dve-operacije","mat-zadaci-sa-oduzimanjem","soft"],["mat-razlomci-oblika-jedna-n","mat-tablicno-deljenje","soft"],["mat-sastavljanje-novca","mat-novac","soft"],["mat-prikaz-podataka","mat-citanje-dijagrama-tabela","soft"],["mat-prikaz-podataka","mat-sabiranje-preko-desetice","soft"],["mat-prava-poluprava-duz","mat-tacka-linija-duz","hard"],["mat-duzina-izlomljene-linije","mat-sabiranje-do-100-u-glavi","soft"],["mat-obim-figure","mat-duzina-izlomljene-linije","soft"],["mat-crtanje-figura-na-mrezi","mat-kvadratna-mreza","soft"],["mat-podudarne-figure","mat-geometrijske-figure","soft"],["mat-dopunjavanje-simetricne-figure","mat-simetricne-figure","soft"],["mat-jedinice-duzine","mat-brojevi-do-100","soft"],["mat-merenje-duzine","mat-brojevna-prava","soft"],["mat-jedinice-vremena","mat-sabiranje-do-100-u-glavi","soft"],["mat-rimske-cifre","mat-sabiranje-do-100-bez-prelaska","soft"],["mat-simetricne-figure","mat-kvadratna-mreza","soft"],["mat-redosled-operacija","mat-tablicno-mnozenje","soft"],["mat-redosled-operacija","mat-sabiranje-do-100-bez-prelaska","soft"],["mat-brojevi-do-1000","mat-brojevi-do-100","soft"],["mat-pismeno-sabiranje","mat-brojevi-do-1000","soft"],["mat-pismeno-sabiranje","mat-sabiranje-do-100-u-glavi","soft"],["mat-pismeno-oduzimanje","mat-brojevi-do-1000","soft"],["mat-pismeno-oduzimanje","mat-oduzimanje-do-100-u-glavi","soft"],["mat-mnozenje-jednocifrenim-brojem","mat-tablicno-mnozenje","soft"],["mat-mnozenje-jednocifrenim-brojem","mat-pismeno-sabiranje","soft"],["mat-deljenje-sa-ostatkom","mat-tablicno-deljenje","soft"],["mat-najbliza-desetica-i-stotina","mat-najbliza-desetica","soft"],["mat-najbliza-desetica-i-stotina","mat-brojevi-do-1000","soft"],["mat-procena-vrednosti-izraza","mat-najbliza-desetica-i-stotina","soft"],["mat-procena-vrednosti-izraza","mat-sabiranje-do-100-u-glavi","soft"],["mat-izraz-sa-tri-operacije","mat-redosled-operacija","soft"],["mat-izraz-sa-tri-operacije","mat-pismeno-oduzimanje","soft"],["mat-jednacine-do-1000","mat-jednacine-sa-jednom-operacijom","soft"],["mat-jednacine-do-1000","mat-pismeno-oduzimanje","soft"],["mat-nejednacine-sa-sabiranjem-i-oduzimanjem","mat-poredjenje-do-100","soft"],["mat-zadaci-sa-izrazom-ili-jednacinom","mat-zadaci-sa-dve-operacije","soft"],["mat-zadaci-sa-izrazom-ili-jednacinom","mat-jednacine-do-1000","soft"],["mat-razlomci-oblika-m-preko-n","mat-razlomci-oblika-jedna-n","soft"],["mat-uporedjivanje-razlomaka","mat-razlomci-oblika-m-preko-n","hard"],["mat-decimalni-zapis-jedne-decimale","mat-razlomci-oblika-m-preko-n","soft"],["mat-decimalni-zapis-jedne-decimale","mat-merenje-duzine","soft"],["mat-paralelne-i-normalne-prave","mat-prava-poluprava-duz","soft"],["mat-ugao-i-vrste-uglova","mat-geometrijske-figure","soft"],["mat-elementi-figura","mat-ugao-i-vrste-uglova","soft"],["mat-vrste-trouglova","mat-elementi-figura","soft"],["mat-osobine-pravougaonika-i-kvadrata","mat-elementi-figura","soft"],["mat-obim-po-obrascu","mat-obim-figure","soft"],["mat-obim-po-obrascu","mat-tablicno-mnozenje","soft"],["mat-konstrukcija-trougla","mat-merenje-duzine","soft"],["mat-jedinice-mase","mat-brojevi-do-1000","soft"],["mat-jedinice-duzine-mm-i-km","mat-jedinice-duzine","soft"],["mat-jedinice-duzine-mm-i-km","mat-brojevi-do-1000","soft"],["mat-jedinice-zapremine","mat-brojevi-do-1000","soft"],["mat-jedinice-vremena-vek-i-sekund","mat-jedinice-vremena","soft"],["mat-jedinice-vremena-vek-i-sekund","mat-brojevi-do-1000","soft"],["mat-uporedjivanje-velicina","mat-jedinice-mase","soft"],["mat-uporedjivanje-velicina","mat-jedinice-duzine-mm-i-km","soft"],["mat-uporedjivanje-velicina","mat-jedinice-zapremine","soft"],["mat-uporedjivanje-velicina","mat-jedinice-vremena-vek-i-sekund","soft"],["mat-povrsina-zadatom-merom","mat-kvadratna-mreza","soft"],["mat-konstrukcija-trougla","mat-sabiranje-preko-desetice","soft"],["mat-zadaci-sa-izrazom-ili-jednacinom","mat-izraz-sa-tri-operacije","soft"],["mat-krug-i-kruznica","mat-geometrijske-figure","soft"],["mat-prirodni-brojevi-do-milion","mat-brojevi-do-1000","hard"],["mat-mesna-vrednost-cifre","mat-prirodni-brojevi-do-milion","soft"],["mat-pismeno-mnozenje","mat-mnozenje-jednocifrenim-brojem","soft"],["mat-pismeno-deljenje","mat-deljenje-sa-ostatkom","soft"],["mat-pismeno-deljenje","mat-pismeno-oduzimanje","soft"],["mat-pismeno-deljenje","mat-pismeno-mnozenje","soft"],["mat-svojstva-racunskih-operacija","mat-osobine-mnozenja","soft"],["mat-izrazi-sa-promenljivom","mat-izraz-sa-tri-operacije","soft"],["mat-izrazi-sa-promenljivom","mat-svojstva-racunskih-operacija","soft"],["mat-izrazi-sa-promenljivom","mat-jednacine-do-1000","soft"],["mat-jednacine-i-nejednacine-u-n0","mat-nejednacine-sa-sabiranjem-i-oduzimanjem","soft"],["mat-zadaci-izraz-jednacina-nejednacina","mat-jednacine-i-nejednacine-u-n0","soft"],["mat-zadaci-izraz-jednacina-nejednacina","mat-izrazi-sa-promenljivom","soft"],["mat-visestruke-dekadne-jedinice","mat-najbliza-desetica-i-stotina","soft"],["mat-visestruke-dekadne-jedinice","mat-prirodni-brojevi-do-milion","soft"],["mat-uporedjivanje-razlomaka-po-brojiocu","mat-uporedjivanje-razlomaka","soft"],["mat-jednakost-razlomaka","mat-razlomci-oblika-m-preko-n","soft"],["mat-sabiranje-razlomaka-jednaki-imenioci","mat-uporedjivanje-razlomaka","soft"],["mat-decimalni-zapis-dve-decimale","mat-decimalni-zapis-jedne-decimale","soft"],["mat-sabiranje-decimalnih-brojeva","mat-decimalni-zapis-dve-decimale","soft"],["mat-sabiranje-decimalnih-brojeva","mat-pismeno-sabiranje","hard"],["mat-oduzimanje-decimalnih-brojeva","mat-pismeno-oduzimanje","soft"],["mat-oduzimanje-decimalnih-brojeva","mat-sabiranje-decimalnih-brojeva","soft"],["mat-kvadar-i-kocka","mat-elementi-figura","soft"],["mat-mreze-kvadra-i-kocke","mat-kvadar-i-kocka","soft"],["mat-mreze-kvadra-i-kocke","mat-slaganje-figura","soft"],["mat-pogled-na-telo","mat-kvadar-i-kocka","soft"],["mat-jedinice-povrsine","mat-jedinice-duzine-mm-i-km","soft"],["mat-jedinice-povrsine","mat-povrsina-zadatom-merom","soft"],["mat-jedinice-povrsine","mat-prirodni-brojevi-do-milion","soft"],["mat-jedinice-zapremine-tela","mat-jedinice-zapremine","soft"],["mat-povrsina-kvadrata-i-pravougaonika","mat-jedinice-povrsine","soft"],["mat-povrsina-kvadrata-i-pravougaonika","mat-pismeno-mnozenje","soft"],["mat-povrsina-i-zapremina-kvadra-i-kocke","mat-povrsina-kvadrata-i-pravougaonika","soft"],["mat-povrsina-i-zapremina-kvadra-i-kocke","mat-jedinice-zapremine-tela","hard"],["mat-deljivost-po-poslednjim-ciframa","mat-parni-neparni","soft"],["mat-deljivost-po-poslednjim-ciframa","mat-mesna-vrednost-cifre","soft"],["mat-deljivost-po-zbiru-cifara","mat-tablicno-deljenje","soft"],["mat-prosti-i-slozeni-brojevi","mat-tablicno-mnozenje","soft"],["mat-rastavljanje-na-proste-cinioce","mat-prosti-i-slozeni-brojevi","soft"],["mat-nzss-i-nzd","mat-rastavljanje-na-proste-cinioce","soft"],["mat-reci-i-ili-ne-svaki","mat-skupovi-unija-presek-razlika","soft"],["mat-skupovi-unija-presek-razlika","mat-grupisanje","soft"],["mat-linearna-jednacina-i-nejednacina","mat-jednacine-i-nejednacine-u-n0","soft"],["mat-linearna-jednacina-i-nejednacina","mat-izrazi-sa-promenljivom","soft"],["mat-zadaci-jednacinom-ili-nejednacinom","mat-linearna-jednacina-i-nejednacina","soft"],["mat-zadaci-jednacinom-ili-nejednacinom","mat-zadaci-izraz-jednacina-nejednacina","soft"],["mat-odnosi-medju-objektima","mat-paralelne-i-normalne-prave","soft"],["mat-krug-tangenta-i-tetiva","mat-krug-i-kruznica","soft"],["mat-paralelna-prava-konstrukcija","mat-paralelne-i-normalne-prave","soft"],["mat-normala-na-pravu","mat-odnosi-medju-objektima","soft"],["mat-susedni-uporedni-unakrsni-uglovi","mat-paralelne-i-normalne-prave","soft"],["mat-merenje-ugla-i-crtanje-ugla","mat-ugao-i-vrste-uglova","soft"],["mat-paralelogram-osobine","mat-susedni-uporedni-unakrsni-uglovi","soft"],["mat-paralelogram-osobine","mat-elementi-figura","soft"],["mat-razlomak-oblika-a-preko-b","mat-razlomci-oblika-m-preko-n","soft"],["mat-mesoviti-broj","mat-razlomak-oblika-a-preko-b","soft"],["mat-mesoviti-broj","mat-deljenje-sa-ostatkom","soft"],["mat-prosirivanje-i-skracivanje-razlomka","mat-jednakost-razlomaka","soft"],["mat-uporedjivanje-razlomaka-razliciti-imenioci","mat-prosirivanje-i-skracivanje-razlomka","soft"],["mat-uporedjivanje-razlomaka-razliciti-imenioci","mat-uporedjivanje-razlomaka-po-brojiocu","soft"],["mat-decimalni-zapis-razlomka","mat-prosirivanje-i-skracivanje-razlomka","soft"],["mat-decimalni-zapis-razlomka","mat-decimalni-zapis-dve-decimale","soft"],["mat-mesna-vrednost-u-decimalnom-zapisu","mat-decimalni-zapis-dve-decimale","soft"],["mat-mesna-vrednost-u-decimalnom-zapisu","mat-mesna-vrednost-cifre","soft"],["mat-zaokruzivanje-i-greska","mat-mesna-vrednost-u-decimalnom-zapisu","soft"],["mat-zaokruzivanje-i-greska","mat-visestruke-dekadne-jedinice","soft"],["mat-procenat-velicine","mat-decimalni-zapis-razlomka","soft"],["mat-razmera","mat-tablicno-deljenje","soft"],["mat-aritmeticka-sredina","mat-pismeno-deljenje","soft"],["mat-tabela-i-kruzni-dijagram","mat-prikaz-podataka","soft"],["mat-tabela-i-kruzni-dijagram","mat-procenat-velicine","soft"],["mat-osnosimetricna-figura-i-osa","mat-dopunjavanje-simetricne-figure","soft"],["mat-osna-simetrija","mat-osnosimetricna-figura-i-osa","soft"],["mat-simetrala-duzi-i-simetrala-ugla","mat-osna-simetrija","soft"],["mat-simetrala-duzi-i-simetrala-ugla","mat-normala-na-pravu","soft"],["mat-celi-brojevi","mat-brojevna-prava","soft"],["mat-apsolutna-vrednost","mat-celi-brojevi","hard"],["mat-sabiranje-i-oduzimanje-celih-brojeva","mat-apsolutna-vrednost","soft"],["mat-sabiranje-i-oduzimanje-celih-brojeva","mat-sabiranje-do-100-u-glavi","soft"],["mat-mnozenje-i-deljenje-celih-brojeva","mat-sabiranje-i-oduzimanje-celih-brojeva","soft"],["mat-mnozenje-i-deljenje-celih-brojeva","mat-tablicno-mnozenje","soft"],["mat-racionalni-brojevi","mat-celi-brojevi","soft"],["mat-racionalni-brojevi","mat-razlomak-oblika-a-preko-b","soft"],["mat-racionalni-brojevi","mat-uporedjivanje-razlomaka-razliciti-imenioci","soft"],["mat-racionalni-brojevi","mat-decimalni-zapis-razlomka","soft"],["mat-sabiranje-i-oduzimanje-racionalnih-brojeva","mat-racionalni-brojevi","soft"],["mat-sabiranje-i-oduzimanje-racionalnih-brojeva","mat-sabiranje-i-oduzimanje-celih-brojeva","soft"],["mat-sabiranje-i-oduzimanje-racionalnih-brojeva","mat-sabiranje-razlomaka-jednaki-imenioci","soft"],["mat-sabiranje-i-oduzimanje-racionalnih-brojeva","mat-nzss-i-nzd","soft"],["mat-mnozenje-i-deljenje-razlomaka","mat-razlomak-oblika-a-preko-b","soft"],["mat-mnozenje-i-deljenje-razlomaka","mat-mnozenje-i-deljenje-celih-brojeva","soft"],["mat-mnozenje-i-deljenje-razlomaka","mat-prosirivanje-i-skracivanje-razlomka","soft"],["mat-suprotan-broj-apsolutna-reciprocna","mat-racionalni-brojevi","soft"],["mat-suprotan-broj-apsolutna-reciprocna","mat-mnozenje-i-deljenje-razlomaka","soft"],["mat-izraz-sa-racionalnim-brojevima","mat-sabiranje-i-oduzimanje-racionalnih-brojeva","soft"],["mat-izraz-sa-racionalnim-brojevima","mat-mnozenje-i-deljenje-razlomaka","soft"],["mat-izraz-sa-racionalnim-brojevima","mat-redosled-operacija","soft"],["mat-jednacina-i-nejednacina-u-q","mat-linearna-jednacina-i-nejednacina","soft"],["mat-jednacina-i-nejednacina-u-q","mat-izraz-sa-racionalnim-brojevima","soft"],["mat-zadaci-izrazom-jednacinom-ili-nejednacinom","mat-jednacina-i-nejednacina-u-q","soft"],["mat-zadaci-izrazom-jednacinom-ili-nejednacinom","mat-zadaci-jednacinom-ili-nejednacinom","hard"],["mat-koordinatni-sistem","mat-celi-brojevi","soft"],["mat-stubicasti-tackasti-linijski-dijagram","mat-koordinatni-sistem","soft"],["mat-citanje-tabele-i-grafikona","mat-stubicasti-tackasti-linijski-dijagram","soft"],["mat-proporcija","mat-razmera","soft"],["mat-proporcija","mat-jednakost-razlomaka","soft"],["mat-direktna-proporcionalnost","mat-proporcija","soft"],["mat-obrnuta-proporcionalnost","mat-proporcija","soft"],["mat-obrnuta-proporcionalnost","mat-mnozenje-i-deljenje-razlomaka","soft"],["mat-jednakokraki-i-jednakostranicni-trougao","mat-vrste-trouglova","soft"],["mat-visina-trougla","mat-normala-na-pravu","soft"],["mat-uglovi-trougla","mat-susedni-uporedni-unakrsni-uglovi","soft"],["mat-uglovi-trougla","mat-sabiranje-i-oduzimanje-uglova","soft"],["mat-odnos-stranica-i-uglova","mat-uglovi-trougla","soft"],["mat-konstrukcija-uglova","mat-simetrala-duzi-i-simetrala-ugla","soft"],["mat-konstrukcija-trougla-po-elementima","mat-konstrukcija-uglova","soft"],["mat-konstrukcija-trougla-po-elementima","mat-sabiranje-i-oduzimanje-duzi","soft"],["mat-podudarnost-trouglova","mat-podudarne-figure","soft"],["mat-podudarnost-trouglova","mat-elementi-figura","soft"],["mat-podudarnost-trouglova","mat-konstrukcija-trougla-po-elementima","soft"],["mat-centar-opisane-i-upisane-kruznice","mat-simetrala-duzi-i-simetrala-ugla","soft"],["mat-centar-opisane-i-upisane-kruznice","mat-krug-tangenta-i-tetiva","soft"],["mat-centar-opisane-i-upisane-kruznice","mat-uglovi-trougla","soft"],["mat-cetvorougao-i-zbir-uglova","mat-uglovi-trougla","soft"],["mat-paralelogram-osobine-i-uslovi","mat-paralelogram-osobine","soft"],["mat-paralelogram-osobine-i-uslovi","mat-cetvorougao-i-zbir-uglova","soft"],["mat-romb-pravougaonik-i-kvadrat","mat-paralelogram-osobine-i-uslovi","soft"],["mat-romb-pravougaonik-i-kvadrat","mat-osobine-pravougaonika-i-kvadrata","soft"],["mat-konstrukcija-paralelograma-i-trapeza","mat-paralelogram-osobine-i-uslovi","soft"],["mat-konstrukcija-paralelograma-i-trapeza","mat-konstrukcija-trougla-po-elementima","soft"],["mat-vektori","mat-centralna-simetrija-i-translacija","soft"],["mat-vektori","mat-sabiranje-i-oduzimanje-duzi","soft"],["mat-trapez","mat-cetvorougao-i-zbir-uglova","soft"],["mat-srednja-linija-trougla-i-trapeza","mat-trapez","hard"],["mat-deltoid","mat-cetvorougao-i-zbir-uglova","soft"],["mat-deltoid","mat-osna-simetrija","soft"],["mat-povrsina-paralelograma-trougla-i-trapeza","mat-povrsina-kvadrata-i-pravougaonika","soft"],["mat-povrsina-cetvorougla-normalne-dijagonale","mat-povrsina-paralelograma-trougla-i-trapeza","soft"],["mat-kvadrat-racionalnog-broja","mat-mnozenje-i-deljenje-razlomaka","soft"],["mat-jednacina-x2-jednako-a","mat-kvadrat-racionalnog-broja","hard"],["mat-realni-brojevi","mat-jednacina-x2-jednako-a","soft"],["mat-realni-brojevi","mat-racionalni-brojevi","soft"],["mat-kvadratni-koren","mat-realni-brojevi","soft"],["mat-priblizna-vrednost-i-greska","mat-zaokruzivanje-i-greska","soft"],["mat-priblizna-vrednost-i-greska","mat-realni-brojevi","soft"],["mat-izraz-sa-realnim-brojevima","mat-kvadratni-koren","soft"],["mat-izraz-sa-realnim-brojevima","mat-izraz-sa-racionalnim-brojevima","soft"],["mat-izraz-sa-realnim-brojevima","mat-stepen-s-prirodnim-izloziocem","soft"],["mat-zadaci-izrazom-sa-realnim-brojevima","mat-izraz-sa-realnim-brojevima","soft"],["mat-zadaci-izrazom-sa-realnim-brojevima","mat-zadaci-izrazom-jednacinom-ili-nejednacinom","soft"],["mat-grafik-funkcije-y-kx","mat-direktna-proporcionalnost","soft"],["mat-produzena-proporcija","mat-proporcija","soft"],["mat-pitagorina-teorema","mat-uglovi-trougla","soft"],["mat-pitagorina-teorema","mat-kvadratni-koren","soft"],["mat-konstrukcija-kvadratnih-korena","mat-pitagorina-teorema","soft"],["mat-konstrukcija-kvadratnih-korena","mat-normala-na-pravu","soft"],["mat-rastojanje-dveju-tacaka","mat-pitagorina-teorema","soft"],["mat-rastojanje-dveju-tacaka","mat-koordinatni-sistem","soft"],["mat-stepen-s-prirodnim-izloziocem","mat-kvadrat-racionalnog-broja","hard"],["mat-stepen-dekadne-jedinice","mat-stepen-s-prirodnim-izloziocem","soft"],["mat-stepen-dekadne-jedinice","mat-decimalni-zapis-razlomka","soft"],["mat-monomi-i-polinomi","mat-izrazi-sa-promenljivom","soft"],["mat-monomi-i-polinomi","mat-stepen-s-prirodnim-izloziocem","soft"],["mat-zbir-razlika-i-proizvod-polinoma","mat-monomi-i-polinomi","soft"],["mat-kvadrat-binoma-i-razlika-kvadrata","mat-zbir-razlika-i-proizvod-polinoma","soft"],["mat-rastavljanje-polinoma-na-cinioce","mat-kvadrat-binoma-i-razlika-kvadrata","soft"],["mat-jednacine-preobrazavanjem-polinoma","mat-rastavljanje-polinoma-na-cinioce","soft"],["mat-jednacine-preobrazavanjem-polinoma","mat-jednacina-i-nejednacina-u-q","soft"],["mat-mnogougao-i-vrste","mat-cetvorougao-i-zbir-uglova","soft"],["mat-zbir-uglova-i-dijagonale-mnogougla","mat-mnogougao-i-vrste","soft"],["mat-pravilni-mnogouglovi","mat-mnogougao-i-vrste","soft"],["mat-pravilni-mnogouglovi","mat-konstrukcija-uglova","soft"],["mat-pravilni-mnogouglovi","mat-krug-i-kruznica","soft"],["mat-povrsina-mnogougla","mat-povrsina-paralelograma-trougla-i-trapeza","hard"],["mat-tezisna-duz-ortocentar-i-teziste","mat-visina-trougla","soft"],["mat-primena-podudarnosti-u-dokazima","mat-podudarnost-trouglova","hard"],["mat-centralni-i-periferijski-ugao","mat-krug-tangenta-i-tetiva","hard"],["mat-centralni-i-periferijski-ugao","mat-uglovi-trougla","soft"],["mat-obim-kruga-i-duzina-luka","mat-centralni-i-periferijski-ugao","soft"],["mat-povrsina-kruga-isecka-i-prstena","mat-obim-kruga-i-duzina-luka","soft"],["mat-povrsina-kruga-isecka-i-prstena","mat-povrsina-paralelograma-trougla-i-trapeza","soft"],["mat-rotacija","mat-centralna-simetrija-i-translacija","soft"],["mat-srednja-vrednost-medijana-i-mod","mat-aritmeticka-sredina","soft"],["mat-srednja-vrednost-medijana-i-mod","mat-citanje-tabele-i-grafikona","soft"],["mat-proporcionalne-velicine","mat-direktna-proporcionalnost","soft"],["mat-talesova-teorema","mat-proporcionalne-velicine","soft"],["mat-talesova-teorema","mat-susedni-uporedni-unakrsni-uglovi","soft"],["mat-slicnost-trouglova","mat-proporcionalne-velicine","soft"],["mat-slicnost-trouglova","mat-podudarnost-trouglova","soft"],["mat-slicnost-trouglova","mat-uglovi-trougla","soft"],["mat-odnosi-tacke-prave-i-ravni","mat-odnosi-medju-objektima","soft"],["mat-ortogonalna-projekcija","mat-odnosi-tacke-prave-i-ravni","soft"],["mat-ortogonalna-projekcija","mat-normala-na-pravu","soft"],["mat-crtanje-odnosa-u-prostoru","mat-ortogonalna-projekcija","soft"],["mat-poliedar","mat-mreze-kvadra-i-kocke","soft"],["mat-linearna-jednacina-sa-jednom-nepoznatom","mat-jednacina-i-nejednacina-u-q","hard"],["mat-zadaci-linearnom-jednacinom-ili-nejednacinom","mat-sistem-dve-linearne-jednacine","soft"],["mat-prizma","mat-poliedar","soft"],["mat-prizma","mat-pitagorina-teorema","soft"],["mat-mreza-i-povrsina-prave-prizme","mat-prizma","soft"],["mat-mreza-i-povrsina-prave-prizme","mat-povrsina-mnogougla","soft"],["mat-zapremina-prave-prizme","mat-prizma","soft"],["mat-zapremina-prave-prizme","mat-povrsina-mnogougla","soft"],["mat-zapremina-prave-prizme","mat-jedinice-zapremine-tela","soft"],["mat-piramida","mat-poliedar","soft"],["mat-piramida","mat-pitagorina-teorema","soft"],["mat-mreza-i-povrsina-piramide","mat-piramida","soft"],["mat-mreza-i-povrsina-piramide","mat-povrsina-paralelograma-trougla-i-trapeza","soft"],["mat-zapremina-piramide","mat-piramida","soft"],["mat-zapremina-piramide","mat-zapremina-prave-prizme","soft"],["mat-linearna-funkcija","mat-grafik-funkcije-y-kx","soft"],["mat-linearna-funkcija","mat-linearna-jednacina-sa-jednom-nepoznatom","soft"],["mat-grafik-linearne-funkcije","mat-linearna-funkcija","soft"],["mat-linearna-jednacina-sa-dve-nepoznate","mat-grafik-linearne-funkcije","soft"],["mat-sistem-dve-linearne-jednacine","mat-linearna-jednacina-sa-dve-nepoznate","soft"],["mat-valjak","mat-obim-kruga-i-duzina-luka","soft"],["mat-valjak","mat-zapremina-prave-prizme","soft"],["mat-kupa","mat-zapremina-piramide","soft"],["mat-kupa","mat-povrsina-kruga-isecka-i-prstena","soft"],["mat-lopta-i-sfera","mat-krug-i-kruznica","soft"],["mat-zadaci-sa-telima","mat-mreza-i-povrsina-prave-prizme","soft"],["mat-zadaci-sa-telima","mat-mreza-i-povrsina-piramide","soft"],["mat-zadaci-sa-telima","mat-valjak","soft"],["mat-zadaci-sa-telima","mat-kupa","soft"],["mat-zadaci-sa-telima","mat-lopta-i-sfera","soft"]],"counts":{"topics":233,"edges":359,"questions":932}};
+
+const SITE = "https://acailic.github.io/znanjograf/";
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const GRADES = DATA.grades;
+const GC = g => `var(--g${g})`;
+const byId = new Map(DATA.topics.map(t => [t.id, t]));
+const prereqs = new Map();
+for (const [a, b, s] of DATA.edges) {
+  if (!prereqs.has(a)) prereqs.set(a, []);
+  prereqs.get(a).push({ id: b, strength: s });
+}
+const COPY = {
+  eyebrow: "Mapa znanja matematike · 1–8. razred",
+  title: "Gde je zapelo u matematici?",
+  lead: "Kroz nekoliko kratkih pitanja saznaćete šta dete već zna, gde mu treba podrška i šta može sledeće da uvežba.",
+  start: "Pokreni dijagnostiku",
+  map: "Istraži mapu",
+};
+const STATS = [
+  [DATA.counts.topics, "tema"],
+  [DATA.counts.edges, "grana"],
+  [DATA.counts.questions, "zadataka"],
+  [GRADES.length, "razreda"],
+];
+
+/* Najduži lanac preduslova — isti algoritam kao site/js/hero.js (spineOf). */
+function spineOf() {
+  const order = DATA.topics.map(t => t.id);
+  const depth = new Map();
+  for (const id of order) {
+    let best = -1;
+    for (const e of prereqs.get(id) || []) best = Math.max(best, depth.get(e.id) ?? 0);
+    depth.set(id, best + 1);
+  }
+  let end = order[0];
+  for (const id of order) if (depth.get(id) > depth.get(end)) end = id;
+  const ids = [], seen = new Set();
+  let id = end;
+  while (id !== undefined && !seen.has(id)) {
+    seen.add(id); ids.push(id);
+    let step, hard = false;
+    for (const e of prereqs.get(id) || []) {
+      if (seen.has(e.id)) continue;
+      const deeper = (depth.get(e.id) ?? 0) > (depth.get(step) ?? 0);
+      const tie = (depth.get(e.id) ?? 0) === (depth.get(step) ?? 0) && e.strength === "hard" && !hard;
+      if (step === undefined || deeper || tie) { step = e.id; hard = e.strength === "hard"; }
+    }
+    id = step;
+  }
+  return ids.reverse();
+}
+const SPINE = spineOf();
+const SPINE_SET = new Set(SPINE);
+
+function hash(s) {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+/* Kolone po razredima, deterministički džiter unutar kolone. */
+function layout(W, H, pad) {
+  const pos = new Map();
+  const colW = W / GRADES.length;
+  for (const g of GRADES) {
+    const list = DATA.topics.filter(t => t.grade === g);
+    list.forEach((t, i) => {
+      const h = hash(t.id);
+      const x = (g - 1) * colW + colW / 2 + ((h % 100) - 50) / 100 * colW * 0.52;
+      const y = pad + (i + 0.5) * (H - 2 * pad) / list.length + (((h >> 7) % 100) - 50) / 100 * 16;
+      pos.set(t.id, { x, y });
+    });
+  }
+  return pos;
+}
+function edgesSVG(pos, cls) {
+  let out = "";
+  for (const [a, b, s] of DATA.edges) {
+    const p = pos.get(a), q = pos.get(b);
+    if (!p || !q) continue;
+    out += `<line class="${cls} ${s}" x1="${p.x.toFixed(1)}" y1="${p.y.toFixed(1)}" x2="${q.x.toFixed(1)}" y2="${q.y.toFixed(1)}"/>`;
+  }
+  return out;
+}
+function nodesSVG(pos, r, spineClass) {
+  let out = "";
+  for (const t of DATA.topics) {
+    const p = pos.get(t.id);
+    const sp = spineClass && SPINE_SET.has(t.id) ? " spine" : "";
+    out += `<circle class="g-node${sp}" data-id="${esc(t.id)}" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${SPINE_SET.has(t.id) && spineClass ? r + 1.6 : r}" fill="${GC(t.grade)}"/>`;
+  }
+  return out;
+}
+function countUp(el, target) {
+  if (reduced) { el.textContent = target; return; }
+  const t0 = performance.now(), dur = 900;
+  const step = now => {
+    const p = clamp((now - t0) / dur, 0, 1);
+    el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+/* Tooltip za sve čvorove. */
+const tip = $("#tip");
+document.addEventListener("mouseover", e => {
+  const c = e.target.closest(".g-node,.a-node");
+  if (!c) return;
+  const t = byId.get(c.dataset.id);
+  if (!t) return;
+  tip.innerHTML = `<b>${esc(t.name)}</b><span>${t.grade}. razred · ${esc(t.unit)}</span>`;
+  tip.classList.add("on");
+});
+document.addEventListener("mousemove", e => {
+  if (!tip.classList.contains("on")) return;
+  tip.style.left = clamp(e.clientX + 14, 8, innerWidth - 260) + "px";
+  tip.style.top = clamp(e.clientY + 14, 8, innerHeight - 80) + "px";
+});
+document.addEventListener("mouseout", e => {
+  if (e.target.closest(".g-node,.a-node")) tip.classList.remove("on");
+});
+</script>
+<script>
+/* ---------- A: zvezdana karta ---------- */
+const A = { pos: null, cam: null, comet: null, gradeEl: null, lastGrade: 0, spinePts: [], segs: [] };
+function renderA() {
+  const W = 2200, H = 800, VW = 1200, SCALE = 1.35;
+  A.pos = layout(W, H, 70);
+  A.spinePts = SPINE.map(id => A.pos.get(id));
+  let stars = "";
+  for (let i = 0; i < 130; i++) {
+    const h = hash("star" + i);
+    stars += `<i style="left:${(h % 1000) / 10}%;top:${((h >> 10) % 1000) / 10}%;width:${1 + (h % 3)}px;height:${1 + (h % 3)}px;animation-delay:${(h % 30) / 10}s"></i>`;
+  }
+  let spineEdges = "";
+  A.segs = [];
+  for (let i = 0; i < SPINE.length - 1; i++) {
+    const p = A.pos.get(SPINE[i]), q = A.pos.get(SPINE[i + 1]);
+    const len = Math.hypot(q.x - p.x, q.y - p.y);
+    const g = byId.get(SPINE[i + 1]).grade;
+    spineEdges += `<line class="a-spine" data-seg="${i}" x1="${p.x.toFixed(1)}" y1="${p.y.toFixed(1)}" x2="${q.x.toFixed(1)}" y2="${q.y.toFixed(1)}" stroke="${GC(g)}" stroke-dasharray="${len.toFixed(1)}" stroke-dashoffset="${len.toFixed(1)}"/>`;
+    A.segs.push(len);
+  }
+  let labels = "";
+  for (const id of SPINE) {
+    const p = A.pos.get(id);
+    labels += `<text class="a-label" x="${p.x.toFixed(1)}" y="${(p.y - 13).toFixed(1)}" text-anchor="middle">${esc(byId.get(id).name)}</text>`;
+  }
+  const ticks = GRADES.map(g => `<span>${g}</span>`).join("");
+  $("#variant-A").innerHTML = `
+  <div class="a-space">
+    <div class="a-stage">
+      <div class="a-stars" aria-hidden="true">${stars}</div>
+      <svg viewBox="0 0 ${VW} ${H}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Graf znanja: najduži lanac preduslova kroz razrede 1 do 8">
+        <defs><filter id="aGlow" x="-80%" y="-80%" width="260%" height="260%">
+          <feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter></defs>
+        <g class="a-cam">
+          ${edgesSVG(A.pos, "a-edge")}
+          ${spineEdges}
+          ${nodesSVG(A.pos, 4, true).replaceAll("g-node", "a-node")}
+          ${labels}
+          <circle class="a-comet" r="5" cx="-100" cy="-100"/>
+        </g>
+      </svg>
+      <div class="a-hud">Znanjograf · atlas znanja<br>sr-Latn · ${DATA.counts.topics} čvorova / ${DATA.counts.edges} grana</div>
+      <div class="a-grade"><small>RAZRED</small><b>1</b></div>
+      <div class="a-intro"><div class="in">
+        <p class="eyebrow">${esc(COPY.eyebrow)}</p>
+        <h1>${esc(COPY.title)}</h1>
+        <p class="lead">${esc(COPY.lead)}</p>
+        <div class="cta">
+          <a class="btn p" href="${SITE}dijagnostika/">${esc(COPY.start)}</a>
+          <a class="btn s" href="${SITE}mapa/">${esc(COPY.map)}</a>
+        </div>
+      </div></div>
+      <div class="a-outro" style="opacity:0"><div class="in">
+        <div class="a-stats">${STATS.map(([v, l]) => `<div><b data-n="${v}">0</b><span>${esc(l)}</span></div>`).join("")}</div>
+        <p class="lead" style="margin-left:auto">Osam godina matematike, jedan graf. Svaka grana je preduslov — svaki čvor je tema koju dete može da savlada.</p>
+        <div class="cta" style="justify-content:flex-end">
+          <a class="btn p" href="${SITE}dijagnostika/">${esc(COPY.start)}</a>
+          <a class="btn s" href="${SITE}mapa/">${esc(COPY.map)}</a>
+        </div>
+      </div></div>
+      <div class="a-hint">Skrolaj kroz razrede ↓</div>
+      <div class="a-rail"><div class="bar"><i></i></div><div class="ticks">${ticks}</div></div>
+    </div>
+  </div>`;
+  A.cam = $("#variant-A .a-cam");
+  A.comet = $("#variant-A .a-comet");
+  A.gradeEl = $("#variant-A .a-grade");
+  A.VW = VW; A.SCALE = SCALE; A.W = W; A.H = H;
+  addEventListener("scroll", onScrollA, { passive: true });
+}
+function onScrollA() {
+  if (document.body.dataset.v !== "A") return;
+  const space = $("#variant-A .a-space");
+  const p = clamp(scrollY / (space.offsetHeight - innerHeight), 0, 1);
+  const u = p * (A.spinePts.length - 1);
+  const i = Math.min(Math.floor(u), A.spinePts.length - 2);
+  const f = u - i;
+  const cx = lerp(A.spinePts[i].x, A.spinePts[i + 1].x, f);
+  const cy = lerp(A.spinePts[i].y, A.spinePts[i + 1].y, f);
+  const visW = A.VW / A.SCALE;
+  const tx = -clamp(cx - visW / 2, 0, A.W - visW);
+  const ty = -(A.H - A.H / A.SCALE) / 2;
+  A.cam.setAttribute("transform", `translate(${tx.toFixed(1)},${ty.toFixed(1)}) scale(${A.SCALE})`);
+  A.comet.setAttribute("cx", cx.toFixed(1));
+  A.comet.setAttribute("cy", cy.toFixed(1));
+  document.querySelectorAll("#variant-A .a-spine").forEach(el => {
+    const s = Number(el.dataset.seg);
+    el.setAttribute("stroke-dashoffset", (A.segs[s] * (1 - clamp(u - s, 0, 1))).toFixed(1));
+  });
+  const g = byId.get(SPINE[Math.round(u)]).grade;
+  if (g !== A.lastGrade) {
+    A.lastGrade = g;
+    A.gradeEl.querySelector("b").textContent = g;
+    A.gradeEl.classList.remove("tick");
+    void A.gradeEl.offsetWidth;
+    A.gradeEl.classList.add("tick");
+  }
+  $("#variant-A .a-intro").style.opacity = 1 - clamp(p / 0.06, 0, 1);
+  const outro = $("#variant-A .a-outro");
+  const op = clamp((p - 0.88) / 0.1, 0, 1);
+  outro.style.opacity = op;
+  if (op > 0.5 && !outro.dataset.counted) {
+    outro.dataset.counted = "1";
+    outro.querySelectorAll("[data-n]").forEach(el => countUp(el, Number(el.dataset.n)));
+  }
+  $("#variant-A .a-rail .bar i").style.width = (p * 100).toFixed(1) + "%";
+  $("#variant-A .a-hint").style.opacity = p > 0.02 ? 0 : 1;
+}
+</script>
+<script>
+/* ---------- B: atlas ---------- */
+function renderB() {
+  const pos = layout(1000, 620, 46);
+  const legend = GRADES.map(g => `<span><i style="background:${GC(g)}"></i>${g}. razred</span>`).join("");
+  const cards = GRADES.map(g => {
+    const topics = DATA.topics.filter(t => t.grade === g);
+    const units = [...new Set(topics.map(t => t.unit))];
+    return `<article class="b-card rv">
+      <div class="swatch" style="background:${GC(g)}"></div>
+      <b style="color:${GC(g)}">${g}</b>
+      <span class="n">${topics.length} tema · ${units.length} oblasti</span>
+      <ul>${units.map(u => `<li>${esc(u)}</li>`).join("")}</ul>
+    </article>`;
+  }).join("");
+  $("#variant-B").innerHTML = `
+  <header class="b-top">
+    <span class="b-word">ZNANJOGRAF</span>
+    <span class="b-meta">atlas znanja · matematika · 1–8. razred</span>
+    <span class="b-meta">sr-Latn / sr-Cyrl · otvoreni podaci</span>
+  </header>
+  <section class="b-hero">
+    <div>
+      <p class="b-chip">${esc(COPY.eyebrow)}</p>
+      <h1>Gde je <em>zapelo</em> u matematici?</h1>
+      <p class="b-lead">${esc(COPY.lead)}</p>
+      <div class="b-cta">
+        <a class="btn p" href="${SITE}dijagnostika/">${esc(COPY.start)}</a>
+        <a class="btn s" href="${SITE}mapa/">${esc(COPY.map)}</a>
+      </div>
+      <div class="b-stats">${STATS.slice(0, 3).map(([v, l]) => `<div><b data-n="${v}">0</b><span>${esc(l)}</span></div>`).join("")}</div>
+    </div>
+    <figure class="b-plate rv" style="margin:0">
+      <figcaption class="cap"><span>Karta 1 : 8 · graf znanja</span><span>${DATA.counts.topics} čvorova · ${DATA.counts.edges} grana</span></figcaption>
+      <svg viewBox="0 0 1000 620" role="img" aria-label="Mapa svih tema po razredima, sa preduslovima">
+        ${edgesSVG(pos, "g-edge")}
+        ${nodesSVG(pos, 5.5, false)}
+      </svg>
+      <div class="b-legend">${legend}<span><i class="ln"></i>tvrd preduslov</span><span><i class="ln soft"></i>mek preduslov</span></div>
+    </figure>
+  </section>
+  <section class="b-index">
+    <h2 class="rv">Sadržaj atlasa</h2>
+    <p class="sub rv">osam razreda · svaka oblast ima svoje teme i preduslove</p>
+    <div class="b-cards">${cards}</div>
+  </section>`;
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }), { threshold: 0.15 });
+  document.querySelectorAll("#variant-B .rv").forEach(el => io.observe(el));
+  document.querySelectorAll("#variant-B .b-stats [data-n]").forEach(el => countUp(el, Number(el.dataset.n)));
+}
+
+/* ---------- C: kontrolna tabla ---------- */
+function renderC() {
+  const pos = layout(1000, 620, 46);
+  const max = Math.max(...GRADES.map(g => DATA.topics.filter(t => t.grade === g).length));
+  const rows = GRADES.map(g => {
+    const n = DATA.topics.filter(t => t.grade === g).length;
+    return `<div class="c-grade"><span class="id" style="color:${GC(g)}">0${g}</span>
+      <span class="track"><i style="width:${(n / max * 100).toFixed(0)}%;background:${GC(g)}"></i></span>
+      <span class="ct">${n}</span></div>`;
+  }).join("");
+  const chain = SPINE.map(id => `<li title="${esc(byId.get(id).name)}">${esc(byId.get(id).name)}</li>`).join("");
+  let halos = "";
+  for (const id of SPINE) {
+    const p = pos.get(id);
+    halos += `<circle class="c-halo" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="7" stroke="${GC(byId.get(id).grade)}"/>`;
+  }
+  const names = DATA.topics.map(t => esc(t.name)).join(" ◆ ");
+  $("#variant-C").innerHTML = `
+  <div class="c-bar">
+    <span><b>ZNANJOGRAF</b> // konzola v0.9</span>
+    <span>graf znanja · sr-Latn · 1–8. razred</span>
+    <span><i class="dot"></i>${DATA.counts.topics} čvorova · ${DATA.counts.edges} grana · uživo</span>
+  </div>
+  <div class="c-grid">
+    <aside class="c-rail">
+      <h3>Razredi / 01–08</h3>${rows}
+      <h3 style="margin-top:1.6rem">Oblasti</h3>
+      <div style="line-height:2;color:#b9c6dc">${[...new Set(DATA.topics.map(t => t.unit))].map(u => esc(u)).join("<br>")}</div>
+    </aside>
+    <section class="c-main">
+      <div class="c-head">
+        <h1>${esc(COPY.title)}</h1>
+        <div class="c-cta">
+          <a class="btn p" href="${SITE}dijagnostika/">${esc(COPY.start)} ▸</a>
+          <a class="btn" href="${SITE}mapa/">${esc(COPY.map)}</a>
+        </div>
+      </div>
+      <div class="c-plot">
+        <svg viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Graf znanja sa radarskim prikazom">
+          <defs><filter id="cGlow" x="-80%" y="-80%" width="260%" height="260%">
+            <feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter></defs>
+          ${edgesSVG(pos, "g-edge")}
+          ${halos}
+          ${nodesSVG(pos, 5, true)}
+        </svg>
+        <div class="c-radar" aria-hidden="true"></div>
+        <div class="c-scan" aria-hidden="true"></div>
+      </div>
+    </section>
+    <aside class="c-rail right">
+      <h3>Statistika</h3>
+      ${STATS.map(([v, l]) => `<div class="c-stat"><b data-n="${v}">0</b><span>${esc(l)}</span></div>`).join("")}
+      <h3 style="margin-top:1.4rem">Najduži lanac · ${SPINE.length} koraka</h3>
+      <ol class="c-chain">${chain}</ol>
+      <h3>Inspektor</h3>
+      <div class="c-insp" id="c-insp"><span class="k">Pređi mišem preko čvora na grafu…</span></div>
+    </aside>
+  </div>
+  <div class="c-marquee" aria-hidden="true"><div>${names} ◆ ${names} ◆ </div></div>`;
+  document.querySelectorAll("#variant-C [data-n]").forEach(el => countUp(el, Number(el.dataset.n)));
+  document.addEventListener("mouseover", e => {
+    const c = e.target.closest("#variant-C .g-node");
+    if (!c) return;
+    const t = byId.get(c.dataset.id);
+    const pre = (prereqs.get(t.id) || []).map(x => byId.get(x.id)?.name).filter(Boolean);
+    $("#c-insp").innerHTML = `<b>${esc(t.name)}</b>
+      <span class="k">razred:</span> ${t.grade} · <span class="k">oblast:</span> ${esc(t.unit)}<br>
+      <span class="k">preduslovi:</span> ${pre.length ? pre.map(esc).join(", ") : "nema (koren)"}<br>
+      <span class="k">u lancu:</span> ${SPINE_SET.has(t.id) ? "da ◉" : "ne"}`;
+  });
+}
+
+/* ---------- prekidač ---------- */
+const NAMES = { A: "Zvezdana karta", B: "Atlas", C: "Kontrolna tabla" };
+const ORDER = ["A", "B", "C"];
+let cur = new URLSearchParams(location.search).get("variant");
+if (!NAMES[cur]) cur = "A";
+function show(v) {
+  cur = v;
+  document.body.dataset.v = v;
+  for (const k of ORDER) $("#variant-" + k).hidden = k !== v;
+  $("#sw-lbl").textContent = `${v} — ${NAMES[v]}`;
+  history.replaceState(null, "", "?variant=" + v);
+  window.scrollTo(0, 0);
+  if (v === "A") onScrollA();
+}
+$("#sw-prev").addEventListener("click", () => show(ORDER[(ORDER.indexOf(cur) + 2) % 3]));
+$("#sw-next").addEventListener("click", () => show(ORDER[(ORDER.indexOf(cur) + 1) % 3]));
+addEventListener("keydown", e => {
+  if (e.target.closest("input,textarea,[contenteditable]")) return;
+  if (e.key === "ArrowLeft") show(ORDER[(ORDER.indexOf(cur) + 2) % 3]);
+  if (e.key === "ArrowRight") show(ORDER[(ORDER.indexOf(cur) + 1) % 3]);
+});
+
+renderA(); renderB(); renderC();
+show(cur);
+</script>
+</body>
+</html>

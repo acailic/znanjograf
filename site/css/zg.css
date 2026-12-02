@@ -668,6 +668,42 @@ svg {
   flex: none;
 }
 
+/* What the clearing touches, as a paper card on hover or keyboard focus; the same sentence
+   lives in aria-label for screens without a pointer. */
+.zg-tools [data-zg-clear]::after {
+  content: attr(data-tip);
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  z-index: 30;
+  width: max-content;
+  max-width: 15rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--zg-ink);
+  border-radius: var(--zg-radius-sm);
+  background: var(--zg-surface);
+  box-shadow: var(--zg-shadow-deep);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.45;
+  text-transform: none;
+  text-align: left;
+  color: var(--zg-ink);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-2px);
+  transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s;
+  pointer-events: none;
+}
+
+.zg-tools [data-zg-clear]:hover::after,
+.zg-tools [data-zg-clear]:focus-visible::after {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
 .zg-tools [data-zg-clear]::before {
   content: "";
   position: absolute;

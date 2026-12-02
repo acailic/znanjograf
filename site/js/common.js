@@ -292,7 +292,7 @@ function headerMarkup(script, pageId) {
         <span class="zg-script-opt${script === "cyr" ? " zg-script-opt--on" : ""}">${esc(t("script.cyr"))}</span>
         <span class="zg-script-opt${script === "lat" ? " zg-script-opt--on" : ""}">${esc(t("script.lat"))}</span>
       </button>
-      <button type="button" class="zg-btn zg-btn-quiet" data-zg-clear aria-label="${esc(t("common.clear"))}">
+      <button type="button" class="zg-btn zg-btn-quiet" data-zg-clear aria-label="${esc(t("common.clear"))}" data-tip="${esc(t("common.clear.hint"))}">
         <svg class="zg-clear-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
           <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3.5 5.5h13"/><path d="M8 5.5V4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v1.5"/><path d="M5.5 5.5 6.4 16a1.2 1.2 0 0 0 1.2 1.1h4.8a1.2 1.2 0 0 0 1.2-1.1l.9-10.5"/><path d="M8.6 8.5v5"/><path d="M11.4 8.5v5"/>

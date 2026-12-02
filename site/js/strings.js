@@ -112,7 +112,7 @@ export const strings = {
   "match.partial": "pokriva deo ishoda",
 
   "home.titleHtml": "Gde je <em>zapelo</em> u matematici?",
-  "home.lead": "Kroz nekoliko kratkih pitanja saznaćete šta dete već zna, gde mu treba podrška i šta može sledeće da uvežba.",
+  "home.lead": "Kroz nekoliko kratkih pitanja saznaš šta već znaš, gde ti treba podrška i šta možeš sledeće da uvežbaš.",
   "home.hero.eyebrow": "Mapa znanja matematike · 1–8. razred",
   "home.hero.label": "Karta znanja: sve teme od 1. do 8. razreda kao tačke po razredima. Strelice na tastaturi vode kroz teme, Enter otvara mapu.",
   "home.hero.list": "Sve teme na crtežu",

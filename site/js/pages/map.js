@@ -3,26 +3,21 @@
 // is about, what it asks of the pupil, what comes before it and what is built on it.
 
 import { esc, formatHash, go, hrefTo, initCommon, parseHash, renderError, renderLoading, replaceHash, searchKey, t, withScript } from "../common.js";
-import { findOutcome, loadGrade, loadIndex, loadOutcomes, resolveAlias, topicOfQuestion } from "../data.js";
+import { loadIndex, resolveAlias } from "../data.js";
 import { buildIndex } from "../engine/graph.js";
 import { centerCamera, chainToRoot, depthAddsNothing, expand, fitCamera, neighbourInDirection, panCamera, zoomAt } from "../explore.js";
 import { mount as mountGraph } from "../graph-view.js";
 import { layout } from "../layout.js";
 import { KEYS } from "../storage.js";
-import { lockedPrereqs, readyIds } from "../unlock.js";
-import { displayAnswer, renderMath, renderPrompt } from "../ui/question.js";
-import { outcomeItemMarkup } from "../ui/result.js";
+import { readyIds } from "../unlock.js";
 import { dotMarkup, legendMarkup, progressMarkup, verdictsOf } from "../ui/mastery.js";
+import { detailMarkup, edgeStates, fillDetail } from "../ui/topic-detail.js";
 
 const GRAPH_LIMIT = 60; // above this many topics around the selection only a list is shown
 const ISSUES_URL = "https://github.com/acailic/znanjograf/issues/new?title=";
 const DOT = " \u00b7 "; // a spaced middle dot, written as an escape to keep this file ASCII
 
 const AREA_KEYS = { numbers: "area.numbers", geometry: "area.geometry", data: "area.data" };
-const STRENGTH_KEYS = { hard: "strength.hard", soft: "strength.soft" };
-const MATCH_KEYS = { exact: "match.exact", partial: "match.partial" };
-const LEVEL_KEYS = { basic: "review.level.basic", standard: "review.level.standard" };
-const CHECK_KEYS = { verify: "map.detail.checks.verify", "blind-solve": "map.detail.checks.blind", classify: "map.detail.checks.classify", cueing: "map.detail.checks.cueing" };
 
 let main = null;
 let script = "lat";
@@ -234,40 +229,6 @@ function renderList() {
 
 // ----- the panel -------------------------------------------------------------------------------
 
-function edgeList(edges, emptyKey, reasonOf, stateOf = () => ({})) {
-  if (edges.length === 0) return `<p class="zg-hint">${esc(t(emptyKey))}</p>`;
-  const items = edges.map((edge) => {
-    const reason = reasonOf(edge.id);
-    const { badge = "", hint = "" } = stateOf(edge);
-    return `<li class="zg-edge"><span class="zg-edge-head"><a class="zg-topiclink" href="${esc(topicHref(edge.id))}">${esc(byId.get(edge.id)?.name ?? edge.id)}</a><span class="zg-badge">${esc(t(STRENGTH_KEYS[edge.strength] ?? "strength.soft"))}</span>${badge}</span>${hint ? `<p class="zg-hint zg-edge-reason">${esc(hint)}</p>` : ""}${reason ? `<p class="zg-hint zg-edge-reason">${renderMath(reason)}</p>` : ""}</li>`;
-  });
-  return `<ul class="zg-edges">${items.join("")}</ul>`;
-}
-
-/** An unmet hard prerequisite says so in words, not only in colour. */
-function prereqState(edge) {
-  return edge.strength === "hard" && mastery[edge.id] !== "mastered"
-    ? { badge: `<span class="zg-badge zg-badge-warn">${esc(t("map.detail.prereq.needed"))}</span>` }
-    : {};
-}
-
-/** A dependent topic is an open bridge once its hard prerequisites are mastered; otherwise it says what is missing. */
-function dependentState(edge) {
-  if (ready.has(edge.id)) {
-    return ["mastered", "shaky", "weak"].includes(mastery[edge.id])
-      ? {}
-      : { badge: `<span class="zg-badge zg-badge-ok">${esc(t("map.detail.unlocked"))}</span>` };
-  }
-  const names = lockedPrereqs(graph, mastery, edge.id).map((prereq) => byId.get(prereq.id)?.name ?? prereq.id).join(", ");
-  return { hint: t("map.detail.locked", { names }) };
-}
-
-function aliasMarkup(aliasFrom, targets) {
-  // The names are links built here; the old id comes from the fragment, so it is escaped first.
-  const names = targets.map((id) => `<a href="${esc(topicHref(id))}">${esc(byId.get(id)?.name ?? id)}</a>`).join(", ");
-  return `<p class="zg-note" role="status">${t("map.detail.aliasHtml", { old: esc(aliasFrom), names })}</p>`;
-}
-
 // The box is the landmark and carries the name; the section around it is not a
 // second landmark of the same name, which is what an aria-labelledby would make it.
 function graphMarkup() {
@@ -320,26 +281,26 @@ function bindExploreControls(panel, id) {
   });
 }
 
-function detailMarkup(topic, aliasFrom, targets) {
-  const place = [Number.isInteger(topic.grade) ? t("common.grade.n", { n: topic.grade }) : "", topic.unit].filter(Boolean).join(DOT);
-  return `<p class="zg-eyebrow">${esc(place)}</p>
-  <h2 class="zg-subtitle" id="zg-detail-title" data-zg-focus tabindex="-1">${esc(topic.name)}</h2>
-  <div class="zg-actions">
-    <a class="zg-btn zg-btn-primary" href="${esc(hrefTo("dijagnostika/", { topic: topic.id }))}">${esc(t("map.detail.diagnose"))}</a>
+/** What this page offers above the panel's props: the diagnosis, the review sheet, the issue form. */
+function actionsMarkup(topic) {
+  return `<a class="zg-btn zg-btn-primary" href="${esc(hrefTo("dijagnostika/", { topic: topic.id }))}">${esc(t("map.detail.diagnose"))}</a>
     <a class="zg-btn zg-btn-quiet" href="${esc(hrefTo("pregled/", { grade: topic.grade }))}">${esc(t("map.detail.reviewSheet"))}</a>
-    <a class="zg-btn zg-btn-quiet" href="${esc(ISSUES_URL + encodeURIComponent(`[${topic.id}] `))}" target="_blank" rel="noopener">${esc(t("map.detail.report"))}</a>
-  </div>
-  ${aliasFrom ? aliasMarkup(aliasFrom, targets) : ""}
-  ${graphMarkup()}
-  <dl class="zg-props">
-    <dt>${esc(t("map.detail.summary"))}</dt><dd data-zg-slot="summary"><span class="zg-muted">${esc(t("common.loading"))}</span></dd>
-    <dt>${esc(t("map.detail.mastery"))}</dt><dd data-zg-slot="mastery"></dd>
-    <dt>${esc(t("map.detail.outcomes"))}</dt><dd data-zg-slot="outcomes"></dd>
-    <dt>${esc(t("map.detail.sample"))}</dt><dd data-zg-slot="sample"></dd>
-    <dd data-zg-slot="review"></dd>
-    <dt>${esc(t("map.detail.prereq"))}</dt><dd data-zg-slot="prereq">${edgeList(graph.prereqsOf(topic.id), "map.detail.prereq.none", (id) => reasonOf(topic.id, id), prereqState)}</dd>
-    <dt>${esc(t("map.detail.required"))}</dt><dd data-zg-slot="required">${edgeList(graph.dependentsOf(topic.id), "map.detail.required.none", (id) => reasonOf(id, topic.id), dependentState)}</dd>
-  </dl>`;
+    <a class="zg-btn zg-btn-quiet" href="${esc(ISSUES_URL + encodeURIComponent(`[${topic.id}] `))}" target="_blank" rel="noopener">${esc(t("map.detail.report"))}</a>`;
+}
+
+/** The part of the panel only this page can supply: its links, its graph and the reader's verdicts. */
+function panelContext(topic, aliasFrom, targets) {
+  return {
+    actionsHtml: actionsMarkup(topic),
+    aliasFrom,
+    targets,
+    topicHref,
+    byId,
+    graphHtml: graphMarkup(),
+    graph,
+    reasonOf,
+    ...edgeStates({ mastery, ready, graph, byId }),
+  };
 }
 
 async function renderDetail(moveFocus) {
@@ -356,116 +317,12 @@ async function renderDetail(moveFocus) {
     if (requested) panel.querySelector("[data-zg-focus]").focus();
     return;
   }
-  panel.innerHTML = detailMarkup(byId.get(id), requested !== id ? requested : null, targets);
+  const topic = byId.get(id);
+  panel.innerHTML = detailMarkup(topic, panelContext(topic, requested !== id ? requested : null, targets));
   bindExploreControls(panel, id);
-  drawGraph(panel, byId.get(id));
+  drawGraph(panel, topic);
   if (moveFocus) panel.querySelector("[data-zg-focus]").focus();
-  await fillDetail(panel, byId.get(id), my);
-}
-
-function pickSample(questions) {
-  return questions.find((question) => question.level === "standard") ?? questions[0] ?? null;
-}
-
-function sampleMarkup(question) {
-  if (!question) return `<p class="zg-hint">${esc(t("map.detail.sample.none"))}</p>`;
-  return `<div class="zg-sample">${renderPrompt(question)}<details><summary>${esc(t("map.detail.sample.answer"))}</summary><p>${renderMath(displayAnswer(question))}</p></details></div>`;
-}
-
-function bankItemMarkup(question) {
-  const choices = question.type === "choice" && Array.isArray(question.choices)
-    ? `<ul class="zg-bank-choices">${question.choices.map((choice) => `<li>${renderMath(choice?.text ?? "")}</li>`).join("")}</ul>`
-    : "";
-  const explanation = question.explanation ? `<p class="zg-hint">${renderMath(question.explanation)}</p>` : "";
-  return `<article class="zg-bank-item">${renderPrompt(question)}${choices}<details><summary>${esc(t("map.detail.sample.answer"))}</summary><p>${renderMath(displayAnswer(question))}</p>${explanation}</details></article>`;
-}
-
-/** The whole bank of the topic behind one fold, grouped by level in the order the questions come; nothing for a lone question. */
-function bankMarkup(questions) {
-  if (questions.length < 2) return "";
-  const levels = [...new Set(questions.map((question) => question.level))];
-  const groups = levels.map((level) => {
-    const label = LEVEL_KEYS[level] ? t(LEVEL_KEYS[level]) : String(level ?? "");
-    return `<section class="zg-bank-group"><p class="zg-label">${esc(label)}</p>${questions.filter((question) => question.level === level).map(bankItemMarkup).join("")}</section>`;
-  });
-  return `<dt>${esc(t("map.detail.bank"))}</dt><dd data-zg-slot="bank"><details class="zg-bank"><summary>${esc(t("map.detail.bank.open", { n: questions.length }))}</summary><p class="zg-hint">${esc(t("map.detail.bank.note"))}</p>${groups.join("")}</details></dd>`;
-}
-
-function outcomesMarkup(entries, editions) {
-  if (entries.length === 0) return `<p class="zg-hint">${esc(t("map.detail.outcomes.none"))}</p>`;
-  const items = entries.map((entry) => {
-    const edition = editions[entry.edition];
-    // An outcome the edition file does not hold is said so; a file that could not be read says nothing.
-    const missing = edition && !findOutcome(edition, entry.outcome) ? `<p class="zg-hint">${esc(t("map.detail.outcomes.missing", { id: entry.outcome }))}</p>` : "";
-    const meta = [
-      `<span class="zg-badge">${esc(t(MATCH_KEYS[entry.match] ?? "match.partial"))}</span>`,
-      typeof edition?.applies_from === "string" ? esc(t("map.detail.outcomes.edition", { year: edition.applies_from })) : "",
-    ].filter(Boolean).join(DOT);
-    return `<li>${outcomeItemMarkup({ edition: entry.edition, id: entry.outcome }, edition)}${missing}<p class="zg-hint">${meta}</p></li>`;
-  });
-  return `<ul class="zg-outcomes">${items.join("")}</ul>`;
-}
-
-function reviewMarkup(review) {
-  if (typeof review?.name !== "string" || review.name === "") return "";
-  // The key ends in Html: the label is marked up in strings.js; everything filled in is escaped.
-  return `<p class="zg-note zg-note-ok">${t("map.detail.reviewHtml", { name: esc(review.name), role: esc(review.role ?? ""), date: esc(review.date ?? "") })}${review.note ? ` ${esc(review.note)}` : ""}</p>`;
-}
-
-/** What the ledger says about the topic: one chip per gate, green once everything of the topic passed it. */
-function checksMarkup(topic, questions, passed) {
-  if (!passed || typeof passed !== "object" || passedEdges === null) return "";
-  const chip = (done, total, key) => `<span class="zg-badge${total > 0 && done === total ? " zg-badge-ok" : ""}">${esc(t(key, { done, total }))}</span>`;
-  const chips = [];
-  for (const [gate, key] of Object.entries(CHECK_KEYS)) {
-    const pool = gate === "cueing" ? questions.filter((question) => question.type === "choice") : questions;
-    if (pool.length === 0) continue;
-    const ids = new Set(pool.map((question) => question.id));
-    const done = (Array.isArray(passed[gate]) ? passed[gate] : []).filter((id) => ids.has(id)).length;
-    chips.push(chip(done, pool.length, key));
-  }
-  const edges = [
-    ...graph.prereqsOf(topic.id).map((edge) => `${topic.id}>${edge.id}`),
-    ...graph.dependentsOf(topic.id).map((edge) => `${edge.id}>${topic.id}`),
-  ];
-  if (edges.length > 0) chips.push(chip(edges.filter((id) => passedEdges.has(id)).length, edges.length, "map.detail.checks.edges"));
-  if (chips.length === 0) return "";
-  return `<dt>${esc(t("map.detail.checks"))}</dt><dd data-zg-slot="checks"><p class="zg-checks">${chips.join("")}</p><p class="zg-hint">${esc(t("map.detail.checks.hint"))}</p></dd>`;
-}
-
-/** Fills what needs the grade bundle: summary, mastery, a sample question, the review, the outcomes. */
-async function fillDetail(panel, topic, my) {
-  const put = (slot, html) => {
-    const element = panel.querySelector(`[data-zg-slot="${slot}"]`);
-    if (element) element.innerHTML = html;
-  };
-  try {
-    const bundle = await loadGrade(topic.grade, script);
-    if (my !== ticket) return;
-    const record = bundle?.topics?.[topic.id] ?? {};
-    put("summary", record.summary ? renderMath(record.summary) : "");
-    // A topic nothing precedes says instead why it stands on its own.
-    const rootReason = typeof record.root_reason === "string" ? record.root_reason.trim() : "";
-    if (rootReason && graph.prereqsOf(topic.id).length === 0) put("prereq", `<p class="zg-hint">${renderMath(rootReason)}</p>`);
-    const mastery = Array.isArray(record.mastery) ? record.mastery : [];
-    put("mastery", mastery.length === 0 ? "" : `<span class="zg-hint">${esc(t("map.detail.mastery.lead"))}</span><ul>${mastery.map((item) => `<li>${renderMath(item)}</li>`).join("")}</ul>`);
-    const questions = Object.entries(bundle?.questions ?? {}).filter(([id]) => topicOfQuestion(id) === topic.id).map(([id, question]) => ({ ...question, id }));
-    put("sample", sampleMarkup(pickSample(questions)));
-    panel.querySelector('[data-zg-slot="sample"]')?.insertAdjacentHTML("afterend", bankMarkup(questions));
-    panel.querySelector('[data-zg-slot="required"]')?.insertAdjacentHTML("afterend", checksMarkup(topic, questions, bundle?.passed));
-    put("review", reviewMarkup(record.review));
-
-    const entries = (Array.isArray(record.curriculum) ? record.curriculum : []).filter((entry) => entry && entry.edition && entry.outcome);
-    const editions = {};
-    await Promise.all([...new Set(entries.map((entry) => entry.edition))].map(async (edition) => {
-      editions[edition] = await loadOutcomes(edition, script).catch(() => null);
-    }));
-    if (my !== ticket) return;
-    put("outcomes", outcomesMarkup(entries, editions));
-  } catch (error) {
-    console.error(error);
-    if (my === ticket) put("summary", `<p class="zg-note zg-note-bad" role="alert">${esc(t("common.error.data"))}</p>`);
-  }
+  await fillDetail(panel, topic, { script, graph, passedEdges, isCurrent: () => my === ticket });
 }
 
 // ----- the graph --------------------------------------------------------------------------------

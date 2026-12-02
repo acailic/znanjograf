@@ -58,7 +58,8 @@ class PageTest(unittest.TestCase):
 
     def html(self, topic_id, script="lat", labels=None):
         text = LAT if script == "lat" else build._text_factory("cyr", self.corpus.lexicon)
-        return topicpage.page_html(self.records[topic_id], self.records, labels or self.labels, script, text)
+        return topicpage.page_html(self.records[topic_id], self.records, labels or self.labels, script, text,
+                                   paths.SITE_ORIGIN)
 
     def test_the_title_names_the_grade_and_the_unit_for_search(self):
         html = self.html("mat-brojevi-do-10")
@@ -73,9 +74,22 @@ class PageTest(unittest.TestCase):
         self.assertIn("<!--zg:draft-->", html)
         self.assertEqual(NO_PROSE_ATTRIBUTES.findall(html), [], "no Serbian prose in attributes")
 
+    def test_the_share_block_carries_the_pitch_and_the_absolute_link(self):
+        html = self.html("mat-brojevi-do-10")
+        self.assertIn("data-zg-share-topic", html)
+        self.assertIn("Brojevi do 10 (1. razred): šta dete treba da zna pre ove teme", html)
+        self.assertIn(f'href="{paths.SITE_ORIGIN}/tema/mat-brojevi-do-10/"', html)
+        self.assertIn(f">{paths.SITE_ORIGIN}/tema/mat-brojevi-do-10/</a>", html)
+
+    def test_the_cyrillic_share_block_links_to_the_mirror(self):
+        html = self.html("mat-brojevi-do-10", script="cyr", labels=labels_for("cyr", self.corpus))
+        self.assertIn(f'href="{paths.SITE_ORIGIN}/cir/tema/mat-brojevi-do-10/"', html)
+        self.assertIn("Бројеви до 10 (1. разред)", html)
+        self.assertEqual(NO_PROSE_ATTRIBUTES.findall(html), [])
+
     def test_the_meta_line_shows_the_area_when_it_adds_something(self):
         record = dict(self.records["mat-brojevi-do-10"], unit="Merenje i mere", area="geometry")
-        html = topicpage.page_html(record, self.records, self.labels, "lat", LAT)
+        html = topicpage.page_html(record, self.records, self.labels, "lat", LAT, paths.SITE_ORIGIN)
         self.assertIn("Merenje i mere · Geometrija i merenje", html)
 
     def test_the_meta_line_keeps_one_label_when_unit_and_area_agree(self):
@@ -90,7 +104,7 @@ class PageTest(unittest.TestCase):
 
     def test_with_a_ledger_every_gate_shows_done_and_total(self):
         records = topicpage.records(self.corpus, {"verify": {"mat-brojevi-do-10-q1"}, "edges": set()})
-        html = topicpage.page_html(records["mat-brojevi-do-10"], records, self.labels, "lat", LAT)
+        html = topicpage.page_html(records["mat-brojevi-do-10"], records, self.labels, "lat", LAT, paths.SITE_ORIGIN)
         self.assertIn("Odgovor proveren računom: 1 od 4", html)
         self.assertIn("Rešeno bez pogleda u odgovor: 0 od 4", html)
         self.assertIn("Ponude ne odaju odgovor: 0 od 1", html)
@@ -109,7 +123,8 @@ class PageTest(unittest.TestCase):
         }}
         records = topicpage.records(self.corpus, {})
         html = topicpage.page_html(records["mat-brojevi-do-10"], records,
-                                   labels_for("cyr", self.corpus), "cyr", build._text_factory("cyr", self.corpus.lexicon))
+                                   labels_for("cyr", self.corpus), "cyr", build._text_factory("cyr", self.corpus.lexicon),
+                                   paths.SITE_ORIGIN)
         self.assertIn("Ана Анић", html)
         self.assertIn("наставник математике", html)
         self.assertIn("Објашњење је јасно.", html)
@@ -119,7 +134,7 @@ class PageTest(unittest.TestCase):
     def test_a_review_without_a_name_is_not_shown(self):
         self.corpus.review = {"mat-brojevi-do-10": {"name": "", "role": "nastavnik matematike", "date": "2026-11-30"}}
         records = topicpage.records(self.corpus, {})
-        html = topicpage.page_html(records["mat-brojevi-do-10"], records, self.labels, "lat", LAT)
+        html = topicpage.page_html(records["mat-brojevi-do-10"], records, self.labels, "lat", LAT, paths.SITE_ORIGIN)
         self.assertNotIn("zg-note-ok", html)
 
     def test_an_alias_with_one_target_refreshes_to_it_without_noindex(self):
@@ -242,6 +257,13 @@ class BuiltSiteTest(unittest.TestCase):
         description = re.search(r'<meta name="description" content="([^"]*)"', cyrillic).group(1)
         self.assertIn("Препознавање, читање и писање бројева од 1 до 10", description)
         self.assertNotIn("$", description, "the maths never reaches the meta description")
+
+    def test_the_share_block_is_baked_with_the_site_origin_in_both_trees(self):
+        self.build()
+        latin = (self.out / "tema" / "mat-brojevi-do-10" / "index.html").read_text(encoding="utf-8")
+        self.assertIn(f'href="{paths.SITE_ORIGIN}/tema/mat-brojevi-do-10/"', latin)
+        cyrillic = (self.out / "cir" / "tema" / "mat-brojevi-do-10" / "index.html").read_text(encoding="utf-8")
+        self.assertIn(f'href="{paths.SITE_ORIGIN}/cir/tema/mat-brojevi-do-10/"', cyrillic)
 
     def test_a_long_summary_is_cut_at_a_word_in_the_description(self):
         raw = helpers.fixture_raw()

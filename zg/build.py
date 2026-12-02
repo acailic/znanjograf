@@ -307,7 +307,7 @@ def _write_pages(target: Path, corpus: corpus_module.Corpus, script: str, passed
     for record in records.values():
         file = target / "tema" / record["id"] / "index.html"
         file.parent.mkdir(parents=True, exist_ok=True)
-        file.write_text(topicpage.page_html(record, records, labels, script, text), encoding="utf-8")
+        file.write_text(topicpage.page_html(record, records, labels, script, text, origin), encoding="utf-8")
     for alias, targets in sorted(corpus.aliases.items()):
         if not isinstance(targets, list) or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", alias):
             raise ValueError(f"alias „{alias}“ nije bezbedan za adresu stranice")

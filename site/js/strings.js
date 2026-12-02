@@ -44,6 +44,10 @@ export const strings = {
   "topic.alias.text": "Ova adresa je stari naziv teme i ostaje zauvek. Tema se sada zove:",
   "topic.alias.one": "Prelazim na novu adresu…",
   "topic.alias.description": "Stara adresa teme u grafu znanja; stranica pokazuje novi naziv.",
+  "topic.share.title": "Podeli ovu temu",
+  "topic.share.text": "${name} (${grade}. razred): šta dete treba da zna pre ove teme i zadaci za vežbanje — besplatno, bez registracije.",
+  "topic.share.copy": "Kopiraj tekst i vezu",
+  "topic.share.copied": "Kopirano — nalepite u Viber ili Fejsbuk.",
 
   "common.skip": "Preskoči na sadržaj",
   "common.fallback.file": "Znanjograf radi samo kad je otvoren sa servera, a ne direktno iz fajla. Ako ste ga otvorili sa sajta, osvežite stranicu.",

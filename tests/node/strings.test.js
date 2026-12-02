@@ -33,7 +33,7 @@ const BUILD_TEXTS = new Set([
   "topic.title", "topic.page.title", "topic.meta.description", "topic.lead", "topic.prereqs", "topic.dependents",
   "topic.checks.none", "topic.outcomes", "topic.licence", "topic.ai", "topic.open.map", "topic.open.diag",
   "topic.hub.title", "topic.hub.lead", "topic.hub.description", "topic.alias.title", "topic.alias.text",
-  "topic.alias.one", "topic.alias.description",
+  "topic.alias.one", "topic.alias.description", "topic.share.title", "topic.share.text", "topic.share.copy",
 ]);
 
 const CYRILLIC = /[\u0400-\u04FF]/;
@@ -46,7 +46,7 @@ const KEY_LINE = /^  ("[A-Za-z0-9.]+"): "([^"\\\n]*)",?$/;
 const BUILD_LITERAL = /("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|`(?:[^`\\]|\\.)*`)(\s*:)?/gs;
 const TAG = /(<[^>]+>)/;
 const SIMPLE_TAG = /^<\/?(?:a|strong|em|code|br)(?: [a-z-]+='[^']*')?\/?>$/i;
-const NAMESPACES = "site|common|nav|script|home|catalog|dash|map|diag|about|review|area|status|strength|match|progress|question|result|notebook|grade|plan";
+const NAMESPACES = "site|common|nav|script|home|catalog|dash|map|diag|about|review|area|status|strength|match|progress|question|result|notebook|grade|plan|topic";
 const KEY_LITERAL = new RegExp(`"(${NAMESPACES})(\\.[A-Za-z0-9]+)+"`, "g");
 const HTML_COMMENTS = /<!--[\s\S]*?-->/g;
 const TITLE_OR_NOSCRIPT = /<(title|noscript)\b[^>]*>([\s\S]*?)<\/\1>/gi;

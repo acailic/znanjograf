@@ -40,6 +40,7 @@ TOPIC_KEYS = (
     "topic.title", "topic.page.title", "topic.lead", "topic.prereqs", "topic.dependents", "topic.checks.none",
     "topic.outcomes", "topic.licence", "topic.ai", "topic.open.map", "topic.open.diag",
     "topic.hub.title", "topic.hub.lead", "topic.alias.title", "topic.alias.text", "topic.alias.one",
+    "topic.share.title", "topic.share.text", "topic.share.copy",
 )
 
 
@@ -122,7 +123,8 @@ def _outcomes(topic: dict, corpus) -> list[dict]:
     return found
 
 
-def page_html(record: dict, names: dict[str, dict], labels: dict[str, str], script: str, text) -> str:
+def page_html(record: dict, names: dict[str, dict], labels: dict[str, str], script: str, text,
+              origin: str) -> str:
     name = text(record["name"])
     title = fill_template(labels["topic.page.title"], {
         "name": html.escape(name),
@@ -151,6 +153,7 @@ def page_html(record: dict, names: dict[str, dict], labels: dict[str, str], scri
     if outcomes:
         parts.append(f'<section><h2>{html.escape(labels["topic.outcomes"])}</h2>{outcomes}</section>')
     parts.append(_checks_html(record, labels))
+    parts.append(_share_html(record, labels, script, text, origin))
     review = record["review"]
     if isinstance(review, dict) and isinstance(review.get("name"), str) and review["name"]:
         body = fill_template(labels["map.detail.reviewHtml"], {
@@ -274,6 +277,22 @@ def _outcome_list(outcomes: list[dict], text) -> str:
     items = [f'<li data-zg-math>{html.escape(text(outcome["text"]))}</li>'
              for outcome in outcomes if outcome["text"]]
     return "<ul>" + "".join(items) + "</ul>" if items else ""
+
+
+def _share_html(record: dict, labels: dict[str, str], script: str, text, origin: str) -> str:
+    prefix = "/cir" if script == "cyr" else ""
+    url = html.escape(f"{origin}{prefix}/tema/{record['id']}/", quote=True)
+    pitch = fill_template(labels["topic.share.text"], {
+        "name": html.escape(text(record["name"])),
+        "grade": record["grade"],
+    })
+    return (f'<section data-zg-share-topic>'
+            f'<h2>{html.escape(labels["topic.share.title"])}</h2>'
+            f'<p data-zg-share-text>{pitch}</p>'
+            f'<p><a data-zg-share-link href="{url}">{url}</a></p>'
+            f'<p class="zg-actions"><button type="button" class="zg-btn zg-btn-secondary" data-zg-share-copy>'
+            f'{html.escape(labels["topic.share.copy"])}</button></p>'
+            f"</section>")
 
 
 def _checks_html(record: dict, labels: dict[str, str]) -> str:

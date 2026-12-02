@@ -34,6 +34,7 @@ let svg = null;
 let selection = null;
 let camera = null;
 let ticket = 0; // guards the panel's async fill against a newer selection
+let fromPlate = false; // a tap on the plate must not move the focus into the panel
 let edgeReasons = {};
 let passedEdges = null;
 let mastery = {};
@@ -235,7 +236,10 @@ function mount() {
     pointers.delete(event.pointerId);
     if (pointers.size === 0) {
       canvas.classList.remove("zg-karta-canvas--dragging");
-      if (start && !start.moved && start.id) go({ topic: start.id });
+      if (start && !start.moved && start.id) {
+        fromPlate = true;
+        go({ topic: start.id });
+      }
       start = null;
     }
   };
@@ -298,7 +302,13 @@ function mount() {
   };
 
   window.addEventListener("resize", apply);
-  window.addEventListener("hashchange", () => applyHash({ focus: true, scroll: true }));
+  window.addEventListener("hashchange", () => {
+    // A link was activated, so the reader expects to hear the panel; a tap on the plate
+    // keeps the focus where it is and the arrows keep walking.
+    const focus = !fromPlate && Boolean(document.activeElement?.closest?.("a"));
+    fromPlate = false;
+    applyHash({ focus, scroll: true });
+  });
   apply();
   applyHash({ center: true });
 

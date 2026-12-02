@@ -11,6 +11,7 @@
 
 export const strings = {
   "site.name": "Znanjograf",
+  "site.tagline": "atlas znanja · 1–8. razred",
   "site.description": "Znanjograf: mapa znanja i dijagnostika iz matematike za osnovnu školu u Srbiji, od 1. do 8. razreda.",
 
   "page.home.description": "Dijagnostički graf znanja iz matematike za 1–8. razred: izaberi temu, odgovori na nekoliko pitanja i vidi gde se znanje prekida.",

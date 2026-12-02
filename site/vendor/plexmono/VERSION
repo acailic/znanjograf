@@ -1,0 +1,11 @@
+IBM Plex Mono v23 (static weights 400, 500 and 600), unicode-range subsets latin, latin-ext and cyrillic.
+
+Fetched 2026-12-02 from Google Fonts:
+  stylesheet  https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap
+  files       https://fonts.gstatic.com/s/ibmplexmono/v23/
+Upstream project: https://github.com/IBM/plex
+License: SIL Open Font License 1.1; the text is in LICENSE beside this file.
+
+Not vendored: cyrillic-ext, vietnamese, symbols. Serbian Latin (U+0106, U+010C,
+U+0110, U+0160, U+017D) lives in latin-ext; Serbian Cyrillic (U+0402, U+0408-U+040F)
+lives inside cyrillic, so those three subsets are all this site needs.

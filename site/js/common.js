@@ -275,7 +275,18 @@ function headerMarkup(script, pageId) {
     return `<a href="${esc(hrefTo(path))}"${current}>${esc(t(key))}</a>`;
   });
   return `<div class="zg-wrap zg-header-row">
-    <a class="zg-brand" href="${esc(home)}"${pageId === "home" ? ' aria-current="page"' : ""}>${esc(t("site.name"))}</a>
+    <a class="zg-brand" href="${esc(home)}"${pageId === "home" ? ' aria-current="page"' : ""}>
+      <svg class="zg-brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+        <rect x="4" y="4" width="56" height="56" fill="none" stroke="currentColor" stroke-width="3"/>
+        <rect x="10.5" y="10.5" width="43" height="43" fill="none" stroke="currentColor" stroke-width="1" opacity="0.5"/>
+        <g transform="translate(8.5,8.5) scale(0.73)">
+          <g stroke="currentColor" stroke-width="5" stroke-linecap="round"><line x1="14" y1="15" x2="50" y2="15"/><line x1="50" y1="15" x2="14" y2="49"/><line x1="14" y1="49" x2="50" y2="49"/></g>
+          <g fill="currentColor"><circle cx="14" cy="15" r="6.5"/><circle cx="50" cy="15" r="6.5"/><circle cx="14" cy="49" r="6.5"/></g>
+          <circle cx="50" cy="49" r="7.5" fill="var(--zg-accent)"/>
+        </g>
+      </svg>
+      <span class="zg-brand-text"><span class="zg-brand-word">${esc(t("site.name"))}</span><span class="zg-brand-tag">${esc(t("site.tagline"))}</span></span>
+    </a>
     <div class="zg-tools">
       <button type="button" class="zg-btn zg-btn-quiet" data-zg-script aria-label="${esc(t(toCyr ? "script.toCyr" : "script.toLat"))}">${esc(t(toCyr ? "script.cyr" : "script.lat"))}</button>
       <button type="button" class="zg-btn zg-btn-quiet" data-zg-clear>${esc(t("common.clear"))}</button>

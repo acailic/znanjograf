@@ -1,7 +1,8 @@
 /* Znanjograf: one stylesheet for every page.
    ASCII only: the build copies this file into the Cyrillic mirror untouched.
-   Every colour is a custom property with a light and a dark value; every control is at
-   least 44 px high; nothing is wider than the viewport at 360 px. */
+   The atlas is light-only: paper, ink and one ink-blue accent, no dark scheme.
+   Every colour is a custom property; every control is at least 44 px high;
+   nothing is wider than the viewport at 360 px. */
 
 /* Inter (SIL OFL 1.1), vendored under site/vendor/inter/. One variable file per unicode-range
    subset, so a reader in the Latin tree fetches latin and latin-ext while the Cyrillic mirror
@@ -33,67 +34,201 @@
   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
 
+/* Playfair Display (SIL OFL 1.1), vendored under site/vendor/playfair/; variable 400-900,
+   normal and italic, same three unicode-range subsets as Inter. */
+@font-face {
+  font-family: "Playfair Display";
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("../vendor/playfair/playfair-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Playfair Display";
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("../vendor/playfair/playfair-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Playfair Display";
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("../vendor/playfair/playfair-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: "Playfair Display";
+  font-style: italic;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("../vendor/playfair/playfair-italic-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Playfair Display";
+  font-style: italic;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("../vendor/playfair/playfair-italic-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Playfair Display";
+  font-style: italic;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("../vendor/playfair/playfair-italic-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+/* IBM Plex Mono (SIL OFL 1.1), vendored under site/vendor/plexmono/; static 400, 500 and 600,
+   same three unicode-range subsets. */
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../vendor/plexmono/plexmono-400-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../vendor/plexmono/plexmono-400-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../vendor/plexmono/plexmono-400-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../vendor/plexmono/plexmono-500-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../vendor/plexmono/plexmono-500-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../vendor/plexmono/plexmono-500-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../vendor/plexmono/plexmono-600-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../vendor/plexmono/plexmono-600-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../vendor/plexmono/plexmono-600-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
   --zg-font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
-  --zg-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --zg-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --zg-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 
-  --zg-bg: #ffffff;
-  --zg-surface: #ffffff;
-  --zg-surface-2: #f6f5f4;
-  --zg-ink: #000000f2;
-  --zg-muted: #615d59;
-  --zg-line: rgba(0, 0, 0, 0.1);
-  --zg-accent: #0075de;
-  --zg-on-accent: #ffffff;
-  --zg-accent-soft: #f2f9ff;
-  --zg-accent-ink: #0b5cab;
+  --zg-bg: #faf7f0;
+  --zg-surface: #fffdf8;
+  --zg-surface-2: #f3efe6;
+  --zg-ink: #1d1a14;
+  --zg-muted: #6d6553;
+  --zg-line: rgba(29, 26, 20, 0.22);
+  --zg-accent: #0b5cab;
+  --zg-on-accent: #faf7f0;
+  --zg-accent-soft: #eef3fa;
+  --zg-accent-ink: #0a4f92;
   --zg-ok: #17683f;
   --zg-ok-soft: #e6f4ec;
   --zg-bad: #a3241c;
   --zg-bad-soft: #fbeae8;
   --zg-warn: #754f00;
   --zg-warn-soft: #fdf3e2;
-  --zg-focus: #097fe8;
+  --zg-focus: #0b5cab;
+
+  /* One hue per grade, kept apart for colour-blind readers by lightness and hue order;
+     the -ink variants are for text on paper, the plain ones for map nodes and bars. */
+  --zg-g1: #f4a259;
+  --zg-g1-ink: #a55a1e;
+  --zg-g2: #e9c46a;
+  --zg-g2-ink: #8a6d1d;
+  --zg-g3: #8ab17d;
+  --zg-g3-ink: #4a7440;
+  --zg-g4: #2a9d8f;
+  --zg-g4-ink: #146c60;
+  --zg-g5: #4cc9f0;
+  --zg-g5-ink: #0e6f94;
+  --zg-g6: #4895ef;
+  --zg-g6-ink: #1560b8;
+  --zg-g7: #7b6cf6;
+  --zg-g7-ink: #4d3dbd;
+  --zg-g8: #b56cf0;
+  --zg-g8-ink: #7c35b5;
 
   --zg-target: 44px;
-  --zg-radius: 12px;
-  --zg-radius-sm: 8px;
-  --zg-radius-xs: 4px;
-  --zg-radius-lg: 16px;
-  --zg-shadow-card: 0 4px 18px rgba(0, 0, 0, 0.04), 0 2.025px 7.85px rgba(0, 0, 0, 0.027), 0 0.8px 2.93px rgba(0, 0, 0, 0.02), 0 0.175px 1.04px rgba(0, 0, 0, 0.01);
-  --zg-shadow-deep: 0 1px 3px rgba(0, 0, 0, 0.01), 0 3px 7px rgba(0, 0, 0, 0.02), 0 7px 15px rgba(0, 0, 0, 0.02), 0 14px 28px rgba(0, 0, 0, 0.04), 0 23px 52px rgba(0, 0, 0, 0.05);
+  --zg-radius: 4px;
+  --zg-radius-sm: 3px;
+  --zg-radius-xs: 2px;
+  --zg-radius-lg: 6px;
+  --zg-shadow-card: 0 2px 10px rgba(29, 26, 20, 0.05), 0 0.8px 2.4px rgba(29, 26, 20, 0.04);
+  --zg-shadow-deep: 0 1px 2px rgba(29, 26, 20, 0.05), 0 6px 16px rgba(29, 26, 20, 0.07), 0 18px 40px rgba(29, 26, 20, 0.06);
   --zg-shadow: var(--zg-shadow-card);
   --zg-display: clamp(2.5rem, 1.2rem + 5vw, 4rem);
-  --zg-tracking-display: -0.03em;
+  --zg-tracking-display: -0.015em;
   --zg-space-section: clamp(2rem, 1.25rem + 2.5vw, 4rem);
   --zg-wrap: 70rem;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --zg-bg: #1c1b1a;
-    --zg-surface: #262523;
-    --zg-surface-2: #2e2d2b;
-    --zg-ink: #eceae6;
-    --zg-muted: #a8a49d;
-    --zg-line: rgba(255, 255, 255, 0.14);
-    --zg-accent: #62aef0;
-    --zg-on-accent: #0a2540;
-    --zg-accent-soft: #182b3d;
-    --zg-accent-ink: #86c4f5;
-    --zg-ok: #74d6a0;
-    --zg-ok-soft: #15301f;
-    --zg-bad: #ff9389;
-    --zg-bad-soft: #3c1b18;
-    --zg-warn: #f5c451;
-    --zg-warn-soft: #3b2d0d;
-    --zg-focus: #7cc0f7;
-    --zg-shadow: none;
-    --zg-shadow-card: none;
-    --zg-shadow-deep: none;
-  }
 }
 
 /* ----- base ------------------------------------------------------------------------- */
@@ -114,7 +249,11 @@ body {
   font-family: var(--zg-font);
   font-size: 1.0625rem;
   line-height: 1.55;
-  background: var(--zg-bg);
+  background-color: var(--zg-bg);
+  background-image:
+    linear-gradient(rgba(29, 26, 20, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(29, 26, 20, 0.045) 1px, transparent 1px);
+  background-size: 28px 28px;
   color: var(--zg-ink);
   font-feature-settings: "lnum" 1;
 }
@@ -124,8 +263,9 @@ h2,
 h3,
 h4 {
   margin: 0 0 0.5em;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  font-family: var(--zg-serif);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
 }
 
 p,
@@ -430,11 +570,35 @@ svg {
 .zg-brand {
   display: inline-flex;
   align-items: center;
+  gap: 0.65rem;
   min-height: var(--zg-target);
-  font-size: 1.25rem;
-  font-weight: 700;
   color: var(--zg-ink);
   text-decoration: none;
+}
+
+.zg-brand-mark {
+  width: 2.1rem;
+  height: 2.1rem;
+  flex: none;
+}
+
+.zg-brand-word {
+  display: block;
+  font-family: var(--zg-serif);
+  font-size: 1.06rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.zg-brand-tag {
+  display: block;
+  font-family: var(--zg-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--zg-muted);
 }
 
 .zg-tools {
@@ -456,7 +620,11 @@ svg {
   min-height: var(--zg-target);
   padding: 0 0.85rem;
   border-bottom: 3px solid transparent;
-  font-weight: 600;
+  font-family: var(--zg-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   color: var(--zg-ink);
   text-decoration: none;
 }
@@ -477,7 +645,7 @@ svg {
   min-height: var(--zg-target);
   padding: 0.5rem 1rem;
   border: 1px solid transparent;
-  border-radius: var(--zg-radius-xs);
+  border-radius: var(--zg-radius-sm);
   font-weight: 600;
   text-align: center;
   text-decoration: none;
@@ -494,24 +662,18 @@ svg {
 }
 
 .zg-btn-primary {
-  background: var(--zg-accent);
-  color: var(--zg-on-accent);
+  background: var(--zg-ink);
+  color: var(--zg-bg);
 }
 
 .zg-btn-primary:hover {
-  background: #005bab;
-}
-
-@media (prefers-color-scheme: dark) {
-  .zg-btn-primary:hover {
-    background: #86c4f5;
-  }
+  background: #000000;
 }
 
 .zg-btn-secondary {
-  border-color: var(--zg-accent);
+  border-color: var(--zg-ink);
   background: var(--zg-surface);
-  color: var(--zg-accent);
+  color: var(--zg-ink);
 }
 
 .zg-btn-quiet {
@@ -964,9 +1126,9 @@ html::-webkit-scrollbar-thumb:hover {
   max-width: 16rem;
   padding: 0.45rem 0.6rem;
   border: 1px solid var(--zg-line);
-  border-radius: 0.5rem;
+  border-radius: var(--zg-radius-sm);
   background: var(--zg-surface);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+  box-shadow: var(--zg-shadow-deep);
   pointer-events: none;
   font-size: 0.9rem;
   display: grid;
@@ -1354,15 +1516,9 @@ html::-webkit-scrollbar-thumb:hover {
 }
 
 .zg-band--dark {
-  background: #31302e;
-  color: #f6f5f4;
-}
-
-@media (prefers-color-scheme: dark) {
-  .zg-band--dark {
-    background: #111110;
-    color: #eceae6;
-  }
+  background: var(--zg-surface-2);
+  border-block: 1px solid var(--zg-line);
+  color: inherit;
 }
 
 .zg-band--dark .zg-subtitle {
@@ -1370,16 +1526,17 @@ html::-webkit-scrollbar-thumb:hover {
 }
 
 .zg-band--dark .zg-metric {
-  border-color: rgba(255, 255, 255, 0.16);
-  background: transparent;
+  border-color: var(--zg-line);
+  background: var(--zg-surface);
   box-shadow: none;
 }
 
 .zg-band--dark .zg-metric-label {
-  color: rgba(255, 255, 255, 0.72);
+  color: var(--zg-muted);
 }
 
 .zg-display {
+  font-family: var(--zg-serif);
   font-size: var(--zg-display);
   font-weight: 700;
   line-height: 1;
@@ -1420,8 +1577,8 @@ html::-webkit-scrollbar-thumb:hover {
   display: block;
   width: 100%;
   height: auto;
-  --zg-graph-line: rgba(0, 0, 0, 0.22);
-  --zg-graph-soft: rgba(0, 0, 0, 0.16);
+  --zg-graph-line: rgba(29, 26, 20, 0.45);
+  --zg-graph-soft: rgba(29, 26, 20, 0.22);
 }
 
 /* A narrow screen pans the drawing instead of shrinking its text below reading size;
@@ -1435,13 +1592,6 @@ html::-webkit-scrollbar-thumb:hover {
   .zg-hero-graph {
     width: auto;
     max-width: none;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  .zg-hero-graph {
-    --zg-graph-line: rgba(255, 255, 255, 0.3);
-    --zg-graph-soft: rgba(255, 255, 255, 0.2);
   }
 }
 
@@ -2728,13 +2878,7 @@ html::-webkit-scrollbar-thumb:hover {
 }
 
 .zg-dash-table .zg-heat {
-  background: rgba(0, 117, 222, calc(var(--zg-heat, 0) * 0.16));
-}
-
-@media (prefers-color-scheme: dark) {
-  .zg-dash-table .zg-heat {
-    background: rgba(98, 174, 240, calc(var(--zg-heat, 0) * 0.22));
-  }
+  background: rgba(11, 92, 172, calc(var(--zg-heat, 0) * 0.16));
 }
 
 .zg-wrap > section[data-zg-reveal] {
@@ -2851,6 +2995,53 @@ html::-webkit-scrollbar-thumb:hover {
   a {
     color: inherit;
     text-decoration: none;
+  }
+}
+
+/* ----- atlas plate: a framed map with a mono caption --------------------------------- */
+
+.zg-plate {
+  position: relative;
+  border: 1px solid var(--zg-ink);
+  background: var(--zg-surface);
+  padding: 0.9rem;
+  box-shadow: var(--zg-shadow-deep);
+}
+
+.zg-plate::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid var(--zg-line);
+  pointer-events: none;
+}
+
+.zg-plate-cap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin: 0 0 0.6rem;
+  font-family: var(--zg-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--zg-muted);
+}
+
+@media print {
+  body {
+    background-image: none;
+  }
+
+  .zg-plate {
+    border-color: #000000;
+    background: none;
+    box-shadow: none;
+  }
+
+  .zg-plate::before {
+    border-color: #000000;
   }
 }
 

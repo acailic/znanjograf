@@ -8,6 +8,10 @@ import html
 
 from zg import meta
 
+# The favicon is an inline SVG, the same mark the hand-written shells carry, so the
+# generated topic pages need no icon file either.
+FAVICON = '''<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20fill='%23faf7f0'/%3E%3Crect%20x='4'%20y='4'%20width='56'%20height='56'%20fill='none'%20stroke='%231d1a14'%20stroke-width='3'/%3E%3Crect%20x='10.5'%20y='10.5'%20width='43'%20height='43'%20fill='none'%20stroke='%231d1a14'%20stroke-width='1'%20opacity='0.5'/%3E%3Cg%20transform='translate%288.5,8.5%29%20scale%280.73%29'%3E%3Cg%20stroke='%231d1a14'%20stroke-width='5'%20stroke-linecap='round'%3E%3Cline%20x1='14'%20y1='15'%20x2='50'%20y2='15'/%3E%3Cline%20x1='50'%20y1='15'%20x2='14'%20y2='49'/%3E%3Cline%20x1='14'%20y1='49'%20x2='50'%20y2='49'/%3E%3C/g%3E%3Cg%20fill='%231d1a14'%3E%3Ccircle%20cx='14'%20cy='15'%20r='6.5'/%3E%3Ccircle%20cx='50'%20cy='15'%20r='6.5'/%3E%3Ccircle%20cx='14'%20cy='49'%20r='6.5'/%3E%3C/g%3E%3Ccircle%20cx='50'%20cy='49'%20r='7.5'%20fill='%230b5cab'/%3E%3C/g%3E%3C/svg%3E">'''
+
 QUESTION_GATES = ("verify", "blind-solve", "classify", "cueing")
 CHIP_KEYS = {
     "verify": "map.detail.checks.verify",
@@ -295,8 +299,13 @@ def _shell(title: str, parts: list[str], labels: dict[str, str], script: str, de
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
+{FAVICON}
 <link rel="preload" as="font" type="font/woff2" crossorigin href="{up}vendor/inter/inter-latin.woff2" data-zg-font="lat">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="{up}vendor/inter/inter-cyrillic.woff2" data-zg-font="cyr">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="{up}vendor/playfair/playfair-latin.woff2" data-zg-font="lat">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="{up}vendor/playfair/playfair-cyrillic.woff2" data-zg-font="cyr">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="{up}vendor/plexmono/plexmono-400-latin.woff2" data-zg-font="lat">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="{up}vendor/plexmono/plexmono-400-cyrillic.woff2" data-zg-font="cyr">
 <link rel="stylesheet" href="{up}css/zg.css">
 <script type="module" src="{up}js/pages/tema.js"></script>
 {head_extra}<!--zg:head-->

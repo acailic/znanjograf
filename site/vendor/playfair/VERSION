@@ -1,0 +1,11 @@
+Playfair Display v40 (variable, wght axis 400-900, normal and italic), unicode-range subsets latin, latin-ext and cyrillic.
+
+Fetched 2026-12-02 from Google Fonts:
+  stylesheet  https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap
+  files       https://fonts.gstatic.com/s/playfairdisplay/v40/
+Upstream project: https://github.com/clauseggers/Playfair-Display
+License: SIL Open Font License 1.1; the text is in LICENSE beside this file.
+
+Not vendored: cyrillic-ext, vietnamese. Serbian Latin (U+0106, U+010C, U+0110,
+U+0160, U+017D) lives in latin-ext; Serbian Cyrillic (U+0402, U+0408-U+040F) lives
+inside cyrillic, so those three subsets are all this site needs.

@@ -26,6 +26,7 @@ Znanjograf je otvoreni skup podataka i statičan sajt koji za matematiku osnovne
 | Zavisnosti | Python standardna biblioteka; Node ugrađen test runner; KaTeX serviran lokalno; nijedan CDN |
 | Imenovanje | identifikatori (fajlovi, ključeve, komande, kod) na engleskom; sav sadržaj i UI na srpskom |
 | Repo | `ZCodeProject/znanjograf`; javni `acailic/znanjograf` kad temelji prođu |
+| Tema | samo svetli „atlas" režim: papir, mastilo i jedan plavi akcenat; bez tamnog režima |
 
 ## 3. Utvrđene činjenice o nastavnom programu
 
@@ -365,7 +366,7 @@ Pregled grafa (`/graf/`) čita samo indeks. Filteri razred, oblast, jedinica, vr
 - **Graf:** ručni SVG. `x` je sloj po najdužem lokalnom putu (+1 po grani). `y` je pojas razreda s onoliko redova koliko najšira ćelija pojasa traži, do osam redova, s viškom prikazanim kao „+N“. Mapa crta izabranu okolinu (jedan do tri nivoa ili sve povezane teme) na platnu koje se pomera i zumira; iznad 60 čvorova prikaz je skraćen, a prevelik prvi nivo zamenjuje spisak. Čvrste grane su pune, meke isprekidane.
 - **Formule:** KaTeX 0.19.1 (MIT) u `site/vendor/katex/`. `throwOnError: true` u omotaču. MathML izlaz za čitače ekrana. Tri najčešća fonta predučitana. Licenca fontova uz paket.
 - **Pisma:** `zg build` emituje latinično stablo i `cir/` ogledalo s paketima po razredu za svako pismo. Prekidač pamti izbor i prenosi ga u veze.
-- **Font:** Inter (SIL OFL 1.1) u `site/vendor/inter/`, tri varijabilna woff2 podskupa (latin, latin-ext, ćirilica); `zg build` u svakom drvetu zadržava samo svoj preload. Hero i priča crtaju se iz indeksa u pregledaču, bez ijednog spoljnog zahteva.
+- **Font:** tri porodice, sve SIL OFL 1.1 i sve vendirane: Inter za telo (`site/vendor/inter/`, varijabilan, latin/latin-ext/ćirilica), Playfair Display za naslove i krupne brojke (`site/vendor/playfair/`, varijabilan 400–900, normal i kurziv, ista tri podskupa) i IBM Plex Mono za labele, legende i potpise ploča (`site/vendor/plexmono/`, težine 400/500/600, ista tri podskupa). `zg build` u svakom drvetu zadržava samo preloadove svog pisma (`data-zg-font="lat|cyr"`); latin-ext se učitava bez preloada. Hero i priča crtaju se iz indeksa u pregledaču, bez ijednog spoljnog zahteva.
 
 ## 13. Postupak rada s agentima
 

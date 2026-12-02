@@ -626,11 +626,11 @@ svg {
   display: inline-flex;
   align-items: center;
   min-height: calc(var(--zg-target) - 0.5rem - 2px);
-  padding: 0 0.7rem;
+  padding: 0 0.8rem;
   font-family: var(--zg-mono);
   font-size: 0.68rem;
   font-weight: 500;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--zg-muted);
 }

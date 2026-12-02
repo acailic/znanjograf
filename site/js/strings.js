@@ -67,8 +67,8 @@ export const strings = {
   "nav.notebook": "Sveska za vežbanje",
   "nav.about": "O projektu",
 
-  "script.cyr": "Ćirilica",
-  "script.lat": "Latinica",
+  "script.cyr": "Ćir",
+  "script.lat": "Lat",
   "script.toCyr": "Prebaci na ćirilicu",
   "script.toLat": "Prebaci na latinicu",
 

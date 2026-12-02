@@ -744,27 +744,25 @@ svg {
   color: var(--zg-accent);
 }
 
-/* The three views of one section: the segmented shape of the script switch, drawn as links
-   because each segment opens another address. */
+/* The three views of one section: one bordered bar, each segment a full-height link because
+   each opens another address. */
 .zg-views {
   display: flex;
   flex-wrap: wrap;
   width: fit-content;
   max-width: 100%;
   margin: 1.25rem 0 0;
-  padding: 0.25rem;
-  gap: 0.25rem;
   border: 1px solid var(--zg-ink);
   border-radius: var(--zg-radius-sm);
   background: var(--zg-surface);
+  overflow: hidden;
 }
 
 .zg-views-opt {
   display: inline-flex;
   align-items: center;
-  min-height: calc(var(--zg-target) - 0.5rem - 2px);
-  padding: 0 0.9rem;
-  border-radius: 2px;
+  min-height: var(--zg-target);
+  padding: 0 1rem;
   font-family: var(--zg-mono);
   font-size: 0.7rem;
   font-weight: 500;
@@ -772,6 +770,10 @@ svg {
   text-transform: uppercase;
   color: var(--zg-muted);
   text-decoration: none;
+}
+
+.zg-views-opt + .zg-views-opt {
+  border-left: 1px solid var(--zg-line);
 }
 
 .zg-views-opt:hover {
@@ -787,7 +789,7 @@ svg {
 
 .zg-views-opt:focus-visible {
   outline: 2px solid var(--zg-focus);
-  outline-offset: 2px;
+  outline-offset: -4px;
 }
 
 @media (max-width: 40rem) {

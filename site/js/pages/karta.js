@@ -13,6 +13,7 @@ import { labelLevel, visibleLabels } from "../plate-labels.js";
 import { legendPlateMarkup, plateSelection, plateSvg } from "../ui/hero.js";
 import { verdictsOf } from "../ui/mastery.js";
 import { prefersStill } from "../ui/motion.js";
+import { sectionTabsMarkup, syncSectionTabs } from "../ui/section-tabs.js";
 import { detailMarkup, edgeStates, fillDetail, topicPlace } from "../ui/topic-detail.js";
 import { readyIds } from "../unlock.js";
 
@@ -73,6 +74,7 @@ async function boot() {
     <h1 class="zg-title" data-zg-focus>${esc(t("karta.title"))}</h1>
     <p class="zg-lead">${esc(t("karta.lead"))}</p>
   </section>
+  ${sectionTabsMarkup("karta", parseHash(location.hash))}
   <section aria-labelledby="zg-karta-title">
     <h2 class="zg-visually-hidden" id="zg-karta-title">${esc(t("karta.title"))}</h2>
     <div class="zg-graph-tools">
@@ -282,12 +284,14 @@ function mount() {
     apply();
     if (focus) panel.querySelector("[data-zg-focus]")?.focus({ preventScroll: true });
     if (scroll && window.matchMedia("(max-width: 64rem)").matches) panel.scrollIntoView({ behavior: prefersStill() ? "auto" : "smooth", block: "start" });
+    syncSectionTabs(main, "karta");
   };
   const clearSelection = () => {
     if (selection.active() === null) return;
     if (location.hash) replaceHash({});
     selection.clear();
     showEmpty();
+    syncSectionTabs(main, "karta");
     apply();
   };
   const applyHash = ({ focus = false, center = false, scroll = false } = {}) => {
@@ -299,6 +303,8 @@ function mount() {
       showEmpty();
       apply();
     }
+    // The fragment may name no topic (back button), so the bar must follow it here too.
+    syncSectionTabs(main, "karta");
   };
 
   window.addEventListener("resize", apply);

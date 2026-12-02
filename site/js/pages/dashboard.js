@@ -13,6 +13,7 @@ import { toSvg } from "../graph-view.js";
 import { heroGraph } from "../hero.js";
 import { badge, metric } from "../ui/badge.js";
 import { reveal } from "../ui/motion.js";
+import { sectionTabsMarkup, syncSectionTabs } from "../ui/section-tabs.js";
 import {
   areaMatrix, coverageOf, edgesAmong, exitsOf, filterTopics, keyTopics, kindMix, longestLeaps, rootsOf, shapeOf,
 } from "../insight.js";
@@ -71,6 +72,7 @@ function markup() {
   return `<div class="zg-wrap">
   <h1 class="zg-title" data-zg-focus>${esc(t("dash.title"))}</h1>
   <p class="zg-lead">${esc(t("dash.lead"))}</p>
+  ${sectionTabsMarkup("dashboard", parseHash(location.hash))}
   <form class="zg-dash-filters" data-zg-filters aria-label="${esc(t("dash.filters"))}">
     ${selectField("grade", t("dash.grade"), gradesOf(index).map((grade) => [String(grade), gradeLabel(grade)]))}
     ${selectField("area", t("dash.area"), areas.map((area) => [area, t(`area.${area}`)]))}
@@ -332,12 +334,16 @@ function readForm(form) {
 }
 
 function render(root, params) {
+  // A topic carried in from the map or the plate becomes the focus of the drawing.
+  const wanted = typeof params.topic === "string" ? params.topic : null;
+  if (wanted && byId.has(wanted)) selected = wanted;
   if (selected !== null && !byId.has(selected)) selected = null;
   syncForm(root, params);
   draw(root, params);
   renderDetail(root);
   fillRails(root);
   fillTables(root);
+  syncSectionTabs(root, "dashboard");
 }
 
 async function main() {

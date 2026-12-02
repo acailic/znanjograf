@@ -11,6 +11,7 @@ import { layout } from "../layout.js";
 import { KEYS } from "../storage.js";
 import { readyIds } from "../unlock.js";
 import { dotMarkup, legendMarkup, progressMarkup, verdictsOf } from "../ui/mastery.js";
+import { sectionTabsMarkup, syncSectionTabs } from "../ui/section-tabs.js";
 import { detailMarkup, edgeStates, fillDetail } from "../ui/topic-detail.js";
 
 const GRAPH_LIMIT = 60; // above this many topics around the selection only a list is shown
@@ -138,6 +139,7 @@ function render() {
   main.innerHTML = `<div class="zg-wrap">
   <h1 class="zg-title" data-zg-focus>${esc(t("map.title"))}</h1>
   <p class="zg-lead">${esc(t("map.lead"))}</p>
+  ${sectionTabsMarkup("map", params)}
   ${toolbarMarkup()}
   ${legendMarkup()}
   ${gradeProgressMarkup()}
@@ -163,6 +165,7 @@ function render() {
       next[name] = select.value === "" ? undefined : name === "grade" ? Number(select.value) : select.value;
       replaceHash(next); // a filter is not a place one goes back to
       params = parseHash(location.hash);
+      syncSectionTabs(main, "map");
       renderList();
     });
   }

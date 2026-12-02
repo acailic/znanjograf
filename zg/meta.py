@@ -31,6 +31,9 @@ JSONLD_PAGES = frozenset({"home", "about"})
 # Every hand-written page of the site, as a path below the tree root.
 SHELL_PATHS = ("", "mapa/", "graf/", "indeks/", "dijagnostika/", "greske/", "plan/", "pregled/", "razred/", "o-projektu/")
 
+# One static card for both trees: brand and domain only, so there is nothing to transliterate.
+OG_IMAGE = "assets/og-card.jpg"
+
 _FRACTION = re.compile(r"\\frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}")
 _MATH_COMMANDS = {"\\cdot": "·", "\\times": "×", "\\div": ":", "\\%": "%"}
 _COMMAND = re.compile(r"\\[a-zA-Z]+")
@@ -128,12 +131,20 @@ def head_markup(rel_path: str, title: str, description: str, script: str, origin
             f'<link rel="alternate" hreflang="sr-Cyrl" href="{html.escape(cyr, quote=True)}">',
             f'<link rel="alternate" hreflang="x-default" href="{html.escape(cyr, quote=True)}">',
         ]
+    image = f"{origin}/{OG_IMAGE}"
     lines += [
         '<meta property="og:type" content="website">',
         f'<meta property="og:url" content="{html.escape(canonical or own, quote=True)}">',
         f'<meta property="og:locale" content="{locale}">',
         f'<meta property="og:title" content="{html.escape(title, quote=True)}">',
         f'<meta property="og:description" content="{html.escape(description, quote=True)}">',
+        f'<meta property="og:image" content="{html.escape(image, quote=True)}">',
+        '<meta property="og:image:width" content="1200">',
+        '<meta property="og:image:height" content="630">',
+        '<meta name="twitter:card" content="summary_large_image">',
+        f'<meta name="twitter:title" content="{html.escape(title, quote=True)}">',
+        f'<meta name="twitter:description" content="{html.escape(description, quote=True)}">',
+        f'<meta name="twitter:image" content="{html.escape(image, quote=True)}">',
     ]
     if jsonld is not None:
         payload = _transliterated(jsonld, text or (lambda value: value))

@@ -68,6 +68,11 @@ class BuiltSitemapTest(unittest.TestCase):
     def test_two_builds_are_byte_identical(self):
         self.assertEqual(build.check_site(self.root, self.out, paths.SITE_SRC), [])
 
+    def test_the_share_card_reaches_both_trees_byte_for_byte(self):
+        source = (paths.SITE_SRC / "assets" / "og-card.jpg").read_bytes()
+        for tree in ("", "cir/"):
+            self.assertEqual((self.out / tree / "assets" / "og-card.jpg").read_bytes(), source, tree)
+
 
 if __name__ == "__main__":
     unittest.main()

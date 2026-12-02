@@ -15,7 +15,22 @@ class HeadMarkupTest(unittest.TestCase):
         self.assertIn(f'<link rel="alternate" hreflang="x-default" href="{self.ORIGIN}/cir/mapa/">', head)
         self.assertIn('property="og:locale" content="sr_RS"', head)
         self.assertIn('property="og:title" content="Znanjograf — mapa znanja"', head)
-        self.assertNotIn("og:image", head)
+
+    def test_every_page_points_at_the_share_card(self):
+        head = meta.head_markup("mapa/index.html", "Znanjograf — mapa znanja", "Opis mape.", "lat", self.ORIGIN)
+        image = f"{self.ORIGIN}/assets/og-card.jpg"
+        self.assertIn(f'<meta property="og:image" content="{image}">', head)
+        self.assertIn('<meta property="og:image:width" content="1200">', head)
+        self.assertIn('<meta property="og:image:height" content="630">', head)
+        self.assertIn('<meta name="twitter:card" content="summary_large_image">', head)
+        self.assertIn('<meta name="twitter:title" content="Znanjograf — mapa znanja">', head)
+        self.assertIn('<meta name="twitter:description" content="Opis mape.">', head)
+        self.assertIn(f'<meta name="twitter:image" content="{image}">', head)
+
+    def test_the_cyrillic_page_points_at_the_same_share_card(self):
+        head = meta.head_markup("mapa/index.html", "Знањограф", "Опис мапе.", "cyr", self.ORIGIN)
+        self.assertIn(f'<meta property="og:image" content="{self.ORIGIN}/assets/og-card.jpg">', head)
+        self.assertIn('<meta name="twitter:title" content="Знањограф">', head)
 
     def test_cyrillic_page_is_canonical_to_the_mirror(self):
         head = meta.head_markup("mapa/index.html", "Знањограф", "Опис мапе.", "cyr", self.ORIGIN)

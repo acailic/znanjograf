@@ -288,7 +288,10 @@ function headerMarkup(script, pageId) {
       <span class="zg-brand-text"><span class="zg-brand-word">${esc(t("site.name"))}</span><span class="zg-brand-tag">${esc(t("site.tagline"))}</span></span>
     </a>
     <div class="zg-tools">
-      <button type="button" class="zg-btn zg-btn-quiet" data-zg-script aria-label="${esc(t(toCyr ? "script.toCyr" : "script.toLat"))}">${esc(t(toCyr ? "script.cyr" : "script.lat"))}</button>
+      <button type="button" class="zg-script" data-zg-script aria-label="${esc(t(toCyr ? "script.toCyr" : "script.toLat"))}">
+        <span class="zg-script-opt${script === "cyr" ? " zg-script-opt--on" : ""}">${esc(t("script.cyr"))}</span>
+        <span class="zg-script-opt${script === "lat" ? " zg-script-opt--on" : ""}">${esc(t("script.lat"))}</span>
+      </button>
       <button type="button" class="zg-btn zg-btn-quiet" data-zg-clear>${esc(t("common.clear"))}</button>
     </div>
   </div>

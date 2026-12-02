@@ -604,8 +604,75 @@ svg {
 .zg-tools {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem;
+  align-items: center;
+  gap: 0.4rem;
   margin-left: auto;
+}
+
+/* The script choice is one toggle drawn as two segments: the current script is ink,
+   the other is quiet, and the action label says where the button goes next. */
+.zg-script {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--zg-target);
+  padding: 0.25rem;
+  border: 1px solid var(--zg-ink);
+  border-radius: var(--zg-radius-sm);
+  background: var(--zg-surface);
+  cursor: pointer;
+}
+
+.zg-script-opt {
+  display: inline-flex;
+  align-items: center;
+  min-height: calc(var(--zg-target) - 0.5rem - 2px);
+  padding: 0 0.7rem;
+  font-family: var(--zg-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--zg-muted);
+}
+
+.zg-script-opt--on {
+  border-radius: 2px;
+  background: var(--zg-ink);
+  color: var(--zg-bg);
+}
+
+.zg-script:hover .zg-script-opt--on {
+  background: #000000;
+}
+
+.zg-script:focus-visible {
+  outline: 2px solid var(--zg-focus);
+  outline-offset: 2px;
+}
+
+/* Clearing the history is a quiet mono action behind a hairline, red on hover. */
+.zg-tools [data-zg-clear] {
+  position: relative;
+  margin-left: 0.5rem;
+  font-family: var(--zg-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--zg-muted);
+}
+
+.zg-tools [data-zg-clear]::before {
+  content: "";
+  position: absolute;
+  left: -0.7rem;
+  top: 25%;
+  bottom: 25%;
+  border-left: 1px solid var(--zg-line);
+}
+
+.zg-tools [data-zg-clear]:hover {
+  color: var(--zg-bad);
 }
 
 .zg-nav-row {

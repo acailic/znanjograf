@@ -54,6 +54,7 @@ class BuiltSitemapTest(unittest.TestCase):
                 self.assertTrue(self.resolve(href).is_file(), href)
             self.assertIn("/cir/", alternates["sr-Cyrl"])
             self.assertNotIn("/cir/", alternates["sr-Latn"])
+            self.assertIn("/cir/", alternates["x-default"], "the default fallback is Cyrillic")
 
     def test_aliases_stay_out_of_the_sitemap(self):
         text = (self.out / "sitemap.xml").read_text(encoding="utf-8")

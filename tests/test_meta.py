@@ -12,7 +12,7 @@ class HeadMarkupTest(unittest.TestCase):
         self.assertIn(f'<link rel="canonical" href="{self.ORIGIN}/mapa/">', head)
         self.assertIn(f'<link rel="alternate" hreflang="sr-Latn" href="{self.ORIGIN}/mapa/">', head)
         self.assertIn(f'<link rel="alternate" hreflang="sr-Cyrl" href="{self.ORIGIN}/cir/mapa/">', head)
-        self.assertIn(f'<link rel="alternate" hreflang="x-default" href="{self.ORIGIN}/mapa/">', head)
+        self.assertIn(f'<link rel="alternate" hreflang="x-default" href="{self.ORIGIN}/cir/mapa/">', head)
         self.assertIn('property="og:locale" content="sr_RS"', head)
         self.assertIn('property="og:title" content="Znanjograf — mapa znanja"', head)
         self.assertNotIn("og:image", head)

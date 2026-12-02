@@ -61,7 +61,7 @@ test("parseHash maps the Serbian parameter names", () => {
 test("a value that happens to be a property name is no script", () => {
   for (const value of ["constructor", "__proto__", "toString", "hasOwnProperty", "valueOf"]) {
     assert.deepEqual(parseHash(`#pismo=${value}`), {}, value);
-    assert.deepEqual(resolveScript("lat", `#pismo=${value}`, {}), { script: "lat", redirect: false, adopt: false }, value);
+    assert.deepEqual(resolveScript("lat", `#pismo=${value}`, {}), { script: "cyr", redirect: true, adopt: false }, value);
   }
   assert.deepEqual(parseHash("#pismo=constructor&pismo=cir"), { script: "cyr" }, "the last usable value wins");
   assert.equal(formatHash({ script: "constructor" }), "");
@@ -126,8 +126,8 @@ test("the depth and the soft edges survive a round trip", () => {
 
 // ----- the script switch ----------------------------------------------------------------
 
-test("resolveScript follows the fragment, then the stored choice, then the page", () => {
-  assert.deepEqual(resolveScript("lat", "", {}), { script: "lat", redirect: false, adopt: false });
+test("resolveScript follows the fragment, then the stored choice, then the Cyrillic default", () => {
+  assert.deepEqual(resolveScript("lat", "", {}), { script: "cyr", redirect: true, adopt: false }, "a first visit opens Cyrillic");
   assert.deepEqual(resolveScript("cyr", "", {}), { script: "cyr", redirect: false, adopt: false });
   // no pismo in the fragment: a different stored choice moves to the other tree
   assert.deepEqual(resolveScript("lat", "#mat-brojevi-do-10", { script: "cyr" }), { script: "cyr", redirect: true, adopt: false });

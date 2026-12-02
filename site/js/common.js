@@ -135,7 +135,8 @@ export function resolveScript(page, hash, prefs) {
   const here = page === "cyr" ? "cyr" : "lat";
   const wanted = parseHash(hash).script;
   const stored = prefs && (prefs.script === "cyr" || prefs.script === "lat") ? prefs.script : null;
-  const script = wanted || stored || here;
+  // A first visit opens the Cyrillic tree; the fragment and the stored choice still win.
+  const script = wanted || stored || "cyr";
   return { script, redirect: script !== here, adopt: wanted === script && wanted !== stored };
 }
 

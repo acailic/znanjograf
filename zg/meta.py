@@ -52,7 +52,7 @@ def sitemap_xml(pages: list[dict]) -> str:
             lines.append(f"    <loc>{html.escape(loc, quote=False)}</loc>")
             lines.append(f'    <xhtml:link rel="alternate" hreflang="sr-Latn" href="{html.escape(page["lat"], quote=True)}"/>')
             lines.append(f'    <xhtml:link rel="alternate" hreflang="sr-Cyrl" href="{html.escape(page["cyr"], quote=True)}"/>')
-            lines.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{html.escape(page["lat"], quote=True)}"/>')
+            lines.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{html.escape(page["cyr"], quote=True)}"/>')
             lines.append("  </url>")
     lines.append("</urlset>")
     return "\n".join(lines) + "\n"
@@ -100,7 +100,7 @@ def head_markup(rel_path: str, title: str, description: str, script: str, origin
         lines += [
             f'<link rel="alternate" hreflang="sr-Latn" href="{html.escape(lat, quote=True)}">',
             f'<link rel="alternate" hreflang="sr-Cyrl" href="{html.escape(cyr, quote=True)}">',
-            f'<link rel="alternate" hreflang="x-default" href="{html.escape(lat, quote=True)}">',
+            f'<link rel="alternate" hreflang="x-default" href="{html.escape(cyr, quote=True)}">',
         ]
     lines += [
         '<meta property="og:type" content="website">',

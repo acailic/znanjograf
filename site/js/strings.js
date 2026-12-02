@@ -66,6 +66,7 @@ export const strings = {
   "common.clear.done": "Istorija je obrisana.",
 
   "nav.label": "Glavna navigacija",
+  "nav.views": "Pogledi",
   "nav.map": "Mapa",
   "nav.karta": "Karta",
   "nav.dashboard": "Graf",

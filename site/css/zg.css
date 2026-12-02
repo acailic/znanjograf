@@ -662,6 +662,12 @@ svg {
   color: var(--zg-muted);
 }
 
+.zg-clear-icon {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+
 .zg-tools [data-zg-clear]::before {
   content: "";
   position: absolute;

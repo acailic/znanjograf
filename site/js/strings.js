@@ -54,6 +54,7 @@ export const strings = {
   "common.error.data": "Podaci nisu učitani. Proverite vezu sa internetom i učitajte stranicu ponovo.",
   "common.error.generic": "Došlo je do greške. Učitajte stranicu ponovo.",
   "common.clear": "Obriši istoriju",
+  "common.clear.short": "Obriši",
   "common.clear.confirm": "Ovim brišete započetu proveru znanja, istoriju pitanja, izbor pisma, svesku za vežbanje, procene tema, dane učenja i plan sačuvane u ovom pregledaču. Nastaviti?",
   "common.clear.done": "Istorija je obrisana.",
 

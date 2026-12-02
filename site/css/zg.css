@@ -2056,6 +2056,7 @@ html::-webkit-scrollbar-thumb:hover {
   font-family: var(--zg-serif);
   letter-spacing: 0;
   font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.6rem);
+  text-align: right;
 }
 
 .zg-hero-stats .zg-metric-label {
@@ -3044,7 +3045,7 @@ html::-webkit-scrollbar-thumb:hover {
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.03em;
-  font-feature-settings: "lnum" 1;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 .zg-metric-label {

@@ -15,21 +15,51 @@ export function steps(from, to, t) {
   return from + Math.round((to - from) * eased);
 }
 
+/**
+ * Reserves the width `text` needs so the count cannot move the layout around it.
+ * Digits are measured per shape because a face may lack tabular figures (Playfair
+ * does), so the widest number of the same length is reserved, not the final one.
+ * Restores the element's text before returning; the caller starts the count.
+ */
+function reserveWidth(element, text) {
+  if (!element.style || typeof element.getBoundingClientRect !== "function") return;
+  const previous = element.textContent;
+  const shapes = [text];
+  if (/^\d+$/.test(text)) {
+    for (let digit = 0; digit <= 9; digit += 1) shapes.push(String(digit).repeat(text.length));
+  }
+  let width = 0;
+  for (const shape of shapes) {
+    element.textContent = shape;
+    width = Math.max(width, element.getBoundingClientRect().width);
+  }
+  element.textContent = previous;
+  if (!(width > 0)) return;
+  element.style.display = "inline-block";
+  element.style.minWidth = `${Math.ceil(width)}px`;
+}
+
 /** Counts `element` from zero to `to` over `duration` ms; a still reader gets the number at once. */
 export function countUp(element, to, options = {}) {
   if (!element) return;
   const target = Number.isFinite(to) ? Math.round(to) : 0;
+  const text = String(target);
   const duration = Number.isFinite(options.duration) && options.duration > 0 ? options.duration : 900;
   if (prefersStill() || typeof requestAnimationFrame !== "function") {
-    element.textContent = String(target);
+    element.textContent = text;
     return;
+  }
+  reserveWidth(element, text);
+  // The first measurement may see a fallback face; measure again once the webfonts settle.
+  if (typeof document !== "undefined" && document.fonts && document.fonts.ready && typeof document.fonts.ready.then === "function") {
+    document.fonts.ready.then(() => reserveWidth(element, text));
   }
   const started = performance.now();
   const frame = (now) => {
     const t = duration === 0 ? 1 : (now - started) / duration;
     element.textContent = String(steps(0, target, t));
     if (t < 1) requestAnimationFrame(frame);
-    else element.textContent = String(target);
+    else element.textContent = text;
   };
   requestAnimationFrame(frame);
 }

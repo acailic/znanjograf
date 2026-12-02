@@ -98,7 +98,7 @@ class BuildTest(unittest.TestCase):
 
     def test_every_shell_carries_one_head_marker(self):
         pages = [paths.SITE_SRC / "index.html", *sorted(paths.SITE_SRC.glob("*/index.html"))]
-        self.assertEqual(len(pages), 10)
+        self.assertEqual(len(pages), 11)
         for page in pages:
             self.assertEqual(page.read_text(encoding="utf-8").count("<!--zg:head-->"), 1, page)
 
@@ -322,6 +322,6 @@ class DraftNoticeTest(unittest.TestCase):
     def test_every_page_of_the_site_carries_the_mark_between_the_header_and_the_main(self):
         pages = sorted(paths.SITE_SRC.rglob("*.html"))
         names = sorted("." if page.parent == paths.SITE_SRC else page.parent.name for page in pages)
-        self.assertEqual(names, [".", "dijagnostika", "graf", "greske", "indeks", "mapa", "o-projektu", "plan", "pregled", "razred"])
+        self.assertEqual(names, [".", "dijagnostika", "graf", "greske", "indeks", "karta", "mapa", "o-projektu", "plan", "pregled", "razred"])
         for page in pages:
             self.assertRegex(page.read_text(encoding="utf-8"), r"</header>\n" + re.escape(build.DRAFT_MARK) + r"\n<main", page.name)

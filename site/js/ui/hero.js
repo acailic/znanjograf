@@ -21,12 +21,13 @@ export function heroMarkup() {
 </figure>`;
 }
 
-function svgOf(plate) {
+/** The plate drawing as one SVG; shared by the landing hero and the standalone atlas page. */
+export function plateSvg(plate, label = t("home.hero.label")) {
   const svg = document.createElementNS(NS, "svg");
   svg.setAttribute("class", "zg-hero-graph zg-plate-graph");
   svg.setAttribute("viewBox", `0 0 ${plate.width} ${plate.height}`);
   svg.setAttribute("role", "region");
-  svg.setAttribute("aria-label", t("home.hero.label"));
+  svg.setAttribute("aria-label", label);
   svg.setAttribute("tabindex", "0");
   const at = new Map(plate.nodes.map((node) => [node.id, node]));
   for (const [from, to, strength] of plate.edges) {
@@ -71,7 +72,7 @@ export function mountHero(figure, plate, open) {
   const list = figure.querySelector("[data-zg-hero-list]");
   if (!canvas || !card || !list || !plate || plate.nodes.length === 0) return null;
 
-  canvas.insertBefore(svgOf(plate), canvas.firstChild);
+  canvas.insertBefore(plateSvg(plate), canvas.firstChild);
   const svg = canvas.querySelector("svg");
   const nodes = plate.nodes;
   const byId = new Map(nodes.map((node) => [node.id, node]));

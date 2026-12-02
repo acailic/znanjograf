@@ -15,7 +15,7 @@ class SitemapUrlsTest(unittest.TestCase):
     def test_every_page_in_both_trees_once(self):
         pages = meta.sitemap_urls(helpers.fixture_corpus(), ORIGIN)
         wanted = [page["path"] for page in pages]
-        self.assertEqual(len(wanted), 10 + 1 + 8, "ten shells, the hub and eight fixture topics")
+        self.assertEqual(len(wanted), 11 + 1 + 8, "eleven shells, the hub and eight fixture topics")
         self.assertIn("", wanted)
         self.assertIn("tema/", wanted)
         self.assertIn("tema/mat-brojevi-do-10/", wanted)
@@ -44,7 +44,7 @@ class BuiltSitemapTest(unittest.TestCase):
     def test_every_loc_and_alternate_resolves_to_a_built_file(self):
         tree = ET.parse(self.out / "sitemap.xml")
         urls = list(tree.iter(f"{{{SITEMAP_NS}}}url"))
-        self.assertEqual(len(urls), 2 * (10 + 1 + 8), "each indexed page in both trees")
+        self.assertEqual(len(urls), 2 * (11 + 1 + 8), "each indexed page in both trees")
         for url in urls:
             loc = url.find(f"{{{SITEMAP_NS}}}loc").text
             self.assertTrue(self.resolve(loc).is_file(), loc)

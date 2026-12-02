@@ -258,6 +258,7 @@ export function focusHeading(root) {
 
 const NAV = [
   ["map", "mapa/", "nav.map"],
+  ["karta", "karta/", "nav.karta"],
   ["dashboard", "graf/", "nav.dashboard"],
   ["diagnose", "dijagnostika/", "nav.diagnose"],
   ["grade", "razred/", "nav.grade"],

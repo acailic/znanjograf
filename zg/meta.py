@@ -17,6 +17,7 @@ JSONLD_KEEP = frozenset({
 # The page name the build looks up in strings.js, per folder of the site tree.
 PAGE_IDS = {
     "mapa": "map",
+    "karta": "karta",
     "graf": "dash",
     "indeks": "catalog",
     "dijagnostika": "diagnose",
@@ -29,7 +30,7 @@ PAGE_IDS = {
 JSONLD_PAGES = frozenset({"home", "about"})
 
 # Every hand-written page of the site, as a path below the tree root.
-SHELL_PATHS = ("", "mapa/", "graf/", "indeks/", "dijagnostika/", "greske/", "plan/", "pregled/", "razred/", "o-projektu/")
+SHELL_PATHS = ("", "mapa/", "karta/", "graf/", "indeks/", "dijagnostika/", "greske/", "plan/", "pregled/", "razred/", "o-projektu/")
 
 # One static card for both trees: brand and domain only, so there is nothing to transliterate.
 OG_IMAGE = "assets/og-card.jpg"

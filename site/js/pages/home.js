@@ -76,6 +76,7 @@ function markup() {
         <p class="zg-plate-cap"><span>${esc(t("home.hero.plateCaption"))}</span><span data-zg-plate-counts></span></p>
         <div data-zg-hero-figure>${heroMarkup()}</div>
         <div class="zg-plate-legend" data-zg-plate-legend></div>
+        <p class="zg-plate-more"><a class="zg-btn zg-btn-secondary" href="${esc(hrefTo("karta/"))}">${esc(t("home.hero.open"))}</a></p>
       </div>
     </div>
   </div>

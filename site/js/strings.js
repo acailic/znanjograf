@@ -15,6 +15,7 @@ export const strings = {
   "site.description": "Znanjograf: mapa znanja i dijagnostika iz matematike za osnovnu školu u Srbiji, od 1. do 8. razreda.",
 
   "page.home.description": "Dijagnostički graf znanja iz matematike za 1–8. razred: izaberi temu, odgovori na nekoliko pitanja i vidi gde se znanje prekida.",
+  "page.karta.description": "Cela karta znanja iz matematike na jednoj ploči: sve teme od 1. do 8. razreda, sa zumom i pomeranjem.",
   "page.map.description": "Mapa znanja iz matematike za osnovnu školu: teme po razredima, veze šta treba znati pre čega i stanje svake teme u tvom pregledaču.",
   "page.dash.description": "Pregled grafa znanja: filteri po razredu i vrsti teme, detalj izabrane teme i put do korena u oba pisma.",
   "page.catalog.description": "Indeks svih tema po razredu i oblasti, s pretragom, brojem zadataka i pokrivenošću nastavnog programa.",
@@ -66,6 +67,7 @@ export const strings = {
 
   "nav.label": "Glavna navigacija",
   "nav.map": "Mapa",
+  "nav.karta": "Karta",
   "nav.dashboard": "Graf",
   "nav.diagnose": "Dijagnostika",
   "nav.grade": "Razredi",
@@ -73,6 +75,10 @@ export const strings = {
   "nav.plan": "Plan",
   "nav.notebook": "Sveska za vežbanje",
   "nav.about": "O projektu",
+
+  "karta.title": "Karta znanja",
+  "karta.lead": "Cela karta na jednom listu: zumirajte i pomerajte, pređite mišem preko teme za ime i razred, a klik otvara temu na mapi.",
+  "karta.label": "Cela karta znanja. Strelice pomeraju kartu, plus i minus zumiraju, taster 0 vraća celu kartu.",
 
   "script.cyr": "Ćir",
   "script.lat": "Lat",
@@ -100,6 +106,7 @@ export const strings = {
   "home.hero.item": "${name} · ${grade}",
   "home.hero.start": "Pokreni dijagnostiku",
   "home.hero.map": "Istraži mapu",
+  "home.hero.open": "Otvori celu kartu",
   "home.hero.plateCaption": "Karta 1:8 · graf znanja",
   "home.hero.plateCounts": "${topics} čvorova · ${edges} grana",
   "home.hero.card": "${grade} · ${unit}",

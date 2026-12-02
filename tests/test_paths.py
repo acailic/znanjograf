@@ -15,6 +15,9 @@ class SiteOriginTest(unittest.TestCase):
     def write(self, text):
         (self.root / "site.json").write_text(text, encoding="utf-8")
 
+    def test_the_site_lives_on_its_own_domain(self):
+        self.assertEqual(paths.SITE_ORIGIN, "https://znanjograf.com")
+
     def test_default(self):
         self.assertEqual(paths.site_origin(self.root), paths.SITE_ORIGIN)
 

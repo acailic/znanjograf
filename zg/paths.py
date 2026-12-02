@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 SITE_SRC = ROOT / "site"
 SITE_OUT = ROOT / "_site"
-SITE_ORIGIN = "https://acailic.github.io/znanjograf"
+SITE_ORIGIN = "https://znanjograf.com"
 
 SOURCES_FILE = DATA / "curriculum" / "sources.json"
 UNMAPPED_FILE = DATA / "curriculum" / "unmapped.json"

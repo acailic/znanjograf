@@ -1,10 +1,10 @@
 import unittest
 
-from zg import meta
+from zg import meta, paths
 
 
 class HeadMarkupTest(unittest.TestCase):
-    ORIGIN = "https://acailic.github.io/znanjograf"
+    ORIGIN = paths.SITE_ORIGIN
 
     def test_latin_page_links(self):
         head = meta.head_markup("mapa/index.html", "Znanjograf — mapa znanja", "Opis mape.", "lat", self.ORIGIN)

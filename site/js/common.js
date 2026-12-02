@@ -256,10 +256,10 @@ export function focusHeading(root) {
   }
 }
 
+// The map, the plate and the dashboard are one section: one entry here, the bar on the
+// pages themselves chooses the view.
 const NAV = [
-  ["map", "mapa/", "nav.map"],
-  ["karta", "karta/", "nav.karta"],
-  ["dashboard", "graf/", "nav.dashboard"],
+  ["explore", "mapa/", "nav.explore"],
   ["diagnose", "dijagnostika/", "nav.diagnose"],
   ["grade", "razred/", "nav.grade"],
   ["catalog", "indeks/", "nav.catalog"],
@@ -267,12 +267,14 @@ const NAV = [
   ["plan", "plan/", "nav.plan"],
   ["about", "o-projektu/", "nav.about"],
 ];
+const SECTION_IDS = new Set(["map", "karta", "dashboard"]);
 
 function headerMarkup(script, pageId) {
   const home = pageHref("") || "./";
   const toCyr = script !== "cyr";
+  const navId = SECTION_IDS.has(pageId) ? "explore" : pageId;
   const items = NAV.map(([id, path, key]) => {
-    const current = id === pageId ? ' aria-current="page"' : "";
+    const current = id === navId ? ' aria-current="page"' : "";
     return `<a href="${esc(hrefTo(path))}"${current}>${esc(t(key))}</a>`;
   });
   return `<div class="zg-wrap zg-header-row">

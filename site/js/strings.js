@@ -67,6 +67,7 @@ export const strings = {
 
   "nav.label": "Glavna navigacija",
   "nav.views": "Pogledi",
+  "nav.explore": "Istraži",
   "nav.map": "Mapa",
   "nav.karta": "Karta",
   "nav.dashboard": "Graf",

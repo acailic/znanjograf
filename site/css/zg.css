@@ -818,7 +818,12 @@ svg {
 
 .zg-field > label,
 .zg-label {
-  font-weight: 600;
+  font-family: var(--zg-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--zg-muted);
 }
 
 .zg-input,
@@ -1011,6 +1016,10 @@ svg {
   padding: 0.5rem;
 }
 
+.zg-map-list summary {
+  font-family: var(--zg-serif);
+}
+
 .zg-map-detail {
   padding: 1.25rem;
 }
@@ -1160,9 +1169,29 @@ html::-webkit-scrollbar-thumb:hover {
 .zg-graph-box svg.zg-graph {
   display: block;
   max-width: none;
-  font-family: var(--zg-font);
+  font-family: var(--zg-mono);
   touch-action: pan-y;
   cursor: grab;
+}
+
+/* The plate around a graph canvas: the canvas keeps its own scrolling, the frame and the
+   mono caption belong to the plate. */
+.zg-graph-plate {
+  padding: 0.7rem;
+}
+
+.zg-graph-plate .zg-graph-box {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.zg-graph-plate .zg-dash-canvas {
+  margin-block: 0;
+}
+
+.zg-graph-plate .zg-graph-card {
+  text-align: left;
 }
 
 .zg-graph-box--dragging svg.zg-graph {
@@ -3177,9 +3206,15 @@ html::-webkit-scrollbar-thumb:hover {
 }
 
 .zg-dash-table thead th {
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--zg-muted);
+  font-family: var(--zg-serif);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--zg-ink);
+}
+
+.zg-dash-table td {
+  font-family: var(--zg-mono);
+  font-size: 0.84rem;
 }
 
 .zg-dash-table .zg-heat {

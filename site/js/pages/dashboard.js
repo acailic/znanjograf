@@ -91,7 +91,10 @@ function markup() {
       <h2 class="zg-subtitle" id="zg-dash-canvas-title">${esc(t("dash.canvas.title"))}</h2>
       <p class="zg-hint">${esc(t("dash.canvas.hint"))}</p>
       <p class="zg-hint" data-zg-canvas-note role="status"></p>
-      <div class="zg-graph-box zg-dash-canvas" data-zg-canvas role="region" aria-label="${esc(t("dash.canvas.title"))}" tabindex="0"></div>
+      <div class="zg-plate zg-graph-plate">
+        <p class="zg-plate-cap"><span>${esc(t("dash.canvas.caption"))}</span></p>
+        <div class="zg-graph-box zg-dash-canvas" data-zg-canvas role="region" aria-label="${esc(t("dash.canvas.title"))}" tabindex="0"></div>
+      </div>
       ${legendMarkup()}
       <div data-zg-detail></div>
     </section>

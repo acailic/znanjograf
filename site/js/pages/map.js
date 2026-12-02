@@ -288,8 +288,11 @@ function graphMarkup() {
       <button type="button" class="zg-btn zg-btn-quiet" data-zg-zoom="fit">${esc(t("map.explore.fit"))}</button>
     </span>
   </div>
-  <div class="zg-graph-box" data-zg-graph role="region" aria-label="${esc(t("map.detail.graph.title"))}" tabindex="0"></div>
-  <div class="zg-graph-card" data-zg-card hidden></div>
+  <div class="zg-plate zg-graph-plate">
+    <p class="zg-plate-cap"><span>${esc(t("map.detail.graph.caption"))}</span><span data-zg-graph-count></span></p>
+    <div class="zg-graph-box" data-zg-graph role="region" aria-label="${esc(t("map.detail.graph.title"))}" tabindex="0"></div>
+    <div class="zg-graph-card" data-zg-card hidden></div>
+  </div>
 </section>`;
 }
 
@@ -494,6 +497,8 @@ function drawGraph(panel, topic) {
   const box = panel.querySelector("[data-zg-graph]");
   if (!box) return;
   const around = subgraphOf(topic.id);
+  const count = panel.querySelector("[data-zg-graph-count]");
+  if (count) count.textContent = t("map.detail.graph.count", { n: around.nodes.length });
   box.parentElement?.querySelectorAll(".zg-graph-note")?.forEach((note) => note.remove());
   const staleCard = box.parentElement?.querySelector("[data-zg-card]");
   if (staleCard) staleCard.hidden = true;
@@ -587,7 +592,7 @@ function drawGraph(panel, topic) {
     hideCard();
   });
 
-  for (const button of box.parentElement?.querySelectorAll("[data-zg-zoom]") ?? []) {
+  for (const button of box.closest(".zg-detail-graph")?.querySelectorAll("[data-zg-zoom]") ?? []) {
     button.onclick = () => {
       const kind = button.dataset.zgZoom;
       if (kind === "fit") reset();

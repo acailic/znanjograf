@@ -53,6 +53,14 @@ test("the graph of a topic's surroundings is one landmark", () => {
   assert.match(box, /tabindex="0"/);
 });
 
+test("the atlas sidebar is one named region with a focusable heading", () => {
+  const source = page("karta.js");
+  const section = tagWithClass(source, "zg-map-detail");
+  assert.match(section, /aria-labelledby="zg-detail-title"/, "the sidebar has no name of its own");
+  const detail = read("site/js/ui/topic-detail.js");
+  assert.match(detail, /id="zg-detail-title" data-zg-focus tabindex="-1"/, "the heading the region is named by is not focusable");
+});
+
 test("the review sheet keeps the order of its heading levels", () => {
   const source = page("review.js");
   assert.doesNotMatch(source, /<h[4-6][\s>]/, "a heading below the third level is back");

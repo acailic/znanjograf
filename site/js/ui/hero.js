@@ -97,9 +97,11 @@ export function legendPlateMarkup(grades) {
 export function plateSelection(svg, plate) {
   const byId = new Map(plate.nodes.map((node) => [node.id, node]));
   let active = null;
+  let chain = new Set();
   const clear = () => {
     if (active === null) return;
     active = null;
+    chain = new Set();
     svg.classList.remove("zg-hero-graph--active");
     for (const dot of svg.querySelectorAll(".zg-plate-node")) {
       dot.classList.remove("zg-plate-node--active", "zg-plate-node--chain");
@@ -115,7 +117,7 @@ export function plateSelection(svg, plate) {
       clear();
       active = id;
       svg.classList.add("zg-hero-graph--active");
-      const chain = new Set(chainOf(plate.ids, plate.edges, id));
+      chain = new Set(chainOf(plate.ids, plate.edges, id));
       for (const dot of svg.querySelectorAll(".zg-plate-node")) {
         dot.classList.toggle("zg-plate-node--active", dot.dataset.id === id);
         dot.classList.toggle("zg-plate-node--chain", chain.has(dot.dataset.id));
@@ -126,7 +128,7 @@ export function plateSelection(svg, plate) {
     }
     return node;
   };
-  return { show, clear, active: () => active };
+  return { show, clear, active: () => active, chain: () => chain };
 }
 
 /**

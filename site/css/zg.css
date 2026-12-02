@@ -1834,6 +1834,24 @@ html::-webkit-scrollbar-thumb:hover {
   margin: 0.75rem 0 0;
 }
 
+/* The atlas page: the plate and the topic panel side by side, the panel moving under the
+   plate when the window is narrow. */
+.zg-karta-layout {
+  display: grid;
+  gap: 1rem;
+  align-items: start;
+}
+
+.zg-karta-main {
+  min-width: 0;
+}
+
+@media (min-width: 64rem) {
+  .zg-karta-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(18rem, 24rem);
+  }
+}
+
 /* The standalone atlas page: the plate fills the frame and the camera does the rest. */
 .zg-karta-canvas {
   position: relative;

@@ -75,6 +75,7 @@ export function detailMarkup(topic, ctx) {
     <dt>${esc(t("map.detail.mastery"))}</dt><dd data-zg-slot="mastery"></dd>
     <dt>${esc(t("map.detail.outcomes"))}</dt><dd data-zg-slot="outcomes"></dd>
     <dt>${esc(t("map.detail.sample"))}</dt><dd data-zg-slot="sample"></dd>
+    ${ctx.levelsSlot ? `<dt>${esc(t("karta.detail.levels.label"))}</dt><dd data-zg-slot="levels"></dd>` : ""}
     <dd data-zg-slot="review"></dd>
     <dt>${esc(t("map.detail.prereq"))}</dt><dd data-zg-slot="prereq">${edgeList(ctx.graph.prereqsOf(topic.id), { emptyKey: "map.detail.prereq.none", reasonOf: (id) => ctx.reasonOf(topic.id, id), stateOf: prereqState, topicHref: ctx.topicHref, byId: ctx.byId })}</dd>
     <dt>${esc(t("map.detail.required"))}</dt><dd data-zg-slot="required">${edgeList(ctx.graph.dependentsOf(topic.id), { emptyKey: "map.detail.required.none", reasonOf: (id) => ctx.reasonOf(id, topic.id), stateOf: dependentState, topicHref: ctx.topicHref, byId: ctx.byId })}</dd>
@@ -170,6 +171,10 @@ export async function fillDetail(panel, topic, ctx) {
     put("mastery", mastery.length === 0 ? "" : `<span class="zg-hint">${esc(t("map.detail.mastery.lead"))}</span><ul>${mastery.map((item) => `<li>${renderMath(item)}</li>`).join("")}</ul>`);
     const questions = Object.entries(bundle?.questions ?? {}).filter(([id]) => topicOfQuestion(id) === topic.id).map(([id, question]) => ({ ...question, id }));
     put("sample", sampleMarkup(pickSample(questions)));
+    if (panel.querySelector('[data-zg-slot="levels"]')) {
+      const counts = questionLevels(questions);
+      put("levels", `<p class="zg-hint">${esc(t("karta.detail.levels", { basic: counts.basic, standard: counts.standard }))}</p>`);
+    }
     panel.querySelector('[data-zg-slot="sample"]')?.insertAdjacentHTML("afterend", bankMarkup(questions));
     panel.querySelector('[data-zg-slot="required"]')?.insertAdjacentHTML("afterend", checksMarkup(topic, questions, bundle?.passed, ctx));
     put("review", reviewMarkup(record.review));

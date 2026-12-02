@@ -138,6 +138,8 @@ test("the plate places every topic once, in learning order", () => {
   const a = plate.nodes.find((node) => node.id === "a");
   assert.equal(a.grade, 1);
   assert.equal(a.name, "Tema a");
+  assert.equal(a.area, "numbers", "the plate keeps the area and the kind the hover card shows");
+  assert.equal(a.kind, "concept");
 });
 
 test("the plate is deterministic: the same index draws the same map", () => {

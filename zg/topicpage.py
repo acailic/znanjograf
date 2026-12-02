@@ -37,7 +37,7 @@ TOPIC_KEYS = (
     "map.detail.checks.cueing", "map.detail.checks.edges", "map.detail.reviewHtml",
     "area.numbers", "area.geometry", "area.data",
     "dash.kind.concept", "dash.kind.procedure", "dash.kind.reasoning", "dash.kind.problem",
-    "topic.title", "topic.lead", "topic.prereqs", "topic.dependents", "topic.checks.none",
+    "topic.title", "topic.page.title", "topic.lead", "topic.prereqs", "topic.dependents", "topic.checks.none",
     "topic.outcomes", "topic.licence", "topic.ai", "topic.open.map", "topic.open.diag",
     "topic.hub.title", "topic.hub.lead", "topic.alias.title", "topic.alias.text", "topic.alias.one",
 )
@@ -124,7 +124,11 @@ def _outcomes(topic: dict, corpus) -> list[dict]:
 
 def page_html(record: dict, names: dict[str, dict], labels: dict[str, str], script: str, text) -> str:
     name = text(record["name"])
-    title = fill_template(labels["topic.title"], {"name": html.escape(name)})
+    title = fill_template(labels["topic.page.title"], {
+        "name": html.escape(name),
+        "grade": record["grade"],
+        "unit": html.escape(text(record["unit"])),
+    })
     parts = [
         f'<div class="zg-wrap zg-narrow">',
         f'<p class="zg-eyebrow"><a href="../">' + html.escape(labels["topic.hub.title"]) + "</a></p>",

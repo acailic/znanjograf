@@ -75,5 +75,34 @@ class HeadMarkupTest(unittest.TestCase):
         self.assertEqual(about["@graph"][1]["license"], "https://creativecommons.org/licenses/by/4.0/")
 
 
+class PlainSummaryTest(unittest.TestCase):
+    def test_a_short_summary_is_kept_as_it_is(self):
+        self.assertEqual(meta.plain_summary("Kratak opis teme."), "Kratak opis teme.")
+
+    def test_a_long_summary_is_cut_at_a_word_and_ends_with_an_ellipsis(self):
+        text = meta.plain_summary("reč " * 60)
+        self.assertLessEqual(len(text), 111)
+        self.assertTrue(text.endswith("…"))
+        self.assertNotIn("  ", text)
+
+    def test_punctuation_before_the_cut_does_not_survive_the_ellipsis(self):
+        text = meta.plain_summary("Prva rečenica ide dalje, " + "reč " * 60)
+        self.assertNotIn(", …", text)
+        self.assertTrue(text.endswith("…"))
+
+    def test_math_is_flattened_to_plain_text(self):
+        self.assertEqual(meta.plain_summary("Deo $\\frac{1}{4}$ celine."), "Deo 1/4 celine.")
+        self.assertEqual(meta.plain_summary("Množi $2 \\cdot 3$."), "Množi 2 · 3.")
+
+    def test_no_dollar_or_backslash_survives(self):
+        text = meta.plain_summary("Znakovi $<$, $>$ i $=$ uz $x^2$ i $\\frac{a}{b}$.")
+        self.assertNotIn("$", text)
+        self.assertNotIn("\\", text)
+
+    def test_two_calls_give_the_same_text(self):
+        summary = "Poređenje brojeva do 100 pomoću znakova $<$, $>$ i $=$."
+        self.assertEqual(meta.plain_summary(summary), meta.plain_summary(summary))
+
+
 if __name__ == "__main__":
     unittest.main()

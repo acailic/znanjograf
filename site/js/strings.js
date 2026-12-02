@@ -26,7 +26,8 @@ export const strings = {
   "page.about.description": "O projektu Znanjograf: otvoreni podaci, licenca, način provere zadataka i veza, i šta još nije provereno.",
 
   "topic.title": "${name} — Znanjograf",
-  "topic.meta.description": "Tema ${name} (${grade}. razred, ${unit}): preduslovi, ishodi programa i stanje provera u projektu Znanjograf.",
+  "topic.page.title": "${name} — ${grade}. razred, ${unit} | Znanjograf",
+  "topic.meta.description": "${name} (${grade}. razred): ${summary} Preduslovi, ishodi i zadaci za vežbanje — besplatno.",
   "topic.lead": "Stranica teme u grafu znanja: šta treba znati pre nje, čemu služi i šta je od sadržaja provereno.",
   "topic.prereqs": "Treba znati pre",
   "topic.dependents": "Potrebna je za",

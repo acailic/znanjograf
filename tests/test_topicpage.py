@@ -60,6 +60,10 @@ class PageTest(unittest.TestCase):
         text = LAT if script == "lat" else build._text_factory("cyr", self.corpus.lexicon)
         return topicpage.page_html(self.records[topic_id], self.records, labels or self.labels, script, text)
 
+    def test_the_title_names_the_grade_and_the_unit_for_search(self):
+        html = self.html("mat-brojevi-do-10")
+        self.assertIn("<title>Brojevi do 10 — 1. razred, Brojevi | Znanjograf</title>", html)
+
     def test_a_page_links_to_its_prereqs_as_real_pages(self):
         html = self.html("mat-sabiranje-do-10")
         self.assertIn("<h1>Sabiranje do 10</h1>", html)
@@ -220,8 +224,39 @@ class BuiltSiteTest(unittest.TestCase):
         helpers.write_corpus(self.root, raw)
         self.build()
         html = (self.out / "tema" / "mat-brojevi-do-10" / "index.html").read_text(encoding="utf-8")
-        self.assertIn('<meta property="og:title" content="Brojevi &amp; cifre — Znanjograf">', html)
+        self.assertIn('<meta property="og:title" content="Brojevi &amp; cifre — 1. razred, Brojevi | Znanjograf">', html)
         self.assertNotIn("&amp;amp;", html)
+
+    def test_the_description_carries_the_summary_and_the_offer(self):
+        self.build()
+        latin = (self.out / "tema" / "mat-brojevi-do-10" / "index.html").read_text(encoding="utf-8")
+        self.assertIn(
+            '<meta name="description" content="Brojevi do 10 (1. razred): Prepoznavanje, čitanje i pisanje'
+            ' brojeva od 1 do 10 i njihov redosled. Preduslovi, ishodi i zadaci za vežbanje — besplatno.">',
+            latin,
+        )
+
+    def test_the_cyrillic_description_is_the_transliterated_summary(self):
+        self.build()
+        cyrillic = (self.out / "cir" / "tema" / "mat-brojevi-do-10" / "index.html").read_text(encoding="utf-8")
+        description = re.search(r'<meta name="description" content="([^"]*)"', cyrillic).group(1)
+        self.assertIn("Препознавање, читање и писање бројева од 1 до 10", description)
+        self.assertNotIn("$", description, "the maths never reaches the meta description")
+
+    def test_a_long_summary_is_cut_at_a_word_in_the_description(self):
+        raw = helpers.fixture_raw()
+        for topic in raw.topics[1]:
+            if topic["id"] == "mat-brojevi-do-10":
+                topic["summary"] = "$\\frac{1}{4}$ " + "reč " * 60
+        helpers.write_corpus(self.root, raw)
+        self.build()
+        html = (self.out / "tema" / "mat-brojevi-do-10" / "index.html").read_text(encoding="utf-8")
+        description = re.search(r'<meta name="description" content="([^"]*)"', html).group(1)
+        self.assertLessEqual(len(description), 230)
+        self.assertIn("1/4", description)
+        self.assertIn("…", description)
+        self.assertNotIn("$", description)
+        self.assertEqual(build.check_site(self.root, self.out, self.site), [])
 
     def test_the_build_is_deterministic(self):
         self.build()

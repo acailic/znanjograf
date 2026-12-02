@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import html
 import json
+import re
 
 # Machine values: a URL, a type name or an identifier never goes through transliteration.
 JSONLD_KEEP = frozenset({
@@ -29,6 +30,31 @@ JSONLD_PAGES = frozenset({"home", "about"})
 
 # Every hand-written page of the site, as a path below the tree root.
 SHELL_PATHS = ("", "mapa/", "graf/", "indeks/", "dijagnostika/", "greske/", "plan/", "pregled/", "razred/", "o-projektu/")
+
+_FRACTION = re.compile(r"\\frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}")
+_MATH_COMMANDS = {"\\cdot": "·", "\\times": "×", "\\div": ":", "\\%": "%"}
+_COMMAND = re.compile(r"\\[a-zA-Z]+")
+_THIN_SPACE = re.compile(r"\\[,;! ]")
+
+
+def plain_summary(summary: str, limit: int = 110) -> str:
+    """The summary as one plain sentence for a meta description: maths flattened, cut at a word."""
+    text = summary
+    while _FRACTION.search(text):
+        text = _FRACTION.sub(r"\1/\2", text)
+    for command, plain in _MATH_COMMANDS.items():
+        text = text.replace(command, plain)
+    text = _THIN_SPACE.sub(" ", text)
+    text = _COMMAND.sub("", text)
+    text = text.replace("$", "").replace("{", "").replace("}", "")
+    text = " ".join(text.split())
+    if len(text) <= limit:
+        return text
+    window = text[:limit]
+    space = window.rfind(" ")
+    if space > 0:
+        window = window[:space]
+    return window.rstrip(" .,;:!?—–-") + "…"
 
 
 def sitemap_urls(corpus, origin: str) -> list[dict]:

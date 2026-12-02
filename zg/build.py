@@ -280,7 +280,7 @@ def _tema_head(rel: str, source: str, where: str, corpus: corpus_module.Corpus, 
         description = topicpage.fill_template(labels["topic.meta.description"], {
             "name": text(topic.get("name") or ""),
             "grade": topic.get("grade") or "",
-            "unit": text(topic.get("unit") or ""),
+            "summary": text(meta.plain_summary(topic.get("summary") or "")),
         })
         return description, topicpage.jsonld_topic(topic, origin, script, labels["topic.hub.title"]), None, True
     if topic_id in corpus.aliases:

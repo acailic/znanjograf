@@ -30,7 +30,7 @@ const BUILD_TEXTS = new Set([
   "page.home.description", "page.map.description", "page.dash.description", "page.catalog.description",
   "page.diagnose.description", "page.notebook.description", "page.plan.description", "page.review.description",
   "page.grade.description", "page.about.description",
-  "topic.title", "topic.meta.description", "topic.lead", "topic.prereqs", "topic.dependents",
+  "topic.title", "topic.page.title", "topic.meta.description", "topic.lead", "topic.prereqs", "topic.dependents",
   "topic.checks.none", "topic.outcomes", "topic.licence", "topic.ai", "topic.open.map", "topic.open.diag",
   "topic.hub.title", "topic.hub.lead", "topic.hub.description", "topic.alias.title", "topic.alias.text",
   "topic.alias.one", "topic.alias.description",

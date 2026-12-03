@@ -1,4 +1,4 @@
-// site/js/ui/section-tabs.js - the map, the plate and the dashboard are three views of one
+// site/js/ui/section-tabs.js - the plate, the dashboard and the map are three views of one
 // section, so each of them carries the same three-segment bar under its title. A click is a
 // real navigation to another address; the segment that is open says so with aria-current.
 // The bar carries the parameters that mean the same thing on all three views (the topic, the
@@ -7,9 +7,9 @@
 import { esc, hrefTo, parseHash, t } from "../common.js";
 
 const VIEWS = [
-  ["map", "mapa/", "nav.map"],
   ["karta", "karta/", "nav.karta"],
   ["dashboard", "graf/", "nav.dashboard"],
+  ["map", "mapa/", "nav.map"],
 ];
 // Not carried: grane means "hard edges only" on the map but filters the drawing on the
 // dashboard; q, sve, dubina, rezultat and demo belong to one page each.

@@ -39,11 +39,11 @@ test("only the parameters all three views understand travel between them", () =>
 
 test("the bar draws the three views in order and marks exactly one as open", () => {
   const html = sectionTabsMarkup("karta", {});
-  assert.deepEqual([...html.matchAll(/data-zg-view="([a-z]+)"/g)].map((match) => match[1]), ["map", "karta", "dashboard"]);
+  assert.deepEqual([...html.matchAll(/data-zg-view="([a-z]+)"/g)].map((match) => match[1]), ["karta", "dashboard", "map"]);
   assert.equal(html.match(/aria-current="page"/g)?.length, 1, "exactly one open view");
   assert.match(html, /class="zg-views-opt zg-views-opt--on" href="karta\/" data-zg-view="karta" aria-current="page"/);
   assert.match(html, /class="zg-views" data-zg-views aria-label="Pogledi"/);
-  assert.match(html, />Mapa</);
+  assert.match(html, />Pretraga</);
   assert.match(html, />Karta</);
   assert.match(html, />Graf</);
 });
@@ -57,7 +57,7 @@ test("a filtered page hands its filters to the neighbours, and the mirror keeps 
   withPage("#mat-sabiranje-do-10&razred=5&jedinica=Sabiranje&oblast=brojevi&vrsta=procedure&pismo=cir", () => {
     const html = sectionTabsMarkup("map", params);
     const tail = "#mat-sabiranje-do-10&razred=5&jedinica=Sabiranje&oblast=brojevi&vrsta=procedure&pismo=cir";
-    assert.deepEqual(hrefsOf(html), [`../mapa/${tail}`, `../karta/${tail}`, `../graf/${tail}`]);
+    assert.deepEqual(hrefsOf(html), [`../karta/${tail}`, `../graf/${tail}`, `../mapa/${tail}`]);
     assert.doesNotMatch(html, /grane=|dubina=|q=|sve=|demo=|rezultat=/, "page-local parameters stay out of the bar");
     assert.match(html, /&amp;/, "the href is escaped for the attribute");
   });

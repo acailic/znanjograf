@@ -6,6 +6,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 
 import { chainOf, heroGraph, plateOf, spineOf } from "../../site/js/hero.js";
+import { heroChainMarkup } from "../../site/js/ui/hero.js";
 
 const topic = (id, grade) => ({ id, grade, name: `Tema ${id}`, unit: "Jedinica", area: "numbers", kind: "concept" });
 
@@ -174,4 +175,34 @@ test("the plate mirrors the index edges with their strengths", () => {
 
 test("the keyboard starts at the deepest spine topic", () => {
   assert.equal(plateOf(small).focus, spineOf(small).ids.at(-1));
+});
+
+test("the chain panel lists the path from the root and marks the chosen topic", () => {
+  // Ids with hyphens, as the data writes them: a bare letter is not a topic id in a fragment.
+  const index = {
+    topics: [topic("mat-a", 1), topic("mat-b", 2), topic("mat-c", 3), topic("mat-d", 4)],
+    edges: [["mat-b", "mat-a", "hard"], ["mat-c", "mat-b", "hard"], ["mat-d", "mat-c", "soft"]],
+  };
+  const plate = plateOf(index);
+  const html = heroChainMarkup(plate, "mat-d");
+  const links = [...html.matchAll(/href="([^"]*)"/g)].map((match) => match[1]);
+  assert.deepEqual(links, ["mapa/#mat-a", "mapa/#mat-b", "mapa/#mat-c", "mapa/#mat-d", "mapa/#mat-d"], "every step, then the button for the chosen one");
+  assert.equal(html.match(/zg-hero-chain-item--on/g)?.length, 1, "exactly one chosen step");
+  assert.match(html, /Put od korena do teme/);
+  assert.match(html, /Otvori na mapi/);
+  assert.match(html, /izabrana tema/);
+  assert.match(html, /Tema mat-d/);
+  assert.match(html, /4\. razred/);
+  assert.doesNotMatch(html, /\$\{/, "no placeholder is left unfilled");
+});
+
+test("a root topic is a path of one step, and an unknown id draws nothing", () => {
+  const index = {
+    topics: [topic("mat-a", 1), topic("mat-b", 2)],
+    edges: [["mat-b", "mat-a", "hard"]],
+  };
+  const plate = plateOf(index);
+  const html = heroChainMarkup(plate, "mat-a");
+  assert.deepEqual([...html.matchAll(/href="([^"]*)"/g)].map((match) => match[1]), ["mapa/#mat-a", "mapa/#mat-a"]);
+  assert.equal(heroChainMarkup(plate, "mat-x"), "");
 });

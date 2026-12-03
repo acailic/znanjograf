@@ -180,7 +180,7 @@ function fill(root, index) {
 
   const slice = heroGraph(index, { limit: 26 }); // the whole spine, for the story
   const figure = root.querySelector("[data-zg-hero-figure]");
-  if (figure) mountHero(figure, plateOf(index), (id) => { location.href = hrefTo("mapa/", { topic: id }); });
+  if (figure) mountHero(figure, plateOf(index));
   const story = root.querySelector("[data-zg-story]");
   if (story) {
     if (slice.spine.length < 2) story.remove();

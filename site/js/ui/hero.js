@@ -19,7 +19,25 @@ export function heroMarkup() {
       <ul class="zg-hero-list" data-zg-hero-list></ul>
     </details>
   </figcaption>
+  <section class="zg-hero-chain" data-zg-hero-chain hidden aria-labelledby="zg-hero-chain-title"></section>
 </figure>`;
+}
+
+/**
+ * The written path from a root to the chosen topic, in learning order: every step a link to
+ * its place on the map, the chosen one marked, and one button that opens it there.
+ */
+export function heroChainMarkup(plate, id) {
+  const byId = new Map(plate.nodes.map((node) => [node.id, node]));
+  if (!byId.has(id)) return "";
+  const items = chainOf(plate.ids, plate.edges, id).map((step) => {
+    const node = byId.get(step);
+    const on = step === id;
+    return `<li class="zg-hero-chain-item${on ? " zg-hero-chain-item--on" : ""}"><span class="zg-pill zg-pill--neutral">${esc(t("common.grade.n", { n: node?.grade }))}</span> <a href="${esc(hrefTo("mapa/", { topic: step }))}">${esc(node?.name ?? step)}</a>${on ? ` <span class="zg-visually-hidden">${esc(t("home.hero.chain.current"))}</span>` : ""}</li>`;
+  }).join("");
+  return `<h3 class="zg-label" id="zg-hero-chain-title">${esc(t("home.hero.chain.title"))}</h3>
+  <ol class="zg-hero-chain-list">${items}</ol>
+  <p class="zg-actions"><a class="zg-btn zg-btn-primary" href="${esc(hrefTo("mapa/", { topic: id }))}">${esc(t("home.hero.chain.open"))}</a></p>`;
 }
 
 /** The plate drawing as one SVG; shared by the landing hero and the standalone atlas page. */
@@ -132,14 +150,16 @@ export function plateSelection(svg, plate) {
 }
 
 /**
- * Draws the plate into the page. `open(id)` receives the topic a click or Enter chooses; the
- * caller decides where that goes. Hover or the arrow keys walk the dots; the card carries the
- * name, grade and unit, and the details list repeats every topic for readers without a pointer.
+ * Draws the plate into the page. A click or Enter chooses a dot and opens the written path
+ * from its root under the plate; choosing the same dot again, or Escape, closes it. Hover or
+ * the arrow keys walk the dots; the card carries the name, grade and unit, and the details
+ * list repeats every topic for readers without a pointer.
  */
-export function mountHero(figure, plate, open) {
+export function mountHero(figure, plate) {
   const canvas = figure.querySelector("[data-zg-hero-canvas]");
   const card = figure.querySelector("[data-zg-hero-card]");
   const list = figure.querySelector("[data-zg-hero-list]");
+  const chainBox = figure.querySelector("[data-zg-hero-chain]");
   if (!canvas || !card || !list || !plate || plate.nodes.length === 0) return null;
 
   canvas.insertBefore(plateSvg(plate), canvas.firstChild);
@@ -154,11 +174,31 @@ export function mountHero(figure, plate, open) {
 
   const selection = plateSelection(svg, plate);
   let active = null;
+  let pinned = null;
   const clear = () => {
     if (active === null) return;
     active = null;
     card.hidden = true;
     selection.clear();
+  };
+  const unpin = () => {
+    pinned = null;
+    if (chainBox) {
+      chainBox.hidden = true;
+      chainBox.innerHTML = "";
+    }
+    clear();
+  };
+  const pick = (id) => {
+    const node = selection.show(id);
+    if (!node) return;
+    pinned = id;
+    active = id;
+    card.hidden = true;
+    if (chainBox) {
+      chainBox.innerHTML = heroChainMarkup(plate, id);
+      chainBox.hidden = false;
+    }
   };
   const show = (id, reveal = false) => {
     const node = selection.show(id);
@@ -186,10 +226,14 @@ export function mountHero(figure, plate, open) {
     const id = nodeAt(event.target);
     if (id) show(id);
   });
-  svg.addEventListener("pointerleave", clear);
+  svg.addEventListener("pointerleave", () => {
+    if (pinned === null) clear();
+  });
   svg.addEventListener("click", (event) => {
     const id = nodeAt(event.target);
-    if (id) open(id);
+    if (!id) return;
+    if (pinned === id) unpin();
+    else pick(id);
   });
   // Chrome fires no focus events for SVG circles, so the keyboard walk lives here.
   svg.addEventListener("keydown", (event) => {
@@ -201,18 +245,22 @@ export function mountHero(figure, plate, open) {
       const [dx, dy] = moves[event.key];
       const next = neighbourInDirection(geometry, start, dx, dy) ?? start;
       show(next, true);
+      if (pinned !== null) pick(next);
     } else if (event.key === "Enter" || event.key === " ") {
       if (active) {
         event.preventDefault();
-        open(active);
+        if (pinned === active) unpin();
+        else pick(active);
       }
     } else if (event.key === "Escape") {
-      clear();
+      unpin();
     }
   });
   svg.addEventListener("focus", () => {
     if (active === null && plate.focus) show(plate.focus, true);
   });
-  svg.addEventListener("blur", clear);
-  return { clear };
+  svg.addEventListener("blur", () => {
+    if (pinned === null) clear();
+  });
+  return { clear: unpin };
 }

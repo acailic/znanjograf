@@ -1873,11 +1873,17 @@ html::-webkit-scrollbar-thumb:hover {
   padding-left: 1.25rem;
 }
 
-/* The written path under the plate: what must be known before the chosen dot, step by step. */
+/* The written path: a card under the pitch beside the plate, under the plate when narrow. */
 .zg-hero-chain {
-  margin-top: 0.75rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--zg-line);
+  min-width: 0;
+  padding: 1.25rem;
+  border: 1px solid var(--zg-line);
+  border-radius: var(--zg-radius);
+  background: var(--zg-surface);
+}
+
+.zg-hero-copy > .zg-hero-chain {
+  margin-top: 1.5rem;
 }
 
 .zg-hero-chain-list {

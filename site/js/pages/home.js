@@ -12,12 +12,16 @@ import { calendarMarkup } from "../ui/activity.js";
 import { barMarkup, verdictsOf } from "../ui/mastery.js";
 import { demoTopic, rootRedirect } from "../catalog.js";
 import { heroGraph, plateOf } from "../hero.js";
-import { heroMarkup, legendPlateMarkup, mountHero } from "../ui/hero.js";
+import { heroChainBoxMarkup, heroMarkup, legendPlateMarkup, mountHero } from "../ui/hero.js";
 import { storyMarkup, mountStory } from "../ui/story.js";
 import { badge, metric } from "../ui/badge.js";
 import { countUp, reveal } from "../ui/motion.js";
 
 const BLIND_SHOWN = 6; // weak topics listed on the home page; the rest are counted
+
+// The path card lives in the left column beside the plate when there is room, under the
+// plate otherwise; 60rem mirrors the .zg-hero-grid breakpoint in zg.css.
+const desktop = window.matchMedia("(min-width: 60rem)");
 
 let index = null; // the data index, once read
 let graph = null; // what buildIndex makes of it, for the topics ready to try
@@ -79,6 +83,7 @@ function markup() {
         <p class="zg-plate-more"><a class="zg-btn zg-btn-secondary" href="${esc(hrefTo("karta/"))}">${esc(t("home.hero.open"))}</a></p>
       </div>
     </div>
+    ${heroChainBoxMarkup()}
   </div>
 </section>
 <section class="zg-band zg-band--warm" data-zg-reveal aria-labelledby="zg-home-grades">
@@ -125,6 +130,15 @@ ${storyMarkup()}
     <p><a href="${esc(hrefTo("o-projektu/"))}">${esc(t("home.limits.link"))}</a></p>
   </div>
 </section>`;
+}
+
+/** Moves the path card between the left column and the foot of the hero as the width changes. */
+function placeChain(box, root) {
+  const grid = root.querySelector(".zg-hero-grid");
+  const copy = root.querySelector(".zg-hero-copy");
+  if (!box || !grid) return;
+  const target = desktop.matches && copy ? copy : grid;
+  if (box.parentElement !== target) target.append(box);
 }
 
 function fill(root, index) {
@@ -180,7 +194,9 @@ function fill(root, index) {
 
   const slice = heroGraph(index, { limit: 26 }); // the whole spine, for the story
   const figure = root.querySelector("[data-zg-hero-figure]");
-  if (figure) mountHero(figure, plateOf(index));
+  const chainBox = root.querySelector("[data-zg-hero-chain]");
+  placeChain(chainBox, root);
+  if (figure) mountHero(figure, plateOf(index), chainBox);
   const story = root.querySelector("[data-zg-story]");
   if (story) {
     if (slice.spine.length < 2) story.remove();
@@ -296,6 +312,7 @@ async function main() {
   for (const topic of index?.topics ?? []) byId.set(topic.id, topic);
   fillLearn(root);
   fillPersonal(root);
+  desktop.addEventListener("change", () => placeChain(root.querySelector("[data-zg-hero-chain]"), root));
   window.addEventListener("zg:cleared", () => { fillLearn(root); fillPersonal(root); });
   window.addEventListener("storage", (event) => {
     const changed = (keys) => event.key === null || keys.includes(event.key);

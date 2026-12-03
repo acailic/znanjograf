@@ -6,7 +6,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 
 import { chainOf, heroGraph, plateOf, spineOf } from "../../site/js/hero.js";
-import { heroChainMarkup } from "../../site/js/ui/hero.js";
+import { heroChainBoxMarkup, heroChainMarkup, heroMarkup } from "../../site/js/ui/hero.js";
 
 const topic = (id, grade) => ({ id, grade, name: `Tema ${id}`, unit: "Jedinica", area: "numbers", kind: "concept" });
 
@@ -205,4 +205,13 @@ test("a root topic is a path of one step, and an unknown id draws nothing", () =
   const html = heroChainMarkup(plate, "mat-a");
   assert.deepEqual([...html.matchAll(/href="([^"]*)"/g)].map((match) => match[1]), ["mapa/#mat-a", "mapa/#mat-a"]);
   assert.equal(heroChainMarkup(plate, "mat-x"), "");
+});
+
+test("the chain box stands on its own so the page can place it beside the plate", () => {
+  const box = heroChainBoxMarkup();
+  assert.match(box, /class="zg-hero-chain"/);
+  assert.match(box, /data-zg-hero-chain/);
+  assert.match(box, /\bhidden\b/);
+  assert.match(box, /aria-labelledby="zg-hero-chain-title"/);
+  assert.doesNotMatch(heroMarkup(), /data-zg-hero-chain/, "the figure no longer carries the chain");
 });

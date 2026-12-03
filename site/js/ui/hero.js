@@ -19,8 +19,12 @@ export function heroMarkup() {
       <ul class="zg-hero-list" data-zg-hero-list></ul>
     </details>
   </figcaption>
-  <section class="zg-hero-chain" data-zg-hero-chain hidden aria-labelledby="zg-hero-chain-title"></section>
 </figure>`;
+}
+
+/** The box the chosen path is written into; the page places it beside or under the plate. */
+export function heroChainBoxMarkup() {
+  return `<section class="zg-hero-chain" data-zg-hero-chain hidden aria-labelledby="zg-hero-chain-title"></section>`;
 }
 
 /**
@@ -151,15 +155,14 @@ export function plateSelection(svg, plate) {
 
 /**
  * Draws the plate into the page. A click or Enter chooses a dot and opens the written path
- * from its root under the plate; choosing the same dot again, or Escape, closes it. Hover or
+ * from its root beside the plate; choosing the same dot again, or Escape, closes it. Hover or
  * the arrow keys walk the dots; the card carries the name, grade and unit, and the details
  * list repeats every topic for readers without a pointer.
  */
-export function mountHero(figure, plate) {
+export function mountHero(figure, plate, chainBox) {
   const canvas = figure.querySelector("[data-zg-hero-canvas]");
   const card = figure.querySelector("[data-zg-hero-card]");
   const list = figure.querySelector("[data-zg-hero-list]");
-  const chainBox = figure.querySelector("[data-zg-hero-chain]");
   if (!canvas || !card || !list || !plate || plate.nodes.length === 0) return null;
 
   canvas.insertBefore(plateSvg(plate), canvas.firstChild);
@@ -198,6 +201,7 @@ export function mountHero(figure, plate) {
     if (chainBox) {
       chainBox.innerHTML = heroChainMarkup(plate, id);
       chainBox.hidden = false;
+      chainBox.scrollIntoView({ block: "nearest" });
     }
   };
   const show = (id, reveal = false) => {

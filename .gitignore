@@ -14,6 +14,10 @@ node_modules/
 # Scratch and staging areas for agent batches
 _work/
 
+# Internal plans and analyses, kept local only
+docs/superpowers/plans/
+docs/superpowers/specs/2026-11-28-poredjenje-cn-math-taxonomy.md
+
 # OS
 .DS_Store
 

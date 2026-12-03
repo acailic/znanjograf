@@ -1734,6 +1734,10 @@ html::-webkit-scrollbar-thumb:hover {
   display: grid;
   gap: 2rem;
   align-items: center;
+  /* The hero leaves the 70rem column when the monitor gives more: the plate grows with
+     the screen up to 120rem, while the column rule below holds the copy to a readable
+     measure. Below 76rem the clamp resolves to the old 70rem. */
+  max-width: clamp(70rem, 92vw, 120rem);
 }
 
 .zg-hero-side {
@@ -2127,6 +2131,14 @@ html::-webkit-scrollbar-thumb:hover {
 @media (min-width: 60rem) {
   .zg-hero-grid {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  }
+}
+
+@media (min-width: 112rem) {
+  /* At this width the copy's 1.15fr share equals 46rem, so the switch moves the plate by
+     a pixel at most; past it the plate takes every added pixel instead. */
+  .zg-hero-grid {
+    grid-template-columns: minmax(0, 46rem) minmax(0, 1fr);
   }
 }
 

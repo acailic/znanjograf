@@ -147,6 +147,6 @@ Ako koristite Znanjograf u svom radu, podaci za citiranje su u [CITATION.cff](CI
 
 ## Poreklo
 
-Zamišljeno po uzoru na [`xiaoyang111222/cn-math-taxonomy`](https://github.com/xiaoyang111222/cn-math-taxonomy), kao nezavisna implementacija za nastavni program Republike Srbije; ništa iz tog repozitorijuma nije preneto.
+Zamišljeno po uzoru na [`druge adaptivne grafove znanja`](https://github.com/xiaoyang111222/cn-math-taxonomy) i slicne, kao nezavisna implementacija za nastavni program Republike Srbije; ništa iz tog repozitorijuma nije preneto.
 
 Teme su vezane za nastavne programe koji važe u školskoj 2026/27. godini. Tekstovi ishoda u repozitorijumu su parafraza s uputom na akt i stranu, a ne bukvalan tekst akta; zašto, i odakle se tekstovi preuzimaju, objašnjava [Program](docs/program.md).

@@ -68,7 +68,7 @@ async function boot() {
   plate = plateOf(index);
   for (const node of plate.nodes) byId.set(node.id, node);
   grades = [...new Set(plate.nodes.map((node) => node.grade))].sort((a, b) => a - b);
-  main.innerHTML = `<div class="zg-wrap">
+  main.innerHTML = `<div class="zg-wrap zg-wrap--wide">
   <section class="zg-hero">
     <p class="zg-eyebrow">${esc(t("home.hero.eyebrow"))}</p>
     <h1 class="zg-title" data-zg-focus>${esc(t("karta.title"))}</h1>

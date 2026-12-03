@@ -229,6 +229,8 @@
   --zg-tracking-display: -0.015em;
   --zg-space-section: clamp(2rem, 1.25rem + 2.5vw, 4rem);
   --zg-wrap: 70rem;
+  /* Drawing pages earn the free width of a large monitor; below 76rem this is 70rem. */
+  --zg-wrap-wide: clamp(70rem, 92vw, 120rem);
 }
 
 /* ----- base ------------------------------------------------------------------------- */
@@ -373,6 +375,10 @@ svg {
   max-width: var(--zg-wrap);
   margin-inline: auto;
   padding-inline: 1rem;
+}
+
+.zg-wrap--wide {
+  max-width: var(--zg-wrap-wide);
 }
 
 .zg-narrow {
@@ -1735,9 +1741,15 @@ html::-webkit-scrollbar-thumb:hover {
   gap: 2rem;
   align-items: center;
   /* The hero leaves the 70rem column when the monitor gives more: the plate grows with
-     the screen up to 120rem, while the column rule below holds the copy to a readable
-     measure. Below 76rem the clamp resolves to the old 70rem. */
-  max-width: clamp(70rem, 92vw, 120rem);
+     the screen, while the column rule below holds the copy to a readable measure. */
+  max-width: var(--zg-wrap-wide);
+}
+
+/* Both columns keep their tops fixed: a growing path card must never move the plate under
+   the pointer, and the pitch must not jump when the card appears. */
+.zg-hero-copy,
+.zg-hero-side {
+  align-self: start;
 }
 
 .zg-hero-side {
@@ -1906,7 +1918,8 @@ html::-webkit-scrollbar-thumb:hover {
   gap: 0.5rem;
 }
 
-.zg-hero-chain-item--on a {
+.zg-hero-chain-item--on a,
+.zg-hero-chain-item--on .zg-hero-chain-name {
   font-weight: 600;
   color: var(--zg-accent);
 }
@@ -1938,6 +1951,18 @@ html::-webkit-scrollbar-thumb:hover {
   position: relative;
   height: clamp(24rem, 70vh, 46rem);
   overflow: hidden;
+}
+
+/* Side by side with the panel the plate takes the drawing's aspect (1000 : 620), so it
+   fills the frame without side gutters when the page grows on a wide monitor; 78vh keeps
+   it under the fold on short windows. */
+@media (min-width: 64rem) {
+  .zg-karta-canvas {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1000 / 620;
+    max-height: 78vh;
+  }
 }
 
 .zg-karta-canvas svg {

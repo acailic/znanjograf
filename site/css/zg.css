@@ -1176,31 +1176,11 @@ svg {
 
 .zg-graph-box {
   position: relative;
-  overflow-x: auto;
+  overflow: hidden;
   padding: 0.5rem;
   border: 1px solid var(--zg-line);
   border-radius: var(--zg-radius-sm);
   background: var(--zg-bg);
-  scrollbar-width: thin;
-  scrollbar-color: var(--zg-accent) var(--zg-surface-2);
-}
-
-.zg-graph-box::-webkit-scrollbar {
-  height: 10px;
-}
-
-.zg-graph-box::-webkit-scrollbar-track {
-  background: var(--zg-surface-2);
-  border-radius: 999px;
-}
-
-.zg-graph-box::-webkit-scrollbar-thumb {
-  background: var(--zg-accent);
-  border-radius: 999px;
-}
-
-.zg-graph-box::-webkit-scrollbar-thumb:hover {
-  background: var(--zg-focus);
 }
 
 html {
@@ -1226,16 +1206,20 @@ html::-webkit-scrollbar-thumb:hover {
   background: var(--zg-focus);
 }
 
+/* The drawing fills the plate: width follows the box, height follows the drawing's own
+   ratio, which the camera keeps while zooming and panning. A very tall drawing is capped
+   and centred instead of making the plate taller than the screen. */
 .zg-graph-box svg.zg-graph {
   display: block;
-  max-width: none;
+  width: 100%;
+  height: auto;
+  max-height: 70vh;
   font-family: var(--zg-mono);
   touch-action: pan-y;
   cursor: grab;
 }
 
-/* The plate around a graph canvas: the canvas keeps its own scrolling, the frame and the
-   mono caption belong to the plate. */
+/* The plate around a graph canvas: the frame and the mono caption belong to the plate. */
 .zg-graph-plate {
   padding: 0.7rem;
 }

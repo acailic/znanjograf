@@ -11,6 +11,8 @@ Dijagnostički graf znanja iz matematike za osnovnu školu u Srbiji (1–8. razr
 
 **[Otvori sajt →](https://znanjograf.com/)** · [Mapa znanja](https://znanjograf.com/mapa/) · [Dijagnostika](https://znanjograf.com/dijagnostika/) · [Pregled razreda](https://znanjograf.com/razred/) · [O projektu](https://znanjograf.com/o-projektu/) · [Prijavi grešku](https://github.com/acailic/znanjograf/issues/new/choose) · [README na ćirilici](README.cir.md)
 
+[![Početna strana Znanjografa: naslov „Gde je zapelo u matematici?“ iznad ploče sa lancem tema](docs/images/pocetna.png)](https://znanjograf.com/)
+
 Sajt radi u pregledaču, bez naloga i bez instalacije, na latinici i na ćirilici.
 
 > **Status: rana verzija.** Alat, motor dijagnostike i sajt su napravljeni i provereni testovima. Teme s zadacima upisane su za 1–8. razred (tabela ispod). Sadržaj pišu AI modeli i dok ga nastavnik ne pregleda, treba ga čitati kao nacrt.
@@ -22,6 +24,12 @@ Sajt radi u pregledaču, bez naloga i bez instalacije, na latinici i na ćirilic
 3. **Rezultat** je trag, a ne ocena: gde je znanje najverovatnije puklo, koje zadatke je dete promašilo i kojim redosledom popravljati, od najnižeg razreda naviše.
 
 Detaljno, s računatim primerom: [Dijagnostika: kako radi](docs/dijagnostika.md).
+
+## Kako izgleda
+
+| Mapa znanja | Dijagnostika |
+|---|---|
+| [![Mapa znanja: izabrana tema sa svojom okolinom u grafu](docs/images/mapa.png)](https://znanjograf.com/mapa/) | [![Dijagnostika: pitanje demo probe sa poljem za odgovor](docs/images/dijagnostika.png)](https://znanjograf.com/dijagnostika/) |
 
 ## Šta je u repozitorijumu
 

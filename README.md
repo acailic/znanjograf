@@ -61,7 +61,7 @@ Ovu tabelu ispisuje alat (`python3 -m zg report --write`); brojevi u njoj su ono
 
 ## Preuzimanje podataka
 
-Svako izdanje podataka je jedan zip na [stranici izdanja](https://github.com/acailic/znanjograf/releases/latest): u njemu su izvor iz `data/`, spremljeni paketi u oba pisma i `PODACI.md` s brojevima i stanjem provera. Verzija ima oblik `vGGGG.MM.DD`, a drugo izdanje istog dana dodaje `.N`.
+Svako izdanje podataka je jedan zip na [stranici izdanja](https://github.com/acailic/znanjograf/releases): u njemu su izvor iz `data/`, spremljeni paketi u oba pisma i `PODACI.md` s brojevima i stanjem provera. Verzija ima oblik `vGGGG.MM.DD`, a drugo izdanje istog dana dodaje `.N`. Prvo izdanje se objavljuje kada nijedan zapis u evidenciji provera ne bude zastareo.
 
 Isti sadržaj dostupan je i kroz sajt: svaka tema ima svoju stranicu pod `/tema/` (na latinici i na `/cir/tema/`), a `sitemap.xml` nabraja sve stranice oba pisma.
 

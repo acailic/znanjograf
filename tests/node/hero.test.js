@@ -215,3 +215,22 @@ test("the chain box stands on its own so the page can place it beside the plate"
   assert.match(box, /aria-labelledby="zg-hero-chain-title"/);
   assert.doesNotMatch(heroMarkup(), /data-zg-hero-chain/, "the figure no longer carries the chain");
 });
+
+test("the hover preview lists the whole path as plain names, without links or the button", () => {
+  const index = {
+    topics: [topic("mat-a", 1), topic("mat-b", 2), topic("mat-c", 3), topic("mat-d", 4)],
+    edges: [["mat-b", "mat-a", "hard"], ["mat-c", "mat-b", "hard"], ["mat-d", "mat-c", "soft"]],
+  };
+  const plate = plateOf(index);
+  const html = heroChainMarkup(plate, "mat-d", { preview: true });
+  assert.equal(html.match(/<li /g)?.length, 4, "every step of the path, the chosen one included");
+  assert.doesNotMatch(html, /href=/, "a preview has nothing to click");
+  assert.doesNotMatch(html, /zg-btn|Otvori na mapi/, "no button in the preview");
+  assert.equal(html.match(/zg-hero-chain-item--on/g)?.length, 1, "exactly one chosen step");
+  assert.match(html, /class="zg-hero-chain-name"/);
+  assert.match(html, /Put od korena do teme/);
+  assert.doesNotMatch(html, /\$\{/, "no placeholder is left unfilled");
+  assert.equal(heroChainMarkup(plate, "mat-a", { preview: true }).match(/<li /g)?.length, 1, "a root is a path of one");
+  assert.equal(heroChainMarkup(plate, "mat-x", { preview: true }), "");
+  assert.equal(heroChainMarkup(plate, "mat-d", { preview: false }), heroChainMarkup(plate, "mat-d"));
+});

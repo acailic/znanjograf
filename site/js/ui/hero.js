@@ -8,6 +8,7 @@ import { neighbourInDirection } from "../explore.js";
 import { shortName } from "../plate-labels.js";
 
 const NS = "http://www.w3.org/2000/svg";
+const PREVIEW_MS = 150; // hover intent before the path card fills with a preview
 
 /** The figure, the card and the written list; filled by mountHero once the index is known. */
 export function heroMarkup() {
@@ -29,19 +30,25 @@ export function heroChainBoxMarkup() {
 
 /**
  * The written path from a root to the chosen topic, in learning order: every step a link to
- * its place on the map, the chosen one marked, and one button that opens it there.
+ * its place on the map, the chosen one marked, and one button that opens it there. With
+ * `preview`, the same path as plain names: no links and no button, so a hover preview has
+ * nothing to chase with the pointer.
  */
-export function heroChainMarkup(plate, id) {
+export function heroChainMarkup(plate, id, { preview = false } = {}) {
   const byId = new Map(plate.nodes.map((node) => [node.id, node]));
   if (!byId.has(id)) return "";
   const items = chainOf(plate.ids, plate.edges, id).map((step) => {
     const node = byId.get(step);
     const on = step === id;
-    return `<li class="zg-hero-chain-item${on ? " zg-hero-chain-item--on" : ""}"><span class="zg-pill zg-pill--neutral">${esc(t("common.grade.n", { n: node?.grade }))}</span> <a href="${esc(hrefTo("mapa/", { topic: step }))}">${esc(node?.name ?? step)}</a>${on ? ` <span class="zg-visually-hidden">${esc(t("home.hero.chain.current"))}</span>` : ""}</li>`;
+    const label = preview
+      ? `<span class="zg-hero-chain-name">${esc(node?.name ?? step)}</span>`
+      : `<a href="${esc(hrefTo("mapa/", { topic: step }))}">${esc(node?.name ?? step)}</a>`;
+    return `<li class="zg-hero-chain-item${on ? " zg-hero-chain-item--on" : ""}"><span class="zg-pill zg-pill--neutral">${esc(t("common.grade.n", { n: node?.grade }))}</span> ${label}${on ? ` <span class="zg-visually-hidden">${esc(t("home.hero.chain.current"))}</span>` : ""}</li>`;
   }).join("");
-  return `<h3 class="zg-label" id="zg-hero-chain-title">${esc(t("home.hero.chain.title"))}</h3>
-  <ol class="zg-hero-chain-list">${items}</ol>
+  const action = preview ? "" : `
   <p class="zg-actions"><a class="zg-btn zg-btn-primary" href="${esc(hrefTo("mapa/", { topic: id }))}">${esc(t("home.hero.chain.open"))}</a></p>`;
+  return `<h3 class="zg-label" id="zg-hero-chain-title">${esc(t("home.hero.chain.title"))}</h3>
+  <ol class="zg-hero-chain-list">${items}</ol>${action}`;
 }
 
 /** The plate drawing as one SVG; shared by the landing hero and the standalone atlas page. */
@@ -154,10 +161,10 @@ export function plateSelection(svg, plate) {
 }
 
 /**
- * Draws the plate into the page. A click or Enter chooses a dot and opens the written path
- * from its root beside the plate; choosing the same dot again, or Escape, closes it. Hover or
- * the arrow keys walk the dots; the card carries the name, grade and unit, and the details
- * list repeats every topic for readers without a pointer.
+ * Draws the plate into the page. Hover or the arrow keys walk the dots and preview the whole
+ * path from the root in the card beside the plate; a click or Enter pins the same path with
+ * links, and choosing the same dot again, or Escape, closes it. The small card carries the
+ * name, grade and unit, and the details list repeats every topic for readers without a pointer.
  */
 export function mountHero(figure, plate, chainBox) {
   const canvas = figure.querySelector("[data-zg-hero-canvas]");
@@ -178,18 +185,24 @@ export function mountHero(figure, plate, chainBox) {
   const selection = plateSelection(svg, plate);
   let active = null;
   let pinned = null;
+  let previewTimer = null;
+  let previewId = null;
   const clear = () => {
+    clearTimeout(previewTimer);
+    previewTimer = null;
     if (active === null) return;
     active = null;
     card.hidden = true;
     selection.clear();
-  };
-  const unpin = () => {
-    pinned = null;
-    if (chainBox) {
+    if (pinned === null && chainBox) {
+      previewId = null;
       chainBox.hidden = true;
       chainBox.innerHTML = "";
     }
+  };
+  const unpin = () => {
+    pinned = null;
+    previewId = null;
     clear();
   };
   const pick = (id) => {
@@ -203,6 +216,19 @@ export function mountHero(figure, plate, chainBox) {
       chainBox.hidden = false;
       chainBox.scrollIntoView({ block: "nearest" });
     }
+  };
+  // The preview waits for intent, so a sweep across the plate does not churn the card.
+  const preview = (id) => {
+    if (!chainBox || pinned !== null) return;
+    if (id === previewId && !chainBox.hidden) return; // the same dot keeps the list scroll
+    clearTimeout(previewTimer);
+    previewTimer = setTimeout(() => {
+      previewTimer = null;
+      if (pinned !== null || active !== id) return;
+      previewId = id;
+      chainBox.innerHTML = heroChainMarkup(plate, id, { preview: true });
+      chainBox.hidden = false;
+    }, PREVIEW_MS);
   };
   const show = (id, reveal = false) => {
     const node = selection.show(id);
@@ -223,6 +249,7 @@ export function mountHero(figure, plate, chainBox) {
       card.style.transform = "";
     }
     if (reveal) svg.querySelector(".zg-plate-node--active")?.scrollIntoView({ block: "nearest", inline: "nearest" });
+    preview(id);
   };
   const nodeAt = (target) => target?.closest?.(".zg-plate-node")?.dataset?.id ?? null;
 

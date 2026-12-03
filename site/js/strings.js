@@ -114,7 +114,7 @@ export const strings = {
   "home.titleHtml": "Gde je <em>zapelo</em> u matematici?",
   "home.lead": "Kroz nekoliko kratkih pitanja saznaš šta već znaš, gde ti treba podrška i šta možeš sledeće da uvežbaš.",
   "home.hero.eyebrow": "Mapa znanja matematike · 1–8. razred",
-  "home.hero.label": "Karta znanja: sve teme od 1. do 8. razreda kao tačke po razredima. Strelice na tastaturi vode kroz teme, Enter bira temu i prikazuje njen put od korena.",
+  "home.hero.label": "Karta znanja: sve teme od 1. do 8. razreda kao tačke po razredima. Prelaz mišem ili strelice prikazuju put od korena do teme, a Enter ga prikazuje i zadržava.",
   "home.hero.list": "Sve teme na crtežu",
   "home.hero.item": "${name} · ${grade}",
   "home.hero.chain.title": "Put od korena do teme",

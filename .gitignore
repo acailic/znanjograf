@@ -16,6 +16,13 @@ _work/
 
 # OS
 .DS_Store
+
+# Local editor and agent state
+.claude/
+.remember/
+
+# Local image drafts, not part of the site
+vibe_images/
 # Local Aider configuration, history and cache files.
 .aider*
 .omc/

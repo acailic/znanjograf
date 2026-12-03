@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "Kako doprineti"
+    url: "https://github.com/acailic/znanjograf/blob/main/CONTRIBUTING.md"
+    about: "Pravila za izmene, pregled nastavnika i izdanja podataka."
+  - name: "Šta projekat jeste i šta nije"
+    url: "https://znanjograf.com/o-projektu/"
+    about: "Pročitajte pre nego što prijavite grešku ili predlog."

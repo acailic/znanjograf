@@ -4,7 +4,7 @@
     "topic": "mat-deljivost-po-poslednjim-ciframa",
     "level": "basic",
     "type": "choice",
-    "prompt": "Da li je broj $3485$ deljiv sa $5$?",
+    "prompt": "Da li je broj $3475$ deljiv sa $5$?",
     "choices": [
       {
         "id": "a",
@@ -16,12 +16,12 @@
       },
       {
         "id": "c",
-        "text": "Ne može se zaključiti iz poslednje cifre."
+        "text": "Ne, jer mu zbir cifara nije deljiv sa $5$."
       }
     ],
     "answer": "a",
     "check": "Da, jer se završava cifrom $5$.",
-    "explanation": "Broj je deljiv sa $5$ ako mu je poslednja cifra $0$ ili $5$. Broj $3485$ se završava cifrom $5$, pa je deljiv sa $5$."
+    "explanation": "Broj je deljiv sa $5$ ako mu je poslednja cifra $0$ ili $5$. Broj $3475$ se završava cifrom $5$, pa je deljiv sa $5$. Zbir cifara ne odlučuje o deljivosti sa $5$."
   },
   {
     "id": "mat-deljivost-po-poslednjim-ciframa-q2",
@@ -90,24 +90,24 @@
     "choices": [
       {
         "id": "a",
-        "text": "$2316$"
+        "text": "$1329$"
       },
       {
         "id": "b",
-        "text": "$2412$"
+        "text": "$1239$"
       },
       {
         "id": "c",
-        "text": "$1455$"
+        "text": "$1323$"
       },
       {
         "id": "d",
-        "text": "$2419$"
+        "text": "$3126$"
       }
     ],
-    "answer": "b",
-    "check": "2412",
-    "explanation": "Broj je deljiv sa $9$ ako je zbir cifara deljiv sa $9$. Zbir cifara broja $2412$ je $2 + 4 + 1 + 2 = 9$, pa je $2412$ deljiv sa $9$. Zbirovi $12$, $15$ i $16$ nisu deljivi sa $9$."
+    "answer": "c",
+    "check": "1323",
+    "explanation": "Broj je deljiv sa $9$ ako je zbir cifara deljiv sa $9$. Zbir cifara broja $1323$ je $1 + 3 + 2 + 3 = 9$, pa je $1323$ deljiv sa $9$. Zbirovi $15$, $15$ i $12$ nisu deljivi sa $9$, a poslednja cifra $9$ ne znači deljivost sa $9$."
   },
   {
     "id": "mat-deljivost-po-zbiru-cifara-q3",
@@ -206,24 +206,24 @@
     "choices": [
       {
         "id": "a",
-        "text": "$2 \\cdot 3 \\cdot 3$"
+        "text": "$2 \\cdot 3 \\cdot 3 \\cdot 3$"
       },
       {
         "id": "b",
-        "text": "$2 \\cdot 2 \\cdot 3 \\cdot 3 \\cdot 3$"
+        "text": "$2 \\cdot 2 \\cdot 3 \\cdot 3$"
       },
       {
         "id": "c",
-        "text": "$2 \\cdot 3$"
+        "text": "$2 \\cdot 2 \\cdot 3 \\cdot 3 \\cdot 3$"
       },
       {
         "id": "d",
-        "text": "$2 \\cdot 2 \\cdot 3 \\cdot 3$"
+        "text": "$2 \\cdot 3 \\cdot 3$"
       }
     ],
-    "answer": "d",
+    "answer": "b",
     "check": "2 \\cdot 2 \\cdot 3 \\cdot 3",
-    "explanation": "Svi činioci u zapisu moraju biti prosti brojevi, a njihov proizvod mora biti $36$. Proizvodi $2 \\cdot 3$, $2 \\cdot 3 \\cdot 3$ i $2 \\cdot 2 \\cdot 3 \\cdot 3 \\cdot 3$ jednaki su $6$, $18$ i $108$. Tačan je zapis $36 = 2 \\cdot 2 \\cdot 3 \\cdot 3$."
+    "explanation": "Svi činioci u zapisu moraju biti prosti brojevi, a njihov proizvod mora biti $36$. Proizvodi $2 \\cdot 3 \\cdot 3 \\cdot 3$, $2 \\cdot 2 \\cdot 3 \\cdot 3 \\cdot 3$ i $2 \\cdot 3 \\cdot 3$ jednaki su $54$, $108$ i $18$. Tačan je zapis $36 = 2 \\cdot 2 \\cdot 3 \\cdot 3$."
   },
   {
     "id": "mat-rastavljanje-na-proste-cinioce-q3",
@@ -294,22 +294,22 @@
     "choices": [
       {
         "id": "a",
-        "text": "$\\{2, 6\\}$"
+        "text": "$\\{2, 4, 6, 8\\}$"
       },
       {
         "id": "b",
-        "text": "$\\{2, 4, 6, 8, 12\\}$"
-      },
-      {
-        "id": "c",
         "text": "$\\{4, 8\\}$"
       },
       {
+        "id": "c",
+        "text": "$\\{2, 4, 6, 8, 10, 12\\}$"
+      },
+      {
         "id": "d",
-        "text": "$\\{12\\}$"
+        "text": "$\\{2, 4, 6, 8, 12\\}$"
       }
     ],
-    "answer": "b",
+    "answer": "d",
     "check": "\\{2, 4, 6, 8, 12\\}",
     "explanation": "Unija $A \\cup B$ ima sve elemente skupa $A$ i skupa $B$, a zajednički elementi se navode samo jednom. To su $2$, $4$, $6$, $8$ i $12$, pa je $A \\cup B = \\{2, 4, 6, 8, 12\\}$."
   },
@@ -380,24 +380,24 @@
     "choices": [
       {
         "id": "a",
-        "text": "$24$ je deljiv sa $6$ i sa $9$."
+        "text": "$84$ je deljiv sa $4$ i sa $9$."
       },
       {
         "id": "b",
-        "text": "$18$ je deljiv sa $4$ ili sa $9$."
+        "text": "$78$ je deljiv sa $4$ ili sa $5$."
       },
       {
         "id": "c",
-        "text": "$20$ je paran i nije deljiv sa $5$."
+        "text": "$90$ nije deljiv ni sa $4$ ni sa $6$."
       },
       {
         "id": "d",
-        "text": "$30$ nije deljiv ni sa $4$ ni sa $5$."
+        "text": "$65$ nije deljiv ni sa $2$ ni sa $3$."
       }
     ],
-    "answer": "b",
-    "check": "$18$ je deljiv sa $4$ ili sa $9$.",
-    "explanation": "Kod reči „ili“ dovoljno je da važi jedan deo: $18$ nije deljiv sa $4$, ali je deljiv sa $9$, pa iskaz važi. Kod reči „i“ moraju da važe oba dela, a $24$ nije deljiv sa $9$, dok $20$ jeste deljiv sa $5$. Iskaz sa „ni … ni“ ne važi, jer je $30$ deljiv sa $5$."
+    "answer": "d",
+    "check": "$65$ nije deljiv ni sa $2$ ni sa $3$.",
+    "explanation": "Kod „ni … ni“ moraju da važe oba dela: $65$ je neparan, a zbir cifara $11$ nije deljiv sa $3$, pa iskaz važi; za $90$ ne važi, jer je $90$ deljiv sa $6$. Kod „i“ moraju da važe oba dela, a $84$ nije deljiv sa $9$. Kod „ili“ mora da važi bar jedan deo, a $78$ nije deljiv ni sa $4$ ni sa $5$."
   },
   {
     "id": "mat-reci-i-ili-ne-svaki-q3",
@@ -612,24 +612,24 @@
     "choices": [
       {
         "id": "a",
-        "text": "Ulice su paralelne i nemaju zajedničkih tačaka."
-      },
-      {
-        "id": "b",
         "text": "Ulice se seku u tački $T$ pod oštrim uglom."
       },
       {
+        "id": "b",
+        "text": "Ulice se seku u nekoj tački van $T$ pod pravim uglom."
+      },
+      {
         "id": "c",
-        "text": "Ulice se seku, ali ne u tački $T$."
+        "text": "Ulice se seku u tački $T$ pod pravim uglom."
       },
       {
         "id": "d",
-        "text": "Ulice se seku u tački $T$ pod pravim uglom."
+        "text": "Ulice se seku u nekoj tački van $T$ pod oštrim uglom."
       }
     ],
-    "answer": "d",
+    "answer": "c",
     "check": "Ulice se seku u tački $T$ pod pravim uglom.",
-    "explanation": "$T \\in a$ i $T \\in b$ kazuje da kroz tačku $T$ prolaze obe prave, pa se u njoj seku. Znak $\\perp$ kazuje da se seku pod pravim uglom."
+    "explanation": "$T \\in a$ i $T \\in b$ kazuje da kroz tačku $T$ prolaze obe prave, pa se seku baš u njoj. Znak $\\perp$ kazuje da se seku pod pravim uglom."
   },
   {
     "id": "mat-krug-tangenta-i-tetiva-q1",
@@ -698,22 +698,22 @@
     "choices": [
       {
         "id": "a",
-        "text": "Lopta $B$ je na ivici peska, a staza $p$ je tangenta na kružnicu $k$."
+        "text": "Lopta $B$ je na ivici peska, a staza $p$ seče kružnicu $k$."
       },
       {
         "id": "b",
-        "text": "Lopta $C$ je na ivici peska, a staza $p$ promašuje kružnicu $k$."
-      },
-      {
-        "id": "c",
         "text": "Lopta $C$ je na ivici peska, a staza $p$ je tangenta na kružnicu $k$."
       },
       {
+        "id": "c",
+        "text": "Lopta $B$ je na ivici peska, a staza $p$ je tangenta na kružnicu $k$."
+      },
+      {
         "id": "d",
-        "text": "Lopta $A$ je van peska, a staza $p$ seče kružnicu $k$."
+        "text": "Lopta $C$ je na ivici peska, a staza $p$ seče kružnicu $k$."
       }
     ],
-    "answer": "c",
+    "answer": "b",
     "check": "Lopta $C$ je na ivici peska, a staza $p$ je tangenta na kružnicu $k$.",
     "explanation": "Poluprečnik je $3\\text{ m}$, pa je lopta $C$, koja je $3\\text{ m}$ od centra, na ivici. Staza $p$ ima samo jednu zajedničku tačku s kružnicom, pa je tangenta."
   },
@@ -920,18 +920,22 @@
     "choices": [
       {
         "id": "a",
-        "text": "$2$ polja levo i $3$ polja dole od $O$"
+        "text": "$3$ polja desno i $2$ polja dole od $O$"
       },
       {
         "id": "b",
-        "text": "$2$ polja desno i $3$ polja dole od $O$"
+        "text": "$2$ polja levo i $3$ polja dole od $O$"
       },
       {
         "id": "c",
-        "text": "$2$ polja levo i $3$ polja gore od $O$"
+        "text": "$2$ polja desno i $3$ polja dole od $O$"
+      },
+      {
+        "id": "d",
+        "text": "$3$ polja levo i $2$ polja dole od $O$"
       }
     ],
-    "answer": "a",
+    "answer": "b",
     "check": "$2$ polja levo i $3$ polja dole od $O$",
     "explanation": "Pri centralnoj simetriji slika tačke biva s druge strane centra, na istom rastojanju od njega. Zato je tačka $B$ $2$ polja levo i $3$ polja dole od centra $O$."
   },
@@ -1096,15 +1100,19 @@
     "choices": [
       {
         "id": "a",
-        "text": "$155^\\circ$"
+        "text": "$75^\\circ$"
       },
       {
         "id": "b",
-        "text": "$75^\\circ$"
+        "text": "$155^\\circ$"
       },
       {
         "id": "c",
         "text": "$65^\\circ$"
+      },
+      {
+        "id": "d",
+        "text": "$165^\\circ$"
       }
     ],
     "answer": "c",
@@ -1260,18 +1268,22 @@
     "choices": [
       {
         "id": "a",
-        "text": "$3\\frac{2}{4}$"
+        "text": "$3\\frac{3}{4}$"
       },
       {
         "id": "b",
-        "text": "$2\\frac{3}{4}$"
+        "text": "$2\\frac{1}{4}$"
       },
       {
         "id": "c",
-        "text": "$2\\frac{1}{4}$"
+        "text": "$2\\frac{3}{4}$"
+      },
+      {
+        "id": "d",
+        "text": "$3\\frac{1}{4}$"
       }
     ],
-    "answer": "b",
+    "answer": "c",
     "check": "2\\frac{3}{4}",
     "explanation": "$11 : 4 = 2$ i ostatak $3$. Celog dela ima $2$, a ostaju još $3$ četvrtine. Razlomak $\\frac{11}{4}$ jednak je mešovitom broju $2\\frac{3}{4}$."
   },
@@ -1396,7 +1408,7 @@
       },
       {
         "id": "b",
-        "text": "$\\frac{5}{6}$, $\\frac{2}{3}$, $\\frac{7}{12}$"
+        "text": "$\\frac{2}{3}$, $\\frac{7}{12}$, $\\frac{5}{6}$"
       },
       {
         "id": "c",
@@ -1545,7 +1557,7 @@
       },
       {
         "id": "d",
-        "text": "$3 + 0{,}4 + 0{,}5$"
+        "text": "$3 + 0{,}4 + 0{,}005$"
       }
     ],
     "answer": "b",

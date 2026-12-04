@@ -1340,19 +1340,23 @@
     "choices": [
       {
         "id": "a",
-        "text": "jesu, jer se jedan može poklopiti s drugim"
+        "text": "jesu, jer su oba istog oblika"
       },
       {
         "id": "b",
-        "text": "nisu, jer se jedan ne može poklopiti s drugim"
+        "text": "nisu, jer su to dva različita kvadrata"
       },
       {
         "id": "c",
-        "text": "ne zna se, jer se ne vidi kako su okrenuti"
+        "text": "jesu, jer su istog oblika i iste veličine"
+      },
+      {
+        "id": "d",
+        "text": "ne zna se, jer im se ne vidi položaj"
       }
     ],
-    "answer": "a",
-    "check": "jesu, jer se jedan može poklopiti s drugim",
+    "answer": "c",
+    "check": "jesu, jer su istog oblika i iste veličine",
     "explanation": "Oba kvadrata imaju stranicu od $5\\text{ cm}$: istog su oblika i iste veličine, pa su podudarni."
   },
   {
@@ -1392,19 +1396,23 @@
     "choices": [
       {
         "id": "a",
-        "text": "nisu podudarni, jer nemaju iste dužine stranica"
+        "text": "nisu podudarni, jer nisu isto okrenuti"
       },
       {
         "id": "b",
-        "text": "ne zna se, jer se ne vidi kako su okrenuti"
+        "text": "podudarni su, jer su oba pravougaonika"
       },
       {
         "id": "c",
-        "text": "podudarni su, jer imaju iste dužine stranica"
+        "text": "nisu podudarni, jer stranice nisu istim redom"
+      },
+      {
+        "id": "d",
+        "text": "podudarni su, jer imaju stranice istih dužina"
       }
     ],
-    "answer": "c",
-    "check": "podudarni su, jer imaju iste dužine stranica",
+    "answer": "d",
+    "check": "podudarni su, jer imaju stranice istih dužina",
     "explanation": "Redosled stranica ne menja veličinu: pravougaonici su podudarni."
   },
   {

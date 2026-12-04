@@ -764,18 +764,22 @@
     "choices": [
       {
         "id": "a",
-        "text": "dva pravougaonika"
+        "text": "tri kvadrata"
       },
       {
         "id": "b",
-        "text": "tri pravougaonika"
+        "text": "četiri pravougaonika"
       },
       {
         "id": "c",
-        "text": "četiri pravougaonika"
+        "text": "tri pravougaonika"
+      },
+      {
+        "id": "d",
+        "text": "četiri kvadrata"
       }
     ],
-    "answer": "b",
+    "answer": "c",
     "check": "tri pravougaonika",
     "explanation": "Prvi presek deli kvadrat na dva pravougaonika. Drugi presek deli jednu polovinu na dva uža pravougaonika. Zajedno s nepresečenom polovinom Ana ima tri pravougaonika."
   },
@@ -1378,18 +1382,22 @@
     "choices": [
       {
         "id": "a",
-        "text": "drugi"
+        "text": "prvi"
       },
       {
         "id": "b",
-        "text": "treći"
+        "text": "drugi"
       },
       {
         "id": "c",
+        "text": "treći"
+      },
+      {
+        "id": "d",
         "text": "četvrti"
       }
     ],
-    "answer": "b",
+    "answer": "c",
     "check": "treći",
     "explanation": "Brojimo od početka reda: Luka je prvi, Mila je druga, a Pera je treći."
   },
@@ -2542,7 +2550,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "sabiranje $8 + 5$"
+        "text": "oduzimanje $8 - 3$"
       },
       {
         "id": "b",
@@ -2550,7 +2558,11 @@
       },
       {
         "id": "c",
-        "text": "oduzimanje $8 - 3$"
+        "text": "oduzimanje $5 - 3$"
+      },
+      {
+        "id": "d",
+        "text": "sabiranje $8 + 5$"
       }
     ],
     "answer": "b",
@@ -2596,7 +2608,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "oduzimanje $14 - 6$"
+        "text": "oduzimanje $14 - 3$"
       },
       {
         "id": "b",
@@ -2604,10 +2616,14 @@
       },
       {
         "id": "c",
-        "text": "oduzimanje $14 - 3$"
+        "text": "oduzimanje $14 - 6$"
+      },
+      {
+        "id": "d",
+        "text": "sabiranje $14 + 3$"
       }
     ],
-    "answer": "a",
+    "answer": "c",
     "check": "oduzimanje $14 - 6$",
     "explanation": "Novac je potrošen, pa se oduzima: $14 - 6$."
   },

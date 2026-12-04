@@ -1109,11 +1109,11 @@
       },
       {
         "id": "b",
-        "text": "Brzina i vreme su obrnuto proporcionalni, jer im je količnik uvek isti."
+        "text": "Brzina i vreme su obrnuto proporcionalni, jer im je zbir uvek isti."
       },
       {
         "id": "c",
-        "text": "Brzina i vreme su direktno proporcionalni, jer im je proizvod uvek isti."
+        "text": "Brzina i vreme su direktno proporcionalni, jer im je razlika uvek ista."
       },
       {
         "id": "d",

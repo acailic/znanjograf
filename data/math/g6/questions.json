@@ -1105,23 +1105,19 @@
     "choices": [
       {
         "id": "a",
-        "text": "Brzina i vreme su direktno proporcionalni, jer im je količnik uvek isti."
+        "text": "Direktno su proporcionalni, jer im je količnik stalan."
       },
       {
         "id": "b",
-        "text": "Brzina i vreme su obrnuto proporcionalni, jer im je zbir uvek isti."
+        "text": "Obrnuto su proporcionalni, jer im je proizvod stalan."
       },
       {
         "id": "c",
-        "text": "Brzina i vreme su direktno proporcionalni, jer im je razlika uvek ista."
-      },
-      {
-        "id": "d",
-        "text": "Brzina i vreme su obrnuto proporcionalni, jer im je proizvod uvek isti."
+        "text": "Nisu proporcionalni, jer im ni količnik ni proizvod nije stalan."
       }
     ],
-    "answer": "d",
-    "check": "Brzina i vreme su obrnuto proporcionalni, jer im je proizvod uvek isti.",
+    "answer": "b",
+    "check": "Obrnuto su proporcionalni, jer im je proizvod stalan.",
     "explanation": "Kad se brzina uveća, vreme se umanji isti put: $30 \\cdot 4 = 40 \\cdot 3 = 60 \\cdot 2 = 80 \\cdot 1{,}5 = 120$. Proizvod je stalan, pa su brzina i vreme obrnuto proporcionalni. Količnik brzine i vremena nije stalan: $30 : 4 = 7{,}5$, a $60 : 2 = 30$."
   },
   {

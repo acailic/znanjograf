@@ -4,24 +4,28 @@
     "topic": "mat-deljivost-po-poslednjim-ciframa",
     "level": "basic",
     "type": "choice",
-    "prompt": "Da li je broj $3475$ deljiv sa $5$?",
+    "prompt": "Na karticama su brojevi: na kartici $A$ broj $3475$, na kartici $B$ broj $2341$, a na kartici $C$ broj $5347$. Na kojim karticama je broj deljiv sa $5$?",
     "choices": [
       {
         "id": "a",
-        "text": "Da, jer se završava cifrom $5$."
+        "text": "samo na $A$"
       },
       {
         "id": "b",
-        "text": "Ne, jer se ne završava cifrom $0$."
+        "text": "samo na $B$"
       },
       {
         "id": "c",
-        "text": "Ne, jer mu zbir cifara nije deljiv sa $5$."
+        "text": "samo na $C$"
+      },
+      {
+        "id": "d",
+        "text": "ni na jednoj"
       }
     ],
     "answer": "a",
-    "check": "Da, jer se završava cifrom $5$.",
-    "explanation": "Broj je deljiv sa $5$ ako mu je poslednja cifra $0$ ili $5$. Broj $3475$ se završava cifrom $5$, pa je deljiv sa $5$. Zbir cifara ne odlučuje o deljivosti sa $5$."
+    "check": "samo na $A$",
+    "explanation": "Broj je deljiv sa $5$ ako mu je poslednja cifra $0$ ili $5$. Samo se $3475$ završava cifrom $5$. Zbir cifara i prva cifra ne odlučuju o deljivosti sa $5$."
   },
   {
     "id": "mat-deljivost-po-poslednjim-ciframa-q2",
@@ -376,27 +380,27 @@
     "topic": "mat-reci-i-ili-ne-svaki",
     "level": "basic",
     "type": "choice",
-    "prompt": "Samo jedan od ova četiri iskaza važi. Koji?",
+    "prompt": "Dati su brojevi $k = 84$, $m = 78$, $n = 90$ i $p = 65$. Samo jedan od ova četiri iskaza važi. Koji?",
     "choices": [
       {
         "id": "a",
-        "text": "$84$ je deljiv sa $4$ i sa $9$."
+        "text": "$k$ je deljiv sa $4$ i sa $9$."
       },
       {
         "id": "b",
-        "text": "$78$ je deljiv sa $4$ ili sa $5$."
+        "text": "$m$ je deljiv sa $4$ ili sa $5$."
       },
       {
         "id": "c",
-        "text": "$90$ nije deljiv ni sa $4$ ni sa $6$."
+        "text": "$n$ nije deljiv ni sa $4$ ni sa $6$."
       },
       {
         "id": "d",
-        "text": "$65$ nije deljiv ni sa $2$ ni sa $3$."
+        "text": "$p$ nije deljiv ni sa $2$ ni sa $3$."
       }
     ],
     "answer": "d",
-    "check": "$65$ nije deljiv ni sa $2$ ni sa $3$.",
+    "check": "$p$ nije deljiv ni sa $2$ ni sa $3$.",
     "explanation": "Kod „ni … ni“ moraju da važe oba dela: $65$ je neparan, a zbir cifara $11$ nije deljiv sa $3$, pa iskaz važi; za $90$ ne važi, jer je $90$ deljiv sa $6$. Kod „i“ moraju da važe oba dela, a $84$ nije deljiv sa $9$. Kod „ili“ mora da važi bar jedan deo, a $78$ nije deljiv ni sa $4$ ni sa $5$."
   },
   {
@@ -726,19 +730,19 @@
     "choices": [
       {
         "id": "a",
-        "text": "Pravouglim trouglom i lenjirom."
+        "text": "Pravougli trougao i lenjir."
       },
       {
         "id": "b",
-        "text": "Šestarom i ugaonim merilom."
+        "text": "Dva pravougla trougla."
       },
       {
         "id": "c",
-        "text": "Dva šestara."
+        "text": "Šestar i lenjir."
       }
     ],
     "answer": "a",
-    "check": "Pravouglim trouglom i lenjirom.",
+    "check": "Pravougli trougao i lenjir.",
     "explanation": "Pravougli trougao se pomera duž lenjira koji ostaje nepomičan. Tako njegova stranica zadržava pravac prave $p$ i može se kroz tačku $T$ povući paralela."
   },
   {

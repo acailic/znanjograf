@@ -1325,23 +1325,9 @@
     "id": "mat-poredjenje-do-10-q3",
     "topic": "mat-poredjenje-do-10",
     "level": "standard",
-    "type": "choice",
-    "prompt": "Mila ima $8$ sličica, Ana ima $6$ sličica, a Pera ima $3$ sličice. Koliko dece ima manje sličica od Mile?",
-    "choices": [
-      {
-        "id": "a",
-        "text": "$1$"
-      },
-      {
-        "id": "b",
-        "text": "$2$"
-      },
-      {
-        "id": "c",
-        "text": "$3$"
-      }
-    ],
-    "answer": "b",
+    "type": "numeric",
+    "prompt": "Mila ima $8$ sličica, Ana ima $6$ sličica, a Pera ima $3$ sličice. Koliko dece ima manje sličica od Mile? Upiši broj.",
+    "answer": "2",
     "check": "2",
     "explanation": "Ana ima $6$ sličica, a Pera $3$: oba broja su manja od $8$. Manje sličica od Mile imaju Ana i Pera, to su $2$ deteta."
   },

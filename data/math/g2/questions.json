@@ -1336,28 +1336,28 @@
     "topic": "mat-podudarne-figure",
     "level": "basic",
     "type": "choice",
-    "prompt": "Dva kvadrata imaju stranice od $5\\text{ cm}$. Da li su podudarni?",
+    "prompt": "Kvadrat $K$ ima stranicu od $5\\text{ cm}$, kvadrat $L$ stranicu od $6\\text{ cm}$, a kvadrat $M$ stranicu od $5\\text{ cm}$. Koja dva kvadrata su podudarna?",
     "choices": [
       {
         "id": "a",
-        "text": "jesu, jer su oba istog oblika"
+        "text": "$K$ i $L$"
       },
       {
         "id": "b",
-        "text": "nisu, jer su to dva različita kvadrata"
+        "text": "$K$ i $M$"
       },
       {
         "id": "c",
-        "text": "jesu, jer su istog oblika i iste veličine"
+        "text": "$L$ i $M$"
       },
       {
         "id": "d",
-        "text": "ne zna se, jer im se ne vidi položaj"
+        "text": "sva tri"
       }
     ],
-    "answer": "c",
-    "check": "jesu, jer su istog oblika i iste veličine",
-    "explanation": "Oba kvadrata imaju stranicu od $5\\text{ cm}$: istog su oblika i iste veličine, pa su podudarni."
+    "answer": "b",
+    "check": "$K$ i $M$",
+    "explanation": "Kvadrati $K$ i $M$ imaju stranicu od $5\\text{ cm}$: istog su oblika i iste veličine, pa su podudarni. Kvadrat $L$ je istog oblika, ali je veći."
   },
   {
     "id": "mat-podudarne-figure-q3",
@@ -1392,28 +1392,28 @@
     "topic": "mat-podudarne-figure",
     "level": "standard",
     "type": "choice",
-    "prompt": "Prvi pravougaonik ima stranice od $6\\text{ cm}$ i $4\\text{ cm}$, a drugi od $4\\text{ cm}$ i $6\\text{ cm}$. Šta može da se kaže za njih?",
+    "prompt": "Pravougaonik $A$ ima stranice $6\\text{ cm}$ i $4\\text{ cm}$, $B$ ima $4\\text{ cm}$ i $6\\text{ cm}$, a $C$ ima $6\\text{ cm}$ i $3\\text{ cm}$. Koji je podudaran pravougaoniku $A$?",
     "choices": [
       {
         "id": "a",
-        "text": "nisu podudarni, jer nisu isto okrenuti"
+        "text": "samo $B$"
       },
       {
         "id": "b",
-        "text": "podudarni su, jer su oba pravougaonika"
+        "text": "samo $C$"
       },
       {
         "id": "c",
-        "text": "nisu podudarni, jer stranice nisu istim redom"
+        "text": "i $B$ i $C$"
       },
       {
         "id": "d",
-        "text": "podudarni su, jer imaju stranice istih dužina"
+        "text": "nijedan"
       }
     ],
-    "answer": "d",
-    "check": "podudarni su, jer imaju stranice istih dužina",
-    "explanation": "Redosled stranica ne menja veličinu: pravougaonici su podudarni."
+    "answer": "a",
+    "check": "samo $B$",
+    "explanation": "Pravougaonik $B$ ima iste dužine stranica kao $A$, samo navedene drugim redom; redosled ne menja veličinu, pa su $A$ i $B$ podudarni. Pravougaonik $C$ ima stranicu od $3\\text{ cm}$ umesto $4\\text{ cm}$, pa nije podudaran sa $A$."
   },
   {
     "id": "mat-simetricne-figure-q1",

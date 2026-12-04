@@ -409,24 +409,24 @@
     "topic": "mat-zadaci-izraz-jednacina-nejednacina",
     "level": "basic",
     "type": "choice",
-    "prompt": "Mila je kupila jednu svesku i torbu od $120$ dinara. Ukupno su koštale $280$ dinara. Zapisana je jednačina $x + 120 = 280$, gde je $x$ cena sveske. Da li je $x=160$ rešenje?",
+    "prompt": "Mila je kupila jednu svesku i torbu od $120$ dinara. Ukupno su koštale $280$ dinara. Zapisana je jednačina $x + 120 = 280$, gde je $x$ cena sveske. Ana kaže da je $x = 160$, Pera da je $x = 400$, a Lazar da je $x = 120$. Čiji broj je rešenje jednačine?",
     "choices": [
       {
         "id": "a",
-        "text": "Ne, jer je $x = 280 + 120 = 400$."
+        "text": "Perin"
       },
       {
         "id": "b",
-        "text": "Da, jer je $160 + 120 = 280$."
+        "text": "Anin"
       },
       {
         "id": "c",
-        "text": "Ne, jer je $x = 280 - 160 = 120$."
+        "text": "Lazarev"
       }
     ],
     "answer": "b",
-    "check": "Da, jer je $160 + 120 = 280$.",
-    "explanation": "Uvrštavanjem $x=160$ dobijamo $160 + 120 = 280$, pa $x=160$ jeste rešenje jednačine."
+    "check": "Anin",
+    "explanation": "Uvrštavanjem $x=160$ dobijamo $160 + 120 = 280$, pa je Anin broj rešenje. Perin broj daje $400 + 120 = 520$, a Lazarev $120 + 120 = 240$."
   },
   {
     "id": "mat-zadaci-izraz-jednacina-nejednacina-q3",
@@ -1452,28 +1452,10 @@
     "id": "mat-povrsina-i-zapremina-kvadra-i-kocke-q4",
     "topic": "mat-povrsina-i-zapremina-kvadra-i-kocke",
     "level": "standard",
-    "type": "choice",
-    "prompt": "Akvarijum je od stakla i ima oblik kvadra: dugačak je $1\\text{ m}$ i $20\\text{ cm}$, širok $8\\text{ dm}$ i visok $6\\text{ dm}$. Gornja strana mu je otvorena. Koliko je stakla utrošeno, a koliko decilitara vode stane u akvarijum?",
-    "choices": [
-      {
-        "id": "a",
-        "text": "$432\\text{ dm}^2$ stakla i $5760\\text{ dl}$ vode"
-      },
-      {
-        "id": "b",
-        "text": "$336\\text{ dm}^2$ stakla i $57600\\text{ dl}$ vode"
-      },
-      {
-        "id": "c",
-        "text": "$336\\text{ dm}^2$ stakla i $5760\\text{ dl}$ vode"
-      },
-      {
-        "id": "d",
-        "text": "$432\\text{ dm}^2$ stakla i $57600\\text{ dl}$ vode"
-      }
-    ],
-    "answer": "c",
-    "check": "$336\\text{ dm}^2$ stakla i $5760\\text{ dl}$ vode",
-    "explanation": "Akvarijum je dugačak $12\\text{ dm}$, a staklo ima $5$ strana: $12 \\cdot 8 = 96$, dve po $12 \\cdot 6 = 72$ i dve po $8 \\cdot 6 = 48$, što je ukupno $336\\text{ dm}^2$. Zapremina je $V = 12 \\cdot 8 \\cdot 6 = 576\\text{ dm}^3$, a to je $576$ litara, odnosno $5760$ decilitara vode."
+    "type": "numeric",
+    "prompt": "Akvarijum je od stakla i ima oblik kvadra: dugačak je $1\\text{ m}$ i $20\\text{ cm}$, širok $8\\text{ dm}$ i visok $6\\text{ dm}$. Gornja strana mu je otvorena. Koliko je kvadratnih decimetara stakla utrošeno? Upiši broj kvadratnih decimetara.",
+    "answer": "336",
+    "check": "(+ (* 12 8) (* 2 12 6) (* 2 8 6))",
+    "explanation": "Akvarijum je dugačak $12\\text{ dm}$, a staklo ima $5$ strana jer nema poklopca: dno $12 \\cdot 8 = 96$, dve strane po $12 \\cdot 6 = 72$ i dve po $8 \\cdot 6 = 48$, što je ukupno $336\\text{ dm}^2$."
   }
 ]

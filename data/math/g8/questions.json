@@ -14,11 +14,11 @@
     "topic": "mat-proporcionalne-velicine",
     "level": "basic",
     "type": "choice",
-    "prompt": "Veličine $n$ i $d$ su obrnuto proporcionalne, a njihov proizvod je $5\\,400$. Koja jednakost zapisuje tu vezu?",
+    "prompt": "Veličine $n$ i $d$ su obrnuto proporcionalne. Kad je $n = 15$, onda je $d = 360$. Koja jednakost važi za sve odgovarajuće vrednosti $n$ i $d$?",
     "choices": [
       {
         "id": "a",
-        "text": "$n + d = 5\\,400$"
+        "text": "$d : n = 24$"
       },
       {
         "id": "b",
@@ -26,16 +26,16 @@
       },
       {
         "id": "c",
-        "text": "$n : d = 5\\,400$"
+        "text": "$d : n = 5\\,400$"
       },
       {
         "id": "d",
-        "text": "$d - n = 5\\,400$"
+        "text": "$n \\cdot d = 24$"
       }
     ],
     "answer": "b",
     "check": "$n \\cdot d = 5\\,400$",
-    "explanation": "Kod obrnuto proporcionalnih veličina proizvod je stalan. Zato se veza zapisuje kao $n \\cdot d = 5\\,400$."
+    "explanation": "Kod obrnuto proporcionalnih veličina proizvod je stalan: $15 \\cdot 360 = 5\\,400$. Zato se veza zapisuje kao $n \\cdot d = 5\\,400$."
   },
   {
     "id": "mat-proporcionalne-velicine-q3",
@@ -261,28 +261,10 @@
     "id": "mat-slicnost-trouglova-q2",
     "topic": "mat-slicnost-trouglova",
     "level": "basic",
-    "type": "choice",
-    "prompt": "Trouglovi $ABC$ i $A'B'C'$ slični su s odnosom sličnosti $3$ (trougao $A'B'C'$ prema trouglu $ABC$). Koliko puta je površina trougla $A'B'C'$ veća od površine trougla $ABC$?",
-    "choices": [
-      {
-        "id": "a",
-        "text": "$3$ puta veća"
-      },
-      {
-        "id": "b",
-        "text": "$9$ puta manja"
-      },
-      {
-        "id": "c",
-        "text": "$3$ puta manja"
-      },
-      {
-        "id": "d",
-        "text": "$9$ puta veća"
-      }
-    ],
-    "answer": "d",
-    "check": "$9$ puta veća",
+    "type": "numeric",
+    "prompt": "Trouglovi $ABC$ i $A'B'C'$ slični su s odnosom sličnosti $3$ (trougao $A'B'C'$ prema trouglu $ABC$). Koliko puta je površina trougla $A'B'C'$ veća od površine trougla $ABC$? Upiši broj.",
+    "answer": "9",
+    "check": "(pow 3 2)",
     "explanation": "Odnos površina sličnih trouglova jednak je kvadratu odnosa sličnosti. Zato je površina trougla $A'B'C'$ veća $3^2 = 9$ puta."
   },
   {
@@ -395,79 +377,71 @@
     "topic": "mat-odnosi-tacke-prave-i-ravni",
     "level": "basic",
     "type": "choice",
-    "prompt": "Prava $n$ je normalna na ravan $\\alpha$, a prava $a$ leži u ravni $\\alpha$ i prolazi kroz podnožje $H$ normale $n$. Koji zapis je tačan?",
+    "prompt": "Prava $n$ je normalna na ravan $\\alpha$ u tački $H$. Prave $a$ i $b$ leže u ravni $\\alpha$: prava $a$ prolazi kroz $H$, a prava $b$ ne prolazi. Prava $c$ ne leži u $\\alpha$, prolazi kroz $H$ i različita je od $n$. Za koju pravu $p$ važi $n \\perp p$ i $n \\cap p = \\{H\\}$?",
     "choices": [
       {
         "id": "a",
-        "text": "$n \\perp a$ i $n \\cap a = \\{H\\}$"
+        "text": "$p = b$"
       },
       {
         "id": "b",
-        "text": "$n \\perp a$ i $n \\cap a = \\emptyset$"
+        "text": "$p = c$"
       },
       {
         "id": "c",
-        "text": "$n \\not\\perp a$ i $n \\cap a = \\{H\\}$"
-      },
-      {
-        "id": "d",
-        "text": "$n \\not\\perp a$ i $n \\cap a = \\emptyset$"
+        "text": "$p = a$"
       }
     ],
-    "answer": "a",
-    "check": "$n \\perp a$ i $n \\cap a = \\{H\\}$",
-    "explanation": "Prava normalna na ravan normalna je na svaku pravu u toj ravni, pa je $n \\perp a$. Obe prave prolaze kroz tačku $H$, pa je $n \\cap a = \\{H\\}$."
+    "answer": "c",
+    "check": "$p = a$",
+    "explanation": "Prava normalna na ravan normalna je na svaku pravu u toj ravni, pa su $n \\perp a$ i $n \\perp b$, ali $b$ ne prolazi kroz $H$, pa je $n \\cap b = \\emptyset$. Prava $c$ seče $n$ u $H$, ali nije normalna na nju. Oba uslova važe samo za pravu $a$."
   },
   {
     "id": "mat-odnosi-tacke-prave-i-ravni-q3",
     "topic": "mat-odnosi-tacke-prave-i-ravni",
     "level": "standard",
     "type": "choice",
-    "prompt": "Uspravna ivica vrata je prava $a$, normalna na ravan poda u tački $P$. Prava $b$ leži u ravni poda i prolazi kroz $P$. Prava $c$ takođe leži u ravni poda, paralelna je sa $b$, ali ne prolazi kroz $P$. Koji iskaz tačno utvrđuje da li se prave $a$ i $c$ seku i da li su paralelne?",
+    "prompt": "Uspravna ivica vrata je prava $a$, normalna na ravan poda u tački $P$. Prava $b$ leži u ravni poda i prolazi kroz $P$. Prava $c$ takođe leži u ravni poda, paralelna je sa $b$, ali ne prolazi kroz $P$. Koje dve od ovih pravih su mimoilazne?",
     "choices": [
       {
         "id": "a",
-        "text": "Seku se: $a$ je normalna na pod, pa seče svaku pravu koja leži u podu, pa i $c$."
+        "text": "$a$ i $b$"
       },
       {
         "id": "b",
-        "text": "Paralelne su: $a$ seče pod samo u $P$, a $c$ ne prolazi kroz $P$, pa nemaju zajedničku tačku."
+        "text": "$b$ i $c$"
       },
       {
         "id": "c",
-        "text": "Mimoilazne su: $a$ seče pod samo u $P$, a $c$ ne prolazi kroz $P$ niti je paralelna sa $a$."
-      },
-      {
-        "id": "d",
-        "text": "Seku se: $c$ je paralelna sa $b$, a $b$ seče $a$ u tački $P$, pa i $c$ seče $a$."
+        "text": "$a$ i $c$"
       }
     ],
     "answer": "c",
-    "check": "Mimoilazne su: $a$ seče pod samo u $P$, a $c$ ne prolazi kroz $P$ niti je paralelna sa $a$.",
-    "explanation": "Prava $a$ seče ravan poda samo u $P$, a $c$ ne prolazi kroz $P$, pa se ne seku. Prava $a$ je normalna na ravan poda, dok $c$ leži u toj ravni, pa nisu paralelne. Zato su mimoilazne."
+    "check": "$a$ i $c$",
+    "explanation": "Prave $a$ i $b$ seku se u $P$, a $b$ i $c$ su paralelne. Prava $a$ seče ravan poda samo u $P$, a $c$ ne prolazi kroz $P$, pa se $a$ i $c$ ne seku; nisu ni paralelne, jer je $a$ normalna na pod, a $c$ leži u njemu. Zato su $a$ i $c$ mimoilazne."
   },
   {
     "id": "mat-odnosi-tacke-prave-i-ravni-q4",
     "topic": "mat-odnosi-tacke-prave-i-ravni",
     "level": "standard",
     "type": "choice",
-    "prompt": "Prave $a$ i $b$ seku se u tački $P$ i obe leže u ravni $\\alpha$. Prava $c$ ne leži u $\\alpha$ i prolazi kroz $P$. Ravan $\\beta$ sadrži pravu $c$ i tačku $Q$ na pravoj $a$, različitu od $P$. Koji iskaz pravilno određuje presek $\\alpha \\cap \\beta$?",
+    "prompt": "Prave $a$ i $b$ seku se u tački $P$ i obe leže u ravni $\\alpha$. Prava $c$ ne leži u $\\alpha$ i prolazi kroz $P$. Ravan $\\beta$ sadrži pravu $c$ i tačku $Q$ na pravoj $a$, različitu od $P$. Koja prava je presek $\\alpha \\cap \\beta$?",
     "choices": [
       {
         "id": "a",
-        "text": "Presek je prava $c$: ona leži u ravni $\\beta$ i prolazi kroz tačku $P$ ravni $\\alpha$."
+        "text": "prava $c$"
       },
       {
         "id": "b",
-        "text": "Presek je prava $b$: ona leži u ravni $\\alpha$ i prolazi kroz tačku $P$ ravni $\\beta$."
+        "text": "prava $b$"
       },
       {
         "id": "c",
-        "text": "Presek je prava $a$: ona leži u ravni $\\alpha$ i prolazi kroz tačke $P$ i $Q$ ravni $\\beta$."
+        "text": "prava $a$"
       }
     ],
     "answer": "c",
-    "check": "Presek je prava $a$: ona leži u ravni $\\alpha$ i prolazi kroz tačke $P$ i $Q$ ravni $\\beta$.",
+    "check": "prava $a$",
     "explanation": "Tačka $P$ pripada ravni $\\alpha$ jer leži na pravoj $a$, a pripada i ravni $\\beta$ jer leži na pravoj $c$. Tačka $Q$ leži na $a$ i pripada ravni $\\beta$ po uslovu, pa je takođe zajednička. Dve različite zajedničke tačke određuju pravu $a$, koja je zato presek ravni. Ravan $\\beta$ nije ista kao $\\alpha$, jer sadrži pravu $c$ koja ne leži u $\\alpha$."
   },
   {
@@ -485,28 +459,24 @@
     "topic": "mat-ortogonalna-projekcija",
     "level": "basic",
     "type": "choice",
-    "prompt": "Duž $AB$ duga $10$ cm ne leži u ravni $\\alpha$, nije paralelna s njom niti je normalna na nju. Koje tvrđenje važi za dužinu njene ortogonalne projekcije na ravan $\\alpha$?",
+    "prompt": "Duži $AB$, $CD$ i $EF$ duge su po $10$ cm i ne leže u ravni $\\alpha$. Duž $AB$ je paralelna ravni $\\alpha$, duž $CD$ je normalna na nju, a duž $EF$ nije ni paralelna ni normalna na nju. Čija je ortogonalna projekcija na ravan $\\alpha$ duž kraća od $10$ cm?",
     "choices": [
       {
         "id": "a",
-        "text": "jednaka je $10$ cm, jer ortogonalna projekcija ne menja dužinu duži"
+        "text": "duži $AB$"
       },
       {
         "id": "b",
-        "text": "duža je od $10$ cm, jer se senka kose duži na ravni izdužuje"
+        "text": "duži $EF$"
       },
       {
         "id": "c",
-        "text": "kraća je od $10$ cm, jer je jednaka kateti trougla s hipotenuzom $AB$"
-      },
-      {
-        "id": "d",
-        "text": "jednaka je $0$ cm, jer se duž koja nije paralelna ravni projektuje u tačku"
+        "text": "duži $CD$"
       }
     ],
-    "answer": "c",
-    "check": "kraća je od $10$ cm, jer je jednaka kateti trougla s hipotenuzom $AB$",
-    "explanation": "Duž koja je paralelna ravni projektuje se u duž iste dužine, a duž koja je normalna na ravan u tačku. Duž $AB$ nije ni jedno ni drugo, pa je njena projekcija jednaka kateti pravouglog trougla čija je hipotenuza $AB$, dakle kraća je od $10$ cm."
+    "answer": "b",
+    "check": "duži $EF$",
+    "explanation": "Duž $AB$, paralelna ravni, projektuje se u duž iste dužine, $10$ cm, a duž $CD$, normalna na ravan, u tačku. Projekcija kose duži $EF$ jednaka je kateti pravouglog trougla čija je hipotenuza $EF$, pa je to duž kraća od $10$ cm."
   },
   {
     "id": "mat-ortogonalna-projekcija-q3",
@@ -633,28 +603,28 @@
     "topic": "mat-poliedar",
     "level": "basic",
     "type": "choice",
-    "prompt": "Koje od navedenih tela jeste poliedar?",
+    "prompt": "Marko drži loptu, Ivan valjak, Ana kocku, a Jelena kupu. Ko od njih drži poliedar?",
     "choices": [
       {
         "id": "a",
-        "text": "valjak"
+        "text": "Marko"
       },
       {
         "id": "b",
-        "text": "lopta"
+        "text": "Ivan"
       },
       {
         "id": "c",
-        "text": "kocka"
+        "text": "Ana"
       },
       {
         "id": "d",
-        "text": "kupa"
+        "text": "Jelena"
       }
     ],
     "answer": "c",
-    "check": "kocka",
-    "explanation": "Poliedar je telo oivičeno ravnim stranicama, mnogouglima. Kocka ima šest kvadratnih stranica, pa je poliedar, a valjak, lopta i kupa imaju zakrivljene površine."
+    "check": "Ana",
+    "explanation": "Poliedar je telo oivičeno ravnim stranicama, mnogouglima. Anina kocka ima šest kvadratnih stranica, pa je poliedar, a lopta, valjak i kupa imaju zakrivljene površine."
   },
   {
     "id": "mat-poliedar-q3",

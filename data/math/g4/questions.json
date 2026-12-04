@@ -163,28 +163,28 @@
     "topic": "mat-pismeno-deljenje",
     "level": "basic",
     "type": "choice",
-    "prompt": "Mila je pismeno podelila $936 : 24$ i dobila $39$. Kako može da proveri rezultat?",
+    "prompt": "Mila je pismeno podelila $936 : 24$ i dobila $39$. Drugari predlažu kako da proveri rezultat. Ana računa $39 + 24$, Boban $936 \\cdot 24$, Ceca $39 \\cdot 24$, a Dejan $936 + 24$. Čiji predlog je dobra provera?",
     "choices": [
       {
         "id": "a",
-        "text": "Sabiranjem količnika i delioca"
+        "text": "Anin"
       },
       {
         "id": "b",
-        "text": "Množenjem deljenika i delioca"
+        "text": "Bobanov"
       },
       {
         "id": "c",
-        "text": "Sabiranjem deljenika i delioca"
+        "text": "Cecin"
       },
       {
         "id": "d",
-        "text": "Množenjem količnika i delioca"
+        "text": "Dejanov"
       }
     ],
-    "answer": "d",
-    "check": "Množenjem količnika i delioca",
-    "explanation": "Količnik pomnoži deliocem: $39 \\cdot 24 = 936$. Dobija se deljenik, pa je rezultat tačan."
+    "answer": "c",
+    "check": "Cecin",
+    "explanation": "Deljenje se proverava množenjem količnika i delioca: $39 \\cdot 24 = 936$. Dobija se deljenik, pa je rezultat tačan. To je Cecin predlog."
   },
   {
     "id": "mat-pismeno-deljenje-q3",
@@ -895,28 +895,28 @@
     "topic": "mat-kvadar-i-kocka",
     "level": "basic",
     "type": "choice",
-    "prompt": "Čime se kocka razlikuje od kvadra?",
+    "prompt": "Četiri kutije imaju oblik kvadra. Dužina, širina i visina su: Anina $4$ cm, $4$ cm, $7$ cm; Bojanina $5$ cm, $5$ cm, $5$ cm; Cecina $6$ cm, $6$ cm, $3$ cm; Dejanina $5$ cm, $5$ cm, $6$ cm. Koja kutija je kocka?",
     "choices": [
       {
         "id": "a",
-        "text": "Kocka ima $8$ temena."
+        "text": "Anina"
       },
       {
         "id": "b",
-        "text": "Sve strane kocke su kvadrati."
+        "text": "Bojanina"
       },
       {
         "id": "c",
-        "text": "Kocka ima $12$ ivica."
+        "text": "Cecina"
       },
       {
         "id": "d",
-        "text": "Naspramne strane kocke su jednake."
+        "text": "Dejanina"
       }
     ],
     "answer": "b",
-    "check": "Sve strane kocke su kvadrati.",
-    "explanation": "Kocka i kvadar imaju jednako strana, ivica i temena, a naspramne strane su im jednake. Kocka je kvadar kome su sve ivice jednake, pa su samo kod nje sve strane kvadrati."
+    "check": "Bojanina",
+    "explanation": "Kocka je kvadar kome su sve ivice jednake, pa su mu sve strane kvadrati. Samo Bojanina kutija ima dužinu, širinu i visinu po $5$ cm. Ostale imaju samo dve jednake mere, pa su im samo neke strane kvadrati."
   },
   {
     "id": "mat-kvadar-i-kocka-q3",

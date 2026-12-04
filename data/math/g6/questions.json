@@ -513,29 +513,11 @@
     "id": "mat-zadaci-izrazom-jednacinom-ili-nejednacinom-q2",
     "topic": "mat-zadaci-izrazom-jednacinom-ili-nejednacinom",
     "level": "basic",
-    "type": "choice",
-    "prompt": "U prodavnici jedna sveska košta $x$ dinara. Ana je kupila $4$ sveske i lenjir od $50$ dinara. Koji izraz pokazuje koliko je Ana platila?",
-    "choices": [
-      {
-        "id": "a",
-        "text": "$x + 4 + 50$"
-      },
-      {
-        "id": "b",
-        "text": "$4 \\cdot (x + 50)$"
-      },
-      {
-        "id": "c",
-        "text": "$4 \\cdot x + 50$"
-      },
-      {
-        "id": "d",
-        "text": "$50 \\cdot x + 4$"
-      }
-    ],
-    "answer": "c",
-    "check": "4 \\cdot x + 50",
-    "explanation": "Četiri sveske po $x$ dinara koštaju $4 \\cdot x$ dinara, a lenjir još $50$ dinara, pa je Ana platila $4 \\cdot x + 50$ dinara. Sabrati broj sveski s cenom lenjira, pomnožiti lenjir sa svakom sveskom ili zameniti uloge brojeva ne odgovara priči."
+    "type": "numeric",
+    "prompt": "U prodavnici jedna sveska košta $x$ dinara. Ana je kupila $4$ sveske i lenjir od $50$ dinara i platila ukupno $290$ dinara. Zapiši izraz za ono što je Ana platila, izjednači ga sa $290$ i nađi $x$. Upiši broj dinara.",
+    "answer": "60",
+    "check": "(/ (- 290 50) 4)",
+    "explanation": "Četiri sveske po $x$ dinara koštaju $4 \\cdot x$ dinara, a lenjir još $50$ dinara, pa je $4 \\cdot x + 50 = 290$. Tada je $4 \\cdot x = 240$ i $x = 60$. Sveska košta $60$ dinara."
   },
   {
     "id": "mat-zadaci-izrazom-jednacinom-ili-nejednacinom-q3",

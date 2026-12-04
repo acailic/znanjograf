@@ -132,19 +132,19 @@
     "choices": [
       {
         "id": "a",
-        "text": "$602 + 175 = 777$"
+        "text": "$602 + 175$"
       },
       {
         "id": "b",
-        "text": "$427 + 175 = 602$"
+        "text": "$427 + 602$"
       },
       {
         "id": "c",
-        "text": "$427 + 602 = 1029$"
+        "text": "$427 + 175$"
       }
     ],
-    "answer": "b",
-    "check": "427 + 175 = 602",
+    "answer": "c",
+    "check": "$427 + 175$",
     "explanation": "Rezultat oduzimanja proverava se sabiranjem: $427 + 175 = 602$. Kad se dobije broj od kog se oduzimalo, rezultat je tačan."
   },
   {
@@ -166,18 +166,22 @@
     "choices": [
       {
         "id": "a",
-        "text": "$340$"
+        "text": "$3400$"
       },
       {
         "id": "b",
-        "text": "$430$"
+        "text": "$44$"
       },
       {
         "id": "c",
-        "text": "$304$"
+        "text": "$340$"
+      },
+      {
+        "id": "d",
+        "text": "$3410$"
       }
     ],
-    "answer": "a",
+    "answer": "c",
     "check": "(* 34 10)",
     "explanation": "Kad se broj pomnoži sa $10$, na kraju mu se dopiše nula: $34 \\cdot 10 = 340$."
   },
@@ -540,18 +544,22 @@
     "choices": [
       {
         "id": "a",
-        "text": "$x + 50 = 200$"
+        "text": "$3 \\cdot (x + 50) = 200$"
       },
       {
         "id": "b",
-        "text": "$3 \\cdot x + 50 = 200$"
+        "text": "$x + 50 = 200$"
       },
       {
         "id": "c",
         "text": "$3 \\cdot 50 + x = 200$"
+      },
+      {
+        "id": "d",
+        "text": "$3 \\cdot x + 50 = 200$"
       }
     ],
-    "answer": "b",
+    "answer": "d",
     "check": "3 \\cdot x + 50 = 200",
     "explanation": "Jedna sveska je $x$ dinara. Tri sveske stoje $3 \\cdot x$ dinara, a sa bojicama od $50$ dinara to je ukupno $200$ dinara: $3 \\cdot x + 50 = 200$."
   },
@@ -653,24 +661,10 @@
     "id": "mat-uporedjivanje-razlomaka-q3",
     "topic": "mat-uporedjivanje-razlomaka",
     "level": "standard",
-    "type": "choice",
-    "prompt": "Ana je pojela polovinu čokolade, Luka $\\frac{3}{8}$ iste čokolade, a Mila $\\frac{1}{8}$. Koji deo čokolade je pojeo onaj ko je pojeo najviše?",
-    "choices": [
-      {
-        "id": "a",
-        "text": "$\\frac{3}{8}$"
-      },
-      {
-        "id": "b",
-        "text": "$\\frac{1}{2}$"
-      },
-      {
-        "id": "c",
-        "text": "$\\frac{1}{8}$"
-      }
-    ],
-    "answer": "b",
-    "check": "\\frac{1}{2}",
+    "type": "numeric",
+    "prompt": "Ana je pojela polovinu čokolade, Luka $\\frac{3}{8}$ iste čokolade, a Mila $\\frac{1}{8}$. Koji deo čokolade je pojeo onaj ko je pojeo najviše? Upiši razlomak.",
+    "answer": "1/2",
+    "check": "(/ 1 2)",
     "explanation": "Polovina čokolade je $\\frac{4}{8}$: od $8$ jednakih delova polovina ih je $4$. Razlomci $\\frac{4}{8}$, $\\frac{3}{8}$ i $\\frac{1}{8}$ imaju isti imenilac, pa se porede brojioci: $4 > 3 > 1$. Najviše je pojeo onaj ko je pojeo polovinu, to jest $\\frac{1}{2}$ čokolade."
   },
   {
@@ -686,18 +680,23 @@
       },
       {
         "id": "b",
-        "text": "Najviše Ana, najmanje Mila"
+        "text": "Najviše Luka, najmanje Ana"
       },
       {
         "id": "c",
         "text": "Najviše Ana, najmanje Luka"
+      },
+      {
+        "id": "d",
+        "text": "Najviše Luka, najmanje Mila"
       }
     ],
     "answer": "c",
     "check": "Najviše Ana, najmanje Luka",
     "explanation": "Ana je od $8$ delova ostavila $8 - 5 = 3$ dela, pa je Mila pojela $\\frac{3}{8}$ svoje čokolade. Imenioci su jednaki, pa se porede brojioci: $2 < 3 < 5$. Najviše delova svoje čokolade pojela je Ana, a najmanje Luka.",
     "points_to": {
-      "a": "mat-razlomci-oblika-m-preko-n"
+      "a": "mat-razlomci-oblika-m-preko-n",
+      "d": "mat-razlomci-oblika-m-preko-n"
     }
   },
   {
@@ -1053,7 +1052,11 @@
       },
       {
         "id": "c",
-        "text": "stranica ugla"
+        "text": "središte ugla"
+      },
+      {
+        "id": "d",
+        "text": "luk ugla"
       }
     ],
     "answer": "b",
@@ -1299,23 +1302,23 @@
     "choices": [
       {
         "id": "a",
-        "text": "naspramne stranice"
+        "text": "dve duže su jednake, a dve kraće nisu"
       },
       {
         "id": "b",
-        "text": "susedne stranice"
+        "text": "dve duže su jednake i dve kraće su jednake"
       },
       {
         "id": "c",
-        "text": "sve četiri stranice"
+        "text": "dve kraće su jednake, a dve duže nisu"
       },
       {
         "id": "d",
-        "text": "samo duže stranice"
+        "text": "sve četiri stranice su međusobno jednake"
       }
     ],
-    "answer": "a",
-    "check": "naspramne stranice",
+    "answer": "b",
+    "check": "dve duže su jednake i dve kraće su jednake",
     "explanation": "Dve duže stranice dugačke su po $7\\text{ cm}$, a dve kraće po $4\\text{ cm}$. Jednake su i dve duže i dve kraće: to su stranice koje leže jedna naspram druge.",
     "figure": {
       "kind": "polygon",
@@ -1367,20 +1370,24 @@
     "choices": [
       {
         "id": "a",
-        "text": "kvadrat ima sve stranice jednake, a pravougaonik samo dve"
+        "text": "kvadrat ima naspramne stranice jednake"
       },
       {
         "id": "b",
-        "text": "kvadrat ima sve stranice jednake, a pravougaonik samo naspramne"
+        "text": "kvadrat ima sva četiri ugla jednaka"
       },
       {
         "id": "c",
-        "text": "kvadrat ima sve stranice jednake, a pravougaonik sve četiri"
+        "text": "kvadrat ima naspramne uglove jednake"
+      },
+      {
+        "id": "d",
+        "text": "kvadrat ima sve četiri stranice jednake"
       }
     ],
-    "answer": "b",
-    "check": "kvadrat ima sve stranice jednake, a pravougaonik samo naspramne",
-    "explanation": "Pravougaonik ima jednake samo naspramne stranice. Kvadrat je pravougaonik kome su jednake sve četiri stranice."
+    "answer": "d",
+    "check": "kvadrat ima sve četiri stranice jednake",
+    "explanation": "I pravougaonik ima jednake naspramne stranice i jednake uglove, jer su mu sva četiri ugla prava. Kvadrat se od njega razlikuje time što su mu jednake sve četiri stranice."
   },
   {
     "id": "mat-osobine-pravougaonika-i-kvadrata-q3",
@@ -1483,7 +1490,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "samo lenjirom"
+        "text": "lenjirom i trougaonikom"
       },
       {
         "id": "b",
@@ -1491,7 +1498,7 @@
       },
       {
         "id": "c",
-        "text": "samo šestarom"
+        "text": "šestarom i trougaonikom"
       }
     ],
     "answer": "b",
@@ -1507,18 +1514,22 @@
     "choices": [
       {
         "id": "a",
-        "text": "može, jer je $3 + 6$ više od $2$"
+        "text": "može, jer je $2 + 3$ manje od $6$"
       },
       {
         "id": "b",
-        "text": "ne može, jer je $2 + 3$ manje od $6$"
+        "text": "ne može, jer je $3 + 6$ više od $2$"
       },
       {
         "id": "c",
-        "text": "može, jer tri duži uvek čine trougao"
+        "text": "može, jer je $3 + 6$ više od $2$"
+      },
+      {
+        "id": "d",
+        "text": "ne može, jer je $2 + 3$ manje od $6$"
       }
     ],
-    "answer": "b",
+    "answer": "d",
     "check": "ne može, jer je $2 + 3$ manje od $6$",
     "explanation": "Trougao se može sastaviti samo ako je zbir dve kraće stranice veći od treće. Ovde je $2 + 3 = 5$, a $5$ je manje od $6$, pa se trougao ne može sastaviti."
   },
@@ -1541,7 +1552,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "$3\\text{ cm}$, $4\\text{ cm}$ i $8\\text{ cm}$"
+        "text": "$4\\text{ cm}$, $8\\text{ cm}$ i $12\\text{ cm}$"
       },
       {
         "id": "b",
@@ -1553,12 +1564,12 @@
       },
       {
         "id": "d",
-        "text": "$3\\text{ cm}$, $4\\text{ cm}$ i $12\\text{ cm}$"
+        "text": "$3\\text{ cm}$, $9\\text{ cm}$ i $12\\text{ cm}$"
       }
     ],
     "answer": "c",
     "check": "$4\\text{ cm}$, $8\\text{ cm}$ i $9\\text{ cm}$",
-    "explanation": "Proveri zbir dva kraća štapića. Kod $4\\text{ cm}$, $8\\text{ cm}$ i $9\\text{ cm}$ je $4 + 8 = 12$, a $12$ je više od $9$, pa trougao može da se složi. Kod ostalih ponuda taj zbir je manji od trećeg štapića."
+    "explanation": "Proveri zbir dva kraća štapića. Kod $4\\text{ cm}$, $8\\text{ cm}$ i $9\\text{ cm}$ je $4 + 8 = 12$, a $12$ je više od $9$, pa trougao može da se složi. Kod ostalih ponuda taj zbir je jednak trećem štapiću ili manji od njega, pa se krajevi ne sastaju."
   },
   {
     "id": "mat-jedinice-mase-q1",
@@ -1687,22 +1698,22 @@
     "choices": [
       {
         "id": "a",
-        "text": "$20$"
+        "text": "$2000$"
       },
       {
         "id": "b",
-        "text": "$200$"
-      },
-      {
-        "id": "c",
         "text": "$100$"
       },
       {
+        "id": "c",
+        "text": "$1000$"
+      },
+      {
         "id": "d",
-        "text": "$2000$"
+        "text": "$200$"
       }
     ],
-    "answer": "b",
+    "answer": "d",
     "check": "(* 2 100)",
     "explanation": "U $1\\text{ l}$ ima $100\\text{ cl}$. Dva puta po $100$ je $200$, pa $2\\text{ l}$ ima $200$ centilitara."
   },
@@ -1735,15 +1746,19 @@
     "choices": [
       {
         "id": "a",
-        "text": "$60$"
+        "text": "$18$"
       },
       {
         "id": "b",
-        "text": "$120$"
+        "text": "$300$"
       },
       {
         "id": "c",
         "text": "$180$"
+      },
+      {
+        "id": "d",
+        "text": "$30$"
       }
     ],
     "answer": "c",

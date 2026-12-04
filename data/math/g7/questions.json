@@ -61,65 +61,42 @@
     "id": "mat-jednacina-x2-jednako-a-q1",
     "topic": "mat-jednacina-x2-jednako-a",
     "level": "basic",
-    "type": "choice",
-    "prompt": "Koja su rešenja jednačine $x^2 = 36$?",
-    "choices": [
-      {
-        "id": "a",
-        "text": "$x = 18$ ili $x = -18$"
-      },
-      {
-        "id": "b",
-        "text": "$x = 6$"
-      },
-      {
-        "id": "c",
-        "text": "$x = 6$ ili $x = -6$"
-      },
-      {
-        "id": "d",
-        "text": "$x = 18$"
-      }
-    ],
-    "answer": "c",
-    "check": "$x = 6$ ili $x = -6$",
-    "explanation": "I $6^2 = 36$ i $(-6)^2 = 36$, pa jednačina ima dva rešenja: $6$ i $-6$.",
-    "points_to": {
-      "a": "mat-kvadrat-racionalnog-broja",
-      "b": "mat-kvadrat-racionalnog-broja",
-      "d": "mat-kvadrat-racionalnog-broja"
-    }
+    "type": "numeric",
+    "prompt": "Jednačina $x^2 = 36$ ima dva rešenja. Upiši manje od njih.",
+    "answer": "-6",
+    "check": "(- 0 (sqrt 36))",
+    "explanation": "I $6^2 = 36$ i $(-6)^2 = 36$, pa jednačina ima dva rešenja: $6$ i $-6$. Manje od njih je $-6$."
   },
   {
     "id": "mat-jednacina-x2-jednako-a-q2",
     "topic": "mat-jednacina-x2-jednako-a",
     "level": "basic",
     "type": "choice",
-    "prompt": "Da li jednačina $x^2 = 3$ ima rešenja među racionalnim brojevima?",
+    "prompt": "Učenici su se pitali da li jednačina $x^2 = 3$ ima rešenja među racionalnim brojevima. Ana kaže: „Ima: rešenja $\\sqrt{3}$ i $-\\sqrt{3}$ su racionalni brojevi.“ Boris kaže: „Ima: rešenja $1{,}5$ i $-1{,}5$ su racionalni brojevi.“ Vesna kaže: „Nema: rešenja $\\sqrt{3}$ i $-\\sqrt{3}$ su iracionalni brojevi.“ Goran kaže: „Nema: broj $3$ nije kvadrat, pa jednačina nema rešenja.“ Ko je u pravu?",
     "choices": [
       {
         "id": "a",
-        "text": "Ima: rešenja $\\sqrt{3}$ i $-\\sqrt{3}$ su racionalni brojevi."
+        "text": "Ana"
       },
       {
         "id": "b",
-        "text": "Nema: rešenja $\\sqrt{3}$ i $-\\sqrt{3}$ su iracionalni brojevi."
+        "text": "Boris"
       },
       {
         "id": "c",
-        "text": "Ima: rešenja $1{,}5$ i $-1{,}5$ su racionalni brojevi."
+        "text": "Vesna"
       },
       {
         "id": "d",
-        "text": "Nema: broj $3$ nije kvadrat, pa jednačina nema rešenja."
+        "text": "Goran"
       }
     ],
-    "answer": "b",
-    "check": "Nema: rešenja $\\sqrt{3}$ i $-\\sqrt{3}$ su iracionalni brojevi.",
+    "answer": "c",
+    "check": "Vesna",
     "explanation": "Jednačina $x^2 = a$ ima racionalna rešenja samo kad je $a$ kvadrat racionalnog broja. Broj $3$ nije kvadrat nijednog racionalnog broja, pa su rešenja $x = \\sqrt{3}$ i $x = -\\sqrt{3}$ iracionalni brojevi.",
     "points_to": {
       "a": "mat-kvadrat-racionalnog-broja",
-      "c": "mat-kvadrat-racionalnog-broja",
+      "b": "mat-kvadrat-racionalnog-broja",
       "d": "mat-kvadrat-racionalnog-broja"
     }
   },
@@ -148,27 +125,27 @@
     "topic": "mat-realni-brojevi",
     "level": "basic",
     "type": "choice",
-    "prompt": "Koji od ponuđenih brojeva je iracionalan?",
+    "prompt": "Dati su brojevi $p = \\sqrt{2{,}25}$, $q = \\frac{22}{7}$, $r = \\sqrt{7}$ i $s = \\sqrt{0{,}49}$. Koji od njih je iracionalan?",
     "choices": [
       {
         "id": "a",
-        "text": "$\\sqrt{2{,}25}$"
+        "text": "$p$"
       },
       {
         "id": "b",
-        "text": "$\\frac{22}{7}$"
+        "text": "$q$"
       },
       {
         "id": "c",
-        "text": "$\\sqrt{7}$"
+        "text": "$r$"
       },
       {
         "id": "d",
-        "text": "$\\sqrt{0{,}49}$"
+        "text": "$s$"
       }
     ],
     "answer": "c",
-    "check": "\\sqrt{7}",
+    "check": "$r$",
     "explanation": "$2^2 = 4$, a $3^2 = 9$, pa $7$ nije kvadrat nijednog prirodnog broja. Kvadratni koren prirodnog broja koji nije kvadrat prirodnog broja nije racionalan, pa je $\\sqrt{7}$ iracionalan. Racionalni su $\\sqrt{2{,}25} = 1{,}5$, $\\sqrt{0{,}49} = 0{,}7$ i razlomak $\\frac{22}{7}$."
   },
   {
@@ -808,22 +785,18 @@
     "choices": [
       {
         "id": "a",
-        "text": "Ugao nije pravi, jer zbir kraćih letvica nije jednak najdužoj letvici."
-      },
-      {
-        "id": "b",
         "text": "Ugao je pravi, jer je zbir kvadrata kraćih letvica jednak kvadratu najduže."
       },
       {
-        "id": "c",
-        "text": "Ugao nije pravi, jer je zbir kvadrata kraćih letvica veći od kvadrata najduže."
+        "id": "b",
+        "text": "Ugao je oštar, jer je zbir kvadrata kraćih letvica veći od kvadrata najduže."
       },
       {
-        "id": "d",
-        "text": "Ugao je pravi, jer je zbir kraćih letvica veći od najduže letvice."
+        "id": "c",
+        "text": "Ugao je tup, jer je zbir kvadrata kraćih letvica manji od kvadrata najduže."
       }
     ],
-    "answer": "b",
+    "answer": "a",
     "check": "Ugao je pravi, jer je zbir kvadrata kraćih letvica jednak kvadratu najduže.",
     "explanation": "Obrat Pitagorine teoreme poredi kvadrate stranica: $8^2 + 15^2 = 64 + 225 = 289$ i $17^2 = 289$. Zbir kvadrata kraćih stranica jednak je kvadratu najduže, pa je trougao pravougli."
   },
@@ -841,29 +814,12 @@
     "id": "mat-pitagorina-teorema-q4",
     "topic": "mat-pitagorina-teorema",
     "level": "standard",
-    "type": "choice",
-    "prompt": "Zmaj ima oblik trougla $ABC$ s osnovicom $BC$. Preko njega ide letvica $MN$ paralelna s osnovicom; ona seče strane $AB$ i $AC$ u tačkama $M$ i $N$. Ugao $AMN$ iznosi $31^\\circ$, a ugao pri temenu $A$ iznosi $59^\\circ$. Stranice $AC$ i $BC$ dugačke su $3$ m, odnosno $5$ m. Koji iskaz o dužini stranice $AB$ je tačan?",
-    "choices": [
-      {
-        "id": "a",
-        "text": "Dužina $AB$ je $\\sqrt{34}$ m."
-      },
-      {
-        "id": "b",
-        "text": "Dužina $AB$ je $4$ m."
-      },
-      {
-        "id": "c",
-        "text": "Dužina $AB$ je $8$ m."
-      },
-      {
-        "id": "d",
-        "text": "Dužina $AB$ je $2$ m."
-      }
-    ],
-    "answer": "a",
-    "check": "Dužina $AB$ je $\\sqrt{34}$ m.",
-    "explanation": "Letvica $MN$ je paralelna s $BC$, pa su uglovi $AMN$ i $ABC$ saglasni i jednaki: oba iznose $31^\\circ$. Treći ugao je $180^\\circ - 59^\\circ - 31^\\circ = 90^\\circ$, pa je $AB$ hipotenuza. Zato je $AB = \\sqrt{3^2 + 5^2} = \\sqrt{34}$ m."
+    "type": "numeric",
+    "prompt": "Zmaj ima oblik trougla $ABC$ s osnovicom $BC$. Preko njega ide letvica $MN$ paralelna s osnovicom; ona seče strane $AB$ i $AC$ u tačkama $M$ i $N$. Ugao $AMN$ iznosi $31^\\circ$, a ugao pri temenu $A$ iznosi $59^\\circ$. Stranice $AC$ i $BC$ dugačke su $3$ m, odnosno $5$ m. Kolika je stranica $AB$? Upiši broj metara zaokružen na dve decimale.",
+    "answer": "5.83",
+    "check": "(round (sqrt (+ (pow 3 2) (pow 5 2))) 2)",
+    "explanation": "Letvica $MN$ je paralelna s $BC$, pa su uglovi $AMN$ i $ABC$ saglasni i jednaki: oba iznose $31^\\circ$. Treći ugao je $180^\\circ - 59^\\circ - 31^\\circ = 90^\\circ$, pa je $AB$ hipotenuza. Zato je $AB = \\sqrt{3^2 + 5^2} = \\sqrt{34} \\approx 5{,}83$ m.",
+    "round_to": 2
   },
   {
     "id": "mat-konstrukcija-kvadratnih-korena-q1",
@@ -884,22 +840,22 @@
     "choices": [
       {
         "id": "a",
-        "text": "Duga je $3$."
+        "text": "Duga je $5$."
       },
       {
         "id": "b",
-        "text": "Duga je $1 + \\sqrt{2}$."
+        "text": "Duga je $\\sqrt{3}$."
       },
       {
         "id": "c",
-        "text": "Duga je $\\sqrt{3}$."
+        "text": "Duga je $3$."
       },
       {
         "id": "d",
         "text": "Duga je $\\sqrt{5}$."
       }
     ],
-    "answer": "c",
+    "answer": "b",
     "check": "Duga je $\\sqrt{3}$.",
     "explanation": "Nova duž je hipotenuza pravouglog trougla s katetama $\\sqrt{2}$ i $1$. Pošto je $\\left(\\sqrt{2}\\right)^2 = 2$, ona je duga $\\sqrt{2 + 1} = \\sqrt{3}$."
   },
@@ -1277,22 +1233,22 @@
     "choices": [
       {
         "id": "a",
-        "text": "$3x(2x + 9)$"
+        "text": "$3x(2x^2 + 3)$"
       },
       {
         "id": "b",
-        "text": "$3x(2x + 3)$"
+        "text": "$3x(2x + 9)$"
       },
       {
         "id": "c",
-        "text": "$3(2x^2 + 3x)$"
+        "text": "$3x(2x^2 + 9)$"
       },
       {
         "id": "d",
-        "text": "$3(2x^2 + 9x)$"
+        "text": "$3x(2x + 3)$"
       }
     ],
-    "answer": "b",
+    "answer": "d",
     "check": "3x(2x + 3)",
     "explanation": "Najveći zajednički delilac brojeva $6$ i $9$ je $3$, a svaki član ima i $x$. Zato je $6x^2 + 9x = 3x \\cdot 2x + 3x \\cdot 3 = 3x(2x + 3)$."
   },
@@ -1305,22 +1261,22 @@
     "choices": [
       {
         "id": "a",
-        "text": "$(x - 18)(x + 18)$"
-      },
-      {
-        "id": "b",
-        "text": "$(x - 6)(x + 6)$"
-      },
-      {
-        "id": "c",
         "text": "$(x - 6)(x - 6)$"
       },
       {
+        "id": "b",
+        "text": "$(6 - x)(6 + x)$"
+      },
+      {
+        "id": "c",
+        "text": "$(x + 6)(x + 6)$"
+      },
+      {
         "id": "d",
-        "text": "$(x - 18)(x - 18)$"
+        "text": "$(x - 6)(x + 6)$"
       }
     ],
-    "answer": "b",
+    "answer": "d",
     "check": "(x - 6)(x + 6)",
     "explanation": "$x^2 - 36$ je razlika kvadrata, jer je $36 = 6^2$. Zato je $x^2 - 36 = (x - 6)(x + 6)$."
   },
@@ -2089,23 +2045,23 @@
     "choices": [
       {
         "id": "a",
-        "text": "Po stavu $SUS$: jednake su stranice $AH$ i $AK$, jednaki su uglovi pri $A$, a stranica $AP$ je zajednička."
+        "text": "Po stavu $SSU$."
       },
       {
         "id": "b",
-        "text": "Po stavu $SSS$: jednake su stranice $AH$ i $AK$, jednake su stranice $PH$ i $PK$, a stranica $AP$ je zajednička."
+        "text": "Po stavu $UUS$."
       },
       {
         "id": "c",
-        "text": "Po stavu $SSU$: jednake su stranice $PH$ i $PK$, pravi su uglovi pri $H$ i $K$, a stranica $AP$ je zajednička."
+        "text": "Po stavu $SUS$."
       },
       {
         "id": "d",
-        "text": "Po stavu $UUS$: jednaki su uglovi pri $A$, pravi su uglovi pri $H$ i $K$, a stranica $AP$ je zajednička."
+        "text": "Po stavu $SSS$."
       }
     ],
-    "answer": "d",
-    "check": "Po stavu $UUS$: jednaki su uglovi pri $A$, pravi su uglovi pri $H$ i $K$, a stranica $AP$ je zajednička.",
+    "answer": "b",
+    "check": "Po stavu $UUS$.",
     "explanation": "Simetrala deli ugao pri $A$ na dva jednaka ugla, uglovi pri $H$ i $K$ su pravi, a stranica $AP$ je zajednička. Po stavu $UUS$ trouglovi $APH$ i $APK$ su podudarni, pa su im jednake i odgovarajuće stranice $PH$ i $PK$."
   },
   {

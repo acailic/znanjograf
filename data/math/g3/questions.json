@@ -128,24 +128,24 @@
     "topic": "mat-pismeno-oduzimanje",
     "level": "standard",
     "type": "choice",
-    "prompt": "Mila je pismeno izračunala $602 - 175 = 427$. Kojim sabiranjem može da proveri rezultat?",
+    "prompt": "Mila je pismeno izračunala $602 - 175 = 427$. Rezultat proveravaju troje dece: Jana sabira $602 + 175$, Luka sabira $427 + 175$, a Sara sabira $427 + 602$. Ko proverava rezultat na pravi način?",
     "choices": [
       {
         "id": "a",
-        "text": "$602 + 175$"
+        "text": "Jana"
       },
       {
         "id": "b",
-        "text": "$427 + 602$"
+        "text": "Luka"
       },
       {
         "id": "c",
-        "text": "$427 + 175$"
+        "text": "Sara"
       }
     ],
-    "answer": "c",
-    "check": "$427 + 175$",
-    "explanation": "Rezultat oduzimanja proverava se sabiranjem: $427 + 175 = 602$. Kad se dobije broj od kog se oduzimalo, rezultat je tačan."
+    "answer": "b",
+    "check": "Luka",
+    "explanation": "Rezultat oduzimanja proverava se sabiranjem razlike i broja koji se oduzima: $427 + 175 = 602$. To radi Luka; kad se dobije broj od kog se oduzimalo, rezultat je tačan."
   },
   {
     "id": "mat-mnozenje-jednocifrenim-brojem-q1",
@@ -161,27 +161,9 @@
     "id": "mat-mnozenje-jednocifrenim-brojem-q2",
     "topic": "mat-mnozenje-jednocifrenim-brojem",
     "level": "basic",
-    "type": "choice",
-    "prompt": "Izračunaj: $34 \\cdot 10$.",
-    "choices": [
-      {
-        "id": "a",
-        "text": "$3400$"
-      },
-      {
-        "id": "b",
-        "text": "$44$"
-      },
-      {
-        "id": "c",
-        "text": "$340$"
-      },
-      {
-        "id": "d",
-        "text": "$3410$"
-      }
-    ],
-    "answer": "c",
+    "type": "numeric",
+    "prompt": "Izračunaj: $34 \\cdot 10$. Upiši rezultat ciframa.",
+    "answer": "340",
     "check": "(* 34 10)",
     "explanation": "Kad se broj pomnoži sa $10$, na kraju mu se dopiše nula: $34 \\cdot 10 = 340$."
   },
@@ -273,23 +255,9 @@
     "id": "mat-najbliza-desetica-i-stotina-q2",
     "topic": "mat-najbliza-desetica-i-stotina",
     "level": "basic",
-    "type": "choice",
-    "prompt": "Koja je stotina najbliža broju $762$?",
-    "choices": [
-      {
-        "id": "a",
-        "text": "$700$"
-      },
-      {
-        "id": "b",
-        "text": "$800$"
-      },
-      {
-        "id": "c",
-        "text": "$1000$"
-      }
-    ],
-    "answer": "b",
+    "type": "numeric",
+    "prompt": "Koja je stotina najbliža broju $762$? Upiši je ciframa.",
+    "answer": "800",
     "check": "800",
     "explanation": "Broj $762$ nalazi se između $700$ i $800$. Od $700$ je udaljen $62$, a od $800$ samo $38$, pa mu je bliža stotina $800$."
   },
@@ -540,28 +508,28 @@
     "topic": "mat-zadaci-sa-izrazom-ili-jednacinom",
     "level": "standard",
     "type": "choice",
-    "prompt": "Mila je platila $3$ iste sveske i bojice od $50$ dinara. Ukupno je platila $200$ dinara. Cenu jedne sveske označila je s $x$. Kojom jednačinom se zadatak rešava?",
+    "prompt": "Mila je platila $3$ iste sveske i bojice od $50$ dinara, ukupno $200$ dinara. Cena jedne sveske je $x$ dinara. Jednačine su napisali: Ana $3 \\cdot (x + 50) = 200$, Bojan $x + 50 = 200$, Vesna $3 \\cdot x + 50 = 200$, Goran $3 \\cdot 50 + x = 200$. Ko je napisao jednačinu kojom se zadatak rešava?",
     "choices": [
       {
         "id": "a",
-        "text": "$3 \\cdot (x + 50) = 200$"
+        "text": "Ana"
       },
       {
         "id": "b",
-        "text": "$x + 50 = 200$"
+        "text": "Bojan"
       },
       {
         "id": "c",
-        "text": "$3 \\cdot 50 + x = 200$"
+        "text": "Vesna"
       },
       {
         "id": "d",
-        "text": "$3 \\cdot x + 50 = 200$"
+        "text": "Goran"
       }
     ],
-    "answer": "d",
-    "check": "3 \\cdot x + 50 = 200",
-    "explanation": "Jedna sveska je $x$ dinara. Tri sveske stoje $3 \\cdot x$ dinara, a sa bojicama od $50$ dinara to je ukupno $200$ dinara: $3 \\cdot x + 50 = 200$."
+    "answer": "c",
+    "check": "Vesna",
+    "explanation": "Jedna sveska je $x$ dinara. Tri sveske stoje $3 \\cdot x$ dinara, a sa bojicama od $50$ dinara to je ukupno $200$ dinara: $3 \\cdot x + 50 = 200$. Tu jednačinu napisala je Vesna."
   },
   {
     "id": "mat-razlomci-oblika-m-preko-n-q1",
@@ -1297,29 +1265,11 @@
     "id": "mat-osobine-pravougaonika-i-kvadrata-q1",
     "topic": "mat-osobine-pravougaonika-i-kvadrata",
     "level": "basic",
-    "type": "choice",
-    "prompt": "Pogledaj pravougaonik na slici. Pored svake stranice upisana je njena dužina u centimetrima. Koje su stranice tog pravougaonika jednake?",
-    "choices": [
-      {
-        "id": "a",
-        "text": "dve duže su jednake, a dve kraće nisu"
-      },
-      {
-        "id": "b",
-        "text": "dve duže su jednake i dve kraće su jednake"
-      },
-      {
-        "id": "c",
-        "text": "dve kraće su jednake, a dve duže nisu"
-      },
-      {
-        "id": "d",
-        "text": "sve četiri stranice su međusobno jednake"
-      }
-    ],
-    "answer": "b",
-    "check": "dve duže su jednake i dve kraće su jednake",
-    "explanation": "Dve duže stranice dugačke su po $7\\text{ cm}$, a dve kraće po $4\\text{ cm}$. Jednake su i dve duže i dve kraće: to su stranice koje leže jedna naspram druge.",
+    "type": "numeric",
+    "prompt": "Pogledaj pravougaonik na slici. Donja stranica dugačka je $7\\text{ cm}$, a desna $4\\text{ cm}$. Koliko je centimetara dugačka gornja stranica? Upiši broj centimetara.",
+    "answer": "7",
+    "check": "7",
+    "explanation": "U pravougaoniku su naspramne stranice jednake. Gornja stranica leži naspram donje, pa je i ona dugačka $7\\text{ cm}$.",
     "figure": {
       "kind": "polygon",
       "vertices": [
@@ -1348,17 +1298,9 @@
         {
           "index": 1,
           "label": "4"
-        },
-        {
-          "index": 2,
-          "label": "7"
-        },
-        {
-          "index": 3,
-          "label": "4"
         }
       ],
-      "alt": "Pravougaonik čija su gornja i donja stranica dugačke po 7, a leva i desna po 4. Pored stranica su upisani brojevi 7, 4, 7 i 4."
+      "alt": "Pravougaonik koji je širi nego što je visok. Pored donje stranice upisan je broj 7, a pored desne broj 4. Uz gornju i levu stranicu nema brojeva."
     }
   },
   {
@@ -1514,23 +1456,19 @@
     "choices": [
       {
         "id": "a",
-        "text": "može, jer je $2 + 3$ manje od $6$"
+        "text": "može, jer je zbir dve kraće duži veći od najduže"
       },
       {
         "id": "b",
-        "text": "ne može, jer je $3 + 6$ više od $2$"
+        "text": "ne može, jer je zbir dve kraće duži jednak najdužoj"
       },
       {
         "id": "c",
-        "text": "može, jer je $3 + 6$ više od $2$"
-      },
-      {
-        "id": "d",
-        "text": "ne može, jer je $2 + 3$ manje od $6$"
+        "text": "ne može, jer je zbir dve kraće duži manji od najduže"
       }
     ],
-    "answer": "d",
-    "check": "ne može, jer je $2 + 3$ manje od $6$",
+    "answer": "c",
+    "check": "ne može, jer je zbir dve kraće duži manji od najduže",
     "explanation": "Trougao se može sastaviti samo ako je zbir dve kraće stranice veći od treće. Ovde je $2 + 3 = 5$, a $5$ je manje od $6$, pa se trougao ne može sastaviti."
   },
   {
@@ -1548,28 +1486,28 @@
     "topic": "mat-konstrukcija-trougla",
     "level": "standard",
     "type": "choice",
-    "prompt": "Mila ima štapiće dugačke $3\\text{ cm}$, $4\\text{ cm}$, $8\\text{ cm}$, $9\\text{ cm}$ i $12\\text{ cm}$. Koja tri od ovih štapića mogu da budu stranice trougla?",
+    "prompt": "Deca biraju po tri štapića, dužine su u centimetrima: Ana $4$, $8$ i $12$; Bojan $4$, $8$ i $9$; Vesna $3$, $8$ i $12$; Goran $3$, $9$ i $12$. Čija tri štapića mogu da budu stranice trougla?",
     "choices": [
       {
         "id": "a",
-        "text": "$4\\text{ cm}$, $8\\text{ cm}$ i $12\\text{ cm}$"
+        "text": "Ana"
       },
       {
         "id": "b",
-        "text": "$3\\text{ cm}$, $8\\text{ cm}$ i $12\\text{ cm}$"
+        "text": "Bojan"
       },
       {
         "id": "c",
-        "text": "$4\\text{ cm}$, $8\\text{ cm}$ i $9\\text{ cm}$"
+        "text": "Vesna"
       },
       {
         "id": "d",
-        "text": "$3\\text{ cm}$, $9\\text{ cm}$ i $12\\text{ cm}$"
+        "text": "Goran"
       }
     ],
-    "answer": "c",
-    "check": "$4\\text{ cm}$, $8\\text{ cm}$ i $9\\text{ cm}$",
-    "explanation": "Proveri zbir dva kraća štapića. Kod $4\\text{ cm}$, $8\\text{ cm}$ i $9\\text{ cm}$ je $4 + 8 = 12$, a $12$ je više od $9$, pa trougao može da se složi. Kod ostalih ponuda taj zbir je jednak trećem štapiću ili manji od njega, pa se krajevi ne sastaju."
+    "answer": "b",
+    "check": "Bojan",
+    "explanation": "Proveri zbir dva kraća štapića. Kod Bojana je $4 + 8 = 12$, a $12$ je više od $9$, pa trougao može da se složi. Kod ostale dece taj zbir je jednak trećem štapiću ili manji od njega, pa se krajevi ne sastaju."
   },
   {
     "id": "mat-jedinice-mase-q1",
@@ -1741,27 +1679,9 @@
     "id": "mat-jedinice-vremena-vek-i-sekund-q1",
     "topic": "mat-jedinice-vremena-vek-i-sekund",
     "level": "basic",
-    "type": "choice",
-    "prompt": "Koliko sekundi ima $3\\text{ min}$?",
-    "choices": [
-      {
-        "id": "a",
-        "text": "$18$"
-      },
-      {
-        "id": "b",
-        "text": "$300$"
-      },
-      {
-        "id": "c",
-        "text": "$180$"
-      },
-      {
-        "id": "d",
-        "text": "$30$"
-      }
-    ],
-    "answer": "c",
+    "type": "numeric",
+    "prompt": "Koliko sekundi ima $3\\text{ min}$? Upiši broj sekundi.",
+    "answer": "180",
     "check": "(* 3 60)",
     "explanation": "U $1\\text{ min}$ ima $60\\text{ s}$. Tri puta po $60$ je $180$, pa $3\\text{ min}$ imaju $180$ sekundi."
   },

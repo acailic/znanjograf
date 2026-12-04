@@ -88,6 +88,8 @@ Svaka tema ima **najmanje dva osnovna i dva standardna** zadatka.
 - **Bez nalepnice zablude.** Pogrešna ponuda ne izgovara zabludu glasnije nego što tačna ponavlja pravilo (npr. „ne zna se, jer se ne vidi kako su okrenuti“ naspram definicije podudarnosti).
 - **Isti oblik.** Ponude su približno iste dužine i preciznosti, s jedinicom u svima ili ni u jednoj; tačna nije jedina ograđena („samo“, „uvek“) ni jedina potpuna.
 
+- **Odgovor zavisi od podataka zadatka.** Ako se tačna ponuda bira samim znanjem pravila, bez podataka iz zadatka (jedina tačna opšta tvrdnja, jedina trojka duži koja može biti trougao, jedini rastući niz), ponude ne pitaju ono što zadatak pita. Svaka ponuda treba da bude tačna za neku moguću verziju zadatka: ponude imenuju objekte, vrednosti ili ishode iz zadatka, a podaci koji odlučuju stoje samo u tekstu zadatka.
+
 Ako se ponude ne mogu napisati tako, zadatak je bolji kao `numeric`.
 
 **Provera (`check`).** S-izraz koji alat tačno izračuna. Rezultat mora biti jednak `answer`. Za izbor sa nenumeričkim ponudama, `check` je tekst tačne ponude.

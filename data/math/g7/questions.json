@@ -18,22 +18,22 @@
     "choices": [
       {
         "id": "a",
-        "text": "$0{,}16$"
-      },
-      {
-        "id": "b",
         "text": "$-0{,}16$"
       },
       {
+        "id": "b",
+        "text": "$-1{,}6$"
+      },
+      {
         "id": "c",
-        "text": "$0{,}8$"
+        "text": "$0{,}16$"
       },
       {
         "id": "d",
         "text": "$-0{,}8$"
       }
     ],
-    "answer": "a",
+    "answer": "c",
     "check": "(pow -0.4 2)",
     "explanation": "Kvadrat je proizvod broja sa samim sobom: $(-0{,}4) \\cdot (-0{,}4) = 0{,}16$. Proizvod dva negativna broja je pozitivan broj."
   },
@@ -66,23 +66,28 @@
     "choices": [
       {
         "id": "a",
-        "text": "$x = 6$"
+        "text": "$x = 18$ ili $x = -18$"
       },
       {
         "id": "b",
-        "text": "$x = 6$ ili $x = -6$"
+        "text": "$x = 6$"
       },
       {
         "id": "c",
+        "text": "$x = 6$ ili $x = -6$"
+      },
+      {
+        "id": "d",
         "text": "$x = 18$"
       }
     ],
-    "answer": "b",
+    "answer": "c",
     "check": "$x = 6$ ili $x = -6$",
     "explanation": "I $6^2 = 36$ i $(-6)^2 = 36$, pa jednačina ima dva rešenja: $6$ i $-6$.",
     "points_to": {
       "a": "mat-kvadrat-racionalnog-broja",
-      "c": "mat-kvadrat-racionalnog-broja"
+      "b": "mat-kvadrat-racionalnog-broja",
+      "d": "mat-kvadrat-racionalnog-broja"
     }
   },
   {
@@ -94,23 +99,28 @@
     "choices": [
       {
         "id": "a",
-        "text": "Ima: oba rešenja su racionalni brojevi."
+        "text": "Ima: rešenja $\\sqrt{3}$ i $-\\sqrt{3}$ su racionalni brojevi."
       },
       {
         "id": "b",
-        "text": "Nema: oba rešenja su iracionalni brojevi."
+        "text": "Nema: rešenja $\\sqrt{3}$ i $-\\sqrt{3}$ su iracionalni brojevi."
       },
       {
         "id": "c",
-        "text": "Nema: jednačina nema nijedno rešenje."
+        "text": "Ima: rešenja $1{,}5$ i $-1{,}5$ su racionalni brojevi."
+      },
+      {
+        "id": "d",
+        "text": "Nema: broj $3$ nije kvadrat, pa jednačina nema rešenja."
       }
     ],
     "answer": "b",
-    "check": "Nema: oba rešenja su iracionalni brojevi.",
+    "check": "Nema: rešenja $\\sqrt{3}$ i $-\\sqrt{3}$ su iracionalni brojevi.",
     "explanation": "Jednačina $x^2 = a$ ima racionalna rešenja samo kad je $a$ kvadrat racionalnog broja. Broj $3$ nije kvadrat nijednog racionalnog broja, pa su rešenja $x = \\sqrt{3}$ i $x = -\\sqrt{3}$ iracionalni brojevi.",
     "points_to": {
       "a": "mat-kvadrat-racionalnog-broja",
-      "c": "mat-kvadrat-racionalnog-broja"
+      "c": "mat-kvadrat-racionalnog-broja",
+      "d": "mat-kvadrat-racionalnog-broja"
     }
   },
   {
@@ -142,7 +152,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "$-\\sqrt{36}$"
+        "text": "$\\sqrt{2{,}25}$"
       },
       {
         "id": "b",
@@ -159,7 +169,7 @@
     ],
     "answer": "c",
     "check": "\\sqrt{7}",
-    "explanation": "$2^2 = 4$, a $3^2 = 9$, pa $7$ nije kvadrat nijednog prirodnog broja. Kvadratni koren prirodnog broja koji nije kvadrat prirodnog broja nije racionalan, pa je $\\sqrt{7}$ iracionalan. Racionalni su $-\\sqrt{36} = -6$, $\\sqrt{0{,}49} = 0{,}7$ i razlomak $\\frac{22}{7}$."
+    "explanation": "$2^2 = 4$, a $3^2 = 9$, pa $7$ nije kvadrat nijednog prirodnog broja. Kvadratni koren prirodnog broja koji nije kvadrat prirodnog broja nije racionalan, pa je $\\sqrt{7}$ iracionalan. Racionalni su $\\sqrt{2{,}25} = 1{,}5$, $\\sqrt{0{,}49} = 0{,}7$ i razlomak $\\frac{22}{7}$."
   },
   {
     "id": "mat-realni-brojevi-q2",
@@ -305,7 +315,7 @@
       },
       {
         "id": "b",
-        "text": "$0{,}0005$"
+        "text": "$0{,}05$"
       },
       {
         "id": "c",
@@ -313,7 +323,7 @@
       },
       {
         "id": "d",
-        "text": "$0{,}001$"
+        "text": "$0{,}1$"
       }
     ],
     "answer": "c",
@@ -373,28 +383,10 @@
     "id": "mat-stepen-s-prirodnim-izloziocem-q2",
     "topic": "mat-stepen-s-prirodnim-izloziocem",
     "level": "basic",
-    "type": "choice",
-    "prompt": "Pojednostavi izraz: $\\left(a^2\\right)^3$.",
-    "choices": [
-      {
-        "id": "a",
-        "text": "$a^{5}$"
-      },
-      {
-        "id": "b",
-        "text": "$a^{9}$"
-      },
-      {
-        "id": "c",
-        "text": "$a^{6}$"
-      },
-      {
-        "id": "d",
-        "text": "$a^{8}$"
-      }
-    ],
-    "answer": "c",
-    "check": "a^{6}",
+    "type": "numeric",
+    "prompt": "Izraz $\\left(a^2\\right)^3$ zapiši kao jedan stepen osnove $a$. Koliki je izložilac tog stepena? Upiši ga.",
+    "answer": "6",
+    "check": "(* 2 3)",
     "explanation": "Stepen stepena ima izložilac jednak proizvodu izložilaca: $\\left(a^2\\right)^3 = a^{2 \\cdot 3} = a^6$."
   },
   {
@@ -436,22 +428,22 @@
     "choices": [
       {
         "id": "a",
-        "text": "$7\\sqrt{3}$"
-      },
-      {
-        "id": "b",
         "text": "$7\\sqrt{6}$"
       },
       {
+        "id": "b",
+        "text": "$\\sqrt{87}$"
+      },
+      {
         "id": "c",
-        "text": "$10\\sqrt{3}$"
+        "text": "$10\\sqrt{6}$"
       },
       {
         "id": "d",
-        "text": "$10\\sqrt{6}$"
+        "text": "$7\\sqrt{3}$"
       }
     ],
-    "answer": "a",
+    "answer": "d",
     "check": "7\\sqrt{3}",
     "explanation": "Članovi su slični, pa se sabiraju brojevi ispred korena: $2 + 5 = 7$. Rezultat je $7\\sqrt{3}$."
   },
@@ -512,11 +504,11 @@
     "choices": [
       {
         "id": "a",
-        "text": "$4 \\cdot (12 : 2)$"
+        "text": "$\\sqrt{4 \\cdot 12}$"
       },
       {
         "id": "b",
-        "text": "$2 \\cdot \\sqrt{12}$"
+        "text": "$4 \\cdot (12 : 4)$"
       },
       {
         "id": "c",
@@ -524,7 +516,7 @@
       },
       {
         "id": "d",
-        "text": "$2 \\cdot (12 : 2)$"
+        "text": "$4 \\cdot (12 : 2)$"
       }
     ],
     "answer": "c",
@@ -816,7 +808,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Ugao nije pravi, jer je zbir kvadrata kraćih letvica veći od kvadrata najduže."
+        "text": "Ugao nije pravi, jer zbir kraćih letvica nije jednak najdužoj letvici."
       },
       {
         "id": "b",
@@ -824,11 +816,11 @@
       },
       {
         "id": "c",
-        "text": "Ugao nije pravi, jer je zbir kvadrata kraćih letvica manji od kvadrata najduže."
+        "text": "Ugao nije pravi, jer je zbir kvadrata kraćih letvica veći od kvadrata najduže."
       },
       {
         "id": "d",
-        "text": "Ugao je pravi, jer je zbir kvadrata kraćih letvica veći od kvadrata najduže."
+        "text": "Ugao je pravi, jer je zbir kraćih letvica veći od najduže letvice."
       }
     ],
     "answer": "b",
@@ -866,7 +858,7 @@
       },
       {
         "id": "d",
-        "text": "Dužina $AB$ je $\\sqrt{8}$ m."
+        "text": "Dužina $AB$ je $2$ m."
       }
     ],
     "answer": "a",
@@ -963,23 +955,9 @@
     "id": "mat-rastojanje-dveju-tacaka-q2",
     "topic": "mat-rastojanje-dveju-tacaka",
     "level": "basic",
-    "type": "choice",
+    "type": "numeric",
     "prompt": "Koliko iznosi rastojanje tačaka $A(-1, -2)$ i $B(2, 2)$?",
-    "choices": [
-      {
-        "id": "a",
-        "text": "$5$"
-      },
-      {
-        "id": "b",
-        "text": "$25$"
-      },
-      {
-        "id": "c",
-        "text": "$7$"
-      }
-    ],
-    "answer": "a",
+    "answer": "5",
     "check": "(sqrt (+ (pow (- 2 -1) 2) (pow (- 2 -2) 2)))",
     "explanation": "Razlike koordinata su $2 - (-1) = 3$ i $2 - (-2) = 4$. One su katete pravouglog trougla, pa je rastojanje $\\sqrt{3^2 + 4^2} = \\sqrt{25} = 5$. Zbir kvadrata, $25$, nije rastojanje."
   },
@@ -1063,7 +1041,7 @@
       },
       {
         "id": "b",
-        "text": "$2{,}5 \\cdot 10^{4}$"
+        "text": "$25 \\cdot 10^{6}$"
       },
       {
         "id": "c",
@@ -1107,7 +1085,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "$x^4 + 3x + 5$"
+        "text": "$5x^2 + 5x + 5$"
       },
       {
         "id": "b",
@@ -1119,7 +1097,7 @@
       },
       {
         "id": "d",
-        "text": "$4x + 5$"
+        "text": "$5x^2 + 3x + 5$"
       }
     ],
     "answer": "b",
@@ -1201,7 +1179,7 @@
       },
       {
         "id": "c",
-        "text": "$6x^2 - 5$"
+        "text": "$6x^2 + 17x - 5$"
       },
       {
         "id": "d",
@@ -1307,11 +1285,11 @@
       },
       {
         "id": "c",
-        "text": "$3x(2x + 3x)$"
+        "text": "$3(2x^2 + 3x)$"
       },
       {
         "id": "d",
-        "text": "$3x(2x + 9x)$"
+        "text": "$3(2x^2 + 9x)$"
       }
     ],
     "answer": "b",
@@ -1327,7 +1305,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "$(x - 6)(x - 6)$"
+        "text": "$(x - 18)(x + 18)$"
       },
       {
         "id": "b",
@@ -1335,11 +1313,11 @@
       },
       {
         "id": "c",
-        "text": "$(x + 6)(x + 6)$"
+        "text": "$(x - 6)(x - 6)$"
       },
       {
         "id": "d",
-        "text": "$(6 - x)(6 + x)$"
+        "text": "$(x - 18)(x - 18)$"
       }
     ],
     "answer": "b",
@@ -1443,7 +1421,7 @@
       },
       {
         "id": "b",
-        "text": "trougao kome su svi uglovi jednaki"
+        "text": "pravougaonik kome su sve stranice jednake"
       },
       {
         "id": "c",
@@ -1456,7 +1434,7 @@
     ],
     "answer": "c",
     "check": "četvorougao kome su sve stranice jednake",
-    "explanation": "Pravilan mnogougao ima sve stranice i sve uglove jednake. Četvorougao sa svim stranicama jednakim je romb, a uglovi romba ne moraju biti jednaki, pa nije uvek pravilan. Trougao s jednakim stranicama ima i jednake uglove, i obrnuto, a pravougaonik s normalnim dijagonalama je kvadrat, pa su oni uvek pravilni."
+    "explanation": "Pravilan mnogougao ima sve stranice i sve uglove jednake. Četvorougao sa svim stranicama jednakim je romb, a uglovi romba ne moraju biti jednaki, pa nije uvek pravilan. Trougao s jednakim stranicama ima i jednake uglove, a pravougaonik s jednakim stranicama ili s normalnim dijagonalama je kvadrat, pa su oni uvek pravilni."
   },
   {
     "id": "mat-mnogougao-i-vrste-q3",
@@ -1464,9 +1442,6 @@
     "level": "standard",
     "type": "numeric",
     "prompt": "Luka je za školski list o srednjem veku nacrtao vrh strelice u obliku nekonveksnog četvorougla $ABCD$ s udubljenjem pri temenu $C$, kao na slici. Uglovi pri temenima $A$, $B$ i $D$ iznose $40^\\circ$, $30^\\circ$ i $30^\\circ$. Koliki je unutrašnji ugao pri temenu $C$, onaj u udubljenju? Upiši broj stepeni.",
-    "answer": "260",
-    "check": "(- 360 40 30 30)",
-    "explanation": "Dijagonala $AC$ deli i nekonveksan četvorougao na dva trougla, pa je zbir njegovih uglova, uključujući onaj u udubljenju, $2 \\cdot 180^\\circ = 360^\\circ$. Ugao u udubljenju iznosi $360^\\circ - 40^\\circ - 30^\\circ - 30^\\circ = 260^\\circ$; veći je od $180^\\circ$, pa je četvorougao zaista nekonveksan.",
     "figure": {
       "kind": "polygon",
       "vertices": [
@@ -1530,7 +1505,10 @@
           "y": -2.3941
         }
       ]
-    }
+    },
+    "answer": "260",
+    "check": "(- 360 40 30 30)",
+    "explanation": "Dijagonala $AC$ deli i nekonveksan četvorougao na dva trougla, pa je zbir njegovih uglova, uključujući onaj u udubljenju, $2 \\cdot 180^\\circ = 360^\\circ$. Ugao u udubljenju iznosi $360^\\circ - 40^\\circ - 30^\\circ - 30^\\circ = 260^\\circ$; veći je od $180^\\circ$, pa je četvorougao zaista nekonveksan."
   },
   {
     "id": "mat-mnogougao-i-vrste-q4",
@@ -1624,27 +1602,9 @@
     "id": "mat-zbir-uglova-i-dijagonale-mnogougla-q2",
     "topic": "mat-zbir-uglova-i-dijagonale-mnogougla",
     "level": "basic",
-    "type": "choice",
+    "type": "numeric",
     "prompt": "Koliko dijagonala ima devetougao?",
-    "choices": [
-      {
-        "id": "a",
-        "text": "$36$"
-      },
-      {
-        "id": "b",
-        "text": "$54$"
-      },
-      {
-        "id": "c",
-        "text": "$27$"
-      },
-      {
-        "id": "d",
-        "text": "$72$"
-      }
-    ],
-    "answer": "c",
+    "answer": "27",
     "check": "(/ (* 9 (- 9 3)) 2)",
     "explanation": "Iz svakog temena polazi $9 - 3 = 6$ dijagonala, pa iz devet temena bude $9 \\cdot 6 = 54$. Pri tome se svaka dijagonala broji dva puta, po jednom sa svakog kraja, pa devetougao ima $54 : 2 = 27$ dijagonala."
   },
@@ -1753,28 +1713,10 @@
     "id": "mat-pravilni-mnogouglovi-q2",
     "topic": "mat-pravilni-mnogouglovi",
     "level": "basic",
-    "type": "choice",
-    "prompt": "Koliki je unutrašnji ugao pravilnog dvanaestougla?",
-    "choices": [
-      {
-        "id": "a",
-        "text": "$1\\,800^\\circ$"
-      },
-      {
-        "id": "b",
-        "text": "$135^\\circ$"
-      },
-      {
-        "id": "c",
-        "text": "$1\\,620^\\circ$"
-      },
-      {
-        "id": "d",
-        "text": "$150^\\circ$"
-      }
-    ],
-    "answer": "d",
-    "check": "150^\\circ",
+    "type": "numeric",
+    "prompt": "Koliki je unutrašnji ugao pravilnog dvanaestougla? Upiši broj stepeni.",
+    "answer": "150",
+    "check": "(- 180 (/ 360 12))",
     "explanation": "Ugao u centru između dva susedna temena iznosi $360^\\circ : 12 = 30^\\circ$. Duži do krajeva jedne stranice čine jednakokraki trougao s tim uglom pri vrhu, pa je svaki ugao uz osnovicu $(180^\\circ - 30^\\circ) : 2 = 75^\\circ$, a unutrašnji ugao dvanaestougla čine dva takva ugla: $75^\\circ + 75^\\circ = 150^\\circ$."
   },
   {
@@ -1906,9 +1848,6 @@
     "level": "standard",
     "type": "numeric",
     "prompt": "Nika je za znak isekla ploču u obliku šestougla kao na slici. Ploča je nastala od pravougaonika čija su gornja dva temena odsečena ravnim rezovima koji zaklapaju sa ivicama ugao od $45^\\circ$. Kolika je površina ploče? Upiši broj kvadratnih centimetara.",
-    "answer": "144",
-    "check": "(- (* 20 8) (* 2 (/ (* 4 4) 2)))",
-    "explanation": "Odsečeni trouglovi su pravougli s uglom od $45^\\circ$, pa su im katete jednake: kateta na gornjoj ivici je $(20 - 12) : 2 = 4\\text{ cm}$, pa je i kateta na bočnoj ivici $4\\text{ cm}$, a visina ploče $4 + 4 = 8\\text{ cm}$. Površina pravougaonika je $20 \\cdot 8 = 160\\text{ cm}^2$, od toga se oduzmu dva trougla površine $\\frac{4 \\cdot 4}{2} = 8\\text{ cm}^2$: $160 - 2 \\cdot 8 = 144\\text{ cm}^2$.",
     "figure": {
       "kind": "polygon",
       "vertices": [
@@ -1956,7 +1895,10 @@
           "label": "4 cm"
         }
       ]
-    }
+    },
+    "answer": "144",
+    "check": "(- (* 20 8) (* 2 (/ (* 4 4) 2)))",
+    "explanation": "Odsečeni trouglovi su pravougli s uglom od $45^\\circ$, pa su im katete jednake: kateta na gornjoj ivici je $(20 - 12) : 2 = 4\\text{ cm}$, pa je i kateta na bočnoj ivici $4\\text{ cm}$, a visina ploče $4 + 4 = 8\\text{ cm}$. Površina pravougaonika je $20 \\cdot 8 = 160\\text{ cm}^2$, od toga se oduzmu dva trougla površine $\\frac{4 \\cdot 4}{2} = 8\\text{ cm}^2$: $160 - 2 \\cdot 8 = 144\\text{ cm}^2$."
   },
   {
     "id": "mat-tezisna-duz-ortocentar-i-teziste-q1",
@@ -1998,9 +1940,6 @@
     "level": "standard",
     "type": "numeric",
     "prompt": "Luka je za šablon repa papiranog zmaja nacrtao tupougli trougao $ABC$ s tupim uglom pri temenu $B$, kao na slici. Šestarom je konstruisao ortocentar $H$, presek visina iz $A$ i $C$. Koliki je ugao $\\angle AHC$? Upiši broj stepeni.",
-    "answer": "62",
-    "check": "(- 180 118)",
-    "explanation": "Visine iz $A$ i $C$ seku produžetke $CB$ i $AB$ u tačkama $F$ i $E$ i seku se van trougla, u ortocentru $H$. U četvorouglu $BEHF$ uglovi pri $E$ i $F$ su pravi, a ugao pri $B$ je naspraman uglu $ABC = 118^\\circ$, pa je $\\angle EHF = 62^\\circ$. Zrak $HA$ prolazi kroz $F$, a zrak $HC$ kroz $E$, pa je $\\angle AHC = 62^\\circ$.",
     "figure": {
       "kind": "polygon",
       "vertices": [
@@ -2050,7 +1989,10 @@
           "y": 0
         }
       ]
-    }
+    },
+    "answer": "62",
+    "check": "(- 180 118)",
+    "explanation": "Visine iz $A$ i $C$ seku produžetke $CB$ i $AB$ u tačkama $F$ i $E$ i seku se van trougla, u ortocentru $H$. U četvorouglu $BEHF$ uglovi pri $E$ i $F$ su pravi, a ugao pri $B$ je naspraman uglu $ABC = 118^\\circ$, pa je $\\angle EHF = 62^\\circ$. Zrak $HA$ prolazi kroz $F$, a zrak $HC$ kroz $E$, pa je $\\angle AHC = 62^\\circ$."
   },
   {
     "id": "mat-tezisna-duz-ortocentar-i-teziste-q4",
@@ -2123,7 +2065,7 @@
       },
       {
         "id": "b",
-        "text": "Po stavu $SSS$ ($AB = CB$, $AM = CM$, $BM$ zajednička) trouglovi $ABM$ i $CBM$ su podudarni, pa su uglovi $BAM$ i $BCM$ jednaki, a kao uporedni su pravi."
+        "text": "Po stavu $SSU$ ($AB = CB$, $BM$ zajednička, $\\angle BAM = \\angle BCM$) trouglovi $ABM$ i $CBM$ su podudarni, pa su uglovi $AMB$ i $CMB$ jednaki, a kao uporedni su pravi."
       },
       {
         "id": "c",
@@ -2131,7 +2073,7 @@
       },
       {
         "id": "d",
-        "text": "Po stavu $SUS$ ($AB = CB$, $\\angle ABM = \\angle CBM$, $BM$ zajednička) trouglovi $ABM$ i $CBM$ su podudarni, pa su uglovi $BAM$ i $BCM$ jednaki, a kao uporedni su pravi."
+        "text": "Po stavu $USU$ ($\\angle BAM = \\angle BCM$, $AM = CM$, $\\angle ABM = \\angle CBM$) trouglovi $ABM$ i $CBM$ su podudarni, pa su uglovi $AMB$ i $CMB$ jednaki, a kao uporedni su pravi."
       }
     ],
     "answer": "c",
@@ -2283,7 +2225,7 @@
       },
       {
         "id": "b",
-        "text": "$6{,}28\\text{ m}^2$"
+        "text": "$452{,}16\\text{ m}^2$"
       },
       {
         "id": "c",
@@ -2329,7 +2271,7 @@
       },
       {
         "id": "d",
-        "text": "Ograda je dugačka $166{,}72$ m, a površina staze je $602{,}88\\text{ m}^2$."
+        "text": "Ograda je dugačka $50{,}24$ m, a površina staze je $314\\text{ m}^2$."
       }
     ],
     "answer": "a",
@@ -2390,7 +2332,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "$45^\\circ$"
+        "text": "$135^\\circ$"
       },
       {
         "id": "b",
@@ -2415,14 +2357,14 @@
     "level": "standard",
     "type": "numeric",
     "prompt": "Na trpezi je okretni pladanj koji se okreće oko centra $O$, a komad torte stoji $15$ cm od centra. Mila okreće pladanj u smeru kazaljke na satu prvo za ugao od $70^\\circ$ prikazan na slici, a zatim u istom smeru još za $110^\\circ$. Na koliko je mesto na kome komad sada stoji udaljeno u pravoj liniji od mesta na kome je stajao na početku? Upiši broj centimetara.",
-    "answer": "30",
-    "check": "(* 2 15)",
-    "explanation": "Ugao sa slike ima $70^\\circ$, pa je pladanj ukupno okrenut za $70^\\circ + 110^\\circ = 180^\\circ$. Posle okreta za $180^\\circ$ svaka tačka je na drugoj strani centra, na istom rastojanju od njega kao na početku. Zato je novo mesto komada udaljeno $15 + 15 = 30$ cm od početnog.",
     "figure": {
       "kind": "angle",
       "degrees": 70,
       "alt": "Ugao čija dva kraka polaze iz istog temena. Ugao ima 70 stepeni i uži je od pravog ugla."
-    }
+    },
+    "answer": "30",
+    "check": "(* 2 15)",
+    "explanation": "Ugao sa slike ima $70^\\circ$, pa je pladanj ukupno okrenut za $70^\\circ + 110^\\circ = 180^\\circ$. Posle okreta za $180^\\circ$ svaka tačka je na drugoj strani centra, na istom rastojanju od njega kao na početku. Zato je novo mesto komada udaljeno $15 + 15 = 30$ cm od početnog."
   },
   {
     "id": "mat-rotacija-q4",
@@ -2430,14 +2372,14 @@
     "level": "standard",
     "type": "numeric",
     "prompt": "U igrici za crtanje Lena pomera lik translacijom za $4$ polja udesno, pa ga rotira oko centra $O$, koji se ne pomera, u smeru kazaljke na satu: prvo za ugao od $75^\\circ$ prikazan na slici, zatim u istom smeru još za $105^\\circ$. Pre pomeranja tačka $A$ lika bila je $3$ polja desno od $O$, na istoj vodoravnoj pravi. Upiši, u poljima, rastojanje slike te tačke od njenog polaznog mesta.",
-    "answer": "10",
-    "check": "(+ 3 (+ 3 4))",
-    "explanation": "Posle translacije tačka je $3 + 4 = 7$ polja desno od $O$. Ugao sa slike ima $75^\\circ$, pa je ukupna rotacija $75^\\circ + 105^\\circ = 180^\\circ$ i slika tačke je sada $7$ polja levo od $O$. Od tačke $A$ je udaljena $3 + 7 = 10$ polja.",
     "figure": {
       "kind": "angle",
       "degrees": 75,
       "alt": "Ugao čija dva kraka polaze iz istog temena. Ugao ima 75 stepeni i uži je od pravog ugla."
-    }
+    },
+    "answer": "10",
+    "check": "(+ 3 (+ 3 4))",
+    "explanation": "Posle translacije tačka je $3 + 4 = 7$ polja desno od $O$. Ugao sa slike ima $75^\\circ$, pa je ukupna rotacija $75^\\circ + 105^\\circ = 180^\\circ$ i slika tačke je sada $7$ polja levo od $O$. Od tačke $A$ je udaljena $3 + 7 = 10$ polja."
   },
   {
     "id": "mat-srednja-vrednost-medijana-i-mod-q1",

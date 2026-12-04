@@ -80,6 +80,16 @@ Svaka tema ima **najmanje dva osnovna i dva standardna** zadatka.
 
 **Ponude.** Tri do četiri. Svaka pogrešna ponuda je uobičajen pogrešan odgovor (zabluda), ne slučajan broj: prebrojana desetica, pogrešna računska operacija, sabran cifru umesto da se pomnoži. Opciono `points_to` za svaku pogrešnu ponudu navodi čvrstog pretka kog učenik verovatno nema.
 
+**Ponude ne odaju odgovor.** Čitalac koji vidi samo ponude, bez zadatka, ne sme da nađe tačnu češće nego slučajno ([test ponuda](briefs/cueing.md)). Najčešći uzrok je sam postupak iz prethodnog pasusa: kad je svaka pogrešna ponuda tačna s jednom greškom, tačna postaje „središte“ od kog su ostale izvedene i bira se bez računa. Zato:
+
+- **Ne samo greške oko tačne.** Bar jedna pogrešna ponuda gradi se od druge pogrešne (greška na grešku), ili od drugog međurezultata, tako da i neka pogrešna ponuda deli s ostalima bar onoliko delova koliko tačna. Primer: za hipotenuzu $13$ ne nudi $13$, $169$, $17$ i $\sqrt{17}$ (sve oko tačne), nego npr. $13$, $17$, $\sqrt{17}$ i $289$.
+- **Brojevi bez međusobnog računa.** Tačna nije zbir, razlika, proizvod ni koren drugih ponuda; nije jedina okrugla; nije uvek sredina niza ($n-1$, $n$, $n+1$) ni jedina s jedinicom.
+- **Tvrdnje jednako verodostojne.** Nijedna pogrešna tvrdnja nije očigledno besmislena niti sama sebi protivreči; svaka ima celovito obrazloženje. Dobar oblik je potpuna mreža: dve odluke („jeste/nije“) puta dva razloga, pa svaka ponuda deli po jedan deo s dve druge.
+- **Bez nalepnice zablude.** Pogrešna ponuda ne izgovara zabludu glasnije nego što tačna ponavlja pravilo (npr. „ne zna se, jer se ne vidi kako su okrenuti“ naspram definicije podudarnosti).
+- **Isti oblik.** Ponude su približno iste dužine i preciznosti, s jedinicom u svima ili ni u jednoj; tačna nije jedina ograđena („samo“, „uvek“) ni jedina potpuna.
+
+Ako se ponude ne mogu napisati tako, zadatak je bolji kao `numeric`.
+
 **Provera (`check`).** S-izraz koji alat tačno izračuna. Rezultat mora biti jednak `answer`. Za izbor sa nenumeričkim ponudama, `check` je tekst tačne ponude.
 
 ```

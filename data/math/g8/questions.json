@@ -399,20 +399,24 @@
     "choices": [
       {
         "id": "a",
-        "text": "$n \\parallel a$"
+        "text": "$n \\perp a$ i $n \\cap a = \\{H\\}$"
       },
       {
         "id": "b",
-        "text": "$n \\perp a$"
+        "text": "$n \\perp a$ i $n \\cap a = \\emptyset$"
       },
       {
         "id": "c",
-        "text": "$n \\cap a = \\emptyset$"
+        "text": "$n \\not\\perp a$ i $n \\cap a = \\{H\\}$"
+      },
+      {
+        "id": "d",
+        "text": "$n \\not\\perp a$ i $n \\cap a = \\emptyset$"
       }
     ],
-    "answer": "b",
-    "check": "$n \\perp a$",
-    "explanation": "Prava normalna na ravan normalna je na svaku pravu u toj ravni. Zato je $n \\perp a$."
+    "answer": "a",
+    "check": "$n \\perp a$ i $n \\cap a = \\{H\\}$",
+    "explanation": "Prava normalna na ravan normalna je na svaku pravu u toj ravni, pa je $n \\perp a$. Obe prave prolaze kroz tačku $H$, pa je $n \\cap a = \\{H\\}$."
   },
   {
     "id": "mat-odnosi-tacke-prave-i-ravni-q3",
@@ -423,23 +427,23 @@
     "choices": [
       {
         "id": "a",
-        "text": "Seku se u tački $P$, jer i $a$ i $c$ sadrže $P$; ugao između njih je pravi."
+        "text": "Seku se: $a$ je normalna na pod, pa seče svaku pravu koja leži u podu, pa i $c$."
       },
       {
         "id": "b",
-        "text": "Paralelne su, jer je $a$ normalna na pod, a $c$ je paralelna pravoj u podu kroz $P$."
+        "text": "Paralelne su: $a$ seče pod samo u $P$, a $c$ ne prolazi kroz $P$, pa nemaju zajedničku tačku."
       },
       {
         "id": "c",
-        "text": "Mimoilazne su: $a$ seče pod samo u $P$, kroz koje $c$ ne prolazi, a $a$ i $c$ nisu paralelne."
+        "text": "Mimoilazne su: $a$ seče pod samo u $P$, a $c$ ne prolazi kroz $P$ niti je paralelna sa $a$."
       },
       {
         "id": "d",
-        "text": "Mimoilazne su: ne seku se, a obe leže u ravni poda."
+        "text": "Seku se: $c$ je paralelna sa $b$, a $b$ seče $a$ u tački $P$, pa i $c$ seče $a$."
       }
     ],
     "answer": "c",
-    "check": "Mimoilazne su: $a$ seče pod samo u $P$, kroz koje $c$ ne prolazi, a $a$ i $c$ nisu paralelne.",
+    "check": "Mimoilazne su: $a$ seče pod samo u $P$, a $c$ ne prolazi kroz $P$ niti je paralelna sa $a$.",
     "explanation": "Prava $a$ seče ravan poda samo u $P$, a $c$ ne prolazi kroz $P$, pa se ne seku. Prava $a$ je normalna na ravan poda, dok $c$ leži u toj ravni, pa nisu paralelne. Zato su mimoilazne."
   },
   {
@@ -451,23 +455,19 @@
     "choices": [
       {
         "id": "a",
-        "text": "Presek je prava $c$, jer je $c$ sadržana u ravni $\\beta$ i prolazi kroz $P$."
+        "text": "Presek je prava $c$: ona leži u ravni $\\beta$ i prolazi kroz tačku $P$ ravni $\\alpha$."
       },
       {
         "id": "b",
-        "text": "Presek je samo tačka $P$, jer je $P$ jedina zajednička tačka ravni."
+        "text": "Presek je prava $b$: ona leži u ravni $\\alpha$ i prolazi kroz tačku $P$ ravni $\\beta$."
       },
       {
         "id": "c",
-        "text": "Presek je prava $a$: tačke $P$ i $Q$ pripadaju obema ravnima, pa prava kroz njih leži u obe."
-      },
-      {
-        "id": "d",
-        "text": "Presek je prazan skup, jer prava $c$ ne leži u ravni $\\alpha$."
+        "text": "Presek je prava $a$: ona leži u ravni $\\alpha$ i prolazi kroz tačke $P$ i $Q$ ravni $\\beta$."
       }
     ],
     "answer": "c",
-    "check": "Presek je prava $a$: tačke $P$ i $Q$ pripadaju obema ravnima, pa prava kroz njih leži u obe.",
+    "check": "Presek je prava $a$: ona leži u ravni $\\alpha$ i prolazi kroz tačke $P$ i $Q$ ravni $\\beta$.",
     "explanation": "Tačka $P$ pripada ravni $\\alpha$ jer leži na pravoj $a$, a pripada i ravni $\\beta$ jer leži na pravoj $c$. Tačka $Q$ leži na $a$ i pripada ravni $\\beta$ po uslovu, pa je takođe zajednička. Dve različite zajedničke tačke određuju pravu $a$, koja je zato presek ravni. Ravan $\\beta$ nije ista kao $\\alpha$, jer sadrži pravu $c$ koja ne leži u $\\alpha$."
   },
   {
@@ -489,20 +489,24 @@
     "choices": [
       {
         "id": "a",
-        "text": "dužina projekcije jednaka je $10$ cm"
+        "text": "jednaka je $10$ cm, jer ortogonalna projekcija ne menja dužinu duži"
       },
       {
         "id": "b",
-        "text": "dužina projekcije veća je od $10$ cm"
+        "text": "duža je od $10$ cm, jer se senka kose duži na ravni izdužuje"
       },
       {
         "id": "c",
-        "text": "dužina projekcije manja je od $10$ cm"
+        "text": "kraća je od $10$ cm, jer je jednaka kateti trougla s hipotenuzom $AB$"
+      },
+      {
+        "id": "d",
+        "text": "jednaka je $0$ cm, jer se duž koja nije paralelna ravni projektuje u tačku"
       }
     ],
     "answer": "c",
-    "check": "dužina projekcije manja je od $10$ cm",
-    "explanation": "Duž koja je paralelna ravni projektuje se u duž iste dužine, a duž koja je normalna na ravan u tačku. Duž $AB$ nije ni jedno ni drugo, pa je njena projekcija duž kraća od nje."
+    "check": "kraća je od $10$ cm, jer je jednaka kateti trougla s hipotenuzom $AB$",
+    "explanation": "Duž koja je paralelna ravni projektuje se u duž iste dužine, a duž koja je normalna na ravan u tačku. Duž $AB$ nije ni jedno ni drugo, pa je njena projekcija jednaka kateti pravouglog trougla čija je hipotenuza $AB$, dakle kraća je od $10$ cm."
   },
   {
     "id": "mat-ortogonalna-projekcija-q3",
@@ -523,22 +527,22 @@
     "choices": [
       {
         "id": "a",
-        "text": "$5{,}83$"
-      },
-      {
-        "id": "b",
-        "text": "$16$"
-      },
-      {
-        "id": "c",
         "text": "$34$"
       },
       {
-        "id": "d",
+        "id": "b",
         "text": "$4$"
+      },
+      {
+        "id": "c",
+        "text": "$5{,}83$"
+      },
+      {
+        "id": "d",
+        "text": "$8$"
       }
     ],
-    "answer": "d",
+    "answer": "b",
     "check": "(sqrt (- (pow 5 2) (pow 3 2)))",
     "explanation": "Tačka $A$ je podnožje normale iz $M$, pa je $MA$ normala na ravan $\\alpha$ i $MA \\perp AB$. Trougao $MAB$ je pravougli s hipotenuzom $MB$, pa je $MA = \\sqrt{5^2 - 3^2} = 4\\text{ cm}$. Udaljenost tačke od ravni jednaka je dužini normale, pa je ona $4\\text{ cm}$."
   },
@@ -691,7 +695,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "$x > -2$"
+        "text": "$x > -5$"
       },
       {
         "id": "b",
@@ -699,7 +703,7 @@
       },
       {
         "id": "c",
-        "text": "$x > 2$"
+        "text": "$x > -2$"
       },
       {
         "id": "d",
@@ -757,7 +761,7 @@
       },
       {
         "id": "c",
-        "text": "pravilna trostrana prizma"
+        "text": "kosa petostrana prizma"
       },
       {
         "id": "d",
@@ -766,7 +770,7 @@
     ],
     "answer": "b",
     "check": "prava trostrana prizma",
-    "explanation": "Osnova je trougao, pa je prizma trostrana. Bočne ivice su normalne na osnove, pa je prava prizma. Osnova nije jednakostraničan trougao, pa prizma nije pravilna."
+    "explanation": "Osnova je trougao, pa je prizma trostrana, bez obzira na to što je jedna stranica osnove $5\\text{ cm}$. Bočne ivice su normalne na osnove, pa je prizma prava, a ne kosa."
   },
   {
     "id": "mat-prizma-q3",

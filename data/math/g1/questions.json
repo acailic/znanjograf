@@ -978,23 +978,23 @@
     "topic": "mat-zatvorena-otvorena-linija",
     "level": "standard",
     "type": "choice",
-    "prompt": "Luka je nacrtao tri figure. Koja figura je oivičena zatvorenom linijom?",
+    "prompt": "Luka je nacrtao tri figure: krug kome je izbrisao mali deo oboda, trougao kome je izbrisao mali deo strane i kvadrat kome je izbrisao mali deo crte unutra. Koja figura je oivičena zatvorenom linijom?",
     "choices": [
       {
         "id": "a",
-        "text": "trougao kome je izbrisan mali deo jedne strane"
+        "text": "trougao"
       },
       {
         "id": "b",
-        "text": "kvadrat kome je izbrisan mali deo crte unutra"
+        "text": "kvadrat"
       },
       {
         "id": "c",
-        "text": "krug kome je izbrisan mali deo oboda"
+        "text": "krug"
       }
     ],
     "answer": "b",
-    "check": "kvadrat kome je izbrisan mali deo crte unutra",
+    "check": "kvadrat",
     "explanation": "Kvadratu je izbrisan deo crte unutra, a ne deo ivice: sve četiri strane su cele i spajaju se, pa je oivičen zatvorenom linijom. Trouglu i krugu nedostaje deo ivice, pa su oivičeni otvorenim linijama."
   },
   {

@@ -15,7 +15,7 @@
     "topic": "mat-pismeno-mnozenje",
     "requires": "mat-mnozenje-jednocifrenim-brojem",
     "strength": "soft",
-    "reason": "Množenje jednocifrenim brojem pomaže da se izračunaju delimični proizvodi u q3 i q4, ali je za njih dovoljan postupak iz osnovnih zadataka te teme, pa standardni zadaci nisu potrebni."
+    "reason": "Množenje jednocifrenim brojem pomaže da se izračunaju delimični proizvodi, kao $138 \\cdot 6$ i $138 \\cdot 2$ u zadatku o policama, ali je za njih dovoljan postupak iz osnovnih zadataka te teme, pa tekstualni zadaci s množenjem jednocifrenim brojem nisu potrebni."
   },
   {
     "topic": "mat-pismeno-deljenje",
@@ -75,7 +75,7 @@
     "topic": "mat-zadaci-izraz-jednacina-nejednacina",
     "requires": "mat-izrazi-sa-promenljivom",
     "strength": "soft",
-    "reason": "Da bi zapisao nejednačinu za zadatak, učenik najpre sastavlja izraz s promenljivom, ali to može i ako slovo doživljava samo kao nepoznat broj iz jednačina, pa sastavljanje izraza s promenljivom nije potrebno."
+    "reason": "Sastavljanje izraza s promenljivom pomaže da učenik zapiše nejednačinu $700 + 150 \\cdot n \\ge 2500$ ili $250 + 2 \\cdot x \\le 1000$, ali do odgovora dolazi i računom ($1800 : 150 = 12$, $750 : 2 = 375$), pa standardni zadaci te teme nisu potrebni."
   },
   {
     "topic": "mat-visestruke-dekadne-jedinice",

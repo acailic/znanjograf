@@ -219,13 +219,13 @@
     "topic": "mat-citanje-dijagrama-tabela",
     "requires": "mat-poredjenje-do-10",
     "strength": "soft",
-    "reason": "Poređenje brojeva pomaže u zadatku koji traži dan s najviše bicikala, jer se tri očitana broja porede, ali zadatak o razlici traži samo oduzimanje dva očitana broja ($9 - 6$), pa standardni zadaci te teme nisu potrebni."
+    "reason": "Poređenje brojeva pomaže da učenik u zadatku o razlici vidi da je u ponedeljak prošlo više bicikala nego u utorak ($9 > 6$), ali zadaci traže samo sabiranje i oduzimanje očitanih brojeva, pa poređenje više brojeva i ređanje po veličini nisu potrebni."
   },
   {
     "topic": "mat-citanje-dijagrama-tabela",
     "requires": "mat-oduzimanje-do-10",
     "strength": "soft",
-    "reason": "Oduzimanje pomaže kod pitanja koliko čega ima više, ali samo čitanje podataka ga ne traži."
+    "reason": "Oduzimanje do $10$ pomaže u zadatku koliko je više bicikala prošlo u ponedeljak nego u utorak ($9 - 6 = 3$), ali je za to dovoljno oduzimanje dva očitana broja iz osnovnih zadataka, a zadatak o zbiru ga ne traži, pa tekstualni zadaci s oduzimanjem nisu potrebni."
   },
   {
     "topic": "mat-zadaci-sa-sabiranjem",
@@ -292,12 +292,6 @@
     "requires": "mat-brojevna-prava",
     "strength": "soft",
     "reason": "Prethodnik i sledbenik su susedni brojevi na brojevnoj pravoj, što pomaže, ali se nalaze i običnim brojanjem."
-  },
-  {
-    "topic": "mat-citanje-dijagrama-tabela",
-    "requires": "mat-grupisanje",
-    "strength": "soft",
-    "reason": "Podaci u tabeli i dijagramu svrstani su u grupe, pa grupisanje pomaže, ali se vrednosti mogu pročitati i bez toga."
   },
   {
     "topic": "mat-merenje-nestandardnom-jedinicom",

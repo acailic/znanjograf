@@ -182,10 +182,10 @@
     "topic": "mat-mnozenje-jednocifrenim-brojem",
     "level": "standard",
     "type": "numeric",
-    "prompt": "U jednom paketu su $4$ kese, a u svakoj kesi po $30$ balona. Za školsku priredbu nastavnica je kupila $3$ paketa. Koliko je balona kupila? Upiši broj.",
+    "prompt": "Za školsku priredbu nastavnica je kupila $3$ paketa balona, u svakom po $120$ balona. Koliko je balona kupila? Upiši broj.",
     "answer": "360",
-    "check": "(* 3 (* 4 30))",
-    "explanation": "U jednom paketu je $4 \\cdot 30 = 120$ balona. U tri paketa je $3 \\cdot 120 = 360$ balona, jer je $120$ dvanaest desetica."
+    "check": "(* 3 120)",
+    "explanation": "U tri paketa ima $3 \\cdot 120 = 360$ balona, jer je $120$ dvanaest desetica."
   },
   {
     "id": "mat-deljenje-sa-ostatkom-q1",

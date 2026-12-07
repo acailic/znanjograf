@@ -3051,7 +3051,7 @@
     "mat-priblizna-vrednost-i-greska>mat-zaokruzivanje-i-greska": "20c78c7df2eac904032b1b69cf4a9ad94394e3cd41b672e0c820777e72650f67",
     "mat-prikaz-podataka>mat-citanje-dijagrama-tabela": "173983a03d05ab31c596e1a2d3190fa8ea8b07d55880b3f5a637af17954d3393",
     "mat-prikaz-podataka>mat-sabiranje-preko-desetice": "925f224b0d8d1c7dfe12f1a9857abe713a1e22313092d152890812706ed08a12",
-    "mat-primena-podudarnosti-u-dokazima>mat-podudarnost-trouglova": "57b1d2a3056f24e31b1644cb38a57dcd049fb508242e6825fd5a61a6866b52be",
+    "mat-primena-podudarnosti-u-dokazima>mat-podudarnost-trouglova": "4f509413bcc46f244c967cd417f08dae109e4d41d56c1ae91c56515f8dc7f7a9",
     "mat-prirodni-brojevi-do-milion>mat-brojevi-do-1000": "4ba7b6f73b8684a73441dfd25e7f912cee72101be92c129410f1bc7f0efcac5c",
     "mat-prizma>mat-pitagorina-teorema": "af17701b817ffde9d2c92e5d717f8c9b51f513ac923264c185cd39ab62207641",
     "mat-prizma>mat-poliedar": "96746e5e6131b43534e8046995a05bd204d71d3272de893db912eb0b95139a20",
@@ -3200,7 +3200,7 @@
     "mat-zapremina-prave-prizme>mat-prizma": "2ecf0a384c8453b90857e6703aa010e5ddb3a40c4f05087eaa37f857c041d89d",
     "mat-zatvorena-otvorena-linija>mat-prava-kriva-izlomljena": "bd1f09384d98c4dbdfdddb0d6c0ebf6076e73db65194be2786a348f0f13281ae",
     "mat-zbir-razlika-i-proizvod-polinoma>mat-monomi-i-polinomi": "939f7b919897a33f9a6f35c8102a98aba642114df0ac9841bfdd4f8040b8125a",
-    "mat-zbir-uglova-i-dijagonale-mnogougla>mat-mnogougao-i-vrste": "a4f907c3e7a792b93e629e9a7623e26f144db0bcee59836dac99e82756793e02"
+    "mat-zbir-uglova-i-dijagonale-mnogougla>mat-mnogougao-i-vrste": "d57f918f3707549e556f6f307b398ab34856259100e3de3c9d5e96404309c99d"
   },
   "verify": {
     "mat-apsolutna-vrednost-q1": "ec5a02ed86b703cce80ae069a42a4f2b4592daeeec4b7d5770e24bb46b886bfd",

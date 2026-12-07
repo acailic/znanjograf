@@ -1,16 +1,20 @@
 // tests/node/feedback.test.js - the feedback module (ideja C): a plain-text summary
 // of a result that never carries entered answers, a link that opens the GitHub
-// issue form with the fields of the template on disk (owner decision O4: GitHub
-// is the only active channel; the mailto branch waits for an address), the
-// mailto-safe length limit, and the sentences both scripts resolve.
+// issue form with the fields of the template on disk (the mailto channel of O4
+// waits for an address), one length budget for every field of the link, and the
+// summary in both scripts.
 
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
 
 import { decodeSession, encodeSession } from "../../site/js/engine/encode.js";
 import { strings } from "../../site/js/strings.js";
-import { feedbackButtonMarkup, feedbackHref, feedbackPanelMarkup, feedbackSummary } from "../../site/js/ui/feedback.js";
+import { feedbackButtonMarkup, feedbackHref, feedbackLog, feedbackPanelMarkup, feedbackSummary } from "../../site/js/ui/feedback.js";
 
 const SUMMARY = {
   roots: [{ id: "mat-sabiranje-do-10", confirmed: true, missed: ["mat-sabiranje-do-10-q3"] }],
@@ -46,19 +50,26 @@ test("the summary says what was checked and what it found", () => {
   assert.match(text, /Korenske teme: mat-sabiranje-do-10 \(weak\)/);
 });
 
-test("the answer log is in the text only with withLog", () => {
+test("the summary never carries the answer log; feedbackLog makes it for its own field", () => {
   const plain = summary();
-  assert.doesNotMatch(plain, /v1\./, "no encoded log by default");
-  assert.doesNotMatch(plain, /q1|q2|q3/, "no question id at all without the log");
+  assert.doesNotMatch(plain, /v1\./, "no encoded log in the summary");
+  assert.doesNotMatch(plain, /q1|q2|q3/, "no question id at all in the summary");
 
   const encoded = encodeSession({ scope: SCOPE, log: LOG });
-  const withLog = summary({ withLog: true });
-  assert.match(withLog, /Tok odgovora: v1\./);
-  assert.ok(withLog.includes(encoded), "the log is the session's own encoding");
+  const log = feedbackLog(SCOPE, LOG);
+  assert.equal(log, `Tok odgovora: ${encoded}`);
   // What the log carries is only the question ids and whether they were right -
   // never the answers a pupil typed, which the session does not keep anywhere.
-  const decoded = decodeSession(/Tok odgovora: (\S+)/.exec(withLog)[1]);
+  const decoded = decodeSession(/Tok odgovora: (\S+)/.exec(log)[1]);
   assert.deepEqual(decoded.log, LOG.map((event) => ({ questionId: event.questionId, correct: event.correct })));
+  assert.equal(feedbackLog(null, LOG), "", "no scope, no session to encode");
+});
+
+test("the log goes into the template's own log field, not into the summary", () => {
+  const href = feedbackHref(summary(), "github", { role: "Roditelj", agrees: "Da", log: feedbackLog(SCOPE, LOG) });
+  const url = new URL(href);
+  assert.equal(url.searchParams.get("log"), feedbackLog(SCOPE, LOG));
+  assert.doesNotMatch(url.searchParams.get("summary"), /Tok odgovora/);
 });
 
 test("an exam scope names no grade, and a scope of no topic names none either", () => {
@@ -93,17 +104,34 @@ test("the href opens the GitHub issue form with the fields of the template on di
   assert.equal(url.searchParams.get("log"), null, "an empty field is left out of the link");
 });
 
-test("the text is cut below the mailto-safe limit", () => {
-  const url = new URL(feedbackHref("x".repeat(2500)));
-  const clipped = url.searchParams.get("summary");
-  assert.ok(clipped.length <= 1800, `${clipped.length} characters is too long for a mail client`);
-  assert.ok(clipped.endsWith("…"), "the cut says it is a cut");
-  const exact = "y".repeat(1800);
-  assert.equal(new URL(feedbackHref(exact)).searchParams.get("summary"), exact, "the limit itself is not cut");
-  assert.equal(new URL(feedbackHref("kratko")).searchParams.get("summary"), "kratko");
+const linkLength = (href) => href.length - href.indexOf("?");
+
+test("every field of the link shares one budget, counted after encoding", () => {
+  const short = new URL(feedbackHref("kratko"));
+  assert.equal(short.searchParams.get("summary"), "kratko", "a short text is not cut");
+
+  const long = feedbackHref("x".repeat(9000));
+  assert.ok(linkLength(long) <= 7200, `${linkLength(long)} characters is too long an address`);
+  assert.ok(new URL(long).searchParams.get("summary").endsWith("\u2026"), "the cut says it is a cut");
+
+  // Cyrillic letters take six characters each once encoded; the budget counts that.
+  const cyrillic = feedbackHref("\u0436".repeat(3000));
+  assert.ok(linkLength(cyrillic) <= 7200, `${linkLength(cyrillic)} characters is too long an address`);
+
+  // A long comment is cut too, before it can push the summary or the role out.
+  const comment = feedbackHref("sažetak", "github", { role: "Roditelj", agrees: "Ne", comment: "k".repeat(9000) });
+  const url = new URL(comment);
+  assert.ok(linkLength(comment) <= 7200);
+  assert.equal(url.searchParams.get("summary"), "sažetak");
+  assert.equal(url.searchParams.get("role"), "Roditelj");
+  assert.ok(url.searchParams.get("comment").endsWith("\u2026"));
+
+  // The log is kept whole or left out: a cut encoding would not decode.
+  const crowded = new URL(feedbackHref("s", "github", { comment: "k".repeat(9000), log: feedbackLog(SCOPE, LOG) }));
+  assert.equal(crowded.searchParams.get("log"), null);
 });
 
-test("the mailto channel is implemented but inactive while no address is recorded (O4)", () => {
+test("the mailto channel stays off while no address is recorded (O4)", () => {
   assert.equal(feedbackHref("tekst", "mailto"), "");
 });
 
@@ -139,5 +167,55 @@ test("the form offers the three senders and the three answers, labelled from str
   }
   for (const value of ["Roditelj", "Nastavnik", "Učenik", "Da", "Delimično", "Ne"]) {
     assert.match(panel, new RegExp(`value="${value}"`), value, "the values are the options of the issue template");
+  }
+});
+
+test("the form's values are exactly the options of the issue template", () => {
+  const template = readFileSync(new URL("../../.github/ISSUE_TEMPLATE/povratna-informacija.yml", import.meta.url), "utf8");
+  const optionsOf = (id) => {
+    const block = template.slice(template.indexOf(`id: ${id}`));
+    const list = block.slice(block.indexOf("options:"), block.indexOf("validations:"));
+    return [...list.matchAll(/- "([^"]+)"/g)].map((match) => match[1]);
+  };
+  const panel = feedbackPanelMarkup();
+  const valuesOf = (name) => [...panel.matchAll(new RegExp(`name="${name}" value="([^"]+)"`, "g"))].map((match) => match[1]);
+  assert.deepEqual(valuesOf("zg-feedback-role"), optionsOf("role"), "GitHub pre-fills a dropdown only by its exact text");
+  assert.deepEqual(valuesOf("zg-feedback-agrees"), optionsOf("agrees"));
+});
+
+test("the summary reads in Cyrillic with the mirror's strings, ids and the log untouched", () => {
+  // The Cyrillic strings.js exactly as zg/build.py writes it into the mirror.
+  const mirror = execFileSync("python3", ["-c", [
+    "import sys",
+    "from zg import build, corpus",
+    "source = open('site/js/strings.js', encoding='utf-8').read()",
+    "sys.stdout.write(build._translit_js_strings(source, corpus.Corpus.load('math').lexicon))",
+  ].join("\n")], { cwd: new URL("../..", import.meta.url), encoding: "utf8" });
+  const dir = mkdtempSync(join(tmpdir(), "zg-feedback-"));
+  const saved = { ...strings };
+  try {
+    const file = join(dir, "strings.js");
+    writeFileSync(file, mirror);
+    return import(pathToFileURL(file).href).then(({ strings: cyrillic }) => {
+      for (const key of Object.keys(cyrillic)) if (key.startsWith("feedback.")) strings[key] = cyrillic[key];
+      // On the page the scope label comes from the same mirrored strings.js.
+      const text = summary({ script: "cyr", scopeLabel: "\u0442\u0435\u043c\u0430 \u0421\u0430\u0431\u0438\u0440\u0430\u045a\u0435 \u0434\u043e 10 (1. \u0440\u0430\u0437\u0440\u0435\u0434)" });
+      assert.match(text, /\u0414\u0430\u0442\u0443\u043c: 2026-12-07/, "Датум, with the day in digits");
+      assert.match(text, /\u045b\u0438\u0440\u0438\u043b\u0438\u0446\u0430/, "the script is named: ћирилица");
+      assert.match(text, /mat-sabiranje-do-10 \(weak\)/, "ids and verdicts are machine values and stay Latin");
+      const words = text.replace(/mat-[a-z0-9-]+|\((?:weak|shaky)\)|\d{4}-\d{2}-\d{2}/g, "");
+      assert.doesNotMatch(words, /[A-Za-z]/, "every sentence of the summary is Cyrillic");
+      const log = feedbackLog(SCOPE, LOG);
+      assert.ok(log.endsWith(encodeSession({ scope: SCOPE, log: LOG })), "the encoded log is the same in both scripts");
+      const url = new URL(feedbackHref(text, "github", { role: "Roditelj", agrees: "Da", log }));
+      assert.equal(url.searchParams.get("summary"), text);
+      assert.equal(url.searchParams.get("role"), "Roditelj", "the template's options are Latin, in both scripts");
+    }).finally(() => {
+      for (const key of Object.keys(strings)) strings[key] = saved[key];
+      rmSync(dir, { recursive: true, force: true });
+    });
+  } catch (error) {
+    rmSync(dir, { recursive: true, force: true });
+    throw error;
   }
 });

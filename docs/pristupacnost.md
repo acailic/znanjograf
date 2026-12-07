@@ -80,6 +80,12 @@ Stranica `/zavrsni/` (pet oblasti testa, plan do probnog i proverene činjenice)
 
 Šta u ovom prolazu nije provereno: axe-core i čitač ekrana nisu ponovljeni za ovu stranicu (poslednja puna tura: 30. novembar 2026), ni ručna tastatura, uvećan tekst, štampa i izgled na slici; stranica ne uvodi nove vrste kontrola.
 
+## Provera od 7. decembra 2026 (povratna informacija o rezultatu)
+
+Dugme „Pošalji povratnu informaciju“ na rezultatu dijagnostike otvara obrazac na istoj stranici; strukturno je provereno u `tests/node/a11y.test.js`: dugme nosi `aria-controls` i `aria-expanded`, obrazac je odeljak imenovan svojim naslovom (`aria-labelledby`), naslov prima fokus kad se obrazac otvori, a „Zatvori“ vraća fokus na dugme. Izbori „Ko šalje?“ i „Da li se rezultat slaže…“ su grupe radio-dugmadi sa `legend`, polje komentara ima svoj `label`, a poruka o neizabranom odgovoru je `role="status"` i fokus odlazi na prvo neizabrano polje. Dugmeta nema u demo režimu ni na deljenom rezultatu, a e2e vožnja (`tests/e2e/privacy.spec.js`) proverava da otvaranje i slanje obrasca ništa ne upisuju u localStorage. Sažetak koji se šalje proveren je u oba pisma (`tests/node/feedback.test.js`).
+
+Šta u ovom prolazu nije provereno: axe-core, čitač ekrana, ručna tastatura i uvećan tekst nisu ponovljeni za obrazac; obrazac koristi iste vrste kontrola kao ostatak sajta.
+
 ## Šta nije provereno ili je ograničeno
 
 - **Čitač ekrana nije proban na živo.** Sve je provereno alatom i tasterima; kako VoiceOver, NVDA ili TalkBack zaista čitaju stranicu nije mereno.

@@ -42,4 +42,4 @@ body:
     id: log
     attributes:
       label: "Tok odgovora (po želji)"
-      description: "Popunjava se samim samo ako ste na sajtu označili „Priloži tok odgovora“; inače ostavite prazno."
+      description: "Popunjava se samo ako ste na sajtu označili „Priloži tok odgovora“; inače ostavite prazno."

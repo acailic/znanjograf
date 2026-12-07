@@ -4,8 +4,11 @@ import { esc, t } from "../common.js";
 
 const TEMPLATE = "pogresan-zadatak.yml";
 
+/** The project's form for a new issue; every link to an issue starts here. */
+export const ISSUES_NEW = "https://github.com/acailic/znanjograf/issues/new";
+
 export function reportHref(id) {
-  return `https://github.com/acailic/znanjograf/issues/new?template=${TEMPLATE}&title=${encodeURIComponent(`[zadatak] ${id}`)}`;
+  return `${ISSUES_NEW}?template=${TEMPLATE}&title=${encodeURIComponent(`[zadatak] ${id}`)}`;
 }
 
 export function reportLink(id) {

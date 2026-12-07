@@ -14,19 +14,21 @@
 import { esc, focusHeading, t } from "../common.js";
 import { encodeSession } from "../engine/encode.js";
 import { dayKey } from "../learn.js";
+import { ISSUES_NEW } from "./report.js";
 
 const TEMPLATE = "povratna-informacija.yml";
-const ISSUES = "https://github.com/acailic/znanjograf/issues/new";
 
-// Owner decision O4 (7 December 2026): GitHub issues is the only active channel.
-// The mailto branch below is implemented and waits for an address; while this
-// constant is empty, feedbackHref returns "" for the mailto channel and the UI
-// offers only the GitHub button. To activate it, put the address here.
+// Plan decision O4 names mailto: to the owner as the first channel and a GitHub issue
+// as the second. No address is recorded in the repository yet, so while this constant
+// is empty feedbackHref returns "" for the mailto channel and the page offers only the
+// GitHub form. Recording the address here turns the mailto channel on.
 const MAILTO = "";
 
-// Mail clients refuse addresses whose text grows past roughly two thousand
-// characters, so the text is kept under this limit before it is encoded.
-const LIMIT = 1800;
+// The longest address each channel opens, counted after encoding, because that is what
+// the receiver measures: mail clients refuse a mailto: link past roughly two thousand
+// characters, GitHub an issue address past roughly eight thousand. Every text field of
+// the link shares one budget, so neither the summary nor a long comment can break it.
+const LIMITS = { github: 7000, mailto: 1800 };
 
 // The values are the options of .github/ISSUE_TEMPLATE/povratna-informacija.yml,
 // which prefill matches by exact text; the keys are the sentences of strings.js.
@@ -64,10 +66,10 @@ function rootsOf(summary) {
  * summarise() returned; `index` is the data index, read only for the grade of a
  * topic scope. Options: `scope` and `log` of the session, `script` ("lat" or
  * "cyr"), `date` (a Date or a time; only the day is written), `scopeLabel` (the
- * label the page shows for the scope, so both speak the same words) and
- * `withLog`, which alone adds the encoded answer log to the text.
+ * label the page shows for the scope, so both speak the same words). The answer
+ * log is never part of it: feedbackLog makes that text, for the template's own field.
  */
-export function feedbackSummary(summary, index, { withLog = false, scope = null, log = null, script = "lat", date = Date.now(), scopeLabel = "" } = {}) {
+export function feedbackSummary(summary, index, { scope = null, log = null, script = "lat", date = Date.now(), scopeLabel = "" } = {}) {
   const counts = summary?.counts ?? {};
   const events = Array.isArray(log) ? log : [];
   const lines = [
@@ -90,41 +92,77 @@ export function feedbackSummary(summary, index, { withLog = false, scope = null,
     })
   );
   lines.push(rootsOf(summary));
-  if (withLog && scope) lines.push(t("feedback.summary.log", { log: encodeSession({ scope, log: events }) }));
   return lines.join("\n");
 }
 
-/** The text, cut below the mail clients' limit when it is longer; the cut says it is one. */
-function clip(text) {
-  if (text.length <= LIMIT) return text;
-  return `${text.slice(0, LIMIT - 1)}\u2026`;
+/**
+ * The answer log as the session's own encoding (question ids and right/wrong, nothing
+ * else), for the `log` field of the form. The page asks for it only when the reader
+ * ticked the checkbox; without a scope there is no session to encode, and it is "".
+ */
+export function feedbackLog(scope, log) {
+  if (!scope) return "";
+  return t("feedback.summary.log", { log: encodeSession({ scope, log: Array.isArray(log) ? log : [] }) });
+}
+
+const encodedLength = (text) => encodeURIComponent(text).length;
+
+/** The longest start of `text` whose encoding, with the cut mark, fits `budget`; whole when it fits. */
+function clip(text, budget) {
+  if (encodedLength(text) <= budget) return text;
+  const chars = Array.from(text); // whole code points, so a cut never splits a surrogate pair
+  let low = 0;
+  let high = chars.length;
+  while (low < high) {
+    const mid = Math.ceil((low + high) / 2);
+    if (encodedLength(`${chars.slice(0, mid).join("")}\u2026`) <= budget) low = mid;
+    else high = mid - 1;
+  }
+  return low === 0 ? "" : `${chars.slice(0, low).join("")}\u2026`;
+}
+
+/**
+ * The fields of a link, each cut so that all of them together stay inside the channel's
+ * budget. They are served in order - role and agreement, the summary, the comment, the
+ * log - so a long comment is cut before the summary is. The log is kept whole or left
+ * out: a cut encoding no longer decodes.
+ */
+function fit(entries, budget) {
+  let left = budget;
+  const kept = [];
+  for (const [key, value] of entries) {
+    const text = String(value ?? "");
+    if (text.length === 0) continue;
+    const piece = key === "log" ? (encodedLength(text) <= left ? text : "") : clip(text, left);
+    if (piece.length === 0) continue;
+    kept.push([key, piece]);
+    left -= encodedLength(piece);
+  }
+  return kept;
 }
 
 /**
  * The address a submit click opens. The GitHub channel pre-fills the fields of
  * povratna-informacija.yml: `text` goes into its `summary` field, and every
- * entry of `fields` (role, agrees, comment) into the field of the same id; a
+ * entry of `fields` (role, agrees, comment, log) into the field of the same id; a
  * field without text is left out. The mailto channel returns "" while MAILTO is
  * empty (decision O4); with an address it folds the fields into the body.
  */
 export function feedbackHref(text, channel = "github", fields = {}) {
-  const body = clip(String(text ?? ""));
+  const { role, agrees, comment, log } = fields ?? {};
+  const order = [["role", role], ["agrees", agrees], ["summary", text], ["comment", comment], ["log", log]];
   if (channel === "mailto") {
     if (!MAILTO) return ""; // inactive until the owner records an address above
-    const extra = Object.entries(fields ?? {})
-      .filter(([, value]) => String(value ?? "").length > 0)
-      .map(([key, value]) => `\n\n${key}: ${value}`)
-      .join("");
-    return `mailto:${MAILTO}?subject=${encodeURIComponent(t("feedback.subject"))}&body=${encodeURIComponent(`${body}${extra}`)}`;
+    const subject = `subject=${encodeURIComponent(t("feedback.subject"))}`;
+    const parts = fit(order, LIMITS.mailto - `mailto:${MAILTO}?${subject}&body=`.length - 8 * order.length);
+    const body = parts.map(([key, value]) => (key === "summary" ? value : `${key}: ${value}`)).join("\n\n");
+    return `mailto:${MAILTO}?${subject}&body=${encodeURIComponent(body)}`;
   }
   const params = new URLSearchParams();
   params.set("template", TEMPLATE);
   params.set("title", t("feedback.subject"));
-  params.set("summary", body);
-  for (const [key, value] of Object.entries(fields ?? {})) {
-    if (String(value ?? "").length > 0) params.set(key, String(value));
-  }
-  return `${ISSUES}?${params.toString()}`;
+  for (const [key, value] of fit(order, LIMITS.github)) params.set(key, value);
+  return `${ISSUES_NEW}?${params.toString()}`;
 }
 
 // ----- the page pieces ---------------------------------------------------------------------

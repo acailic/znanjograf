@@ -119,12 +119,16 @@ test("(f) obrazac za povratnu informaciju ne piše ništa u localStorage, a veza
   expect(url.searchParams.get("comment")).toBe("Rezultat deluje ubedljivo.");
   const summaryText = url.searchParams.get("summary");
   expect(summaryText).toContain(s["feedback.summary.head"]);
-  expect(summaryText).not.toContain("v1."); // without the checkbox the log stays out
+  expect(summaryText).not.toContain("v1."); // the summary never carries the log
+  expect(url.searchParams.get("log")).toBeNull(); // without the checkbox the log stays out
   expect(await storageEntries(page)).toEqual(before); // nothing was written, not even now
 
-  // The checkbox alone brings the answer log into the summary - still nothing written here.
+  // The checkbox alone brings the answer log, into the template's own log field -
+  // still nothing written here.
   await panel.locator("[data-zg-feedback-log]").check();
   const [popupWithLog] = await Promise.all([page.waitForEvent("popup"), submit.click()]);
-  expect(new URL(popupWithLog.url()).searchParams.get("summary")).toContain("v1.");
+  const withLog = new URL(popupWithLog.url()).searchParams;
+  expect(withLog.get("log")).toContain("v1.");
+  expect(withLog.get("summary")).not.toContain("v1.");
   expect(await storageEntries(page)).toEqual(before);
 });

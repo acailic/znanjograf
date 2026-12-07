@@ -225,25 +225,19 @@
     "topic": "mat-uporedjivanje-velicina",
     "requires": "mat-jedinice-mase",
     "strength": "soft",
-    "reason": "Standardni zadaci porede zapremine i vremena, a pretvaranje masa iz 3. razreda samo proširuje istu veštinu."
+    "reason": "Standardni zadaci porede zapremine, a pretvaranje masa iz 3. razreda samo proširuje istu veštinu."
   },
   {
     "topic": "mat-uporedjivanje-velicina",
     "requires": "mat-jedinice-duzine-mm-i-km",
     "strength": "soft",
-    "reason": "Pretvaranje kilometara u metre pomaže u zadatku koji poredi $2\\text{ km}$ i $1500\\text{ m}$, ali standardni zadaci, koji porede zapremine i vremena, ne traže milimetre ni kilometre."
+    "reason": "Pretvaranje kilometara u metre pomaže u zadatku koji poredi $2\\text{ km}$ i $1500\\text{ m}$, ali standardni zadaci, koji porede zapremine, ne traže milimetre ni kilometre."
   },
   {
     "topic": "mat-uporedjivanje-velicina",
     "requires": "mat-jedinice-zapremine",
-    "strength": "soft",
-    "reason": "Poznavanje litra i mililitra pomaže u zadatku s bocom i čašom, ali drugi standardni zadatak poredi samo minute i sekunde, pa pretvaranje zapremine nije uslov."
-  },
-  {
-    "topic": "mat-uporedjivanje-velicina",
-    "requires": "mat-jedinice-vremena-vek-i-sekund",
-    "strength": "soft",
-    "reason": "Poznavanje odnosa $1\\text{ min} = 60\\text{ s}$ pomaže u zadatku s pesmom, reklamom i crtanim filmom, ali drugi standardni zadatak poredi samo litre i mililitre, pa pretvaranje vremena nije uslov."
+    "strength": "hard",
+    "reason": "Da bi uporedio $1\\text{ l}$ s količinama datim u mililitrima, učenik mora da pretvori litru pomoću odnosa $1\\text{ l} = 1000\\text{ ml}$, koji se proverava tek standardnim zadacima o jedinicama zapremine."
   },
   {
     "topic": "mat-povrsina-zadatom-merom",

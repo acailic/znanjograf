@@ -1764,10 +1764,10 @@
     "topic": "mat-uporedjivanje-velicina",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Pesma traje $2\\text{ min}$, reklama $105\\text{ s}$, a crtani film $1\\text{ min}$ i $40\\text{ s}$. Šta traje najkraće? To trajanje upiši u sekundama.",
-    "answer": "100",
-    "check": "(min (* 2 60) 105 (+ 60 40))",
-    "explanation": "$2\\text{ min}$ su $120\\text{ s}$, a $1\\text{ min}$ i $40\\text{ s}$ su $100\\text{ s}$. Najkraće traje crtani film, $100$ sekundi."
+    "prompt": "U kanti je $1\\text{ l}$ vode, u bokalu $900\\text{ ml}$, a u tegli $850\\text{ ml}$ vode. U kojoj posudi ima najviše vode? Upiši broj mililitara u njoj.",
+    "answer": "1000",
+    "check": "(max (* 1 1000) 900 850)",
+    "explanation": "$1\\text{ l}$ je $1000\\text{ ml}$. $1000$ je više od $900$ i od $850$, pa najviše vode ima u kanti: $1000$ mililitara."
   },
   {
     "id": "mat-povrsina-zadatom-merom-q1",

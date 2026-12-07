@@ -41,29 +41,11 @@
     "id": "mat-proporcionalne-velicine-q3",
     "topic": "mat-proporcionalne-velicine",
     "level": "standard",
-    "type": "choice",
-    "prompt": "Mila peče kolače. Za $2$ kolača treba $6$ jaja, za $3$ kolača $9$ jaja, a za $4$ kolača $12$ jaja. Kako su povezani broj kolača i broj jaja?",
-    "choices": [
-      {
-        "id": "a",
-        "text": "Obrnuto su proporcionalne, jer se uvećanjem broja kolača broj jaja umanjuje isti put."
-      },
-      {
-        "id": "b",
-        "text": "Direktno su proporcionalne, jer se uvećanjem broja kolača broj jaja uvećava isti put."
-      },
-      {
-        "id": "c",
-        "text": "Direktno su proporcionalne, jer je proizvod broja kolača i broja jaja stalan."
-      },
-      {
-        "id": "d",
-        "text": "Obrnuto su proporcionalne, jer je proizvod broja kolača i broja jaja stalan."
-      }
-    ],
-    "answer": "b",
-    "check": "Direktno su proporcionalne, jer se uvećanjem broja kolača broj jaja uvećava isti put.",
-    "explanation": "Količnik broja jaja i broja kolača je stalan: $6 : 2 = 9 : 3 = 12 : 4 = 3$, pa su veličine direktno proporcionalne. Proizvod nije stalan: $2 \\cdot 6 = 12$, a $3 \\cdot 9 = 27$, pa nisu obrnuto proporcionalne."
+    "type": "numeric",
+    "prompt": "Za veličine $x$ i $y$ važi: kad je $x = 2$, onda je $y = 18$; kad je $x = 3$, onda je $y = 12$; kad je $x = 4$, onda je $y = 9$. Veličine su proporcionalne. Koliko je $y$ kad je $x = 6$? Upiši broj.",
+    "answer": "6",
+    "check": "(/ (* 2 18) 6)",
+    "explanation": "Količnik nije stalan ($18 : 2 = 9$, a $12 : 3 = 4$), ali proizvod jeste: $2 \\cdot 18 = 3 \\cdot 12 = 4 \\cdot 9 = 36$. Veličine su obrnuto proporcionalne, pa je $6 \\cdot y = 36$ i $y = 6$."
   },
   {
     "id": "mat-proporcionalne-velicine-q4",

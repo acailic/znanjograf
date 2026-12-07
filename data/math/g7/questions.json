@@ -758,7 +758,7 @@
     "topic": "mat-pitagorina-teorema",
     "level": "basic",
     "type": "choice",
-    "prompt": "Trougao ima stranice duga $8\\text{ cm}$, $15\\text{ cm}$ i $17\\text{ cm}$. Koji iskaz je tačan?",
+    "prompt": "Trougao ima stranice duge $8\\text{ cm}$, $15\\text{ cm}$ i $17\\text{ cm}$. Koji iskaz je tačan?",
     "choices": [
       {
         "id": "a",
@@ -1364,24 +1364,24 @@
     "topic": "mat-mnogougao-i-vrste",
     "level": "basic",
     "type": "choice",
-    "prompt": "Koji od navedenih mnogouglova je nekonveksan?",
+    "prompt": "Četvorougao ima uglove od $60^\\circ$, $45^\\circ$, $30^\\circ$ i $225^\\circ$. Kakav je taj četvorougao?",
     "choices": [
       {
         "id": "a",
-        "text": "mnogougao kome su svi uglovi manji od $180^\\circ$"
+        "text": "Konveksan, jer su tri njegova ugla oštra."
       },
       {
         "id": "b",
-        "text": "mnogougao kome jedan ugao iznosi $225^\\circ$"
+        "text": "Nekonveksan, jer mu je jedan ugao veći od $180^\\circ$."
       },
       {
         "id": "c",
-        "text": "mnogougao kome je najveći ugao $120^\\circ$"
+        "text": "Konveksan, jer mu je zbir uglova $360^\\circ$."
       }
     ],
     "answer": "b",
-    "check": "mnogougao kome jedan ugao iznosi $225^\\circ$",
-    "explanation": "Nekonveksan je mnogougao kome pripada ugao veći od $180^\\circ$. Ugao od $225^\\circ$ je takav, pa je nekonveksan onaj kome jedan ugao iznosi $225^\\circ$. Kad je najveći ugao $120^\\circ$, svi su uglovi manji od $180^\\circ$, pa je mnogougao konveksan."
+    "check": "Nekonveksan, jer mu je jedan ugao veći od $180^\\circ$.",
+    "explanation": "Mnogougao je nekonveksan kad mu je neki ugao veći od $180^\\circ$. Ugao od $225^\\circ$ je takav, pa je četvorougao nekonveksan. Zbir uglova svakog četvorougla je $360^\\circ$, a oštri uglovi ne smetaju nekonveksnosti, pa ni jedno ni drugo ne kaže da je konveksan."
   },
   {
     "id": "mat-mnogougao-i-vrste-q3",
@@ -1661,24 +1661,24 @@
     "topic": "mat-pravilni-mnogouglovi",
     "level": "basic",
     "type": "choice",
-    "prompt": "Da li je svaki romb pravilan mnogougao?",
+    "prompt": "Romb ima stranice duge $5\\text{ cm}$ i uglove od $60^\\circ$, $120^\\circ$, $60^\\circ$ i $120^\\circ$. Da li je taj romb pravilan mnogougao?",
     "choices": [
       {
         "id": "a",
-        "text": "Jeste, jer je i kvadrat jedan od rombova."
+        "text": "Jeste, jer su mu sve stranice jednake."
       },
       {
         "id": "b",
-        "text": "Nije, jer mu svi uglovi ne moraju biti jednaki."
+        "text": "Nije, jer mu uglovi nisu svi jednaki."
       },
       {
         "id": "c",
-        "text": "Nije, jer nijedan četvorougao nije pravilan mnogougao."
+        "text": "Nije, jer četvorougao ne može biti pravilan."
       }
     ],
     "answer": "b",
-    "check": "Nije, jer mu svi uglovi ne moraju biti jednaki.",
-    "explanation": "Pravilan mnogougao ima sve stranice i sve uglove jednake. Romb ima jednake stranice, ali mu uglovi ne moraju biti jednaki, pa svaki romb nije pravilan mnogougao; kvadrat, kome su i svi uglovi jednaki, jeste. Iz toga što je kvadrat romb ne sledi da je i svaki romb pravilan."
+    "check": "Nije, jer mu uglovi nisu svi jednaki.",
+    "explanation": "Pravilan mnogougao ima sve stranice jednake i sve uglove jednake. Ovaj romb ima jednake stranice, ali uglove od $60^\\circ$ i $120^\\circ$, pa nije pravilan. Četvorougao može biti pravilan: kvadrat ima i jednake stranice i jednake uglove."
   },
   {
     "id": "mat-pravilni-mnogouglovi-q3",

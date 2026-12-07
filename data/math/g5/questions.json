@@ -842,7 +842,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Da klizi trouglom uz lenjir dok druga kraća kateta ne prođe kroz $T$, pa uz nju prevuče pravu."
+        "text": "Da pomera trougao uz lenjir dok druga kraća kateta ne prođe kroz $T$, pa uz nju prevuče pravu."
       },
       {
         "id": "b",
@@ -854,8 +854,8 @@
       }
     ],
     "answer": "a",
-    "check": "Da klizi trouglom uz lenjir dok druga kraća kateta ne prođe kroz $T$, pa uz nju prevuče pravu.",
-    "explanation": "Tražena prava mora i da bude normalna na ivicu i da prođe kroz tačku $T$. Kateta koja je uz ivicu čuva pravi ugao prema ivici, pa trougao klizi uz lenjir dok druga kraća kateta ne prođe kroz $T$. Prava uz tu drugu katetu je tražena normalna."
+    "check": "Da pomera trougao uz lenjir dok druga kraća kateta ne prođe kroz $T$, pa uz nju prevuče pravu.",
+    "explanation": "Tražena prava mora i da bude normalna na ivicu i da prođe kroz tačku $T$. Kateta koja je uz ivicu čuva pravi ugao prema ivici, pa se trougao pomera uz lenjir dok druga kraća kateta ne prođe kroz $T$. Prava uz tu drugu katetu je tražena normalna."
   },
   {
     "id": "mat-normala-na-pravu-q4",

@@ -430,7 +430,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "$\\sqrt{4 + 4}$"
+        "text": "$\\sqrt{3^2 + 3^2}$"
       },
       {
         "id": "b",
@@ -438,7 +438,7 @@
       },
       {
         "id": "c",
-        "text": "$4^2 + 4^2$"
+        "text": "$5^2 + 5^2$"
       },
       {
         "id": "d",
@@ -447,7 +447,7 @@
     ],
     "answer": "b",
     "check": "$\\sqrt{4^2 + 4^2}$",
-    "explanation": "Dijagonala kvadrata je hipotenuza pravouglog trougla kome su katete dve stranice panoa. Pod korenom stoji zbir kvadrata kateta, pa dužinu dijagonale daje izraz $\\sqrt{4^2 + 4^2}$."
+    "explanation": "Dijagonala kvadrata je hipotenuza pravouglog trougla kome su katete dve stranice panoa. Pod korenom stoji zbir kvadrata kateta, pa dužinu dijagonale daje izraz $\\sqrt{4^2 + 4^2}$. Izrazi s drugim brojevima pripadaju drugim kvadratovima, a izraz bez korena daje zbir kvadrata, ne dijagonalu."
   },
   {
     "id": "mat-zadaci-izrazom-sa-realnim-brojevima-q2",
@@ -766,16 +766,16 @@
       },
       {
         "id": "b",
-        "text": "Trougao nije pravougli, jer je $8^2 + 15^2$ veće od $17^2$."
+        "text": "Trougao nije pravougli, jer je $8 + 15$ veće od $17$."
       },
       {
         "id": "c",
-        "text": "Trougao nije pravougli, jer je $8^2 + 15^2$ manje od $17^2$."
+        "text": "Trougao nije pravougli, jer je $17 - 15$ manje od $8$."
       }
     ],
     "answer": "a",
     "check": "Trougao je pravougli, jer je $8^2 + 15^2 = 17^2$.",
-    "explanation": "Obrnuta Pitagorina teorema poredi kvadrate stranica: $8^2 + 15^2 = 64 + 225 = 289$ i $17^2 = 289$. Zbir kvadrata kraćih stranica jednak je kvadratu najduže, pa je trougao pravougli."
+    "explanation": "Obrnuta Pitagorina teorema poredi kvadrate stranica: $8^2 + 15^2 = 64 + 225 = 289$ i $17^2 = 289$. Zbir kvadrata kraćih stranica jednak je kvadratu najduže, pa je trougao pravougli. Zbir $8 + 15$ i razlika $17 - 15$ pokazuju samo da trougao postoji, ne govore o pravom uglu."
   },
   {
     "id": "mat-pitagorina-teorema-q3",
@@ -835,15 +835,15 @@
     "choices": [
       {
         "id": "a",
-        "text": "Duga je $4$."
+        "text": "Duga je $\\sqrt{3}$."
       },
       {
         "id": "b",
-        "text": "Duga je $2$."
+        "text": "Duga je $\\sqrt{4}$."
       },
       {
         "id": "c",
-        "text": "Duga je $10$."
+        "text": "Duga je $\\sqrt{8}$."
       },
       {
         "id": "d",
@@ -852,7 +852,7 @@
     ],
     "answer": "d",
     "check": "Duga je $\\sqrt{10}$.",
-    "explanation": "Nova duž je hipotenuza pravouglog trougla s katetama $3$ i $1$. Pošto je $3^2 + 1^2 = 9 + 1 = 10$, ta duž je duga $\\sqrt{10}$."
+    "explanation": "Nova duž je hipotenuza pravouglog trougla s katetama $3$ i $1$. Pošto je $3^2 + 1^2 = 9 + 1 = 10$, ta duž je duga $\\sqrt{10}$. Pod koren idu kvadrati kateta, pa je svaki rezultat dobijen samo zbirom, proizvodom ili razlikom duži kraći od hipotenuze."
   },
   {
     "id": "mat-konstrukcija-kvadratnih-korena-q3",
@@ -1665,7 +1665,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Jeste, jer romb ima sve stranice jednake."
+        "text": "Jeste, jer je i kvadrat jedan od rombova."
       },
       {
         "id": "b",
@@ -1678,7 +1678,7 @@
     ],
     "answer": "b",
     "check": "Nije, jer mu svi uglovi ne moraju biti jednaki.",
-    "explanation": "Pravilan mnogougao ima sve stranice i sve uglove jednake. Romb ima jednake stranice, ali mu uglovi ne moraju biti jednaki, pa svaki romb nije pravilan mnogougao; kvadrat, kome su i svi uglovi jednaki, jeste."
+    "explanation": "Pravilan mnogougao ima sve stranice i sve uglove jednake. Romb ima jednake stranice, ali mu uglovi ne moraju biti jednaki, pa svaki romb nije pravilan mnogougao; kvadrat, kome su i svi uglovi jednaki, jeste. Iz toga što je kvadrat romb ne sledi da je i svaki romb pravilan."
   },
   {
     "id": "mat-pravilni-mnogouglovi-q3",

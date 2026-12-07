@@ -1563,10 +1563,10 @@
     "topic": "mat-zadaci-sa-telima",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Kolika je površina bočnog omotača valjka čiji je obim osnove $31{,}4\\text{ cm}$, a visina $12\\text{ cm}$? Upiši broj kvadratnih centimetara.",
+    "prompt": "Kutija za poklon u obliku valjka visoka je $12\\text{ cm}$, a obim njene osnove je $31{,}4\\text{ cm}$. Pera treba da ofarba samo bočnu površinu kutije. Koliko kvadratnih centimetara treba da ofarba? Upiši broj kvadratnih centimetara.",
     "answer": "376.8",
     "check": "(* 31.4 12)",
-    "explanation": "Kada se bočni omotač valjka razvije, dobija se pravougaonik stranica jednakih obimu osnove i visini. Zato je površina omotača $31{,}4 \\cdot 12=376{,}8\\text{ cm}^2$."
+    "explanation": "Ofarba se samo bočni omotač kutije: kada se razvije, on je pravougaonik čije su stranice obim osnove i visina. Njegova površina je $31{,}4 \\cdot 12 = 376{,}8\\text{ cm}^2$."
   },
   {
     "id": "mat-zadaci-sa-telima-q3",

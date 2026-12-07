@@ -154,8 +154,12 @@ export function feedbackHref(text, channel = "github", fields = {}) {
   if (channel === "mailto") {
     if (!MAILTO) return ""; // inactive until the owner records an address above
     const subject = `subject=${encodeURIComponent(t("feedback.subject"))}`;
-    const parts = fit(order, LIMITS.mailto - `mailto:${MAILTO}?${subject}&body=`.length - 8 * order.length);
-    const body = parts.map(([key, value]) => (key === "summary" ? value : `${key}: ${value}`)).join("\n\n");
+    const label = (key) => (key === "summary" ? "" : `${key}: `);
+    // What the body adds around the values when every field is kept: a label per field and
+    // a blank line between fields. Reserving all of it keeps the cut on the safe side.
+    const frame = order.reduce((sum, [key]) => sum + encodedLength(label(key)), 0) + encodedLength("\n\n") * (order.length - 1);
+    const parts = fit(order, LIMITS.mailto - `mailto:${MAILTO}?${subject}&body=`.length - frame);
+    const body = parts.map(([key, value]) => `${label(key)}${value}`).join("\n\n");
     return `mailto:${MAILTO}?${subject}&body=${encodeURIComponent(body)}`;
   }
   const params = new URLSearchParams();

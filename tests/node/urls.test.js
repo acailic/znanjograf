@@ -98,6 +98,28 @@ test("parseHash reads the depth as a number or as all of it", () => {
   }
 });
 
+test("parseHash reads the exam flag together with the area", () => {
+  assert.deepEqual(parseHash("#ispit=1&oblast=brojevi"), { exam: true, area: "brojevi" });
+  assert.deepEqual(parseHash("#ispit=&oblast=brojevi"), { exam: true, area: "brojevi" });
+  assert.deepEqual(parseHash("#oblast=brojevi"), { area: "brojevi" }, "without the flag the area is a map filter");
+  assert.deepEqual(parseHash("#ispit=1"), { exam: true }, "the flag may stand alone");
+  for (const junk of ["#ispit=0", "#ispit=da", "#ispit"]) {
+    assert.deepEqual(parseHash(junk), {}, junk);
+  }
+});
+
+test("formatHash writes the exam flag before the area and drops a flag that means nothing", () => {
+  assert.equal(formatHash({ exam: true, area: "brojevi" }), "#ispit=1&oblast=brojevi");
+  assert.equal(formatHash({ exam: true, grade: 5 }), "#razred=5&ispit=1");
+  assert.equal(formatHash({ area: "brojevi" }), "#oblast=brojevi");
+  assert.equal(formatHash({ exam: false, area: "brojevi" }), "#oblast=brojevi");
+  assert.equal(formatHash({ exam: true }), "#ispit=1");
+  assert.equal(
+    formatHash({ topic: "mat-x", grade: 4, all: true, exam: true, area: "brojevi", script: "cyr" }),
+    "#mat-x&razred=4&sve=1&ispit=1&oblast=brojevi&pismo=cir",
+  );
+});
+
 test("parseHash reads the edge strength in grane", () => {
   assert.deepEqual(parseHash("#mat-sabiranje-do-10&grane=sve"), { topic: "mat-sabiranje-do-10", soft: true });
   assert.deepEqual(parseHash("#mat-sabiranje-do-10&grane=cvrste"), { topic: "mat-sabiranje-do-10", soft: false });

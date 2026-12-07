@@ -14,7 +14,7 @@ import { STATUS, verdictOf } from "./verdict.js";
 // C7 lists summarise with the session functions; it lives in result.js.
 export { summarise } from "./result.js";
 
-const SCOPE_KINDS = ["topic", "unit", "grade", "grade-full"];
+const SCOPE_KINDS = ["topic", "unit", "grade", "grade-full", "exam"];
 
 // Why a question is asked: about a topic of the scope itself, or about a
 // prerequisite the session walked back to. Reported as `role`.
@@ -137,6 +137,8 @@ function topicsInScope(scope, index) {
       return ofGrade(scope.grade).filter((id) => index.unitOf.get(id) === scope.unit);
     case "grade":
       return index.gradeExits(scope.grade);
+    case "exam":
+      return typeof index.examExits === "function" ? index.examExits(scope.area) : [];
     default:
       return ofGrade(scope.grade);
   }

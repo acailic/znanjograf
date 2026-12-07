@@ -38,6 +38,50 @@ export function fixtureContext(fixture, scope, options = {}) {
   };
 }
 
+// ----- the exam map of the fixture ---------------------------------------------------
+
+/**
+ * Two exam areas over the fixture topics: the seven numbers topics and the one
+ * geometry topic, as `data/math/exam/zavrsni-2027.json` is shaped. The exit
+ * topics of the numbers area are the subtraction topic and the word-problem
+ * topic; everything else is required by another topic of the same area.
+ */
+export const EXAM_AREAS = {
+  exam: "zavrsni-2027",
+  areas: [
+    {
+      id: "brojevi",
+      name: "Brojevi i operacije sa njima",
+      topics: [
+        "mat-brojevi-do-10",
+        "mat-sabiranje-do-10",
+        "mat-sabiranje-do-20",
+        "mat-sabiranje-do-100",
+        "mat-poredjenje-do-100",
+        "mat-oduzimanje-do-100",
+        "mat-zadaci-sa-sabiranjem",
+      ],
+    },
+    { id: "geometrija", name: "Geometrija", topics: ["mat-geometrijski-oblici"] },
+  ],
+};
+
+/** The topics of one exam area, straight from the map above. */
+export function examTopics(area) {
+  return [...EXAM_AREAS.areas.find((entry) => entry.id === area).topics];
+}
+
+/** A session context for the `exam` scope of one area, the index built with the exam map. */
+export function examContext(fixture, area, options = {}) {
+  return {
+    scope: { kind: "exam", area },
+    index: buildIndex(fixture.topics, fixture.edges, fixture.aliases, EXAM_AREAS),
+    bank: fixture.questions,
+    history: {},
+    ...options,
+  };
+}
+
 // ----- simulated pupils -----------------------------------------------------------
 
 /** Every topic reachable from `ids` through hard edges (without the ids themselves). */

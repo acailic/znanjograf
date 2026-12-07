@@ -430,6 +430,7 @@ export const strings = {
   "diag.scope.unit": "tematska celina ${unit} (${grade}. razred)",
   "diag.scope.grade": "ključne teme ${grade}. razreda",
   "diag.scope.gradeFull": "sve teme ${grade}. razreda",
+  "diag.scope.exam": "oblast ispita ${name}",
   "diag.resume.title": "Započeta dijagnostika",
   "diag.resume.text": "U ovom pregledaču postoji započeta dijagnostika: ${scope}.",
   "diag.resume.link": "Nastavi započetu dijagnostiku",

@@ -22,6 +22,7 @@ const SCOPE_KEYS = {
   unit: ["kind", "grade", "unit"],
   grade: ["kind", "grade"],
   "grade-full": ["kind", "grade"],
+  exam: ["kind", "area"],
 };
 
 /** A copy of `scope` with exactly the keys of its kind. */
@@ -34,6 +35,7 @@ function pick(scope) {
 function isScope(scope) {
   if (typeof scope !== "object" || scope === null || !Object.hasOwn(SCOPE_KEYS, scope.kind)) return false;
   if (scope.kind === "topic") return typeof scope.id === "string";
+  if (scope.kind === "exam") return typeof scope.area === "string" && scope.area.length <= MAX_NAME;
   if (!Number.isInteger(scope.grade)) return false;
   return scope.kind !== "unit" || (typeof scope.unit === "string" && scope.unit.length <= MAX_NAME);
 }

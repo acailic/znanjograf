@@ -78,11 +78,12 @@ function reach(id, step) {
  * topics  [{id, grade, area, unit, kind, name}] in file order
  * edges   [[topic, requires, "hard" | "soft"]]
  * aliases {oldId: [id, …]}
+ * exam    {exam, areas: [{id, name, topics}]} of an exam-area map, or null
  *
  * Throws Error("ZG_BAD_GRAPH: …") when an edge names an unknown topic or the
  * graph has a cycle; the `validate` gate keeps such data out of the build.
  */
-export function buildIndex(topics, edges, aliases = {}) {
+export function buildIndex(topics, edges, aliases = {}, exam = null) {
   const position = new Map(); // id → place in the file (the first occurrence wins)
   const gradeOf = new Map();
   const unitOf = new Map();
@@ -114,6 +115,14 @@ export function buildIndex(topics, edges, aliases = {}) {
   const anySteps = (adjacency) => (id) => adjacency.get(id).map((edge) => edge.id);
   const hardAncestors = new Map(topicIds.map((id) => [id, reach(id, hardSteps(prerequisites))]));
   const ancestors = new Map(topicIds.map((id) => [id, reach(id, anySteps(prerequisites))]));
+
+  // The topics of each exam area, as a set; a topic the graph does not know cannot be walked.
+  const examAreas = new Map();
+  for (const area of Array.isArray(exam?.areas) ? exam.areas : []) {
+    if (area && typeof area.id === "string" && Array.isArray(area.topics)) {
+      examAreas.set(area.id, new Set(area.topics.filter((id) => position.has(id))));
+    }
+  }
 
   const copy = (edgesOf) => edgesOf.map((edge) => ({ ...edge }));
 
@@ -155,6 +164,13 @@ export function buildIndex(topics, edges, aliases = {}) {
     /** Topics of `grade` that no topic of the same grade needs (hard or soft), in learning order. */
     gradeExits(grade) {
       return topicIds.filter((id) => gradeOf.get(id) === grade && !dependents.get(id).some((edge) => gradeOf.get(edge.id) === grade));
+    },
+
+    /** Topics of an exam area that no other topic of the same area requires, in learning order. */
+    examExits(area) {
+      const wanted = examAreas.get(area);
+      if (!wanted) return [];
+      return topicIds.filter((id) => wanted.has(id) && !dependents.get(id).some((edge) => wanted.has(edge.id)));
     },
 
     /** The current ids of an old one; `[id]` for a topic that exists; `[]` otherwise. */

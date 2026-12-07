@@ -1,5 +1,9 @@
 {
   "exam": "zavrsni-2027",
+  "dates": {
+    "probni": "2027-03-19",
+    "ispit": "2027-06-15"
+  },
   "areas": [
     {
       "id": "brojevi",

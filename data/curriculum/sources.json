@@ -123,5 +123,31 @@
       "url": "https://pravno-informacioni-sistem.rs/eli/rep/pg/ministarstva/pravilnik/2026/1/6/reg",
       "retrieved": "2026-12-07"
     }
+  ],
+  "exam_sources": [
+    {
+      "exam": "zavrsni",
+      "year": 2024,
+      "test": "redovni",
+      "url": "https://ceo.edu.rs/wp-content/uploads/2024/06/2024_ZI_Matematika_Srpski_Jun.pdf",
+      "retrieved": "2026-12-07",
+      "rule": "pointer"
+    },
+    {
+      "exam": "zavrsni",
+      "year": 2025,
+      "test": "redovni",
+      "url": "https://ceo.edu.rs/wp-content/uploads/2025/06/2025_Matematika_Srpski.pdf",
+      "retrieved": "2026-12-07",
+      "rule": "pointer"
+    },
+    {
+      "exam": "zavrsni",
+      "year": 2026,
+      "test": "redovni",
+      "url": "https://ceo.edu.rs/wp-content/uploads/2026/06/1-2026_ZI_Matematika_Srpski_Test.pdf",
+      "retrieved": "2026-12-07",
+      "rule": "pointer"
+    }
   ]
 }

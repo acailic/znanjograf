@@ -1,0 +1,28 @@
+{
+  "exam": "zavrsni-2027",
+  "year": 2026,
+  "test": "redovni",
+  "source": "https://ceo.edu.rs/wp-content/uploads/2026/06/1-2026_ZI_Matematika_Srpski_Test.pdf",
+  "tasks": [
+    {"task": 1, "area": "brojevi", "level": "basic", "topics": ["mat-decimalni-zapis-razlomka", "mat-razlomak-oblika-a-preko-b"]},
+    {"task": 2, "area": "brojevi", "level": "basic", "topics": ["mat-zadaci-sa-dve-operacije", "mat-razlomak-oblika-a-preko-b"]},
+    {"task": 3, "area": "algebra", "level": "basic", "topics": ["mat-stepen-s-prirodnim-izloziocem", "mat-kvadrat-racionalnog-broja"]},
+    {"task": 4, "area": "algebra", "level": "basic", "topics": ["mat-linearna-funkcija", "mat-izrazi-sa-promenljivom"]},
+    {"task": 5, "area": "geometrija", "level": "basic", "topics": ["mat-pitagorina-teorema", "mat-vrste-trouglova"]},
+    {"task": 6, "area": "geometrija", "level": "basic", "topics": ["mat-povrsina-zadatom-merom", "mat-povrsina-kvadrata-i-pravougaonika", "mat-slaganje-figura"]},
+    {"task": 7, "area": "merenje", "level": "basic", "topics": ["mat-zaokruzivanje-i-greska", "mat-najbliza-desetica-i-stotina", "mat-jedinice-mase"]},
+    {"task": 8, "area": "podaci", "level": "basic", "topics": ["mat-citanje-dijagrama-tabela", "mat-kvadratna-mreza"]},
+    {"task": 9, "area": "podaci", "level": "basic", "topics": ["mat-procenat-velicine", "mat-zadaci-sa-dve-operacije"]},
+    {"task": 10, "area": "brojevi", "level": "medium", "topics": ["mat-celi-brojevi", "mat-realni-brojevi"]},
+    {"task": 11, "area": "brojevi", "level": "medium", "topics": ["mat-deljivost-po-poslednjim-ciframa", "mat-deljivost-po-zbiru-cifara"]},
+    {"task": 12, "area": "algebra", "level": "medium", "topics": ["mat-zbir-razlika-i-proizvod-polinoma", "mat-kvadrat-binoma-i-razlika-kvadrata"]},
+    {"task": 13, "area": "algebra", "level": "medium", "topics": ["mat-zadaci-linearnom-jednacinom-ili-nejednacinom", "mat-zadaci-jednacinom-ili-nejednacinom"]},
+    {"task": 14, "area": "geometrija", "level": "medium", "topics": ["mat-zapremina-prave-prizme", "mat-zapremina-piramide"]},
+    {"task": 15, "area": "merenje", "level": "medium", "topics": ["mat-proporcionalne-velicine", "mat-direktna-proporcionalnost", "mat-izraz-sa-racionalnim-brojevima"]},
+    {"task": 16, "area": "podaci", "level": "medium", "topics": ["mat-citanje-tabele-i-grafikona", "mat-citanje-dijagrama-tabela"]},
+    {"task": 17, "area": "brojevi", "level": "advanced", "topics": ["mat-zadaci-sa-dve-operacije", "mat-procenat-velicine"]},
+    {"task": 18, "area": "algebra", "level": "advanced", "topics": ["mat-sistem-dve-linearne-jednacine", "mat-zadaci-linearnom-jednacinom-ili-nejednacinom"]},
+    {"task": 19, "area": "geometrija", "level": "advanced", "topics": ["mat-pitagorina-teorema", "mat-elementi-figura"]},
+    {"task": 20, "area": "podaci", "level": "advanced", "topics": ["mat-procenat-velicine"]}
+  ]
+}

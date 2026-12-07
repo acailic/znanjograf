@@ -1469,25 +1469,11 @@
     "id": "mat-odnos-stranica-i-uglova-q2",
     "topic": "mat-odnos-stranica-i-uglova",
     "level": "basic",
-    "type": "choice",
-    "prompt": "Da li postoji trougao čije su stranice dugačke $7\\text{ cm}$, $10\\text{ cm}$ i $15\\text{ cm}$?",
-    "choices": [
-      {
-        "id": "a",
-        "text": "Da."
-      },
-      {
-        "id": "b",
-        "text": "Ne."
-      },
-      {
-        "id": "c",
-        "text": "Ne može se proveriti."
-      }
-    ],
-    "answer": "a",
-    "check": "Da.",
-    "explanation": "Zbir svake dve duži mora biti veći od treće. Najmanji zbir daju dve kraće stranice: $7 + 10 = 17 > 15$. Zbirovi s najdužom stranicom još su veći: $7 + 15 = 22 > 10$ i $10 + 15 = 25 > 7$. Sva tri uslova važe, pa trougao sa stranicama $7\\text{ cm}$, $10\\text{ cm}$ i $15\\text{ cm}$ postoji."
+    "type": "numeric",
+    "prompt": "Stranice trougla duge su $10\\text{ cm}$, $15\\text{ cm}$ i $c\\text{ cm}$, gde je $c$ ceo broj manji od $15$. Koliko je najmanje $c$?",
+    "answer": "6",
+    "check": "(+ (- 15 10) 1)",
+    "explanation": "Zbir dve stranice trougla mora biti veći od treće: $10 + c > 15$, pa je $c > 5$. Najmanji ceo broj veći od $5$ je $6$. Za $c = 5$ duži od $10$ i $5$ cm zajedno su duge tačno $15$ cm i ne zatvaraju trougao."
   },
   {
     "id": "mat-odnos-stranica-i-uglova-q3",

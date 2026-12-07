@@ -222,10 +222,11 @@
     "topic": "mat-kvadratni-koren",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Koliko je $\\sqrt{5^2 + 12^2}$? Upiši broj.",
-    "answer": "13",
-    "check": "(sqrt (+ (pow 5 2) (pow 12 2)))",
-    "explanation": "Prvo se izračuna broj pod korenom: $5^2 + 12^2 = 25 + 144 = 169$. Kvadratni koren iz $169$ je $13$, jer je $13^2 = 169$."
+    "prompt": "Travnjak je kvadrat površine $200\\text{ m}^2$ i treba ga podeliti na četiri jednaka kvadrata. Kolika je dužina stranice svakog od njih, zaokružena na jednu decimalu? Upiši broj metara.",
+    "answer": "7.1",
+    "check": "(round (sqrt (/ 200 4)) 1)",
+    "round_to": 1,
+    "explanation": "Površina svakog od četiri jednaka kvadrata je $200 : 4 = 50\\text{ m}^2$, pa je tražena stranica $\\sqrt{50}$ m. Pošto je $7{,}07^2 = 49{,}9849 < 50 < 50{,}1264 = 7{,}08^2$, druga decimala korena je $7$, pa se zaokružuje na $7{,}1$ m."
   },
   {
     "id": "mat-priblizna-vrednost-i-greska-q1",
@@ -359,11 +360,29 @@
     "id": "mat-izraz-sa-realnim-brojevima-q2",
     "topic": "mat-izraz-sa-realnim-brojevima",
     "level": "basic",
-    "type": "numeric",
-    "prompt": "Izračunaj približnu vrednost izraza $2\\sqrt{3} + 5\\sqrt{3}$. (Koristi da je $\\sqrt{3} \\approx 1{,}73$.)",
-    "answer": "12.11",
-    "check": "(* 7 1.73)",
-    "explanation": "Članovi su slični jer imaju isti koren, pa se sabiraju samo brojevi ispred korena: $2\\sqrt{3} + 5\\sqrt{3} = 7\\sqrt{3}$. Zato je vrednost približno $7 \\cdot 1{,}73 = 12{,}11$. Koren ostaje $\\sqrt{3}$: zbir nije $7\\sqrt{6}$."
+    "type": "choice",
+    "prompt": "Koliko je $2\\sqrt{3} + 5\\sqrt{3}$?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "$10\\sqrt{6}$"
+      },
+      {
+        "id": "b",
+        "text": "$7\\sqrt{3}$"
+      },
+      {
+        "id": "c",
+        "text": "$7\\sqrt{6}$"
+      },
+      {
+        "id": "d",
+        "text": "$10\\sqrt{3}$"
+      }
+    ],
+    "answer": "b",
+    "check": "$7\\sqrt{3}$",
+    "explanation": "Članovi su slični jer imaju isti koren, pa se sabiraju samo brojevi ispred korena: $2 + 5 = 7$, a koren ostaje $\\sqrt{3}$. Zbir je $7\\sqrt{3}$; brojevi pod korenom se ne sabiraju, a brojevi ispred korena se sabiraju, ne množe."
   },
   {
     "id": "mat-izraz-sa-realnim-brojevima-q3",
@@ -419,10 +438,11 @@
     "topic": "mat-zadaci-izrazom-sa-realnim-brojevima",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Travnjak je kvadrat čija je stranica duga $\\sqrt{12}$ m. Koliko je metara duga ograda oko travnjaka? (Koristi da je $\\sqrt{12} \\approx 3{,}46$.)",
-    "answer": "13.84",
-    "check": "(* 4 3.46)",
-    "explanation": "Ograda ide po sve četiri jednake stranice, pa je njena dužina $4 \\cdot \\sqrt{12} \\approx 4 \\cdot 3{,}46 = 13{,}84$ m."
+    "prompt": "Travnjak je kvadrat čija je stranica duga $\\sqrt{12}$ m. Koliko je metara duga ograda oko travnjaka? Zaokruži na dve decimale.",
+    "answer": "13.86",
+    "check": "(round (* 4 (sqrt 12)) 2)",
+    "round_to": 2,
+    "explanation": "Ograda ide po sve četiri jednake stranice, pa je njena dužina $4 \\cdot \\sqrt{12} = 8\\sqrt{3} \\approx 13{,}86$ m."
   },
   {
     "id": "mat-zadaci-izrazom-sa-realnim-brojevima-q3",
@@ -461,9 +481,6 @@
     "level": "basic",
     "type": "numeric",
     "prompt": "Na slici su označene tačke grafika funkcije $y = kx$. Sa grafika očitaj za koje $x$ je $y = 6$.",
-    "answer": "2",
-    "check": "2",
-    "explanation": "Na grafiku je tačka s koordinatama $x = 2$, $y = 6$. Zato je $y = 6$ kad je $x = 2$.",
     "figure": {
       "kind": "axes",
       "xmin": 0,
@@ -494,7 +511,10 @@
         }
       ],
       "alt": "Koordinatni sistem sa osom x od 0 do 4 i osom y od 0 do 10. Kroz koordinatni početak prolazi prava, a na njoj su označene tri tačke."
-    }
+    },
+    "answer": "2",
+    "check": "2",
+    "explanation": "Na grafiku je tačka s koordinatama $x = 2$, $y = 6$. Zato je $y = 6$ kad je $x = 2$."
   },
   {
     "id": "mat-grafik-funkcije-y-kx-q3",
@@ -502,9 +522,6 @@
     "level": "standard",
     "type": "numeric",
     "prompt": "Na slici je grafik funkcije $y = kx$: pokazuje koliko dinara ($y$) košta $x$ kilograma krompira na pijaci. Sa grafika očitaj koliko košta jedan kilogram i izračunaj koliko koštaju $4$ kilograma. Upiši iznos u dinarima.",
-    "answer": "600",
-    "check": "(* 4 150)",
-    "explanation": "Sa grafika se očitava da $1$ kilogram košta $150$ dinara: prava kroz koordinatni početak prolazi kroz tačku ($1$; $150$). Zato $4$ kilograma koštaju $4 \\cdot 150 = 600$ dinara.",
     "figure": {
       "kind": "axes",
       "xmin": 0,
@@ -535,7 +552,10 @@
         }
       ],
       "alt": "Koordinatni sistem sa osom x od 0 do 5 i osom y od 0 do 500. Kroz koordinatni početak prolazi prava, a na njoj su označene tri tačke."
-    }
+    },
+    "answer": "600",
+    "check": "(* 4 150)",
+    "explanation": "Sa grafika se očitava da $1$ kilogram košta $150$ dinara: prava kroz koordinatni početak prolazi kroz tačku ($1$; $150$). Zato $4$ kilograma koštaju $4 \\cdot 150 = 600$ dinara."
   },
   {
     "id": "mat-grafik-funkcije-y-kx-q4",
@@ -543,9 +563,6 @@
     "level": "standard",
     "type": "numeric",
     "prompt": "Ronilac polazi sa površine mora i silazi istom brzinom. Na slici su označene tačke grafika funkcije $y = kx$: pokazuju njegovu visinu $y$ u metrima u odnosu na površinu posle $x$ minuta; dubina se beleži negativnim brojem. Ronilac silazi do broda na dubini od $20$ m, pa se vraća na površinu sporije: penje se $1$ m u minutu. Koliko ukupno minuta provodi ispod vode? Upiši broj minuta.",
-    "answer": "30",
-    "check": "(+ (/ 20 (/ 4 2)) (/ 20 1))",
-    "explanation": "Sa grafika: posle $2$ minuta visina je $-4$ m, pa ronilac u jednom minutu silazi $2$ m. Do broda na dubini od $20$ m silazi $20 : 2 = 10$ minuta, a na površinu se penje $20 \\cdot 1 = 20$ minuta. Ukupno je ispod vode $10 + 20 = 30$ minuta.",
     "figure": {
       "kind": "axes",
       "xmin": -1,
@@ -576,7 +593,10 @@
         }
       ],
       "alt": "Koordinatni sistem sa osom x od -1 do 4 i osom y od -7 do 1. Kroz koordinatni početak prolazi prava, a na njoj su označene tri tačke."
-    }
+    },
+    "answer": "30",
+    "check": "(+ (/ 20 (/ 4 2)) (/ 20 1))",
+    "explanation": "Sa grafika: posle $2$ minuta visina je $-4$ m, pa ronilac u jednom minutu silazi $2$ m. Do broda na dubini od $20$ m silazi $20 : 2 = 10$ minuta, a na površinu se penje $20 \\cdot 1 = 20$ minuta. Ukupno je ispod vode $10 + 20 = 30$ minuta."
   },
   {
     "id": "mat-produzena-proporcija-q1",
@@ -642,9 +662,6 @@
     "level": "basic",
     "type": "numeric",
     "prompt": "Na slici je trougao $ABC$. Kolika je dužina stranice $AB$? Upiši broj u centimetrima.",
-    "answer": "15",
-    "check": "(sqrt (+ (pow 12 2) (pow 9 2)))",
-    "explanation": "Pravi ugao je pri temenu $C$, pa su $CA$ i $CB$ katete, a $AB$ je hipotenuza. Po Pitagorinoj teoremi $AB^2 = 12^2 + 9^2 = 144 + 81 = 225$, pa je $AB = \\sqrt{225} = 15\\text{ cm}$.",
     "figure": {
       "kind": "polygon",
       "vertices": [
@@ -698,7 +715,10 @@
         }
       ],
       "alt": "Trougao ABC. Pri temenu C nalazi se pravi ugao od 90 stepeni. Stranica CA duga je 12 cm, stranica CB duga je 9 cm, a stranica AB označena je upitnikom."
-    }
+    },
+    "answer": "15",
+    "check": "(sqrt (+ (pow 12 2) (pow 9 2)))",
+    "explanation": "Pravi ugao je pri temenu $C$, pa su $CA$ i $CB$ katete, a $AB$ je hipotenuza. Po Pitagorinoj teoremi $AB^2 = 12^2 + 9^2 = 144 + 81 = 225$, pa je $AB = \\sqrt{225} = 15\\text{ cm}$."
   },
   {
     "id": "mat-pitagorina-teorema-q2",
@@ -742,8 +762,8 @@
     "prompt": "Zmaj ima oblik trougla $ABC$ s osnovicom $BC$. Preko njega ide letvica $MN$ paralelna s osnovicom; ona seče strane $AB$ i $AC$ u tačkama $M$ i $N$. Ugao $AMN$ iznosi $31^\\circ$, a ugao pri temenu $A$ iznosi $59^\\circ$. Stranice $AC$ i $BC$ dugačke su $3$ m, odnosno $5$ m. Kolika je stranica $AB$? Upiši broj metara zaokružen na dve decimale.",
     "answer": "5.83",
     "check": "(round (sqrt (+ (pow 3 2) (pow 5 2))) 2)",
-    "round_to": 2,
-    "explanation": "Letvica $MN$ je paralelna s $BC$, pa su uglovi $AMN$ i $ABC$ saglasni i jednaki: oba iznose $31^\\circ$. Treći ugao je $180^\\circ - 59^\\circ - 31^\\circ = 90^\\circ$, pa je $AB$ hipotenuza. Zato je $AB = \\sqrt{3^2 + 5^2} = \\sqrt{34} \\approx 5{,}83$ m."
+    "explanation": "Letvica $MN$ je paralelna s $BC$, pa su uglovi $AMN$ i $ABC$ saglasni i jednaki: oba iznose $31^\\circ$. Treći ugao je $180^\\circ - 59^\\circ - 31^\\circ = 90^\\circ$, pa je $AB$ hipotenuza. Zato je $AB = \\sqrt{3^2 + 5^2} = \\sqrt{34} \\approx 5{,}83$ m.",
+    "round_to": 2
   },
   {
     "id": "mat-konstrukcija-kvadratnih-korena-q1",
@@ -778,11 +798,10 @@
     "topic": "mat-konstrukcija-kvadratnih-korena",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Kroz tačku $3$ na brojevnoj pravoj s jedinicom $1\\text{ cm}$ nacrtana je normala na pravu i šestarom je od tačke $3$ na njoj naneta duž duga $1\\text{ cm}$ do tačke $B$. Tačka $B$ spojena je s nulom. Kolika je dužina te nove duži u centimetrima? Zaokruži na dve decimale.",
-    "answer": "3.16",
-    "check": "(round (sqrt 10) 2)",
-    "round_to": 2,
-    "explanation": "Nova duž je hipotenuza pravouglog trougla s katetama $3$ i $1$: pošto je $3^2 + 1^2 = 10$, ta duž je duga $\\sqrt{10} \\approx 3{,}16\\text{ cm}$."
+    "prompt": "Kroz tačku $8$ na brojevnoj pravoj s jedinicom $1\\text{ cm}$ nacrtana je normala na pravu i šestarom je od tačke $8$ na njoj naneta duž duga $6\\text{ cm}$ do tačke $B$. Tačka $B$ spojena je s nulom. Kolika je dužina te nove duži u centimetrima? Upiši broj centimetara.",
+    "answer": "10",
+    "check": "(sqrt (+ (* 8 8) (* 6 6)))",
+    "explanation": "Nova duž je hipotenuza pravouglog trougla s katetama $8$ i $6$: pošto je $8^2 + 6^2 = 64 + 36 = 100$, ta duž je duga $\\sqrt{100} = 10\\text{ cm}$."
   },
   {
     "id": "mat-konstrukcija-kvadratnih-korena-q3",
@@ -848,10 +867,6 @@
     "level": "standard",
     "type": "numeric",
     "prompt": "U igrici je dvorište predstavljeno koordinatnim sistemom kao na slici. Razmak između susednih oznaka na obe ose je $1$ polje. Lik je u tački $L(-3, -2)$, a kapija je u tački $K$ označenoj na slici. Koliko polja iznosi rastojanje od lika do kapije u pravoj liniji? Odgovor zaokruži na jednu decimalu.",
-    "answer": "7.1",
-    "check": "(round (sqrt (+ (pow (- 2 -3) 2) (pow (- 3 -2) 2))) 1)",
-    "round_to": 1,
-    "explanation": "Lik je u tački $L(-3, -2)$, a kapija u tački $K(2, 3)$. Razlike koordinata su $2 - (-3) = 5$ i $3 - (-2) = 5$, pa je rastojanje $\\sqrt{5^2 + 5^2} = \\sqrt{50} \\approx 7{,}1$ polja.",
     "figure": {
       "kind": "axes",
       "xmin": -4,
@@ -866,7 +881,11 @@
         }
       ],
       "alt": "Koordinatne ose od -4 do 4 na obe ose. Označena je samo tačka K, koja ima koordinate (2, 3)."
-    }
+    },
+    "answer": "7.1",
+    "check": "(round (sqrt (+ (pow (- 2 -3) 2) (pow (- 3 -2) 2))) 1)",
+    "round_to": 1,
+    "explanation": "Lik je u tački $L(-3, -2)$, a kapija u tački $K(2, 3)$. Razlike koordinata su $2 - (-3) = 5$ i $3 - (-2) = 5$, pa je rastojanje $\\sqrt{5^2 + 5^2} = \\sqrt{50} \\approx 7{,}1$ polja."
   },
   {
     "id": "mat-rastojanje-dveju-tacaka-q4",
@@ -874,10 +893,6 @@
     "level": "standard",
     "type": "numeric",
     "prompt": "U koordinatnom sistemu na slici označena su dva temena trouglaste leje, $B$ i $C$. Treba nacrtati i treće teme $A(-3, -1)$. Razmak između susednih oznaka na obe ose je $1$ m. Kolika je dužina najduže stranice te leje? Odgovor zaokruži na jednu decimalu i upiši broj metara.",
-    "answer": "6.4",
-    "check": "(round (sqrt (+ (pow (- 2 -3) 2) (pow (- 3 -1) 2))) 1)",
-    "round_to": 1,
-    "explanation": "Stranica $AB$ je duga $1 - (-3) = 4$ m. Stranica $BC$ je duga $\\sqrt{1^2 + 4^2} = \\sqrt{17}$ m, a stranica $AC$ je duga $\\sqrt{5^2 + 4^2} = \\sqrt{41}$ m. Kako je $16 < 41$ i $17 < 41$, najduža je $AC$, duga približno $6{,}4$ m.",
     "figure": {
       "kind": "axes",
       "xmin": -4,
@@ -897,7 +912,11 @@
         }
       ],
       "alt": "Koordinatne ose: vodoravna od -4 do 4 i uspravna od -2 do 6. Označene su tačka B s koordinatama (1, -1) i tačka C s koordinatama (2, 3)."
-    }
+    },
+    "answer": "6.4",
+    "check": "(round (sqrt (+ (pow (- 2 -3) 2) (pow (- 3 -1) 2))) 1)",
+    "round_to": 1,
+    "explanation": "Stranica $AB$ je duga $1 - (-3) = 4$ m. Stranica $BC$ je duga $\\sqrt{1^2 + 4^2} = \\sqrt{17}$ m, a stranica $AC$ je duga $\\sqrt{5^2 + 4^2} = \\sqrt{41}$ m. Kako je $16 < 41$ i $17 < 41$, najduža je $AC$, duga približno $6{,}4$ m."
   },
   {
     "id": "mat-stepen-dekadne-jedinice-q1",
@@ -1181,25 +1200,11 @@
     "id": "mat-rastavljanje-polinoma-na-cinioce-q2",
     "topic": "mat-rastavljanje-polinoma-na-cinioce",
     "level": "basic",
-    "type": "choice",
-    "prompt": "Miloš je rastavio polinom $x^2 - 36$ na činioce i dobio $(x - 6)(x + 6)$. Ana je za isti polinom dobila $(x - 6)^2$. Koji je od njih dvoje dobro rastavio?",
-    "choices": [
-      {
-        "id": "a",
-        "text": "Samo Miloš."
-      },
-      {
-        "id": "b",
-        "text": "Samo Ana."
-      },
-      {
-        "id": "c",
-        "text": "Ni jedan ni drugi."
-      }
-    ],
-    "answer": "a",
-    "check": "Samo Miloš.",
-    "explanation": "$x^2 - 36$ je razlika kvadrata, jer je $36 = 6^2$, pa je $x^2 - 36 = (x - 6)(x + 6)$: Miloš je dobro rastavio. Anin zapis je kvadrat binoma, $(x - 6)^2 = x^2 - 12x + 36$, a to nije $x^2 - 36$, pa Ana nije."
+    "type": "numeric",
+    "prompt": "Polinom $x^2 - 36$ rastavlja se u oblik $(x - a)(x + a)$. Koliko iznosi $a$? Upiši broj.",
+    "answer": "6",
+    "check": "6",
+    "explanation": "$x^2 - 36$ je razlika kvadrata, jer je $36 = 6^2$, pa je $x^2 - 36 = (x - 6)(x + 6)$. Zato je $a = 6$."
   },
   {
     "id": "mat-rastavljanje-polinoma-na-cinioce-q3",
@@ -1290,28 +1295,28 @@
     "topic": "mat-mnogougao-i-vrste",
     "level": "basic",
     "type": "choice",
-    "prompt": "Četvorougao ima uglove od $60^\\circ$, $45^\\circ$, $30^\\circ$ i $225^\\circ$. Kakav je taj četvorougao?",
+    "prompt": "Dati su uglovi četiri četvorougla. Četvorougao $ABCD$: $60^\\circ$, $45^\\circ$, $30^\\circ$ i $225^\\circ$. Četvorougao $EFGH$: $170^\\circ$, $100^\\circ$, $50^\\circ$ i $40^\\circ$. Četvorougao $KLMN$: $90^\\circ$, $90^\\circ$, $90^\\circ$ i $90^\\circ$. Četvorougao $PQRS$: $120^\\circ$, $120^\\circ$, $60^\\circ$ i $60^\\circ$. Koji od njih je nekonveksan?",
     "choices": [
       {
         "id": "a",
-        "text": "Konveksan je, jer mu nijedan ugao nije veći od $180^\\circ$."
+        "text": "$EFGH$"
       },
       {
         "id": "b",
-        "text": "Konveksan je, jer mu je zbir uglova $360^\\circ$."
+        "text": "$PQRS$"
       },
       {
         "id": "c",
-        "text": "Nekonveksan je, jer mu je jedan ugao veći od $180^\\circ$."
+        "text": "$KLMN$"
       },
       {
         "id": "d",
-        "text": "Nekonveksan je, jer su mu tri ugla oštra."
+        "text": "$ABCD$"
       }
     ],
-    "answer": "c",
-    "check": "Nekonveksan je, jer mu je jedan ugao veći od $180^\\circ$.",
-    "explanation": "Mnogougao je nekonveksan kad mu je neki ugao veći od $180^\\circ$. Ugao od $225^\\circ$ je takav, pa je ovaj četvorougao nekonveksan. Zbir od $360^\\circ$ ima svaki četvorougao, pa on ne odlučuje, a ni oštri uglovi ne čine mnogougao nekonveksnim."
+    "answer": "d",
+    "check": "$ABCD$",
+    "explanation": "Mnogougao je nekonveksan kad mu je neki ugao veći od $180^\\circ$. Samo četvorougao $ABCD$ ima takav ugao, od $225^\\circ$. Tupi ugao od $170^\\circ$ u $EFGH$ manji je od $180^\\circ$, pa je $EFGH$ konveksan."
   },
   {
     "id": "mat-mnogougao-i-vrste-q3",
@@ -1319,9 +1324,6 @@
     "level": "standard",
     "type": "numeric",
     "prompt": "Luka je za školski list o srednjem veku nacrtao vrh strelice u obliku nekonveksnog četvorougla $ABCD$ s udubljenjem pri temenu $C$, kao na slici. Uglovi pri temenima $A$, $B$ i $D$ iznose $40^\\circ$, $30^\\circ$ i $30^\\circ$. Koliki je unutrašnji ugao pri temenu $C$, onaj u udubljenju? Upiši broj stepeni.",
-    "answer": "260",
-    "check": "(- 360 40 30 30)",
-    "explanation": "Dijagonala $AC$ deli i nekonveksan četvorougao na dva trougla, pa je zbir njegovih uglova, uključujući onaj u udubljenju, $2 \\cdot 180^\\circ = 360^\\circ$. Ugao u udubljenju iznosi $360^\\circ - 40^\\circ - 30^\\circ - 30^\\circ = 260^\\circ$; veći je od $180^\\circ$, pa je četvorougao zaista nekonveksan.",
     "figure": {
       "kind": "polygon",
       "vertices": [
@@ -1385,7 +1387,10 @@
           "y": -2.3941
         }
       ]
-    }
+    },
+    "answer": "260",
+    "check": "(- 360 40 30 30)",
+    "explanation": "Dijagonala $AC$ deli i nekonveksan četvorougao na dva trougla, pa je zbir njegovih uglova, uključujući onaj u udubljenju, $2 \\cdot 180^\\circ = 360^\\circ$. Ugao u udubljenju iznosi $360^\\circ - 40^\\circ - 30^\\circ - 30^\\circ = 260^\\circ$; veći je od $180^\\circ$, pa je četvorougao zaista nekonveksan."
   },
   {
     "id": "mat-mnogougao-i-vrste-q4",
@@ -1393,9 +1398,6 @@
     "level": "standard",
     "type": "numeric",
     "prompt": "Za maketu sela Mila je od kartona isekla kućicu u obliku petougla $ABCDE$ (ivica $EC$ nije iscrtana): zid je četvorougao $ABCE$, a krov je trougao $ECD$. Uglovi zida pri temenima $A$, $B$ i $C$ iznose $90^\\circ$, $105^\\circ$ i $80^\\circ$, a ugao krova pri temenu $E$ iznosi $35^\\circ$. Koliki je ugao kućice pri temenu $E$? Upiši broj stepeni.",
-    "answer": "120",
-    "check": "(+ (- 360 90 105 80) 35)",
-    "explanation": "Ivica $EC$ je dijagonala petougla i deli ugao pri temenu $E$ na ugao zida i ugao krova. Ugao zida $\\angle AEC$ iznosi $360^\\circ - 90^\\circ - 105^\\circ - 80^\\circ = 85^\\circ$, jer je zbir uglova četvorougla $360^\\circ$, pa je ugao kućice $85^\\circ + 35^\\circ = 120^\\circ$.",
     "figure": {
       "kind": "polygon",
       "vertices": [
@@ -1463,7 +1465,10 @@
           "y": 4.8292
         }
       ]
-    }
+    },
+    "answer": "120",
+    "check": "(+ (- 360 90 105 80) 35)",
+    "explanation": "Ivica $EC$ je dijagonala petougla i deli ugao pri temenu $E$ na ugao zida i ugao krova. Ugao zida $\\angle AEC$ iznosi $360^\\circ - 90^\\circ - 105^\\circ - 80^\\circ = 85^\\circ$, jer je zbir uglova četvorougla $360^\\circ$, pa je ugao kućice $85^\\circ + 35^\\circ = 120^\\circ$."
   },
   {
     "id": "mat-zbir-uglova-i-dijagonale-mnogougla-q1",
@@ -1491,9 +1496,6 @@
     "level": "standard",
     "type": "numeric",
     "prompt": "Za maketu nameštaja Mila je isekla dasku u obliku stepenika s jednim kosim rezom, kao na slici. Koliki je ugao pri temenu označenom upitnikom? Upiši broj stepeni.",
-    "answer": "120",
-    "check": "(- (* (- 7 2) 180) 90 90 90 90 270 150)",
-    "explanation": "Lik je nekonveksan sedmougao, pa je zbir svih njegovih uglova, i onog u udubljenju, $(7 - 2) \\cdot 180^\\circ = 900^\\circ$. Traženi ugao iznosi $900^\\circ - 4 \\cdot 90^\\circ - 270^\\circ - 150^\\circ = 120^\\circ$.",
     "figure": {
       "kind": "polygon",
       "vertices": [
@@ -1564,7 +1566,10 @@
           "y": 7.3
         }
       ]
-    }
+    },
+    "answer": "120",
+    "check": "(- (* (- 7 2) 180) 90 90 90 90 270 150)",
+    "explanation": "Lik je nekonveksan sedmougao, pa je zbir svih njegovih uglova, i onog u udubljenju, $(7 - 2) \\cdot 180^\\circ = 900^\\circ$. Traženi ugao iznosi $900^\\circ - 4 \\cdot 90^\\circ - 270^\\circ - 150^\\circ = 120^\\circ$."
   },
   {
     "id": "mat-zbir-uglova-i-dijagonale-mnogougla-q4",
@@ -1591,28 +1596,24 @@
     "topic": "mat-pravilni-mnogouglovi",
     "level": "basic",
     "type": "choice",
-    "prompt": "Romb ima stranice duge $5\\text{ cm}$ i uglove od $60^\\circ$, $120^\\circ$, $60^\\circ$ i $120^\\circ$. Da li je taj romb pravilan mnogougao?",
+    "prompt": "Mnogougao $A$ je romb sa stranicama dugim $5\\text{ cm}$ i uglovima od $60^\\circ$ i $120^\\circ$. Mnogougao $B$ je pravougaonik sa stranicama dugim $4\\text{ cm}$ i $6\\text{ cm}$. Mnogougao $C$ je šestougao čije su sve stranice duge $3\\text{ cm}$, a svi uglovi po $120^\\circ$. Koji od njih je pravilan mnogougao?",
     "choices": [
       {
         "id": "a",
-        "text": "Jeste pravilan, jer su mu sve stranice jednake."
+        "text": "$B$"
       },
       {
         "id": "b",
-        "text": "Jeste pravilan, jer su mu naspramni uglovi jednaki."
+        "text": "$C$"
       },
       {
         "id": "c",
-        "text": "Nije pravilan, jer mu uglovi nisu svi jednaki."
-      },
-      {
-        "id": "d",
-        "text": "Nije pravilan, jer mu stranice nisu sve jednake."
+        "text": "$A$"
       }
     ],
-    "answer": "c",
-    "check": "Nije pravilan, jer mu uglovi nisu svi jednaki.",
-    "explanation": "Pravilan mnogougao ima sve stranice jednake i sve uglove jednake. Ovaj romb ima jednake stranice, ali uglove od $60^\\circ$ i $120^\\circ$, pa nije pravilan: jednake stranice nisu dovoljne."
+    "answer": "b",
+    "check": "$C$",
+    "explanation": "Pravilan mnogougao ima sve stranice jednake i sve uglove jednake. Romb $A$ ima jednake stranice, ali ne i uglove; pravougaonik $B$ ima jednake uglove, ali ne i stranice. Samo šestougao $C$ ispunjava oba uslova."
   },
   {
     "id": "mat-pravilni-mnogouglovi-q3",
@@ -1674,9 +1675,6 @@
     "level": "standard",
     "type": "numeric",
     "prompt": "Prednja strana šatora za školsku priredbu ima oblik petougla $ABCDE$ kao na slici (ivica $EC$ nije iscrtana). Donji deo je trapez čije su osnovice $AB = 12\\text{ m}$ i $EC = 6\\text{ m}$, a visina $5\\text{ m}$. Gornji deo je trougao osnovice $6\\text{ m}$ i visine $4\\text{ m}$. Kolika je površina te strane šatora? Upiši broj kvadratnih metara.",
-    "answer": "57",
-    "check": "(+ (/ (* (+ 12 6) 5) 2) (/ (* 6 4) 2))",
-    "explanation": "Ivica $EC$ deli petougao na trapez i trougao. Površina trapeza je $\\frac{(12 + 6) \\cdot 5}{2} = 45\\text{ m}^2$, a površina trougla $\\frac{6 \\cdot 4}{2} = 12\\text{ m}^2$, pa je površina strane šatora $45 + 12 = 57\\text{ m}^2$.",
     "figure": {
       "kind": "polygon",
       "vertices": [
@@ -1735,7 +1733,10 @@
           "y": 5
         }
       ]
-    }
+    },
+    "answer": "57",
+    "check": "(+ (/ (* (+ 12 6) 5) 2) (/ (* 6 4) 2))",
+    "explanation": "Ivica $EC$ deli petougao na trapez i trougao. Površina trapeza je $\\frac{(12 + 6) \\cdot 5}{2} = 45\\text{ m}^2$, a površina trougla $\\frac{6 \\cdot 4}{2} = 12\\text{ m}^2$, pa je površina strane šatora $45 + 12 = 57\\text{ m}^2$."
   },
   {
     "id": "mat-povrsina-mnogougla-q4",
@@ -1743,9 +1744,6 @@
     "level": "standard",
     "type": "numeric",
     "prompt": "Nika je za znak isekla ploču u obliku šestougla kao na slici. Ploča je nastala od pravougaonika čija su gornja dva temena odsečena ravnim rezovima koji zaklapaju sa ivicama ugao od $45^\\circ$. Kolika je površina ploče? Upiši broj kvadratnih centimetara.",
-    "answer": "144",
-    "check": "(- (* 20 8) (* 2 (/ (* 4 4) 2)))",
-    "explanation": "Odsečeni trouglovi su pravougli s uglom od $45^\\circ$, pa su im katete jednake: kateta na gornjoj ivici je $(20 - 12) : 2 = 4\\text{ cm}$, pa je i kateta na bočnoj ivici $4\\text{ cm}$, a visina ploče $4 + 4 = 8\\text{ cm}$. Površina pravougaonika je $20 \\cdot 8 = 160\\text{ cm}^2$, od toga se oduzmu dva trougla površine $\\frac{4 \\cdot 4}{2} = 8\\text{ cm}^2$: $160 - 2 \\cdot 8 = 144\\text{ cm}^2$.",
     "figure": {
       "kind": "polygon",
       "vertices": [
@@ -1793,7 +1791,10 @@
           "label": "4 cm"
         }
       ]
-    }
+    },
+    "answer": "144",
+    "check": "(- (* 20 8) (* 2 (/ (* 4 4) 2)))",
+    "explanation": "Odsečeni trouglovi su pravougli s uglom od $45^\\circ$, pa su im katete jednake: kateta na gornjoj ivici je $(20 - 12) : 2 = 4\\text{ cm}$, pa je i kateta na bočnoj ivici $4\\text{ cm}$, a visina ploče $4 + 4 = 8\\text{ cm}$. Površina pravougaonika je $20 \\cdot 8 = 160\\text{ cm}^2$, od toga se oduzmu dva trougla površine $\\frac{4 \\cdot 4}{2} = 8\\text{ cm}^2$: $160 - 2 \\cdot 8 = 144\\text{ cm}^2$."
   },
   {
     "id": "mat-tezisna-duz-ortocentar-i-teziste-q1",
@@ -1835,9 +1836,6 @@
     "level": "standard",
     "type": "numeric",
     "prompt": "Luka je za šablon repa papiranog zmaja nacrtao tupougli trougao $ABC$ s tupim uglom pri temenu $B$, kao na slici. Šestarom je konstruisao ortocentar $H$, presek visina iz $A$ i $C$. Koliki je ugao $\\angle AHC$? Upiši broj stepeni.",
-    "answer": "62",
-    "check": "(- 180 118)",
-    "explanation": "Visine iz $A$ i $C$ seku produžetke $CB$ i $AB$ u tačkama $F$ i $E$ i seku se van trougla, u ortocentru $H$. U četvorouglu $BEHF$ uglovi pri $E$ i $F$ su pravi, a ugao pri $B$ je naspraman uglu $ABC = 118^\\circ$, pa je $\\angle EHF = 62^\\circ$. Zrak $HA$ prolazi kroz $F$, a zrak $HC$ kroz $E$, pa je $\\angle AHC = 62^\\circ$.",
     "figure": {
       "kind": "polygon",
       "vertices": [
@@ -1887,7 +1885,10 @@
           "y": 0
         }
       ]
-    }
+    },
+    "answer": "62",
+    "check": "(- 180 118)",
+    "explanation": "Visine iz $A$ i $C$ seku produžetke $CB$ i $AB$ u tačkama $F$ i $E$ i seku se van trougla, u ortocentru $H$. U četvorouglu $BEHF$ uglovi pri $E$ i $F$ su pravi, a ugao pri $B$ je naspraman uglu $ABC = 118^\\circ$, pa je $\\angle EHF = 62^\\circ$. Zrak $HA$ prolazi kroz $F$, a zrak $HC$ kroz $E$, pa je $\\angle AHC = 62^\\circ$."
   },
   {
     "id": "mat-tezisna-duz-ortocentar-i-teziste-q4",
@@ -2185,27 +2186,6 @@
     "level": "basic",
     "type": "choice",
     "prompt": "Na slici su tačke $A$ i $B$ i njihove slike $A'$ i $B'$ posle rotacije oko centra $O$, koordinatnog početka. Kolikim uglom je izvršena rotacija u smeru suprotnom od kazaljke na satu?",
-    "choices": [
-      {
-        "id": "a",
-        "text": "$135^\\circ$"
-      },
-      {
-        "id": "b",
-        "text": "$90^\\circ$"
-      },
-      {
-        "id": "c",
-        "text": "$180^\\circ$"
-      },
-      {
-        "id": "d",
-        "text": "$270^\\circ$"
-      }
-    ],
-    "answer": "b",
-    "check": "90^\\circ",
-    "explanation": "Od $O$ do $A$ ide se $3$ mesta udesno, a od $O$ do $A'$ isto toliko nagore. Te dve poluprave zaklapaju prav ugao, pa je rotacija izvršena za $90^\\circ$. Isto važi za tačke $B$ i $B'$.",
     "figure": {
       "kind": "axes",
       "alt": "Koordinatni sistem sa osom x od -4 do 4 i osom y od -1 do 4. Centar rotacije O je koordinatni početak, označen tačkom bez natpisa. Označene su još tačke A (3; 0), B (3; 2), A' (0; 3) i B' (-2; 3).",
@@ -2240,7 +2220,28 @@
           "label": "B'"
         }
       ]
-    }
+    },
+    "choices": [
+      {
+        "id": "a",
+        "text": "$135^\\circ$"
+      },
+      {
+        "id": "b",
+        "text": "$90^\\circ$"
+      },
+      {
+        "id": "c",
+        "text": "$180^\\circ$"
+      },
+      {
+        "id": "d",
+        "text": "$270^\\circ$"
+      }
+    ],
+    "answer": "b",
+    "check": "90^\\circ",
+    "explanation": "Od $O$ do $A$ ide se $3$ mesta udesno, a od $O$ do $A'$ isto toliko nagore. Te dve poluprave zaklapaju prav ugao, pa je rotacija izvršena za $90^\\circ$. Isto važi za tačke $B$ i $B'$."
   },
   {
     "id": "mat-rotacija-q3",
@@ -2248,14 +2249,14 @@
     "level": "standard",
     "type": "numeric",
     "prompt": "Na trpezi je okretni pladanj koji se okreće oko centra $O$, a komad torte stoji $15$ cm od centra. Mila okreće pladanj u smeru kazaljke na satu prvo za ugao od $70^\\circ$ prikazan na slici, a zatim u istom smeru još za $110^\\circ$. Na koliko je mesto na kome komad sada stoji udaljeno u pravoj liniji od mesta na kome je stajao na početku? Upiši broj centimetara.",
-    "answer": "30",
-    "check": "(* 2 15)",
-    "explanation": "Ugao sa slike ima $70^\\circ$, pa je pladanj ukupno okrenut za $70^\\circ + 110^\\circ = 180^\\circ$. Posle okreta za $180^\\circ$ svaka tačka je na drugoj strani centra, na istom rastojanju od njega kao na početku. Zato je novo mesto komada udaljeno $15 + 15 = 30$ cm od početnog.",
     "figure": {
       "kind": "angle",
       "degrees": 70,
       "alt": "Ugao čija dva kraka polaze iz istog temena. Ugao ima 70 stepeni i uži je od pravog ugla."
-    }
+    },
+    "answer": "30",
+    "check": "(* 2 15)",
+    "explanation": "Ugao sa slike ima $70^\\circ$, pa je pladanj ukupno okrenut za $70^\\circ + 110^\\circ = 180^\\circ$. Posle okreta za $180^\\circ$ svaka tačka je na drugoj strani centra, na istom rastojanju od njega kao na početku. Zato je novo mesto komada udaljeno $15 + 15 = 30$ cm od početnog."
   },
   {
     "id": "mat-rotacija-q4",
@@ -2263,14 +2264,14 @@
     "level": "standard",
     "type": "numeric",
     "prompt": "U igrici za crtanje Lena pomera lik translacijom za $4$ polja udesno, pa ga rotira oko centra $O$, koji se ne pomera, u smeru kazaljke na satu: prvo za ugao od $75^\\circ$ prikazan na slici, zatim u istom smeru još za $105^\\circ$. Pre pomeranja tačka $A$ lika bila je $3$ polja desno od $O$, na istoj vodoravnoj pravi. Upiši, u poljima, rastojanje slike te tačke od njenog polaznog mesta.",
-    "answer": "10",
-    "check": "(+ 3 (+ 3 4))",
-    "explanation": "Posle translacije tačka je $3 + 4 = 7$ polja desno od $O$. Ugao sa slike ima $75^\\circ$, pa je ukupna rotacija $75^\\circ + 105^\\circ = 180^\\circ$ i slika tačke je sada $7$ polja levo od $O$. Od tačke $A$ je udaljena $3 + 7 = 10$ polja.",
     "figure": {
       "kind": "angle",
       "degrees": 75,
       "alt": "Ugao čija dva kraka polaze iz istog temena. Ugao ima 75 stepeni i uži je od pravog ugla."
-    }
+    },
+    "answer": "10",
+    "check": "(+ 3 (+ 3 4))",
+    "explanation": "Posle translacije tačka je $3 + 4 = 7$ polja desno od $O$. Ugao sa slike ima $75^\\circ$, pa je ukupna rotacija $75^\\circ + 105^\\circ = 180^\\circ$ i slika tačke je sada $7$ polja levo od $O$. Od tačke $A$ je udaljena $3 + 7 = 10$ polja."
   },
   {
     "id": "mat-srednja-vrednost-medijana-i-mod-q1",
@@ -2316,9 +2317,6 @@
     "level": "standard",
     "type": "numeric",
     "prompt": "Učenici jednog odeljenja rešavali su kviz. U tabeli je koliko je učenika osvojilo koji broj poena. Za koliko poena je srednja vrednost veća od medijane? Upiši broj poena.",
-    "answer": "1.75",
-    "check": "(- (/ (+ (* 8 5) (* 10 8) (* 13 4) (* 21 3)) (+ 5 8 4 3)) 10)",
-    "explanation": "Učenika je $5 + 8 + 4 + 3 = 20$, a zbir svih poena je $40 + 80 + 52 + 63 = 235$, pa je srednja vrednost $235 : 20 = 11{,}75$. Medijana je srednja vrednost desetog i jedanaestog podatka po veličini, a oba iznose $10$. Razlika je $11{,}75 - 10 = 1{,}75$ poena.",
     "figure": {
       "kind": "table",
       "columns": [
@@ -2344,7 +2342,10 @@
         ]
       ],
       "alt": "Tabela sa dve kolone, broj poena i broj učenika. 5 učenika ima 8 poena, 8 učenika ima 10 poena, 4 učenika imaju 13 poena i 3 učenika imaju 21 poen."
-    }
+    },
+    "answer": "1.75",
+    "check": "(- (/ (+ (* 8 5) (* 10 8) (* 13 4) (* 21 3)) (+ 5 8 4 3)) 10)",
+    "explanation": "Učenika je $5 + 8 + 4 + 3 = 20$, a zbir svih poena je $40 + 80 + 52 + 63 = 235$, pa je srednja vrednost $235 : 20 = 11{,}75$. Medijana je srednja vrednost desetog i jedanaestog podatka po veličini, a oba iznose $10$. Razlika je $11{,}75 - 10 = 1{,}75$ poena."
   },
   {
     "id": "mat-srednja-vrednost-medijana-i-mod-q4",

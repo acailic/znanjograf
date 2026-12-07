@@ -384,20 +384,24 @@
     "choices": [
       {
         "id": "a",
-        "text": "Da."
+        "text": "Ne, jer $45$ nije deljiv sa $8$."
       },
       {
         "id": "b",
-        "text": "Ne."
+        "text": "Da, jer je $45$ deljiv sa $3$."
       },
       {
         "id": "c",
-        "text": "Ne može se proveriti."
+        "text": "Ne, jer $45$ nije deljiv sa $3$."
+      },
+      {
+        "id": "d",
+        "text": "Da, jer je $45$ deljiv sa $8$."
       }
     ],
-    "answer": "a",
-    "check": "Da.",
-    "explanation": "Reč „ili“ traži da važi bar jedan deo iskaza. Broj $45$ je deljiv sa $3$, pa iskaz važi iako $45$ nije deljiv sa $8$."
+    "answer": "b",
+    "check": "Da, jer je $45$ deljiv sa $3$.",
+    "explanation": "Iskaz sa „ili“ je tačan kad je tačan bar jedan njegov deo. Broj $45$ je deljiv sa $3$, jer je $4 + 5 = 9$ deljivo sa $3$, pa je iskaz tačan, iako $45$ nije deljiv sa $8$."
   },
   {
     "id": "mat-reci-i-ili-ne-svaki-q3",
@@ -463,49 +467,39 @@
     "id": "mat-zadaci-jednacinom-ili-nejednacinom-q1",
     "topic": "mat-zadaci-jednacinom-ili-nejednacinom",
     "level": "basic",
-    "type": "choice",
-    "prompt": "Mila kupuje sličice po $6$ dinara i ukupno plaća $42$ dinara. Važi jednačina $6 \\cdot x = 42$, gde je $x$ broj sličica. Da li je $x=7$ rešenje?",
-    "choices": [
-      {
-        "id": "a",
-        "text": "Da."
-      },
-      {
-        "id": "b",
-        "text": "Ne."
-      },
-      {
-        "id": "c",
-        "text": "Ne može se proveriti."
-      }
-    ],
-    "answer": "a",
-    "check": "Da.",
-    "explanation": "Uvrštavanjem dobijamo $6 \\cdot 7 = 42$, pa je $x=7$ rešenje jednačine."
+    "type": "numeric",
+    "prompt": "Mila kupuje sličice po $6$ dinara i ukupno plaća $42$ dinara. Broj sličica $x$ je rešenje jednačine $6 \\cdot x = 42$. Koliko je sličica Mila kupila?",
+    "answer": "7",
+    "check": "(/ 42 6)",
+    "explanation": "Iz $6 \\cdot x = 42$ sledi $x = 42 : 6 = 7$. Provera: $6 \\cdot 7 = 42$, pa je Mila kupila $7$ sličica."
   },
   {
     "id": "mat-zadaci-jednacinom-ili-nejednacinom-q2",
     "topic": "mat-zadaci-jednacinom-ili-nejednacinom",
     "level": "basic",
     "type": "choice",
-    "prompt": "Luka treba da skupi najmanje $12$ sličica. Uslov je $x \\ge 12$, gde je $x$ broj sličica koje je skupio. Da li $x=13$ zadovoljava uslov?",
+    "prompt": "Luka treba da skupi najmanje $12$ sličica. Uslov je $x \\ge 12$, gde je $x$ broj sličica koje je skupio. Za koji broj sličica uslov nije ispunjen?",
     "choices": [
       {
         "id": "a",
-        "text": "Ne može se proveriti."
+        "text": "$x = 12$"
       },
       {
         "id": "b",
-        "text": "Ne."
+        "text": "$x = 20$"
       },
       {
         "id": "c",
-        "text": "Da."
+        "text": "$x = 11$"
+      },
+      {
+        "id": "d",
+        "text": "$x = 13$"
       }
     ],
     "answer": "c",
-    "check": "Da.",
-    "explanation": "Pošto je $13 \\ge 12$, broj $13$ zadovoljava uslov."
+    "check": "$x = 11$",
+    "explanation": "Znak $\\ge$ znači „veće ili jednako“, pa uslov ispunjavaju $12$ i svaki veći broj, a i $x = 12$ ga ispunjava. Jedino $11$ je manje od $12$, pa za $x = 11$ uslov nije ispunjen."
   },
   {
     "id": "mat-zadaci-jednacinom-ili-nejednacinom-q3",

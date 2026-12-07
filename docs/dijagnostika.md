@@ -93,7 +93,7 @@ Motor je skup čistih funkcija: bez DOM-a, bez skladišta, bez mreže. Stanje se
 
 ### Indeks grafa
 
-`buildIndex(topics, edges, aliases)` prima oblik indeksnog paketa `podaci/index.*.json`: `topics` su `[{ id, grade, area, unit, kind, name }]`, `edges` su trojke `[topic, requires, strength]`, a `aliases` objekat „stari id“ → niz id-ova. Vraća objekat s ovim članovima:
+`buildIndex(topics, edges, aliases)` prima oblik indeksnog paketa `podaci/index.*.json`: `topics` su `[{ id, grade, area, unit, kind, name }]`, `edges` su trojke `[topic, requires, strength]`, a `aliases` objekat „stari id“ → niz id-ova. Četvrti, neobavezan argument `exam` je mapa ispita iz paketa (`{"exam", "areas": [{ id, name, topics }]}`). Vraća objekat s ovim članovima:
 
 - `topicIds`: svi id-jevi, u redosledu učenja;
 - `gradeOf`, `unitOf`: mape id → razred, odnosno jedinica;
@@ -101,13 +101,14 @@ Motor je skup čistih funkcija: bez DOM-a, bez skladišta, bez mreže. Stanje se
 - `hardAncestorsOf(id)`, `ancestorsOf(id)`: skupovi bez samog `id`; prvi samo preko `hard` grana, drugi preko grana obe jačine;
 - `learningOrder(ids)`: dati id-jevi u redosledu učenja; bez argumenta svi;
 - `gradeExits(grade)`: izlazne teme razreda, u redosledu učenja;
+- `examExits(area)`: izlazne teme oblasti mape ispita, u redosledu učenja; `[]` za oblast koja ne postoji ili kad indeks nema mapu ispita;
 - `resolveAlias(id)`: `[id]` za postojeću temu, niz ciljeva za stari id, `[]` inače.
 
 Baca `Error("ZG_BAD_GRAPH: …")` ako grana pokazuje na nepostojeću temu ili graf ima ciklus.
 
 **Redosled učenja** je topološki: svaka prethodna tema stoji pre teme koja je zahteva. Među temama kojima su sve prethodne već izlistane bira se ona s najmanjim ključem `(razred, mesto u fajlu, id)`. Isto pravilo važi i u `zg/corpus.py`.
 
-**Izlazne teme** razreda su teme tog razreda koje nijedna druga tema istog razreda ne zahteva, ni `hard` ni `soft` granom.
+**Izlazne teme** razreda su teme tog razreda koje nijedna druga tema istog razreda ne zahteva, ni `hard` ni `soft` granom. Isti poziv važi za oblast mape ispita: izlazne teme oblasti su teme te oblasti koje nijedna druga tema iste oblasti ne zahteva.
 
 ### Stanje i dnevnik
 
@@ -132,6 +133,9 @@ Baca `TypeError("ZG_BAD_SCOPE: …")` za nepoznatu vrstu opsega i `TypeError("ZG
 | `unit` | `grade`, `unit` | teme tog razreda s tom vrednošću `unit` |
 | `grade` | `grade` | `gradeExits(grade)` |
 | `grade-full` | `grade` | sve teme razreda |
+| `exam` | `area` | `examExits(area)` — izlazne teme jedne oblasti mape ispita |
+
+Opseg `exam` (od 7. decembra 2026) pripada stranici pripreme za završni ispit (`/zavrsni/`): mapa ispita (`data/math/exam/zavrsni-2027.json`) vezuje pet zvaničnih oblasti testa za teme svih razreda, a dijagnostika jedne oblasti polazi od njenih izlaznih tema i ide unazad kroz preduslove kao kod razreda. Ulazne teme oblasti su njeni izlazi: teme oblasti koje nijedna druga tema iste oblasti ne zahteva, ni čvrstom ni mekom granom. U fragmentu adrese opseg se imenuje `dijagnostika/#ispit=1&oblast=<id oblasti>`, a u deljenom linku nosi samo `kind` i `area`. Stranica `/zavrsni/` prikazuje napredak po oblasti iz sačuvanih presuda i plan do probnog ispita nad slabim temama svih oblasti (isti ključ plana, s oznakom `exam` umesto razreda).
 
 ### Redosled tema
 
@@ -232,7 +236,7 @@ Stranica ne drži svoje stanje: posle svakog odgovora upisuje sesiju u skladišt
 
 ### Deljeni link
 
-`encodeSession({ scope, log })` vraća `"v1."` i base64url UTF-8 JSON-a `{"scope", "log"}`, bez dopune. `scope` nosi samo ključeve svoje vrste (`kind`, `id`; ili `kind`, `grade`, `unit`; ili `kind`, `grade`), a `log` samo `questionId` i `correct`. `decodeSession(text)` vraća `{ scope, log }` ili `null`.
+`encodeSession({ scope, log })` vraća `"v1."` i base64url UTF-8 JSON-a `{"scope", "log"}`, bez dopune. `scope` nosi samo ključeve svoje vrste (`kind`, `id`; ili `kind`, `grade`, `unit`; ili `kind`, `grade`; ili `kind`, `area` za oblast ispita), a `log` samo `questionId` i `correct`. `decodeSession(text)` vraća `{ scope, log }` ili `null`.
 
 - Link je `dijagnostika/#rezultat=<kod>`; fragment adrese ne odlazi serveru.
 - Odbijaju se više od 1000 događaja, tekst duži od 200 000 znakova i naziv celine ili id pitanja duži od 200 znakova.

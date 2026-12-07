@@ -588,5 +588,6 @@
   "postavljena": "digraph",
   "smeštanje": "digraph",
   "travnjakom": "digraph",
-  "svrstavanje": "digraph"
+  "svrstavanje": "digraph",
+  "prenošenju": "digraph"
 }

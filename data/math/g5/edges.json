@@ -243,6 +243,6 @@
     "topic": "mat-normala-na-pravu",
     "requires": "mat-paralelne-i-normalne-prave",
     "strength": "soft",
-    "reason": "Pojam normalnih pravih pomaže da učenik zna šta treba da nacrta i da prava $n$ s pravom $p$ zaklapa prav ugao, ali je za standardne zadatke dovoljan osnovni pojam normalnosti, pa crtanje pravougaonika i kvadrata nije potrebno."
+    "reason": "Pojam normalnih pravih pomaže da učenik zna da prava $n$ s pravom $p$ zaklapa prav ugao, pa u zadatku s vratima izračuna $90^\\circ - 30^\\circ = 60^\\circ$, ali je za to dovoljno prepoznati normalne prave, pa brojanje paralelnih stranica pravougaonika i kvadrata i odnos paralelne i normalne prave kroz istu tačku nisu potrebni."
   }
 ]

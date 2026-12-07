@@ -430,24 +430,24 @@
     "choices": [
       {
         "id": "a",
-        "text": "$\\sqrt{3^2 + 3^2}$"
+        "text": "$4 + 4$"
       },
       {
         "id": "b",
-        "text": "$\\sqrt{4^2 + 4^2}$"
+        "text": "$4\\sqrt{2}$"
       },
       {
         "id": "c",
-        "text": "$5^2 + 5^2$"
+        "text": "$\\sqrt{8}$"
       },
       {
         "id": "d",
-        "text": "$\\sqrt{4 \\cdot 4}$"
+        "text": "$4^2$"
       }
     ],
     "answer": "b",
-    "check": "$\\sqrt{4^2 + 4^2}$",
-    "explanation": "Dijagonala kvadrata je hipotenuza pravouglog trougla kome su katete dve stranice panoa. Pod korenom stoji zbir kvadrata kateta, pa dužinu dijagonale daje izraz $\\sqrt{4^2 + 4^2}$. Izrazi s drugim brojevima pripadaju drugim kvadratovima, a izraz bez korena daje zbir kvadrata, ne dijagonalu."
+    "check": "$4\\sqrt{2}$",
+    "explanation": "Dijagonala kvadrata je hipotenuza pravouglog trougla kome su katete dve stranice panoa: $\\sqrt{4^2 + 4^2} = \\sqrt{32} = \\sqrt{16 \\cdot 2} = 4\\sqrt{2}$. Zbir $4 + 4$ je zbir dve stranice, $\\sqrt{8}$ je koren tog zbira, a $4^2$ je površina panoa."
   },
   {
     "id": "mat-zadaci-izrazom-sa-realnim-brojevima-q2",

@@ -39,7 +39,7 @@
     "topic": "mat-mnozenje-jednocifrenim-brojem",
     "requires": "mat-pismeno-sabiranje",
     "strength": "soft",
-    "reason": "Prenošenje iz stupca u stupac isto je kao kod pismenog sabiranja."
+    "reason": "Pismeno sabiranje pomaže pri prenošenju u pismenom množenju, kao kad se u $126 \\cdot 4$ preneta $2$ doda proizvodu $2 \\cdot 4$, ali je za to dovoljno sabiranje iz osnovnih zadataka, pa tekstualni zadaci sa sabiranjem nisu potrebni."
   },
   {
     "topic": "mat-deljenje-sa-ostatkom",

@@ -105,7 +105,7 @@
     "topic": "mat-zadaci-sa-izrazom-ili-jednacinom",
     "requires": "mat-zadaci-sa-dve-operacije",
     "strength": "soft",
-    "reason": "Izraz s dvema operacijama pomaže trećem zadatku ($26 \\cdot 4 + 15$, pa oduzimanje $58$), ali nije potreban za četvrti zadatak, jer učenik jednačinu $3 \\cdot x + 50 = 200$ bira po strukturi triju jednakih grupa i dodatka, koju poznaje iz osnovnih zadataka, i ništa ne računa."
+    "reason": "Izraz s dvema operacijama pomaže trećem zadatku, u kome učenik računa u koracima $26 \\cdot 4 = 104$, pa $104 + 15$, pa $119 - 58$, ali četvrti zadatak ne traži taj izraz, jer učenik jednačinu $3 \\cdot x + 50 = 200$ bira po strukturi triju jednakih grupa i dodatka, a ništa ne računa."
   },
   {
     "topic": "mat-zadaci-sa-izrazom-ili-jednacinom",
@@ -178,12 +178,6 @@
     "requires": "mat-tablicno-mnozenje",
     "strength": "soft",
     "reason": "Obim se u standardnim zadacima može naći i sabiranjem stranica, pa tablica množenja samo olakšava."
-  },
-  {
-    "topic": "mat-konstrukcija-trougla",
-    "requires": "mat-merenje-duzine",
-    "strength": "soft",
-    "reason": "Merenje lenjirom treba tek za samo crtanje trougla, a u standardnim zadacima dužine su zadate brojem."
   },
   {
     "topic": "mat-jedinice-mase",

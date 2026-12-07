@@ -1020,11 +1020,11 @@
       },
       {
         "id": "c",
-        "text": "središte ugla"
+        "text": "početak duži"
       },
       {
         "id": "d",
-        "text": "luk ugla"
+        "text": "teme kvadrata"
       }
     ],
     "answer": "b",
@@ -1308,7 +1308,7 @@
     "topic": "mat-osobine-pravougaonika-i-kvadrata",
     "level": "basic",
     "type": "choice",
-    "prompt": "Čime se kvadrat razlikuje od pravougaonika?",
+    "prompt": "Pravougaonik ima stranice $7\\text{ cm}$ i $4\\text{ cm}$, a kvadrat ima stranicu $5\\text{ cm}$. Koja tvrdnja važi za kvadrat, a ne važi za pravougaonik?",
     "choices": [
       {
         "id": "a",
@@ -1316,11 +1316,11 @@
       },
       {
         "id": "b",
-        "text": "kvadrat ima sva četiri ugla jednaka"
+        "text": "kvadrat ima sva četiri ugla prava"
       },
       {
         "id": "c",
-        "text": "kvadrat ima naspramne uglove jednake"
+        "text": "kvadrat ima jednake dijagonale"
       },
       {
         "id": "d",
@@ -1329,7 +1329,7 @@
     ],
     "answer": "d",
     "check": "kvadrat ima sve četiri stranice jednake",
-    "explanation": "I pravougaonik ima jednake naspramne stranice i jednake uglove, jer su mu sva četiri ugla prava. Kvadrat se od njega razlikuje time što su mu jednake sve četiri stranice."
+    "explanation": "I pravougaonik ima četiri prava ugla, jednake naspramne stranice i jednake dijagonale, pa te tvrdnje važe i za njega. Razliku pokazuje samo poslednja: kvadrat ima sve četiri stranice jednake ($5\\text{ cm}$), a pravougaonik ima stranice $7\\text{ cm}$ i $4\\text{ cm}$."
   },
   {
     "id": "mat-osobine-pravougaonika-i-kvadrata-q3",

@@ -261,7 +261,7 @@
     "topic": "mat-podudarnost-trouglova",
     "requires": "mat-elementi-figura",
     "strength": "soft",
-    "reason": "Da bi razumeo da prevrnuti trougao ima iste stranice i proverio da jednaki uglovi kod $A$ i $D$ ne leže između jednakih stranica, učenik mora da imenuje temena, stranice i uglove trougla."
+    "reason": "Imenovanje temena, stranica i uglova trougla pomaže učeniku da proveri da jednaki uglovi kod $A$ i $D$ ne leže između jednakih stranica, ali za obim prevrnutog trougla, koji ima iste stranice jer je iscrtan s istog šablona, to imenovanje nije potrebno."
   },
   {
     "topic": "mat-podudarnost-trouglova",

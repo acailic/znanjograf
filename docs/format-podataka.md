@@ -565,6 +565,7 @@ Fajl može imati i sekciju `exceptions`: objekat „kapija“ → objekat „id 
 - Izuzetak važi dok je upisani `hash` i dalje tekući heš zadatka. Kad se zadatak posle izmeni, ponovo je zastareo; upisani heš se nikad ne obnavlja sam od sebe, pa posle novog pregleda alatom treba upisati novi izuzetak.
 - `python3 -m zg ledger mark` izuzetke ne dira, a novi izuzetak za isti id zamenjuje prethodni.
 - `python3 -m zg status` za kapiju koja ima svoju sekciju pokazuje i `exceptions`: koliko izuzetaka nosi zadaci tog razreda. Izuzetak čiji je heš još tekući ne stoji na spisku zastarelih.
+- Brojači „Provere sadržaja“ u paketima (`passed`, `passedEdges`) računaju i izuzetak čiji je heš tekući: taj zadatak se prikazuje kao prošao, iako je to upisana odluka, a ne svež prolaz čitaoca.
 
 ## 15. `lint/notation.json`
 

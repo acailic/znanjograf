@@ -1470,24 +1470,24 @@
     "topic": "mat-odnos-stranica-i-uglova",
     "level": "basic",
     "type": "choice",
-    "prompt": "Tri duži iznose $8\\text{ cm}$, $5\\text{ cm}$ i $13\\text{ cm}$. Mogu li one biti stranice trougla?",
+    "prompt": "Koje tri duži mogu biti stranice jednog trougla?",
     "choices": [
       {
         "id": "a",
-        "text": "Da, jer je $8 + 13 > 5$ i $5 + 13 > 8$, pa svaki provereni zbir daje trougao."
+        "text": "$4\\text{ cm}$, $9\\text{ cm}$ i $13\\text{ cm}$"
       },
       {
         "id": "b",
-        "text": "Ne, jer je $8 + 5 = 13$, a zbir dve duži mora biti veći od treće duži."
+        "text": "$7\\text{ cm}$, $10\\text{ cm}$ i $15\\text{ cm}$"
       },
       {
         "id": "c",
-        "text": "Da, jer je $13 - 8 = 5$, a razlika dve duži sme da bude jednaka trećoj."
+        "text": "$6\\text{ cm}$, $8\\text{ cm}$ i $15\\text{ cm}$"
       }
     ],
     "answer": "b",
-    "check": "Ne, jer je $8 + 5 = 13$, a zbir dve duži mora biti veći od treće duži.",
-    "explanation": "Zbir svake dve duži mora biti veći od treće. Najmanji zbir je $8 + 5 = 13$, a treća duž je $13\\text{ cm}$, pa trougla nema. Ponuda sa $8 + 13 > 5$ proverava samo dva zbira i previđa baš onaj koji ne prolazi, a razlika dve duži mora biti manja od treće, ne jednaka."
+    "check": "$7\\text{ cm}$, $10\\text{ cm}$ i $15\\text{ cm}$",
+    "explanation": "Zbir svake dve duži mora biti veći od treće. Ponuda a: $4 + 9 = 13$, a treća duž je upravo $13\\text{ cm}$, pa trougla nema. Ponuda c: $6 + 8 = 14 < 15$, zbir prve dve duži nije dovoljan, trougla opet nema. Ponuda b: $7 + 10 = 17 > 15$, a ostala dva zbira ($7 + 15$ i $10 + 15$) očigledno prolaze, pa ponuda b daje trougao."
   },
   {
     "id": "mat-odnos-stranica-i-uglova-q3",

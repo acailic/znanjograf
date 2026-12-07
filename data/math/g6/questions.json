@@ -1045,14 +1045,14 @@
         ],
         [
           "2",
-          "280"
+          "300"
         ],
         [
           "3",
-          "430"
+          "450"
         ]
       ],
-      "alt": "Tabela sa kolonama Masa u kilogramima i Cena u dinarima i 3 reda sa podacima. Masa 1 kilogram: cena 150 dinara. Masa 2 kilograma: cena 280 dinara. Masa 3 kilograma: cena 430 dinara."
+      "alt": "Tabela sa kolonama Masa u kilogramima i Cena u dinarima i 3 reda sa podacima. Masa 1 kilogram: cena 150 dinara. Masa 2 kilograma: cena 300 dinara. Masa 3 kilograma: cena 450 dinara."
     },
     "choices": [
       {
@@ -1074,7 +1074,7 @@
     ],
     "answer": "b",
     "check": "Direktno su proporcionalne, jer se uvećanjem jedne druga uvećava isti put.",
-    "explanation": "Kad se uvećanjem jedne veličine druga uvećava isti put, količnik veličina je stalan i veličine su direktno proporcionalne. Proizvod je stalan kod obrnute proporcionalnosti, kad se druga veličina uvećanjem prve umanjuje isti put."
+    "explanation": "Kad se uvećanjem jedne veličine druga uvećava isti put, količnik veličina je stalan i veličine su direktno proporcionalne. U tabeli je količnik cene i mase stalan: $150 : 1 = 300 : 2 = 450 : 3 = 150$, pa se uvećanjem mase isti put uvećava i cena. Proizvod je stalan kod obrnute proporcionalnosti, kad se druga veličina uvećanjem prve umanjuje isti put."
   },
   {
     "id": "mat-direktna-proporcionalnost-q3",

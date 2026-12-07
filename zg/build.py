@@ -456,13 +456,13 @@ def _deep(value, text, key=None, keep=KEEP_KEYS):
 
 
 def _exam(corpus: corpus_module.Corpus, text) -> dict | None:
-    """The exam-area map for the index bundle: ids stay, only area names are text."""
+    """The exam-area map for the index bundle: ids stay, only area names are text; dates are machine values."""
     for exam_id in sorted(corpus.exams):
         record = corpus.exams[exam_id]
         areas = record.get("areas") if isinstance(record, dict) else None
         if not isinstance(areas, list):
             continue
-        return {
+        exam = {
             "exam": exam_id,
             "areas": [
                 {
@@ -474,7 +474,53 @@ def _exam(corpus: corpus_module.Corpus, text) -> dict | None:
                 if isinstance(area, dict) and isinstance(area.get("id"), str)
             ],
         }
+        dates = record.get("dates")
+        if isinstance(dates, dict) and dates:
+            exam["dates"] = {day: day_date for day, day_date in dates.items() if isinstance(day, str) and isinstance(day_date, str)}
+        return exam
     return None
+
+
+def _exam_frequency(corpus: corpus_module.Corpus) -> tuple[dict, dict]:
+    """How often each topic was on the real tests, and how many tasks an area carries on average.
+
+    ``examWeights`` counts task appearances per topic with the years they came from;
+    ``examAreaTasks`` averages the tasks of an area over every mapped year, so the
+    site can say how much of the test the area is worth. Both are machine values.
+    """
+    counts: dict[str, int] = {}
+    years: dict[str, set[int]] = {}
+    per_year: list[dict[str, int]] = []
+    for exam_tasks_id in sorted(corpus.exam_tasks):
+        record = corpus.exam_tasks[exam_tasks_id]
+        if not isinstance(record, dict):
+            continue
+        year = record.get("year")
+        tasks = record.get("tasks")
+        if not isinstance(tasks, list):
+            continue
+        area_counts: dict[str, int] = {}
+        for task in tasks:
+            if not isinstance(task, dict):
+                continue
+            topics = task.get("topics")
+            for topic_id in topics if isinstance(topics, list) else []:
+                if isinstance(topic_id, str):
+                    counts[topic_id] = counts.get(topic_id, 0) + 1
+                    years.setdefault(topic_id, set()).add(year)
+            area = task.get("area")
+            if isinstance(area, str):
+                area_counts[area] = area_counts.get(area, 0) + 1
+        per_year.append(area_counts)
+    weights = {
+        topic_id: {"count": counts[topic_id], "years": sorted(year for year in years[topic_id] if isinstance(year, int))}
+        for topic_id in sorted(counts)
+    }
+    area_tasks = {
+        area: round(sum(counts_by_year.get(area, 0) for counts_by_year in per_year) / len(per_year), 2)
+        for area in sorted({name for counts_by_year in per_year for name in counts_by_year})
+    }
+    return weights, area_tasks
 
 
 def _index(corpus: corpus_module.Corpus, text, passed: dict | None = None) -> dict:
@@ -499,6 +545,7 @@ def _index(corpus: corpus_module.Corpus, text, passed: dict | None = None) -> di
         grade = grade_by_topic.get(question.get("topic"))
         if isinstance(grade, int):
             questions_by_grade[str(grade)] = questions_by_grade.get(str(grade), 0) + 1
+    exam_weights, exam_area_tasks = _exam_frequency(corpus)
     return {
         "subject": corpus.subject,
         "name": text(corpus.meta.get("name", "Matematika")),
@@ -511,6 +558,8 @@ def _index(corpus: corpus_module.Corpus, text, passed: dict | None = None) -> di
         "aliases": dict(corpus.aliases),
         "units": {grade: [text(name) for name in names] for grade, names in units.items()},
         "exam": _exam(corpus, text),
+        "examWeights": exam_weights,
+        "examAreaTasks": exam_area_tasks,
         "counts": {"topics": len(topics), "edges": len(corpus.edge_list), "questions": len(corpus.questions)},
         "questionsByGrade": questions_by_grade,
     }

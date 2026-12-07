@@ -186,6 +186,26 @@ def _carries_marker(path: Path) -> bool:
         return True  # the caller reads the file again and reports why it cannot
 
 
+def exam_tasks_line(corpus: Corpus) -> str:
+    """The „Ispitni zadaci“ line of ``zg report``: how many years are mapped and how many tasks.
+
+    Empty while no exam-task file is in the corpus, so the command prints nothing
+    it cannot back with data.
+    """
+    if not corpus.exam_tasks:
+        return ""
+    years = len(corpus.exam_tasks)
+    tasks = sum(
+        len(record.get("tasks") or [])
+        for record in corpus.exam_tasks.values()
+        if isinstance(record, dict) and isinstance(record.get("tasks"), list)
+    )
+    return (
+        f"Ispitni zadaci: {wording.count_word(years, 'godina', 'godine', 'godina')}, "
+        f"{wording.count_word(tasks, 'zadatak', 'zadatka', 'zadataka')} mapirano"
+    )
+
+
 def dumps_stats(corpus: Corpus) -> str:
     return json.dumps(stats(corpus), ensure_ascii=False, indent=2)
 

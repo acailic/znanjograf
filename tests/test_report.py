@@ -260,3 +260,23 @@ class DumpsTest(unittest.TestCase):
                 json.loads(text)["grades"]["1"]["gates"]["verify"],
                 {"verified": 2, "stale": grade_questions(corpus, 1)[2:], "exceptions": 0},
             )
+
+
+class ExamTasksLineTest(unittest.TestCase):
+    """The „Ispitni zadaci“ line of ``zg report``: years and mapped tasks, from the tool."""
+
+    def test_the_line_counts_years_and_tasks(self):
+        corpus = helpers.fixture_corpus()
+        self.assertEqual(report.exam_tasks_line(corpus), "Ispitni zadaci: 1 godina, 2 zadatka mapirano")
+        raw = helpers.fixture_raw()
+        raw.exam_tasks["zavrsni-2025"] = dict(copy.deepcopy(raw.exam_tasks["zavrsni-2026"]), year=2025)
+        raw.exam_tasks["zavrsni-2024"] = dict(copy.deepcopy(raw.exam_tasks["zavrsni-2026"]), year=2024)
+        self.assertEqual(
+            report.exam_tasks_line(Corpus.from_raw("math", raw)),
+            "Ispitni zadaci: 3 godine, 6 zadataka mapirano",
+        )
+
+    def test_without_exam_tasks_the_line_is_empty(self):
+        raw = helpers.fixture_raw()
+        raw.exam_tasks = {}
+        self.assertEqual(report.exam_tasks_line(Corpus.from_raw("math", raw)), "")

@@ -255,7 +255,7 @@
     },
     {
       "id": "g1-2027-028",
-      "text": "čitaju, zapisuju i porede decimalne zapise brojeva sa najviše dve decimale",
+      "text": "čitaju, zapisuju i porede brojeve u decimalnom zapisu sa najviše dve decimale",
       "area": "numbers",
       "code": "МАТ.ОО1.С.1.4",
       "level": "medium",
@@ -512,7 +512,7 @@
     },
     {
       "id": "g1-2027-061",
-      "text": "objašnjavaju način na koji su zaključivali, po potrebi uz šeme, grafičke prikaze, crteže i modele",
+      "text": "objašnjavaju način na koji su zaključivali, po potrebi uz šeme, dijagrame, crteže i modele",
       "code": "МАТ.ОО1.Н.2.2",
       "level": "advanced",
       "kind": "cycle"

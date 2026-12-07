@@ -569,6 +569,7 @@ export const strings = {
   "feedback.form.log": "Priloži tok odgovora",
   "feedback.form.log.hint": "Tok odgovora sadrži redosled pitanja i da li su bila tačno odgovorena. Podrazumevano je isključen.",
   "feedback.form.required": "Izaberite ko šalje i da li se rezultat slaže, pa pokušajte ponovo.",
+  "feedback.form.failed": "Priprema prijave za povratnu informaciju nije uspela. Pokušajte ponovo.",
   "feedback.form.submit": "Otvori prijavu na GitHubu",
   "feedback.form.cancel": "Zatvori",
   "feedback.subject": "[povratna informacija] rezultat dijagnostike",

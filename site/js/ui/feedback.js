@@ -268,6 +268,12 @@ export function wireFeedback(root, build) {
     } catch (error) {
       console.error(error);
     }
-    if (typeof url === "string" && url !== "") openInNewTab(url);
+    // A submit that opens nothing has to say so: the status note is the reader's only cue.
+    if (typeof url !== "string" || url === "") {
+      required.hidden = false;
+      required.textContent = t("feedback.form.failed");
+      return;
+    }
+    openInNewTab(url);
   });
 }

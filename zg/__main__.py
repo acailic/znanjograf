@@ -16,7 +16,7 @@ from zg import build, jsonio, paths, release as release_module
 GATES: dict[str, list[str]] = {
     "validate": ["zg.checks.schema", "zg.checks.graph", "zg.checks.coverage", "zg.checks.bank", "zg.checks.figure", "zg.checks.textbooks"],
     "verify": ["zg.mathcheck"],
-    "lint": ["zg.lint.notation", "zg.lint.text"],
+    "lint": ["zg.lint.notation", "zg.lint.text", "zg.lint.links"],
 }
 NOT_IMPLEMENTED = 2
 

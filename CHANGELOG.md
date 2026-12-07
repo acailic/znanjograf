@@ -8,6 +8,7 @@ Sadržaj pišu AI modeli po [autorskom vodiču](docs/autorski-vodic.md), a provo
 
 - **Ispravka o tamnoj temi:** zapis od 1. decembra kaže „tamna tema ostaje“, ali je tamnu temu uklonila prepravka sajta u „atlas“ 2. decembra (komit `f43b581`); sajt je od tada samo svetli — papir, mastilo i jedan plavi akcenat, bez tamnog režima — i specifikacija (§2) to od sada izričito kaže, s datumom usklađivanja.
 - **Mrtve veze na lokalne planove:** javni dokumenti više ne vode u fasciklu lokalnih planova, koju komit `bbc3351` drži van repozitorijuma, pa su na GitHubu veze vodile na stranicu koja ne postoji; na njihovim mestima sada stoje sažeti zapisi, komiti i veze na javna dokumenta. Uz to je specifikacija (§4) prestala da navodi `README.en.md`, koji ne postoji.
+- **Nova provera mrtvih veza:** kapija `lint` dobila je pravilo `L9-ignored-link`, koje prijavljuje svaku markdown vezu na putanju koju `.gitignore` drži van repozitorijuma, pa veze na lokalne planove ne mogu ponovo da završe u javnim dokumentima.
 
 ## 2026-12-03
 

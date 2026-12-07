@@ -1814,7 +1814,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "$9$ sati i $45$ minuta"
+        "text": "$8$ sati i $9$ minuta"
       },
       {
         "id": "b",
@@ -1861,7 +1861,7 @@
     "topic": "mat-jedinice-vremena",
     "level": "basic",
     "type": "choice",
-    "prompt": "Koliko časa ima jedan dan, a koliko meseci ima godina? Izaberi tačan odgovor.",
+    "prompt": "Koliko časova ima jedan dan, a koliko meseci ima godina? Izaberi tačan odgovor.",
     "answer": "c",
     "check": "$24$ i $12$",
     "explanation": "Od jednog podneva do drugog podneva prođe $24$ časa, pa jedan dan ima $24$ časa. Godina ima $12$ meseci.",

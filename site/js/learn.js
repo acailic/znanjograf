@@ -283,7 +283,22 @@ export function togglePlanDone(plan, topicId, now) {
   const done = { ...(isRecord(plan?.done) ? plan.done : {}) };
   if (isTime(done[topicId])) delete done[topicId];
   else done[topicId] = now;
-  return { grade: plan?.grade, startedAt: plan?.startedAt, done };
+  const out = { startedAt: plan?.startedAt, done };
+  // One plan slot: a grade plan names its grade, an exam plan keeps its `exam` mark;
+  // a plan carries only the keys it really has, so JSON keeps it that way too.
+  if (Number.isInteger(plan?.grade)) out.grade = plan.grade;
+  if (plan?.exam === true) out.exam = true;
+  return out;
+}
+
+/**
+ * True when the one plan slot holds a plan of the other kind than the page is about to start:
+ * the grade plan of /plan/ and the exam plan of /zavrsni/ share the slot, so starting the one
+ * would erase the other without a trace. The pages ask (window.confirm) before they overwrite.
+ */
+export function planOfOtherKind(stored, forExam) {
+  if (!isRecord(stored)) return false;
+  return forExam ? stored.exam !== true && Number.isInteger(stored.grade) : stored.exam === true;
 }
 
 // ----- an imported copy of the local data ----------------------------------------------------------

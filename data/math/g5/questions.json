@@ -196,10 +196,10 @@
     "topic": "mat-rastavljanje-na-proste-cinioce",
     "level": "basic",
     "type": "numeric",
-    "prompt": "U rastavljanju broja $24$ na proste činioce zapisano je $24 = 2 \\cdot 2 \\cdot 2 \\cdot 3$. Koliko puta je napisan činilac $2$? Upiši broj.",
+    "prompt": "Rastavi $40$ na proste činioce. Koliko puta se u tom zapisu pojavljuje činilac $2$? Upiši broj.",
     "answer": "3",
     "check": "(+ 1 1 1)",
-    "explanation": "U datom rastavljanju činilac $2$ je napisan tri puta."
+    "explanation": "Rastavljanje je $40 = 2 \\cdot 2 \\cdot 2 \\cdot 5$, pa se činilac $2$ u zapisu pojavljuje tri puta."
   },
   {
     "id": "mat-rastavljanje-na-proste-cinioce-q2",
@@ -948,10 +948,10 @@
     "topic": "mat-centralna-simetrija-i-translacija",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Duž $AB$ duga je $4\\text{ cm}$. Translacijom ona prelazi u duž $CD$. Koliko centimetara je duga duž $CD$? Upiši broj.",
-    "answer": "4",
-    "check": "4",
-    "explanation": "Translacija menja položaj duži, ali ne i njenu dužinu, pa je $CD = AB = 4\\text{ cm}$."
+    "prompt": "Duž $AB$ duga je $4\\text{ cm}$. Translacijom za $5\\text{ cm}$ udesno ona prelazi u duž $CD$. Koliko centimetara iznose zajedno dužine duži $AB$ i $CD$? Upiši broj.",
+    "answer": "8",
+    "check": "(+ 4 4)",
+    "explanation": "Translacija menja položaj duži, ali ne i njenu dužinu, pa je $CD = AB = 4\\text{ cm}$. Zajedno: $4 + 4 = 8\\text{ cm}$."
   },
   {
     "id": "mat-centralna-simetrija-i-translacija-q3",
@@ -1060,10 +1060,10 @@
     "topic": "mat-merenje-ugla-i-crtanje-ugla",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Jedan krak ugla leži na nultoj crti transportera. Drugi prolazi kroz oznaku $60^\\circ$ na istoj skali. Kolika je mera ugla? Upiši broj stepeni.",
-    "answer": "60",
-    "check": "60",
-    "explanation": "Drugi krak prolazi kroz oznaku $60^\\circ$ na skali, pa ugao meri $60^\\circ$."
+    "prompt": "Jedan krak ugla leži na nultoj crtici transportera. Drugi krak pokazuje na $60$ na jednoj skali i na $120$ na drugoj. Ugao je oštar. Za koliko stepeni je mera tog ugla manja od pravog ugla? Upiši broj stepeni.",
+    "answer": "30",
+    "check": "(- 90 60)",
+    "explanation": "Ugao je oštar, pa od očitavanja $60$ i $120$ pravo je $60$, pa ugao meri $60^\\circ$. Pravi ugao meri $90^\\circ$, pa je mera tog ugla za $90^\\circ - 60^\\circ = 30^\\circ$ manja od pravog."
   },
   {
     "id": "mat-merenje-ugla-i-crtanje-ugla-q3",
@@ -2212,10 +2212,10 @@
     "topic": "mat-simetrala-duzi-i-simetrala-ugla",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Tačka $P$ pripada simetrali duži $AB$. Ako je $PB=6\\text{ cm}$, koliko je duga duž $PA$? Upiši broj centimetara.",
+    "prompt": "Tačka $S$ je presek duži $AB$ i njene simetrale. Ako je $AB=12\\text{ cm}$, koliko je duga duž $SB$? Upiši broj centimetara.",
     "answer": "6",
-    "check": "6",
-    "explanation": "Svaka tačka simetrale duži jednako je udaljena od njenih krajeva, pa je $PA=PB=6\\text{ cm}$."
+    "check": "(/ 12 2)",
+    "explanation": "Simetrala duži seče duž u njenoj sredini, pa je $S$ sredina duži $AB$: $SB = 12\\text{ cm} : 2 = 6\\text{ cm}$."
   },
   {
     "id": "mat-simetrala-duzi-i-simetrala-ugla-q3",

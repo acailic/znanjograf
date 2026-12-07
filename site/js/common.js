@@ -67,7 +67,8 @@ const SCRIPTS = { lat: "lat", cir: "cyr", cyr: "cyr" };
  * Names: razred (grade), sve (all), jedinica (unit), oblast (area), vrsta (kind of
  * topic), dubina (depth: 1, 2, 3 or "sve" for Infinity), grane (edge strength:
  * "cvrste" for hard edges only, "sve" for soft ones too), rezultat (result), demo
- * (a demo run that saves nothing), pismo (script). Whatever cannot be used is ignored.
+ * (a demo run that saves nothing), ispit (an exam-area scope, with oblast naming
+ * the area), pismo (script). Whatever cannot be used is ignored.
  */
 export function parseHash(hash) {
   const params = {};
@@ -99,6 +100,7 @@ export function parseHash(hash) {
     else if (name === "grane" && value === "sve") params.soft = true;
     else if (name === "rezultat" && value) params.result = value;
     else if (name === "demo" && (value === "1" || value === "")) params.demo = true;
+    else if (name === "ispit" && (value === "1" || value === "")) params.exam = true;
     // hasOwn, not `in`: a value such as "constructor" or "__proto__" is no script of ours.
     else if (name === "pismo" && Object.hasOwn(SCRIPTS, value)) params.script = SCRIPTS[value];
   }
@@ -112,6 +114,7 @@ export function formatHash(params = {}) {
   if (Number.isInteger(params.grade) && params.grade >= 1) parts.push(`razred=${params.grade}`);
   if (typeof params.query === "string" && params.query) parts.push(`q=${encodeURIComponent(params.query)}`);
   if (params.all) parts.push("sve=1");
+  if (params.exam) parts.push("ispit=1");
   if (params.unit) parts.push(`jedinica=${encodeURIComponent(params.unit)}`);
   if (params.area) parts.push(`oblast=${encodeURIComponent(params.area)}`);
   if (params.kind) parts.push(`vrsta=${encodeURIComponent(params.kind)}`);

@@ -8,8 +8,8 @@
   {
     "topic": "mat-jednacina-x2-jednako-a",
     "requires": "mat-kvadrat-racionalnog-broja",
-    "strength": "hard",
-    "reason": "Rešenja jednačine $x^2 = a$ traže se kao broj čiji je kvadrat $a$."
+    "strength": "soft",
+    "reason": "Stranicu učenik u oba zadatka nalazi tako što proverava kvadrate kandidata ($2{,}5^2 = 6{,}25$ odnosno $\\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4}$) sa osnovnog nivoa te teme, pa standardni zadaci nisu potrebni."
   },
   {
     "topic": "mat-realni-brojevi",
@@ -93,7 +93,7 @@
     "topic": "mat-pitagorina-teorema",
     "requires": "mat-kvadratni-koren",
     "strength": "soft",
-    "reason": "Znanje kvadratnog korena pomaže da se izrazi i proceni stranica u q3, ali se q4 rešava izborom tačnog zapisa $\\sqrt{34}$ bez računanja njegove vrednosti."
+    "reason": "Kvadratni koren pomaže da se stranica izrazi kao $\\sqrt{85}$ odnosno $\\sqrt{34}$, ali se obe vrednosti nalaze proverom kvadrata decimalnih kandidata, pa standardni zadaci te teme o proceni korena nisu potrebni."
   },
   {
     "topic": "mat-konstrukcija-kvadratnih-korena",
@@ -122,8 +122,8 @@
   {
     "topic": "mat-stepen-s-prirodnim-izloziocem",
     "requires": "mat-kvadrat-racionalnog-broja",
-    "strength": "hard",
-    "reason": "Da bi izračunao zapreminu kocke, učenik mora iz površine stranice naći ivicu kao broj čiji je kvadrat ta površina ($\\sqrt{\\frac{9}{16}} = \\frac{3}{4}$ odnosno $\\sqrt{0{,}25} = 0{,}5$), a zatim tu ivicu stepenovati na treći stepen."
+    "strength": "soft",
+    "reason": "Ivicu kocke učenik u oba zadatka nalazi tako što proverava kvadrate kandidata ($\\left(\\frac{3}{4}\\right)^2 = \\frac{9}{16}$ odnosno $0{,}5^2 = 0{,}25$) sa osnovnog nivoa te teme, a zapremina je treći stepen ivice iz same teme, pa standardni zadaci nisu potrebni."
   },
   {
     "topic": "mat-stepen-dekadne-jedinice",
@@ -224,8 +224,8 @@
   {
     "topic": "mat-primena-podudarnosti-u-dokazima",
     "requires": "mat-podudarnost-trouglova",
-    "strength": "hard",
-    "reason": "Da bi dokazao jednakost elemenata trouglova u oba zadatka, učenik mora da zna stavove podudarnosti $SSS$ i $UUS$."
+    "strength": "soft",
+    "reason": "Za proveru pretpostavki u datim dokazima i eliminaciju ponuđenih stavova dovoljan je spisak stavova podudarnosti iz osnovnih zadataka te teme, pa standardni zadaci nisu potrebni."
   },
   {
     "topic": "mat-centralni-i-periferijski-ugao",
@@ -261,7 +261,7 @@
     "topic": "mat-rotacija",
     "requires": "mat-centralna-simetrija-i-translacija",
     "strength": "soft",
-    "reason": "Rotacija za ukupno $180^\\circ$ deluje kao centralna simetrija i pomaže da se odrede krajnji položaji u oba zadatka; translacija menja početni položaj u q4, ali nisu potrebne složenije primene preslikavanja iz standardnih zadataka."
+    "reason": "Rotacija od ukupno $180^\\circ$ deluje kao centralna simetrija, pa centralna simetrija pomaže da se u oba zadatka odredi krajnji položaj tačke, a translacija samo pomera polazni položaj pre rotacije; potrebno je samo preslikavanje jedne tačke, što je osnovni nivo te teme."
   },
   {
     "topic": "mat-srednja-vrednost-medijana-i-mod",

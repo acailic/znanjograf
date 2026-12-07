@@ -1,5 +1,6 @@
 """``zg.checks.coverage``: V7, and what it alone checks in the curriculum edition files."""
 
+import copy
 import sys
 import types
 import unittest
@@ -10,7 +11,8 @@ from zg.issues import Issues
 from zg.checks import coverage
 from tests import helpers
 
-EDITION_FILES = {"g1-2026": "data/curriculum/math/g1-2026.json", "g2-2026": "data/curriculum/math/g2-2026.json"}
+EDITION_FILES = {"g1-2026": "data/curriculum/math/g1-2026.json", "g2-2026": "data/curriculum/math/g2-2026.json",
+                 "g1-2027": "data/curriculum/math/g1-2027.json"}
 UNMAPPED_FILE = "data/curriculum/unmapped.json"
 TOPIC_FILE = {"g1": "data/math/g1/topics.json", "g2": "data/math/g2/topics.json"}
 
@@ -140,6 +142,20 @@ class CoverageTest(unittest.TestCase):
         helpers.topic(self.raw, "mat-sabiranje-do-10")["curriculum"] = None
         helpers.topic(self.raw, "mat-sabiranje-do-20")["curriculum"] = [{"edition": "g1-2026", "match": "exact"}, "g1-2026-003"]
         self.raw.unmapped.update({"g1-2026-002": "Bez teme.", "g1-2026-003": "Bez teme."})  # both are left uncovered
+        self.assertNoCode(run(self.raw), "V7")
+
+    def test_second_edition_of_the_same_grade_is_checked_on_its_own(self):
+        """The 2027/28 edition of grade 1 lives beside the 2026 one; its outcomes are covered or listed, per edition."""
+        edition = copy.deepcopy(self.raw.editions["g1-2026"])
+        edition["edition"], edition["applies_from"] = "g1-2027", "2027/28"
+        edition["outcomes"] = [dict(edition["outcomes"][0], id="g1-2027-001"), dict(edition["outcomes"][1], id="g1-2027-002")]
+        self.raw.editions["g1-2027"] = edition
+        helpers.topic(self.raw, "mat-brojevi-do-10")["curriculum"].append({"edition": "g1-2027", "outcome": "g1-2027-001", "match": "exact"})
+        self.assertEqual(
+            located(of_code(run(self.raw), "V7-outcome-unmapped")),
+            [(EDITION_FILES["g1-2027"], "g1-2027-002")],
+        )
+        self.raw.unmapped["g1-2027-002"] = "Ishod ciklusa koga teme 1. razreda 2027/28 ne pokrivaju."
         self.assertNoCode(run(self.raw), "V7")
 
     # ----- edition files ---------------------------------------------------------------

@@ -26,7 +26,8 @@ def examples() -> dict[str, dict]:
     raw = helpers.fixture_raw()
     question = helpers.question(raw, "mat-poredjenje-do-100-q3")
     question.update(figure={"kind": "numberline", "alt": "Brojevna prava od 0 do 100."}, round_to=2)
-    outcome = dict(raw.editions["g1-2026"]["outcomes"][0], code="M1", level="basic", unit="Brojevi")
+    outcome = dict(raw.editions["g1-2026"]["outcomes"][0], code="M1", level="basic", unit="Brojevi", kind="cycle",
+                   sub_outcomes=["čitaju i zapisuju brojeve", "porede ih po veličini"])
     return {
         "topic": helpers.topic(raw, ROOT),
         "edge": raw.edges[1][0],
@@ -163,6 +164,34 @@ class SchemaTest(unittest.TestCase):
         self.raw.editions["g2-2026"]["outcomes"][0].update(code="M2", level="medium", area="numbers", unit="Brojevi")
         self.assertEqual(self.codes(), set())
 
+    def test_outcome_needs_a_page(self):
+        """Every outcome points at the page of the act it stands on: neither left out nor ``null``."""
+        outcome = self.raw.editions["g1-2026"]["outcomes"][0]
+        outcome.pop("page")
+        self.assertEqual(self.codes(), {"V2-missing-field"})
+        outcome["page"] = None
+        self.assertEqual(self.codes(), {"V2-type"})
+
+    def test_outcome_kind_names_the_cycle_or_the_grade(self):
+        outcome = self.raw.editions["g1-2026"]["outcomes"][0]
+        for kind in ("cycle", "grade"):
+            with self.subTest(kind=kind):
+                self.raw = helpers.fixture_raw()
+                self.raw.editions["g1-2026"]["outcomes"][0].update(kind=kind)
+                self.assertEqual(self.codes(), set())
+
+    def test_outcome_without_kind_is_fine(self):
+        """``kind`` says whether an outcome ends a grade or a cycle; where the program has no codes it may be left out."""
+        self.assertEqual(self.codes(), set())
+
+    def test_second_edition_of_the_same_grade(self):
+        """The 2027/28 programs add a second edition of grades 1 and 5; nothing here assumes one edition per grade."""
+        edition = copy.deepcopy(self.raw.editions["g1-2026"])
+        edition["edition"], edition["applies_from"] = "g1-2027", "2027/28"
+        edition["outcomes"][0]["id"] = "g1-2027-001"
+        self.raw.editions["g1-2027"] = edition
+        self.assertEqual(self.codes(), set())
+
     # ----- V2: fields ---------------------------------------------------------------
 
     def test_unknown_field_on_every_kind(self):
@@ -206,6 +235,9 @@ class SchemaTest(unittest.TestCase):
             "edge reason as number": lambda p: p["edge"].update(reason=7),
             "edge strength as number": lambda p: p["edge"].update(strength=1),
             "outcome page as text": lambda p: p["outcome"].update(page="12"),
+            "outcome kind as number": lambda p: p["outcome"].update(kind=7),
+            "sub_outcomes as text": lambda p: p["outcome"].update(sub_outcomes="jedan ishod"),
+            "blank sub_outcome": lambda p: p["outcome"].update(sub_outcomes=["dobar ishod", " "]),
             "theme hours as text": lambda p: p["theme"].update(hours="27"),
             "theme content as text": lambda p: p["theme"].update(content="Brojevi do 10"),
         }
@@ -344,6 +376,7 @@ class SchemaTest(unittest.TestCase):
             "question type": lambda p: p["question"].update(type="tekst"),
             "curriculum match": lambda p: p["topic"]["curriculum"][0].update(match="lose"),
             "outcome level": lambda p: p["outcome"].update(level="težak"),
+            "outcome kind": lambda p: p["outcome"].update(kind="ishod"),
             "outcome area": lambda p: p["outcome"].update(area="logika"),
             "theme area": lambda p: p["theme"].update(area="logika"),
         }
@@ -460,24 +493,26 @@ class SchemaContractTest(unittest.TestCase):
 
     def test_record_kinds_and_required_fields(self):
         self.assertEqual(set(schema.FIELDS), {"topic", "edge", "question", "choice", "outcome", "theme", "curriculum_ref",
-                                              "publisher", "textbook_mapping", "textbook_source"})
+                                              "publisher", "textbook_mapping", "textbook_source", "exam_area"})
         self.assertEqual({kind: fields - schema.REQUIRED[kind] for kind, fields in schema.FIELDS.items()}, {
             "topic": {"root_reason"},
             "edge": set(),
             "question": {"figure", "choices", "points_to", "round_to"},
             "choice": set(),
-            "outcome": {"code", "level", "area", "unit"},
+            "outcome": {"code", "level", "area", "unit", "kind", "sub_outcomes"},
             "theme": {"area", "hours", "content", "page"},
             "curriculum_ref": set(),
             "publisher": set(),
             "textbook_mapping": {"edition", "page"},
             "textbook_source": set(),
+            "exam_area": set(),
         })
         for kind in schema.FIELDS:
             self.assertLessEqual(schema.REQUIRED[kind], schema.FIELDS[kind])
 
     def test_enums(self):
-        self.assertEqual(set(schema.ENUMS), {"area", "kind", "level", "type", "strength", "match", "outcome_level", "source_kind"})
+        self.assertEqual(set(schema.ENUMS), {"area", "kind", "level", "type", "strength", "match", "outcome_level",
+                                             "outcome_kind", "source_kind"})
         self.assertEqual(schema.ENUMS["area"], {"numbers", "geometry", "data"})
         self.assertEqual(schema.ENUMS["kind"], {"concept", "procedure", "problem", "reasoning"})
         self.assertEqual(schema.ENUMS["level"], {"basic", "standard"})
@@ -485,6 +520,7 @@ class SchemaContractTest(unittest.TestCase):
         self.assertEqual(schema.ENUMS["strength"], {"hard", "soft"})
         self.assertEqual(schema.ENUMS["match"], {"exact", "partial"})
         self.assertEqual(schema.ENUMS["outcome_level"], {"basic", "medium", "advanced"})
+        self.assertEqual(schema.ENUMS["outcome_kind"], {"cycle", "grade"})
         self.assertEqual(schema.ENUMS["source_kind"], {"book", "toc"})
 
     def test_id_patterns(self):
@@ -528,3 +564,113 @@ class EditionHeaderTest(unittest.TestCase):
 
     def test_the_fixture_header_is_clean(self):
         self.assertEqual(self.codes_after(lambda raw: None).codes(), set())
+
+
+class ExamMapTest(unittest.TestCase):
+    """Rule V13 and the V2 fields of the exam-area map (``data/math/exam/*.json``)."""
+
+    EXAM_ID = "zavrsni-2027"
+    PATH = "data/math/exam/zavrsni-2027.json"
+
+    @staticmethod
+    def exam_map() -> dict:
+        return {
+            "exam": "zavrsni-2027",
+            "areas": [
+                {"id": "brojevi", "name": "Brojevi i operacije sa njima",
+                 "topics": ["mat-brojevi-do-10", "mat-sabiranje-do-10"]},
+                {"id": "geometrija", "name": "Geometrija", "topics": ["mat-geometrijski-oblici"]},
+            ],
+        }
+
+    def codes_after(self, mutate=None) -> Issues:
+        raw = helpers.fixture_raw()
+        raw.exams = {self.EXAM_ID: self.exam_map()}
+        if mutate is not None:
+            mutate(raw.exams[self.EXAM_ID])
+        issues = Issues()
+        schema.run(Corpus.from_raw("math", raw), issues)
+        return issues
+
+    def test_the_fixture_with_a_clean_map_reports_nothing(self):
+        self.assertEqual(self.codes_after().codes(), set())
+
+    def test_unknown_topic_is_reported_with_the_area_that_lists_it(self):
+        issues = self.codes_after(lambda exam: exam["areas"][0]["topics"].append("mat-nepostoji"))
+        self.assertEqual(issues.codes(), {"V13-topic-unknown"}, issues)
+        self.assertEqual((issues[0].path, issues[0].where), (self.PATH, "areas[0]"))
+
+    def test_empty_area_is_reported(self):
+        issues = self.codes_after(lambda exam: exam["areas"][1].update(topics=[]))
+        self.assertEqual(issues.codes(), {"V13-area-empty"}, issues)
+        self.assertEqual((issues[0].path, issues[0].where), (self.PATH, "areas[1]"))
+
+    def test_area_without_topics_field_is_a_missing_field(self):
+        issues = self.codes_after(lambda exam: exam["areas"][1].pop("topics"))
+        self.assertEqual(issues.codes(), {"V2-missing-field"}, issues)
+
+    def test_duplicate_area_id_is_reported(self):
+        issues = self.codes_after(lambda exam: exam["areas"].append(dict(exam["areas"][0], topics=["mat-brojevi-do-10"])))
+        self.assertEqual(issues.codes(), {"V13-id-duplicate"}, issues)
+        self.assertEqual(issues[0].where, "areas[2]")
+
+    def test_topic_listed_twice_in_one_area_is_reported(self):
+        issues = self.codes_after(lambda exam: exam["areas"][0]["topics"].append("mat-brojevi-do-10"))
+        self.assertEqual(issues.codes(), {"V13-topic-duplicate"}, issues)
+
+    def test_the_same_topic_in_two_areas_is_allowed(self):
+        issues = self.codes_after(lambda exam: exam["areas"][1]["topics"].append("mat-brojevi-do-10"))
+        self.assertEqual(issues.codes(), set(), issues)
+
+    def test_blank_or_non_text_name_is_a_type_issue(self):
+        for name in ("  ", 5, None):
+            with self.subTest(name=name):
+                issues = self.codes_after(lambda exam: exam["areas"][0].update(name=name))
+                self.assertEqual(issues.codes(), {"V2-type"}, issues)
+
+    def test_topics_of_wrong_shape_is_a_type_issue(self):
+        for topics in ("mat-brojevi-do-10", [7], {"id": "x"}):
+            with self.subTest(topics=topics):
+                issues = self.codes_after(lambda exam: exam["areas"][0].update(topics=topics))
+                self.assertEqual(issues.codes(), {"V2-type"}, issues)
+
+    def test_unknown_top_level_field_is_reported_by_name(self):
+        issues = self.codes_after(lambda exam: exam.update(godina=2027))
+        self.assertEqual(issues.codes(), {"V2-unknown-field"}, issues)
+        self.assertEqual((issues[0].path, issues[0].where), (self.PATH, "godina"))
+
+    def test_missing_top_level_field_is_reported(self):
+        issues = self.codes_after(lambda exam: exam.pop("exam"))
+        self.assertEqual(issues.codes(), {"V2-missing-field"}, issues)
+
+    def test_exam_header_that_is_not_text_is_a_type_issue(self):
+        issues = self.codes_after(lambda exam: exam.update(exam=2027))
+        self.assertEqual(issues.codes(), {"V2-type"}, issues)
+
+    def test_areas_that_is_not_a_list_is_a_type_issue(self):
+        issues = self.codes_after(lambda exam: exam.update(areas={"id": "brojevi"}))
+        self.assertEqual(issues.codes(), {"V2-type"}, issues)
+
+    def test_an_area_that_is_not_an_object_is_a_type_issue(self):
+        issues = self.codes_after(lambda exam: exam["areas"].insert(0, "brojevi"))
+        self.assertEqual(issues.codes(), {"V2-type"}, issues)
+        self.assertEqual(issues[0].where, "areas[0]")
+
+    def test_load_errors_come_first_and_exams_load_from_disk(self):
+        import json as json_module
+        import tempfile
+        raw = helpers.fixture_raw()
+        raw.exams = {self.EXAM_ID: self.exam_map()}
+        with tempfile.TemporaryDirectory() as tmp:
+            root = helpers.write_corpus(Path(tmp), raw)
+            (root / "data" / "math" / "exam").mkdir()
+            (root / "data" / "math" / "exam" / f"{self.EXAM_ID}.json").write_text(
+                json_module.dumps(self.exam_map(), ensure_ascii=False), encoding="utf-8")
+            (root / "data" / "math" / "exam" / "polomljen.json").write_text("[{", encoding="utf-8")
+            issues = Issues()
+            schema.run(Corpus.load("math", root=root), issues)
+        self.assertEqual(issues.codes(), {"V1-json"}, issues)
+        self.assertEqual(
+            [(issue.code, issue.path) for issue in issues],
+            [("V1-json", "data/math/exam/polomljen.json")],
+        )

@@ -28,7 +28,7 @@ import { progressMarkup } from "../ui/progress.js";
 import { mountResult, outcomeItemMarkup, shareBoxMarkup } from "../ui/result.js";
 
 const BUDGET = 25; // questions in one block (spec 10.3)
-const KINDS = ["topic", "unit", "grade", "grade-full"];
+const KINDS = ["topic", "unit", "grade", "grade-full", "exam"];
 
 let main = null;
 let script = "lat";
@@ -54,7 +54,7 @@ async function boot() {
   renderLoading(main);
   try {
     index = await loadIndex(script);
-    graph = buildIndex(index.topics, index.edges, index.aliases);
+    graph = buildIndex(index.topics, index.edges, index.aliases, index.exam);
     byId = new Map((index.topics || []).map((topic) => [topic.id, topic]));
   } catch (error) {
     renderError(main, error);
@@ -127,6 +127,8 @@ function scopeTopics(scope) {
       return ofGrade(scope.grade).filter((id) => graph.unitOf.get(id) === scope.unit);
     case "grade":
       return graph.gradeExits(scope.grade);
+    case "exam":
+      return graph.examExits(scope.area);
     default:
       return ofGrade(scope.grade);
   }
@@ -173,6 +175,10 @@ export function blockCount(asked, extensions = 0) {
 
 /** The scope the fragment names, or null when it names none or one that does not exist. */
 function scopeFromHash(params) {
+  if (params.exam) {
+    const area = (index.exam && Array.isArray(index.exam.areas) ? index.exam.areas : []).find((entry) => entry.id === params.area);
+    return area ? { kind: "exam", area: area.id } : null;
+  }
   if (params.topic) {
     const id = resolveAlias(index, params.topic).find((candidate) => byId.has(candidate));
     return id ? { kind: "topic", id } : null;
@@ -193,6 +199,8 @@ function scopeParams(scope) {
       return { grade: scope.grade, unit: scope.unit };
     case "grade-full":
       return { grade: scope.grade, all: true };
+    case "exam":
+      return { exam: true, area: scope.area };
     default:
       return { grade: scope?.grade };
   }
@@ -202,6 +210,7 @@ function sameScope(a, b) {
   if (!a || !b || a.kind !== b.kind) return false;
   if (a.kind === "topic") return a.id === b.id;
   if (a.kind === "unit") return a.grade === b.grade && fold(a.unit ?? "") === fold(b.unit ?? "");
+  if (a.kind === "exam") return a.area === b.area;
   return a.grade === b.grade;
 }
 
@@ -215,6 +224,10 @@ function scopeLabel(scope) {
       return t("diag.scope.unit", { unit: scope.unit, grade: scope.grade });
     case "grade":
       return t("diag.scope.grade", { grade: scope.grade });
+    case "exam": {
+      const area = (index.exam && Array.isArray(index.exam.areas) ? index.exam.areas : []).find((entry) => entry.id === scope.area);
+      return t("diag.scope.exam", { name: area?.name ?? scope.area });
+    }
     default:
       return t("diag.scope.gradeFull", { grade: scope?.grade ?? "?" });
   }

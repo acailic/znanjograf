@@ -6,7 +6,7 @@
 import { esc, focusHeading, hrefTo, initCommon, parseHash, renderError, renderLoading, t } from "../common.js";
 import { loadIndex } from "../data.js";
 import { buildIndex } from "../engine/graph.js";
-import { PLAN_DAYS, PLAN_LIMIT, buildPlan, dayKey, dueEntries, formatDate, togglePlanDone } from "../learn.js";
+import { PLAN_DAYS, PLAN_LIMIT, buildPlan, dayKey, dueEntries, formatDate, planOfOtherKind, togglePlanDone } from "../learn.js";
 import { weakTopics } from "../plan.js";
 import { KEYS, loadMastery, loadNotebook, loadPlan, savePlan } from "../storage.js";
 import { dotMarkup } from "../ui/mastery.js";
@@ -152,6 +152,8 @@ function render() {
   const stored = loadPlan();
   main.innerHTML = planMarkup(grade, topics, stored && stored.grade === grade ? stored : null, now);
   main.querySelector("[data-zg-start]")?.addEventListener("click", () => {
+    // One plan slot: an exam plan stored by /zavrsni/ is invisible here, so ask before it is erased.
+    if (typeof window.confirm === "function" && planOfOtherKind(loadPlan(), false) && !window.confirm(t("plan.start.confirm"))) return;
     savePlan({ grade, startedAt: Date.now(), done: {} });
     render();
     focusHeading(main);

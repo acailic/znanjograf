@@ -253,6 +253,27 @@ test("a check-off toggles and leaves the plan it was given alone", () => {
   assert.deepEqual(plan, { grade: 3, startedAt: 5, done: { "mat-a": 6 } });
 });
 
+test("a plan for the exam areas spreads its weak topics over the six days too", () => {
+  // The candidates come from the exam map's topic lists, lowest grade first
+  // (the page puts them in learning order before the call).
+  const candidates = [
+    { id: "mat-citanje-dijagrama-tabela", name: "Čitanje dijagrama i tabela", grade: 1, status: "weak" },
+    { id: "mat-procenat-velicine", name: "Procenat date veličine", grade: 5, status: "shaky" },
+    { id: "mat-sistem-dve-linearne-jednacine", name: "Sistem dve linearne jednačine", grade: 8, status: "weak" },
+  ];
+  const plan = buildPlan(candidates, noon(TODAY), {}, TODAY);
+  assert.deepEqual(plan.days.map((day) => day.topics.length), [1, 1, 1], "one topic a day; days without topics are not drawn");
+  assert.equal(plan.days[0].topics[0].id, "mat-citanje-dijagrama-tabela");
+  assert.equal(plan.left, 0);
+
+  // A check-off keeps the exam mark; a grade plan keeps having no exam mark.
+  const examPlan = { exam: true, startedAt: 5, done: {} };
+  const checked = togglePlanDone(examPlan, "mat-procenat-velicine", 6);
+  assert.deepEqual(checked, { exam: true, startedAt: 5, done: { "mat-procenat-velicine": 6 } });
+  assert.equal(JSON.parse(JSON.stringify(togglePlanDone({ grade: 3, startedAt: 5, done: {} }, "mat-a", 6))).exam, undefined,
+    "a grade plan carries no exam mark, in storage or out of it");
+});
+
 // ----- an imported copy -----------------------------------------------------------------------------
 
 test("an imported copy merges: newer verdicts, further-practised entries, larger counts, united days, newer plan", () => {

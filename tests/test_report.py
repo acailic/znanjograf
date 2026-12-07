@@ -94,14 +94,14 @@ class StatusTest(unittest.TestCase):
             ledger.mark("verify", self.first + self.second[:1], self.corpus.questions, path)
             self.corpus.questions[self.first[0]]["prompt"] += " Odgovori!"
             grades = report.status(self.corpus, path)["grades"]
-            self.assertEqual(grades["1"]["gates"]["verify"], {"verified": 15, "stale": [self.first[0]]})
-            self.assertEqual(grades["2"]["gates"]["verify"], {"verified": 1, "stale": self.second[1:]})
+            self.assertEqual(grades["1"]["gates"]["verify"], {"verified": 15, "stale": [self.first[0]], "exceptions": 0})
+            self.assertEqual(grades["2"]["gates"]["verify"], {"verified": 1, "stale": self.second[1:], "exceptions": 0})
             self.assertEqual(grades["1"]["gates"]["cueing"], NEVER)  # that gate never ran at all
 
             ledger.mark("cueing", self.second[:1], self.corpus.questions, path)
             grades = report.status(self.corpus, path)["grades"]
             # the gate ran, but never on this grade: every question here is unverified
-            self.assertEqual(grades["1"]["gates"]["cueing"], {"verified": 0, "stale": self.first})
+            self.assertEqual(grades["1"]["gates"]["cueing"], {"verified": 0, "stale": self.first, "exceptions": 0})
             self.assertEqual(grades["1"]["gates"]["blind-solve"], NEVER)
 
     def test_status_splits_the_edges_gate_by_grade(self):
@@ -109,16 +109,27 @@ class StatusTest(unittest.TestCase):
             path = Path(tmp) / "ledger.json"
             ledger.mark("edges", self.edges1, self.edges, path)
             grades = report.status(self.corpus, path)["grades"]
-            self.assertEqual(grades["1"]["gates"]["edges"], {"verified": 2, "stale": []})
-            self.assertEqual(grades["2"]["gates"]["edges"], {"verified": 0, "stale": self.edges2})
+            self.assertEqual(grades["1"]["gates"]["edges"], {"verified": 2, "stale": [], "exceptions": 0})
+            self.assertEqual(grades["2"]["gates"]["edges"], {"verified": 0, "stale": self.edges2, "exceptions": 0})
             self.assertEqual(grades["1"]["gates"]["verify"], NEVER)
 
             ledger.mark("verify", self.first, self.corpus.questions, path)
             self.corpus.edge_list[0]["reason"] = "Izmenjen razlog."
             self.corpus.questions[self.first[3]]["answer"] = "0"
             grades = report.status(self.corpus, path)["grades"]
-            self.assertEqual(grades["1"]["gates"]["edges"], {"verified": 1, "stale": [self.edges1[0]]})
-            self.assertEqual(grades["1"]["gates"]["verify"], {"verified": 15, "stale": [self.first[3]]})
+            self.assertEqual(grades["1"]["gates"]["edges"], {"verified": 1, "stale": [self.edges1[0]], "exceptions": 0})
+            self.assertEqual(grades["1"]["gates"]["verify"], {"verified": 15, "stale": [self.first[3]], "exceptions": 0})
+
+    def test_status_counts_the_exceptions_per_grade_and_unstales_the_current_ones(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "ledger.json"
+            ledger.mark("classify", self.first + self.second[:1], self.corpus.questions, path)
+            self.corpus.questions[self.first[0]]["prompt"] += " Odgovori!"
+            ledger.except_records("classify", {self.first[0]: "Etiketa stoji uz zapisan razlog."}, self.corpus.questions, path)
+            grades = report.status(self.corpus, path)["grades"]
+            # the exception holds the edited question out of the stale list, and is counted where it belongs
+            self.assertEqual(grades["1"]["gates"]["classify"], {"verified": 16, "stale": [], "exceptions": 1})
+            self.assertEqual(grades["2"]["gates"]["classify"], {"verified": 1, "stale": self.second[1:], "exceptions": 0})
 
     def test_status_reads_the_ledger_and_never_writes_it(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -135,10 +146,10 @@ class StatusTest(unittest.TestCase):
             loaded = Corpus.load("math", root=root)
             self.assertEqual(report.status(loaded)["grades"]["1"]["gates"]["verify"], NEVER)
             ledger.mark("verify", grade_questions(loaded, 1), loaded.questions, root / "data" / "ledger.json")
-            self.assertEqual(report.status(loaded)["grades"]["1"]["gates"]["verify"], {"verified": 16, "stale": []})
+            self.assertEqual(report.status(loaded)["grades"]["1"]["gates"]["verify"], {"verified": 16, "stale": [], "exceptions": 0})
             # the gate ran, but nothing of grade 2 was marked
             second = json.loads(report.dumps_status(loaded))["grades"]["2"]["gates"]["verify"]
-            self.assertEqual(second, {"verified": 0, "stale": grade_questions(loaded, 2)})
+            self.assertEqual(second, {"verified": 0, "stale": grade_questions(loaded, 2), "exceptions": 0})
 
 
 class ReadmeTest(unittest.TestCase):
@@ -245,4 +256,7 @@ class DumpsTest(unittest.TestCase):
             ledger.mark("verify", grade_questions(corpus, 1)[:2], corpus.questions, path)
             text = report.dumps_status(corpus, path)
             self.assertEqual(text, json.dumps(report.status(corpus, path), ensure_ascii=False, indent=2))
-            self.assertEqual(json.loads(text)["grades"]["1"]["gates"]["verify"], {"verified": 2, "stale": grade_questions(corpus, 1)[2:]})
+            self.assertEqual(
+                json.loads(text)["grades"]["1"]["gates"]["verify"],
+                {"verified": 2, "stale": grade_questions(corpus, 1)[2:], "exceptions": 0},
+            )

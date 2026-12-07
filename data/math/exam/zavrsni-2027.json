@@ -1,0 +1,114 @@
+{
+  "exam": "zavrsni-2027",
+  "areas": [
+    {
+      "id": "brojevi",
+      "name": "Brojevi i operacije sa njima",
+      "topics": [
+        "mat-redosled-operacija",
+        "mat-pismeno-sabiranje",
+        "mat-pismeno-oduzimanje",
+        "mat-pismeno-mnozenje",
+        "mat-pismeno-deljenje",
+        "mat-razlomak-oblika-a-preko-b",
+        "mat-prosirivanje-i-skracivanje-razlomka",
+        "mat-decimalni-zapis-razlomka",
+        "mat-procenat-velicine",
+        "mat-sabiranje-i-oduzimanje-celih-brojeva",
+        "mat-mnozenje-i-deljenje-celih-brojeva",
+        "mat-sabiranje-i-oduzimanje-racionalnih-brojeva",
+        "mat-mnozenje-i-deljenje-razlomaka",
+        "mat-kvadratni-koren",
+        "mat-stepen-s-prirodnim-izloziocem",
+        "mat-realni-brojevi"
+      ]
+    },
+    {
+      "id": "algebra",
+      "name": "Algebra i funkcije",
+      "topics": [
+        "mat-pravilo-u-nizu",
+        "mat-jednacine-sa-jednom-operacijom",
+        "mat-jednacine-do-1000",
+        "mat-izrazi-sa-promenljivom",
+        "mat-linearna-jednacina-i-nejednacina",
+        "mat-zadaci-jednacinom-ili-nejednacinom",
+        "mat-izraz-sa-racionalnim-brojevima",
+        "mat-jednacina-i-nejednacina-u-q",
+        "mat-zadaci-izrazom-jednacinom-ili-nejednacinom",
+        "mat-stepen-dekadne-jedinice",
+        "mat-monomi-i-polinomi",
+        "mat-zbir-razlika-i-proizvod-polinoma",
+        "mat-kvadrat-binoma-i-razlika-kvadrata",
+        "mat-rastavljanje-polinoma-na-cinioce",
+        "mat-jednacine-preobrazavanjem-polinoma",
+        "mat-linearna-funkcija",
+        "mat-grafik-linearne-funkcije",
+        "mat-linearna-jednacina-sa-dve-nepoznate",
+        "mat-sistem-dve-linearne-jednacine",
+        "mat-zadaci-linearnom-jednacinom-ili-nejednacinom"
+      ]
+    },
+    {
+      "id": "geometrija",
+      "name": "Geometrija",
+      "topics": [
+        "mat-ugao-i-vrste-uglova",
+        "mat-vrste-trouglova",
+        "mat-osobine-pravougaonika-i-kvadrata",
+        "mat-paralelne-i-normalne-prave",
+        "mat-osna-simetrija",
+        "mat-susedni-uporedni-unakrsni-uglovi",
+        "mat-simetrala-duzi-i-simetrala-ugla",
+        "mat-uglovi-trougla",
+        "mat-podudarnost-trouglova",
+        "mat-povrsina-paralelograma-trougla-i-trapeza",
+        "mat-pitagorina-teorema",
+        "mat-centralni-i-periferijski-ugao",
+        "mat-obim-kruga-i-duzina-luka",
+        "mat-povrsina-kruga-isecka-i-prstena",
+        "mat-talesova-teorema",
+        "mat-slicnost-trouglova",
+        "mat-zapremina-prave-prizme",
+        "mat-valjak",
+        "mat-kupa",
+        "mat-zadaci-sa-telima"
+      ]
+    },
+    {
+      "id": "merenje",
+      "name": "Merenje",
+      "topics": [
+        "mat-obim-figure",
+        "mat-jedinice-duzine",
+        "mat-merenje-duzine",
+        "mat-citanje-vremena",
+        "mat-jedinice-vremena",
+        "mat-obim-po-obrascu",
+        "mat-jedinice-mase",
+        "mat-jedinice-duzine-mm-i-km",
+        "mat-jedinice-zapremine",
+        "mat-jedinice-vremena-vek-i-sekund",
+        "mat-jedinice-povrsine",
+        "mat-povrsina-kvadrata-i-pravougaonika",
+        "mat-povrsina-i-zapremina-kvadra-i-kocke"
+      ]
+    },
+    {
+      "id": "podaci",
+      "name": "Obrada podataka",
+      "topics": [
+        "mat-citanje-dijagrama-tabela",
+        "mat-prikaz-podataka",
+        "mat-tabela-i-kruzni-dijagram",
+        "mat-aritmeticka-sredina",
+        "mat-procenat-velicine",
+        "mat-stubicasti-tackasti-linijski-dijagram",
+        "mat-citanje-tabele-i-grafikona",
+        "mat-koordinatni-sistem",
+        "mat-srednja-vrednost-medijana-i-mod",
+        "mat-proporcionalne-velicine"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "znanjograf-e2e",
+  "private": true,
+  "type": "module",
+  "description": "Browser tests (Playwright) for the built site; never a dependency of zg all.",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.57.0"
+  }
+}

@@ -390,7 +390,7 @@ Ovaj fajl zapisuje odluku o tekstu ishoda (zašto se čuvaju kao parafraza) i sp
 | `url` | tekst | adresa teksta akta |
 | `retrieved` | tekst `YYYY-MM-DD` | dan preuzimanja |
 
-Nijedna komanda ne čita polja ovog fajla i nijedno pravilo ih ne proverava; dovoljno je da je valjan JSON. Oblik je dogovoren u planu (`docs/superpowers/plans/2026-11-26-faza-0-temelji.md`, odeljak C4) i tako je upisan unos za 1. razred, koji je ovde prikazan.
+Nijedna komanda ne čita polja ovog fajla i nijedno pravilo ih ne proverava; dovoljno je da je valjan JSON. Oblik je dogovoren u planu faze 0 temelja i tako je upisan unos za 1. razred, koji je ovde prikazan.
 
 ## 9. `curriculum/math/<izdanje>.json`
 
@@ -451,7 +451,7 @@ Jedan fajl po razredu i školskoj godini. Ime fajla je id izdanja, `gN-YYYY`: `N
 |---|---|---|---|
 | `id` | tekst | da | `gN-YYYY-NNN` (`V3-id-format`); jedinstven u izdanju (`V3-id-duplicate`) |
 | `text` | tekst | da | tekst ishoda |
-| `page` | pozitivan ceo broj | da | štampana stranica akta na kojoj ishod stoji (`V2-type`) |
+| `page` | pozitivan ceo broj | da | stranica akta na kojoj ishod stoji: štampana strana glasnika, a u izdanjima 2027, čije strane nemaju odštampan broj, strana ZUOV PDF-a akta (`notes` izdanja) (`V2-type`, `V2-missing-field`) |
 | `code` | tekst | ne | kod ishoda tamo gde ga dokument ima |
 | `level` | tekst | ne | `basic`, `medium` ili `advanced` (`V4-enum`) |
 | `area` | tekst | ne | `numbers`, `geometry` ili `data` (`V4-enum`) |
@@ -553,6 +553,12 @@ Objekat „kapija“ → objekat „id zapisa“ → heš sadržaja zapisa. Kapi
 - Fajl čita `python3 -m zg status`, koji po razredu pokazuje koliko zapisa je provereno, a koliko je zastarelo (izmenjeno posle beleženja). Kapija kojoj u fajlu nema sekcije nikad nije pokrenuta.
 - Fajl čiji vrh nije objekat sekcija po kapiji je greška: `python3 -m zg status` je ispisuje i završava se kodom 1.
 - Od ostalih komandi čita ga samo `python3 -m zg build`: od tekućih zapisa pravi brojače u paketima (`passed` po kapiji u paketu razreda, `passedEdges` u indeksu), koje stranica teme pokazuje kao „Provera sadržaja“. `python3 -m zg all` ne pada na zastarelim zapisima; zastarelost se vidi samo kroz `status`.
+
+Fajl može imati i sekciju `exceptions`: objekat „kapija“ → objekat „id zadatka“ → objekat `{hash, reason}`. Za sada je upisuje samo kapija `classify`, komandom `python3 -m zg ledger except --gate classify --reasons <fajl>`, gde je `<fajl>` JSON objekat „id zadatka“ → razlog. Sekcija beleži odluku vlasnika da etiketa (nivo ili tema) stoji i onda kad je nezavisni čitalac osporio — „etiketa stoji uz razlog“; razlog mora biti neprazan, a nepoznat id alat odbija i ništa ne upisuje.
+
+- Izuzetak važi dok je upisani `hash` i dalje tekući heš zadatka. Kad se zadatak posle izmeni, ponovo je zastareo; upisani heš se nikad ne obnavlja sam od sebe, pa posle novog pregleda alatom treba upisati novi izuzetak.
+- `python3 -m zg ledger mark` izuzetke ne dira, a novi izuzetak za isti id zamenjuje prethodni.
+- `python3 -m zg status` za kapiju koja ima svoju sekciju pokazuje i `exceptions`: koliko izuzetaka nosi zadaci tog razreda. Izuzetak čiji je heš još tekući ne stoji na spisku zastarelih.
 
 ## 15. `lint/notation.json`
 

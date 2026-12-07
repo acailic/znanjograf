@@ -25,12 +25,13 @@ PAGE_IDS = {
     "plan": "plan",
     "pregled": "review",
     "razred": "grade",
+    "zavrsni": "zavrsni",
     "o-projektu": "about",
 }
 JSONLD_PAGES = frozenset({"home", "about"})
 
 # Every hand-written page of the site, as a path below the tree root.
-SHELL_PATHS = ("", "mapa/", "karta/", "graf/", "indeks/", "dijagnostika/", "greske/", "plan/", "pregled/", "razred/", "o-projektu/")
+SHELL_PATHS = ("", "mapa/", "karta/", "graf/", "indeks/", "dijagnostika/", "greske/", "plan/", "pregled/", "razred/", "zavrsni/", "o-projektu/")
 
 # One static card for both trees: brand and domain only, so there is nothing to transliterate.
 OG_IMAGE = "assets/og-card.jpg"

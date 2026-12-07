@@ -18,9 +18,9 @@ const MODULES = [
   "site/js/explore.js", "site/js/ui/question.js", "site/js/ui/progress.js", "site/js/ui/result.js", "site/js/ui/mastery.js", "site/js/ui/activity.js",
   "site/js/ui/badge.js", "site/js/ui/motion.js", "site/js/ui/celebrate.js", "site/js/ui/section-tabs.js", "site/js/hero.js", "site/js/insight.js", "site/js/ui/hero.js", "site/js/ui/story.js", "site/js/ui/topic-detail.js",
   "site/js/chain.js", "site/js/ui/report.js", "site/js/catalog.js", "site/js/unlock.js", "site/js/plate-labels.js",
-  "site/js/pages/home.js", "site/js/pages/map.js", "site/js/pages/diagnose.js", "site/js/pages/about.js", "site/js/pages/review.js", "site/js/pages/notebook.js", "site/js/pages/grade.js", "site/js/pages/plan.js", "site/js/pages/catalog.js", "site/js/pages/dashboard.js", "site/js/pages/tema.js", "site/js/pages/karta.js",
+  "site/js/pages/home.js", "site/js/pages/map.js", "site/js/pages/diagnose.js", "site/js/pages/about.js", "site/js/pages/review.js", "site/js/pages/notebook.js", "site/js/pages/grade.js", "site/js/pages/plan.js", "site/js/pages/catalog.js", "site/js/pages/dashboard.js", "site/js/pages/tema.js", "site/js/pages/karta.js", "site/js/pages/zavrsni.js",
 ];
-const PAGES = ["site/index.html", "site/mapa/index.html", "site/karta/index.html", "site/dijagnostika/index.html", "site/o-projektu/index.html", "site/pregled/index.html", "site/greske/index.html", "site/razred/index.html", "site/plan/index.html", "site/indeks/index.html", "site/graf/index.html"];
+const PAGES = ["site/index.html", "site/mapa/index.html", "site/karta/index.html", "site/dijagnostika/index.html", "site/o-projektu/index.html", "site/pregled/index.html", "site/greske/index.html", "site/razred/index.html", "site/plan/index.html", "site/indeks/index.html", "site/graf/index.html", "site/zavrsni/index.html"];
 const STATIC_MARKERS = {
   "<!--zg:static:common.fallback.file-->": "common.fallback.file",
   "<!--zg:static:common.noscript-->": "common.noscript",
@@ -29,7 +29,7 @@ const STATIC_MARKERS = {
 const BUILD_TEXTS = new Set([
   "page.home.description", "page.map.description", "page.dash.description", "page.catalog.description", "page.karta.description",
   "page.diagnose.description", "page.notebook.description", "page.plan.description", "page.review.description",
-  "page.grade.description", "page.about.description",
+  "page.grade.description", "page.zavrsni.description", "page.about.description",
   "topic.title", "topic.page.title", "topic.meta.description", "topic.lead", "topic.prereqs", "topic.dependents",
   "topic.checks.none", "topic.outcomes", "topic.licence", "topic.ai", "topic.open.map", "topic.open.diag",
   "topic.hub.title", "topic.hub.lead", "topic.hub.description", "topic.alias.title", "topic.alias.text",
@@ -46,7 +46,7 @@ const KEY_LINE = /^  ("[A-Za-z0-9.]+"): "([^"\\\n]*)",?$/;
 const BUILD_LITERAL = /("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|`(?:[^`\\]|\\.)*`)(\s*:)?/gs;
 const TAG = /(<[^>]+>)/;
 const SIMPLE_TAG = /^<\/?(?:a|strong|em|code|br)(?: [a-z-]+='[^']*')?\/?>$/i;
-const NAMESPACES = "site|common|nav|script|home|catalog|dash|map|karta|diag|about|review|area|status|strength|match|progress|question|result|notebook|grade|plan|topic";
+const NAMESPACES = "site|common|nav|script|home|catalog|dash|map|karta|diag|about|review|area|status|strength|match|progress|question|result|notebook|grade|plan|topic|zavrsni";
 const KEY_LITERAL = new RegExp(`"(${NAMESPACES})(\\.[A-Za-z0-9]+)+"`, "g");
 const HTML_COMMENTS = /<!--[\s\S]*?-->/g;
 const TITLE_OR_NOSCRIPT = /<(title|noscript)\b[^>]*>([\s\S]*?)<\/\1>/gi;

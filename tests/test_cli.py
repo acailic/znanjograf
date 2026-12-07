@@ -337,6 +337,69 @@ class CliTest(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("ništa za beleženje", out)
 
+    def test_ledger_except_records_a_classify_exception(self):
+        root = self.fixture_root()
+        corpus = helpers.fixture_corpus()
+        qid = "mat-brojevi-do-10-q1"
+        grade1 = [q["id"] for q in corpus.question_list if corpus.topics[q["topic"]]["grade"] == 1]
+        jsonio.dump({"classify": {i: ledger.content_hash(corpus.questions[i]) for i in grade1}}, root / "data" / "ledger.json")
+        file = root / "data" / "math" / "g1" / "questions.json"
+        questions = jsonio.load(file)
+        next(q for q in questions if q["id"] == qid)["answer"] = "8"
+        jsonio.dump(questions, file)
+        status = json.loads(self.run_cli("--root", str(root), "status")[1])
+        self.assertEqual(status["grades"]["1"]["gates"]["classify"]["stale"], [qid])
+        self.assertEqual(status["grades"]["1"]["gates"]["classify"]["exceptions"], 0)
+        reason = "Rešavač je prvo čuo drugi nivo; etiketa ostaje po odluci vlasnika."
+        reasons = root / "razlozi.json"
+        jsonio.dump({qid: reason}, reasons)
+        code, out = self.run_cli("--root", str(root), "ledger", "except", "--gate", "classify", "--reasons", str(reasons))
+        self.assertEqual(code, 0, out)
+        self.assertIn("zabeleženo: 1 izuzetak", out)
+        edited = {**corpus.questions[qid], "answer": "8"}
+        saved = jsonio.load(root / "data" / "ledger.json")
+        self.assertEqual(saved["classify"], {i: ledger.content_hash(corpus.questions[i]) for i in grade1})  # the marks are untouched
+        self.assertEqual(saved["exceptions"], {"classify": {qid: {"hash": ledger.content_hash(edited), "reason": reason}}})
+        status = json.loads(self.run_cli("--root", str(root), "status")[1])
+        gate = status["grades"]["1"]["gates"]["classify"]
+        self.assertEqual(gate["stale"], [])  # the excepted-and-current record left the stale list
+        self.assertEqual(gate["exceptions"], 1)
+        self.assertEqual(status["grades"]["2"]["gates"]["classify"]["exceptions"], 0)
+
+    def test_ledger_except_refuses_unknown_ids_empty_reasons_and_other_gates(self):
+        root = self.fixture_root()
+        corpus = helpers.fixture_corpus()
+        qid = "mat-brojevi-do-10-q1"
+        ledger_path = root / "data" / "ledger.json"
+        jsonio.dump({"classify": {qid: ledger.content_hash(corpus.questions[qid])}}, ledger_path)
+        before = ledger_path.read_bytes()
+        reasons = root / "razlozi.json"
+        # an id that is not in the corpus
+        jsonio.dump({"mat-nema-q9": "razlog"}, reasons)
+        code, out = self.run_cli("--root", str(root), "ledger", "except", "--gate", "classify", "--reasons", str(reasons))
+        self.assertEqual(code, 1)
+        self.assertIn("mat-nema-q9", out)
+        self.assertIn("nema takvog zadatka", out)
+        self.assertEqual(ledger_path.read_bytes(), before)
+        # an empty reason
+        jsonio.dump({qid: ""}, reasons)
+        code, out = self.run_cli("--root", str(root), "ledger", "except", "--gate", "classify", "--reasons", str(reasons))
+        self.assertEqual(code, 1)
+        self.assertIn("razlog", out)
+        self.assertEqual(ledger_path.read_bytes(), before)
+        # a gate other than classify
+        jsonio.dump({qid: "razlog"}, reasons)
+        code, out = self.run_cli("--root", str(root), "ledger", "except", "--gate", "blind-solve", "--reasons", str(reasons))
+        self.assertEqual(code, 1)
+        self.assertIn("classify", out)
+        self.assertEqual(ledger_path.read_bytes(), before)
+        # a file that is not „id zadatka“ → razlog
+        jsonio.dump([qid], reasons)
+        code, out = self.run_cli("--root", str(root), "ledger", "except", "--gate", "classify", "--reasons", str(reasons))
+        self.assertEqual(code, 1)
+        self.assertIn("mora biti objekat", out)
+        self.assertEqual(ledger_path.read_bytes(), before)
+
     def test_unmapped_sync_follows_the_corpus(self):
         root = self.fixture_root()
         jsonio.dump({}, root / "data" / "curriculum" / "unmapped.json")

@@ -47,6 +47,8 @@ class RecordsTest(unittest.TestCase):
         record = self.records["mat-sabiranje-do-10"]
         self.assertIn("mat-brojevi-do-10", [edge["id"] for edge in record["prereqs"]])
         self.assertEqual(record["outcomes"][0]["id"], "g1-2026-002")
+        self.assertEqual(record["outcomes"][0]["edition"], "g1-2026")
+        self.assertEqual(record["outcomes"][0]["applies_from"], "2026/27")
         self.assertIsNone(record["review"])
 
 
@@ -91,6 +93,22 @@ class PageTest(unittest.TestCase):
         record = dict(self.records["mat-brojevi-do-10"], unit="Merenje i mere", area="geometry")
         html = topicpage.page_html(record, self.records, self.labels, "lat", LAT, paths.SITE_ORIGIN)
         self.assertIn("Merenje i mere · Geometrija i merenje", html)
+
+    def test_outcomes_are_grouped_and_labelled_per_edition(self):
+        """A topic may name two editions of its grade; each group of the list says which program it is from."""
+        from zg.corpus import Edition
+        self.corpus.editions["g1-2027"] = Edition("g1-2027", {
+            "edition": "g1-2027", "grade": 1, "applies_from": "2027/28", "themes": [],
+            "outcomes": [{"id": "g1-2027-016", "text": "rastavlja broj na sabirke", "page": 25}],
+        })
+        topic = self.corpus.topics["mat-sabiranje-do-20"]
+        topic["curriculum"].append({"edition": "g1-2027", "outcome": "g1-2027-016", "match": "exact"})
+        self.records = topicpage.records(self.corpus, {})
+        html = self.html("mat-sabiranje-do-20")
+        self.assertEqual(html.count("program koji važi od 2026/27"), 1, "the two 2026 editions share one label")
+        self.assertEqual(html.count("program koji važi od 2027/28"), 1)
+        self.assertIn("rastavlja broj na sabirke", html)
+        self.assertLess(html.index("program koji važi od 2026/27"), html.index("program koji važi od 2027/28"))
 
     def test_the_meta_line_keeps_one_label_when_unit_and_area_agree(self):
         html = self.html("mat-brojevi-do-10")

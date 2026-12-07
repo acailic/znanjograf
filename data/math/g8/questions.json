@@ -14,28 +14,28 @@
     "topic": "mat-proporcionalne-velicine",
     "level": "basic",
     "type": "choice",
-    "prompt": "Veličine $n$ i $d$ su obrnuto proporcionalne. Kad je $n = 15$, onda je $d = 360$. Koja jednakost važi za sve odgovarajuće vrednosti $n$ i $d$?",
+    "prompt": "Veličine $n$ i $d$ su obrnuto proporcionalne. Kad je $n = 15$, onda je $d = 360$, a kad je $n = 45$, onda je $d = 120$. Koji od navedenih parova može da bude još jedan par vrednosti ovih veličina?",
     "choices": [
       {
         "id": "a",
-        "text": "$d : n = 24$"
+        "text": "$n = 30$, $d = 720$"
       },
       {
         "id": "b",
-        "text": "$n \\cdot d = 5\\,400$"
+        "text": "$n = 30$, $d = 180$"
       },
       {
         "id": "c",
-        "text": "$d : n = 5\\,400$"
+        "text": "$n = 45$, $d = 330$"
       },
       {
         "id": "d",
-        "text": "$n \\cdot d = 24$"
+        "text": "$n = 60$, $d = 105$"
       }
     ],
     "answer": "b",
-    "check": "$n \\cdot d = 5\\,400$",
-    "explanation": "Kod obrnuto proporcionalnih veličina proizvod je stalan: $15 \\cdot 360 = 5\\,400$. Zato se veza zapisuje kao $n \\cdot d = 5\\,400$."
+    "check": "$n = 30$, $d = 180$",
+    "explanation": "Kod obrnuto proporcionalnih veličina proizvod je stalan: $15 \\cdot 360 = 5\\,400$ i $45 \\cdot 120 = 5\\,400$. Odgovara samo par s tim proizvodom: $30 \\cdot 180 = 5\\,400$. Ostali parovi ga ne daju: $30 \\cdot 720 = 21\\,600$, $45 \\cdot 330 = 14\\,850$ i $60 \\cdot 105 = 6\\,300$."
   },
   {
     "id": "mat-proporcionalne-velicine-q3",
@@ -1141,20 +1141,20 @@
         {
           "x": 0,
           "y": 2,
-          "label": "(0; 2)"
+          "label": ""
         },
         {
           "x": 1,
           "y": -1,
-          "label": "(1; -1)"
+          "label": ""
         },
         {
           "x": 2,
           "y": -4,
-          "label": "(2; -4)"
+          "label": ""
         }
       ],
-      "alt": "Koordinatni sistem sa osom x od -1 do 4 i osom y od -5 do 5. Označene su tri tačke grafika: (0; 2), (1; -1) i (2; -4)."
+      "alt": "Koordinatni sistem sa tri nacrtane tačke grafika opadajuće linearne funkcije."
     }
   },
   {

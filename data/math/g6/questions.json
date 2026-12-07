@@ -424,10 +424,10 @@
     "topic": "mat-izraz-sa-racionalnim-brojevima",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Izračunaj: $\\frac{1}{2} + \\frac{1}{4} \\cdot \\frac{2}{3}$.",
-    "answer": "2/3",
-    "check": "(+ (/ 1 2) (* (/ 1 4) (/ 2 3)))",
-    "explanation": "Prvo pomnoži: $\\frac{1}{4} \\cdot \\frac{2}{3} = \\frac{2}{12} = \\frac{1}{6}$. Zatim saberi: $\\frac{1}{2} + \\frac{1}{6} = \\frac{3}{6} + \\frac{1}{6} = \\frac{4}{6} = \\frac{2}{3}$."
+    "prompt": "Izračunaj: $\\frac{1}{2} + \\frac{1}{4} \\cdot \\frac{4}{5}$.",
+    "answer": "7/10",
+    "check": "(+ (/ 1 2) (* (/ 1 4) (/ 4 5)))",
+    "explanation": "Prvo pomnoži: $\\frac{1}{4} \\cdot \\frac{4}{5} = \\frac{4}{20} = \\frac{1}{5}$. Zatim saberi: $\\frac{1}{2} + \\frac{1}{5} = \\frac{5}{10} + \\frac{2}{10} = \\frac{7}{10}$."
   },
   {
     "id": "mat-izraz-sa-racionalnim-brojevima-q2",
@@ -513,29 +513,11 @@
     "id": "mat-zadaci-izrazom-jednacinom-ili-nejednacinom-q2",
     "topic": "mat-zadaci-izrazom-jednacinom-ili-nejednacinom",
     "level": "basic",
-    "type": "choice",
-    "prompt": "U prodavnici jedna sveska košta $x$ dinara. Ana je kupila $4$ sveske i lenjir od $50$ dinara. Koji izraz pokazuje koliko je Ana platila?",
-    "choices": [
-      {
-        "id": "a",
-        "text": "$x + 4 + 50$"
-      },
-      {
-        "id": "b",
-        "text": "$4 \\cdot (x + 50)$"
-      },
-      {
-        "id": "c",
-        "text": "$4 \\cdot x + 50$"
-      },
-      {
-        "id": "d",
-        "text": "$50 \\cdot x + 4$"
-      }
-    ],
-    "answer": "c",
-    "check": "4 \\cdot x + 50",
-    "explanation": "Četiri sveske po $x$ dinara koštaju $4 \\cdot x$ dinara, a lenjir još $50$ dinara, pa je Ana platila $4 \\cdot x + 50$ dinara. Sabrati broj sveski s cenom lenjira, pomnožiti lenjir sa svakom sveskom ili zameniti uloge brojeva ne odgovara priči."
+    "type": "numeric",
+    "prompt": "U prodavnici jedna sveska košta $x$ dinara. Ana je kupila $4$ sveske i lenjir od $50$ dinara i platila ukupno $290$ dinara. Zapiši izraz za ono što je Ana platila, izjednači ga sa $290$ i nađi $x$. Upiši broj dinara.",
+    "answer": "60",
+    "check": "(/ (- 290 50) 4)",
+    "explanation": "Četiri sveske po $x$ dinara koštaju $4 \\cdot x$ dinara, a lenjir još $50$ dinara, pa je $4 \\cdot x + 50 = 290$. Tada je $4 \\cdot x = 240$ i $x = 60$. Sveska košta $60$ dinara."
   },
   {
     "id": "mat-zadaci-izrazom-jednacinom-ili-nejednacinom-q3",
@@ -601,12 +583,12 @@
           "label": "B"
         }
       ],
-      "alt": "Koordinatne ose od -6 do 6 na obe ose. Tačka B ima koordinate (-5, 2)."
+      "alt": "Koordinatne ose od -6 do 6 na obe ose. Tačka B stoji 5 polja levo od vertikalne ose i 2 polja iznad vodoravne ose."
     },
     "choices": [
       {
         "id": "a",
-        "text": "$(2, -5)$"
+        "text": "$(-4, 2)$"
       },
       {
         "id": "b",
@@ -618,7 +600,7 @@
       },
       {
         "id": "d",
-        "text": "$(2, 5)$"
+        "text": "$(-5, 3)$"
       }
     ],
     "answer": "c",
@@ -630,10 +612,10 @@
     "topic": "mat-koordinatni-sistem",
     "level": "standard",
     "type": "numeric",
-    "prompt": "U koordinatnom sistemu nacrtane su tačke $A$, $B$ i $C$, a razmak između susednih oznaka je $1$. Treba nacrtati još tačku $D(-6, -3)$. Koja od te četiri tačke će biti najniža? Upiši njenu prvu koordinatu.",
+    "prompt": "U koordinatnom sistemu nacrtane su tačke $A$, $B$ i $C$, a razmak između susednih oznaka je $1$. Treba nacrtati još tačku $D$, koja je $5$ polja levo od vertikalne ose i $6$ polja ispod vodoravne ose. Koja od te četiri tačke će biti najniža? Upiši njenu prvu koordinatu.",
     "figure": {
       "kind": "axes",
-      "alt": "Koordinatne ose od -6 do 6 na obe ose. Tačka A ima koordinate (3, -2). Tačka B ima koordinate (-4, 1). Tačka C ima koordinate (-2, -5).",
+      "alt": "Koordinatne ose od -6 do 6 na obe ose. Tačka A stoji 3 polja desno od vertikalne ose i 2 polja ispod vodoravne ose. Tačka B stoji 4 polja levo od vertikalne ose i 1 polje iznad vodoravne ose. Tačka C stoji 2 polja levo od vertikalne ose i 5 polja ispod vodoravne ose.",
       "xmin": -6,
       "xmax": 6,
       "ymin": -6,
@@ -656,19 +638,19 @@
         }
       ]
     },
-    "answer": "-2",
-    "check": "-2",
-    "explanation": "Druge koordinate su $-2$, $1$, $-5$ i $-3$. Najmanji od tih brojeva je $-5$, pa je najniža tačka $C$. Njena prva koordinata je $-2$."
+    "answer": "-5",
+    "check": "(- 5)",
+    "explanation": "Tačka $D$ ima prvu koordinatu $-5$, a drugu $-6$. Druge koordinate tačaka su $-2$, $1$, $-5$ i $-6$. Najmanji od tih brojeva je $-6$, pa je najniža tačka $D$. Njena prva koordinata je $-5$."
   },
   {
     "id": "mat-koordinatni-sistem-q4",
     "topic": "mat-koordinatni-sistem",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Tačke $A(2, -3)$, $B(-5, 4)$, $C(0, -1)$ i $D(-2, 3)$ treba nacrtati u koordinatnom sistemu. Poredaj ih po prvoj koordinati, od najmanje ka najvećoj. Kolika je druga koordinata treće tačke u tom poretku?",
-    "answer": "-1",
-    "check": "-1",
-    "explanation": "Prve koordinate su $2$, $-5$, $0$ i $-2$. Od najmanje ka najvećoj: $-5$, $-2$, $0$, $2$, pa je redosled $B$, $D$, $C$, $A$. Treća je $C$, čija je druga koordinata $-1$."
+    "prompt": "Tačke $A(2, -3)$, $B(-5, 4)$, $D(-2, 3)$ i $C(0, -1)$ treba nacrtati u koordinatnom sistemu. Poredaj ih po prvoj koordinati, od najmanje ka najvećoj. Koliko iznosi zbir drugih koordinata prve i druge tačke u tom poretku?",
+    "answer": "7",
+    "check": "(+ 4 3)",
+    "explanation": "Prve koordinate su $2$, $-5$, $0$ i $-2$. Od najmanje ka najvećoj: $-5$, $-2$, $0$, $2$, pa je redosled $B$, $D$, $C$, $A$. Prva je $B$, sa drugom koordinatom $4$, a druga je $D$, sa drugom koordinatom $3$. Zbir je $4 + 3 = 7$."
   },
   {
     "id": "mat-stubicasti-tackasti-linijski-dijagram-q1",
@@ -1100,7 +1082,7 @@
           "1,5"
         ]
       ],
-      "alt": "Tabela sa kolonama Brzina u km/h i Vreme u satima i 4 reda sa podacima. Brzina 30 km/h: vreme 4 sata. Brzina 40 km/h: vreme 3 sata. Brzina 60 km/h: vreme 2 sata. Brzina 80 km/h: vreme 1,5 sati."
+      "alt": "Tabela sa kolonama Brzina u km/h i Vreme u satima i 4 reda sa podacima. Brzina 30 km/h: vreme 4 sata. Brzina 40 km/h: vreme 3 sata. Brzina 60 km/h: vreme 2 sata. Brzina 80 km/h: vreme 1,5 sata."
     },
     "choices": [
       {
@@ -2383,7 +2365,7 @@
       },
       {
         "id": "c",
-        "text": "$-8$"
+        "text": "$16$"
       },
       {
         "id": "d",

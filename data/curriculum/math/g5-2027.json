@@ -1,0 +1,1370 @@
+{
+  "edition": "g5-2027",
+  "grade": 5,
+  "applies_from": "2027/28",
+  "themes": [
+    {
+      "name": "Prirodni brojevi i deljivost",
+      "area": "numbers",
+      "hours": 34,
+      "content": [
+        "Prvi deo teme",
+        "Svojstva računskih operacija u skupu $\\mathbb{N}_0$",
+        "Deljenje sa ostatkom i deljivost u skupu $\\mathbb{N}_0$",
+        "Pravila po kojima se utvrđuje deljivost prirodnih brojeva",
+        "Činioci i sadržaoci prirodnog broja",
+        "Skupovi i operacije sa skupovima",
+        "Drugi deo teme",
+        "Koji su brojevi prosti, a koji složeni",
+        "Najveći zajednički delilac prirodnih brojeva",
+        "Najmanji zajednički sadržalac prirodnih brojeva"
+      ]
+    },
+    {
+      "name": "Osnovni pojmovi geometrije",
+      "area": "geometry",
+      "hours": 10,
+      "content": [
+        "Tačke i prave",
+        "Kako se prave odnose jedna prema drugoj u ravni; paralelnost",
+        "Dužina duži",
+        "Poređenje duži",
+        "Operacije koje se izvode nad dužima",
+        "Kružnica i krug"
+      ]
+    },
+    {
+      "name": "Razlomci",
+      "area": "numbers",
+      "hours": 54,
+      "content": [
+        "Prvi deo teme",
+        "Razlomci oblika $\\frac{a}{b}$, gde je $a \\in \\mathbb{N}_0$ i $b \\in \\mathbb{N}_0$",
+        "Proširivanje, skraćivanje i poređenje razlomaka",
+        "Decimalni zapis broja",
+        "Poređenje brojeva zapisanih decimalno",
+        "Zaokruživanje brojeva",
+        "Drugi deo teme",
+        "Računske operacije sa razlomcima, i to u oba zapisa",
+        "Jednačine i nejednačine u skupu razlomaka",
+        "Treći deo teme",
+        "Procenti",
+        "Aritmetička sredina",
+        "Razmera"
+      ]
+    },
+    {
+      "name": "Ugao",
+      "area": "geometry",
+      "hours": 16,
+      "content": [
+        "Pojam ugla",
+        "Merenje uglova",
+        "Susedni uglovi",
+        "Sabiranje i oduzimanje uglova",
+        "Uporedni i suplementni uglovi",
+        "Ugao koji zaklapaju dve prave, normalne prave i komplementni uglovi",
+        "Unakrsni uglovi",
+        "Uglovi na transverzali"
+      ]
+    },
+    {
+      "name": "Osna i centralna simetrija",
+      "area": "geometry",
+      "hours": 14,
+      "content": [
+        "Osna simetrija",
+        "Osa simetrije figure",
+        "Simetrala duži",
+        "Simetrala ugla",
+        "Centralna simetrija",
+        "Centar simetrije figure"
+      ]
+    },
+    {
+      "name": "Projektni zadatak",
+      "hours": 4,
+      "content": []
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "g5-2027-001",
+      "text": "Savladali su pojam skupa i izvode jednostavne operacije sa skupovima nad dva zadata skupa.",
+      "page": 53,
+      "area": "numbers",
+      "unit": "Brojevi i algebra",
+      "code": "МАТ.А.ОО.О.1.1",
+      "level": "basic",
+      "kind": "cycle",
+      "sub_outcomes": [
+        "Znaju da skup određuju njegovi elementi; umiju da skup, dat osobinama svojih elemenata, zapišu i prikažu Venovim dijagramom; znaju šta je prazan skup.",
+        "Prepoznaju odnose „biti podskup“ i „jednakost skupova“, odnosno uočavaju parove skupova koji stoje u tim odnosima.",
+        "Za dati par skupova od kojih je jedan nadskup drugome određuju komplement manjeg skupa u odnosu na veći.",
+        "Na elementaran način određuju presek i uniju dva skupa koja imaju mali broj elemenata.",
+        "Služe se uređenim parovima."
+      ]
+    },
+    {
+      "id": "g5-2027-002",
+      "text": "Izvršavaju računske operacije u skupu prirodnih, celih i racionalnih brojeva i pravilno se služe njima, njihovim svojstvima i relacijama među brojevima.",
+      "page": 53,
+      "area": "numbers",
+      "unit": "Brojevi i algebra",
+      "code": "МАТ.А.ОО.О.1.2",
+      "level": "basic",
+      "kind": "cycle",
+      "sub_outcomes": [
+        "Porede po veličini brojeve zapisane na isti način; kad je potrebno, pri tome se pomažu slikom (brojevnom pravom).",
+        "U jednostavnijim slučajevima pretvaraju decimalni zapis racionalnog broja u razlomak i obrnuto.",
+        "Određuju približnu vrednost racionalnog broja i procenjuju apsolutnu grešku.",
+        "U jednostavnijim slučajevima računaju usmeno sa prirodnim brojevima, oslanjajući se na svojstva operacija.",
+        "Izvode deljenje sa ostatkom jednocifrenim brojem i na osnovu toga utvrđuju deljivost.",
+        "Primenjuju pravila deljivosti sa $2$, $5$ i dekadnim jedinicama.",
+        "Određuju suprotni broj, recipročnu vrednost i apsolutnu vrednost datog broja.",
+        "Izvršavaju po jednu osnovnu računsku operaciju nad racionalnim brojevima.",
+        "Određuju zadati procenat neke veličine.",
+        "U jednostavnim slučajevima računaju stepen datog broja, pre svega njegov kvadrat i kub.",
+        "U jednostavnim slučajevima izvršavaju po jednu osnovnu operaciju nad stepenima (množe i dele stepenove istih osnova).",
+        "Usmeno računaju kvadratni koren potpunih kvadrata koji ne prelaze $100$.",
+        "Služe se dostupnim softverom pri računanju brojevnih izraza sa više računskih operacija."
+      ]
+    },
+    {
+      "id": "g5-2027-003",
+      "text": "Primenjuju osnovne postupke pri radu sa opštim brojevima.",
+      "page": 53,
+      "area": "numbers",
+      "unit": "Brojevi i algebra",
+      "code": "МАТ.А.ОО.О.1.3",
+      "level": "basic",
+      "kind": "cycle",
+      "sub_outcomes": [
+        "Kad je potrebno, sređuju jednostavnije cele algebarske izraze tako što sabiraju, oduzimaju i množe monome.",
+        "Izračunavaju vrednost jednostavnog celog algebarskog izraza kada opštim brojevima dodele konkretne vrednosti.",
+        "Određuju vrednost linearne funkcije koja je data tabelom ili formulom."
+      ]
+    },
+    {
+      "id": "g5-2027-004",
+      "text": "Služe se direktnom i obrnutom proporcionalnošću u situacijama koje poznaju.",
+      "page": 53,
+      "area": "numbers",
+      "unit": "Brojevi i algebra",
+      "code": "МАТ.А.ОО.О.1.4",
+      "level": "basic",
+      "kind": "cycle",
+      "sub_outcomes": [
+        "Određuju nepoznati član date proporcije.",
+        "U jednostavnim situacijama poznatog konteksta raspoznaju direktno i obrnuto proporcionalne veličine i tu zavisnost zapisuju formulom."
+      ]
+    },
+    {
+      "id": "g5-2027-005",
+      "text": "Rešavaju jednostavne linearne jednačine i nejednačine.",
+      "page": 53,
+      "area": "numbers",
+      "unit": "Brojevi i algebra",
+      "code": "МАТ.А.ОО.О.1.5",
+      "level": "basic",
+      "kind": "cycle",
+      "sub_outcomes": [
+        "Proveravaju da li dati broj zadovoljava zadata jednačinu, odnosno nejednačinu.",
+        "Rešavaju osnovne vrste linearnih jednačina i nejednačina; rešenja nejednačine prikazuju na brojevnoj pravoj."
+      ]
+    },
+    {
+      "id": "g5-2027-006",
+      "text": "Raspoznaju osnovne geometrijske objekte u ravni i u prostoru i poznaju njihova osnovna svojstva.",
+      "page": 53,
+      "area": "geometry",
+      "unit": "Geometrija i merenje",
+      "code": "МАТ.Г.ОО.О.1.6",
+      "level": "basic",
+      "kind": "cycle",
+      "sub_outcomes": [
+        "Vladaju pojmovima duž, poluprava, prava, ravan, ugao, krug i kružnica (kružna linija); u realnim situacijama uočavaju njihove modele.",
+        "Uočavaju kako se prave odnose u ravni; raspoznaju paralelne i normalne prave.",
+        "Uočavaju kako se prava i kružnica mogu odnositi jedna prema drugoj.",
+        "Razlikuju oštre, prave i tup uglove.",
+        "Kod datog vektora uočavaju i imenuju njegove elemente (pravac, smer i intenzitet, meren dužinom odgovarajuće duži).",
+        "Među datim vektorima raspoznaju jednake i suprotne vektore.",
+        "Precizno opisuju i razvrstavaju geometrijske figure — trougao, četvorougao (kvadrat, pravougaonik, paralelogram, romb, trapez, deltoid) i krug — i uočavaju njihova osnovna svojstva.",
+        "Precizno opisuju i, po bitnim svojstvima, razvrstavaju geometrijska tela: kocka, kvadar, prava prizma, prava piramida, pravi valjak, prava kupa i lopta."
+      ]
+    },
+    {
+      "id": "g5-2027-007",
+      "text": "Izračunavaju mere jednostavnih geometrijskih objekata, služeći se odgovarajućim formulama i Pitagorinom teoremom.",
+      "page": 53,
+      "area": "geometry",
+      "unit": "Geometrija i merenje",
+      "code": "МАТ.Г.ОО.О.1.7",
+      "level": "basic",
+      "kind": "cycle",
+      "sub_outcomes": [
+        "Savladali su pojam obima geometrijske figure.",
+        "Savladali su pojam površine geometrijske figure.",
+        "Iz neposredno datih elemenata računaju obim i površinu kvadrata, pravougaonika, trougla i kruga.",
+        "Procenjuju površinu geometrijske figure koja je nacrtana na kvadratnoj mreži.",
+        "Savladali su pojam mreže geometrijskog tela i njegove površine.",
+        "Iz podataka koji neposredno figurišu u zadatku računaju površinu kocke i kvadra.",
+        "Uočavaju preseke kocke i kvadra koji sadrže osu tela i, polazeći od neposredno datih elemenata tih tela, računaju elemente i površinu takvih preseka.",
+        "Savladali su pojam zapremine geometrijskog tela.",
+        "Iz podataka koji neposredno figurišu u zadatku računaju zapreminu kocke i kvadra.",
+        "Kad su potrebni elementi neposredno dati, računaju nepoznatu stranicu pravouglog trougla primenom Pitagorine teoreme.",
+        "Pitagorinu teoremu primenjuju na kvadrat, pravougaonik, kocku i kvadar."
+      ]
+    },
+    {
+      "id": "g5-2027-008",
+      "text": "Služe se jedinicama mere za dužinu, površinu, zapreminu, masu, vreme i uglove.",
+      "page": 53,
+      "area": "geometry",
+      "unit": "Geometrija i merenje",
+      "code": "МАТ.Г.ОО.О.1.8",
+      "level": "basic",
+      "kind": "cycle",
+      "sub_outcomes": [
+        "Koriste osnovne jedinice za merenje dužine, površine, zapremine, mase i uglova (stepena mera).",
+        "Pretvaraju veće jedinice dužine, mase i vremena u manje i obrnuto."
+      ]
+    },
+    {
+      "id": "g5-2027-009",
+      "text": "Izvode najprostije geometrijske konstrukcije.",
+      "page": 53,
+      "area": "geometry",
+      "unit": "Geometrija i merenje",
+      "code": "МАТ.Г.ОО.О.1.9",
+      "level": "basic",
+      "kind": "cycle",
+      "sub_outcomes": [
+        "Konstruišu krug datog poluprečnika.",
+        "Konstruišu podudarne duži (prenose duž) i konstruktivno sabiraju duži.",
+        "Konstruišu podudarne uglove (prenose uglove).",
+        "Konstruišu normalu na datu pravu kroz datu tačku.",
+        "Konstruišu pravu paralelnu sa datom pravom kroz datu tačku.",
+        "Konstruišu jednakostranični trougao i kvadrat sa datom stranicom, kao i koncentrične krugove datih poluprečnika."
+      ]
+    },
+    {
+      "id": "g5-2027-010",
+      "text": "Raspoznaju podudarne i simetrične geometrijske figure u ravni.",
+      "page": 53,
+      "area": "geometry",
+      "unit": "Geometrija i merenje",
+      "code": "МАТ.Г.ОО.О.1.10",
+      "level": "basic",
+      "kind": "cycle",
+      "sub_outcomes": [
+        "Savladali su pojam podudarnosti, odnosno pojam podudarnih figura kao figura koje se pokretanjem (u prostoru) bez deformisanja mogu dovesti u poklapanje; uočavaju podudarne trouglove.",
+        "Raspoznaju osnosimetrične figure i nalaze njihove ose simetrije.",
+        "Raspoznaju centralnosimetrične figure i nalaze njihove centre simetrije.",
+        "Na kvadratnoj mreži crtaju figure simetrične u odnosu na pravu, odnosno na tačku, i preslikavaju figure osnom, odnosno centralnom simetrijom."
+      ]
+    },
+    {
+      "id": "g5-2027-011",
+      "text": "Na najprostiji način tumače podatke prikazane tabelom ili grafički.",
+      "page": 53,
+      "area": "data",
+      "unit": "Obrada podataka i slučajnost",
+      "code": "МАТ.С.ОО.О.1.11",
+      "level": "basic",
+      "kind": "cycle",
+      "sub_outcomes": [
+        "Položaj objekata u tabeli izražavaju tako što ih razvrstavaju po vrstama i kolonama.",
+        "Nalaze tačku u prvom kvadrantu pravouglog koordinatnog sistema kada su date njene koordinate, i obrnuto — za datu tačku određuju koordinate.",
+        "Čitaju podatak sa grafikona, dijagrama ili iz tabele i određuju najmanju, odnosno najveću vrednost prikazane zavisne veličine.",
+        "Računaju mere centralne tendencije (srednju vrednost, medijanu i mod) za date podatke, kad ih je mali broj."
+      ]
+    },
+    {
+      "id": "g5-2027-012",
+      "text": "Razumeju šta je slučajan događaj i u najjednostavnijim primerima primenjuju klasičnu definiciju verovatnoće.",
+      "page": 53,
+      "area": "data",
+      "unit": "Obrada podataka i slučajnost",
+      "code": "МАТ.С.ОО.О.1.12",
+      "level": "basic",
+      "kind": "cycle",
+      "sub_outcomes": [
+        "Razlikuju siguran, nemoguć i slučajan događaj; slučajne događaje prikazuju kao skupove elementarnih ishoda posmatranog slučajnog eksperimenta.",
+        "U poznatom, jednostavnom kontekstu uočavaju suprotne slučajne događaje i procenjuju koji je od njih verovatniji.",
+        "Znaju da je verovatnoća slučajnog događaja broj od $0$ do $1$, uključujući i $0$ i $1$, da verovatnoća sigurnog događaja iznosi $1$ i da se verovatnoće suprotnih događaja sabiraju na $1$.",
+        "U poznatom, jednostavnom kontekstu (bacanje jednog novčića, odnosno jedne kockice za igru) računaju verovatnoće slučajnih događaja."
+      ]
+    },
+    {
+      "id": "g5-2027-013",
+      "text": "Usvajaju matematičke pojmove oslanjajući se na mentalne slike.",
+      "page": 53,
+      "code": "МАТ.ОО.О.2.1",
+      "level": "basic",
+      "kind": "cycle"
+    },
+    {
+      "id": "g5-2027-014",
+      "text": "Da bi razumeli apstraktne matematičke pojmove, pribegavaju konkretizaciji.",
+      "page": 53,
+      "code": "МАТ.ОО.О.2.2",
+      "level": "basic",
+      "kind": "cycle"
+    },
+    {
+      "id": "g5-2027-015",
+      "text": "Povezuju činjenice koje znaju da bi izveli očigledne zaključke.",
+      "page": 53,
+      "code": "МАТ.ОО.О.2.3",
+      "level": "basic",
+      "kind": "cycle"
+    },
+    {
+      "id": "g5-2027-016",
+      "text": "Primenjuju jednostavne matematičke postupke kada rešavaju matematički zahtev iz jednostavnog, poznatog konteksta.",
+      "page": 53,
+      "code": "МАТ.ОО.О.2.4",
+      "level": "basic",
+      "kind": "cycle"
+    },
+    {
+      "id": "g5-2027-017",
+      "text": "Učestvuju u vođenom otkrivanju, dajući odgovore na jednostavna pitanja koja ih usmeravaju ka rešenju.",
+      "page": 53,
+      "code": "МАТ.ОО.О.2.5",
+      "level": "basic",
+      "kind": "cycle"
+    },
+    {
+      "id": "g5-2027-018",
+      "text": "Učestvuju u igrama koje pomažu razvijanju osnovnih matematičkih veština i kojima gradivo postaje pristupačno učenicima, a učenje zanimljivo.",
+      "page": 53,
+      "code": "МАТ.ОО.О.2.6",
+      "level": "basic",
+      "kind": "cycle"
+    },
+    {
+      "id": "g5-2027-019",
+      "text": "Služe se geometrijskim priborom i kalkulatorom.",
+      "page": 53,
+      "code": "МАТ.ОО.О.2.7",
+      "level": "basic",
+      "kind": "cycle"
+    },
+    {
+      "id": "g5-2027-020",
+      "text": "Služe se edukativnim softverima i aplikacijama koje učenju matematike i rešavanju zadataka daju interaktivni karakter.",
+      "page": 53,
+      "code": "МАТ.ОО.О.2.8",
+      "level": "basic",
+      "kind": "cycle"
+    },
+    {
+      "id": "g5-2027-021",
+      "text": "Osnovne matematičke pojmove usvajaju kroz vežbu, upornost, urednost, sistematičnost i odgovarajući intelektualni napor.",
+      "page": 53,
+      "code": "МАТ.ОО.О.2.9",
+      "level": "basic",
+      "kind": "cycle"
+    },
+    {
+      "id": "g5-2027-022",
+      "text": "Shvataju da greške nisu neuspeh, nego deo procesa učenja.",
+      "page": 53,
+      "code": "МАТ.ОО.О.2.10",
+      "level": "basic",
+      "kind": "cycle"
+    },
+    {
+      "id": "g5-2027-023",
+      "text": "Služe se osnovnim matematičkim jezikom.",
+      "page": 53,
+      "code": "МАТ.ОО.О.3.1",
+      "level": "basic",
+      "kind": "cycle"
+    },
+    {
+      "id": "g5-2027-024",
+      "text": "Stiču osnovne veštine koje će im koristiti u svakodnevnim situacijama, poput merenja, rukovanja novcem i donošenja odluka uopšte.",
+      "page": 53,
+      "code": "МАТ.ОО.О.3.2",
+      "level": "basic",
+      "kind": "cycle"
+    },
+    {
+      "id": "g5-2027-025",
+      "text": "Postavili su temelje za dalje školovanje, u kome će im trebati osnovna aritmetička, algebarska i geometrijska znanja.",
+      "page": 53,
+      "code": "МАТ.ОО.О.3.3",
+      "level": "basic",
+      "kind": "cycle"
+    },
+    {
+      "id": "g5-2027-026",
+      "text": "Svesni su da matematička znanja imaju značaj za druge discipline i nauke.",
+      "page": 53,
+      "code": "МАТ.ОО.О.3.4",
+      "level": "basic",
+      "kind": "cycle"
+    },
+    {
+      "id": "g5-2027-027",
+      "text": "Znanja iz algebre i geometrije koriste da razumeju oblike i veličine i da se snalaze u prostoru, što im pomaže da uoče i opišu okolinu, umetnička dela, arhitektonska ostvarenja i slično.",
+      "page": 53,
+      "code": "МАТ.ОО.О.3.5",
+      "level": "basic",
+      "kind": "cycle"
+    },
+    {
+      "id": "g5-2027-028",
+      "text": "Informacije i statističke podatke koriste pri donošenju ličnih odluka.",
+      "page": 53,
+      "code": "МАТ.ОО.О.3.6",
+      "level": "basic",
+      "kind": "cycle"
+    },
+    {
+      "id": "g5-2027-029",
+      "text": "Jačaju samopouzdanje u sopstvene matematičke sposobnosti potrebne za rešavanje realnih problema.",
+      "page": 53,
+      "code": "МАТ.ОО.О.3.7",
+      "level": "basic",
+      "kind": "cycle"
+    },
+    {
+      "id": "g5-2027-030",
+      "text": "Razvijaju urednost, sistematičnost i preciznost.",
+      "page": 53,
+      "code": "МАТ.ОО.О.3.8",
+      "level": "basic",
+      "kind": "cycle"
+    },
+    {
+      "id": "g5-2027-031",
+      "text": "Obrazuju skupove po datim uslovima i izvode operacije sa skupovima u izrazima koji povezuju dva ili više skupova.",
+      "page": 54,
+      "area": "numbers",
+      "unit": "Brojevi i algebra",
+      "code": "МАТ.А.ОО.С.1.1",
+      "level": "medium",
+      "kind": "cycle",
+      "sub_outcomes": [
+        "Određuju skup na osnovu više zajedničkih osobina njegovih elemenata.",
+        "Izvode operacije sa skupovima u izrazima sa dva ili više skupova.",
+        "Pri zaključivanju se pomažu Venovim dijagramima."
+      ]
+    },
+    {
+      "id": "g5-2027-032",
+      "text": "Šire poznaju svojstva prirodnih, celih i racionalnih brojeva; savladali su i pojam realnog broja, uključujući razliku između racionalnih i iracionalnih brojeva.",
+      "page": 54,
+      "area": "numbers",
+      "unit": "Brojevi i algebra",
+      "code": "МАТ.А.ОО.С.1.2",
+      "level": "medium",
+      "kind": "cycle",
+      "sub_outcomes": [
+        "Ispituju da li je dati prirodan broj prost ili složen.",
+        "Određuju najmanji zajednički sadržalac (NZS) i najveći zajednički delilac (NZD) za dva prirodna broja.",
+        "Primenjuju kriterijume deljivosti prirodnih brojeva sa $4$, $25$, $3$ i $9$.",
+        "Izvode zaključke o osobinama deljivosti direktnim dokazom (npr. ako je $n$ paran broj, onda je i $n^2$ paran broj) ili indirektnim dokazom (npr. ako je $n^2$ neparan broj, onda je i $n$ neparan broj).",
+        "Pozitivne realne brojeve poistovećuju sa merama dužina duži i umiju da objasne da postoje duži čija mera nije racionalan broj (npr. dijagonala jediničnog kvadrata).",
+        "Realne brojeve prikazuju na brojevnoj pravoj (uočavaju bijekciju između skupa realnih brojeva i brojevne prave).",
+        "Porede po veličini realne brojeve, koji mogu biti zapisani u različitim oblicima.",
+        "Izračunavaju vrednost jednostavnijeg izraza sa više računskih operacija različitog prioriteta, uz oslobađanje od zagrada, sa brojevima istog zapisa, pri čemu izraz može sadržati i apsolutnu vrednost.",
+        "Primenjuju procentni račun u složenijim situacijama.",
+        "Određuju približnu vrednost realnog broja ili brojevnog izraza i procenjuju apsolutnu grešku.",
+        "Računaju vrednost izraza koji obuhvata više operacija nad stepenima (stepen proizvoda, stepen količnika, stepen stepena).",
+        "U jednostavnijim slučajevima određuju kvadratni koren broja koji nije potpun kvadrat (kvadratni koren proizvoda i količnika).",
+        "Služe se dostupnim softverom pri računanju složenih brojevnih izraza."
+      ]
+    },
+    {
+      "id": "g5-2027-033",
+      "text": "Rešavaju linearne jednačine i nejednačine, pa i sisteme linearnih jednačina sa dve nepoznate.",
+      "page": 54,
+      "area": "numbers",
+      "unit": "Brojevi i algebra",
+      "code": "МАТ.А.ОО.С.1.3",
+      "level": "medium",
+      "kind": "cycle",
+      "sub_outcomes": [
+        "Za direktno i obrnuto proporcionalne veličine sačinjavaju odgovarajuću proporciju i određuju njen nepoznati član.",
+        "Rešavaju složenije linearne jednačine i nejednačine, primenjujući pravila koja proizilaze iz svojstava računskih operacija.",
+        "Proveravaju da li dati uređeni par rešava dati sistem linearnih jednačina sa dve nepoznate.",
+        "Rešavaju sistem linearnih jednačina sa dve nepoznate jednom od metoda po izboru (metodom smene ili metodom suprotnih koeficijenata)."
+      ]
+    },
+    {
+      "id": "g5-2027-034",
+      "text": "Uočavaju zavisnosti među promenljivim veličinama i primenjuju linearnu funkciju.",
+      "page": 54,
+      "area": "numbers",
+      "unit": "Brojevi i algebra",
+      "code": "МАТ.А.ОО.С.1.4",
+      "level": "medium",
+      "kind": "cycle",
+      "sub_outcomes": [
+        "Sabiraju, oduzimaju i množe polinome.",
+        "Uočavaju zavisnost među promenljivima oblika $y = ax$ i povezuju je sa direktnom proporcionalnošću.",
+        "Grafički tumače monotonost funkcije $f(x) = ax$.",
+        "U poznatom kontekstu uočavaju linearnu zavisnost među promenljivima oblika $y = kx + n$."
+      ]
+    },
+    {
+      "id": "g5-2027-035",
+      "text": "Računaju i procenjuju mere geometrijskih objekata, razlažu ih na jednostavnije objekte i služe se različitim jedinicama mere.",
+      "page": 54,
+      "area": "geometry",
+      "unit": "Geometrija i merenje",
+      "code": "МАТ.Г.ОО.С.1.5",
+      "level": "medium",
+      "kind": "cycle",
+      "sub_outcomes": [
+        "Sabiraju i oduzimaju uglove čije su mere celi stepeni.",
+        "Računaju obime i površine paralelograma, romba, trapeza i deltoida kada su neophodni elementi neposredno dati u zadatku.",
+        "Skiciraju mreže trostrane i četvorstrane prizme i, u jednostavnijim slučajevima, računaju njihovu površinu i zapreminu.",
+        "Skiciraju mreže trostrane i četvorstrane piramide i, u jednostavnijim slučajevima, računaju njihovu površinu i zapreminu.",
+        "Služe se analogijom između svojstava prizme i valjka, odnosno piramide i kupe.",
+        "Skiciraju mreže valjka i kupe i, u jednostavnijim slučajevima, računaju njihovu površinu i zapreminu.",
+        "Kada je dat poluprečnik, računaju površinu i zapreminu lopte.",
+        "Porede veličine izražene različitim jedinicama mere i računaju sa njima.",
+        "Datu fizičku veličinu izražavaju približnom vrednošću u izabranoj jedinici mere."
+      ]
+    },
+    {
+      "id": "g5-2027-036",
+      "text": "Pitagorinom teoremom određuju elemente geometrijskih figura i tela.",
+      "page": 54,
+      "area": "geometry",
+      "unit": "Geometrija i merenje",
+      "code": "МАТ.Г.ОО.С.1.6",
+      "level": "medium",
+      "kind": "cycle",
+      "sub_outcomes": [
+        "Pitagorinom teoremom određuju dužinu duži u pravouglom koordinatnom sistemu.",
+        "Pitagorinu teoremu primenjuju na jednakokraki i jednakostranični trougao.",
+        "Pitagorinu teoremu primenjuju na paralelogram, romb, trapez i deltoid.",
+        "U jednostavnijim, tipičnim slučajevima, kada su potrebni podaci neposredno dati, Pitagorinu teoremu primenjuju na prizmu, piramidu, valjak i kupu."
+      ]
+    },
+    {
+      "id": "g5-2027-037",
+      "text": "Poznaju i primenjuju osnovna tvrđenja o geometrijskim figurama (ugao, trougao, četvorougao, mnougao i krug), poput stavova o podudarnosti i sličnosti, u jednostavnijim problemima.",
+      "page": 54,
+      "area": "geometry",
+      "unit": "Geometrija i merenje",
+      "code": "МАТ.Г.ОО.С.1.7",
+      "level": "medium",
+      "kind": "cycle",
+      "sub_outcomes": [
+        "Uočavaju uglove na transverzali i kako se oni međusobno odnose; razlikuju suplementne, komplementne, uporedne i unakrsne uglove.",
+        "Određuju odnos uglova i stranica u trouglu.",
+        "Slične figure raspoznaju kao figure istog oblika, tj. takve da se jedna iz druge dobija proporcionalnim umanjenjem ili uvećanjem; uočavaju slične trouglove.",
+        "Neposredno primenjuju stavove o podudarnosti trouglova (npr. dokazuju jednakost uglova na osnovici jednakokrakog trougla).",
+        "Pri rešavanju zadataka koriste bitna svojstva paralelograma, romba, trapeza i deltoida.",
+        "Razlikuju vrste mnouglova (prema broju temena; pravilne mnouglove; konveksne i nekonveksne) i primenjuju osnovna tvrđenja o uglovima i dijagonalama mnouglova.",
+        "Razlikuju centralne i periferijske uglove kruga, uočavaju odgovarajuće parove tih uglova i koriste osnovna svojstva njihovih mera."
+      ]
+    },
+    {
+      "id": "g5-2027-038",
+      "text": "Konstruišu jednostavne geometrijske figure.",
+      "page": 54,
+      "area": "geometry",
+      "unit": "Geometrija i merenje",
+      "code": "МАТ.Г.ОО.С.1.8",
+      "level": "medium",
+      "kind": "cycle",
+      "sub_outcomes": [
+        "Konstruktivno sabiraju i oduzimaju uglove.",
+        "Konstruišu simetrale duži i uglova.",
+        "Konstruišu četiri karakteristične tačke trougla.",
+        "Izvode jednostavnije konstrukcije trouglova, koje neposredno slede iz stavova o podudarnosti.",
+        "Sabiraju i oduzimaju vektore (pravilom paralelograma)."
+      ]
+    },
+    {
+      "id": "g5-2027-039",
+      "text": "Poznaju i primenjuju osnovne izometrijske transformacije i preslikavaju figure konstruktivno ili uz pomoć date kvadratne mreže.",
+      "page": 54,
+      "area": "geometry",
+      "unit": "Geometrija i merenje",
+      "code": "МАТ.Г.ОО.С.1.9",
+      "level": "medium",
+      "kind": "cycle",
+      "sub_outcomes": [
+        "Figuru preslikavaju osnom i centralnom simetrijom.",
+        "Figuru transliraju za dati vektor.",
+        "Figuru rotiraju za dati usmereni ugao.",
+        "Uz odgovarajuće geometrijske slike dokazuju Pitagorinu teoremu razlaganjem površina."
+      ]
+    },
+    {
+      "id": "g5-2027-040",
+      "text": "Analiziraju jednostavnije skupove podataka i prikazuju ih grafički.",
+      "page": 54,
+      "area": "data",
+      "unit": "Obrada podataka i slučajnost",
+      "code": "МАТ.С.ОО.С.1.10",
+      "level": "medium",
+      "kind": "cycle",
+      "sub_outcomes": [
+        "Nalaze tačku u koordinatnom sistemu kada su date koordinate, i obrnuto određuju koordinate date tačke.",
+        "Podatke o jednom obeležju (date ili sami prikupljene) sortiraju, sačinjavaju odgovarajuće tabele i prikazuju ih odgovarajućim grafikonom — ručno u jednostavnijim slučajevima, a uz softver kada je skup podataka veći.",
+        "Softverom računaju mere centralne tendencije (srednju vrednost, medijanu i mod) za veće skupove podataka.",
+        "Na osnovu mera centralne tendencije izvode jednostavne zaključke o prikupljenim podacima i o pojavi koju ti podaci predstavljaju.",
+        "Primenjuju procentni račun."
+      ]
+    },
+    {
+      "id": "g5-2027-041",
+      "text": "U jednostavnijim slučajevima primenjuju klasičnu definiciju verovatnoće.",
+      "page": 54,
+      "area": "data",
+      "unit": "Obrada podataka i slučajnost",
+      "code": "МАТ.С.ОО.С.1.11",
+      "level": "medium",
+      "kind": "cycle",
+      "sub_outcomes": [
+        "Kada je broj jednako verovatnih ishoda konačan, verovatnoću slučajnog događaja razumeju kao odnos broja povoljnih ishoda za posmatrani događaj i ukupnog broja mogućih ishoda.",
+        "Određuju verovatnoću slučajnog događaja kada je broj jednako verovatnih ishoda mali, a kontekst blizak iskustvu učenika."
+      ]
+    },
+    {
+      "id": "g5-2027-042",
+      "text": "Služe se analogijom da bi povezali slične matematičke situacije i rešili različite, ali srodne probleme.",
+      "page": 54,
+      "code": "МАТ.ОО.С.2.1",
+      "level": "medium",
+      "kind": "cycle"
+    },
+    {
+      "id": "g5-2027-043",
+      "text": "Rastavljaju matematički problem na sastavne delove (analiza), pa ih zatim povezuju u celokupno rešenje (sinteza); tako razumeju kako različiti delovi matematičkih zadataka jedan na drugi utiču i kako se pojedinačna rešenja mogu spojiti u jednu celinu.",
+      "page": 54,
+      "code": "МАТ.ОО.С.2.2",
+      "level": "medium",
+      "kind": "cycle"
+    },
+    {
+      "id": "g5-2027-044",
+      "text": "Induktivnim zaključivanjem otkrivaju pravila i tvrđenja.",
+      "page": 54,
+      "code": "МАТ.ОО.С.2.3",
+      "level": "medium",
+      "kind": "cycle"
+    },
+    {
+      "id": "g5-2027-045",
+      "text": "Prelaze od konkretnog ka apstraktnom mišljenju.",
+      "page": 54,
+      "code": "МАТ.ОО.С.2.4",
+      "level": "medium",
+      "kind": "cycle"
+    },
+    {
+      "id": "g5-2027-046",
+      "text": "Istražuju različite načine pristupa problemu, uz podršku nastavnika ili vršnjaka.",
+      "page": 54,
+      "code": "МАТ.ОО.С.2.5",
+      "level": "medium",
+      "kind": "cycle"
+    },
+    {
+      "id": "g5-2027-047",
+      "text": "Samostalno i u timu realizuju kraće projekte u kojima rešavaju probleme vezane za realne situacije.",
+      "page": 54,
+      "code": "МАТ.ОО.С.2.6",
+      "level": "medium",
+      "kind": "cycle"
+    },
+    {
+      "id": "g5-2027-048",
+      "text": "Kroz igre produbljuju razumevanje matematičkih pojmova i razvijaju analitičke veštine i logičko razmišljanje.",
+      "page": 54,
+      "code": "МАТ.ОО.С.2.7",
+      "level": "medium",
+      "kind": "cycle"
+    },
+    {
+      "id": "g5-2027-049",
+      "text": "Služe se odgovarajućim softverima pri rešavanju zadataka i usvajanju matematičkih pojmova.",
+      "page": 54,
+      "code": "МАТ.ОО.С.2.8",
+      "level": "medium",
+      "kind": "cycle"
+    },
+    {
+      "id": "g5-2027-050",
+      "text": "Spremni su da kritički preispitaju sopstvena rešenja, ali i da raspravljaju o različitim metodama rešavanja matematičkih problema.",
+      "page": 54,
+      "code": "МАТ.ОО.С.2.9",
+      "level": "medium",
+      "kind": "cycle"
+    },
+    {
+      "id": "g5-2027-051",
+      "text": "Matematički jezik koriste na odgovarajući način i razumeju njegovu ulogu u naučnoj komunikaciji.",
+      "page": 54,
+      "code": "МАТ.ОО.С.3.1",
+      "level": "medium",
+      "kind": "cycle"
+    },
+    {
+      "id": "g5-2027-052",
+      "text": "Na probleme iz svakodnevnih situacija prilaze logično i sistematično.",
+      "page": 54,
+      "code": "МАТ.ОО.С.3.2",
+      "level": "medium",
+      "kind": "cycle"
+    },
+    {
+      "id": "g5-2027-053",
+      "text": "Donose odluke utemeljene u matematici kada je reč o novčanim, ekološkim i zdravstvenim pitanjima.",
+      "page": 54,
+      "code": "МАТ.ОО.С.3.3",
+      "level": "medium",
+      "kind": "cycle"
+    },
+    {
+      "id": "g5-2027-054",
+      "text": "Postavili su temelje za dalje školovanje, u kome će im trebati dublje razumevanje algebre i geometrije.",
+      "page": 54,
+      "code": "МАТ.ОО.С.3.4",
+      "level": "medium",
+      "kind": "cycle"
+    },
+    {
+      "id": "g5-2027-055",
+      "text": "Matematička znanja ugrađuju u druge predmete, pre svega u prirodne nauke, i time bolje razumeju njihove sadržaje.",
+      "page": 54,
+      "code": "МАТ.ОО.С.3.5",
+      "level": "medium",
+      "kind": "cycle"
+    },
+    {
+      "id": "g5-2027-056",
+      "text": "Znanja iz algebre i geometrije primenjuju u tehničkom obrazovanju, umetnosti i drugim oblastima.",
+      "page": 54,
+      "code": "МАТ.ОО.С.3.6",
+      "level": "medium",
+      "kind": "cycle"
+    },
+    {
+      "id": "g5-2027-057",
+      "text": "Razumeju kako se statistički podaci koriste u prirodnim i društvenim naukama.",
+      "page": 54,
+      "code": "МАТ.ОО.С.3.7",
+      "level": "medium",
+      "kind": "cycle"
+    },
+    {
+      "id": "g5-2027-058",
+      "text": "Razvili su svest o sopstvenim analitičkim sposobnostima.",
+      "page": 54,
+      "code": "МАТ.ОО.С.3.8",
+      "level": "medium",
+      "kind": "cycle"
+    },
+    {
+      "id": "g5-2027-059",
+      "text": "Skupove, operacije sa skupovima i relacije primenjuju u sadržajima geometrije i algebre.",
+      "page": 54,
+      "area": "numbers",
+      "unit": "Brojevi i algebra",
+      "code": "МАТ.А.ОО.Н.1.1",
+      "level": "advanced",
+      "kind": "cycle",
+      "sub_outcomes": [
+        "Geometrijske figure i tela shvataju kao skupove tačaka i na njih primenjuju odgovarajuće operacije sa skupovima i relacije.",
+        "Raspravljaju o skupu rešenja linearne jednačine zavisno od vrednosti koeficijenata.",
+        "Sistematično nabrajaju objekte sa traženim svojstvima.",
+        "Pravila zbira i proizvoda primenjuju (bez njihovog formalnog uvođenja) da bi odredili koliko elemenata ima traženi skup (npr. koliko dijagonala ima mnougao)."
+      ]
+    },
+    {
+      "id": "g5-2027-060",
+      "text": "Vešto rukuju brojevnim i celim algebarskim izrazima.",
+      "page": 54,
+      "area": "numbers",
+      "unit": "Brojevi i algebra",
+      "code": "МАТ.А.ОО.Н.1.2",
+      "level": "advanced",
+      "kind": "cycle",
+      "sub_outcomes": [
+        "Uz primenu svojstava operacija određuju vrednost složenijeg brojevnog izraza koji, pored osnovnih računskih operacija, sadrži i stepene i korene.",
+        "Određuju vrednost složenijeg brojevnog izraza koji može sadržati i višestruke zagrade, kao i apsolutnu vrednost.",
+        "Kad je potrebno, transformišu cele algebarske izraze (primenjuju distributivni zakon, kao i formule za kvadrat binoma i za razliku kvadrata).",
+        "Pri dokazivanju primenjuju tvrđenja o deljivosti, npr. u dokazu da je $\\sqrt{2}$ iracionalan broj."
+      ]
+    },
+    {
+      "id": "g5-2027-061",
+      "text": "Sposobni su za elementarno matematičko modelovanje u kontekstu koji poznaju.",
+      "page": 54,
+      "area": "numbers",
+      "unit": "Brojevi i algebra",
+      "code": "МАТ.А.ОО.Н.1.3",
+      "level": "advanced",
+      "kind": "cycle",
+      "sub_outcomes": [
+        "Tvrđenja o deljivosti primenjuju u problemskim situacijama.",
+        "Primenjuju Euklidov algoritam.",
+        "Za potrebe rešavanja problemskih situacija sačinjavaju i rešavaju odgovarajuće proporcije sa više članova (produžene proporcije).",
+        "Grafički tumače svojstva linearne funkcije $f(x) = kx + n$ (monotonost, nulu i znak).",
+        "Za potrebe rešavanja problemskih situacija sačinjavaju i rešavaju složene linearne jednačine, nejednačine ili sisteme linearnih jednačina sa dve nepoznate; proveravaju valjanost rešenja.",
+        "Određuju koliko rešenja ima dati sistem linearnih jednačina sa dve nepoznate, po potrebi se služeći grafičkim tumačenjem tog sistema."
+      ]
+    },
+    {
+      "id": "g5-2027-062",
+      "text": "Računaju i procenjuju mere geometrijskih objekata i onda kada potrebni elementi nisu neposredno dati.",
+      "page": 54,
+      "area": "geometry",
+      "unit": "Geometrija i merenje",
+      "code": "МАТ.Г.ОО.Н.1.4",
+      "level": "advanced",
+      "kind": "cycle",
+      "sub_outcomes": [
+        "U složenijim situacijama koriste Pitagorinu teoremu i osnovna svojstva trougla, četvorougla, paralelograma i trapeza (npr. određuju dužinu ortogonalne projekcije duži; iz elemenata koji nisu neposredno navedeni u zadatku računaju obime i površine geometrijskih figura; i slično).",
+        "Uočavaju karakteristične trouglove pravilnih mnouglova i određuju njihove elemente, a iz toga računaju površine pravilnih mnouglova, kao i elemente krugova upisanih u te mnouglove i opisanih oko njih.",
+        "Određuju dužinu kružnog luka, površinu kružnog isečka i kružnog prstena.",
+        "Određuju ili procenjuju površine proizvoljnih geometrijskih figura.",
+        "Računaju površinu i zapreminu složenih figura i tela nastalih kombinovanjem osnovnih figura i tela.",
+        "Procenjuju i zaokružuju date podatke, računaju sa tim približnim vrednostima i daju procenu greške pri takvom računu."
+      ]
+    },
+    {
+      "id": "g5-2027-063",
+      "text": "Konstruišu geometrijske figure, po potrebi primenjujući više poznatih tvrđenja.",
+      "page": 54,
+      "area": "geometry",
+      "unit": "Geometrija i merenje",
+      "code": "МАТ.Г.ОО.Н.1.5",
+      "level": "advanced",
+      "kind": "cycle",
+      "sub_outcomes": [
+        "Konstruišu tangente povučene iz date tačke na kružnicu.",
+        "Svojstva trouglova i četvorouglova primenjuju u složenijim konstruktivnim zadacima, tj. pri konstruisanju trouglova i četvorouglova iz elemenata koji nisu neposredno navedeni u formulaciji zadatka.",
+        "Raspravljaju postojanje trougla i broj rešenja u zadacima konstruisanja trougla."
+      ]
+    },
+    {
+      "id": "g5-2027-064",
+      "text": "Dokazuju geometrijska tvrđenja, po potrebi primenjujući više poznatih tvrđenja (Pitagorina teorema i njena obrnuta teorema, Talesova teorema, stavovi o podudarnosti i sličnosti, značajne tačke trougla, zbir uglova mnougla i drugo).",
+      "page": 54,
+      "area": "geometry",
+      "unit": "Geometrija i merenje",
+      "code": "МАТ.Г.ОО.Н.1.6",
+      "level": "advanced",
+      "kind": "cycle",
+      "sub_outcomes": [
+        "Uočavaju kako se prave i ravni međusobno odnose u prostoru.",
+        "Podudarnost i sličnost trouglova primenjuju i time povezuju razna svojstva geometrijskih objekata.",
+        "Koriste Talesovu teoremu.",
+        "Pitagorinu teoremu primenjuju na krug.",
+        "Dokazuju jednostavnija geometrijska tvrđenja."
+      ]
+    },
+    {
+      "id": "g5-2027-065",
+      "text": "Analiziraju složenije skupove prikupljenih podataka.",
+      "page": 55,
+      "area": "data",
+      "unit": "Obrada podataka i slučajnost",
+      "code": "МАТ.С.ОО.Н.1.7",
+      "level": "advanced",
+      "kind": "cycle",
+      "sub_outcomes": [
+        "Analiziraju karakteristike datog dijagrama, koji može prikazivati podatke i po više obeležja (npr. stubičasti dijagram koji istovremeno pokazuje podatak o obeležju za oba pola, za različite gradove ili države), i izvode odgovarajuće zaključke.",
+        "Sudeći prirodi podataka, crtaju (ručno i uz softver) odgovarajuće dijagrame, koji mogu prikazivati jedan ili dva obeležja.",
+        "Za temu iz poznatog konteksta samostalno prikupljaju i obrađuju podatke, sačinjavaju tabele i crtaju dijagrame (ručno ili uz softver)."
+      ]
+    },
+    {
+      "id": "g5-2027-066",
+      "text": "Služe se klasičnom definicijom verovatnoće i osnovnim svojstvima verovatnoće.",
+      "page": 55,
+      "area": "data",
+      "unit": "Obrada podataka i slučajnost",
+      "code": "МАТ.С.ОО.Н.1.8",
+      "level": "advanced",
+      "kind": "cycle",
+      "sub_outcomes": [
+        "Kada je broj jednako verovatnih ishoda konačan, određuju verovatnoću slučajnog događaja.",
+        "Kada je broj jednako verovatnih ishoda konačan, određuju verovatnoću unije dva slučajna događaja."
+      ]
+    },
+    {
+      "id": "g5-2027-067",
+      "text": "Generalizacijom dolaze do tvrđenja koja zatim dokazuju.",
+      "page": 54,
+      "code": "МАТ.ОО.Н.2.1",
+      "level": "advanced",
+      "kind": "cycle"
+    },
+    {
+      "id": "g5-2027-068",
+      "text": "Analizu i sintezu koriste pri rešavanju složenijih matematičkih problema.",
+      "page": 54,
+      "code": "МАТ.ОО.Н.2.2",
+      "level": "advanced",
+      "kind": "cycle"
+    },
+    {
+      "id": "g5-2027-069",
+      "text": "Analogiju primenjuju na objekte, svojstva i postupke, i to ne samo na sličnost između jednostavnih problema.",
+      "page": 54,
+      "code": "МАТ.ОО.Н.2.3",
+      "level": "advanced",
+      "kind": "cycle"
+    },
+    {
+      "id": "g5-2027-070",
+      "text": "Apstrakciju koriste bez oslanjanja na konkretizaciju.",
+      "page": 54,
+      "code": "МАТ.ОО.Н.2.4",
+      "level": "advanced",
+      "kind": "cycle"
+    },
+    {
+      "id": "g5-2027-071",
+      "text": "IKT alate koriste za rešavanje složenijih matematičkih problema.",
+      "page": 54,
+      "code": "МАТ.ОО.Н.2.5",
+      "level": "advanced",
+      "kind": "cycle"
+    },
+    {
+      "id": "g5-2027-072",
+      "text": "Realizuju projekte u kojima različite discipline povezuju jednostavnim matematičkim modelima.",
+      "page": 54,
+      "code": "МАТ.ОО.Н.2.6",
+      "level": "advanced",
+      "kind": "cycle"
+    },
+    {
+      "id": "g5-2027-073",
+      "text": "Igre koriste da razviju sposobnost apstraktnog i kreativnog razmišljanja, kao i sposobnost kritičke analize i rešavanja problema.",
+      "page": 55,
+      "code": "МАТ.ОО.Н.2.7",
+      "level": "advanced",
+      "kind": "cycle"
+    },
+    {
+      "id": "g5-2027-074",
+      "text": "Pokazuju radoznalost prema apstraktnim matematičkim pojmovima i doživljavaju ih kao intelektualni izazov.",
+      "page": 55,
+      "code": "МАТ.ОО.Н.2.8",
+      "level": "advanced",
+      "kind": "cycle"
+    },
+    {
+      "id": "g5-2027-075",
+      "text": "Matematički jezik koriste uz strogo poštovanje njegove semantike i sintakse.",
+      "page": 54,
+      "code": "МАТ.ОО.Н.3.1",
+      "level": "advanced",
+      "kind": "cycle"
+    },
+    {
+      "id": "g5-2027-076",
+      "text": "Jasno izražavaju svoje matematičke misli i ideje.",
+      "page": 54,
+      "code": "МАТ.ОО.Н.3.2",
+      "level": "advanced",
+      "kind": "cycle"
+    },
+    {
+      "id": "g5-2027-077",
+      "text": "Analitičke i logičke veštine primenjuju u složenijim životnim situacijama.",
+      "page": 54,
+      "code": "МАТ.ОО.Н.3.3",
+      "level": "advanced",
+      "kind": "cycle"
+    },
+    {
+      "id": "g5-2027-078",
+      "text": "Spremni su za nastavak obrazovanja u disciplinama koje zahtevaju visok nivo matematičkih kompetencija.",
+      "page": 54,
+      "code": "МАТ.ОО.Н.3.4",
+      "level": "advanced",
+      "kind": "cycle"
+    },
+    {
+      "id": "g5-2027-079",
+      "text": "Sprovodeći postupke dokazivanja, razvijaju kritičko mišljenje i analitičko rasuđivanje.",
+      "page": 54,
+      "code": "МАТ.ОО.Н.3.5",
+      "level": "advanced",
+      "kind": "cycle"
+    },
+    {
+      "id": "g5-2027-080",
+      "text": "Matematičko-logička znanja i veštine koriste u kritičkom i konstruktivnom dijalogu o različitim društvenim i prirodnim pojavama.",
+      "page": 54,
+      "code": "МАТ.ОО.Н.3.6",
+      "level": "advanced",
+      "kind": "cycle"
+    },
+    {
+      "id": "g5-2027-081",
+      "text": "Analiziraju podatke u kontekstu drugih oblasti i izvode zaključke.",
+      "page": 55,
+      "code": "МАТ.ОО.Н.3.7",
+      "level": "advanced",
+      "kind": "cycle"
+    },
+    {
+      "id": "g5-2027-082",
+      "text": "Razvili su intelektualnu radoznalost i ljubav prema matematici.",
+      "page": 55,
+      "code": "МАТ.ОО.Н.3.8",
+      "level": "advanced",
+      "kind": "cycle"
+    },
+    {
+      "id": "g5-2027-083",
+      "text": "izračunava vrednost izraza u skupu prirodnih brojeva, koristeći svojstva operacija",
+      "page": 58,
+      "area": "numbers",
+      "unit": "Prirodni brojevi i deljivost",
+      "kind": "grade"
+    },
+    {
+      "id": "g5-2027-084",
+      "text": "primenjuje pravila deljivosti sa $2$, $3$, $4$, $5$, $9$, $25$ i dekadnim jedinicama",
+      "page": 58,
+      "area": "numbers",
+      "unit": "Prirodni brojevi i deljivost",
+      "kind": "grade"
+    },
+    {
+      "id": "g5-2027-085",
+      "text": "izvodi uniju, presek i razliku skupova i pravilno koristi odgovarajuće oznake za skupove",
+      "page": 58,
+      "area": "numbers",
+      "unit": "Prirodni brojevi i deljivost",
+      "kind": "grade"
+    },
+    {
+      "id": "g5-2027-086",
+      "text": "reči „i“, „ili“, „ne“ i „ako…onda“ upotrebljava u matematičko-logičkom značenju",
+      "page": 58,
+      "area": "numbers",
+      "unit": "Prirodni brojevi i deljivost",
+      "kind": "grade"
+    },
+    {
+      "id": "g5-2027-087",
+      "text": "razlikuje proste od složenih brojeva i rastavlja broj na proste činioce",
+      "page": 58,
+      "area": "numbers",
+      "unit": "Prirodni brojevi i deljivost",
+      "kind": "grade"
+    },
+    {
+      "id": "g5-2027-088",
+      "text": "određuje najmanji zajednički sadržalac (NZS) i najveći zajednički delilac (NZD) prirodnih brojeva i primenjuje ih",
+      "page": 58,
+      "area": "numbers",
+      "unit": "Prirodni brojevi i deljivost",
+      "kind": "grade"
+    },
+    {
+      "id": "g5-2027-089",
+      "text": "analizira odnose među datim geometrijskim objektima i zapisuje ih matematičkim jezikom",
+      "page": 58,
+      "area": "geometry",
+      "unit": "Osnovni pojmovi geometrije",
+      "kind": "grade"
+    },
+    {
+      "id": "g5-2027-090",
+      "text": "crta pravu paralelnu sa datom pravom",
+      "page": 58,
+      "area": "geometry",
+      "unit": "Osnovni pojmovi geometrije",
+      "kind": "grade"
+    },
+    {
+      "id": "g5-2027-091",
+      "text": "upoređuje duži, sabira ih i oduzima, i to konstruktivno i računski",
+      "page": 58,
+      "area": "geometry",
+      "unit": "Osnovni pojmovi geometrije",
+      "kind": "grade"
+    },
+    {
+      "id": "g5-2027-092",
+      "text": "opisuje osnovne pojmove koji se odnose na krug (poluprečnik, prečnik, tangenta, tetiva)",
+      "page": 58,
+      "area": "geometry",
+      "unit": "Osnovni pojmovi geometrije",
+      "kind": "grade"
+    },
+    {
+      "id": "g5-2027-093",
+      "text": "određuje položaj tačke i prave u odnosu na kružnicu i krug",
+      "page": 58,
+      "area": "geometry",
+      "unit": "Osnovni pojmovi geometrije",
+      "kind": "grade"
+    },
+    {
+      "id": "g5-2027-094",
+      "text": "služi se geometrijskim priborom pri crtanju i konstruisanju",
+      "page": 58,
+      "area": "geometry",
+      "unit": "Osnovni pojmovi geometrije",
+      "kind": "grade"
+    },
+    {
+      "id": "g5-2027-095",
+      "text": "koristi softvere za crtanje i konstruisanje",
+      "page": 58,
+      "area": "geometry",
+      "unit": "Osnovni pojmovi geometrije",
+      "kind": "grade"
+    },
+    {
+      "id": "g5-2027-096",
+      "text": "razlomke (u oba zapisa) čita, zapisuje i upoređuje i prikazuje ih na brojevnoj pravoj",
+      "page": 58,
+      "area": "numbers",
+      "unit": "Razlomci",
+      "kind": "grade"
+    },
+    {
+      "id": "g5-2027-097",
+      "text": "razlomke prevodi iz jednog zapisa u drugi",
+      "page": 58,
+      "area": "numbers",
+      "unit": "Razlomci",
+      "kind": "grade"
+    },
+    {
+      "id": "g5-2027-098",
+      "text": "određuje približnu vrednost broja",
+      "page": 58,
+      "area": "numbers",
+      "unit": "Razlomci",
+      "kind": "grade"
+    },
+    {
+      "id": "g5-2027-099",
+      "text": "izračunava vrednost jednostavnijeg brojevnog izraza",
+      "page": 58,
+      "area": "numbers",
+      "unit": "Razlomci",
+      "kind": "grade"
+    },
+    {
+      "id": "g5-2027-100",
+      "text": "rešava jednostavnu linearnu jednačinu i nejednačinu",
+      "page": 58,
+      "area": "numbers",
+      "unit": "Razlomci",
+      "kind": "grade"
+    },
+    {
+      "id": "g5-2027-101",
+      "text": "rešava jednostavan problem iz svakodnevnog života pomoću brojevnog izraza, linearne jednačine ili nejednačine",
+      "page": 58,
+      "area": "numbers",
+      "unit": "Razlomci",
+      "kind": "grade"
+    },
+    {
+      "id": "g5-2027-102",
+      "text": "određuje procenat date veličine",
+      "page": 58,
+      "area": "numbers",
+      "unit": "Razlomci",
+      "kind": "grade"
+    },
+    {
+      "id": "g5-2027-103",
+      "text": "primenjuje razmeru u jednostavnim realnim situacijama",
+      "page": 58,
+      "area": "numbers",
+      "unit": "Razlomci",
+      "kind": "grade"
+    },
+    {
+      "id": "g5-2027-104",
+      "text": "određuje aritmetičku sredinu datih brojeva",
+      "page": 58,
+      "area": "data",
+      "unit": "Razlomci",
+      "kind": "grade"
+    },
+    {
+      "id": "g5-2027-105",
+      "text": "prikupljene podatke prikazuje tabelom i kružnim ili stubičastim dijagramom; po potrebi se služi kalkulatorom ili softverom koji ima na raspolaganju",
+      "page": 58,
+      "area": "data",
+      "unit": "Razlomci",
+      "kind": "grade"
+    },
+    {
+      "id": "g5-2027-106",
+      "text": "raspoznaje vrste uglova",
+      "page": 58,
+      "area": "geometry",
+      "unit": "Ugao",
+      "kind": "grade"
+    },
+    {
+      "id": "g5-2027-107",
+      "text": "meri dati ugao i crta ugao zadate mere",
+      "page": 58,
+      "area": "geometry",
+      "unit": "Ugao",
+      "kind": "grade"
+    },
+    {
+      "id": "g5-2027-108",
+      "text": "upoređuje uglove i sabira ih i oduzima, i to računski i konstruktivno",
+      "page": 58,
+      "area": "geometry",
+      "unit": "Ugao",
+      "kind": "grade"
+    },
+    {
+      "id": "g5-2027-109",
+      "text": "razlikuje susedne, uporedne, suplementne, komplementne i unakrsne uglove, uglove na transverzali i uglove sa paralelnim krakovima, i koristi njihova svojstva",
+      "page": 58,
+      "area": "geometry",
+      "unit": "Ugao",
+      "kind": "grade"
+    },
+    {
+      "id": "g5-2027-110",
+      "text": "crta pravu normalnu na datu pravu",
+      "page": 58,
+      "area": "geometry",
+      "unit": "Ugao",
+      "kind": "grade"
+    },
+    {
+      "id": "g5-2027-111",
+      "text": "raspoznaje osnosimetričnu figuru i određuje njenu osu simetrije",
+      "page": 58,
+      "area": "geometry",
+      "unit": "Osna i centralna simetrija",
+      "kind": "grade"
+    },
+    {
+      "id": "g5-2027-112",
+      "text": "preslikava tačku, duž i jednostavniju figuru osnom ili centralnom simetrijom",
+      "page": 58,
+      "area": "geometry",
+      "unit": "Osna i centralna simetrija",
+      "kind": "grade"
+    },
+    {
+      "id": "g5-2027-113",
+      "text": "konstruiše simetralu duži, središte duži i simetralu ugla i primenjuje njihova svojstva",
+      "page": 58,
+      "area": "geometry",
+      "unit": "Osna i centralna simetrija",
+      "kind": "grade"
+    },
+    {
+      "id": "g5-2027-114",
+      "text": "konstruiše pravu koja prolazi kroz datu tačku i normalna je na datu pravu, odnosno paralelna sa njom",
+      "page": 58,
+      "area": "geometry",
+      "unit": "Osna i centralna simetrija",
+      "kind": "grade"
+    },
+    {
+      "id": "g5-2027-115",
+      "text": "raspoznaje centralnosimetričnu figuru i određuje njen centar simetrije",
+      "page": 58,
+      "area": "geometry",
+      "unit": "Osna i centralna simetrija",
+      "kind": "grade"
+    },
+    {
+      "id": "g5-2027-116",
+      "text": "analizira postupak rešavanja zadatka i obrazlaže ga",
+      "page": 59,
+      "kind": "grade"
+    },
+    {
+      "id": "g5-2027-117",
+      "text": "matematički jezik koristi da sistematično i precizno predstavi ideje i rešenja",
+      "page": 59,
+      "kind": "grade"
+    },
+    {
+      "id": "g5-2027-118",
+      "text": "probleme iz svakodnevnog života prevodi na matematički jezik i rešava dobijeni matematički model, vodeći računa o realnom kontekstu",
+      "page": 59,
+      "kind": "grade"
+    },
+    {
+      "id": "g5-2027-119",
+      "text": "za razumevanje apstraktnih matematičkih pojmova koristi konkretizaciju",
+      "page": 59,
+      "kind": "grade"
+    },
+    {
+      "id": "g5-2027-120",
+      "text": "povezuje činjenice koje poznaje da bi izveo očigledne zaključke",
+      "page": 59,
+      "kind": "grade"
+    },
+    {
+      "id": "g5-2027-121",
+      "text": "primenjuje jednostavne matematičke postupke kada rešava matematički zahtev iz jednostavnog, poznatog konteksta",
+      "page": 59,
+      "kind": "grade"
+    },
+    {
+      "id": "g5-2027-122",
+      "text": "analogijom povezuje slične matematičke situacije i pronalazi rešenje u različitim, ali srodnim problemima",
+      "page": 59,
+      "kind": "grade"
+    },
+    {
+      "id": "g5-2027-123",
+      "text": "matematički problem rastavlja na sastavne delove, pa ih zatim povezuje u celokupno rešenje",
+      "page": 59,
+      "kind": "grade"
+    },
+    {
+      "id": "g5-2027-124",
+      "text": "induktivnim zaključivanjem otkriva pravila i tvrđenja",
+      "page": 59,
+      "kind": "grade"
+    },
+    {
+      "id": "g5-2027-125",
+      "text": "aktivno učestvuje u projektnim zadacima i sarađuje sa ostalim članovima grupe",
+      "page": 59,
+      "kind": "grade"
+    }
+  ],
+  "notes": [
+    "Akt: Pravilnik o izmenama Pravilnika o planu nastave i učenja za peti i šesti razred osnovnog obrazovanja i vaspitanja i programu nastave i učenja za peti i šesti razred osnovnog obrazovanja i vaspitanja, broj 110-00-14/2026-07, objavljen u Prosvetnom glasniku 1/2026 od 26.2.2026 (ELI: https://pravno-informacioni-sistem.rs/eli/rep/pg/ministarstva/pravilnik/2026/1/6/reg); primenjuje se od školske 2027/28. U zaglavlju akta datum glasi „20.2.2025“ — očigledna greška u aktu, ne ispravljati.",
+    "Glavni nalaz izvoda: kodirani ishodi (МАТ.А|Г|С.ОО.О/С/Н.1.n i МАТ.ОО.О/С/Н.2|3.n) su ISHODI CIKLUSA — definišu šta učenik zna na kraju osnovnog obrazovanja (kraj 8. razreda), a u programu 5. razreda stoje kao standardi „za kraj osnovnog obrazovanja“. Ishodi 5. razreda (šta učenik zna na kraju godine) su nekodirana lista od 43 stavke u razrednoj tabeli, bez kodova i bez nivoa.",
+    "Tri nove oblasti (brojevi i algebra / geometrija i merenje / obrada podataka i slučajnost) postoje SAMO u sloju ciklusnih standarda; kodovi ishoda SPK1 nose slovo oblasti (МАТ.А/Г/С.…), a kodovi SPK2 i SPK3 ga nemaju (МАТ.ОО.О/С/Н.2|3.n), pa je za njih area i unit postavljeno na null. Razredne teme 5. razreda ostaju klasične (pet tema + projektni zadatak).",
+    "Preslikavanje oblasti na slugove repozitorijuma: А→numbers, Г→geometry, С→data. Za deset opštih razrednih ishoda (g5-2027-116…125: analiza postupka, matematički jezik, prevođenje problema, konkretizacija, povezivanje činjenica, jednostavne procedure, analogija, rastavljanje problema, indukcija, projektni zadaci) oblast i tema nisu određene u aktu, pa su postavljeni null.",
+    "Unit ciklusnih ishoda SPK1 je naslov sekcije razrade iz akta („Brojevi i algebra“ / „Geometrija i merenje“ / „Obrada podataka i slučajnost“). Kod razrednih ishoda tema je dodeljena po sadržaju: redosled redova razredne tabele u izvodu nije sačuvan (izvod prenosi ravnansku listu od 43 ishoda i kolonu tema), pa je dodela INFERIRANA, uz presedan iz izdanja g5-2026 (npr. norma/paralelna kroz tačku → tema Osna i centralna simetrija; merenje ugla → Ugao). Dodela treba proveriti po originalnoj tabeli kad bude dostupna.",
+    "Aritmetička sredina (g5-2027-104) i prikaz podataka dijagramima (g5-2027-105) obuhvaćeni su temom Razlomci (treći deo), ali su po novoj podeli označeni kao data (odgovara im МАТ.С ishod o merama centralne tendencije); u izdanju g5-2026 bili su area numbers jer data oblast tada nije postojala.",
+    "Štampani broj strane glasnika stoji samo na prvoj strani akta (tačka 6 počinje na odštampanoj strani 6). Zato „page” ishoda pokazuje stranu ZUOV PDF-a akta (program matematike 5. razreda: str. 53–61) na kojoj ishod stoji: kod kodiranih ishoda nađenu po kodu u tekstualnom sloju PDF-a, a kod razrednih po strani razredne tabele. Preslikavanje na štampanu stranu („odštampana = PDF + 5”) je indikativno, nije provereno stranu po stranu.",
+    "Fond: nedeljno 4 časa, godišnje 144 časa — ne menja se u odnosu na važeći plan. Zbir tema: 34+10+54+16+14+4 = 132 časa; napomena iz akta dodaje 12 časova (4 za obnavljanje gradiva, inicijalnu proveru znanja i analizu rezultata + 8 za četiri pisana zadatka sa ispravkama), ukupno 144.",
+    "Predloženi redosled realizacije tema (parafraza; teme su podeljene na dva ili tri dela da bi se algebra i geometrija kombinovale): Prirodni brojevi i deljivost — prvi deo; Osnovni pojmovi geometrije; Prirodni brojevi i deljivost — drugi deo; Razlomci — prvi deo; Ugao; Razlomci — drugi deo; Osna i centralna simetrija; Razlomci — treći deo (ZUOV PDF str. 59).",
+    "Razrada SPK1 pokriva svih 31 kodirani ishod SPK1 i sadrži 157 razrađenih pod-ishoda (osnovni 64, srednji 60, napredni 33) — procena od ~90 u izvodu je bila preniska. Pod-ishodi su parafrazirani u redosledu iz akta, bez sopstvenih kodova (numeričko grupisanje tipa „1.1.“ u aktu je poziciono, nije trajni kod).",
+    "Verbatim kvirkovi originala koji se odnose na 5. razred (beleži se, ne ispravlja u parafrazi): latinično početno slovo „K“ u ishodima МАТ.Г.ОО.О.1.8, МАТ.Г.ОО.С.1.8 i МАТ.Г.ОО.Н.1.5; mesovito pismo u pojedinim rečima razredne tabele (jedna reč o osnoj simetriji); pododeluk člana 1 nosi naslov „…za prvi razred osnovne škole“ unutar akta za peti razred. Ostali kvirkovi izvoda (duplikat koda С.1.4, „0150“, tema prvog razreda) tiču se programa 1. razreda i ovaj fajl ne pogađaju.",
+    "Brojno stanje kodiranih ishoda (odgovara izvodu): osnovni 30 (12+10+8), srednji 28 (11+9+8), napredni 24 (8+8+8) — ukupno 82 koda, svaki jedinstven; svi su u ovom fajlu po jedni put, sa nivoom preslikanim О→basic, С→medium, Н→advanced.",
+    "Narativni pasusi opšte predmetne kompetencije (OPK) i specifičnih predmetnih kompetencija SPK1–SPK3 po nivoima (ZUOV PDF str. 53–55) nisu transkribovani u izvod, pa ni u ovaj nacrt — to su opisi kompetencija, ne ishodi; mogu se dodati ako koordinator zatraži.",
+    "Tabela razrednih tema i fond sati po temama: ZUOV PDF str. 58–59 (reč „razmera“ stoji na vrhu kolone tema na str. 59, kao nastavak trećeg dela Razlomci).",
+    "Projektni zadatak (4 časa) bira nastavnik s učenicima; akt navodi dva primera: simetrija u svetu oko nas i reciklažom do zajedničkog izleta (uputstvo: ZUOV PDF str. 59 i 61)."
+  ]
+}

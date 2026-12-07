@@ -81,7 +81,7 @@
     "topic": "mat-visestruke-dekadne-jedinice",
     "requires": "mat-najbliza-desetica-i-stotina",
     "strength": "soft",
-    "reason": "Zaokruživanje na deseticu i stotinu pomaže da se isti postupak primeni na hiljadu i desethiljadu, ali standardni kontekstualni zadaci o poređenju zaokruženih brojeva nisu potrebni."
+    "reason": "Zaokruživanje na deseticu i stotinu pomaže da se isti postupak primeni na hiljadu i desethiljadu, ali zadaci iz standardnih zadataka te teme, s zaokruživanjem u kontekstu i sabiranjem dva zaokružena broja, nisu potrebni."
   },
   {
     "topic": "mat-visestruke-dekadne-jedinice",
@@ -206,7 +206,7 @@
   {
     "topic": "mat-povrsina-i-zapremina-kvadra-i-kocke",
     "requires": "mat-jedinice-zapremine-tela",
-    "strength": "hard",
-    "reason": "Oba standardna zadatka pretvaraju kubne decimetre u litre i decilitre, što je standardni zadatak teme o jedinicama zapremine tela."
+    "strength": "soft",
+    "reason": "Za bazen se zapremina u decilitre dobije osnovnom vezom $1\\text{ dm}^3 = 1\\text{ l}$ iz osnovnih zadataka te teme i odnosom $1\\text{ l} = 10\\text{ dl}$ iz trećeg razreda, a četvrti zadatak uopšte ne koristi jedinice zapremine, pa standardni zadaci nisu potrebni."
   }
 ]

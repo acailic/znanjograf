@@ -18,6 +18,9 @@ import { STATUS, verdictOf } from "../../site/js/engine/verdict.js";
 
 import {
   askedPerTopic,
+  EXAM_AREAS,
+  examContext,
+  examTopics,
   fixtureContext,
   guessingPupil,
   loadAnswerVectors,
@@ -599,6 +602,82 @@ test("a scope chooses the topics the session covers", async (t) => {
   });
 });
 
+test("the exam scope starts at the exit topics of one exam area", async (t) => {
+  const examIndex = buildIndex(fixture.topics, fixture.edges, fixture.aliases, EXAM_AREAS);
+
+  await t.test("the exits of an area are its topics that nothing else in the area requires", () => {
+    assert.deepEqual(examIndex.examExits("brojevi"), ["mat-oduzimanje-do-100", "mat-zadaci-sa-sabiranjem"]);
+    assert.deepEqual(examIndex.examExits("geometrija"), [SHAPES]);
+    assert.deepEqual(examIndex.examExits("nema takve oblasti"), []);
+  });
+
+  await t.test("a scope that names no area of the map is done at once", () => {
+    const empty = { roots: [], path: [], shaky: [], counts: { mastered: 0, shaky: 0, weak: 0, inferred: 0, untested: 0 }, untested: [], outcomes: [] };
+    const state = createSession(examContext(fixture, "nema takve oblasti"));
+
+    assert.deepEqual(next(state), { kind: "done" });
+    assert.deepEqual(summarise(state), empty);
+  });
+
+  await t.test("a pupil who knows everything masters each area through its exits alone", () => {
+    const pupil = pupilKnowingAll(examIndex);
+    for (const area of ["brojevi", "geometrija"]) {
+      const run = runSession(examContext(fixture, area), pupil);
+      const exits = examIndex.examExits(area);
+      const asked = [...new Set(run.questions.map((step) => step.topicId))].sort();
+
+      assert.deepEqual(asked, exits.slice().sort(), area);
+      assert.ok(run.questions.every((step) => step.role === "scope"), area);
+      for (const id of examTopics(area)) {
+        assert.notEqual(run.statuses.get(id), STATUS.WEAK, `${id} (${area})`);
+      }
+      assert.deepEqual(run.summary.roots, [], area);
+      assert.deepEqual(run.summary.untested, [], area);
+      assert.ok(run.pauses.length === 0, area);
+    }
+    // Both exits of the numbers area have strong standard questions: two answers in all.
+    const numbers = runSession(examContext(fixture, "brojevi"), pupil);
+    assert.equal(numbers.log.length, 2);
+    assert.equal(numbers.statuses.get("mat-zadaci-sa-sabiranjem"), STATUS.MASTERED);
+    assert.equal(numbers.statuses.get("mat-oduzimanje-do-100"), STATUS.MASTERED);
+    assert.equal(numbers.statuses.get("mat-sabiranje-do-100"), STATUS.INFERRED);
+  });
+
+  await t.test("a pupil who knows nothing bottoms out at the roots of the area's paths", () => {
+    const pupil = pupilKnowingNothing();
+    const graphRoots = examIndex.topicIds.filter((id) => examIndex.prereqsOf(id).length === 0);
+    for (const area of ["brojevi", "geometrija"]) {
+      const run = runSession(examContext(fixture, area), pupil);
+      const exits = examIndex.examExits(area);
+      const diagnosed = new Set([...exits, ...exits.flatMap((id) => [...examIndex.hardAncestorsOf(id)])]);
+
+      assert.equal(run.summary.counts.mastered, 0, area);
+      assert.deepEqual(run.summary.roots, graphRoots.filter((id) => diagnosed.has(id)).map((id) => ({
+        id, confirmed: true, missed: [`${id}-q3`, `${id}-q1`],
+      })), area);
+      assert.deepEqual(run.summary.path, examIndex.learningOrder([...diagnosed]).map((id) => ({ id, status: STATUS.WEAK })), area);
+    }
+    // The numbers area never leaves its own topics: geometry is not an ancestor of any of them.
+    const numbers = runSession(examContext(fixture, "brojevi"), pupil);
+    assert.ok(numbers.questions.every((step) => step.topicId !== SHAPES));
+    // A topic of the area required only by a soft edge (poređenje) is neither asked nor inferred.
+    assert.equal(numbers.statuses.has("mat-poredjenje-do-100"), false);
+  });
+
+  await t.test("a pupil who knows exactly one area is finished there and examined in the others", () => {
+    const knowsGeometry = pupilKnowing(examIndex, [SHAPES]);
+    const own = runSession(examContext(fixture, "geometrija"), knowsGeometry);
+    assert.equal(own.statuses.get(SHAPES), STATUS.MASTERED);
+    assert.ok(own.log.length <= 2);
+    assert.deepEqual(own.summary.roots, []);
+
+    // Knowing the geometry area does not help in the numbers one: the walk still finds the root.
+    const other = runSession(examContext(fixture, "brojevi"), knowsGeometry);
+    assert.deepEqual(other.summary.roots.map((root) => root.id), ["mat-brojevi-do-10"]);
+    assert.ok(other.questions.some((step) => step.role === "prerequisite"));
+  });
+});
+
 test("the result lists the curriculum outcomes of the roots and the path", async (t) => {
   const curriculum = {
     [GOAL]: [{ edition: "g2-2026", outcome: "g2-2026-004", match: "exact" }],
@@ -727,6 +806,7 @@ test("a session survives the share link", async (t) => {
     ...Object.values(SCOPES),
     { kind: "topic", id: "mat-brojevi" },
     { kind: "unit", grade: 3, unit: "Geometrija i merenje – č, ć, š, ž, đ" },
+    { kind: "exam", area: "brojevi" },
   ];
 
   await t.test("round trip for every scope kind", () => {
@@ -753,6 +833,8 @@ test("a session survives the share link", async (t) => {
 
   await t.test("encoding something that is not a session is refused", () => {
     assert.throws(() => encodeSession({ scope: { kind: "nope", id: "x" }, log: [] }), /ZG_BAD_SCOPE/);
+    assert.throws(() => encodeSession({ scope: { kind: "exam", area: 5 }, log: [] }), /ZG_BAD_SCOPE/);
+    assert.throws(() => encodeSession({ scope: { kind: "exam" }, log: [] }), /ZG_BAD_SCOPE/);
     assert.throws(() => encodeSession({ scope: SCOPES.topic, log: "x" }), /ZG_BAD_LOG/);
     assert.throws(() => encodeSession({ scope: SCOPES.topic, log: [{ questionId: 5, correct: true }] }), /ZG_BAD_LOG/);
   });

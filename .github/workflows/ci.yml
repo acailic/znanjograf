@@ -43,9 +43,40 @@ jobs:
         with:
           path: _site
 
+  # Prolaz kroz sajt u pravom pregledaču (tests/e2e/). Živi van zg/ i nikad nije
+  # deo kapija posla `check`; pokreće se tek kad je izgradnja i sve kapije prošle,
+  # i objava na main ne kreće dok on ne prođe.
+  e2e:
+    # Playwright 1.57 nema Chromium za ubuntu 26.04, koji je sada ubuntu-latest.
+    runs-on: ubuntu-24.04
+    needs: check
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+
+      - name: Zavisnosti pregledačke probe
+        working-directory: tests/e2e
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+
+      - name: Izgradnja sajta
+        run: python3 -m zg build
+
+      - name: Prolaz kroz sajt u pregledaču
+        working-directory: tests/e2e
+        run: npx playwright test
+
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-    needs: check
+    needs: [check, e2e]
     runs-on: ubuntu-latest
     permissions:
       pages: write

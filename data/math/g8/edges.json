@@ -36,12 +36,6 @@
     "reason": "Sličnost trouglova utvrđuje se po uglovima (pravi ugao i ugao zraka sunca), ali se u zadacima nijedan ugao ne računa, pa zbir uglova trougla i dvokorakno traženje uglova nisu potrebni."
   },
   {
-    "topic": "mat-odnosi-tacke-prave-i-ravni",
-    "requires": "mat-odnosi-medju-objektima",
-    "strength": "soft",
-    "reason": "Osnovni odnosi pravih i ravni pomažu da se u q3 utvrdi da su $a$ i $c$ mimoilazne, dok se u q4 presek ravni dobija iz njihovih zajedničkih tačaka $P$ i $Q$."
-  },
-  {
     "topic": "mat-ortogonalna-projekcija",
     "requires": "mat-odnosi-tacke-prave-i-ravni",
     "strength": "soft",
@@ -219,7 +213,7 @@
     "topic": "mat-zadaci-sa-telima",
     "requires": "mat-mreza-i-povrsina-prave-prizme",
     "strength": "soft",
-    "reason": "U trećem zadatku prava prizma ulazi samo s plohom (obim osnove puta visina), a u četvrtom samo zapreminom po osnovnoj formuli, pa njeni standardni zadaci (petougao sa slike, stepenik sa skrivenim stranama) nisu potrebni."
+    "reason": "U trećem zadatku prizma ulazi samo s plohom, obimom osnove puta visinom, a u četvrtom samo zapreminom po osnovnoj formuli, pa standardni zadaci te teme (petougao sa slikom i mreža od kvadrata i pravougaonika) nisu potrebni."
   },
   {
     "topic": "mat-zadaci-sa-telima",

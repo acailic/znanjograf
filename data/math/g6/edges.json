@@ -141,7 +141,7 @@
     "topic": "mat-jednacina-i-nejednacina-u-q",
     "requires": "mat-izraz-sa-racionalnim-brojevima",
     "strength": "soft",
-    "reason": "Računanje na obe strane jednačine i nejednačine koristi izraze s razlomcima, ali zadaci traže od njih samo osnovno računanje s razlomcima po redosledu operacija, a ne prevođenje teksta ni pojednostavljivanje svojstvima operacija, koje traže standardni zadaci te teme."
+    "reason": "Računanje na obe strane jednačine i nejednačine koristi izraze s razlomcima, ali zadaci traže samo osnovno računanje s razlomcima po redosledu operacija, a ne pojednostavljivanje svojstvima operacija, koje traže standardni zadaci te teme."
   },
   {
     "topic": "mat-zadaci-izrazom-jednacinom-ili-nejednacinom",
@@ -261,7 +261,7 @@
     "topic": "mat-podudarnost-trouglova",
     "requires": "mat-elementi-figura",
     "strength": "soft",
-    "reason": "Odgovarajući elementi su stranice i uglovi trougla."
+    "reason": "Imenovanje temena, stranica i uglova trougla pomaže učeniku da proveri da jednaki uglovi kod $A$ i $D$ ne leže između jednakih stranica, ali za obim prevrnutog trougla, koji ima iste stranice jer je iscrtan s istog šablona, to imenovanje nije potrebno."
   },
   {
     "topic": "mat-podudarnost-trouglova",

@@ -18,7 +18,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "$-0{,}16$"
+        "text": "$0{,}8$"
       },
       {
         "id": "b",
@@ -93,12 +93,7 @@
     ],
     "answer": "c",
     "check": "Vesna",
-    "explanation": "Jednačina $x^2 = a$ ima racionalna rešenja samo kad je $a$ kvadrat racionalnog broja. Broj $3$ nije kvadrat nijednog racionalnog broja, pa su rešenja $x = \\sqrt{3}$ i $x = -\\sqrt{3}$ iracionalni brojevi.",
-    "points_to": {
-      "a": "mat-kvadrat-racionalnog-broja",
-      "b": "mat-kvadrat-racionalnog-broja",
-      "d": "mat-kvadrat-racionalnog-broja"
-    }
+    "explanation": "Jednačina $x^2 = a$ ima racionalna rešenja samo kad je $a$ kvadrat racionalnog broja. Broj $3$ nije kvadrat nijednog racionalnog broja, pa su rešenja $x = \\sqrt{3}$ i $x = -\\sqrt{3}$ iracionalni brojevi."
   },
   {
     "id": "mat-jednacina-x2-jednako-a-q3",
@@ -447,7 +442,7 @@
       },
       {
         "id": "b",
-        "text": "$5\\sqrt{2}$"
+        "text": "$15\\sqrt{2}$"
       },
       {
         "id": "c",
@@ -874,7 +869,7 @@
     "topic": "mat-konstrukcija-kvadratnih-korena",
     "level": "standard",
     "type": "choice",
-    "prompt": "Na brojevnoj pravoj s jedinicom $1\\text{ cm}$ Lena je kroz tačku $2$ nacrtala normalu $n$. Od te tačke nanela je na $n$ šestarom duž od $1\\text{ cm}$, pa nadovezala duž od $2\\text{ cm}$, do tačke $B$. Spojila je $B$ s nulom i tu duž šestarom prenela na pravu, s iglom u tački $0$, nadesno. Koji iskaz o novoj tački na pravoj je tačan?",
+    "prompt": "Na brojevnoj pravoj s jedinicom $1\\text{ cm}$ Lena je kroz tačku $2$ nacrtala normalu $n$. Od te tačke nanela je na $n$ šestarom duž od $1\\text{ cm}$, pa je na kraj te duži, u istom pravcu po $n$, nadovezala duž od $2\\text{ cm}$, do tačke $B$. Spojila je $B$ s nulom i tu duž šestarom prenela na pravu, s iglom u tački $0$, nadesno. Koji iskaz o novoj tački na pravoj je tačan?",
     "choices": [
       {
         "id": "a",
@@ -1377,7 +1372,7 @@
       },
       {
         "id": "b",
-        "text": "pravougaonik kome su sve stranice jednake"
+        "text": "četvorougao kome su sve stranice i svi uglovi jednaki"
       },
       {
         "id": "c",
@@ -1385,12 +1380,12 @@
       },
       {
         "id": "d",
-        "text": "pravougaonik kome su dijagonale normalne"
+        "text": "šestougao kome su sve stranice i svi uglovi jednaki"
       }
     ],
     "answer": "c",
     "check": "četvorougao kome su sve stranice jednake",
-    "explanation": "Pravilan mnogougao ima sve stranice i sve uglove jednake. Četvorougao sa svim stranicama jednakim je romb, a uglovi romba ne moraju biti jednaki, pa nije uvek pravilan. Trougao s jednakim stranicama ima i jednake uglove, a pravougaonik s jednakim stranicama ili s normalnim dijagonalama je kvadrat, pa su oni uvek pravilni."
+    "explanation": "Pravilan mnogougao ima sve stranice i sve uglove jednake. Četvorougao sa jednakim stranicama je romb, a njegovi uglovi ne moraju biti jednaki, pa romb nije uvek pravilan. Trougao sa jednakim stranicama ima i sve uglove jednake, pa je uvek pravilan. Četvorougao sa jednakim stranicama i jednakim uglovima je kvadrat, a takav šestougao je pravilan, pa su i oni uvek pravilni."
   },
   {
     "id": "mat-mnogougao-i-vrste-q3",
@@ -2177,7 +2172,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "$113{,}04\\text{ m}^2$"
+        "text": "$339{,}12\\text{ m}^2$"
       },
       {
         "id": "b",
@@ -2211,7 +2206,7 @@
     "topic": "mat-povrsina-kruga-isecka-i-prstena",
     "level": "standard",
     "type": "choice",
-    "prompt": "Staza je deo prstena između dve kružnice sa centrom $O$; unutrašnja ima poluprečnik $12$ m. Ravne ivice staze idu duž $OA$ i $OB$ do spoljašnje kružnice, a trougao $OAB$ ima površinu $200\\text{ m}^2$. Iz tačke $C$ na spoljašnjoj kružnici $A$ i $B$ se vide pod uglom od $135^\\circ$, a staza ide duž luka $AB$ kroz $C$. Kolika je dužina ograde oko staze i površina staze? (Uzmi $\\pi \\approx 3{,}14$.)",
+    "prompt": "Staza je deo prstena između dve kružnice s centrom $O$; unutrašnja ima poluprečnik $12$ m. Ravne ivice idu duž $OA$ i $OB$ do spoljašnje kružnice, a trougao $OAB$ ima površinu $200\\text{ m}^2$. Iz tačke $C$ na spoljašnjoj kružnici $A$ i $B$ se vide pod uglom $135^\\circ$, a staza ide duž luka $AB$ kroz $C$. Kolika je dužina ograde duž cele granice staze i površina staze? (Uzmi $\\pi\\approx 3{,}14$.)",
     "choices": [
       {
         "id": "a",

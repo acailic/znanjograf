@@ -5,11 +5,17 @@
 // its verdict as a class (zg-node--mastered, --shaky, --weak, --inferred or
 // --untested) and the focused node also zg-node--focus; a <title> holds the
 // full label. The page theme supplies the colours: lines and text use
-// currentColor, and zg.css styles the classes.
+// currentColor, and zg.css styles the classes. Colour never carries the verdict
+// alone: the states one cannot trust (shaky, inferred) get sharp corners here,
+// and zg.css gives each verdict its own edge thickness or line style.
 // mount() is the only function here that touches the DOM.
 
 const VERDICTS = ["mastered", "shaky", "weak", "inferred", "untested"];
 const DASHED = ' stroke-dasharray="6 4"';
+// The corner radius of a node by verdict: sharp corners mark the states read from
+// prerequisites rather than from one's own answer; zg.css gives the same corner
+// to their legend swatches.
+const CORNER = { shaky: 2, inferred: 2 };
 
 export function toSvg(layoutResult, verdicts) {
   const { width = 0, height = 0, nodes = [], edges = [], focus } = layoutResult ?? {};
@@ -25,7 +31,7 @@ export function toSvg(layoutResult, verdicts) {
     const shown = node.text ?? label;
     return (
       `<g class="${classes}" data-id="${escapeXml(node.id)}"><title>${escapeXml(label)}</title>` +
-      `<rect x="${px(node.x)}" y="${px(node.y)}" width="${px(node.w)}" height="${px(node.h)}" rx="8" fill="none" stroke="currentColor"/>` +
+      `<rect x="${px(node.x)}" y="${px(node.y)}" width="${px(node.w)}" height="${px(node.h)}" rx="${CORNER[verdict] ?? 8}" fill="none" stroke="currentColor"/>` +
       `<text x="${px(node.x + node.w / 2)}" y="${px(node.y + node.h / 2 + 5)}" text-anchor="middle" fill="currentColor">${escapeXml(shown)}</text></g>`
     );
   });

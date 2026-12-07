@@ -1020,11 +1020,11 @@
       },
       {
         "id": "c",
-        "text": "središte ugla"
+        "text": "početak duži"
       },
       {
         "id": "d",
-        "text": "luk ugla"
+        "text": "teme kvadrata"
       }
     ],
     "answer": "b",
@@ -1308,7 +1308,7 @@
     "topic": "mat-osobine-pravougaonika-i-kvadrata",
     "level": "basic",
     "type": "choice",
-    "prompt": "Čime se kvadrat razlikuje od pravougaonika?",
+    "prompt": "Pravougaonik ima stranice $7\\text{ cm}$ i $4\\text{ cm}$, a kvadrat ima stranicu $5\\text{ cm}$. Koja tvrdnja važi za kvadrat, a ne važi za pravougaonik?",
     "choices": [
       {
         "id": "a",
@@ -1316,11 +1316,11 @@
       },
       {
         "id": "b",
-        "text": "kvadrat ima sva četiri ugla jednaka"
+        "text": "kvadrat ima sva četiri ugla prava"
       },
       {
         "id": "c",
-        "text": "kvadrat ima naspramne uglove jednake"
+        "text": "kvadrat ima jednake dijagonale"
       },
       {
         "id": "d",
@@ -1329,7 +1329,7 @@
     ],
     "answer": "d",
     "check": "kvadrat ima sve četiri stranice jednake",
-    "explanation": "I pravougaonik ima jednake naspramne stranice i jednake uglove, jer su mu sva četiri ugla prava. Kvadrat se od njega razlikuje time što su mu jednake sve četiri stranice."
+    "explanation": "I pravougaonik ima četiri prava ugla, jednake naspramne stranice i jednake dijagonale, pa te tvrdnje važe i za njega. Razliku pokazuje samo poslednja: kvadrat ima sve četiri stranice jednake ($5\\text{ cm}$), a pravougaonik ima stranice $7\\text{ cm}$ i $4\\text{ cm}$."
   },
   {
     "id": "mat-osobine-pravougaonika-i-kvadrata-q3",
@@ -1636,7 +1636,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "$2000$"
+        "text": "$102$"
       },
       {
         "id": "b",
@@ -1764,10 +1764,10 @@
     "topic": "mat-uporedjivanje-velicina",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Pesma traje $2\\text{ min}$, reklama $105\\text{ s}$, a crtani film $1\\text{ min}$ i $40\\text{ s}$. Šta traje najkraće? To trajanje upiši u sekundama.",
-    "answer": "100",
-    "check": "(min (* 2 60) 105 (+ 60 40))",
-    "explanation": "$2\\text{ min}$ su $120\\text{ s}$, a $1\\text{ min}$ i $40\\text{ s}$ su $100\\text{ s}$. Najkraće traje crtani film, $100$ sekundi."
+    "prompt": "U kanti je $1\\text{ l}$ vode, u bokalu $900\\text{ ml}$, a u tegli $850\\text{ ml}$ vode. U kojoj posudi ima najviše vode? Upiši broj mililitara u njoj.",
+    "answer": "1000",
+    "check": "(max (* 1 1000) 900 850)",
+    "explanation": "$1\\text{ l}$ je $1000\\text{ ml}$. $1000$ je više od $900$ i od $850$, pa najviše vode ima u kanti: $1000$ mililitara."
   },
   {
     "id": "mat-povrsina-zadatom-merom-q1",

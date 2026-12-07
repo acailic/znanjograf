@@ -455,6 +455,28 @@ def _deep(value, text, key=None, keep=KEEP_KEYS):
     return value
 
 
+def _exam(corpus: corpus_module.Corpus, text) -> dict | None:
+    """The exam-area map for the index bundle: ids stay, only area names are text."""
+    for exam_id in sorted(corpus.exams):
+        record = corpus.exams[exam_id]
+        areas = record.get("areas") if isinstance(record, dict) else None
+        if not isinstance(areas, list):
+            continue
+        return {
+            "exam": exam_id,
+            "areas": [
+                {
+                    "id": area.get("id"),
+                    "name": text(area.get("name")),
+                    "topics": [topic for topic in area.get("topics") or [] if isinstance(topic, str)],
+                }
+                for area in areas
+                if isinstance(area, dict) and isinstance(area.get("id"), str)
+            ],
+        }
+    return None
+
+
 def _index(corpus: corpus_module.Corpus, text, passed: dict | None = None) -> dict:
     passed = passed or {}
     topics, units = [], {}
@@ -488,6 +510,7 @@ def _index(corpus: corpus_module.Corpus, text, passed: dict | None = None) -> di
         "passedEdges": None if not passed else [edge_id for edge_id in (ledger.edge_id(e) for e in corpus.edge_list) if edge_id in passed.get(ledger.EDGES, ())],
         "aliases": dict(corpus.aliases),
         "units": {grade: [text(name) for name in names] for grade, names in units.items()},
+        "exam": _exam(corpus, text),
         "counts": {"topics": len(topics), "edges": len(corpus.edge_list), "questions": len(corpus.questions)},
         "questionsByGrade": questions_by_grade,
     }

@@ -79,6 +79,7 @@ class HeadMarkupTest(unittest.TestCase):
         self.assertEqual(meta.page_id("index.html"), "home")
         self.assertEqual(meta.page_id("o-projektu/index.html"), "about")
         self.assertEqual(meta.page_id("greske/index.html"), "notebook")
+        self.assertEqual(meta.page_id("zavrsni/index.html"), "zavrsni")
         self.assertIsNone(meta.page_id("tema/mat-x/index.html"))
 
     def test_the_landing_and_about_pages_carry_the_site_and_the_dataset(self):

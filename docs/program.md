@@ -117,7 +117,7 @@ U trenutku pisanja, 7. decembra 2026, u `data/curriculum/math/` stoji deset fajl
 Trenutno stanje sadržaja stoji u podacima i alat ga proverava pri svakoj gradnji:
 
 <!-- zg:content -->
-U podacima: 233 teme, 357 grana i 932 zadatka; teme su upisane za sve razrede.
+U podacima: 233 teme, 356 grana i 932 zadatka; teme su upisane za sve razrede.
 <!-- /zg:content -->
 
 Svaki ishod izdanja `g1-2026` do `g8-2026` pokriva bar jedna tema. Izdanja `g1-2027` i `g5-2027` upisana su i mapirana (vidi §2): 136 njihovih ishoda — pretežno ciklusnih — ima razlog zašto ih nema tema u `unmapped.json`, jer se realizuju kroz razrede čija izdanja za 2027/28 još nisu upisana (2–4, odnosno 6–8). Koje je sadržaj još bez tema, kaže i `python3 -m zg status` (`outcomes_without_topic`).

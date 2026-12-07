@@ -182,10 +182,10 @@
     "topic": "mat-mnozenje-jednocifrenim-brojem",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Za školsku priredbu nastavnica je kupila $3$ paketa balona, u svakom po $120$ balona. Pre priredbe je puklo $25$ balona. Koliko je celih balona ostalo? Upiši broj.",
-    "answer": "335",
-    "check": "(- (* 3 120) 25)",
-    "explanation": "U tri paketa ima $3 \\cdot 120 = 360$ balona, jer je $120$ dvanaest desetica. Kad pukne $25$ balona, ostane $360 - 25 = 335$ celih balona."
+    "prompt": "U jednom paketu su $4$ kese, a u svakoj kesi po $30$ balona. Za školsku priredbu nastavnica je kupila $3$ paketa. Koliko je balona kupila? Upiši broj.",
+    "answer": "360",
+    "check": "(* 3 (* 4 30))",
+    "explanation": "U jednom paketu je $4 \\cdot 30 = 120$ balona. U tri paketa je $3 \\cdot 120 = 360$ balona, jer je $120$ dvanaest desetica."
   },
   {
     "id": "mat-deljenje-sa-ostatkom-q1",

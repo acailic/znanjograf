@@ -1031,7 +1031,7 @@
     "topic": "mat-direktna-proporcionalnost",
     "level": "basic",
     "type": "choice",
-    "prompt": "Tabela pokazuje koliko košta sir različite mase. Kako su povezane masa i cena?",
+    "prompt": "Jedna veličina se uveća $3$ puta, pa se druga uveća $3$ puta. Kako su te dve veličine povezane?",
     "figure": {
       "kind": "table",
       "columns": [
@@ -1057,24 +1057,24 @@
     "choices": [
       {
         "id": "a",
-        "text": "Obrnuto su proporcionalne, jer se uvećanjem mase cena umanjuje isti broj puta."
+        "text": "Obrnuto su proporcionalne, jer se uvećanjem jedne druga umanjuje isti put."
       },
       {
         "id": "b",
-        "text": "Direktno su proporcionalne, jer se uvećanjem mase cena uvećava isti broj puta."
+        "text": "Direktno su proporcionalne, jer se uvećanjem jedne druga uvećava isti put."
       },
       {
         "id": "c",
-        "text": "Nisu proporcionalne, jer se cena uvećava za više dinara nego masa za kilograme."
+        "text": "Direktno su proporcionalne, jer je njihov proizvod stalan."
       },
       {
         "id": "d",
-        "text": "Obrnuto su proporcionalne, jer je proizvod mase i cene isti u svakom redu."
+        "text": "Obrnuto su proporcionalne, jer je njihov količnik stalan."
       }
     ],
     "answer": "b",
-    "check": "Direktno su proporcionalne, jer se uvećanjem mase cena uvećava isti broj puta.",
-    "explanation": "U tabeli je količnik cene i mase stalan: $150 : 1 = 300 : 2 = 450 : 3 = 150$, pa se uvećanjem mase isti broj puta uvećava i cena; masa i cena su direktno proporcionalne. Proizvod nije stalan ($1 \\cdot 150 = 150$, a $2 \\cdot 300 = 600$), pa nisu obrnuto proporcionalne. To što cena raste za više dinara nego masa za kilograme ne govori o proporcionalnosti."
+    "check": "Direktno su proporcionalne, jer se uvećanjem jedne druga uvećava isti put.",
+    "explanation": "Kad se uvećanjem jedne veličine druga uvećava isti put, količnik veličina je stalan i veličine su direktno proporcionalne. U tabeli je količnik cene i mase stalan: $150 : 1 = 300 : 2 = 450 : 3 = 150$, pa se uvećanjem mase isti put uvećava i cena. Proizvod je stalan kod obrnute proporcionalnosti, kad se druga veličina uvećanjem prve umanjuje isti put."
   },
   {
     "id": "mat-direktna-proporcionalnost-q3",

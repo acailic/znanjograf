@@ -1750,7 +1750,7 @@
     "type": "numeric",
     "prompt": "Izračunaj $9 + 6$ ovako: prvo dopuni $9$ do desetice, pa dodaj ostatak. Koliko dodaješ uz $10$? Upiši broj.",
     "answer": "5",
-    "check": "(- 6 (- 10 9))",
+    "check": "(- 6 1)",
     "explanation": "$9$ do $10$ treba još $1$. Od $6$ ostaje $5$, pa se uz $10$ dodaje $5$: $9 + 6 = 15$."
   },
   {
@@ -1799,7 +1799,7 @@
     "type": "numeric",
     "prompt": "Izračunaj $16 - 7$ ovako: prvo oduzmi do desetice, pa oduzmi ostatak. Koliko oduzimaš od $10$? Upiši broj.",
     "answer": "1",
-    "check": "(- 7 (- 16 10))",
+    "check": "(- 7 6)",
     "explanation": "Od $16$ do desetice oduzme se $6$. Od $7$ ostaje $1$, pa se od $10$ oduzima $1$: $16 - 7 = 9$."
   },
   {

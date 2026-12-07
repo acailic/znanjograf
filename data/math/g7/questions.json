@@ -1368,20 +1368,20 @@
     "choices": [
       {
         "id": "a",
-        "text": "Konveksan, jer su tri njegova ugla oštra."
+        "text": "Konveksan je."
       },
       {
         "id": "b",
-        "text": "Nekonveksan, jer mu je jedan ugao veći od $180^\\circ$."
+        "text": "Nekonveksan je."
       },
       {
         "id": "c",
-        "text": "Konveksan, jer mu je zbir uglova $360^\\circ$."
+        "text": "Iz uglova se to ne može odrediti."
       }
     ],
     "answer": "b",
-    "check": "Nekonveksan, jer mu je jedan ugao veći od $180^\\circ$.",
-    "explanation": "Mnogougao je nekonveksan kad mu je neki ugao veći od $180^\\circ$. Ugao od $225^\\circ$ je takav, pa je četvorougao nekonveksan. Zbir uglova svakog četvorougla je $360^\\circ$, a oštri uglovi ne smetaju nekonveksnosti, pa ni jedno ni drugo ne kaže da je konveksan."
+    "check": "Nekonveksan je.",
+    "explanation": "Mnogougao je nekonveksan kad mu je neki ugao veći od $180^\\circ$. Ugao od $225^\\circ$ je takav, pa je ovaj četvorougao nekonveksan; to se vidi upravo iz uglova. Tri oštra ugla i zbir od $360^\\circ$ ne menjaju to."
   },
   {
     "id": "mat-mnogougao-i-vrste-q3",
@@ -1665,20 +1665,20 @@
     "choices": [
       {
         "id": "a",
-        "text": "Jeste, jer su mu sve stranice jednake."
+        "text": "Jeste pravilan."
       },
       {
         "id": "b",
-        "text": "Nije, jer mu uglovi nisu svi jednaki."
+        "text": "Nije pravilan."
       },
       {
         "id": "c",
-        "text": "Nije, jer četvorougao ne može biti pravilan."
+        "text": "Bez dužina dijagonala to se ne može odrediti."
       }
     ],
     "answer": "b",
-    "check": "Nije, jer mu uglovi nisu svi jednaki.",
-    "explanation": "Pravilan mnogougao ima sve stranice jednake i sve uglove jednake. Ovaj romb ima jednake stranice, ali uglove od $60^\\circ$ i $120^\\circ$, pa nije pravilan. Četvorougao može biti pravilan: kvadrat ima i jednake stranice i jednake uglove."
+    "check": "Nije pravilan.",
+    "explanation": "Pravilan mnogougao ima sve stranice jednake i sve uglove jednake. Ovaj romb ima jednake stranice, ali uglove od $60^\\circ$ i $120^\\circ$, pa nije pravilan. Za to dijagonale nisu potrebne: dovoljni su uglovi."
   },
   {
     "id": "mat-pravilni-mnogouglovi-q3",

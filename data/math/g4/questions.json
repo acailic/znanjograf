@@ -1155,7 +1155,7 @@
     "topic": "mat-pogled-na-telo",
     "level": "basic",
     "type": "choice",
-    "prompt": "Kvadar na stolu nema nijednu stranu u obliku kvadrata. Šta se vidi kad se taj kvadar posmatra tačno s boka?",
+    "prompt": "Kvadar na stolu nema nijednu stranu u obliku kvadrata. Šta se vidi kad se taj kvadar posmatra iz smera koji je upravan na jedan bok?",
     "choices": [
       {
         "id": "a",
@@ -1453,7 +1453,7 @@
     "topic": "mat-povrsina-i-zapremina-kvadra-i-kocke",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Akvarijum je od stakla i ima oblik kvadra: dugačak je $1\\text{ m}$ i $20\\text{ cm}$, širok $8\\text{ dm}$ i visok $6\\text{ dm}$. Gornja strana mu je otvorena. Koliko je kvadratnih decimetara stakla utrošeno? Upiši broj kvadratnih decimetara.",
+    "prompt": "Akvarijum je od stakla i ima oblik kvadra: dugačak je $1\\text{ m}$ i $20\\text{ cm}$, širok $8\\text{ dm}$ i visok $6\\text{ dm}$. Staklom su pokriveni tačno dno i četiri bočne strane, bez preklapanja i rezerve, a računa se samo površina. Koliko je kvadratnih decimetara stakla utrošeno? Upiši broj.",
     "answer": "336",
     "check": "(+ (* 12 8) (* 2 12 6) (* 2 8 6))",
     "explanation": "Akvarijum je dugačak $12\\text{ dm}$, a staklo ima $5$ strana jer nema poklopca: dno $12 \\cdot 8 = 96$, dve strane po $12 \\cdot 6 = 72$ i dve po $8 \\cdot 6 = 48$, što je ukupno $336\\text{ dm}^2$."

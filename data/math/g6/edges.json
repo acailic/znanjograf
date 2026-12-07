@@ -141,7 +141,7 @@
     "topic": "mat-jednacina-i-nejednacina-u-q",
     "requires": "mat-izraz-sa-racionalnim-brojevima",
     "strength": "soft",
-    "reason": "Računanje na obe strane jednačine i nejednačine koristi izraze s razlomcima, ali zadaci traže od njih samo osnovno računanje s razlomcima po redosledu operacija, a ne prevođenje teksta ni pojednostavljivanje svojstvima operacija, koje traže standardni zadaci te teme."
+    "reason": "Računanje na obe strane jednačine i nejednačine koristi izraze s razlomcima, ali zadaci traže samo osnovno računanje s razlomcima po redosledu operacija, a ne pojednostavljivanje svojstvima operacija, koje traže standardni zadaci te teme."
   },
   {
     "topic": "mat-zadaci-izrazom-jednacinom-ili-nejednacinom",

@@ -192,14 +192,11 @@ def exam_tasks_line(corpus: Corpus) -> str:
     Empty while no exam-task file is in the corpus, so the command prints nothing
     it cannot back with data.
     """
-    if not corpus.exam_tasks:
+    mapped = corpus.exam_years()
+    if not mapped:
         return ""
-    years = len(corpus.exam_tasks)
-    tasks = sum(
-        len(record.get("tasks") or [])
-        for record in corpus.exam_tasks.values()
-        if isinstance(record, dict) and isinstance(record.get("tasks"), list)
-    )
+    years = len(mapped)
+    tasks = sum(len(tasks) for _, tasks in mapped)
     return (
         f"Ispitni zadaci: {wording.count_word(years, 'godina', 'godine', 'godina')}, "
         f"{wording.count_word(tasks, 'zadatak', 'zadatka', 'zadataka')} mapirano"

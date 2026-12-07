@@ -351,11 +351,15 @@ class ExamWeightsTest(unittest.TestCase):
         ])
         return raw
 
-    def test_weights_count_topic_appearances_and_collect_years(self):
+    def test_weights_count_main_topics_and_collect_years(self):
         index = self.index_of(self.two_years())
         self.assertEqual(index["examWeights"]["mat-sabiranje-do-10"], {"count": 3, "years": [2025, 2026]})
-        self.assertEqual(index["examWeights"]["mat-brojevi-do-10"], {"count": 1, "years": [2025]})
         self.assertEqual(index["examWeights"]["mat-geometrijski-oblici"], {"count": 1, "years": [2026]})
+
+    def test_a_topic_only_listed_beside_the_main_one_carries_no_weight(self):
+        index = self.index_of(self.two_years())
+        self.assertNotIn("mat-brojevi-do-10", index["examWeights"])
+        self.assertNotIn("mat-sabiranje-do-100", index["examWeights"])
 
     def test_area_tasks_average_over_every_mapped_year(self):
         index = self.index_of(self.two_years())

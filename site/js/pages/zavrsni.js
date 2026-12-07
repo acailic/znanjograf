@@ -101,12 +101,6 @@ function probniTime() {
   return new Date(year, month - 1, date).getTime();
 }
 
-/** How often a topic was on the real tests; null when it never was. */
-function examWeightOf(topicId) {
-  const weight = index?.examWeights?.[topicId];
-  return weight && Number.isInteger(weight.count) && weight.count > 0 ? weight : null;
-}
-
 /** The areas of the exam map the bundle carries, empty ones left out. */
 function examAreas() {
   return (index?.exam?.areas ?? []).filter((area) => area && Array.isArray(area.topics) && area.topics.length > 0);
@@ -129,7 +123,7 @@ function examTopics() {
 function topicItem(topic, verdicts) {
   const status = verdicts[topic.id]?.status;
   const badge = status && STATUS_LABEL[status] ? `<span class="zg-badge">${esc(t(STATUS_LABEL[status]))}</span>` : "";
-  const weight = examWeightOf(topic.id);
+  const weight = graph.examWeight(topic.id);
   const onTests = weight
     ? `<span class="zg-badge">${esc(t(examTimesKey(weight.count), { n: weight.count, years: formatYears(weight.years) }))}</span>`
     : "";

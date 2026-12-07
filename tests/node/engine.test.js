@@ -706,6 +706,17 @@ test("examExits weighs how often the real tests asked each exit", async (t) => {
     assert.deepEqual(tied.examExits("brojevi"), ["mat-oduzimanje-do-100", "mat-zadaci-sa-sabiranjem"]);
   });
 
+  await t.test("examWeight gives the count and years of an asked topic, null for the rest", () => {
+    assert.deepEqual(weighted.examWeight("mat-zadaci-sa-sabiranjem"), { count: 9, years: [2024, 2025, 2026] });
+    assert.equal(weighted.examWeight("mat-sabiranje-do-10"), null);
+    const odd = buildIndex(fixture.topics, fixture.edges, fixture.aliases, EXAM_AREAS, {
+      "mat-oduzimanje-do-100": { count: 0, years: [] },
+      "mat-zadaci-sa-sabiranjem": { count: "3", years: [2025] },
+    });
+    assert.equal(odd.examWeight("mat-oduzimanje-do-100"), null, "a zero count was never asked");
+    assert.equal(odd.examWeight("mat-zadaci-sa-sabiranjem"), null, "a count that is not an integer is ignored");
+  });
+
   await t.test("without weights the learning order stands (bundles from before the exam tasks)", () => {
     const plain = buildIndex(fixture.topics, fixture.edges, fixture.aliases, EXAM_AREAS);
     assert.deepEqual(plain.examExits("brojevi"), ["mat-oduzimanje-do-100", "mat-zadaci-sa-sabiranjem"]);

@@ -365,6 +365,19 @@ class Corpus:
     def bank(self, topic_id: str) -> list[dict]:
         return [q for q in self.question_list if q.get("topic") == topic_id]
 
+    def exam_years(self) -> list[tuple[object, list[dict]]]:
+        """The mapped exam tests as ``(year, tasks)``, in file-name order.
+
+        A file that is not an object, or whose ``tasks`` is not a list, is left out, and so
+        is every task that is not an object; the ``validate`` gate reports both.
+        """
+        years = []
+        for exam_tasks_id in sorted(self.exam_tasks):
+            record = self.exam_tasks[exam_tasks_id]
+            if isinstance(record, dict) and isinstance(record.get("tasks"), list):
+                years.append((record.get("year"), [task for task in record["tasks"] if isinstance(task, dict)]))
+        return years
+
 
 def _optional(file: Path, corpus: Corpus, kind: type) -> dict | list:
     data = jsonio.load_or_none(file, corpus.load_errors, corpus._rel)

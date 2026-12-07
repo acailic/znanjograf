@@ -126,3 +126,22 @@ class StrayCurriculumFileTest(unittest.TestCase):
         self.assertIn("notes", loaded.editions)
         self.assertEqual(loaded.editions["notes"].grade, 0)
         self.assertEqual(loaded.editions["notes"].outcomes, {})
+
+
+class ExamYearsTest(unittest.TestCase):
+    """exam_years(): the one walk over the mapped exam tests that build and report share."""
+
+    def test_years_come_in_file_order_with_their_tasks(self):
+        raw = helpers.fixture_raw()
+        raw.exam_tasks["zavrsni-2025"] = dict(raw.exam_tasks["zavrsni-2026"], year=2025)
+        years = Corpus.from_raw("math", raw).exam_years()
+        self.assertEqual([year for year, _ in years], [2025, 2026])
+        self.assertEqual([task["task"] for task in years[1][1]], [1, 2])
+
+    def test_malformed_files_and_tasks_are_left_out(self):
+        raw = helpers.fixture_raw()
+        raw.exam_tasks["zavrsni-2024"] = {"year": 2024, "tasks": "nije spisak"}
+        raw.exam_tasks["zavrsni-2025"] = {"year": 2025, "tasks": [{"task": 1}, "zadatak"]}
+        years = Corpus.from_raw("math", raw).exam_years()
+        self.assertEqual([year for year, _ in years], [2025, 2026])
+        self.assertEqual(years[0][1], [{"task": 1}])

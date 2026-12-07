@@ -484,30 +484,23 @@ def _exam(corpus: corpus_module.Corpus, text) -> dict | None:
 def _exam_frequency(corpus: corpus_module.Corpus) -> tuple[dict, dict]:
     """How often each topic was on the real tests, and how many tasks an area carries on average.
 
-    ``examWeights`` counts task appearances per topic with the years they came from;
+    ``examWeights`` counts the tasks whose main topic (the first listed) a topic is, with
+    the years they came from; a topic listed only beside the main one is used in the
+    solution but is not what the task measures, so it carries no weight.
     ``examAreaTasks`` averages the tasks of an area over every mapped year, so the
     site can say how much of the test the area is worth. Both are machine values.
     """
     counts: dict[str, int] = {}
     years: dict[str, set[int]] = {}
     per_year: list[dict[str, int]] = []
-    for exam_tasks_id in sorted(corpus.exam_tasks):
-        record = corpus.exam_tasks[exam_tasks_id]
-        if not isinstance(record, dict):
-            continue
-        year = record.get("year")
-        tasks = record.get("tasks")
-        if not isinstance(tasks, list):
-            continue
+    for year, tasks in corpus.exam_years():
         area_counts: dict[str, int] = {}
         for task in tasks:
-            if not isinstance(task, dict):
-                continue
             topics = task.get("topics")
-            for topic_id in topics if isinstance(topics, list) else []:
-                if isinstance(topic_id, str):
-                    counts[topic_id] = counts.get(topic_id, 0) + 1
-                    years.setdefault(topic_id, set()).add(year)
+            main = topics[0] if isinstance(topics, list) and topics else None
+            if isinstance(main, str):
+                counts[main] = counts.get(main, 0) + 1
+                years.setdefault(main, set()).add(year)
             area = task.get("area")
             if isinstance(area, str):
                 area_counts[area] = area_counts.get(area, 0) + 1

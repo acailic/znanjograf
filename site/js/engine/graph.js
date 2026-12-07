@@ -125,10 +125,13 @@ export function buildIndex(topics, edges, aliases = {}, exam = null, weights = n
       examAreas.set(area.id, new Set(area.topics.filter((id) => position.has(id))));
     }
   }
-  // How often the real exam tests asked a topic; a topic without a number was never asked.
+  // How often the real exam tests asked a topic as its main topic, and in which years; a topic
+  // without a positive whole count was never asked.
   const examWeightOf = new Map();
   for (const [id, weight] of Object.entries(weights && typeof weights === "object" ? weights : {})) {
-    if (weight && Number.isInteger(weight.count)) examWeightOf.set(id, weight.count);
+    if (weight && Number.isInteger(weight.count) && weight.count > 0) {
+      examWeightOf.set(id, { count: weight.count, years: Array.isArray(weight.years) ? [...weight.years] : [] });
+    }
   }
 
   const copy = (edgesOf) => edgesOf.map((edge) => ({ ...edge }));
@@ -181,9 +184,15 @@ export function buildIndex(topics, edges, aliases = {}, exam = null, weights = n
       const inOrder = topicIds.filter((id) => wanted.has(id) && !dependents.get(id).some((edge) => wanted.has(edge.id)));
       // A stable sort by weight descending keeps the learning order among equals.
       return inOrder
-        .map((id) => [id, examWeightOf.get(id) ?? 0])
+        .map((id) => [id, examWeightOf.get(id)?.count ?? 0])
         .sort((a, b) => b[1] - a[1])
         .map((entry) => entry[0]);
+    },
+
+    /** How often the real exam tests asked a topic: {count, years}, or null when never. */
+    examWeight(id) {
+      const weight = examWeightOf.get(id);
+      return weight ? { count: weight.count, years: [...weight.years] } : null;
     },
 
     /** The current ids of an old one; `[id]` for a topic that exists; `[]` otherwise. */

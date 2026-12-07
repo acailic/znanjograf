@@ -183,7 +183,7 @@
     "topic": "mat-zaokruzivanje-i-greska",
     "requires": "mat-mesna-vrednost-u-decimalnom-zapisu",
     "strength": "soft",
-    "reason": "Na koju se jedinicu broj zaokružuje određuje se po mesnoj vrednosti cifre, ali zadaci traže samo prepoznavanje mesta desetine i stotine."
+    "reason": "Na koju se jedinicu broj zaokružuje određuje se po mesnoj vrednosti cifre, ali zadaci traže samo prepoznavanje mesta desetina, stotina i hiljaditih delova, a ne standardne zadatke te teme."
   },
   {
     "topic": "mat-zaokruzivanje-i-greska",

@@ -47,7 +47,8 @@ jobs:
   # deo kapija posla `check`; pokreće se tek kad je izgradnja i sve kapije prošle,
   # i objava na main ne kreće dok on ne prođe.
   e2e:
-    runs-on: ubuntu-latest
+    # Playwright 1.57 nema Chromium za ubuntu 26.04, koji je sada ubuntu-latest.
+    runs-on: ubuntu-24.04
     needs: check
     steps:
       - uses: actions/checkout@v6

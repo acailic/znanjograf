@@ -93,12 +93,7 @@
     ],
     "answer": "c",
     "check": "Vesna",
-    "explanation": "Jednačina $x^2 = a$ ima racionalna rešenja samo kad je $a$ kvadrat racionalnog broja. Broj $3$ nije kvadrat nijednog racionalnog broja, pa su rešenja $x = \\sqrt{3}$ i $x = -\\sqrt{3}$ iracionalni brojevi.",
-    "points_to": {
-      "a": "mat-kvadrat-racionalnog-broja",
-      "b": "mat-kvadrat-racionalnog-broja",
-      "d": "mat-kvadrat-racionalnog-broja"
-    }
+    "explanation": "Jednačina $x^2 = a$ ima racionalna rešenja samo kad je $a$ kvadrat racionalnog broja. Broj $3$ nije kvadrat nijednog racionalnog broja, pa su rešenja $x = \\sqrt{3}$ i $x = -\\sqrt{3}$ iracionalni brojevi."
   },
   {
     "id": "mat-jednacina-x2-jednako-a-q3",

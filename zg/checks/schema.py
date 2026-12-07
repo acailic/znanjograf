@@ -60,9 +60,8 @@ OPTIONAL: dict[str, set[str]] = {
     "edge": set(),
     "question": {"figure", "choices", "points_to", "round_to"},
     "choice": set(),
-    # ``page`` may be left out where the printed page of the source is unknown; ``kind`` says whether
-    # the outcome ends a grade or a cycle (a grade outcome, when absent).
-    "outcome": {"code", "level", "area", "unit", "page", "kind", "sub_outcomes"},
+    # ``kind`` says whether the outcome ends a grade or a cycle (a grade outcome, when absent).
+    "outcome": {"code", "level", "area", "unit", "kind", "sub_outcomes"},
     "theme": {"area", "hours", "content", "page"},
     "curriculum_ref": set(),
     "publisher": set(),

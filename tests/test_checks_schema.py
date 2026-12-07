@@ -74,7 +74,7 @@ def breakers() -> dict[str, dict]:
         "question": lambda raw: question(raw, "mat-sabiranje-do-10-q1").pop("prompt"),
         "choice": lambda raw: question(raw, "mat-geometrijski-oblici-q1")["choices"][0].pop("text"),
         "curriculum_ref": lambda raw: topic(raw)["curriculum"][0].pop("match"),
-        "outcome": lambda raw: raw.editions["g1-2026"]["outcomes"][0].pop("text"),
+        "outcome": lambda raw: raw.editions["g1-2026"]["outcomes"][0].pop("page"),
         "theme": lambda raw: raw.editions["g1-2026"]["themes"][0].pop("name"),
     }
     return {"unknown": unknown, "missing": missing}
@@ -164,11 +164,11 @@ class SchemaTest(unittest.TestCase):
         self.raw.editions["g2-2026"]["outcomes"][0].update(code="M2", level="medium", area="numbers", unit="Brojevi")
         self.assertEqual(self.codes(), set())
 
-    def test_outcome_page_may_be_left_out(self):
-        """An edition whose printed pages are unknown carries no ``page`` at all; ``null`` is not a page."""
+    def test_outcome_needs_a_page(self):
+        """Every outcome points at the page of the act it stands on: neither left out nor ``null``."""
         outcome = self.raw.editions["g1-2026"]["outcomes"][0]
         outcome.pop("page")
-        self.assertEqual(self.codes(), set())
+        self.assertEqual(self.codes(), {"V2-missing-field"})
         outcome["page"] = None
         self.assertEqual(self.codes(), {"V2-type"})
 
@@ -499,7 +499,7 @@ class SchemaContractTest(unittest.TestCase):
             "edge": set(),
             "question": {"figure", "choices", "points_to", "round_to"},
             "choice": set(),
-            "outcome": {"code", "level", "area", "unit", "page", "kind", "sub_outcomes"},
+            "outcome": {"code", "level", "area", "unit", "kind", "sub_outcomes"},
             "theme": {"area", "hours", "content", "page"},
             "curriculum_ref": set(),
             "publisher": set(),

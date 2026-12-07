@@ -57,7 +57,7 @@ python3 -m zg build                  # svež izgrađen sajt
 npx playwright test                  # proba sama podigne server (python3 -m zg serve, port 8791)
 ```
 
-Provera vodi skriptovanog đaka — istog kakvog koriste Node testovi motora — kroz celu putanju (početna, dijagnostika, rezultat, sveska za vežbanje, plan) na oba pisma, proverava da konzola nema grešaka i da nijedan stran nema horizontalno prelivanje pri širini od 360 px, i drži se privatnih pravila: deljena veza i demo režim ništa ne upisuju u pregledač, a „Obriši istoriju“ briše svih sedam ključeva. U CI-u to je poseban posao `e2e`; objava sa maina ne kreće dok on ne prođe.
+Provera vodi skriptovanog đaka — istog kakvog koriste Node testovi motora — kroz celu putanju (početna, dijagnostika, rezultat, sveska za vežbanje, plan) na oba pisma, proverava da konzola nema grešaka i da nijedna strana nema horizontalno prelivanje pri širini od 360 px, i drži se privatnih pravila: deljena veza i demo režim ništa ne upisuju u pregledač, a „Obriši istoriju“ briše svih sedam ključeva. U CI-u to je poseban posao `e2e`; objava sa maina ne kreće dok on ne prođe.
 
 Pravila za rad u repozitorijumu su u [AGENTS.md](AGENTS.md).
 

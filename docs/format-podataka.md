@@ -451,7 +451,7 @@ Jedan fajl po razredu i školskoj godini. Ime fajla je id izdanja, `gN-YYYY`: `N
 |---|---|---|---|
 | `id` | tekst | da | `gN-YYYY-NNN` (`V3-id-format`); jedinstven u izdanju (`V3-id-duplicate`) |
 | `text` | tekst | da | tekst ishoda |
-| `page` | pozitivan ceo broj | da | štampana stranica akta na kojoj ishod stoji (`V2-type`) |
+| `page` | pozitivan ceo broj | da | stranica akta na kojoj ishod stoji: štampana strana glasnika, a u izdanjima 2027, čije strane nemaju odštampan broj, strana ZUOV PDF-a akta (`notes` izdanja) (`V2-type`, `V2-missing-field`) |
 | `code` | tekst | ne | kod ishoda tamo gde ga dokument ima |
 | `level` | tekst | ne | `basic`, `medium` ili `advanced` (`V4-enum`) |
 | `area` | tekst | ne | `numbers`, `geometry` ili `data` (`V4-enum`) |

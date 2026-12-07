@@ -27,7 +27,7 @@
     "topic": "mat-kvadratni-koren",
     "requires": "mat-realni-brojevi",
     "strength": "soft",
-    "reason": "Smeštanje iracionalnog broja između dva uzastopna broja pomaže da se u zadatku s travnjakom $\\sqrt{70}$ smesti između $8{,}3$ i $8{,}4$, ali poredak negativnih korena i pomeranje po brojevnoj pravoj iz standardnih zadataka te teme nisu potrebni, a $\\sqrt{5^2 + 12^2} = 13$ se računa bez nje."
+    "reason": "Kvadratni koren broja koji nije kvadrat racionalnog broja iracionalan je broj, pa se u zadacima $\\sqrt{70}$ procenjuje između susednih prirodnih brojeva ($8$ i $9$), a zatim i između decimala s jednom decimalom, ali zadaci ne traže redosled negativnih korena u mešovitom zapisu ni pomeraj po brojevnoj pravoj, koje proveravaju standardni zadaci te teme."
   },
   {
     "topic": "mat-priblizna-vrednost-i-greska",
@@ -273,6 +273,6 @@
     "topic": "mat-srednja-vrednost-medijana-i-mod",
     "requires": "mat-citanje-tabele-i-grafikona",
     "strength": "soft",
-    "reason": "Čitanje tabele pomaže da se u zadatku s kvizom pročita koliko je učenika osvojilo koji broj poena, ali čitanje promene i zbira s dijagrama iz standardnih zadataka te teme nije potrebno, a zadatak s utakmicama podatke daje u tekstu."
+    "reason": "U q3 se podaci za srednju vrednost i medijanu čitaju iz tabele, što je osnovni nivo te teme, dok q4 sve podatke daje u tekstu, pa čitanje tačkastog i stubičastog dijagrama iz standardnih zadataka te teme nije potrebno."
   }
 ]

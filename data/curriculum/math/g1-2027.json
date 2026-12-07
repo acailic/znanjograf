@@ -1,0 +1,811 @@
+{
+  "edition": "g1-2027",
+  "grade": 1,
+  "applies_from": "2027/28",
+  "themes": [
+    {
+      "name": "Geometrija",
+      "area": "geometry",
+      "hours": 27,
+      "content": [
+        "Gde se predmeti i bića nalaze i koliki su",
+        "Smer kretanja predmeta i bića",
+        "Geometrijska tela",
+        "Geometrijske figure",
+        "Tačka, linija i duž"
+      ]
+    },
+    {
+      "name": "Brojevi",
+      "area": "numbers",
+      "hours": 146,
+      "content": [
+        "Brojanje, broj i brojevna prava",
+        "Brojevi od $0$ do $20$",
+        "Sabiranje i oduzimanje brojeva do $20$",
+        "Svojstva sabiranja",
+        "Nalaženje nepoznatog broja",
+        "Brojevi do $100$",
+        "Sabiranje i oduzimanje brojeva do $100$ bez prelaska preko desetice",
+        "Dinar: kovanice i novčanice do $100$ dinara"
+      ]
+    },
+    {
+      "name": "Merenje i mere",
+      "area": "geometry",
+      "hours": 7,
+      "content": [
+        "Dužina se meri jedinicama mere koje nisu standardne"
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "g1-2027-001",
+      "text": "čitaju, zapisuju i porede prirodne brojeve i prikazuju ih na zadatoj brojevnoj pravoj",
+      "area": "numbers",
+      "code": "МАТ.ОО1.О.1.1",
+      "level": "basic",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-002",
+      "text": "nalaze prirodan broj sa datim svojstvom (paran, neparan, najveći, najmanji, prethodni, sledeći broj) i nastavljaju započet, jednostavan niz brojeva",
+      "area": "numbers",
+      "code": "МАТ.ОО1.О.1.2",
+      "level": "basic",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-003",
+      "text": "računaju vrednost brojevnog izraza sa najviše dve operacije sabiranja i oduzimanja, u okviru prve hiljade",
+      "area": "numbers",
+      "code": "МАТ.ОО1.О.1.3",
+      "level": "basic",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-004",
+      "text": "množe i dele bez ostatka dvocifrene i trocifrene brojeve jednocifrenim",
+      "area": "numbers",
+      "code": "МАТ.ОО1.О.1.4",
+      "level": "basic",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-005",
+      "text": "rešavaju jednačine sa jednom operacijom u okviru prve hiljade",
+      "area": "numbers",
+      "code": "МАТ.ОО1.О.1.5",
+      "level": "basic",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-006",
+      "text": "čitaju, zapisuju i porede razlomke uz uslov $n \\leq 10$, prepoznaju njihov prikaz na slici i određuju deo celine (polovinu, trećinu … desetinu)",
+      "area": "numbers",
+      "code": "МАТ.ОО1.О.1.6",
+      "level": "basic",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-007",
+      "text": "daju imena geometrijskim objektima u ravni i u prostoru",
+      "area": "geometry",
+      "code": "МАТ.ОО1.О.1.7",
+      "level": "basic",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-008",
+      "text": "zapažaju i imenuju delove od kojih je sastavljen složen geometrijski objekat",
+      "area": "geometry",
+      "code": "МАТ.ОО1.О.1.8",
+      "level": "basic",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-009",
+      "text": "zapažaju međusobne odnose dva geometrijska objekta u ravni (paralelnost, normalnost, pripadnost)",
+      "area": "geometry",
+      "code": "МАТ.ОО1.О.1.9",
+      "level": "basic",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-010",
+      "text": "koriste jedinice za merenje dužine, mase, vremena i zapremine tečnosti, a dužine iskazuju pretvaranjem veće jedinice u manju",
+      "area": "geometry",
+      "code": "МАТ.ОО1.О.1.10",
+      "level": "basic",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-011",
+      "text": "ispravno upotrebljavaju matematičke simbole",
+      "code": "МАТ.ОО1.О.2.1",
+      "level": "basic",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-012",
+      "text": "ispituju kako su objekti u prostoru raspoređeni jedni u odnosu na druge",
+      "area": "geometry",
+      "code": "МАТ.ОО1.О.2.2",
+      "level": "basic",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-013",
+      "text": "geometrijske oblike crtaju lenjirom",
+      "area": "geometry",
+      "code": "МАТ.ОО1.О.2.3",
+      "level": "basic",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-014",
+      "text": "dužinu duži mere instrumentom za merenje, a površinu figure jedinicom mere koja nije standardna",
+      "area": "geometry",
+      "code": "МАТ.ОО1.О.2.4",
+      "level": "basic",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-015",
+      "text": "geometrijske objekte porede i svrstavaju ih prema osobinama",
+      "area": "geometry",
+      "code": "МАТ.ОО1.О.2.5",
+      "level": "basic",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-016",
+      "text": "iz matematičkog zahteva u jednostavnoj poznatoj situaciji zaključuju šta se od njih očekuje",
+      "code": "МАТ.ОО1.О.2.6",
+      "level": "basic",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-017",
+      "text": "pri matematičkim zahtevima u jednostavnoj poznatoj situaciji primenjuju jednostavne postupke (pravilo primenjuju direktno, izvode postupke koje znaju …)",
+      "code": "МАТ.ОО1.О.2.7",
+      "level": "basic",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-018",
+      "text": "proučavaju (analiziraju) date brojčane i druge podatke i zapažaju u njima pravilnost",
+      "area": "data",
+      "code": "МАТ.ОО1.О.2.8",
+      "level": "basic",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-019",
+      "text": "jednostavnu problemsku situaciju rešavaju uz izraz sa jednom računskom operacijom",
+      "area": "numbers",
+      "code": "МАТ.ОО1.О.3.1",
+      "level": "basic",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-020",
+      "text": "u okruženju određuju položaje objekata, njihove međusobne odnose i smer kretanja",
+      "area": "geometry",
+      "code": "МАТ.ОО1.О.3.2",
+      "level": "basic",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-021",
+      "text": "određuju mere i površinu dvodimenzionalnih objekata u okruženju, pri čemu za površinu koriste jedinice mere koje nisu standardne",
+      "area": "geometry",
+      "code": "МАТ.ОО1.О.3.3",
+      "level": "basic",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-022",
+      "text": "određeni iznos novca iskažu različitim apoenima i u jednostavnim situacijama računaju sa novcem",
+      "area": "numbers",
+      "code": "МАТ.ОО1.О.3.4",
+      "level": "basic",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-023",
+      "text": "čitaju podatke sa jednostavnijih grafikona, tabela i dijagrama koji se odnose na svakodnevne životne situacije",
+      "area": "data",
+      "code": "МАТ.ОО1.О.3.5",
+      "level": "basic",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-024",
+      "text": "koriste osobine prirodnih brojeva (paran, neparan, najveći, najmanji, prethodni, sledeći broj) i određuju sledeće članove započetog niza brojeva",
+      "area": "numbers",
+      "code": "МАТ.ОО1.С.1.1",
+      "level": "medium",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-025",
+      "text": "određuju mesnu vrednost cifre, a takođe i deseticu, stotinu i hiljadu najbližu datom broju",
+      "area": "numbers",
+      "code": "МАТ.ОО1.С.1.2",
+      "level": "medium",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-026",
+      "text": "rešavaju jednačine sa najviše dve operacije",
+      "area": "numbers",
+      "code": "МАТ.ОО1.С.1.3",
+      "level": "medium",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-027",
+      "text": "čitaju, zapisuju i porede razlomke $a/b$ gde je $a, b \\leq 10$ i $a \\leq b$, i to one koji imaju isti imenilac ili isti brojilac, i prepoznaju njihov prikaz na slici",
+      "area": "numbers",
+      "code": "МАТ.ОО1.С.1.4",
+      "level": "medium",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-028",
+      "text": "čitaju, zapisuju i porede decimalne zapise brojeva sa najviše dve decimale",
+      "area": "numbers",
+      "code": "МАТ.ОО1.С.1.4",
+      "level": "medium",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-029",
+      "text": "pri rešavanju zadataka koriste osobine geometrijskih objekata u ravni i prostoru (kvadrat, pravougaonik, trougao, krug, kvadar, kocka)",
+      "area": "geometry",
+      "code": "МАТ.ОО1.С.1.5",
+      "level": "medium",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-030",
+      "text": "mere za masu, vreme i zapreminu tečnosti pretvaraju iz većih mernih jedinica u manje",
+      "area": "geometry",
+      "code": "МАТ.ОО1.С.1.6",
+      "level": "medium",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-031",
+      "text": "određuju obim trougla, kvadrata i pravougaonika",
+      "area": "geometry",
+      "code": "МАТ.ОО1.С.1.7",
+      "level": "medium",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-032",
+      "text": "određuju površinu kvadrata, pravougaonika, kocke i kvadra",
+      "area": "geometry",
+      "code": "МАТ.ОО1.С.1.8",
+      "level": "medium",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-033",
+      "text": "zapažaju koje su figure podudarne, a koje simetrične",
+      "area": "geometry",
+      "code": "МАТ.ОО1.С.1.9",
+      "level": "medium",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-034",
+      "text": "iz teksta zadatka izdvajaju bitne podatke i na osnovu njih obrazuju odgovarajući matematički zapis",
+      "code": "МАТ.ОО1.С.2.1",
+      "level": "medium",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-035",
+      "text": "procenjuju da li je rešenje tačno (proveravaju način zaključivanja i tačnost izvedenih postupaka)",
+      "code": "МАТ.ОО1.С.2.2",
+      "level": "medium",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-036",
+      "text": "o matematičkom zahtevu u poznatoj situaciji donose i formulišu zaključke, služeći se matematičkim jezikom",
+      "code": "МАТ.ОО1.С.2.3",
+      "level": "medium",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-037",
+      "text": "rešavanje problema svode na rešavanje manjih celina",
+      "code": "МАТ.ОО1.С.2.4",
+      "level": "medium",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-038",
+      "text": "zapažaju različite vrste uglova i crtaju ih",
+      "area": "geometry",
+      "code": "МАТ.ОО1.С.2.5",
+      "level": "medium",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-039",
+      "text": "konstruišu kvadrat, pravougaonik i trougao kad su date dužine stranica, i kružnicu datog poluprečnika",
+      "area": "geometry",
+      "code": "МАТ.ОО1.С.2.6",
+      "level": "medium",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-040",
+      "text": "pri izvođenju zaključaka o osobinama kocke i kvadra koriste njihove mreže",
+      "area": "geometry",
+      "code": "МАТ.ОО1.С.2.7",
+      "level": "medium",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-041",
+      "text": "dopunjuju dati crtež tako da figura koju dobiju bude simetrična u odnosu na datu pravu, i određuju osu simetrije",
+      "area": "geometry",
+      "code": "МАТ.ОО1.С.2.8",
+      "level": "medium",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-042",
+      "text": "radeći samostalno ili sa vršnjacima, šire svoja matematička znanja",
+      "code": "МАТ.ОО1.С.2.9",
+      "level": "medium",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-043",
+      "text": "pri rešavanju jednostavnih problemskih situacija koriste matematički jezik i simbole i obrazuju matematički zapis",
+      "code": "МАТ.ОО1.С.3.1",
+      "level": "medium",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-044",
+      "text": "mere dužinu, a rezultat merenja zapisuju prirodnim brojevima ili brojevima u decimalnom zapisu",
+      "area": "geometry",
+      "code": "МАТ.ОО1.С.3.2",
+      "level": "medium",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-045",
+      "text": "u jednostavnim situacijama koriste merne jedinice za vreme, masu, zapreminu tečnosti i dužinu i porede date veličine",
+      "area": "geometry",
+      "code": "МАТ.ОО1.С.3.3",
+      "level": "medium",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-046",
+      "text": "u složenijim situacijama računaju sa novcem",
+      "area": "numbers",
+      "code": "МАТ.ОО1.С.3.4",
+      "level": "medium",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-047",
+      "text": "date podatke prikazuju grafički i u tabelama i prevode ih iz jednog prikaza u drugi",
+      "area": "data",
+      "code": "МАТ.ОО1.С.3.5",
+      "level": "medium",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-048",
+      "text": "podatke prikazane grafički ili tabelarno koriste pri rešavanju jednostavnih situacija",
+      "area": "data",
+      "code": "МАТ.ОО1.С.3.6",
+      "level": "medium",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-049",
+      "text": "u okruženju zapažaju simetričnost i podudarnost objekata",
+      "area": "geometry",
+      "code": "МАТ.ОО1.С.3.7",
+      "level": "medium",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-050",
+      "text": "računaju brojevnu vrednost izraza sa više operacija, poštujući redosled (prioritet) operacija",
+      "area": "numbers",
+      "code": "МАТ.ОО1.Н.1.1",
+      "level": "advanced",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-051",
+      "text": "problemske zadatke rešavaju primenom osobina prirodnih brojeva i operacija (uključujući deljivost i sadržavanje)",
+      "area": "numbers",
+      "code": "МАТ.ОО1.Н.1.2",
+      "level": "advanced",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-052",
+      "text": "rešavaju nejednačine sa jednom operacijom",
+      "area": "numbers",
+      "code": "МАТ.ОО1.Н.1.3",
+      "level": "advanced",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-053",
+      "text": "mere za površinu i zapreminu pretvaraju iz većih mernih jedinica u manje",
+      "area": "geometry",
+      "code": "МАТ.ОО1.Н.1.4",
+      "level": "advanced",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-054",
+      "text": "računaju obim i površinu složenih figura u ravni",
+      "area": "geometry",
+      "code": "МАТ.ОО1.Н.1.5",
+      "level": "advanced",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-055",
+      "text": "računaju zapreminu kocke i kvadra",
+      "area": "geometry",
+      "code": "МАТ.ОО1.Н.1.6",
+      "level": "advanced",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-056",
+      "text": "pretvaraju mere za dužinu, masu, vreme i zapreminu tečnosti",
+      "area": "geometry",
+      "code": "МАТ.ОО1.Н.1.7",
+      "level": "advanced",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-057",
+      "text": "sabiraju i oduzimaju razlomke $a/b$ gde je $a, b \\leq 10$ i $a \\leq b$, a koji imaju isti imenilac",
+      "area": "numbers",
+      "code": "МАТ.ОО1.Н.1.8",
+      "level": "advanced",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-058",
+      "text": "sabiraju i oduzimaju brojeve u decimalnom zapisu koji imaju isti broj decimala (na primer $1{,}23 + 2{,}54$ ili $3{,}59 - 1{,}25$)",
+      "area": "numbers",
+      "code": "МАТ.ОО1.Н.1.9",
+      "level": "advanced",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-059",
+      "text": "računaju deo $a/b$ ($b \\leq 10$, $a < b$) neke celine",
+      "area": "numbers",
+      "code": "МАТ.ОО1.Н.1.10",
+      "level": "advanced",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-060",
+      "text": "u složenijim situacijama obrazuju matematički zapis na osnovu podataka datih tekstom i vizuelno",
+      "code": "МАТ.ОО1.Н.2.1",
+      "level": "advanced",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-061",
+      "text": "objašnjavaju način na koji su zaključivali, po potrebi uz šeme, grafičke prikaze, crteže i modele",
+      "code": "МАТ.ОО1.Н.2.2",
+      "level": "advanced",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-062",
+      "text": "ispituju koliko je rešenje logično s obzirom na prirodu problema",
+      "code": "МАТ.ОО1.Н.2.3",
+      "level": "advanced",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-063",
+      "text": "zaključke izvode povezujući znanja o geometrijskim objektima, merenju i računskim operacijama",
+      "code": "МАТ.ОО1.Н.2.4",
+      "level": "advanced",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-064",
+      "text": "digitalne alate koriste za nalaženje i predstavljanje rešenja",
+      "code": "МАТ.ОО1.Н.2.5",
+      "level": "advanced",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-065",
+      "text": "realistične problemske situacije iz različitih oblasti (ekologija, zdravlje, kultura, finansije, preduzetništvo …) modeluju matematički",
+      "code": "МАТ.ОО1.Н.3.1",
+      "level": "advanced",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-066",
+      "text": "primenjuju geometrijske metode rešavanja zadataka (metod duži, metod pravougaonika …)",
+      "area": "geometry",
+      "code": "МАТ.ОО1.Н.3.2",
+      "level": "advanced",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-067",
+      "text": "u složenijim situacijama koriste merne jedinice za vreme, masu, zapreminu tečnosti i dužinu i porede date veličine",
+      "area": "geometry",
+      "code": "МАТ.ОО1.Н.3.3",
+      "level": "advanced",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-068",
+      "text": "koriste procenu pri merenju, računanju i rešavanju problemskih zadataka",
+      "code": "МАТ.ОО1.Н.3.4",
+      "level": "advanced",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-069",
+      "text": "zaključke izvode koristeći podatke prikazane grafički ili tabelarno i upoređujući ih",
+      "area": "data",
+      "code": "МАТ.ОО1.Н.3.5",
+      "level": "advanced",
+      "kind": "cycle"
+    },
+    {
+      "id": "g1-2027-070",
+      "text": "određuje međusobni položaj predmeta i bića, kao i njihov položaj u odnosu na tlo",
+      "area": "geometry",
+      "unit": "Geometrija",
+      "kind": "grade"
+    },
+    {
+      "id": "g1-2027-071",
+      "text": "poredi predmete i bića prema veličini",
+      "area": "geometry",
+      "unit": "Geometrija",
+      "kind": "grade"
+    },
+    {
+      "id": "g1-2027-072",
+      "text": "određuje smer kretanja predmeta i bića",
+      "area": "geometry",
+      "unit": "Geometrija",
+      "kind": "grade"
+    },
+    {
+      "id": "g1-2027-073",
+      "text": "uočava geometrijske oblike na predmetima iz neposredne okoline i imenuje ih",
+      "area": "geometry",
+      "unit": "Geometrija",
+      "kind": "grade"
+    },
+    {
+      "id": "g1-2027-074",
+      "text": "imenuje geometrijska tela i figure",
+      "area": "geometry",
+      "unit": "Geometrija",
+      "kind": "grade"
+    },
+    {
+      "id": "g1-2027-075",
+      "text": "grupiše predmete i bića koja imaju zajedničku osobinu",
+      "area": "geometry",
+      "unit": "Geometrija",
+      "kind": "grade"
+    },
+    {
+      "id": "g1-2027-076",
+      "text": "sastavlja figuru od oblika koje poznaje i rastavlja je nazad na te oblike",
+      "area": "geometry",
+      "unit": "Geometrija",
+      "kind": "grade"
+    },
+    {
+      "id": "g1-2027-077",
+      "text": "razlikuje krivu, pravu i izlomljenu liniju, kao i liniju koja je zatvorena od one koja je otvorena",
+      "area": "geometry",
+      "unit": "Geometrija",
+      "kind": "grade"
+    },
+    {
+      "id": "g1-2027-078",
+      "text": "određuje gde se tačka nalazi u odnosu na liniju",
+      "area": "geometry",
+      "unit": "Geometrija",
+      "kind": "grade"
+    },
+    {
+      "id": "g1-2027-079",
+      "text": "lenjirom crta pravu liniju i duž",
+      "area": "geometry",
+      "unit": "Geometrija",
+      "kind": "grade"
+    },
+    {
+      "id": "g1-2027-080",
+      "text": "broji unapred i unazad, pa i tako što neke brojeve pri brojanju preskoči",
+      "area": "numbers",
+      "unit": "Brojevi",
+      "kind": "grade"
+    },
+    {
+      "id": "g1-2027-081",
+      "text": "čita, zapisuje i poredi brojeve prve stotine i slaže ih po veličini",
+      "area": "numbers",
+      "unit": "Brojevi",
+      "kind": "grade"
+    },
+    {
+      "id": "g1-2027-082",
+      "text": "prikazuje brojeve prve stotine na brojevnoj pravoj",
+      "area": "numbers",
+      "unit": "Brojevi",
+      "kind": "grade"
+    },
+    {
+      "id": "g1-2027-083",
+      "text": "među datim brojevima određuje najveći i najmanji",
+      "area": "numbers",
+      "unit": "Brojevi",
+      "kind": "grade"
+    },
+    {
+      "id": "g1-2027-084",
+      "text": "koristi redne brojeve",
+      "area": "numbers",
+      "unit": "Brojevi",
+      "kind": "grade"
+    },
+    {
+      "id": "g1-2027-085",
+      "text": "razlikuje parne od neparnih brojeva",
+      "area": "numbers",
+      "unit": "Brojevi",
+      "kind": "grade"
+    },
+    {
+      "id": "g1-2027-086",
+      "text": "za dati broj određuje prethodnik i sledbenik",
+      "area": "numbers",
+      "unit": "Brojevi",
+      "kind": "grade"
+    },
+    {
+      "id": "g1-2027-087",
+      "text": "koristi pojmove sabirak, zbir, umanjenik, umanjilac i razlika",
+      "area": "numbers",
+      "unit": "Brojevi",
+      "kind": "grade"
+    },
+    {
+      "id": "g1-2027-088",
+      "text": "sabira i oduzima dva jednocifrena broja, a postupak pritom ne zapisuje",
+      "area": "numbers",
+      "unit": "Brojevi",
+      "kind": "grade"
+    },
+    {
+      "id": "g1-2027-089",
+      "text": "sabira i oduzima brojeve do $100$ bez prelaska preko desetice",
+      "area": "numbers",
+      "unit": "Brojevi",
+      "kind": "grade"
+    },
+    {
+      "id": "g1-2027-090",
+      "text": "rastavlja broj na sabirke i primenjuje zamenu mesta i združivanje sabiraka da bi računanje bilo lakše",
+      "area": "numbers",
+      "unit": "Brojevi",
+      "kind": "grade"
+    },
+    {
+      "id": "g1-2027-091",
+      "text": "u jednakostima sa jednom operacijom otkriva nepoznati broj",
+      "area": "numbers",
+      "unit": "Brojevi",
+      "kind": "grade"
+    },
+    {
+      "id": "g1-2027-092",
+      "text": "rešava tekstualni zadatak sa jednom operacijom",
+      "area": "numbers",
+      "unit": "Brojevi",
+      "kind": "grade"
+    },
+    {
+      "id": "g1-2027-093",
+      "text": "razlikuje novčane apoene do $100$ dinara i poredi njihovu vrednost",
+      "area": "numbers",
+      "unit": "Brojevi",
+      "kind": "grade"
+    },
+    {
+      "id": "g1-2027-094",
+      "text": "zapaža pravilo u započetom nizu i određuje njegov sledeći član",
+      "area": "numbers",
+      "unit": "Brojevi",
+      "kind": "grade"
+    },
+    {
+      "id": "g1-2027-095",
+      "text": "čita i koristi podatke prikazane tabelarno ili grafički (stubičasti dijagram i slikovni dijagram)",
+      "area": "numbers",
+      "unit": "Brojevi",
+      "kind": "grade"
+    },
+    {
+      "id": "g1-2027-096",
+      "text": "meri dužinu jedinicom mere koja je zadata, a nije standardna",
+      "area": "geometry",
+      "unit": "Merenje i mere",
+      "kind": "grade"
+    },
+    {
+      "id": "g1-2027-097",
+      "text": "koristi matematički jezik i simbole",
+      "kind": "grade"
+    },
+    {
+      "id": "g1-2027-098",
+      "text": "iz teksta zadatka izdvaja bitne podatke i obrazuje odgovarajući matematički zapis",
+      "kind": "grade"
+    },
+    {
+      "id": "g1-2027-099",
+      "text": "rešava problemski zadatak iz realne situacije",
+      "kind": "grade"
+    },
+    {
+      "id": "g1-2027-100",
+      "text": "opisuje na koji je način zadatak rešen",
+      "kind": "grade"
+    },
+    {
+      "id": "g1-2027-101",
+      "text": "u matematičkim aktivnostima i pri rešavanju složenih zadataka sarađuje sa vršnjacima",
+      "kind": "grade"
+    }
+  ],
+  "notes": [
+    "Izvor za sve ishode i teme: Pravilnik o izmenama Pravilnika o planu nastave i učenja za prvi ciklus osnovnog obrazovanja i vaspitanja i programu nastave i učenja za prvi razred, br. 110-00-13/2026-07, objavljen u Prosvetnom glasniku 1/2026 od 26.2.2026, tačka 5; primenjuje se od školske 2027/28. Program matematike 1. razreda: ZUOV PDF str. 23–27; ELI konsolidovanog akta: https://pravno-informacioni-sistem.rs/eli/rep/pg/ministarstva/pravilnik/2026/1/5/reg. Pre uvođenja u repozitorijum ovaj akt treba upisati u data/curriculum/sources.json (koordinator).",
+    "Štampane strane glasnika poznate su samo za početak akta (tačka 5 počinje na odštampanoj strani 5); zato su sva polja „page” null, a položaj u izvoru nose verbatim_ref polja kroz ZUOV PDF strane. Preslikavanje „štampana = PDF + 4” je indikativno, nije provereno stranu po stranu.",
+    "МАТ.ОО1.О.1.6: formula razlomka je PRAZAN PROSTOR u objavljenom ZUOV PDF-u (str. 24; provereno tekstualnim slojem i Ghostscript rasterom 300 dpi); sadržaj formule NIJE pročitan ni sa jednog zvaničnog izvora. Hipoteza (netvrđenje): razlomak oblika n/10, po kontekstu „део целине (половину, трећину … десетину)” i po srodnom formulisanju u programima za 3. i 4. razred. Parafraza (id g1-2027-006) prenosi samo ograničenje $n \\leq 10$ koje u aktu stoji pored praznine i ne zavisi od tačnog oblika razlomka.",
+    "Duplikat koda u aktu: МАТ.ОО1.С.1.4 nose DVA različita ishoda — razlomci sa istim imeniocima ili brojiocima (id g1-2027-027) i decimalni zapisi sa najviše dve decimale (id g1-2027-028). Kod je kod oba zadržan tačno kako je objavljen.",
+    "Ispred koda МАТ.ОО1.Н.1.10 akt doslovno nosi „– 0150МАТ.ОО1.Н.1.10.” (strani „0150” je očigledna greška akta, vidljiva i u tekstualnom sloju i na rasteru 300 dpi str. 25); kod je u nacrtu normalizovan na МАТ.ОО1.Н.1.10 (id g1-2027-059).",
+    "Zbir u izvodu se ne slaže sa sopstvenim popisom: izvod navodi „srednji 25 unosa (10+9+7)” i „ukupno 68 unosa / 67 jedinstvenih kodova”, ali lista u izvodu ima 10+9+7 = 26 srednjih unosa i ukupno 69 unosa sa 68 jedinstvenih kodova (osnovnih 23, srednjih 26, naprednih 20). Nacrt prenosi kompletan popis izvoda: 69 kodiranih ciklusnih ishoda.",
+    "Oblasti А/Г/С (brojevi i algebra; geometrija i merenje; obrada podataka i slučajnost) NE VAŽE za prvi razred: kodovi МАТ.ОО1… nemaju slovo oblasti, a razredne teme su stare tri (ГЕОМЕТРИЈА, БРОЈЕВИ, МЕРЕЊЕ И МЕРЕ). Slovo oblasti postoji samo u kodovima ciklusnih ishoda petog razreda (МАТ.А|Г|С.ОО…).",
+    "Oblasti tema preslikane kao u izdanju g1-2026: Geometrija → geometry, Brojevi → numbers, Merenje i mere → geometry. Čitanje tabela i dijagrama (id g1-2027-095) vraćeno je na numbers/Brojevi po presedanu iz 2026, mada bi se moglo mapirati i na data.",
+    "area za ciklusne ishode NIJE objavljena (act ne vezuje ciklusne ishode za oblasti ni za razredne teme): popunjena je zaključivanjem iz sadržaja repo slugom, a null tamo gde je ishod opšti procesni; unit je null za sve ciklusne ishode. Opšti razredni ishodi (ids g1-2027-097–101) takođe imaju area/unit null.",
+    "Kodirani ishodi su ishodi CIKLUSA (kraj prvog ciklusa, tj. kraja 4. razreda), objavljeni u množini, pa su i parafraze u množini. Razredni ishodi (kraj 1. razreda) parafrairani su u jednom, kao u izdanju g1-2026. Program 1. razreda NEMA „Разраду СПК1” (raščanjene pod-ishode), za razliku od programa 5. razreda.",
+    "Nazivi tema se ne poklapaju u potpunosti između tabele tema i predloženog redosleda realizacije: tabela kaže „Тачка, линија и дуж” i „Бројеви од 0 до 20”, a redosled „Линије” i „Бројеви до 10 и број 0, сабирање и одузимање у блоку бројева до 10”; obe varijante su doslovno iz akta.",
+    "Predloženi redosled realizacije tema (parafraza, ZUOV PDF str. 26): 1. Geometrija — položaj i veličina predmeta i bića, tela, figure; 2. Brojevi do 10 i broj 0, sabiranje i oduzimanje do 10; 3. Geometrija — linije; 4. Brojevi do 20, sabiranje i oduzimanje do 20; 5. Merenje i mere; 6. Brojevi do 100, sabiranje i oduzimanje do 100 (bez prelaska desetice).",
+    "Fond časova matematike se ne menja: 5 nedeljno / 180 godišnje; po temama: Geometrija 27, Brojevi 146, Merenje i mere 7 (zbir 180).",
+    "Doslovne osobenosti originala (u citatima ih ne ispravljati; parafraza ih ne prenosi): tačka-zapeta na kraju ishoda МАТ.ОО1.О.1.8; doslovna greška „користи математики језик и симболе” u razrednom ishodu (id g1-2027-097); latinična slova unutar ćiriličkog teksta („Kористе”, „Mерење и мере (7)”, latinično O u pojedinim kodovima). Mesovita pisma u kodovima u nacrtu su normalizovana na ćirilicu jer su kodovi identifikatori koji se prenose kako su objavljeni.",
+    "Verbatim tekst akta ne sme ući u repozitorijum; repozitorijum dobija samo ovakve parafraze sa pokazivačem na akt i stranu (pravilo u data/curriculum/sources.json). Ovaj nacrt ostaje u git-ignoriranom _work/."
+  ]
+}

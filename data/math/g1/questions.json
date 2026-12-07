@@ -1983,8 +1983,8 @@
     "prompt": "Na brojevnoj pravoj označen je broj $60$. Broji unazad: prvo četiri broja, pa još tri. Na kom broju staješ? Upiši broj.",
     "figure": {
       "kind": "numberline",
-      "alt": "Brojevna prava na kojoj su upisani brojevi od 55 do 65, a tačka stoji iznad broja 60.",
-      "min": 55,
+      "alt": "Brojevna prava na kojoj su upisani brojevi od 50 do 65, a tačka stoji iznad broja 60.",
+      "min": 50,
       "max": 65,
       "marks": [
         60

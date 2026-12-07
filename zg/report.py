@@ -196,7 +196,7 @@ def exam_tasks_line(corpus: Corpus) -> str:
     if not mapped:
         return ""
     years = len(mapped)
-    tasks = sum(len(tasks) for _, tasks in mapped)
+    tasks = sum(len(exam_year.tasks) for exam_year in mapped)
     return (
         f"Ispitni zadaci: {wording.count_word(years, 'godina', 'godine', 'godina')}, "
         f"{wording.count_word(tasks, 'zadatak', 'zadatka', 'zadataka')} mapirano"

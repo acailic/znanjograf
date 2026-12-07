@@ -583,7 +583,7 @@
           "label": "B"
         }
       ],
-      "alt": "Koordinatne ose od -6 do 6 na obe ose. Tačka B ima koordinate (-5, 2)."
+      "alt": "Koordinatne ose od -6 do 6 na obe ose. Tačka B stoji 5 polja levo od vertikalne ose i 2 polja iznad vodoravne ose."
     },
     "choices": [
       {
@@ -1082,7 +1082,7 @@
           "1,5"
         ]
       ],
-      "alt": "Tabela sa kolonama Brzina u km/h i Vreme u satima i 4 reda sa podacima. Brzina 30 km/h: vreme 4 sata. Brzina 40 km/h: vreme 3 sata. Brzina 60 km/h: vreme 2 sata. Brzina 80 km/h: vreme 1,5 sati."
+      "alt": "Tabela sa kolonama Brzina u km/h i Vreme u satima i 4 reda sa podacima. Brzina 30 km/h: vreme 4 sata. Brzina 40 km/h: vreme 3 sata. Brzina 60 km/h: vreme 2 sata. Brzina 80 km/h: vreme 1,5 sata."
     },
     "choices": [
       {

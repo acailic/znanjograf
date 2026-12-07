@@ -390,7 +390,7 @@ Ovaj fajl zapisuje odluku o tekstu ishoda (zašto se čuvaju kao parafraza) i sp
 | `url` | tekst | adresa teksta akta |
 | `retrieved` | tekst `YYYY-MM-DD` | dan preuzimanja |
 
-Nijedna komanda ne čita polja ovog fajla i nijedno pravilo ih ne proverava; dovoljno je da je valjan JSON. Oblik je dogovoren u planu (`docs/superpowers/plans/2026-11-26-faza-0-temelji.md`, odeljak C4) i tako je upisan unos za 1. razred, koji je ovde prikazan.
+Nijedna komanda ne čita polja ovog fajla i nijedno pravilo ih ne proverava; dovoljno je da je valjan JSON. Oblik je dogovoren u planu faze 0 temelja i tako je upisan unos za 1. razred, koji je ovde prikazan.
 
 ## 9. `curriculum/math/<izdanje>.json`
 

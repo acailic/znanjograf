@@ -28,6 +28,8 @@ Znanjograf je otvoreni skup podataka i statičan sajt koji za matematiku osnovne
 | Repo | `ZCodeProject/znanjograf`; javni `acailic/znanjograf` kad temelji prođu |
 | Tema | samo svetli „atlas" režim: papir, mastilo i jedan plavi akcenat; bez tamnog režima |
 
+Usklađeno 2026-12-07: tamni režim, koji je sajt imao ranije (dnevnik od 1. decembra tada kaže „tamna tema ostaje“), uklonila je prepravka sajta u „atlas“ (komit `f43b581`); sajt je od tada samo svetli, kao što kaže red „Tema“ iznad.
+
 ## 3. Utvrđene činjenice o nastavnom programu
 
 Izvor: `ZCodeProject/research/sr-math-curriculum/` (izveštaji agenata koji su čitali primarne PDF-ove i HTML tekstove, 2026-11-26).
@@ -44,7 +46,7 @@ Izvor: `ZCodeProject/research/sr-math-curriculum/` (izveštaji agenata koji su �
 ## 4. Raspored repozitorijuma
 
 ```
-README.md  README.cir.md (generisan)  README.en.md  CHANGELOG.md  CONTRIBUTING.md  AGENTS.md
+README.md  README.cir.md (generisan)  CHANGELOG.md  CONTRIBUTING.md  AGENTS.md
 LICENSE (MIT)  LICENSE-DATA (CC BY 4.0)
 docs/
   autorski-vodic.md        kako se pišu teme, grane i zadaci
@@ -68,6 +70,8 @@ site/                      izvor sajta (§12)
 tests/                     Python i Node testovi, fixtures/
 .github/workflows/ci.yml   ISSUE_TEMPLATE/
 ```
+
+Usklađeno 2026-12-07: `README.en.md` je skinut sa ovog spiska — engleski README ne postoji i nije bio planiran; jedini README je `README.md`, uz generisani `README.cir.md`.
 
 Izgrađeni sajt ide u `_site/` (ne verzionira se). Istražni izvodi i PDF-ovi ostaju van repozitorijuma.
 

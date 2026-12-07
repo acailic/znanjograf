@@ -261,7 +261,7 @@
     "topic": "mat-rotacija",
     "requires": "mat-centralna-simetrija-i-translacija",
     "strength": "soft",
-    "reason": "Rotacija za ukupno $180^\\circ$ deluje kao centralna simetrija i pomaže da se odrede krajnji položaji u oba zadatka; translacija menja početni položaj u q4, ali nisu potrebne složenije primene preslikavanja iz standardnih zadataka."
+    "reason": "Rotacija od ukupno $180^\\circ$ deluje kao centralna simetrija, pa centralna simetrija pomaže da se u oba zadatka odredi krajnji položaj tačke, a translacija samo pomera polazni položaj pre rotacije; potrebno je samo preslikavanje jedne tačke, što je osnovni nivo te teme."
   },
   {
     "topic": "mat-srednja-vrednost-medijana-i-mod",

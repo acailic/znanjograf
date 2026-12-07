@@ -874,7 +874,7 @@
     "topic": "mat-konstrukcija-kvadratnih-korena",
     "level": "standard",
     "type": "choice",
-    "prompt": "Na brojevnoj pravoj s jedinicom $1\\text{ cm}$ Lena je kroz tačku $2$ nacrtala normalu $n$. Od te tačke nanela je na $n$ šestarom duž od $1\\text{ cm}$, pa nadovezala duž od $2\\text{ cm}$, do tačke $B$. Spojila je $B$ s nulom i tu duž šestarom prenela na pravu, s iglom u tački $0$, nadesno. Koji iskaz o novoj tački na pravoj je tačan?",
+    "prompt": "Na brojevnoj pravoj s jedinicom $1\\text{ cm}$ Lena je kroz tačku $2$ nacrtala normalu $n$. Od te tačke nanela je na $n$ šestarom duž od $1\\text{ cm}$, pa je na kraj te duži, u istom pravcu po $n$, nadovezala duž od $2\\text{ cm}$, do tačke $B$. Spojila je $B$ s nulom i tu duž šestarom prenela na pravu, s iglom u tački $0$, nadesno. Koji iskaz o novoj tački na pravoj je tačan?",
     "choices": [
       {
         "id": "a",
@@ -2211,7 +2211,7 @@
     "topic": "mat-povrsina-kruga-isecka-i-prstena",
     "level": "standard",
     "type": "choice",
-    "prompt": "Staza je deo prstena između dve kružnice sa centrom $O$; unutrašnja ima poluprečnik $12$ m. Ravne ivice staze idu duž $OA$ i $OB$ do spoljašnje kružnice, a trougao $OAB$ ima površinu $200\\text{ m}^2$. Iz tačke $C$ na spoljašnjoj kružnici $A$ i $B$ se vide pod uglom od $135^\\circ$, a staza ide duž luka $AB$ kroz $C$. Kolika je dužina ograde oko staze i površina staze? (Uzmi $\\pi \\approx 3{,}14$.)",
+    "prompt": "Staza je deo prstena između dve kružnice s centrom $O$; unutrašnja ima poluprečnik $12$ m. Ravne ivice idu duž $OA$ i $OB$ do spoljašnje kružnice, a trougao $OAB$ ima površinu $200\\text{ m}^2$. Iz tačke $C$ na spoljašnjoj kružnici $A$ i $B$ se vide pod uglom $135^\\circ$, a staza ide duž luka $AB$ kroz $C$. Kolika je dužina ograde duž cele granice staze i površina staze? (Uzmi $\\pi\\approx 3{,}14$.)",
     "choices": [
       {
         "id": "a",

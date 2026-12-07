@@ -36,6 +36,7 @@ ENUMS: dict[str, frozenset[str]] = {
     "strength": frozenset({"hard", "soft"}),
     "match": frozenset({"exact", "partial"}),
     "outcome_level": frozenset({"basic", "medium", "advanced"}),
+    "outcome_kind": frozenset({"cycle", "grade"}),
     "source_kind": frozenset({"book", "toc"}),
 }
 
@@ -46,7 +47,7 @@ FIELDS: dict[str, set[str]] = {
     "question": {"id", "topic", "level", "type", "prompt", "figure", "choices", "answer", "check", "round_to", "explanation",
                  "points_to"},
     "choice": {"id", "text"},
-    "outcome": {"id", "text", "page", "code", "level", "area", "unit"},
+    "outcome": {"id", "text", "page", "code", "level", "area", "unit", "kind", "sub_outcomes"},
     "theme": {"name", "area", "hours", "content", "page"},
     "curriculum_ref": {"edition", "outcome", "match"},
     "publisher": {"id", "name"},
@@ -58,7 +59,9 @@ OPTIONAL: dict[str, set[str]] = {
     "edge": set(),
     "question": {"figure", "choices", "points_to", "round_to"},
     "choice": set(),
-    "outcome": {"code", "level", "area", "unit"},
+    # ``page`` may be left out where the printed page of the source is unknown; ``kind`` says whether
+    # the outcome ends a grade or a cycle (a grade outcome, when absent).
+    "outcome": {"code", "level", "area", "unit", "page", "kind", "sub_outcomes"},
     "theme": {"area", "hours", "content", "page"},
     "curriculum_ref": set(),
     "publisher": set(),
@@ -130,7 +133,7 @@ _ENUM_FIELDS = {
     "edge": {"strength": "strength"},
     "question": {"level": "level", "type": "type"},
     "curriculum_ref": {"match": "match"},
-    "outcome": {"level": "outcome_level", "area": "area"},
+    "outcome": {"level": "outcome_level", "kind": "outcome_kind", "area": "area"},
     "theme": {"area": "area"},
     "textbook_source": {"kind": "source_kind"},
 }
@@ -142,6 +145,7 @@ _STRUCTURE_FIELDS: dict[tuple[str, str], tuple[Predicate, str]] = {
     ("question", "points_to"): (_points_to, "mora biti rečnik „id ponude“ → id teme, s nepraznim vrednostima"),
     ("theme", "hours"): (_hours, "mora biti broj koji nije negativan"),
     ("theme", "content"): (_texts, "mora biti niz nepraznih tekstova"),
+    ("outcome", "sub_outcomes"): (_texts, "mora biti niz nepraznih tekstova"),
     ("textbook_mapping", "source"): (_is_dict, "mora biti objekat, pokazivač na izvor"),
 }
 

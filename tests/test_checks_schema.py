@@ -26,7 +26,8 @@ def examples() -> dict[str, dict]:
     raw = helpers.fixture_raw()
     question = helpers.question(raw, "mat-poredjenje-do-100-q3")
     question.update(figure={"kind": "numberline", "alt": "Brojevna prava od 0 do 100."}, round_to=2)
-    outcome = dict(raw.editions["g1-2026"]["outcomes"][0], code="M1", level="basic", unit="Brojevi")
+    outcome = dict(raw.editions["g1-2026"]["outcomes"][0], code="M1", level="basic", unit="Brojevi", kind="cycle",
+                   sub_outcomes=["čitaju i zapisuju brojeve", "porede ih po veličini"])
     return {
         "topic": helpers.topic(raw, ROOT),
         "edge": raw.edges[1][0],
@@ -73,7 +74,7 @@ def breakers() -> dict[str, dict]:
         "question": lambda raw: question(raw, "mat-sabiranje-do-10-q1").pop("prompt"),
         "choice": lambda raw: question(raw, "mat-geometrijski-oblici-q1")["choices"][0].pop("text"),
         "curriculum_ref": lambda raw: topic(raw)["curriculum"][0].pop("match"),
-        "outcome": lambda raw: raw.editions["g1-2026"]["outcomes"][0].pop("page"),
+        "outcome": lambda raw: raw.editions["g1-2026"]["outcomes"][0].pop("text"),
         "theme": lambda raw: raw.editions["g1-2026"]["themes"][0].pop("name"),
     }
     return {"unknown": unknown, "missing": missing}
@@ -163,6 +164,34 @@ class SchemaTest(unittest.TestCase):
         self.raw.editions["g2-2026"]["outcomes"][0].update(code="M2", level="medium", area="numbers", unit="Brojevi")
         self.assertEqual(self.codes(), set())
 
+    def test_outcome_page_may_be_left_out(self):
+        """An edition whose printed pages are unknown carries no ``page`` at all; ``null`` is not a page."""
+        outcome = self.raw.editions["g1-2026"]["outcomes"][0]
+        outcome.pop("page")
+        self.assertEqual(self.codes(), set())
+        outcome["page"] = None
+        self.assertEqual(self.codes(), {"V2-type"})
+
+    def test_outcome_kind_names_the_cycle_or_the_grade(self):
+        outcome = self.raw.editions["g1-2026"]["outcomes"][0]
+        for kind in ("cycle", "grade"):
+            with self.subTest(kind=kind):
+                self.raw = helpers.fixture_raw()
+                self.raw.editions["g1-2026"]["outcomes"][0].update(kind=kind)
+                self.assertEqual(self.codes(), set())
+
+    def test_outcome_without_kind_is_fine(self):
+        """``kind`` says whether an outcome ends a grade or a cycle; where the program has no codes it may be left out."""
+        self.assertEqual(self.codes(), set())
+
+    def test_second_edition_of_the_same_grade(self):
+        """The 2027/28 programs add a second edition of grades 1 and 5; nothing here assumes one edition per grade."""
+        edition = copy.deepcopy(self.raw.editions["g1-2026"])
+        edition["edition"], edition["applies_from"] = "g1-2027", "2027/28"
+        edition["outcomes"][0]["id"] = "g1-2027-001"
+        self.raw.editions["g1-2027"] = edition
+        self.assertEqual(self.codes(), set())
+
     # ----- V2: fields ---------------------------------------------------------------
 
     def test_unknown_field_on_every_kind(self):
@@ -206,6 +235,9 @@ class SchemaTest(unittest.TestCase):
             "edge reason as number": lambda p: p["edge"].update(reason=7),
             "edge strength as number": lambda p: p["edge"].update(strength=1),
             "outcome page as text": lambda p: p["outcome"].update(page="12"),
+            "outcome kind as number": lambda p: p["outcome"].update(kind=7),
+            "sub_outcomes as text": lambda p: p["outcome"].update(sub_outcomes="jedan ishod"),
+            "blank sub_outcome": lambda p: p["outcome"].update(sub_outcomes=["dobar ishod", " "]),
             "theme hours as text": lambda p: p["theme"].update(hours="27"),
             "theme content as text": lambda p: p["theme"].update(content="Brojevi do 10"),
         }
@@ -344,6 +376,7 @@ class SchemaTest(unittest.TestCase):
             "question type": lambda p: p["question"].update(type="tekst"),
             "curriculum match": lambda p: p["topic"]["curriculum"][0].update(match="lose"),
             "outcome level": lambda p: p["outcome"].update(level="težak"),
+            "outcome kind": lambda p: p["outcome"].update(kind="ishod"),
             "outcome area": lambda p: p["outcome"].update(area="logika"),
             "theme area": lambda p: p["theme"].update(area="logika"),
         }
@@ -466,7 +499,7 @@ class SchemaContractTest(unittest.TestCase):
             "edge": set(),
             "question": {"figure", "choices", "points_to", "round_to"},
             "choice": set(),
-            "outcome": {"code", "level", "area", "unit"},
+            "outcome": {"code", "level", "area", "unit", "page", "kind", "sub_outcomes"},
             "theme": {"area", "hours", "content", "page"},
             "curriculum_ref": set(),
             "publisher": set(),
@@ -477,7 +510,8 @@ class SchemaContractTest(unittest.TestCase):
             self.assertLessEqual(schema.REQUIRED[kind], schema.FIELDS[kind])
 
     def test_enums(self):
-        self.assertEqual(set(schema.ENUMS), {"area", "kind", "level", "type", "strength", "match", "outcome_level", "source_kind"})
+        self.assertEqual(set(schema.ENUMS), {"area", "kind", "level", "type", "strength", "match", "outcome_level",
+                                             "outcome_kind", "source_kind"})
         self.assertEqual(schema.ENUMS["area"], {"numbers", "geometry", "data"})
         self.assertEqual(schema.ENUMS["kind"], {"concept", "procedure", "problem", "reasoning"})
         self.assertEqual(schema.ENUMS["level"], {"basic", "standard"})
@@ -485,6 +519,7 @@ class SchemaContractTest(unittest.TestCase):
         self.assertEqual(schema.ENUMS["strength"], {"hard", "soft"})
         self.assertEqual(schema.ENUMS["match"], {"exact", "partial"})
         self.assertEqual(schema.ENUMS["outcome_level"], {"basic", "medium", "advanced"})
+        self.assertEqual(schema.ENUMS["outcome_kind"], {"cycle", "grade"})
         self.assertEqual(schema.ENUMS["source_kind"], {"book", "toc"})
 
     def test_id_patterns(self):

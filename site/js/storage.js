@@ -192,11 +192,10 @@ export function saveActivity(activity) {
 }
 
 function isPlan(value) {
-  return isRecord(value)
-    && Number.isInteger(value.grade)
-    && isTime(value.startedAt)
-    && isRecord(value.done)
-    && Object.values(value.done).every(isTime);
+  if (!isRecord(value) || !isTime(value.startedAt) || !isRecord(value.done) || !Object.values(value.done).every(isTime)) return false;
+  // One plan slot: either for a grade, or for the exam areas (marked `exam`, without a grade).
+  if (value.exam === true) return value.grade === undefined;
+  return Number.isInteger(value.grade);
 }
 
 /** The plan ({ grade, startedAt, done }) or null. Never throws. */

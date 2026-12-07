@@ -275,8 +275,9 @@ _HTML_TEXT = re.compile(
     r'|<div class="zg-wrap zg-draft"[^>]*>(.*?)</div>',
     re.S | re.I,
 )
-# Values a machine reads: ids, enums, option ids. ``edges``, ``points_to``, ``passed`` and ``passedEdges`` are lists of ids.
-_MACHINE_KEYS = frozenset({"id", "outcome", "edition", "area", "areas", "level", "kind", "type", "match", "answer", "strength", "subject", "edges", "symbol", "hours", "page", "applies_from", "passedEdges"})
+# Values a machine reads: ids, enums, option ids. ``edges``, ``points_to``, ``passed``, ``passedEdges``
+# and the ``topics`` of an exam-area map are lists of ids.
+_MACHINE_KEYS = frozenset({"id", "outcome", "edition", "area", "areas", "level", "kind", "type", "match", "answer", "strength", "subject", "edges", "symbol", "hours", "page", "applies_from", "passedEdges", "exam", "topics"})
 _SKIP_SUBTREES = frozenset({"points_to", "aliases", "curriculum", "passed"})
 
 

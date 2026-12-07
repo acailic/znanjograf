@@ -160,6 +160,13 @@ test("active days and the plan round-trip; a broken plan is ignored", () => {
   assert.deepEqual(loadPlan(), { grade: 4, startedAt: 10, done: { "mat-a": 11 } });
   storage.setItem(KEYS.plan, JSON.stringify({ grade: 4, startedAt: 10, done: { "mat-a": "soon" } }));
   assert.equal(loadPlan(), null, "a check-in that is not a time is not a plan");
+  // The exam plan of /zavrsni/ shares the one plan slot: marked `exam`, without a grade.
+  savePlan({ exam: true, startedAt: 10, done: {} });
+  assert.deepEqual(loadPlan(), { exam: true, startedAt: 10, done: {} });
+  storage.setItem(KEYS.plan, JSON.stringify({ exam: true, grade: 3, startedAt: 10, done: {} }));
+  assert.equal(loadPlan(), null, "a plan is either for a grade or for the exam, not both");
+  storage.setItem(KEYS.plan, JSON.stringify({ startedAt: 10, done: {} }));
+  assert.equal(loadPlan(), null, "a plan without a grade or the exam mark is not a plan");
   savePlan(null);
   assert.equal(storage.getItem(KEYS.plan), null);
 });

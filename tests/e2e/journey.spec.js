@@ -8,7 +8,7 @@
 // upfront.
 import { expect, test } from "@playwright/test";
 
-import { STORAGE_KEYS, expectations, watchConsole, zgKeys } from "./helpers.js";
+import { assertNoHorizontalOverflow, STORAGE_KEYS, expectations, plain, watchConsole, zgKeys } from "./helpers.js";
 import { runJourney } from "./journey.js";
 
 const expected = expectations();
@@ -50,5 +50,36 @@ test.describe("(g) uzak ekran", () => {
 
   test("na 360 px nijedan stran ture nema horizontalno prelivanje", async ({ page }) => {
     await runJourney(page, expected, "lat", { measure: true });
+  });
+});
+
+test.describe("(h) priprema za završni ispit", () => {
+  test.use({ viewport: { width: 360, height: 740 } });
+
+  // The page itself in both scripts, and one entry into the diagnostics of an
+  // exam area: the fragment names the scope, so the page offers one quick-start
+  // button for it.
+  test("na 360 px stranica /zavrsni/ radi u oba pisma i nema prelivanja", async ({ page }) => {
+    const problems = watchConsole(page);
+    const s = expected.strings;
+
+    await page.goto("/zavrsni/#pismo=lat");
+    await expect(page.locator("h1")).toHaveText(plain(s.lat["zavrsni.title"]));
+    await assertNoHorizontalOverflow(page, "zavrsni (lat)");
+    const firstArea = page.locator("[aria-labelledby^='zg-zavrsni-area-']");
+    await expect(firstArea.getByRole("link", { name: s.lat["zavrsni.area.diagnose"] }).first()).toBeVisible();
+    await firstArea.getByRole("link", { name: s.lat["zavrsni.area.diagnose"] }).first().click();
+    await expect(page.locator("[data-zg-quick]")).toBeVisible();
+    await expect(page.locator("section:has([data-zg-quick]) h2")).toHaveText(
+      plain(s.lat["diag.result.scope"]).replace("${scope}", plain(s.lat["diag.scope.exam"]).replace("${name}", "Brojevi i operacije sa njima")),
+    );
+
+    // The mirror shows the same page, translated by the build.
+    await page.goto("/cir/zavrsni/#pismo=cir");
+    await expect(page.locator("html")).toHaveAttribute("lang", "sr-Cyrl");
+    await expect(page.locator("h1")).toHaveText(s.cyr["zavrsni.title"]);
+    await assertNoHorizontalOverflow(page, "zavrsni (cyr)");
+
+    expect(problems, "the exam page must run without a console error").toEqual([]);
   });
 });

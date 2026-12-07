@@ -283,7 +283,12 @@ export function togglePlanDone(plan, topicId, now) {
   const done = { ...(isRecord(plan?.done) ? plan.done : {}) };
   if (isTime(done[topicId])) delete done[topicId];
   else done[topicId] = now;
-  return { grade: plan?.grade, startedAt: plan?.startedAt, done };
+  const out = { startedAt: plan?.startedAt, done };
+  // One plan slot: a grade plan names its grade, an exam plan keeps its `exam` mark;
+  // a plan carries only the keys it really has, so JSON keeps it that way too.
+  if (Number.isInteger(plan?.grade)) out.grade = plan.grade;
+  if (plan?.exam === true) out.exam = true;
+  return out;
 }
 
 // ----- an imported copy of the local data ----------------------------------------------------------

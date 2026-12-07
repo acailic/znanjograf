@@ -125,6 +125,29 @@ test("the legends of the map are groups, so that they may carry a name", () => {
   }
 });
 
+test("the exam preparation page names its areas, its plan days and its own state", () => {
+  const source = page("zavrsni.js");
+  // One h1 per screen, and it is the one the page moves the focus to.
+  const headings = [...source.matchAll(/<h1([^>]*)>/g)].filter((found) => has(found[1], "zg-title"));
+  assert.equal(headings.length, 1, "the page draws one h1");
+  assert.ok(has(headings[0][1], "data-zg-focus"), "the h1 does not take the focus");
+  assert.doesNotMatch(source, /<h[4-6][\s>]/, "a heading below the third level is back");
+
+  // Every area card is a section named by its own subtitle, and so is every plan day.
+  const area = tagWithClass(source, "zg-card zg-stack");
+  assert.match(area, /aria-labelledby="\$\{id\}"/);
+  assert.match(source, /id="\$\{id\}"/, "the subtitle of an area has no anchor of its own");
+  const day = tagWithClass(source, "zg-card zg-plan-day");
+  assert.match(day, /aria-labelledby="zg-zavrsni-retest"/);
+  assert.match(source, /id="zg-zavrsni-retest"/);
+  assert.match(source, /aria-labelledby="zg-zavrsni-day-\$\{day\.index\}"/, "a plan day has no name of its own");
+
+  // The per-area progress is a status, so a reader hears it change.
+  assert.match(source, /<p role="status">/);
+  const status = tagWithClass(source, "zg-hint");
+  assert.doesNotMatch(status, /role="status"/, "the loading hint is not the live region");
+});
+
 // The properties that survive when a browser or a reader takes the colours away: with strong contrast on,
 // the fill of a swatch or a node is replaced, but the style and the width of its border and its shape stay.
 const NON_COLOUR = ["border-style", "border-width", "border-radius", "stroke-dasharray", "stroke-width", "rx", "ry", "transform"];

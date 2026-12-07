@@ -1470,24 +1470,24 @@
     "topic": "mat-odnos-stranica-i-uglova",
     "level": "basic",
     "type": "choice",
-    "prompt": "Koje tri duži mogu biti stranice jednog trougla?",
+    "prompt": "Da li postoji trougao čije su stranice dugačke $7\\text{ cm}$, $10\\text{ cm}$ i $15\\text{ cm}$?",
     "choices": [
       {
         "id": "a",
-        "text": "$4\\text{ cm}$, $9\\text{ cm}$ i $13\\text{ cm}$"
+        "text": "Da."
       },
       {
         "id": "b",
-        "text": "$7\\text{ cm}$, $10\\text{ cm}$ i $15\\text{ cm}$"
+        "text": "Ne."
       },
       {
         "id": "c",
-        "text": "$6\\text{ cm}$, $8\\text{ cm}$ i $15\\text{ cm}$"
+        "text": "Ne može se proveriti."
       }
     ],
-    "answer": "b",
-    "check": "$7\\text{ cm}$, $10\\text{ cm}$ i $15\\text{ cm}$",
-    "explanation": "Zbir svake dve duži mora biti veći od treće. Ponuda a: $4 + 9 = 13$, a treća duž je upravo $13\\text{ cm}$, pa trougla nema. Ponuda c: $6 + 8 = 14 < 15$, zbir prve dve duži nije dovoljan, trougla opet nema. Ponuda b: $7 + 10 = 17 > 15$, a ostala dva zbira ($7 + 15$ i $10 + 15$) očigledno prolaze, pa ponuda b daje trougao."
+    "answer": "a",
+    "check": "Da.",
+    "explanation": "Zbir svake dve duži mora biti veći od treće. Najmanji zbir daju dve kraće stranice: $7 + 10 = 17 > 15$. Zbirovi s najdužom stranicom još su veći: $7 + 15 = 22 > 10$ i $10 + 15 = 25 > 7$. Sva tri uslova važe, pa trougao sa stranicama $7\\text{ cm}$, $10\\text{ cm}$ i $15\\text{ cm}$ postoji."
   },
   {
     "id": "mat-odnos-stranica-i-uglova-q3",

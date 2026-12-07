@@ -93,7 +93,7 @@
     "topic": "mat-mreza-i-povrsina-prave-prizme",
     "requires": "mat-povrsina-mnogougla",
     "strength": "soft",
-    "reason": "Površina mnogougla pomaže da se osnova kutije, petougao u obliku kućice, rastavi na pravougaonik i trougao, ali su sve mere date na slici, pa traženje skrivenih dužina iz standardnih zadataka te teme nije potrebno, a kvadratna osnova u drugom zadatku ne traži rastavljanje."
+    "reason": "Površina mnogougla pomaže u q3, gde se osnova prizme rastavlja na pravougaonik i trougao čije su dužine i visina date na slici, dok traženje skrivenih duži i uglova iz standardnih zadataka te teme nije potrebno."
   },
   {
     "topic": "mat-zapremina-prave-prizme",

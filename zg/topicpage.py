@@ -38,7 +38,7 @@ TOPIC_KEYS = (
     "area.numbers", "area.geometry", "area.data",
     "dash.kind.concept", "dash.kind.procedure", "dash.kind.reasoning", "dash.kind.problem",
     "topic.title", "topic.page.title", "topic.lead", "topic.prereqs", "topic.dependents", "topic.checks.none",
-    "topic.outcomes", "topic.licence", "topic.ai", "topic.open.map", "topic.open.diag",
+    "topic.outcomes", "map.detail.outcomes.edition", "topic.licence", "topic.ai", "topic.open.map", "topic.open.diag",
     "topic.hub.title", "topic.hub.lead", "topic.alias.title", "topic.alias.text", "topic.alias.one",
     "topic.share.title", "topic.share.text", "topic.share.copy",
 )
@@ -119,6 +119,8 @@ def _outcomes(topic: dict, corpus) -> list[dict]:
             "text": record.get("text") if isinstance(record, dict) else None,
             "page": record.get("page") if isinstance(record, dict) else None,
             "match": ref.get("match"),
+            "edition": edition_id,
+            "applies_from": edition.raw.get("applies_from") if edition is not None else None,
         })
     return found
 
@@ -149,7 +151,7 @@ def page_html(record: dict, names: dict[str, dict], labels: dict[str, str], scri
         links = _topic_links(record[key], names, text)
         if links:
             parts.append(f'<section><h2>{html.escape(labels[heading])}</h2>{links}</section>')
-    outcomes = _outcome_list(record["outcomes"], text)
+    outcomes = _outcome_list(record["outcomes"], text, labels)
     if outcomes:
         parts.append(f'<section><h2>{html.escape(labels["topic.outcomes"])}</h2>{outcomes}</section>')
     parts.append(_checks_html(record, labels))
@@ -273,10 +275,29 @@ def _topic_links(items: list[dict], names: dict[str, dict], text) -> str:
     return "<ul>" + "".join(links) + "</ul>"
 
 
-def _outcome_list(outcomes: list[dict], text) -> str:
-    items = [f'<li data-zg-math>{html.escape(text(outcome["text"]))}</li>'
-             for outcome in outcomes if outcome["text"]]
-    return "<ul>" + "".join(items) + "</ul>" if items else ""
+def _outcome_list(outcomes: list[dict], text, labels: dict) -> str:
+    """The outcomes in the order the topic names them, in groups by the program they come from:
+    a topic may name the edition that holds now and the one that applies from 2027/28."""
+    parts = []
+    for applies_from, group in _by_edition(outcomes):
+        if applies_from:
+            hint = fill_template(labels["map.detail.outcomes.edition"], {"year": html.escape(text(applies_from))})
+            parts.append(f'<p class="zg-hint">{hint}</p>')
+        items = [f'<li data-zg-math>{html.escape(text(outcome["text"]))}</li>' for outcome in group if outcome["text"]]
+        parts.append("<ul>" + "".join(items) + "</ul>")
+    return "".join(parts)
+
+
+def _by_edition(outcomes: list[dict]) -> list[tuple[str, list[dict]]]:
+    """Consecutive outcomes of the same program as ``(applies_from, group)``; a program without a year shares the group."""
+    groups: list[tuple[str, list[dict]]] = []
+    for outcome in outcomes:
+        year = outcome.get("applies_from") if isinstance(outcome.get("applies_from"), str) else ""
+        if groups and groups[-1][0] == year:
+            groups[-1][1].append(outcome)
+        else:
+            groups.append((year, [outcome]))
+    return groups
 
 
 def _share_html(record: dict, labels: dict[str, str], script: str, text, origin: str) -> str:

@@ -2,7 +2,8 @@
 // found and fixed, kept in place: the progress bar of a diagnosis is named, the
 // graph of a topic's surroundings is one landmark, the review sheet keeps the
 // order of its heading levels, their size, and its heading while it loads, the
-// skip link is hidden by its own height, and the legends of the map are groups.
+// skip link is hidden by its own height, the legends of the map are groups, and
+// a mastery state on the map carries a mark of its own beyond colour.
 // The two page modules start the page as soon as they are imported, so their
 // markup is read from the source. Nothing here depends on the order of
 // attributes, on where a line breaks, or on the order of style declarations.
@@ -122,4 +123,75 @@ test("the legends of the map are groups, so that they may carry a name", () => {
     assert.match(tag, /role="group"/, "a plain div may not carry aria-label");
     assert.match(tag, /aria-label="\$\{esc\(t\("map\.(legend|progress)\.title"\)\)\}"/);
   }
+});
+
+// The properties that survive when a browser or a reader takes the colours away: with strong contrast on,
+// the fill of a swatch or a node is replaced, but the style and the width of its border and its shape stay.
+const NON_COLOUR = ["border-style", "border-width", "border-radius", "stroke-dasharray", "stroke-width", "rx", "ry", "transform"];
+
+/** Every rule of the sheet as its selector and its declarations, whatever the selector names; comments are gone. */
+const rulesOf = (css) => [...css.replace(/\/\*[\s\S]*?\*\//g, " ").matchAll(/([^{}]+)\{([^{}]+)\}/g)].map((found) => {
+  const declarations = {};
+  for (const piece of found[2].split(";")) {
+    const at = piece.indexOf(":");
+    if (at > 0) declarations[piece.slice(0, at).trim().toLowerCase()] = piece.slice(at + 1).trim().toLowerCase();
+  }
+  return { selector: found[1].replace(/\s+/g, " "), declarations };
+});
+
+/** Whether the selector names the class as its own (so zg-swatch--mastered does not answer for ...-mastered-more). */
+const carriesClass = (selector, className) => new RegExp(`\\.${className}(?![\\w-])`).test(selector);
+
+/** The state's own declarations that do not speak of colour. */
+const shapeOf = (rules, className) => {
+  const shape = {};
+  for (const rule of rules.filter((rule) => carriesClass(rule.selector, className))) {
+    for (const [property, value] of Object.entries(rule.declarations)) {
+      if (NON_COLOUR.includes(property)) shape[property] = value;
+    }
+  }
+  return shape;
+};
+
+/** Every unordered pair of the list. */
+const pairs = (list) => list.flatMap((one, at) => list.slice(at + 1).map((other) => [one, other]));
+
+test("a mastery state keeps a mark of its own when colour is taken away", () => {
+  const css = rulesOf(read("site/css/zg.css"));
+  const view = read("site/js/graph-view.js");
+  const verdicts = (view.match(/const VERDICTS = \[([^\]]*)\]/) || [])[1]?.match(/\w+/g) || [];
+  assert.ok(verdicts.includes("mastered") && verdicts.includes("untested"), "the drawing does not name its states");
+
+  // The legend swatches (and the dots before topic names, which share their rules) each carry a shape of their own.
+  const swatchShape = {};
+  for (const verdict of verdicts) swatchShape[verdict] = shapeOf(css, `zg-swatch--${verdict}`);
+  for (const [one, other] of pairs(verdicts)) {
+    assert.notDeepEqual(swatchShape[one], swatchShape[other], `the swatches of ${one} and ${other} differ only in colour`);
+  }
+  for (const verdict of verdicts.filter((verdict) => verdict !== "untested")) {
+    assert.ok(Object.keys(swatchShape[verdict]).length > 0, `the swatch of ${verdict} has no mark beyond colour`);
+  }
+
+  // The nodes of the drawing: their corners come from the drawing itself, the rest of the shape from the sheet.
+  const corners = view.match(/const CORNER = \{([^}]*)\}/);
+  assert.ok(corners, "the drawing does not say which corner each state's node has");
+  const cornerOf = { untested: 8 };
+  for (const [, verdict, value] of corners[1].matchAll(/(\w+):\s*(\d+)/g)) cornerOf[verdict] = Number(value);
+  assert.match(view, /rx="\$\{CORNER\[verdict\] \?\? (\d+)\}"/, "the corner of a node does not come from its state");
+  const nodeShape = {};
+  for (const verdict of verdicts) {
+    nodeShape[verdict] = { ...shapeOf(css, `zg-node--${verdict}`), corner: String(cornerOf[verdict] ?? 8) };
+  }
+  for (const [one, other] of pairs(verdicts)) {
+    assert.notDeepEqual(nodeShape[one], nodeShape[other], `the nodes of ${one} and ${other} differ only in colour`);
+  }
+
+  // The two drawings agree: what a state looks like in the legend is what it looks like on the map.
+  for (const verdict of ["shaky", "inferred"]) {
+    assert.equal(Number.parseInt(swatchShape[verdict]["border-radius"], 10), cornerOf[verdict], `the corner of ${verdict} is not the same in the legend and on the map`);
+  }
+  assert.ok(swatchShape.mastered["border-width"] && nodeShape.mastered["stroke-width"], "mastered is not the thick one in both drawings");
+  assert.ok(swatchShape.weak["border-style"] && nodeShape.weak["stroke-dasharray"], "weak is not the dotted one in both drawings");
+  assert.equal(swatchShape.inferred["border-style"], "dashed", "inferred does not keep its broken edge in the legend");
+  assert.ok(nodeShape.inferred["stroke-dasharray"], "inferred does not keep its broken edge on the map");
 });

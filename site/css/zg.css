@@ -1288,9 +1288,15 @@ html::-webkit-scrollbar-thumb:hover {
   stroke-width: 3;
 }
 
+/* Colour alone never carries the verdict (WCAG 1.4.1): with strong contrast on, the fills are
+   replaced by the browser, so each state also owns a line or a corner of its own: mastered a
+   thick edge, shaky sharp corners, weak a dotted edge, inferred a broken edge and sharp
+   corners, untested the plain thin rectangle. The corners come from graph-view.js, the rest
+   from here, and the legend swatches below carry the same marks. */
 .zg-node--mastered rect {
   fill: var(--zg-ok-soft);
   stroke: var(--zg-ok);
+  stroke-width: 2.5;
 }
 
 .zg-node--shaky rect {
@@ -1301,6 +1307,7 @@ html::-webkit-scrollbar-thumb:hover {
 .zg-node--weak rect {
   fill: var(--zg-bad-soft);
   stroke: var(--zg-bad);
+  stroke-dasharray: 2 3;
 }
 
 .zg-node--inferred rect {
@@ -1334,9 +1341,10 @@ html::-webkit-scrollbar-thumb:hover {
   font-weight: 600;
 }
 
-/* The chain from a root to the selected topic stands out from the rest of the drawing. */
+/* The chain from a root to the selected topic stands out from the rest of the drawing; thicker than
+   any verdict, so that a chain node never borrows the thick edge that marks mastered. */
 .zg-node--chain rect {
-  stroke-width: 2.5;
+  stroke-width: 3;
 }
 
 .zg-edge--chain {
@@ -2921,28 +2929,35 @@ html::-webkit-scrollbar-thumb:hover {
   margin-right: 0.4rem;
 }
 
+/* Each verdict keeps a mark that survives strong contrast, where only edges remain: mastered is
+   the thick ring, shaky the square, weak the dotted ring, inferred the broken square, untested
+   the plain circle. The same marks are on the nodes of the map (see the zg-node rules above). */
 .zg-dot--mastered,
 .zg-swatch--mastered {
   border-color: var(--zg-ok);
   background: var(--zg-ok-soft);
+  border-width: 3px;
 }
 
 .zg-dot--shaky,
 .zg-swatch--shaky {
   border-color: var(--zg-warn);
   background: var(--zg-warn-soft);
+  border-radius: 2px;
 }
 
 .zg-dot--weak,
 .zg-swatch--weak {
   border-color: var(--zg-bad);
   background: var(--zg-bad-soft);
+  border-style: dotted;
 }
 
 .zg-dot--inferred,
 .zg-swatch--inferred {
   border-style: dashed;
   border-color: var(--zg-muted);
+  border-radius: 2px;
 }
 
 .zg-legend {

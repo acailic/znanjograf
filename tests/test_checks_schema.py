@@ -10,6 +10,7 @@ from zg.checks import schema
 from zg.corpus import Corpus
 from zg.issues import Issues
 from tests import helpers
+from tests.fixtures import raw as fixture_data
 
 ROOT = "mat-brojevi-do-10"  # grade 1; carries `root_reason` and two curriculum references
 
@@ -36,6 +37,8 @@ def examples() -> dict[str, dict]:
         "outcome": outcome,
         "theme": raw.editions["g1-2026"]["themes"][0],
         "curriculum_ref": helpers.topic(raw, ROOT)["curriculum"][0],
+        "exam_source": dict(fixture_data.EXAM_SOURCES[0]),
+        "exam_task": dict(fixture_data.EXAM_TASKS["zavrsni-2026"]["tasks"][0]),
     }
 
 
@@ -48,6 +51,8 @@ LOCATIONS = {
     "curriculum_ref": ("data/math/g1/topics.json", "mat-brojevi-do-10.curriculum[0]"),
     "outcome": ("data/curriculum/math/g1-2026.json", "g1-2026-001"),
     "theme": ("data/curriculum/math/g1-2026.json", "themes[0]"),
+    "exam_source": ("data/curriculum/sources.json", "exam_sources[0]"),
+    "exam_task": ("data/math/exam-tasks/zavrsni-2026.json", "tasks[0]"),
 }
 
 
@@ -67,6 +72,8 @@ def breakers() -> dict[str, dict]:
         "curriculum_ref": lambda raw: topic(raw)["curriculum"][0].update(napomena="x"),
         "outcome": lambda raw: raw.editions["g1-2026"]["outcomes"][0].update(opis="x"),
         "theme": lambda raw: raw.editions["g1-2026"]["themes"][0].update(boja="x"),
+        "exam_source": lambda raw: raw.sources["exam_sources"][0].update(napomena="x"),
+        "exam_task": lambda raw: raw.exam_tasks["zavrsni-2026"]["tasks"][0].update(tekst="x"),
     }
     missing = {
         "topic": lambda raw: topic(raw).pop("mastery"),
@@ -76,6 +83,8 @@ def breakers() -> dict[str, dict]:
         "curriculum_ref": lambda raw: topic(raw)["curriculum"][0].pop("match"),
         "outcome": lambda raw: raw.editions["g1-2026"]["outcomes"][0].pop("page"),
         "theme": lambda raw: raw.editions["g1-2026"]["themes"][0].pop("name"),
+        "exam_source": lambda raw: raw.sources["exam_sources"][0].pop("url"),
+        "exam_task": lambda raw: raw.exam_tasks["zavrsni-2026"]["tasks"][0].pop("level"),
     }
     return {"unknown": unknown, "missing": missing}
 
@@ -493,7 +502,8 @@ class SchemaContractTest(unittest.TestCase):
 
     def test_record_kinds_and_required_fields(self):
         self.assertEqual(set(schema.FIELDS), {"topic", "edge", "question", "choice", "outcome", "theme", "curriculum_ref",
-                                              "publisher", "textbook_mapping", "textbook_source", "exam_area"})
+                                              "publisher", "textbook_mapping", "textbook_source", "exam_area",
+                                              "exam_source", "exam_task"})
         self.assertEqual({kind: fields - schema.REQUIRED[kind] for kind, fields in schema.FIELDS.items()}, {
             "topic": {"root_reason"},
             "edge": set(),
@@ -506,13 +516,15 @@ class SchemaContractTest(unittest.TestCase):
             "textbook_mapping": {"edition", "page"},
             "textbook_source": set(),
             "exam_area": set(),
+            "exam_source": set(),
+            "exam_task": set(),
         })
         for kind in schema.FIELDS:
             self.assertLessEqual(schema.REQUIRED[kind], schema.FIELDS[kind])
 
     def test_enums(self):
         self.assertEqual(set(schema.ENUMS), {"area", "kind", "level", "type", "strength", "match", "outcome_level",
-                                             "outcome_kind", "source_kind"})
+                                             "outcome_kind", "source_kind", "exam_level", "exam_rule"})
         self.assertEqual(schema.ENUMS["area"], {"numbers", "geometry", "data"})
         self.assertEqual(schema.ENUMS["kind"], {"concept", "procedure", "problem", "reasoning"})
         self.assertEqual(schema.ENUMS["level"], {"basic", "standard"})
@@ -656,6 +668,17 @@ class ExamMapTest(unittest.TestCase):
         self.assertEqual(issues.codes(), {"V2-type"}, issues)
         self.assertEqual(issues[0].where, "areas[0]")
 
+    def test_dates_may_name_the_days_of_the_test(self):
+        issues = self.codes_after(lambda exam: exam.update(dates={"probni": "2027-03-19", "ispit": "2027-06-15"}))
+        self.assertEqual(issues.codes(), set(), issues)
+
+    def test_dates_of_wrong_shape_are_a_type_issue(self):
+        for dates in ("2027-03-19", {"probni": 7}, {"probni": "19. 3. 2027."}, {"probni": ""}):
+            with self.subTest(dates=dates):
+                issues = self.codes_after(lambda exam: exam.update(dates=dates))
+                self.assertEqual(issues.codes(), {"V2-type"}, issues)
+                self.assertEqual(issues[0].where, "dates")
+
     def test_load_errors_come_first_and_exams_load_from_disk(self):
         import json as json_module
         import tempfile
@@ -663,7 +686,7 @@ class ExamMapTest(unittest.TestCase):
         raw.exams = {self.EXAM_ID: self.exam_map()}
         with tempfile.TemporaryDirectory() as tmp:
             root = helpers.write_corpus(Path(tmp), raw)
-            (root / "data" / "math" / "exam").mkdir()
+            (root / "data" / "math" / "exam").mkdir(exist_ok=True)
             (root / "data" / "math" / "exam" / f"{self.EXAM_ID}.json").write_text(
                 json_module.dumps(self.exam_map(), ensure_ascii=False), encoding="utf-8")
             (root / "data" / "math" / "exam" / "polomljen.json").write_text("[{", encoding="utf-8")
@@ -674,3 +697,167 @@ class ExamMapTest(unittest.TestCase):
             [(issue.code, issue.path) for issue in issues],
             [("V1-json", "data/math/exam/polomljen.json")],
         )
+
+
+class ExamTasksTest(unittest.TestCase):
+    """Rule V14 and the V2 fields of the exam-task files (``data/math/exam-tasks/*.json``)."""
+
+    FILE_ID = "zavrsni-2026"
+    PATH = "data/math/exam-tasks/zavrsni-2026.json"
+
+    def codes_after(self, mutate=None):
+        raw = helpers.fixture_raw()
+        if mutate is not None:
+            mutate(raw.exam_tasks[self.FILE_ID])
+        issues = Issues()
+        schema.run(Corpus.from_raw("math", raw), issues)
+        return issues
+
+    def test_the_fixture_file_is_clean(self):
+        self.assertEqual(self.codes_after().codes(), set())
+
+    def test_a_year_before_2011_is_reported(self):
+        issues = self.codes_after(lambda record: record.update(year=2010))
+        self.assertEqual(issues.codes(), {"V14-year"}, issues)
+        self.assertEqual((issues[0].path, issues[0].where), (self.PATH, "year"))
+
+    def test_year_that_is_not_an_integer_is_a_type_issue(self):
+        for year in ("2026", 2026.0, None):
+            with self.subTest(year=year):
+                issues = self.codes_after(lambda record: record.update(year=year))
+                self.assertEqual(issues.codes(), {"V2-type"}, issues)
+
+    def test_a_source_that_is_not_https_is_reported(self):
+        issues = self.codes_after(lambda record: record.update(source="http://ceo.edu.rs/test.pdf"))
+        self.assertEqual(issues.codes(), {"V14-source-shape"}, issues)
+        self.assertEqual(issues[0].where, "source")
+
+    def test_a_source_missing_from_exam_sources_is_reported(self):
+        issues = self.codes_after(lambda record: record.update(source="https://ceo.edu.rs/wp-content/uploads/2023/06/drugi-test.pdf"))
+        self.assertEqual(issues.codes(), {"V14-source-unknown"}, issues)
+        self.assertEqual(issues[0].where, "source")
+
+    def test_a_source_that_matches_year_and_test_is_accepted(self):
+        raw = helpers.fixture_raw()
+        raw.sources["exam_sources"].append(
+            {"exam": "zavrsni", "year": 2025, "test": "redovni", "url": "https://ceo.edu.rs/wp-content/uploads/2025/06/2025_Matematika_Srpski.pdf",
+             "retrieved": "2026-12-07", "rule": "pointer"}
+        )
+        raw.exam_tasks["zavrsni-2025"] = dict(fixture_data.EXAM_TASKS[self.FILE_ID], year=2025,
+                                              source="https://ceo.edu.rs/wp-content/uploads/2025/06/2025_Matematika_Srpski.pdf")
+        issues = Issues()
+        schema.run(Corpus.from_raw("math", raw), issues)
+        self.assertEqual(issues.codes(), set(), issues)
+
+    def test_an_exam_that_no_map_names_is_reported(self):
+        issues = self.codes_after(lambda record: record.update(exam="zavrsni-2020"))
+        self.assertEqual(issues.codes(), {"V14-exam-unknown"}, issues)
+        self.assertEqual(issues[0].where, "exam")
+
+    def test_an_area_outside_the_exam_map_is_reported(self):
+        issues = self.codes_after(lambda record: record["tasks"][0].update(area="algebra"))
+        self.assertEqual(issues.codes(), {"V14-area-unknown"}, issues)
+        self.assertEqual((issues[0].where), "tasks[0]")
+
+    def test_a_task_number_out_of_range_is_reported(self):
+        for number in (0, 21):
+            with self.subTest(number=number):
+                issues = self.codes_after(lambda record: record["tasks"][0].update(task=number))
+                self.assertEqual(issues.codes(), {"V14-task-range"}, issues)
+
+    def test_a_task_number_used_twice_is_reported(self):
+        issues = self.codes_after(lambda record: record["tasks"][1].update(task=1))
+        self.assertEqual(issues.codes(), {"V14-task-duplicate"}, issues)
+        self.assertEqual(issues[0].where, "tasks[1]")
+
+    def test_a_task_topic_that_does_not_exist_is_reported(self):
+        issues = self.codes_after(lambda record: record["tasks"][0].update(topics=["mat-nepostoji"]))
+        self.assertEqual(issues.codes(), {"V14-topic-unknown"}, issues)
+        self.assertEqual(issues[0].where, "tasks[0]")
+
+    def test_a_topic_listed_twice_in_one_task_is_reported(self):
+        issues = self.codes_after(lambda record: record["tasks"][1].update(topics=["mat-geometrijski-oblici", "mat-geometrijski-oblici"]))
+        self.assertEqual(issues.codes(), {"V14-topic-duplicate"}, issues)
+
+    def test_topics_must_be_one_to_three_texts(self):
+        for topics in ([], ["a", "b", "c", "d"], ["mat-sabiranje-do-10", 5]):
+            with self.subTest(topics=topics):
+                issues = self.codes_after(lambda record: record["tasks"][0].update(topics=topics))
+                self.assertEqual(issues.codes(), {"V2-type"}, issues)
+
+    def test_an_unknown_header_field_is_reported_by_name(self):
+        issues = self.codes_after(lambda record: record.update(godina=2026))
+        self.assertEqual(issues.codes(), {"V2-unknown-field"}, issues)
+        self.assertEqual(issues[0].where, "godina")
+
+    def test_a_missing_header_field_is_reported(self):
+        issues = self.codes_after(lambda record: record.pop("test"))
+        self.assertEqual(issues.codes(), {"V2-missing-field"}, issues)
+        self.assertEqual(issues[0].where, self.FILE_ID)
+
+    def test_tasks_that_is_not_a_list_is_a_type_issue(self):
+        issues = self.codes_after(lambda record: record.update(tasks={"task": 1}))
+        self.assertEqual(issues.codes(), {"V2-type"}, issues)
+
+    def test_levels_come_from_the_official_scale(self):
+        issues = self.codes_after(lambda record: record["tasks"][0].update(level="srednji"))
+        self.assertEqual(issues.codes(), {"V4-enum"}, issues)
+        issues = self.codes_after(lambda record: record["tasks"][0].update(level="medium"))
+        self.assertEqual(issues.codes(), set(), issues)
+
+    def test_a_task_that_is_not_an_object_is_a_type_issue(self):
+        issues = self.codes_after(lambda record: record["tasks"].insert(0, 7))
+        self.assertEqual(issues.codes(), {"V2-type"}, issues)
+        self.assertEqual(issues[0].where, "tasks[0]")
+
+    def test_exam_tasks_load_from_disk(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            root = helpers.write_corpus(Path(tmp), helpers.fixture_raw())
+            corpus = Corpus.load("math", root=root)
+        self.assertEqual(set(corpus.exam_tasks), {self.FILE_ID})
+        self.assertEqual(corpus.exam_task_file[self.FILE_ID], self.PATH)
+
+
+class ExamSourcesTest(unittest.TestCase):
+    """The ``exam_sources`` list of ``data/curriculum/sources.json``: one pointer per exam test."""
+
+    PATH = "data/curriculum/sources.json"
+
+    def codes_after(self, mutate=None):
+        raw = helpers.fixture_raw()
+        if mutate is not None:
+            mutate(raw.sources)
+        issues = Issues()
+        schema.run(Corpus.from_raw("math", raw), issues)
+        return issues
+
+    def test_the_fixture_sources_are_clean(self):
+        self.assertEqual(self.codes_after().codes(), set())
+
+    def test_an_url_that_is_not_https_is_reported(self):
+        issues = self.codes_after(lambda sources: sources["exam_sources"][0].update(url="http://ceo.edu.rs/test.pdf"))
+        self.assertEqual(issues.codes(), {"V14-url-shape"}, issues)
+        self.assertEqual((issues[0].path, issues[0].where), (self.PATH, "exam_sources[0]"))
+
+    def test_exam_sources_that_is_not_a_list_is_a_type_issue(self):
+        issues = self.codes_after(lambda sources: sources.update(exam_sources={"url": "x"}))
+        self.assertEqual(issues.codes(), {"V2-type"}, issues)
+        self.assertEqual(issues[0].where, "exam_sources")
+
+    def test_an_entry_that_is_not_an_object_is_a_type_issue(self):
+        issues = self.codes_after(lambda sources: sources["exam_sources"].append("https://ceo.edu.rs/test.pdf"))
+        self.assertEqual(issues.codes(), {"V2-type"}, issues)
+        self.assertEqual(issues[0].where, "exam_sources[1]")
+
+    def test_the_rule_names_the_pointer_only_basis(self):
+        issues = self.codes_after(lambda sources: sources["exam_sources"][0].update(rule="verbatim"))
+        self.assertEqual(issues.codes(), {"V4-enum"}, issues)
+        issues = self.codes_after(lambda sources: sources["exam_sources"][0].update(rule="pointer"))
+        self.assertEqual(issues.codes(), set(), issues)
+
+    def test_without_exam_sources_a_pointer_cannot_be_verified(self):
+        """Provenance is the point: an exam-task file whose pointer is not in the book is unknown."""
+        issues = self.codes_after(lambda sources: sources.pop("exam_sources"))
+        self.assertIn("V14-source-unknown", issues.codes())
+        self.assertNotIn("V2-type", issues.codes(), issues)

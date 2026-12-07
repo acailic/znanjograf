@@ -254,10 +254,46 @@ TEXTBOOKS = {"rule": "pointer", "evidence": "Probni red nosi pokazivač na izvor
 
 UNMAPPED: dict[str, str] = {}
 
+# The exam-area map the exam-task files point at (see ExamMapTest): the same shape
+# as ``data/math/exam/zavrsni-2027.json``, small enough for the fixture.
+EXAM_MAP = {
+    "exam": "zavrsni-2027",
+    "areas": [
+        {"id": "brojevi", "name": "Brojevi i operacije sa njima",
+         "topics": ["mat-brojevi-do-10", "mat-sabiranje-do-10", "mat-sabiranje-do-20", "mat-sabiranje-do-100",
+                    "mat-poredjenje-do-100", "mat-oduzimanje-do-100", "mat-zadaci-sa-sabiranjem"]},
+        {"id": "geometrija", "name": "Geometrija", "topics": ["mat-geometrijski-oblici"]},
+    ],
+}
+
+EXAMS = {"zavrsni-2027": EXAM_MAP}
+
+# A pointer per exam test (rule V14): url only, never the text of a task.
+EXAM_SOURCES = [
+    {"exam": "zavrsni", "year": 2026, "test": "redovni",
+     "url": "https://ceo.edu.rs/wp-content/uploads/2026/06/1-2026_ZI_Matematika_Srpski_Test.pdf",
+     "retrieved": "2026-12-07", "rule": "pointer"},
+]
+
+# Task number, official area, official level and 1-3 topic ids; no task text anywhere.
+EXAM_TASKS = {
+    "zavrsni-2026": {
+        "exam": "zavrsni-2027",
+        "year": 2026,
+        "test": "redovni",
+        "source": "https://ceo.edu.rs/wp-content/uploads/2026/06/1-2026_ZI_Matematika_Srpski_Test.pdf",
+        "tasks": [
+            {"task": 1, "area": "brojevi", "level": "basic", "topics": ["mat-sabiranje-do-10"]},
+            {"task": 2, "area": "geometrija", "level": "medium", "topics": ["mat-geometrijski-oblici", "mat-sabiranje-do-100"]},
+        ],
+    },
+}
+
 SOURCES = {
     "rule": "paraphrase",
     "evidence": "Fixture corpus for tests; texts are written for this repository.",
     "acts": [],
+    "exam_sources": EXAM_SOURCES,
 }
 
 DIGRAPHS = {

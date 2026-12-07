@@ -678,6 +678,40 @@ test("the exam scope starts at the exit topics of one exam area", async (t) => {
   });
 });
 
+test("examExits weighs how often the real tests asked each exit", async (t) => {
+  // The word-problem exit is asked on the real tests more often than the subtraction exit,
+  // so it comes first although the learning order says otherwise.
+  const weighted = buildIndex(fixture.topics, fixture.edges, fixture.aliases, EXAM_AREAS, {
+    "mat-oduzimanje-do-100": { count: 2, years: [2024] },
+    "mat-zadaci-sa-sabiranjem": { count: 9, years: [2024, 2025, 2026] },
+  });
+
+  await t.test("the most-asked exit is offered first, then the rest in the learning order", () => {
+    assert.deepEqual(weighted.examExits("brojevi"), ["mat-zadaci-sa-sabiranjem", "mat-oduzimanje-do-100"]);
+  });
+
+  await t.test("a pupil who misses the most-asked exit is examined on it in the area's scope", () => {
+    const pupil = pupilKnowingAllBut(weighted, ["mat-zadaci-sa-sabiranjem"]);
+    const run = runSession({ ...examContext(fixture, "brojevi"), index: weighted }, pupil);
+    assert.ok(run.questions.some((step) => step.topicId === "mat-zadaci-sa-sabiranjem" && step.role === "scope"));
+    assert.notEqual(run.summary.counts.mastered, run.summary.counts.mastered + run.summary.counts.weak);
+    assert.equal(run.statuses.get("mat-zadaci-sa-sabiranjem"), STATUS.WEAK);
+  });
+
+  await t.test("equal weights leave the learning order", () => {
+    const tied = buildIndex(fixture.topics, fixture.edges, fixture.aliases, EXAM_AREAS, {
+      "mat-oduzimanje-do-100": { count: 3, years: [2024] },
+      "mat-zadaci-sa-sabiranjem": { count: 3, years: [2025] },
+    });
+    assert.deepEqual(tied.examExits("brojevi"), ["mat-oduzimanje-do-100", "mat-zadaci-sa-sabiranjem"]);
+  });
+
+  await t.test("without weights the learning order stands (bundles from before the exam tasks)", () => {
+    const plain = buildIndex(fixture.topics, fixture.edges, fixture.aliases, EXAM_AREAS);
+    assert.deepEqual(plain.examExits("brojevi"), ["mat-oduzimanje-do-100", "mat-zadaci-sa-sabiranjem"]);
+  });
+});
+
 test("the result lists the curriculum outcomes of the roots and the path", async (t) => {
   const curriculum = {
     [GOAL]: [{ edition: "g2-2026", outcome: "g2-2026-004", match: "exact" }],

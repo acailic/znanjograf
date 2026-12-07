@@ -1,8 +1,9 @@
 // graph.js — the index of the knowledge graph that the diagnostic engine walks.
 //
-// buildIndex(topics, edges, aliases) takes the shapes of the built
+// buildIndex(topics, edges, aliases, exam, weights) takes the shapes of the built
 // `podaci/index.*.json` and answers everything the engine asks about the graph:
-// the learning order, the exit topics of a grade, prerequisites and ancestors.
+// the learning order, the exit topics of a grade or of one exam area (weighed by
+// how often the real exam tests asked them), prerequisites and ancestors.
 // It mirrors zg.corpus.Corpus, so Python and the browser agree on the graph.
 // Pure data in, pure data out: no DOM, no storage, no fetch.
 
@@ -78,12 +79,13 @@ function reach(id, step) {
  * topics  [{id, grade, area, unit, kind, name}] in file order
  * edges   [[topic, requires, "hard" | "soft"]]
  * aliases {oldId: [id, …]}
- * exam    {exam, areas: [{id, name, topics}]} of an exam-area map, or null
+ * exam    {exam, dates?, areas: [{id, name, topics}]} of an exam-area map, or null
+ * weights {topicId: {count, years}} how often the real exam tests asked each topic, or null
  *
  * Throws Error("ZG_BAD_GRAPH: …") when an edge names an unknown topic or the
  * graph has a cycle; the `validate` gate keeps such data out of the build.
  */
-export function buildIndex(topics, edges, aliases = {}, exam = null) {
+export function buildIndex(topics, edges, aliases = {}, exam = null, weights = null) {
   const position = new Map(); // id → place in the file (the first occurrence wins)
   const gradeOf = new Map();
   const unitOf = new Map();
@@ -122,6 +124,11 @@ export function buildIndex(topics, edges, aliases = {}, exam = null) {
     if (area && typeof area.id === "string" && Array.isArray(area.topics)) {
       examAreas.set(area.id, new Set(area.topics.filter((id) => position.has(id))));
     }
+  }
+  // How often the real exam tests asked a topic; a topic without a number was never asked.
+  const examWeightOf = new Map();
+  for (const [id, weight] of Object.entries(weights && typeof weights === "object" ? weights : {})) {
+    if (weight && Number.isInteger(weight.count)) examWeightOf.set(id, weight.count);
   }
 
   const copy = (edgesOf) => edgesOf.map((edge) => ({ ...edge }));
@@ -166,11 +173,17 @@ export function buildIndex(topics, edges, aliases = {}, exam = null) {
       return topicIds.filter((id) => gradeOf.get(id) === grade && !dependents.get(id).some((edge) => gradeOf.get(edge.id) === grade));
     },
 
-    /** Topics of an exam area that no other topic of the same area requires, in learning order. */
+    /** Topics of an exam area that no other topic of the same area requires, the most-asked
+     *  on the real tests first, ties in learning order. */
     examExits(area) {
       const wanted = examAreas.get(area);
       if (!wanted) return [];
-      return topicIds.filter((id) => wanted.has(id) && !dependents.get(id).some((edge) => wanted.has(edge.id)));
+      const inOrder = topicIds.filter((id) => wanted.has(id) && !dependents.get(id).some((edge) => wanted.has(edge.id)));
+      // A stable sort by weight descending keeps the learning order among equals.
+      return inOrder
+        .map((id) => [id, examWeightOf.get(id) ?? 0])
+        .sort((a, b) => b[1] - a[1])
+        .map((entry) => entry[0]);
     },
 
     /** The current ids of an old one; `[id]` for a topic that exists; `[]` otherwise. */

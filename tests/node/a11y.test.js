@@ -168,6 +168,12 @@ test("the exam preparation page names its areas, its plan days and its own state
 
   // The per-area progress is a status, so a reader hears it change.
   assert.match(source, /<p role="status">/);
+
+  // How often a topic was on the real tests is a text badge next to its name, never a
+  // colour-only mark: the pill carries its sentence through strings.js.
+  assert.match(source, /zavrsni\.topic\.examTimes\.one/);
+  assert.match(source, /zavrsni\.topic\.examTimes\.many/);
+  assert.match(source, /esc\(t\(examTimesKey\(weight\.count\), \{ n: weight\.count, years: formatYears\(weight\.years\) \}\)\)/);
   const status = tagWithClass(source, "zg-hint");
   assert.doesNotMatch(status, /role="status"/, "the loading hint is not the live region");
 });

@@ -2,8 +2,11 @@
 // the five official areas of the mathematics test, each with its progress from the
 // stored verdicts and an entry into the diagnostics of that area (scope `exam`),
 // plus the plan toward the trial exam built from the weak topics of all five areas.
-// The dates and the points line are the facts verified on 7 December 2026 (see the
-// source lines the page itself shows); the exam-area map is data/math/exam/.
+// How many tasks an area carries and how often a topic was asked come from the
+// real tests of 2024-2026 (data/math/exam-tasks/, pointers in exam_sources), the
+// day of the trial exam from the dates of the exam map; the points line and the
+// facts around it are the ones verified on 7 December 2026 (the page shows the
+// source lines itself).
 
 import { esc, focusHeading, hrefTo, initCommon, renderError, renderLoading, t } from "../common.js";
 import { loadIndex } from "../data.js";
@@ -12,9 +15,6 @@ import { PLAN_DAYS, PLAN_LIMIT, DAY, buildPlan, dueEntries, formatDate, planOfOt
 import { weakTopics } from "../plan.js";
 import { KEYS, loadMastery, loadNotebook, loadPlan, savePlan } from "../storage.js";
 import { dotMarkup } from "../ui/mastery.js";
-
-// Tasks per area on the official test (specification of the 2025/26 cycle, verified 2026-12-07).
-const TASKS = { brojevi: 5, algebra: 5, geometrija: 5, merenje: 2, podaci: 3 };
 
 /**
  * The string for "n tasks on the test", by Serbian numeral government: 1 zadatak,
@@ -28,8 +28,34 @@ export function tasksKey(n) {
   if (last >= 2 && last <= 4 && (lastTwo < 12 || lastTwo > 14)) return "zavrsni.area.tasks.few";
   return "zavrsni.area.tasks.many";
 }
-// Friday, 19 March 2027, the day of the trial exam the plan leads to.
-const PROBNI = new Date(2027, 2, 19).getTime();
+
+/** The string for "n times on the tests": 1 put, otherwise puta (2-4, 5 and up, 11-14). */
+export function examTimesKey(n) {
+  const count = Number.isInteger(n) ? n : 0;
+  return count === 1 ? "zavrsni.topic.examTimes.one" : "zavrsni.topic.examTimes.many";
+}
+
+/**
+ * The years a topic was asked, as a run "2024-2026" when they follow one another,
+ * as a list "2024, 2026" when they do not.
+ */
+export function formatYears(years) {
+  const dash = "\u2013"; // the en dash of a year run, written as an escape to keep this file ASCII
+  const list = (Array.isArray(years) ? years : []).filter((year) => Number.isInteger(year)).sort((a, b) => a - b);
+  const runs = [];
+  let start = 0;
+  let previous = 0;
+  for (const year of list) {
+    if (start !== 0 && year === previous + 1) {
+      previous = year;
+      continue;
+    }
+    if (start !== 0) runs.push(start === previous ? `${start}` : `${start}${dash}${previous}`);
+    start = previous = year;
+  }
+  if (start !== 0) runs.push(start === previous ? `${start}` : `${start}${dash}${previous}`);
+  return runs.join(", ");
+}
 
 const STATUS_LABEL = { weak: "status.weak", shaky: "status.shaky" };
 
@@ -52,13 +78,33 @@ async function boot() {
   renderLoading(main);
   try {
     index = await loadIndex(script);
-    graph = buildIndex(index.topics, index.edges, index.aliases, index.exam);
+    graph = buildIndex(index.topics, index.edges, index.aliases, index.exam, index.examWeights);
     byId = new Map((index.topics || []).map((topic) => [topic.id, topic]));
   } catch (error) {
     renderError(main, error);
     return;
   }
   render();
+}
+
+/** Tasks of an area on the real tests, averaged over the mapped years, rounded; 0 without data. */
+function areaTaskCount(areaId) {
+  const average = index?.examAreaTasks?.[areaId];
+  return typeof average === "number" && Number.isFinite(average) && average > 0 ? Math.round(average) : 0;
+}
+
+/** The morning of the trial exam, from the dates of the exam map; null without a date. */
+function probniTime() {
+  const day = index?.exam?.dates?.probni;
+  if (typeof day !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(day)) return null;
+  const [year, month, date] = day.split("-").map(Number);
+  return new Date(year, month - 1, date).getTime();
+}
+
+/** How often a topic was on the real tests; null when it never was. */
+function examWeightOf(topicId) {
+  const weight = index?.examWeights?.[topicId];
+  return weight && Number.isInteger(weight.count) && weight.count > 0 ? weight : null;
 }
 
 /** The areas of the exam map the bundle carries, empty ones left out. */
@@ -83,9 +129,13 @@ function examTopics() {
 function topicItem(topic, verdicts) {
   const status = verdicts[topic.id]?.status;
   const badge = status && STATUS_LABEL[status] ? `<span class="zg-badge">${esc(t(STATUS_LABEL[status]))}</span>` : "";
+  const weight = examWeightOf(topic.id);
+  const onTests = weight
+    ? `<span class="zg-badge">${esc(t(examTimesKey(weight.count), { n: weight.count, years: formatYears(weight.years) }))}</span>`
+    : "";
   return `<li class="zg-plan-topic">
   <span class="zg-plan-topic-name">${dotMarkup(topic, { [topic.id]: status })}<a href="${esc(hrefTo("mapa/", { topic: topic.id }))}">${esc(topic.name)}</a></span>
-  ${badge}
+  ${badge}${onTests}
 </li>`;
 }
 
@@ -94,9 +144,10 @@ function areaMarkup(area, verdicts) {
   const id = `zg-zavrsni-area-${area.id}`;
   const weak = topics.filter((topic) => ["weak", "shaky"].includes(verdicts[topic.id]?.status)).length;
   const mastered = topics.filter((topic) => verdicts[topic.id]?.status === "mastered").length;
+  const tasks = areaTaskCount(area.id);
   return `<section class="zg-card zg-stack" aria-labelledby="${id}">
   <h2 class="zg-subtitle" id="${id}">${esc(area.name)}</h2>
-  <p class="zg-hint">${esc(t(tasksKey(TASKS[area.id] ?? 0), { n: TASKS[area.id] ?? 0 }))}</p>
+  ${tasks > 0 ? `<p class="zg-hint">${esc(t(tasksKey(tasks), { n: tasks }))}</p>` : ""}
   <p role="status">${esc(t("zavrsni.area.status", { done: mastered, total: topics.length, weak }))}</p>
   <div class="zg-actions"><a class="zg-btn zg-btn-primary" href="${esc(hrefTo("dijagnostika/", { exam: true, area: area.id }))}">${esc(t("zavrsni.area.diagnose"))}</a></div>
   <details class="zg-scope">
@@ -141,12 +192,13 @@ function planSection(chosen, stored, now) {
   const total = plan.days.reduce((sum, day) => sum + day.topics.length, 0);
   const done = plan.days.reduce((sum, day) => sum + day.topics.filter((topic) => topic.done).length, 0);
   const due = dueEntries(loadNotebook(), now).length;
-  const until = Math.ceil((PROBNI - new Date(new Date(now).setHours(0, 0, 0, 0)).getTime()) / DAY);
+  const probni = probniTime();
+  const until = probni === null ? null : Math.ceil((probni - new Date(new Date(now).setHours(0, 0, 0, 0)).getTime()) / DAY);
   const days = plan.days.map((day) => dayMarkup(day, live)).join("");
   return `<section class="zg-stack" aria-labelledby="zg-zavrsni-plan-title">
   <h2 class="zg-subtitle" id="zg-zavrsni-plan-title">${esc(t("zavrsni.plan.title"))}</h2>
   <p class="zg-hint">${esc(t("zavrsni.plan.lead"))}</p>
-  ${until >= 0 ? `<p class="zg-hint">${esc(t("zavrsni.plan.until", { n: until }))}</p>` : ""}
+  ${until !== null && until >= 0 ? `<p class="zg-hint">${esc(t("zavrsni.plan.until", { n: until, date: formatDate(probni) }))}</p>` : ""}
   ${chosen.length === 0 ? `<section class="zg-card zg-stack"><p>${esc(t("zavrsni.plan.empty"))}</p></section>` : `
   ${stored ? `<p class="zg-hint" role="status">${esc(t("zavrsni.plan.progress", { done, total }))}</p>` : `<section class="zg-card zg-stack">
     <p>${esc(t("zavrsni.plan.proposal", { n: chosen.length, max: Math.min(chosen.length, PLAN_LIMIT), days: PLAN_DAYS }))}</p>

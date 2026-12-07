@@ -303,7 +303,7 @@
     "topic": "mat-paralelogram-osobine-i-uslovi",
     "requires": "mat-cetvorougao-i-zbir-uglova",
     "strength": "soft",
-    "reason": "Zbir uglova četvorougla pomaže da se iz jednog ugla paralelograma nađe susedni, ali za to je dovoljan osnovni zadatak te teme, a zadatak s obimom ne koristi uglove."
+    "reason": "Zbir uglova četvorougla pomaže u q3, jer iz $\\angle A = \\angle C = 70^\\circ$ i $\\angle B = \\angle D$ sledi $\\angle B = (360^\\circ - 2 \\cdot 70^\\circ) : 2 = 110^\\circ$, ali nije potreban, jer se ugao uz teme $B$ dobija i kao dopuna ugla od $70^\\circ$ do $180^\\circ$, a zadatak s obimom ne koristi uglove."
   },
   {
     "topic": "mat-romb-pravougaonik-i-kvadrat",

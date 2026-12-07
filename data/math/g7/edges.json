@@ -92,8 +92,8 @@
   {
     "topic": "mat-pitagorina-teorema",
     "requires": "mat-kvadratni-koren",
-    "strength": "soft",
-    "reason": "Kvadratni koren pomaže da se stranica izrazi kao $\\sqrt{85}$ odnosno $\\sqrt{34}$, ali se obe vrednosti nalaze proverom kvadrata decimalnih kandidata, pa standardni zadaci te teme o proceni korena nisu potrebni."
+    "strength": "hard",
+    "reason": "Da bi izračunao nepoznatu stranicu pravouglog trougla ($AC = \\sqrt{85}$, odnosno $AB = \\sqrt{34}$) i zaokružio je na traženi broj decimala, učenik mora da proceni kvadratni koren broja koji nije potpun kvadrat, tražeći dva uzastopna decimalna broja čiji se kvadrati nalaze oko tog broja, a tu veštinu proveravaju standardni zadaci teme Kvadratni koren."
   },
   {
     "topic": "mat-konstrukcija-kvadratnih-korena",

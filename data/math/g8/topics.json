@@ -66,6 +66,7 @@
     "unit": "Tačka, prava i ravan",
     "kind": "concept",
     "name": "Tačka, prava i ravan u prostoru",
+    "root_reason": "Odnose tačaka, prava i ravni u prostoru tema utvrđuje rečima, kroz zajedničke tačke, pa joj nijedna ranija tema nije potrebna.",
     "summary": "Prava leži u ravni ako ima dve zajedničke tačke s njom, seče je u jednoj ili joj je paralelna. Dve prave u prostoru se seku, paralelne su ili mimoilazne. Prava je normalna na ravan ako je normalna na svaku pravu u toj ravni.",
     "mastery": [
       "odredi međusobni položaj tačaka, pravih i ravni i zapiše ga znakovima",

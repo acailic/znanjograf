@@ -57,7 +57,7 @@ FIELDS: dict[str, set[str]] = {
     "textbook_mapping": {"topic", "publisher", "grade", "edition", "chapter", "page", "source"},
     "textbook_source": {"kind", "pointer", "retrieved"},
     "exam_area": {"id", "name", "topics"},
-    "exam_source": {"exam", "year", "test", "url", "retrieved", "rule"},
+    "exam_source": {"exam", "year", "test", "url", "retrieved", "rule", "evidence"},
     "exam_task": {"task", "area", "level", "topics"},
 }
 OPTIONAL: dict[str, set[str]] = {
@@ -145,7 +145,7 @@ _TEXT_FIELDS = {
     "textbook_mapping": {"topic", "publisher", "edition", "chapter"},
     "textbook_source": {"kind", "pointer", "retrieved"},
     "exam_area": {"id", "name"},
-    "exam_source": {"exam", "test", "url", "retrieved"},
+    "exam_source": {"exam", "test", "url", "retrieved", "evidence"},
     "exam_task": {"area"},
 }
 _INT_FIELDS = {"topic": {"grade"}, "question": {"round_to"}, "outcome": {"page"}, "theme": {"page"},

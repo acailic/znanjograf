@@ -272,7 +272,8 @@ EXAMS = {"zavrsni-2027": EXAM_MAP}
 EXAM_SOURCES = [
     {"exam": "zavrsni", "year": 2026, "test": "redovni",
      "url": "https://ceo.edu.rs/wp-content/uploads/2026/06/1-2026_ZI_Matematika_Srpski_Test.pdf",
-     "retrieved": "2026-12-07", "rule": "pointer"},
+     "retrieved": "2026-12-07", "rule": "pointer",
+     "evidence": "Na svakoj strani testa Zavod za vrednovanje kvaliteta obrazovanja i vaspitanja navodi da se test i njegovi delovi ne smeju umnožavati ni javno objavljivati bez njegove saglasnosti, pa repozitorijum čuva samo pokazivač: adresu testa i broj zadatka, bez teksta zadatka i bez rešenja."},
 ]
 
 # Task number, official area, official level and 1-3 topic ids; no task text anywhere.

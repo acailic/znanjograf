@@ -131,7 +131,8 @@
       "test": "redovni",
       "url": "https://ceo.edu.rs/wp-content/uploads/2024/06/2024_ZI_Matematika_Srpski_Jun.pdf",
       "retrieved": "2026-12-07",
-      "rule": "pointer"
+      "rule": "pointer",
+      "evidence": "Na svakoj strani testa Zavod za vrednovanje kvaliteta obrazovanja i vaspitanja navodi da se test i njegovi delovi ne smeju umnožavati ni javno objavljivati bez njegove saglasnosti, pa repozitorijum čuva samo pokazivač: adresu testa i broj zadatka, bez teksta zadatka i bez rešenja."
     },
     {
       "exam": "zavrsni",
@@ -139,7 +140,8 @@
       "test": "redovni",
       "url": "https://ceo.edu.rs/wp-content/uploads/2025/06/2025_Matematika_Srpski.pdf",
       "retrieved": "2026-12-07",
-      "rule": "pointer"
+      "rule": "pointer",
+      "evidence": "Na svakoj strani testa Zavod za vrednovanje kvaliteta obrazovanja i vaspitanja navodi da se test i njegovi delovi ne smeju umnožavati ni javno objavljivati bez njegove saglasnosti, pa repozitorijum čuva samo pokazivač: adresu testa i broj zadatka, bez teksta zadatka i bez rešenja."
     },
     {
       "exam": "zavrsni",
@@ -147,7 +149,8 @@
       "test": "redovni",
       "url": "https://ceo.edu.rs/wp-content/uploads/2026/06/1-2026_ZI_Matematika_Srpski_Test.pdf",
       "retrieved": "2026-12-07",
-      "rule": "pointer"
+      "rule": "pointer",
+      "evidence": "Na svakoj strani testa Zavod za vrednovanje kvaliteta obrazovanja i vaspitanja navodi da se test i njegovi delovi ne smeju umnožavati ni javno objavljivati bez njegove saglasnosti, pa repozitorijum čuva samo pokazivač: adresu testa i broj zadatka, bez teksta zadatka i bez rešenja."
     }
   ]
 }

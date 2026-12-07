@@ -745,13 +745,21 @@ class ExamTasksTest(unittest.TestCase):
         raw = helpers.fixture_raw()
         raw.sources["exam_sources"].append(
             {"exam": "zavrsni", "year": 2025, "test": "redovni", "url": "https://ceo.edu.rs/wp-content/uploads/2025/06/2025_Matematika_Srpski.pdf",
-             "retrieved": "2026-12-07", "rule": "pointer"}
+             "retrieved": "2026-12-07", "rule": "pointer", "evidence": "Zabrana umnožavanja na svakoj strani testa."}
         )
         raw.exam_tasks["zavrsni-2025"] = dict(fixture_data.EXAM_TASKS[self.FILE_ID], year=2025,
                                               source="https://ceo.edu.rs/wp-content/uploads/2025/06/2025_Matematika_Srpski.pdf")
         issues = Issues()
         schema.run(Corpus.from_raw("math", raw), issues)
         self.assertEqual(issues.codes(), set(), issues)
+
+    def test_an_exam_source_must_say_why_only_a_pointer_is_kept(self):
+        """O3: the legal basis of the pointer rule is recorded with every exam source, not only in _work/."""
+        raw = helpers.fixture_raw()
+        raw.sources["exam_sources"][0].pop("evidence")
+        issues = Issues()
+        schema.run(Corpus.from_raw("math", raw), issues)
+        self.assertEqual(issues.codes(), {"V2-missing-field"}, issues)
 
     def test_an_exam_that_no_map_names_is_reported(self):
         issues = self.codes_after(lambda record: record.update(exam="zavrsni-2020"))

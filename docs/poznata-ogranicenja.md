@@ -14,7 +14,7 @@ Dok su neki razredi bili bez tema, na svakoj stranici sajta, odmah ispod zaglavl
 
 ## 1. Sadržaj pišu AI modeli, bez nastavnika
 
-Teme, grane, zadatke i parafraze ishoda pišu AI modeli po [autorskom vodiču](autorski-vodic.md), a proveravaju ih programske kapije opisane na kraju ovog dokumenta. Do sada nije upisan nijedan nastavnički pregled. Dok se ne upiše prvi, svaki zadatak, grana i opis teme treba čitati kao nacrt. Kad se ovde i u dnevniku promena spominju „čitaoci u ulozi nastavnika“, misli se na AI modele kojima su dati i odgovori i objašnjenja i zadatak da ocene zadatak sa stava nastavnika; to nisu nastavnici.
+Teme, grane, zadatke i parafraze ishoda pišu AI modeli po [autorskom vodiču](autorski-vodic.md), a proveravaju ih programske kapije opisane na kraju ovog dokumenta. Do sada nije upisan nijedan nastavnički pregled. Dok se ne upiše prvi, svaki zadatak, grana i opis teme treba čitati kao nacrt. Kad se ovde i u dnevniku promena spominju „čitaoci u ulozi nastavnika“, misli se na AI modele kojima su dati i odgovori i objašnjenja i zadatak da ocene zadatak sa stava nastavnika; to nisu nastavnici. Uputstvo za pravi ljudski pregled spremno je u [uputstvu za nastavnika](briefs/nastavnik.md); od 7. decembra 2026. pripremljen je pilot za 8. razred, a ovo ograničenje stoji dok prvi pregled ne bude obavljen i upisan.
 
 Kako nastavnik može da pregleda sadržaj:
 

@@ -416,7 +416,7 @@
     "topic": "mat-geometrijska-tela",
     "level": "standard",
     "type": "choice",
-    "prompt": "Limenka soka ima oblik valjka. U kutiji su baterija, konzerva, kornet za sladoled i lopta. Koji predmeti u kutiji imaju oblik valjka?",
+    "prompt": "Limenka soka ima oblik valjka. I baterija ima oblik valjka, samo je manja. U kutiji su baterija, konzerva, kornet za sladoled i lopta. Koji predmeti u kutiji imaju oblik valjka?",
     "choices": [
       {
         "id": "a",

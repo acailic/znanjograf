@@ -189,7 +189,7 @@
     "topic": "mat-zbir-uglova-i-dijagonale-mnogougla",
     "requires": "mat-mnogougao-i-vrste",
     "strength": "soft",
-    "reason": "Prepoznavanje mnogougla i broja njegovih temena pomaže da se primene formule za zbir uglova i broj dijagonala, ali zadaci ne traže računanje ugla nekonveksnog četvorougla niti složenog petougla."
+    "reason": "Prepoznavanje mnogougla i brojanje njegovih temena pomaže da se primene obrasci za zbir uglova u q3 i za broj dijagonala u q4, ali računanje ugla u udubljenju nekonveksnog mnogougla nije potrebno, jer je u q3 taj ugao od $270^\\circ$ dat."
   },
   {
     "topic": "mat-pravilni-mnogouglovi",
@@ -225,7 +225,7 @@
     "topic": "mat-primena-podudarnosti-u-dokazima",
     "requires": "mat-podudarnost-trouglova",
     "strength": "soft",
-    "reason": "Jednostavan dokaz u delovima jedne slike traži da se stav prepozna iz datih jednakosti, a to proveravaju osnovni zadaci teme Podudarnost trouglova. Njeni standardni zadaci (prevrnut trougao, raspored dve stranice i ugla koji nije stav) pomažu, ali učenik bez njih još može da sprovede dokaz po stavu $SSS$ ili $SUS$, pa je grana meka."
+    "reason": "Prepoznavanje stava podudarnosti iz datih jednakosti, kao u osnovnim zadacima teme Podudarnost trouglova, pomaže da se u q3 primeni stav $SSS$, a u q4 stav $UUS$, ali prevrnut trougao i raspored dve stranice i ugla koji nije stav, iz standardnih zadataka te teme, nisu potrebni."
   },
   {
     "topic": "mat-centralni-i-periferijski-ugao",

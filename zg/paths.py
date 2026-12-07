@@ -49,3 +49,8 @@ def grade_dir(subject: str, grade: int) -> Path:
 
 def curriculum_file(subject: str, edition: str) -> Path:
     return DATA / "curriculum" / subject / f"{edition}.json"
+
+
+def exam_file(subject: str, exam: str) -> Path:
+    """One exam-area map, e.g. ``data/math/exam/zavrsni-2027.json``."""
+    return DATA / subject / "exam" / f"{exam}.json"

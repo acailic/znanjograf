@@ -62,6 +62,7 @@ class RawCorpus:
         notation: list[dict] | None = None,
         publishers: dict | None = None,
         textbooks: dict | None = None,
+        exams: dict[str, dict] | None = None,
     ) -> None:
         self.grades = grades
         self.topics = topics
@@ -77,6 +78,7 @@ class RawCorpus:
         self.notation = notation
         self.publishers = publishers
         self.textbooks = textbooks
+        self.exams = exams
 
     def copy(self) -> RawCorpus:
         return copy.deepcopy(self)
@@ -100,6 +102,7 @@ class Corpus:
         self.review: dict = {}
         self.publishers: dict | None = None
         self.textbooks: dict | None = None
+        self.exams: dict[str, dict] = {}
         self.meta: dict = {}
         self.lexicon: dict[str, str] = {}
         self.notation: list[dict] = []
@@ -107,6 +110,7 @@ class Corpus:
         self.topic_file: dict[str, str] = {}
         self.question_file: dict[str, str] = {}
         self.edition_file: dict[str, str] = {}
+        self.exam_file: dict[str, str] = {}
         self.edge_file: dict[int, str] = {}
         self.edge_grade: list[int] = []
         self.load_errors: list[tuple[str, str]] = []
@@ -147,6 +151,9 @@ class Corpus:
         corpus.sources = copy.deepcopy(raw.sources)
         corpus.publishers = copy.deepcopy(raw.publishers)
         corpus.textbooks = copy.deepcopy(raw.textbooks)
+        corpus.exams = copy.deepcopy(raw.exams) if raw.exams else {}
+        for exam_id in corpus.exams:
+            corpus.exam_file[exam_id] = f"data/{subject}/exam/{exam_id}.json"
         corpus.lexicon = {} if raw.lexicon is None else dict(raw.lexicon)
         corpus.notation = [] if raw.notation is None else copy.deepcopy(raw.notation)
         if raw.lexicon is None or raw.notation is None:
@@ -211,6 +218,11 @@ class Corpus:
         corpus.review = _optional(root / "data" / "review" / "teachers.json", corpus, dict)
         corpus.publishers = _optional(root / "data" / "textbooks" / "publishers.json", corpus, dict)
         corpus.textbooks = _optional(root / "data" / "textbooks" / "mappings.json", corpus, dict)
+        for file in sorted((data_dir / "exam").glob("*.json")):
+            data = jsonio.load_or_none(file, corpus.load_errors, corpus._rel)
+            if isinstance(data, dict):
+                corpus.exams[file.stem] = data
+                corpus.exam_file[file.stem] = corpus._rel(file)
         corpus.load_lint_rules()
         return corpus
 

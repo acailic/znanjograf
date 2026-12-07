@@ -261,7 +261,7 @@
     "topic": "mat-podudarnost-trouglova",
     "requires": "mat-elementi-figura",
     "strength": "soft",
-    "reason": "Odgovarajući elementi su stranice i uglovi trougla."
+    "reason": "Da bi razumeo da prevrnuti trougao ima iste stranice i proverio da jednaki uglovi kod $A$ i $D$ ne leže između jednakih stranica, učenik mora da imenuje temena, stranice i uglove trougla."
   },
   {
     "topic": "mat-podudarnost-trouglova",

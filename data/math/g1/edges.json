@@ -117,13 +117,13 @@
     "topic": "mat-osobine-sabiranja",
     "requires": "mat-brojevi-do-20",
     "strength": "soft",
-    "reason": "Združivanje sabiraka daje zbirove druge desetice ($13$ i $17$), pa pomaže poznavanje brojeva do $20$, ali je dovoljno da učenik te brojeve čita i zapisuje, pa rastavljanje na deset i jedinice iz standardnih zadataka te teme nije potrebno."
+    "reason": "Združivanje sabiraka daje zbirove druge desetice ($13$ i $17$), pa pomaže poznavanje brojeva do $20$, ali je dovoljno da učenik te zbirove čita i zapisuje, pa prebrojavanje predmeta grupisanih u deseticu i jedinice iz standardnih zadataka te teme nije potrebno."
   },
   {
     "topic": "mat-brojevi-do-100",
     "requires": "mat-brojevi-do-20",
     "strength": "soft",
-    "reason": "Brojevi do $20$ pomažu jer od njih učenik prvi upoznaje deset i dvocifrene brojeve, ali je dovoljan osnovni nivo te teme, pa standardni zadaci o rastavljanju broja druge desetice na deset i jedinice nisu potrebni."
+    "reason": "Brojevi do $20$ pomažu jer od njih učenik prvi upoznaje pojam desetice i prve dvocifrene brojeve, ali je dovoljan osnovni nivo te teme, pa prebrojavanje predmeta grupisanih u deseticu i jedinice iz standardnih zadataka te teme nije potrebno."
   },
   {
     "topic": "mat-brojanje-unapred-unazad",

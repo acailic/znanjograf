@@ -3001,7 +3001,7 @@
     "mat-prava-poluprava-duz>mat-tacka-linija-duz": "6f4ac2f43f781c133bf0c612f6a43cfe4b9da9245a53a3662136ddd3799dbce1",
     "mat-pravilni-mnogouglovi>mat-konstrukcija-uglova": "29ab477e8709072db3f85cd85a4e8d8739ca9288b0692de198c982ba3f535b8d",
     "mat-pravilni-mnogouglovi>mat-krug-i-kruznica": "5e2fc86ac69b36cc84cfabf52edb15ea871934a6be58466016f0af50ecb7ddc9",
-    "mat-pravilni-mnogouglovi>mat-mnogougao-i-vrste": "51d9196b57625842edad9b720534736962d0f913eff9dbd6057cc0694d3fb542",
+    "mat-pravilni-mnogouglovi>mat-mnogougao-i-vrste": "e302c8c48a03fb291bd6528dd0096c6403e38254c3641cc3f12a58d20d28cf49",
     "mat-pravilo-u-nizu>mat-brojanje-unapred-unazad": "6b04b3f5078ebb3d09bc73fa17e29e4774abf9cf4964a8103266ec7db5d85272",
     "mat-pravilo-u-nizu>mat-brojevi-do-10": "7ed3f67b953e67f697804f5a1a80fcb86db3d44035adfb563ee89932bcdcf100",
     "mat-pravilo-u-nizu>mat-oduzimanje-do-100-bez-prelaska": "923a05e180a936ed9e8bf89f550a3d56addee656ca81fbce7db93366006cf869",
@@ -3162,7 +3162,7 @@
     "mat-zapremina-prave-prizme>mat-prizma": "2ecf0a384c8453b90857e6703aa010e5ddb3a40c4f05087eaa37f857c041d89d",
     "mat-zatvorena-otvorena-linija>mat-prava-kriva-izlomljena": "bd1f09384d98c4dbdfdddb0d6c0ebf6076e73db65194be2786a348f0f13281ae",
     "mat-zbir-razlika-i-proizvod-polinoma>mat-monomi-i-polinomi": "939f7b919897a33f9a6f35c8102a98aba642114df0ac9841bfdd4f8040b8125a",
-    "mat-zbir-uglova-i-dijagonale-mnogougla>mat-mnogougao-i-vrste": "e372e604f0fd9682daa07ffcc2b71197f33fcbd65255bc0c6e41b7e7ad3d6e4f"
+    "mat-zbir-uglova-i-dijagonale-mnogougla>mat-mnogougao-i-vrste": "0e48184942936639c5a5b937a79923e050475b4c1b56136302a0e3c4f0f56866"
   },
   "verify": {
     "mat-apsolutna-vrednost-q1": "ec5a02ed86b703cce80ae069a42a4f2b4592daeeec4b7d5770e24bb46b886bfd",

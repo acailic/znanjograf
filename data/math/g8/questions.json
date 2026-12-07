@@ -41,11 +41,29 @@
     "id": "mat-proporcionalne-velicine-q3",
     "topic": "mat-proporcionalne-velicine",
     "level": "standard",
-    "type": "numeric",
-    "prompt": "Na planu školskog dvorišta ograda od $5$ cm na crtežu odgovara $20$ m u dvorištu. Deo ograde koji je na planu dug $9$ cm treba ofarbati. Koliko metara ograde treba ofarbati?",
-    "answer": "36",
-    "check": "(/ (* 20 9) 5)",
-    "explanation": "$5$ cm na planu odgovara $20$ m, pa $1$ cm odgovara $20 : 5 = 4$ m. Zato $9$ cm na planu odgovara $9 \\cdot 4 = 36$ metara ograde."
+    "type": "choice",
+    "prompt": "Mila peče kolače. Za $2$ kolača treba $6$ jaja, za $3$ kolača $9$ jaja, a za $4$ kolača $12$ jaja. Kako su povezani broj kolača i broj jaja?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Obrnuto su proporcionalne, jer se uvećanjem broja kolača broj jaja umanjuje isti put."
+      },
+      {
+        "id": "b",
+        "text": "Direktno su proporcionalne, jer se uvećanjem broja kolača broj jaja uvećava isti put."
+      },
+      {
+        "id": "c",
+        "text": "Direktno su proporcionalne, jer je proizvod broja kolača i broja jaja stalan."
+      },
+      {
+        "id": "d",
+        "text": "Obrnuto su proporcionalne, jer je proizvod broja kolača i broja jaja stalan."
+      }
+    ],
+    "answer": "b",
+    "check": "Direktno su proporcionalne, jer se uvećanjem broja kolača broj jaja uvećava isti put.",
+    "explanation": "Količnik broja jaja i broja kolača je stalan: $6 : 2 = 9 : 3 = 12 : 4 = 3$, pa su veličine direktno proporcionalne. Proizvod nije stalan: $2 \\cdot 6 = 12$, a $3 \\cdot 9 = 27$, pa nisu obrnuto proporcionalne."
   },
   {
     "id": "mat-proporcionalne-velicine-q4",
@@ -631,10 +649,10 @@
     "topic": "mat-poliedar",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Mila ima kutiju za cipele u obliku kvadra. Kutija je poliedar. Koliko ukupno ima temena, ivica i stranica?",
-    "answer": "26",
-    "check": "(+ 8 12 6)",
-    "explanation": "Kvadar ima $8$ temena, $12$ ivica i $6$ stranica, ukupno $8 + 12 + 6 = 26$. Provera: $8 + 6 - 12 = 2$, kako kaže Ojlerova formula."
+    "prompt": "Mila pravi kocku od plastelina i nožem odseče jedno temeno tako da je presek trougao. Koliko ukupno ima sada temena, ivica i stranica?",
+    "answer": "32",
+    "check": "(+ (+ (- 8 1) 3) (+ 12 3) (+ 6 1))",
+    "explanation": "Kocka ima $8$ temena, $12$ ivica i $6$ stranica. Kad se nožem ukloni jedno temeno, na tom mestu ostaje trougaona stranica sa $3$ nova temena i $3$ nove ivice: kocka sada ima $10$ temena, $15$ ivica i $7$ stranica. Ukupno je $10 + 15 + 7 = 32$, a $10 + 7 - 15 = 2$, pa važi Ojlerova formula."
   },
   {
     "id": "mat-poliedar-q4",
@@ -857,10 +875,10 @@
     "topic": "mat-mreza-i-povrsina-prave-prizme",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Mrežu prave prizme čine dva kvadrata stranice $4\\text{ cm}$ i četiri pravougaonika stranica $4\\text{ cm}$ i $10\\text{ cm}$. Kolika je ukupna površina mreže? Upiši broj kvadratnih centimetara.",
+    "prompt": "Mila je razvila kutiju za čokoladice u mrežu. Kutija je prava prizma čija je osnova kvadrat stranice $4\\text{ cm}$, a visina $10\\text{ cm}$. Kolika je površina mreže? Upiši broj kvadratnih centimetara.",
     "answer": "192",
     "check": "(+ (* 2 4 4) (* 4 4 10))",
-    "explanation": "Dve kvadratne osnove imaju ukupnu površinu $2\\cdot4\\cdot4=32\\text{ cm}^2$. Četiri bočne strane imaju ukupnu površinu $4\\cdot4\\cdot10=160\\text{ cm}^2$. Površina mreže je $32+160=192\\text{ cm}^2$."
+    "explanation": "Mreža prizme ima dve kvadratne osnove stranice $4\\text{ cm}$ i četiri pravougaonika stranica $4\\text{ cm}$ i $10\\text{ cm}$. Oslove daju $2\\cdot4\\cdot4=32\\text{ cm}^2$, a bočne strane $4\\cdot4\\cdot10=160\\text{ cm}^2$. Površina mreže je $32+160=192\\text{ cm}^2$."
   },
   {
     "id": "mat-zapremina-prave-prizme-q1",
@@ -1563,10 +1581,10 @@
     "topic": "mat-zadaci-sa-telima",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Luka oblaže papirom bočni omotač valjkaste kutije za poklon. Obim osnove je $31{,}4\\text{ cm}$, a visina $12\\text{ cm}$. Kolika je površina papira? Upiši broj kvadratnih centimetara.",
+    "prompt": "Kolika je površina bočnog omotača valjka čiji je obim osnove $31{,}4\\text{ cm}$, a visina $12\\text{ cm}$? Upiši broj kvadratnih centimetara.",
     "answer": "376.8",
     "check": "(* 31.4 12)",
-    "explanation": "Kada se bočni omotač valjka razvije, dobija se pravougaonik stranica jednakih obimu osnove i visini. Zato je površina papira $31{,}4 \\cdot 12=376{,}8\\text{ cm}^2$."
+    "explanation": "Kada se bočni omotač valjka razvije, dobija se pravougaonik stranica jednakih obimu osnove i visini. Zato je površina omotača $31{,}4 \\cdot 12=376{,}8\\text{ cm}^2$."
   },
   {
     "id": "mat-zadaci-sa-telima-q3",

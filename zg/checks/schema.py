@@ -78,7 +78,7 @@ OPTIONAL: dict[str, set[str]] = {
 }
 REQUIRED: dict[str, set[str]] = {kind: fields - OPTIONAL[kind] for kind, fields in FIELDS.items()}
 # Top level of an edition file (spec §5.3): the header plus the two lists.
-EDITION_FIELDS = {"edition", "grade", "applies_from", "themes", "outcomes"}
+EDITION_FIELDS = {"edition", "grade", "applies_from", "themes", "outcomes", "notes"}
 # Top level of an exam-area map: which exam it is, the areas of its test and, when
 # they are known from the data, the days of the trial and the real test.
 EXAM_FIELDS = {"exam", "areas", "dates"}

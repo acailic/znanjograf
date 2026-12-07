@@ -577,6 +577,10 @@ class EditionHeaderTest(unittest.TestCase):
     def test_the_fixture_header_is_clean(self):
         self.assertEqual(self.codes_after(lambda raw: None).codes(), set())
 
+    def test_an_edition_may_carry_notes(self):
+        """The 2027 editions record the quirks of their acts in ``notes``; the header allows it."""
+        self.assertEqual(self.codes_after(lambda raw: raw.editions["g1-2026"].update({"notes": "Napomena."})).codes(), set())
+
 
 class ExamMapTest(unittest.TestCase):
     """Rule V13 and the V2 fields of the exam-area map (``data/math/exam/*.json``)."""

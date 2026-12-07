@@ -182,10 +182,10 @@
     "topic": "mat-mnozenje-jednocifrenim-brojem",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Za školsku priredbu kupili smo $3$ paketa balona, u svakom po $120$ balona, i još $45$ balona. Koliko balona ima?",
-    "answer": "405",
-    "check": "(+ (* 3 120) 45)",
-    "explanation": "U tri paketa ima $3 \\cdot 120 = 360$ balona. Kad se doda još $45$, bude $360 + 45 = 405$ balona."
+    "prompt": "Za školsku priredbu kupili smo $3$ paketa balona, u svakom po $120$ balona. Koliko balona ima?",
+    "answer": "360",
+    "check": "(* 3 120)",
+    "explanation": "U tri paketa ima $3 \\cdot 120 = 360$ balona, jer je $120$ dvanaest desetica."
   },
   {
     "id": "mat-deljenje-sa-ostatkom-q1",
@@ -477,21 +477,57 @@
     "id": "mat-zadaci-sa-izrazom-ili-jednacinom-q1",
     "topic": "mat-zadaci-sa-izrazom-ili-jednacinom",
     "level": "basic",
-    "type": "numeric",
-    "prompt": "Ana je kupila $3$ sveske po $85$ dinara. Koliko dinara je platila?",
-    "answer": "255",
-    "check": "(* 3 85)",
-    "explanation": "Izraz je $3 \\cdot 85$. Sveske stoje $3 \\cdot 85 = 255$ dinara, pa je Ana platila $255$ dinara."
+    "type": "choice",
+    "prompt": "Ana kupuje $3$ sveske po $85$ dinara. Koji izraz pokazuje koliko dinara Ana plaća?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "$85 : 3$"
+      },
+      {
+        "id": "b",
+        "text": "$3 \\cdot 85$"
+      },
+      {
+        "id": "c",
+        "text": "$3 + 85$"
+      },
+      {
+        "id": "d",
+        "text": "$85 - 3$"
+      }
+    ],
+    "answer": "b",
+    "check": "3 \\cdot 85",
+    "explanation": "Tri sveske po $85$ dinara je $3$ puta po $85$ dinara, to je $3 \\cdot 85$. Taj izraz pokazuje koliko Ana plaća."
   },
   {
     "id": "mat-zadaci-sa-izrazom-ili-jednacinom-q2",
     "topic": "mat-zadaci-sa-izrazom-ili-jednacinom",
     "level": "basic",
-    "type": "numeric",
-    "prompt": "Luka je $96$ sličica rasporedio u $x$ kutija, u svaku po $6$ sličica. Koliko iznosi $x$?",
-    "answer": "16",
-    "check": "(/ 96 6)",
-    "explanation": "Jednačina je $96 : x = 6$. Zato je $x = 96 : 6 = 16$. Provera: $16 \\cdot 6 = 96$."
+    "type": "choice",
+    "prompt": "Luka je $96$ sličica rasporedio u $x$ kutija, u svaku po $6$ sličica. Koja jednačina odgovara zadatku?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "$x + 6 = 96$"
+      },
+      {
+        "id": "b",
+        "text": "$96 : x = 6$"
+      },
+      {
+        "id": "c",
+        "text": "$x : 96 = 6$"
+      },
+      {
+        "id": "d",
+        "text": "$x - 6 = 96$"
+      }
+    ],
+    "answer": "b",
+    "check": "96 : x = 6",
+    "explanation": "U $x$ kutija po $6$ sličice ukupno je $96$ sličica, pa jednačina glasi $96 : x = 6$. Provera: $96 : 16 = 6$, dakle je $x = 16$."
   },
   {
     "id": "mat-zadaci-sa-izrazom-ili-jednacinom-q3",
@@ -871,10 +907,10 @@
     "topic": "mat-paralelne-i-normalne-prave",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Mila je u svesci u kvadratiće nacrtala pravougaonik. Koliko parova paralelnih stranica ima njen pravougaonik?",
-    "answer": "2",
-    "check": "2",
-    "explanation": "Gornja i donja stranica paralelne su, i to je jedan par. Leva i desna stranica takođe su paralelne, i to je drugi par."
+    "prompt": "Mila je u svesci nacrtala pravougaonik, a Pera kvadrat. Koliko parova paralelnih stranica imaju njihove figure zajedno? Upiši broj.",
+    "answer": "4",
+    "check": "(+ 2 2)",
+    "explanation": "Pravougaonik ima $2$ para paralelnih stranica: gornju s donjom i levu s desnom. Kvadrat takođe ima $2$ para. Zajedno je $2 + 2 = 4$ para."
   },
   {
     "id": "mat-paralelne-i-normalne-prave-q4",
@@ -1743,11 +1779,25 @@
     "id": "mat-uporedjivanje-velicina-q2",
     "topic": "mat-uporedjivanje-velicina",
     "level": "basic",
-    "type": "numeric",
-    "prompt": "Za koliko metara je $2\\text{ km}$ duži od $1500\\text{ m}$? Upiši broj metara.",
-    "answer": "500",
-    "check": "(- (* 2 1000) 1500)",
-    "explanation": "$2\\text{ km}$ je $2000\\text{ m}$. $2000 - 1500 = 500$, pa je $2\\text{ km}$ duži $500$ metara."
+    "type": "choice",
+    "prompt": "Šta je duže: put od $2\\text{ km}$ ili put od $1500\\text{ m}$?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "duži je prvi put"
+      },
+      {
+        "id": "b",
+        "text": "duži je drugi put"
+      },
+      {
+        "id": "c",
+        "text": "ne može se uporediti"
+      }
+    ],
+    "answer": "a",
+    "check": "duži je prvi put",
+    "explanation": "$2\\text{ km}$ je $2000\\text{ m}$, a $2000$ je više od $1500$. Duži je prvi put, onaj od $2\\text{ km}$."
   },
   {
     "id": "mat-uporedjivanje-velicina-q3",

@@ -1137,34 +1137,16 @@
     "prompt": "U paralelogramu $ABCD$ stranica $AB$ je dugačka $7\\text{ cm}$. Koliko centimetara iznose stranice $AB$ i $CD$ zajedno? Upiši samo broj.",
     "answer": "14",
     "check": "(* 2 7)",
-    "explanation": "U paralelogramu su naspravne stranice jednake. Stranica $CD$ je naspram stranice $AB$, pa je i ona dugačka $7\\text{ cm}$. Zajedno iznose $14\\text{ cm}$."
+    "explanation": "U paralelogramu su naspramne stranice jednake. Stranica $CD$ je naspram stranice $AB$, pa je i ona dugačka $7\\text{ cm}$. Zajedno iznose $14\\text{ cm}$."
   },
   {
     "id": "mat-paralelogram-osobine-q2",
     "topic": "mat-paralelogram-osobine",
     "level": "basic",
-    "type": "choice",
-    "prompt": "U paralelogramu $ABCD$ ugao kod temena $A$ iznosi $70^\\circ$. Koliko iznosi ugao kod temena $C$?",
-    "choices": [
-      {
-        "id": "a",
-        "text": "$110^\\circ$"
-      },
-      {
-        "id": "b",
-        "text": "$70^\\circ$"
-      },
-      {
-        "id": "c",
-        "text": "$90^\\circ$"
-      },
-      {
-        "id": "d",
-        "text": "$140^\\circ$"
-      }
-    ],
-    "answer": "b",
-    "check": "70^\\circ",
+    "type": "numeric",
+    "prompt": "U paralelogramu $ABCD$ ugao kod temena $A$ iznosi $70^\\circ$. Koliko stepeni iznosi ugao kod temena $C$? Upiši samo broj.",
+    "answer": "70",
+    "check": "70",
     "explanation": "U paralelogramu su naspramni uglovi jednaki. Ugao kod temena $C$ je naspram ugla kod temena $A$, pa iznosi $70^\\circ$."
   },
   {
@@ -1175,7 +1157,7 @@
     "prompt": "Ploča na kapiji ima oblik paralelograma $ABCD$. Stranica $AB$ je dugačka $45$ cm, a stranica $BC$ je dugačka $30$ cm. Koliko centimetara iznosi obim ploče? Upiši samo broj.",
     "answer": "150",
     "check": "(* 2 (+ 45 30))",
-    "explanation": "Naspravne stranice paralelograma jednake su: $CD = AB = 45$ cm i $DA = BC = 30$ cm. Obim je $45 + 30 + 45 + 30 = 150$ cm."
+    "explanation": "Naspramne stranice paralelograma jednake su: $CD = AB = 45$ cm i $DA = BC = 30$ cm. Obim je $45 + 30 + 45 + 30 = 150$ cm."
   },
   {
     "id": "mat-paralelogram-osobine-q4",

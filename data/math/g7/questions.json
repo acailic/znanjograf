@@ -1201,7 +1201,7 @@
     "topic": "mat-rastavljanje-polinoma-na-cinioce",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Polinom $x^2 - 36$ rastavlja se u oblik $(x - a)(x + a)$. Koliko iznosi $a$? Upiši broj.",
+    "prompt": "Polinom $x^2 - 36$ rastavlja se u oblik $(x - a)(x + a)$, gde je $a$ pozitivan broj. Koliko iznosi $a$? Upiši broj.",
     "answer": "6",
     "check": "6",
     "explanation": "$x^2 - 36$ je razlika kvadrata, jer je $36 = 6^2$, pa je $x^2 - 36 = (x - 6)(x + 6)$. Zato je $a = 6$."

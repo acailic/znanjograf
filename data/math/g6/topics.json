@@ -596,7 +596,7 @@
     "unit": "Četvorougao",
     "kind": "reasoning",
     "name": "Paralelogram: osobine i uslovi",
-    "summary": "Paralelogram ima naspravne stranice jednake i paralelne, naspramne uglove jednake i dijagonale koje se polove; četvorougao je paralelogram ako ispunjava bar jedan od tih uslova. Ovde se osobinama računa i prepoznaje, bez crtanja: kolika je stranica, ugao ili polovina dijagonale, da li je četvorougao paralelogram; konstrukcija paralelograma i trapeza šestarom i lenjirom je tema Konstrukcija paralelograma i trapeza.",
+    "summary": "Paralelogram ima naspramne stranice jednake i paralelne, naspramne uglove jednake i dijagonale koje se polove; četvorougao je paralelogram ako ispunjava bar jedan od tih uslova. Ovde se osobinama računa i prepoznaje, bez crtanja: kolika je stranica, ugao ili polovina dijagonale, da li je četvorougao paralelogram; konstrukcija paralelograma i trapeza šestarom i lenjirom je tema Konstrukcija paralelograma i trapeza.",
     "mastery": [
       "koristi osobine paralelograma da nađe stranice, uglove ili delove dijagonala",
       "utvrdi da li je četvorougao paralelogram po datim uslovima"

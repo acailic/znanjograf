@@ -63,7 +63,7 @@
     "topic": "mat-zadaci-izrazom-sa-realnim-brojevima",
     "requires": "mat-izraz-sa-realnim-brojevima",
     "strength": "soft",
-    "reason": "Računanje brojnih izraza s približnim vrednostima korena pomaže da se izračunaju obim leje u q3 i zapremine akvarijuma u q4."
+    "reason": "Računanje izraza s korenima pomaže da se obim leje u q3 zapiše kao $6\\sqrt{5}$, a zapremina oba akvarijuma u q4 kao $30\\sqrt{20}$ sabiranjem sličnih članova, ali standardni zadaci te teme s redosledom operacija i $\\sqrt{a^2}$ nisu potrebni, jer se dalje samo množe date približne vrednosti korena."
   },
   {
     "topic": "mat-zadaci-izrazom-sa-realnim-brojevima",

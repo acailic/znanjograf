@@ -243,7 +243,7 @@
     "topic": "mat-konstrukcija-trougla-po-elementima",
     "requires": "mat-konstrukcija-uglova",
     "strength": "soft",
-    "reason": "Konstrukcija ugla od $60^\\circ$ pomaže u q3, a u q4 pomažu konstrukcija ugla od $45^\\circ$ prepolovljenjem ugla od $90^\\circ$ i konstrukcija izračunatog ugla od $60^\\circ$ kod temena $B$, dok druga nadovezivanja uglova nisu potrebna."
+    "reason": "Konstrukcija uglova pomaže da učenik razume korake „uz teme konstruiše ugao od $60^\\circ$“ ili „$45^\\circ$“ u zapisanom postupku, ali sama konstrukcija uglova nije potrebna, jer se tačan redosled u q3 bira po položaju ugla između stranica, a u q4 po zbiru uglova trougla."
   },
   {
     "topic": "mat-konstrukcija-trougla-po-elementima",
@@ -297,7 +297,7 @@
     "topic": "mat-paralelogram-osobine-i-uslovi",
     "requires": "mat-paralelogram-osobine",
     "strength": "soft",
-    "reason": "Osobine paralelograma pomažu da se u q3 odredi susedni ugao, a u q4 da se iz obima postavi odnos stranica, dok se nepoznata stranica računa iz proste jednačine s celim brojevima, pa standardni zadaci o obimu iz teme B nisu potrebni."
+    "reason": "Osnovna svojstva paralelograma pomažu u q4, gde se iz obima dobija zbir dve susedne stranice kao u standardnim zadacima te teme, ali nisu potrebna za q3, jer se ugao uz teme $B$ dobija kao dopuna ugla od $70^\\circ$ do $180^\\circ$."
   },
   {
     "topic": "mat-paralelogram-osobine-i-uslovi",
@@ -321,7 +321,7 @@
     "topic": "mat-konstrukcija-paralelograma-i-trapeza",
     "requires": "mat-paralelogram-osobine-i-uslovi",
     "strength": "soft",
-    "reason": "Konstrukcija koristi polovljenje dijagonale i uslov da su naspravne stranice jednake, ali nijedan zadatak ne traži račun s uglom ili s obimom, koji proveravaju standardni zadaci te teme."
+    "reason": "Konstrukcija koristi polovljenje dijagonale i uslov da su naspramne stranice jednake, ali nijedan zadatak ne traži račun s uglom ili s obimom, koji proveravaju standardni zadaci te teme."
   },
   {
     "topic": "mat-konstrukcija-paralelograma-i-trapeza",

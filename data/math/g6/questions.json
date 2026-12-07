@@ -1470,10 +1470,10 @@
     "topic": "mat-odnos-stranica-i-uglova",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Stranice trougla duge su $10\\text{ cm}$, $15\\text{ cm}$ i $c\\text{ cm}$, gde je $c$ ceo broj manji od $15$. Koliko je najmanje $c$?",
-    "answer": "6",
-    "check": "(+ (- 15 10) 1)",
-    "explanation": "Zbir dve stranice trougla mora biti veći od treće: $10 + c > 15$, pa je $c > 5$. Najmanji ceo broj veći od $5$ je $6$. Za $c = 5$ duži od $10$ i $5$ cm zajedno su duge tačno $15$ cm i ne zatvaraju trougao."
+    "prompt": "Dve stranice trougla duge su $10\\text{ cm}$ i $15\\text{ cm}$. Treća stranica mora biti kraća od koliko centimetara? Upiši broj.",
+    "answer": "25",
+    "check": "(+ 10 15)",
+    "explanation": "Svaka stranica trougla kraća je od zbira druge dve, pa je treća stranica kraća od $10 + 15 = 25\\text{ cm}$. Duž od $25\\text{ cm}$ ili duža ne bi mogla da zatvori trougao s ovim dvema stranicama."
   },
   {
     "id": "mat-odnos-stranica-i-uglova-q3",
@@ -2205,7 +2205,7 @@
     },
     "answer": "90",
     "check": "90",
-    "explanation": "Četvorougao kome su sve stranice jednake jeste paralelogram, jer su mu i naspravne stranice jednake, a to je romb. Dijagonale romba su normalne, pa je ugao $AOB$ prav: $90^\\circ$."
+    "explanation": "Četvorougao kome su sve stranice jednake jeste paralelogram, jer su mu i naspramne stranice jednake, a to je romb. Dijagonale romba su normalne, pa je ugao $AOB$ prav: $90^\\circ$."
   },
   {
     "id": "mat-konstrukcija-paralelograma-i-trapeza-q1",
@@ -2215,7 +2215,7 @@
     "prompt": "Konstruišeš paralelogram $ABCD$ iz stranica $AB = 7\\text{ cm}$ i $BC = 4\\text{ cm}$ i ugla $\\angle ABC = 65^\\circ$, kao na slici. Koliki će obim paralelograma biti kad završiš crtež? Upiši broj centimetara.",
     "answer": "22",
     "check": "(* 2 (+ 7 4))",
-    "explanation": "Kad se crtež završi, $ABCD$ je paralelogram, a u paralelogramu su naspravne stranice jednake. Zato je $CD = AB = 7\\text{ cm}$ i $DA = BC = 4\\text{ cm}$, pa je obim $2 \\cdot (7 + 4) = 22\\text{ cm}$.",
+    "explanation": "Kad se crtež završi, $ABCD$ je paralelogram, a u paralelogramu su naspramne stranice jednake. Zato je $CD = AB = 7\\text{ cm}$ i $DA = BC = 4\\text{ cm}$, pa je obim $2 \\cdot (7 + 4) = 22\\text{ cm}$.",
     "figure": {
       "kind": "polygon",
       "vertices": [
@@ -2741,7 +2741,7 @@
     ],
     "answer": "b",
     "check": "$AB = BC = 5\\text{ cm}$ i $CD = DA = 3\\text{ cm}$",
-    "explanation": "Deltoid ima dva para susednih jednakih stranica: kod njega su jednake $AB$ i $BC$ uz teme $B$ i $CD$ i $DA$ uz teme $D$. U ponudi a) jednake su naspravne stranice, a to je paralelogram."
+    "explanation": "Deltoid ima dva para susednih jednakih stranica: kod njega su jednake $AB$ i $BC$ uz teme $B$ i $CD$ i $DA$ uz teme $D$. U ponudi a) jednake su naspramne stranice, a to je paralelogram."
   },
   {
     "id": "mat-deltoid-q3",

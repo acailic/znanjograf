@@ -473,11 +473,29 @@
     "id": "mat-jednacina-i-nejednacina-u-q-q2",
     "topic": "mat-jednacina-i-nejednacina-u-q",
     "level": "basic",
-    "type": "numeric",
-    "prompt": "Reši nejednačinu: $-4x \\ge 12$. Koji je najveći cio broj $x$ koji je ispunjava? Upiši ga.",
-    "answer": "-3",
-    "check": "(floor (/ 12 -4))",
-    "explanation": "Podeli obe strane sa $-4$. Deljenje negativnim brojem menja smer nejednačine, pa je $x \\le 12 : (-4)$, to jest $x \\le -3$. Znak $\\le$ znači da je i $-3$ rešenje, pa je $-3$ najveći cio broj koji nejednačinu ispunjava."
+    "type": "choice",
+    "prompt": "Reši nejednačinu: $-4x \\ge 12$. Koji je skup rešenja?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "$x \\ge -3$"
+      },
+      {
+        "id": "b",
+        "text": "$x \\le 3$"
+      },
+      {
+        "id": "c",
+        "text": "$x \\le -3$"
+      },
+      {
+        "id": "d",
+        "text": "$x \\ge 3$"
+      }
+    ],
+    "answer": "c",
+    "check": "$x \\le -3$",
+    "explanation": "Podeli obe strane sa $-4$. Deljenje negativnim brojem menja smer nejednačine, pa je $x \\le 12 : (-4)$, to jest $x \\le -3$. Ponude sa smerom $\\ge$ nastaju kad se znak ne izmeni, a ponude sa $3$ kad se deli $12 : 4$ po apsolutnoj vrednosti, bez znaka."
   },
   {
     "id": "mat-jednacina-i-nejednacina-u-q-q3",
@@ -503,21 +521,57 @@
     "id": "mat-zadaci-izrazom-jednacinom-ili-nejednacinom-q1",
     "topic": "mat-zadaci-izrazom-jednacinom-ili-nejednacinom",
     "level": "basic",
-    "type": "numeric",
-    "prompt": "Kolut trake dugačak je $\\frac{3}{4}$ metra. Isečen je na $3$ jednaka dela, svaki dugačak $x$ metara. Koliko iznosi $x$? Upiši odgovor kao razlomak.",
-    "answer": "1/4",
-    "check": "(/ 3 4 3)",
-    "explanation": "Dužine delova zajedno daju celu traku, pa je $3 \\cdot x = \\frac{3}{4}$, a otud $x = \\frac{3}{4} : 3 = \\frac{1}{4}$. Svaki deo trake dugačak je $\\frac{1}{4}$ metra."
+    "type": "choice",
+    "prompt": "Mila ima $x$ sličica. Poklonila je bratu $12$ sličica i ostalo joj je $25$. Koja jednačina opisuje ovaj zadatak?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "$x + 12 = 25$"
+      },
+      {
+        "id": "b",
+        "text": "$x - 12 = 25$"
+      },
+      {
+        "id": "c",
+        "text": "$12 - x = 25$"
+      },
+      {
+        "id": "d",
+        "text": "$x - 25 = 12$"
+      }
+    ],
+    "answer": "b",
+    "check": "$x - 12 = 25$",
+    "explanation": "Od broja sličica $x$ poklonjeno je $12$, pa ostaje $x - 12$ sličica, i to je $25$: $x - 12 = 25$. U $x + 12 = 25$ broj $12$ se dodaje umesto da se oduzme, u $12 - x = 25$ oduzima se od $12$ umesto od broja sličica, a $x - 25 = 12$ menja mesta onome što je poznato i onome što se traži."
   },
   {
     "id": "mat-zadaci-izrazom-jednacinom-ili-nejednacinom-q2",
     "topic": "mat-zadaci-izrazom-jednacinom-ili-nejednacinom",
     "level": "basic",
-    "type": "numeric",
-    "prompt": "U prodavnici jedna sveska košta $x$ dinara. Ana je kupila $4$ sveske i lenjir od $50$ dinara i platila ukupno $290$ dinara. Zapiši izraz za ono što je Ana platila, izjednači ga sa $290$ i nađi $x$. Upiši broj dinara.",
-    "answer": "60",
-    "check": "(/ (- 290 50) 4)",
-    "explanation": "Četiri sveske po $x$ dinara koštaju $4 \\cdot x$ dinara, a lenjir još $50$ dinara, pa je $4 \\cdot x + 50 = 290$. Tada je $4 \\cdot x = 240$ i $x = 60$. Sveska košta $60$ dinara."
+    "type": "choice",
+    "prompt": "Olovka košta $x$ dinara, a sveska $30$ dinara. Koji izraz pokazuje koliko dinara koštaju tri olovke i jedna sveska zajedno?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "$3 \\cdot (x + 30)$"
+      },
+      {
+        "id": "b",
+        "text": "$x + 3 \\cdot 30$"
+      },
+      {
+        "id": "c",
+        "text": "$3 \\cdot x + 30$"
+      },
+      {
+        "id": "d",
+        "text": "$3 \\cdot x \\cdot 30$"
+      }
+    ],
+    "answer": "c",
+    "check": "$3 \\cdot x + 30$",
+    "explanation": "Tri olovke koštaju $3 \\cdot x$ dinara, a sveska još $30$ dinara, pa je cena zajedno $3 \\cdot x + 30$. U $3 \\cdot (x + 30)$ kupila bi se tri olovke i tri sveske, u $x + 3 \\cdot 30$ množila bi se cena sveske sa tri, a $3 \\cdot x \\cdot 30$ množi cene umesto da ih sabere."
   },
   {
     "id": "mat-zadaci-izrazom-jednacinom-ili-nejednacinom-q3",
@@ -763,7 +817,7 @@
     "topic": "mat-citanje-tabele-i-grafikona",
     "level": "basic",
     "type": "numeric",
-    "prompt": "U tabeli je zapisana jutarnja temperatura od ponedeljka do petka. Za koliko stepeni je u sredi bilo toplije nego u ponedeljak? Upiši broj stepeni.",
+    "prompt": "U tabeli je zapisana jutarnja temperatura od ponedeljka do petka. Koliko stepeni je iznosila jutarnja temperatura u četvrtak? Upiši broj.",
     "figure": {
       "kind": "table",
       "columns": [
@@ -794,9 +848,9 @@
       ],
       "alt": "Tabela sa kolonama Dan i Temperatura u stepenima i 5 redova sa podacima. Ponedeljak: -2 stepena. Utorak: 1 stepen. Sreda: 4 stepena. Četvrtak: -3 stepena. Petak: 0 stepeni."
     },
-    "answer": "6",
-    "check": "(- 4 -2)",
-    "explanation": "U sredi je bilo $4$ stepeni, a u ponedeljak $-2$ stepeni. Razlika je $4 - (-2) = 6$ stepeni, pa je u sredi bilo $6$ stepeni toplije."
+    "answer": "-3",
+    "check": "(- 3)",
+    "explanation": "U tabeli se u redu za četvrtak čita vrednost $-3$. Jutarnja temperatura u četvrtak iznosila je $-3$ stepena."
   },
   {
     "id": "mat-citanje-tabele-i-grafikona-q2",
@@ -882,7 +936,7 @@
     "topic": "mat-citanje-tabele-i-grafikona",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Na stubičastom dijagramu je broj kolača koje je prodavnica prodala u šest dana. Koliki procenat svih prodatih kolača je prodato u subotu? Upiši broj procenata.",
+    "prompt": "Na stubičastom dijagramu je broj kolača koje je prodavnica prodala u šest dana. Koliko kolača je ukupno prodato u tih šest dana? Upiši broj.",
     "figure": {
       "kind": "bars",
       "title": "Prodato kolača",
@@ -904,9 +958,9 @@
       ],
       "alt": "Stubičasti dijagram Prodato kolača sa 6 stubića. Ponedeljak: 20 kolača. Utorak: 30 kolača. Sreda: 35 kolača. Četvrtak: 45 kolača. Petak: 50 kolača. Subota: 60 kolača."
     },
-    "answer": "25",
-    "check": "(/ (* 100 60) (+ 20 30 35 45 50 60))",
-    "explanation": "Ukupno je prodato $20 + 30 + 35 + 45 + 50 + 60 = 240$ kolača. Subota je $60$ od $240$: $\\frac{60}{240} = \\frac{1}{4}$, pa je u subotu prodato $25\\,\\%$ svih kolača."
+    "answer": "240",
+    "check": "(+ 20 30 35 45 50 60)",
+    "explanation": "Sa dijagrama se čitaju svi stubići: $20$, $30$, $35$, $45$, $50$ i $60$ kolača. Zbir je $20 + 30 + 35 + 45 + 50 + 60 = 240$, pa je u tih šest dana ukupno prodato $240$ kolača."
   },
   {
     "id": "mat-proporcija-q1",
@@ -947,37 +1001,37 @@
     "topic": "mat-proporcija",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Za $\\frac{3}{4}$ kilograma brašna ide $\\frac{1}{2}$ kilograma šećera. Koliko kilograma šećera ide na $\\frac{9}{2}$ kilograma brašna? Reši zadatak proporcijom.",
-    "answer": "3",
-    "check": "(/ (* (/ 1 2) (/ 9 2)) (/ 3 4))",
-    "explanation": "Količina šećera je proporcionalna količini brašna: $\\frac{3}{4} : \\frac{1}{2} = \\frac{9}{2} : x$. Proizvod krajnjih je jednak proizvodu srednjih: $\\frac{3}{4} \\cdot x = \\frac{1}{2} \\cdot \\frac{9}{2} = \\frac{9}{4}$, pa je $x = \\frac{9}{4} : \\frac{3}{4} = 3$. Treba $3$ kilograma šećera."
+    "prompt": "Nađi nepoznati član proporcije: $\\frac{1}{2} : x = \\frac{3}{4} : 6$. Upiši broj koji zamenjuje $x$.",
+    "answer": "4",
+    "check": "(/ (* (/ 1 2) 6) (/ 3 4))",
+    "explanation": "U proporciji je proizvod krajnjih članova jednak proizvodu srednjih: $\\frac{1}{2} \\cdot 6 = \\frac{3}{4} \\cdot x$, to jest $\\frac{3}{4} \\cdot x = 3$. Odatle je $x = 3 : \\frac{3}{4} = 4$. Nepoznati član proporcije je $4$."
   },
   {
     "id": "mat-proporcija-q4",
     "topic": "mat-proporcija",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Na karti je most dug $3{,}5$ centimetra, a u stvarnosti je dug $70$ metara. Trg je na karti dug $2{,}5$ centimetara. Koliko je trg dug u stvarnosti? Reši zadatak proporcijom. Upiši odgovor u metrima.",
-    "answer": "50",
-    "check": "(/ (* 70 2.5) 3.5)",
-    "explanation": "Dužina na karti i dužina u stvarnosti proporcionalne su: $3{,}5 : 70 = 2{,}5 : x$. Proizvod krajnjih je jednak proizvodu srednjih: $3{,}5 \\cdot x = 70 \\cdot 2{,}5 = 175$, pa je $x = 175 : 3{,}5 = 50$. Trg je u stvarnosti dug $50$ metara."
+    "prompt": "Nađi nepoznati član proporcije: $3{,}5 : x = 7 : 10$. Upiši broj koji zamenjuje $x$.",
+    "answer": "5",
+    "check": "(/ (* 3.5 10) 7)",
+    "explanation": "Proizvod krajnjih članova jednak je proizvodu srednjih: $3{,}5 \\cdot 10 = 7 \\cdot x$, to jest $7 \\cdot x = 35$. Odatle je $x = 35 : 7 = 5$. Nepoznati član proporcije je $5$."
   },
   {
     "id": "mat-direktna-proporcionalnost-q1",
     "topic": "mat-direktna-proporcionalnost",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Cena banana u prodavnici direktno je proporcionalna masi: dva kilograma koštaju $320$ dinara. Koliko košta jedan kilogram banana? Upiši odgovor u dinarima.",
-    "answer": "160",
-    "check": "(/ 320 2)",
-    "explanation": "Kad je cena direktno proporcionalna masi, količnik cene i mase je stalan: svaki kilogram košta isto. Dva kilograma koštaju $320$ dinara, pa jedan kilogram košta $320 : 2 = 160$ dinara."
+    "prompt": "Dve veličine direktno su proporcionalne. Kad je prva veličina $4$, druga je $6$. Kolika je druga veličina kad je prva $8$? Upiši broj.",
+    "answer": "12",
+    "check": "(* 6 2)",
+    "explanation": "Kad su veličine direktno proporcionalne, uvećanjem jedne druga se uvećava isti put. Prva veličina se uveća $8 : 4 = 2$ puta, pa se i druga uvećava $2$ puta: $6 \\cdot 2 = 12$."
   },
   {
     "id": "mat-direktna-proporcionalnost-q2",
     "topic": "mat-direktna-proporcionalnost",
     "level": "basic",
     "type": "choice",
-    "prompt": "U tabeli je cena jabuka u prodavnici za različite mase. Da li je cena direktno proporcionalna masi?",
+    "prompt": "Jedna veličina se uveća $3$ puta, pa se druga uveća $3$ puta. Kako su te dve veličine povezane?",
     "figure": {
       "kind": "table",
       "columns": [
@@ -1003,24 +1057,24 @@
     "choices": [
       {
         "id": "a",
-        "text": "Jeste, jer je količnik cene i mase uvek isti."
+        "text": "Obrnuto su proporcionalne, jer se uvećanjem jedne druga umanjuje isti put."
       },
       {
         "id": "b",
-        "text": "Jeste, jer je proizvod cene i mase uvek isti."
+        "text": "Direktno su proporcionalne, jer se uvećanjem jedne druga uvećava isti put."
       },
       {
         "id": "c",
-        "text": "Nije, jer proizvod cene i mase nije uvek isti."
+        "text": "Direktno su proporcionalne, jer je njihov proizvod stalan."
       },
       {
         "id": "d",
-        "text": "Nije, jer količnik cene i mase nije uvek isti."
+        "text": "Obrnuto su proporcionalne, jer je njihov količnik stalan."
       }
     ],
-    "answer": "d",
-    "check": "Nije, jer količnik cene i mase nije uvek isti.",
-    "explanation": "Kad je cena direktno proporcionalna masi, količnik cene i mase je uvek isti. Ovde je $150 : 1 = 150$, a $280 : 2 = 140$, pa količnik nije stalan: cena nije direktno proporcionalna masi. Proizvod cene i mase je kriterijum obrnute, a ne direktne proporcionalnosti."
+    "answer": "b",
+    "check": "Direktno su proporcionalne, jer se uvećanjem jedne druga uvećava isti put.",
+    "explanation": "Kad se uvećanjem jedne veličine druga uvećava isti put, količnik veličina je stalan i veličine su direktno proporcionalne. Proizvod je stalan kod obrnute proporcionalnosti, kad se druga veličina uvećanjem prve umanjuje isti put."
   },
   {
     "id": "mat-direktna-proporcionalnost-q3",
@@ -1047,17 +1101,17 @@
     "topic": "mat-obrnuta-proporcionalnost",
     "level": "basic",
     "type": "numeric",
-    "prompt": "$6$ radnika završi posao za $12$ dana. Za koliko dana bi isti posao završio samo jedan radnik, ako radi isto kao ostali? Upiši broj dana.",
-    "answer": "72",
-    "check": "(* 6 12)",
-    "explanation": "Broj radnika i vreme su obrnuto proporcionalni: što manje radnika, to više dana. Jedan radnik radi sve sam, pa mu treba $6$ puta više vremena: $6 \\cdot 12 = 72$ dana."
+    "prompt": "Dve veličine obrnuto su proporcionalne. Kad je prva veličina $6$, druga je $10$. Kolika je druga veličina kad je prva $3$? Upiši broj.",
+    "answer": "20",
+    "check": "(/ (* 6 10) 3)",
+    "explanation": "Kad su veličine obrnuto proporcionalne, proizvod im je stalan: $6 \\cdot 10 = 60$. Kad je prva veličina $3$, druga je $60 : 3 = 20$."
   },
   {
     "id": "mat-obrnuta-proporcionalnost-q2",
     "topic": "mat-obrnuta-proporcionalnost",
     "level": "basic",
     "type": "choice",
-    "prompt": "U tabeli je vreme potrebno da se pređe isti put različitim brzinama. Kako su povezane brzina i vreme u tabeli?",
+    "prompt": "Jedna veličina se uveća $2$ puta, pa se druga umanji $2$ puta. Kako su te dve veličine povezane?",
     "figure": {
       "kind": "table",
       "columns": [
@@ -1087,20 +1141,24 @@
     "choices": [
       {
         "id": "a",
-        "text": "Direktno su proporcionalni, jer im je količnik stalan."
+        "text": "Direktno su proporcionalne, jer se uvećanjem jedne druga uvećava isti put."
       },
       {
         "id": "b",
-        "text": "Obrnuto su proporcionalni, jer im je proizvod stalan."
+        "text": "Direktno su proporcionalne, jer je njihov proizvod stalan."
       },
       {
         "id": "c",
-        "text": "Nisu proporcionalni, jer im ni količnik ni proizvod nije stalan."
+        "text": "Obrnuto su proporcionalne, jer se uvećanjem jedne druga umanjuje isti put."
+      },
+      {
+        "id": "d",
+        "text": "Obrnuto su proporcionalne, jer je njihov količnik stalan."
       }
     ],
-    "answer": "b",
-    "check": "Obrnuto su proporcionalni, jer im je proizvod stalan.",
-    "explanation": "Kad se brzina uveća, vreme se umanji isti put: $30 \\cdot 4 = 40 \\cdot 3 = 60 \\cdot 2 = 80 \\cdot 1{,}5 = 120$. Proizvod je stalan, pa su brzina i vreme obrnuto proporcionalni. Količnik brzine i vremena nije stalan: $30 : 4 = 7{,}5$, a $60 : 2 = 30$."
+    "answer": "c",
+    "check": "Obrnuto su proporcionalne, jer se uvećanjem jedne druga umanjuje isti put.",
+    "explanation": "Kad se uvećanjem jedne veličine druga umanjuje isti put, proizvod veličina je stalan i veličine su obrnuto proporcionalne. Količnik je stalan kod direktne proporcionalnosti, kad se obe veličine uvećavaju isti put."
   },
   {
     "id": "mat-obrnuta-proporcionalnost-q3",
@@ -1411,11 +1469,25 @@
     "id": "mat-odnos-stranica-i-uglova-q2",
     "topic": "mat-odnos-stranica-i-uglova",
     "level": "basic",
-    "type": "numeric",
-    "prompt": "Dve stranice trougla dugačke su $8\\text{ cm}$ i $5\\text{ cm}$. Kolika je najmanja moguća celobrojna dužina treće stranice u centimetrima? Upiši broj.",
-    "answer": "4",
-    "check": "(+ (- 8 5) 1)",
-    "explanation": "Treća stranica mora biti veća od razlike prve dve stranice, a ta iznosi $8 - 5 = 3\\text{ cm}$. Najmanji ceo broj veći od $3$ je $4$, a $4 + 5 = 9$ je više od $8$, pa takav trougao postoji."
+    "type": "choice",
+    "prompt": "Tri duži iznose $8\\text{ cm}$, $5\\text{ cm}$ i $13\\text{ cm}$. Mogu li one biti stranice trougla?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Da, jer je $8 + 13 > 5$ i $5 + 13 > 8$, pa svaki provereni zbir daje trougao."
+      },
+      {
+        "id": "b",
+        "text": "Ne, jer je $8 + 5 = 13$, a zbir dve duži mora biti veći od treće duži."
+      },
+      {
+        "id": "c",
+        "text": "Da, jer je $13 - 8 = 5$, a razlika dve duži sme da bude jednaka trećoj."
+      }
+    ],
+    "answer": "b",
+    "check": "Ne, jer je $8 + 5 = 13$, a zbir dve duži mora biti veći od treće duži.",
+    "explanation": "Zbir svake dve duži mora biti veći od treće. Najmanji zbir je $8 + 5 = 13$, a treća duž je $13\\text{ cm}$, pa trougla nema. Ponuda sa $8 + 13 > 5$ proverava samo dva zbira i previđa baš onaj koji ne prolazi, a razlika dve duži mora biti manja od treće, ne jednaka."
   },
   {
     "id": "mat-odnos-stranica-i-uglova-q3",
@@ -1619,28 +1691,28 @@
     "topic": "mat-konstrukcija-trougla-po-elementima",
     "level": "standard",
     "type": "choice",
-    "prompt": "Za školski list o mostovima Ana konstruiše trouglasti nosač $ABC$ iz stranica $AB = 5\\text{ cm}$ i $BC = 6\\text{ cm}$ i ugla od $60^\\circ$ između njih. Nacrtala je stranicu $AB$. Koji je sledeći korak?",
+    "prompt": "Ana konstruiše trougao $ABC$ iz stranica $AB = 5\\text{ cm}$ i $BC = 6\\text{ cm}$ i ugla od $60^\\circ$ između njih. Koji redosled koraka vodi do trougla $ABC$?",
     "choices": [
       {
         "id": "a",
-        "text": "Uz teme $A$ konstruiše ugao od $60^\\circ$ i na novom kraku tog ugla od $A$ odloži $6\\text{ cm}$."
+        "text": "Prvo nacrta duž $AB$ od $5\\text{ cm}$, uz teme $A$ konstruiše ugao od $60^\\circ$, na novom kraku od $A$ odloži $6\\text{ cm}$ i novu tačku spoji s temenom $B$."
       },
       {
         "id": "b",
-        "text": "Uz teme $B$ konstruiše ugao od $60^\\circ$ i na novom kraku tog ugla od $B$ odloži $5\\text{ cm}$."
+        "text": "Prvo nacrta duž $AB$ od $5\\text{ cm}$, uz teme $B$ konstruiše ugao od $60^\\circ$, na novom kraku od $B$ odloži $5\\text{ cm}$ i novu tačku spoji s temenom $A$."
       },
       {
         "id": "c",
-        "text": "Uz teme $A$ konstruiše ugao od $60^\\circ$ i na novom kraku tog ugla od $A$ odloži $5\\text{ cm}$."
+        "text": "Prvo nacrta duž $AB$ od $5\\text{ cm}$, uz teme $B$ konstruiše ugao od $60^\\circ$, na novom kraku od $B$ odloži $6\\text{ cm}$ i novu tačku spoji s temenom $A$."
       },
       {
         "id": "d",
-        "text": "Uz teme $B$ konstruiše ugao od $60^\\circ$ i na novom kraku tog ugla od $B$ odloži $6\\text{ cm}$."
+        "text": "Prvo nacrta duž $BC$ od $5\\text{ cm}$, uz teme $B$ konstruiše ugao od $60^\\circ$, na novom kraku od $B$ odloži $6\\text{ cm}$ i novu tačku spoji s temenom $A$."
       }
     ],
-    "answer": "d",
-    "check": "Uz teme $B$ konstruiše ugao od $60^\\circ$ i na novom kraku tog ugla od $B$ odloži $6\\text{ cm}$.",
-    "explanation": "Ugao između stranica $AB$ i $BC$ ima teme u $B$, pa se ugao od $60^\\circ$ konstruiše uz teme $B$, a na novom kraku tog ugla od $B$ odloži se $BC = 6\\text{ cm}$. Dobijeno teme $C$ spoji se s temenom $A$. Ugao uz $A$ ili duž od $5\\text{ cm}$ na novom kraku dali bi drugi trougao."
+    "answer": "c",
+    "check": "Prvo nacrta duž $AB$ od $5\\text{ cm}$, uz teme $B$ konstruiše ugao od $60^\\circ$, na novom kraku od $B$ odloži $6\\text{ cm}$ i novu tačku spoji s temenom $A$.",
+    "explanation": "Ugao između stranica $AB$ i $BC$ ima teme u $B$, pa se najpre nacrta $AB = 5\\text{ cm}$, uz teme $B$ konstruiše ugao od $60^\\circ$ i na novom kraku odloži $BC = 6\\text{ cm}$; nova tačka je $C$ i spoji se s temenom $A$. Ugao uz teme $A$ ne leži između dve date stranice, na kraku ugla odlaže se $BC$, ne $BA$, a prva nacrtana duž ne može biti $BC$, jer je $BC = 6\\text{ cm}$, a ne $5\\text{ cm}$."
   },
   {
     "id": "mat-konstrukcija-trougla-po-elementima-q4",
@@ -1911,10 +1983,10 @@
     "topic": "mat-cetvorougao-i-zbir-uglova",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Krov staklenika u školskom vrtu ima oblik četvorougla $ABCD$ i ojačan je dijagonalom $AC$, koja leži unutar ugla $A$ i deli ga na dva ugla. Ugao $BAD$ iznosi $78^\\circ$, ugao $CAD$ $33^\\circ$, a ugao $ABC$ $97^\\circ$. Koliki je ugao $ACB$, koji dijagonala zaklapa sa stranicom $BC$? Upiši broj stepeni.",
-    "answer": "38",
-    "check": "(- 180 (- 78 33) 97)",
-    "explanation": "Dijagonala deli ugao $A$ na dva dela, pa je ugao $BAC$ jednak $78^\\circ - 33^\\circ = 45^\\circ$. U trouglu $ABC$ je onda ugao $ACB$ jednak $180^\\circ - 45^\\circ - 97^\\circ = 38^\\circ$."
+    "prompt": "Četvorougao $ABCD$ ima ugao pri temenu $A$ od $90^\\circ$ i ugao pri temenu $B$ od $105^\\circ$. Uglovi pri temenima $C$ i $D$ jednaki su. Koliki je ugao pri temenu $C$? Upiši broj stepeni.",
+    "answer": "82.5",
+    "check": "(/ (- 360 90 105) 2)",
+    "explanation": "Zbir uglova četvorougla je $360^\\circ$, pa uglovi pri temenima $C$ i $D$ zajedno iznose $360^\\circ - 90^\\circ - 105^\\circ = 165^\\circ$. Uglovi su jednaki, pa je ugao pri temenu $C$ jednak $165^\\circ : 2 = 82{,}5^\\circ$."
   },
   {
     "id": "mat-cetvorougao-i-zbir-uglova-q4",
@@ -2315,28 +2387,28 @@
     "topic": "mat-konstrukcija-paralelograma-i-trapeza",
     "level": "standard",
     "type": "choice",
-    "prompt": "Na času tehničkog Nika konstruiše paralelogram $ABCD$ iz $AB = 6\\text{ cm}$, $AD = 4\\text{ cm}$ i ugla od $60^\\circ$ kod temena $A$. Nacrtala je trougao $ABD$, pa šestarom luk sa centrom $B$ poluprečnika $4\\text{ cm}$ i luk sa centrom $D$ poluprečnika $6\\text{ cm}$. Teme $C$ je presek tih lukova s druge strane duži $BD$ od temena $A$. Po čemu Nika zna da je $ABCD$ paralelogram?",
+    "prompt": "Nika konstruiše paralelogram $ABCD$ iz $AB = 6\\text{ cm}$, $AD = 4\\text{ cm}$ i ugla od $60^\\circ$ kod temena $A$. Nacrtala je duž $AB$. Koji redosled koraka vodi do paralelograma $ABCD$?",
     "choices": [
       {
         "id": "a",
-        "text": "Susedne stranice su mu jednake: $AB = AD$ i $BC = CD$."
+        "text": "Uz teme $A$ konstruiše ugao od $60^\\circ$ i na novom kraku tog ugla od $A$ odloži $6\\text{ cm}$; zatim šestarom opiše luk sa centrom $B$ poluprečnika $4\\text{ cm}$ i luk sa centrom $D$ poluprečnika $6\\text{ cm}$. Teme $C$ je presek tih lukova."
       },
       {
         "id": "b",
-        "text": "Naspravne stranice su mu jednake: $BC = AD$ i $CD = AB$."
+        "text": "Uz teme $A$ konstruiše ugao od $60^\\circ$ i na novom kraku tog ugla od $A$ odloži $4\\text{ cm}$; zatim šestarom opiše luk sa centrom $B$ poluprečnika $6\\text{ cm}$ i luk sa centrom $D$ poluprečnika $4\\text{ cm}$. Teme $C$ je presek tih lukova."
       },
       {
         "id": "c",
-        "text": "Dijagonale su mu jednake: $AC = BD$."
+        "text": "Uz teme $A$ konstruiše ugao od $60^\\circ$ i na novom kraku tog ugla od $A$ odloži $6\\text{ cm}$; zatim šestarom opiše luk sa centrom $B$ poluprečnika $6\\text{ cm}$ i luk sa centrom $D$ poluprečnika $4\\text{ cm}$. Teme $C$ je presek tih lukova."
       },
       {
         "id": "d",
-        "text": "Dijagonale su mu normalne: seku se pod pravim uglom."
+        "text": "Uz teme $A$ konstruiše ugao od $60^\\circ$ i na novom kraku tog ugla od $A$ odloži $4\\text{ cm}$; zatim šestarom opiše luk sa centrom $B$ poluprečnika $4\\text{ cm}$ i luk sa centrom $D$ poluprečnika $6\\text{ cm}$. Teme $C$ je presek tih lukova."
       }
     ],
-    "answer": "b",
-    "check": "Naspravne stranice su mu jednake: $BC = AD$ i $CD = AB$.",
-    "explanation": "Lukovi daju $BC = 4\\text{ cm}$ i $CD = 6\\text{ cm}$, pa su oba para naspramnih stranica jednaka: takav četvorougao je paralelogram. Jednake susedne stranice i normalne dijagonale imao bi romb, a jednake dijagonale pravougaonik, pa te osobine ne dokazuju paralelogram."
+    "answer": "d",
+    "check": "Uz teme $A$ konstruiše ugao od $60^\\circ$ i na novom kraku tog ugla od $A$ odloži $4\\text{ cm}$; zatim šestarom opiše luk sa centrom $B$ poluprečnika $4\\text{ cm}$ i luk sa centrom $D$ poluprečnika $6\\text{ cm}$. Teme $C$ je presek tih lukova.",
+    "explanation": "Ugao kod $A$ zaklapaju stranice $AB$ i $AD$, pa se uz teme $A$ konstruiše ugao od $60^\\circ$ i na novom kraku odloži $AD = 4\\text{ cm}$. Teme $C$ je od temena $B$ udaljeno po $4\\text{ cm}$, jer je $BC = AD$, a od temena $D$ po $6\\text{ cm}$, jer je $CD = AB$; to su poluprečnici dva luka. Odloženih $6\\text{ cm}$ na kraku ugla ili obrnuti poluprečnici dali bi drugi četvorougao."
   },
   {
     "id": "mat-vektori-q1",

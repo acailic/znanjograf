@@ -1372,7 +1372,7 @@
       },
       {
         "id": "b",
-        "text": "pravougaonik kome su sve stranice jednake"
+        "text": "četvorougao kome su sve stranice i svi uglovi jednaki"
       },
       {
         "id": "c",
@@ -1380,12 +1380,12 @@
       },
       {
         "id": "d",
-        "text": "pravougaonik kome su dijagonale normalne"
+        "text": "šestougao kome su sve stranice i svi uglovi jednaki"
       }
     ],
     "answer": "c",
     "check": "četvorougao kome su sve stranice jednake",
-    "explanation": "Pravilan mnogougao ima sve stranice i sve uglove jednake. Četvorougao sa svim stranicama jednakim je romb, a uglovi romba ne moraju biti jednaki, pa nije uvek pravilan. Trougao s jednakim stranicama ima i jednake uglove, a pravougaonik s jednakim stranicama ili s normalnim dijagonalama je kvadrat, pa su oni uvek pravilni."
+    "explanation": "Pravilan mnogougao ima sve stranice i sve uglove jednake. Četvorougao sa jednakim stranicama je romb, a njegovi uglovi ne moraju biti jednaki, pa romb nije uvek pravilan. Trougao sa jednakim stranicama ima i sve uglove jednake, pa je uvek pravilan. Četvorougao sa jednakim stranicama i jednakim uglovima je kvadrat, a takav šestougao je pravilan, pa su i oni uvek pravilni."
   },
   {
     "id": "mat-mnogougao-i-vrste-q3",

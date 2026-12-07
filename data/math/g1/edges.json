@@ -15,7 +15,7 @@
     "topic": "mat-slaganje-figura",
     "requires": "mat-geometrijske-figure",
     "strength": "soft",
-    "reason": "Prepoznavanje kvadrata, pravougaonika i trougla pomaže: u q3 se imenuju delovi kućice, a u q4 pravougaonici nastali presecanjem kvadrata. Ipak, oblike je moguće prepoznati posmatranjem slike, bez standardnih zadataka prethodne teme."
+    "reason": "Prepoznavanje kvadrata, pravougaonika i trougla pomaže da se uvidi od kojih se oblika složena figura sastoji i šta nastaje presecanjem kvadrata, ali se ti oblici prepoznaju i iz crteža ili opisa, bez standardnih zadataka o figurama."
   },
   {
     "topic": "mat-zatvorena-otvorena-linija",

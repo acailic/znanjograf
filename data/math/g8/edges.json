@@ -3,7 +3,7 @@
     "topic": "mat-proporcionalne-velicine",
     "requires": "mat-direktna-proporcionalnost",
     "strength": "soft",
-    "reason": "Direktnom proporcionalnošću računa se jedinična vrednost (metar plana po centimetru, cena sličice), ali su u zadacima svi brojevi celi, pa dostače osnovni zadatak te teme, bez proporcija s razlomcima."
+    "reason": "Direktna proporcionalnost pomaže da se u zadatku sa sličicama nađe cena jedne sličice, ali su brojevi celi, pa je dovoljan osnovni zadatak te teme, a zadatak s vrednostima $x$ i $y$ traži obrnutu proporcionalnost, stalan proizvod $2 \\cdot 18 = 36$."
   },
   {
     "topic": "mat-talesova-teorema",
@@ -75,13 +75,13 @@
     "topic": "mat-prizma",
     "requires": "mat-poliedar",
     "strength": "soft",
-    "reason": "Pojam poliedra pomaže da se u q3 prebroje strane prizme i odredi broj ploča, dok se q4 rešava prostornom dijagonalom bez brojanja elemenata."
+    "reason": "Pojam poliedra i njegovih strana pomaže da se u zadatku s maketama prebroji $8$ strana šestostrane prizme, ali brojanje elemenata složenih tela iz standardnih zadataka te teme nije potrebno, a zadatak sa žicom rešava se prostornom dijagonalom bez brojanja elemenata."
   },
   {
     "topic": "mat-prizma",
     "requires": "mat-pitagorina-teorema",
     "strength": "soft",
-    "reason": "Prostorna dijagonala prave prizme, dijagonala osnove i bočna ivica zaklapaju pravougli trougao, pa se dužina prostorne dijagonale nalazi Pitagorinom teoremom, ali je pravi ugao dat normalnošću bočne ivice na osnovu i dostači neposredna primena teoreme, bez dokazivanja pravog ugla iz uglova ni procene iracionalnog korena iz standardnih zadataka te teme."
+    "reason": "Prostorna dijagonala prave prizme, dijagonala osnove i bočna ivica čine pravougli trougao, pa Pitagorina teorema pomaže da se nađe dužina žice, ali je pravi ugao dat normalnošću bočne ivice na osnovu i dovoljna je neposredna primena teoreme, bez dokazivanja pravog ugla iz uglova i procene iracionalnog korena iz standardnih zadataka te teme."
   },
   {
     "topic": "mat-mreza-i-povrsina-prave-prizme",
@@ -93,7 +93,7 @@
     "topic": "mat-mreza-i-povrsina-prave-prizme",
     "requires": "mat-povrsina-mnogougla",
     "strength": "soft",
-    "reason": "Površina mnogougla pomaže u q3, gde se osnova prizme rastavlja na trapez i trougao; obe površine mogu se naći razlaganjem na pravougaonike i trouglove, jer su dimenzije i visine date opisom ili na slici, dok traženje skrivenih duži i uglova iz standardnih zadataka te teme nije potrebno."
+    "reason": "Površina mnogougla pomaže da se osnova kutije, petougao u obliku kućice, rastavi na pravougaonik i trougao, ali su sve mere date na slici, pa traženje skrivenih dužina iz standardnih zadataka te teme nije potrebno, a kvadratna osnova u drugom zadatku ne traži rastavljanje."
   },
   {
     "topic": "mat-zapremina-prave-prizme",
@@ -123,7 +123,7 @@
     "topic": "mat-piramida",
     "requires": "mat-pitagorina-teorema",
     "strength": "soft",
-    "reason": "U pravilnoj piramidi visina zaklapa prav ugao s rastojanjem od centra osnove do temena ili do sredine stranice, pa se bočna ivica i apotema nalaze Pitagorinom teoremom, ali je pravi ugao dat visinom piramide i dostači neposredna primena teoreme, bez dokazivanja pravog ugla iz uglova ni procene iracionalnog korena iz standardnih zadataka te teme."
+    "reason": "U pravilnoj piramidi visina, rastojanje od centra osnove do temena osnove i bočna ivica čine pravougli trougao, pa Pitagorina teorema pomaže da se nađu bočna ivica i visina krova, ali je pravi ugao dat visinom piramide i dovoljna je neposredna primena teoreme, bez dokazivanja pravog ugla iz uglova i procene iracionalnog korena iz standardnih zadataka te teme."
   },
   {
     "topic": "mat-mreza-i-povrsina-piramide",

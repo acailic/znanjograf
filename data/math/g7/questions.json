@@ -758,24 +758,24 @@
     "topic": "mat-pitagorina-teorema",
     "level": "basic",
     "type": "choice",
-    "prompt": "Trougao ima stranice duge $8\\text{ cm}$, $15\\text{ cm}$ i $17\\text{ cm}$. Koji iskaz je tačan?",
+    "prompt": "Trougao ima stranice duge $8\\text{ cm}$, $15\\text{ cm}$ i $17\\text{ cm}$. Kakav je taj trougao prema uglovima?",
     "choices": [
       {
         "id": "a",
-        "text": "Trougao je pravougli, jer je $8^2 + 15^2 = 17^2$."
+        "text": "Oštrougli."
       },
       {
         "id": "b",
-        "text": "Trougao nije pravougli, jer je $8 + 15$ veće od $17$."
+        "text": "Pravougli."
       },
       {
         "id": "c",
-        "text": "Trougao nije pravougli, jer je $17 - 15$ manje od $8$."
+        "text": "Tupougli."
       }
     ],
-    "answer": "a",
-    "check": "Trougao je pravougli, jer je $8^2 + 15^2 = 17^2$.",
-    "explanation": "Obrnuta Pitagorina teorema poredi kvadrate stranica: $8^2 + 15^2 = 64 + 225 = 289$ i $17^2 = 289$. Zbir kvadrata kraćih stranica jednak je kvadratu najduže, pa je trougao pravougli. Zbir $8 + 15$ i razlika $17 - 15$ pokazuju samo da trougao postoji, ne govore o pravom uglu."
+    "answer": "b",
+    "check": "Pravougli.",
+    "explanation": "Obrnuta Pitagorina teorema poredi kvadrate stranica: $8^2 + 15^2 = 64 + 225 = 289$ i $17^2 = 289$. Zbir kvadrata kraćih stranica jednak je kvadratu najduže, pa je trougao pravougli."
   },
   {
     "id": "mat-pitagorina-teorema-q3",

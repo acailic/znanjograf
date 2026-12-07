@@ -45,7 +45,7 @@
     "topic": "mat-skupovi-unija-presek-razlika",
     "requires": "mat-grupisanje",
     "strength": "soft",
-    "reason": "Skup je grupa elemenata, pa pomaže iskustvo grupisanja predmeta po osobini."
+    "reason": "Iskustvo grupisanja predmeta po zajedničkoj osobini pomaže da se skup shvati kao grupa elemenata, ali svrstavanje po osobini na nivou standardnih zadataka grupisanja nije potrebno za uniju, presek i razliku skupova."
   },
   {
     "topic": "mat-linearna-jednacina-i-nejednacina",
@@ -90,16 +90,10 @@
     "reason": "Da bi nacrtao paralelnu pravu, učenik mora da zna koje su prave paralelne, ali zadaci koriste samo taj osnovni pojam."
   },
   {
-    "topic": "mat-normala-na-pravu",
-    "requires": "mat-odnosi-medju-objektima",
-    "strength": "soft",
-    "reason": "Razumevanje odnosa normalnih pravih pomaže da se u q3 prepoznaju susedne ivice pod pravim uglom, a u q4 protumači data normala i odredi ugao koji vrata zaklapaju s njom."
-  },
-  {
     "topic": "mat-susedni-uporedni-unakrsni-uglovi",
     "requires": "mat-paralelne-i-normalne-prave",
     "strength": "soft",
-    "reason": "Jednakost uporednih i unakrsnih uglova važi samo kad su prave paralelne, pa pojam paralelnih prava pomaže, ali zadaci traže samo osnovni pojam paralelnosti."
+    "reason": "Pojam paralelnih pravih pomaže da se uoči kad su uglovi koje seče treća prava jednaki, a to da je prava normalna na jednu od dve paralelne prave normalna i na drugu koristi se u zadatku s pravama $a$, $b$, $c$ i $d$, ali za zadatak sa šinama dovoljan je osnovni pojam paralelnih pravih."
   },
   {
     "topic": "mat-merenje-ugla-i-crtanje-ugla",
@@ -243,6 +237,12 @@
     "topic": "mat-simetrala-duzi-i-simetrala-ugla",
     "requires": "mat-normala-na-pravu",
     "strength": "soft",
-    "reason": "Poznavanje normalnosti pomaže da se u q3 prepozna pravi ugao između ivica pločice i u q4 protumači odnos normale i kraka ugla, dok konstrukcija normale lenjirom i trouglom nije potrebna za q4."
+    "reason": "Pojam normale pomaže da se vidi da simetrala seče duž pod pravim uglom i da se u zadatku s uglom od $120^\\circ$ izračuna ugao između normale na krak i simetrale, ali crtanje normale lenjirom i trouglom nije potrebno ni za jedan zadatak."
+  },
+  {
+    "topic": "mat-normala-na-pravu",
+    "requires": "mat-paralelne-i-normalne-prave",
+    "strength": "soft",
+    "reason": "Pojam normalnih pravih pomaže da učenik zna šta treba da nacrta i da prava $n$ s pravom $p$ zaklapa prav ugao, ali je za standardne zadatke dovoljan osnovni pojam normalnosti, pa crtanje pravougaonika i kvadrata nije potrebno."
   }
 ]

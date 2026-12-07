@@ -584,5 +584,9 @@
   "krajnji": "digraph",
   "sređivanje": "digraph",
   "spoljašnjem": "digraph",
-  "školovanje": "digraph"
+  "školovanje": "digraph",
+  "postavljena": "digraph",
+  "smeštanje": "digraph",
+  "travnjakom": "digraph",
+  "svrstavanje": "digraph"
 }

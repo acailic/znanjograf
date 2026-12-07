@@ -424,10 +424,10 @@
     "topic": "mat-izraz-sa-racionalnim-brojevima",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Izračunaj: $\\frac{1}{2} + \\frac{1}{4} \\cdot \\frac{2}{3}$.",
-    "answer": "2/3",
-    "check": "(+ (/ 1 2) (* (/ 1 4) (/ 2 3)))",
-    "explanation": "Prvo pomnoži: $\\frac{1}{4} \\cdot \\frac{2}{3} = \\frac{2}{12} = \\frac{1}{6}$. Zatim saberi: $\\frac{1}{2} + \\frac{1}{6} = \\frac{3}{6} + \\frac{1}{6} = \\frac{4}{6} = \\frac{2}{3}$."
+    "prompt": "Izračunaj: $\\frac{1}{2} + \\frac{1}{4} \\cdot \\frac{4}{5}$.",
+    "answer": "7/10",
+    "check": "(+ (/ 1 2) (* (/ 1 4) (/ 4 5)))",
+    "explanation": "Prvo pomnoži: $\\frac{1}{4} \\cdot \\frac{4}{5} = \\frac{4}{20} = \\frac{1}{5}$. Zatim saberi: $\\frac{1}{2} + \\frac{1}{5} = \\frac{5}{10} + \\frac{2}{10} = \\frac{7}{10}$."
   },
   {
     "id": "mat-izraz-sa-racionalnim-brojevima-q2",
@@ -612,10 +612,10 @@
     "topic": "mat-koordinatni-sistem",
     "level": "standard",
     "type": "numeric",
-    "prompt": "U koordinatnom sistemu nacrtane su tačke $A$, $B$ i $C$, a razmak između susednih oznaka je $1$. Treba nacrtati još tačku $D(-6, -3)$. Koja od te četiri tačke će biti najniža? Upiši njenu prvu koordinatu.",
+    "prompt": "U koordinatnom sistemu nacrtane su tačke $A$, $B$ i $C$, a razmak između susednih oznaka je $1$. Treba nacrtati još tačku $D$, koja je $5$ polja levo od vertikalne ose i $6$ polja ispod vodoravne ose. Koja od te četiri tačke će biti najniža? Upiši njenu prvu koordinatu.",
     "figure": {
       "kind": "axes",
-      "alt": "Koordinatne ose od -6 do 6 na obe ose. Tačka A ima koordinate (3, -2). Tačka B ima koordinate (-4, 1). Tačka C ima koordinate (-2, -5).",
+      "alt": "Koordinatne ose od -6 do 6 na obe ose. Tačka A stoji 3 polja desno od vertikalne ose i 2 polja ispod vodoravne ose. Tačka B stoji 4 polja levo od vertikalne ose i 1 polje iznad vodoravne ose. Tačka C stoji 2 polja levo od vertikalne ose i 5 polja ispod vodoravne ose.",
       "xmin": -6,
       "xmax": 6,
       "ymin": -6,
@@ -638,19 +638,19 @@
         }
       ]
     },
-    "answer": "-2",
-    "check": "-2",
-    "explanation": "Druge koordinate su $-2$, $1$, $-5$ i $-3$. Najmanji od tih brojeva je $-5$, pa je najniža tačka $C$. Njena prva koordinata je $-2$."
+    "answer": "-5",
+    "check": "(- 5)",
+    "explanation": "Tačka $D$ ima prvu koordinatu $-5$, a drugu $-6$. Druge koordinate tačaka su $-2$, $1$, $-5$ i $-6$. Najmanji od tih brojeva je $-6$, pa je najniža tačka $D$. Njena prva koordinata je $-5$."
   },
   {
     "id": "mat-koordinatni-sistem-q4",
     "topic": "mat-koordinatni-sistem",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Tačke $A(2, -3)$, $B(-5, 4)$, $C(0, -1)$ i $D(-2, 3)$ treba nacrtati u koordinatnom sistemu. Poredaj ih po prvoj koordinati, od najmanje ka najvećoj. Kolika je druga koordinata treće tačke u tom poretku?",
-    "answer": "-1",
-    "check": "-1",
-    "explanation": "Prve koordinate su $2$, $-5$, $0$ i $-2$. Od najmanje ka najvećoj: $-5$, $-2$, $0$, $2$, pa je redosled $B$, $D$, $C$, $A$. Treća je $C$, čija je druga koordinata $-1$."
+    "prompt": "Tačke $A(2, -3)$, $B(-5, 4)$, $D(-2, 3)$ i $C(0, -1)$ treba nacrtati u koordinatnom sistemu. Poredaj ih po prvoj koordinati, od najmanje ka najvećoj. Koliko iznosi zbir drugih koordinata prve i druge tačke u tom poretku?",
+    "answer": "7",
+    "check": "(+ 4 3)",
+    "explanation": "Prve koordinate su $2$, $-5$, $0$ i $-2$. Od najmanje ka najvećoj: $-5$, $-2$, $0$, $2$, pa je redosled $B$, $D$, $C$, $A$. Prva je $B$, sa drugom koordinatom $4$, a druga je $D$, sa drugom koordinatom $3$. Zbir je $4 + 3 = 7$."
   },
   {
     "id": "mat-stubicasti-tackasti-linijski-dijagram-q1",

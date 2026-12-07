@@ -1250,11 +1250,6 @@
         "edition": "g3-2026",
         "outcome": "g3-2026-022",
         "match": "exact"
-      },
-      {
-        "edition": "g1-2027",
-        "outcome": "g1-2027-072",
-        "match": "partial"
       }
     ]
   }

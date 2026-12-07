@@ -51,7 +51,7 @@
     "topic": "mat-racionalni-brojevi",
     "requires": "mat-uporedjivanje-razlomaka-razliciti-imenioci",
     "strength": "soft",
-    "reason": "Poređenje razlomaka pomaže da se u zadatku s karticama uporede $-0{,}8$ i $-\\frac{5}{6}$, ali tu je dovoljno osnovno poređenje dva razlomka, a zadatak s nivoom vode ne traži poređenje razlomaka nego pretvaranje $-\\frac{9}{5}$ u decimalni broj."
+    "reason": "Upoređivanje razlomaka s različitim imeniocima pomaže u zadatku s karticama, gde se $-\\frac{5}{6}$ poredi s $-0{,}8$ preko zajedničkog imenioca, ali su dovoljni osnovni zadaci te teme, jer nijedan zadatak ne traži poređenje tri razlomka."
   },
   {
     "topic": "mat-racionalni-brojevi",
@@ -147,7 +147,7 @@
     "topic": "mat-zadaci-izrazom-jednacinom-ili-nejednacinom",
     "requires": "mat-jednacina-i-nejednacina-u-q",
     "strength": "soft",
-    "reason": "Rešavanje jednačine i nejednačine u skupu racionalnih brojeva pomaže da se postavljena jednačina reši, ali standardni nivo te teme nije potreban, jer se oba zadatka rešavaju i računom s razlomcima: $20$ dinara je $\\frac{1}{6}$ džeparca, a $\\frac{7}{6}$ litre istekne za $\\frac{7}{6} : \\frac{1}{20}$ minuta."
+    "reason": "Problem iz života traži da učenik sastavi i reši jednačinu ili nejednačinu u skupu racionalnih brojeva, pa mu ta tema pomaže, ali njeni standardni zadaci s razlomcima u zagradi nisu potrebni, jer se račun svodi na sabiranje i deljenje razlomaka iz ranijih tema."
   },
   {
     "topic": "mat-zadaci-izrazom-jednacinom-ili-nejednacinom",
@@ -243,7 +243,7 @@
     "topic": "mat-konstrukcija-trougla-po-elementima",
     "requires": "mat-konstrukcija-uglova",
     "strength": "soft",
-    "reason": "Konstrukcija uglova od $60^\\circ$ i $45^\\circ$ pomaže da se zamisli crtanje ugla uz teme u oba zadatka, ali za izbor koraka dovoljno je znati koji ugao ide uz koje teme, a nadovezivanje i deljenje uglova iz standardnih zadataka te teme nije potrebno."
+    "reason": "Konstrukcija ugla od $60^\\circ$ pomaže u q3, a u q4 pomažu konstrukcija ugla od $45^\\circ$ prepolovljenjem ugla od $90^\\circ$ i konstrukcija izračunatog ugla od $60^\\circ$ kod temena $B$, dok druga nadovezivanja uglova nisu potrebna."
   },
   {
     "topic": "mat-konstrukcija-trougla-po-elementima",
@@ -297,7 +297,7 @@
     "topic": "mat-paralelogram-osobine-i-uslovi",
     "requires": "mat-paralelogram-osobine",
     "strength": "soft",
-    "reason": "Osobine paralelograma pomažu da se u q3 odredi susedni ugao, a u q4 da se iz obima postavi odnos stranica, ali q3 se rešava bez standardnih računskih zadataka o obimu iz teme B."
+    "reason": "Osobine paralelograma pomažu da se u q3 odredi susedni ugao, a u q4 da se iz obima postavi odnos stranica, dok se nepoznata stranica računa iz proste jednačine s celim brojevima, pa standardni zadaci o obimu iz teme B nisu potrebni."
   },
   {
     "topic": "mat-paralelogram-osobine-i-uslovi",

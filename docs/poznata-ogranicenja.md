@@ -97,7 +97,7 @@ Teme su vezane za ishode programa koji važe u školskoj 2026/27. Od 2027/28. me
 
 Tekstovi ishoda u repozitorijumu su parafraza, a ne bukvalan tekst akta. Za tačan tekst treba pogledati akt i stranu navedenu uz svaki ishod ([program](program.md)).
 
-Planirano je i izdanje za 2027/28. za 1. i 5. razred. U trenutku pisanja ono nije upisano, a stranica „O projektu“ to i kaže.
+Izdanja po novim programima za 1. i 5. razred (2027/28) upisana su 7. decembra 2026 (`g1-2027`, `g5-2027`, parafraze potvrđene nezavisnim čitačem), teme tih razreda mapirana su na oba izdanja, a stranica teme i „O projektu“ pokazuju oba. Šta je od toga odloženo: izdanja 2027 za razrede 2–4 i 6–8 (njihovi planovi se takođe menjaju), pa ciklusni ishodi kojih teme 1. i 5. razreda ne pokrivaju stoje u `unmapped.json` s razlogom; i izbor izdanja kojim dijagnostika pita kad novi programi počnu da se primenjuju (posle 1. 9. 2027) — to je odluka vlasnika, dok se dijagnostika i dalje pita po izdanjima 2026/27.
 
 ## 7. Znanjograf nije zvaničan
 

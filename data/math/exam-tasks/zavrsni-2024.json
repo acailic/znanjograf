@@ -4,10 +4,10 @@
   "test": "redovni",
   "source": "https://ceo.edu.rs/wp-content/uploads/2024/06/2024_ZI_Matematika_Srpski_Jun.pdf",
   "tasks": [
-    {"task": 1, "area": "brojevi", "level": "basic", "topics": ["mat-jedinice-zapremine"]},
+    {"task": 1, "area": "brojevi", "level": "basic", "topics": ["mat-decimalni-zapis-razlomka", "mat-mesoviti-broj"]},
     {"task": 2, "area": "brojevi", "level": "basic", "topics": ["mat-oduzimanje-decimalnih-brojeva", "mat-zadaci-sa-oduzimanjem"]},
     {"task": 3, "area": "algebra", "level": "basic", "topics": ["mat-zbir-razlika-i-proizvod-polinoma", "mat-monomi-i-polinomi"]},
-    {"task": 4, "area": "algebra", "level": "basic", "topics": ["mat-linearna-funkcija", "mat-grafik-linearne-funkcije"]},
+    {"task": 4, "area": "algebra", "level": "basic", "topics": ["mat-linearna-funkcija"]},
     {"task": 5, "area": "geometrija", "level": "basic", "topics": ["mat-povrsina-kruga-isecka-i-prstena"]},
     {"task": 6, "area": "geometrija", "level": "basic", "topics": ["mat-povrsina-i-zapremina-kvadra-i-kocke", "mat-povrsina-kvadrata-i-pravougaonika"]},
     {"task": 7, "area": "merenje", "level": "basic", "topics": ["mat-jedinice-mase"]},
@@ -15,14 +15,14 @@
     {"task": 9, "area": "podaci", "level": "basic", "topics": ["mat-procenat-velicine"]},
     {"task": 10, "area": "brojevi", "level": "medium", "topics": ["mat-izraz-sa-racionalnim-brojevima", "mat-apsolutna-vrednost", "mat-redosled-operacija"]},
     {"task": 11, "area": "brojevi", "level": "medium", "topics": ["mat-nzss-i-nzd", "mat-deljivost-po-zbiru-cifara"]},
-    {"task": 12, "area": "algebra", "level": "medium", "topics": ["mat-zbir-razlika-i-proizvod-polinoma", "mat-monomi-i-polinomi"]},
-    {"task": 13, "area": "algebra", "level": "medium", "topics": ["mat-kvadrat-binoma-i-razlika-kvadrata", "mat-rastavljanje-polinoma-na-cinioce"]},
-    {"task": 14, "area": "geometrija", "level": "medium", "topics": ["mat-pitagorina-teorema", "mat-obim-figure", "mat-podudarnost-trouglova"]},
-    {"task": 15, "area": "merenje", "level": "medium", "topics": ["mat-proporcionalne-velicine", "mat-direktna-proporcionalnost", "mat-sastavljanje-novca"]},
+    {"task": 12, "area": "algebra", "level": "medium", "topics": ["mat-linearna-jednacina-i-nejednacina", "mat-jednacine-sa-jednom-operacijom"]},
+    {"task": 13, "area": "algebra", "level": "medium", "topics": ["mat-kvadrat-binoma-i-razlika-kvadrata", "mat-povrsina-paralelograma-trougla-i-trapeza", "mat-povrsina-kvadrata-i-pravougaonika"]},
+    {"task": 14, "area": "geometrija", "level": "medium", "topics": ["mat-pitagorina-teorema", "mat-obim-figure"]},
+    {"task": 15, "area": "merenje", "level": "medium", "topics": ["mat-direktna-proporcionalnost", "mat-sastavljanje-novca"]},
     {"task": 16, "area": "podaci", "level": "medium", "topics": ["mat-osna-simetrija", "mat-koordinatni-sistem"]},
-    {"task": 17, "area": "brojevi", "level": "advanced", "topics": ["mat-procenat-velicine", "mat-zaokruzivanje-i-greska"]},
+    {"task": 17, "area": "brojevi", "level": "advanced", "topics": ["mat-procenat-velicine", "mat-izrazi-sa-promenljivom"]},
     {"task": 18, "area": "algebra", "level": "advanced", "topics": ["mat-sistem-dve-linearne-jednacine", "mat-zadaci-linearnom-jednacinom-ili-nejednacinom"]},
     {"task": 19, "area": "geometrija", "level": "advanced", "topics": ["mat-povrsina-paralelograma-trougla-i-trapeza", "mat-paralelogram-osobine-i-uslovi", "mat-obim-figure"]},
-    {"task": 20, "area": "geometrija", "level": "advanced", "topics": ["mat-kupa", "mat-zadaci-sa-telima"]}
+    {"task": 20, "area": "geometrija", "level": "advanced", "topics": ["mat-kupa", "mat-obim-kruga-i-duzina-luka"]}
   ]
 }

@@ -685,6 +685,7 @@ Transliteracija bez rečnika čita svaki par kao jedno slovo, pa pogrešna klasi
 | `V13-topic-unknown` | oblast mape ispita navodi nepostojeću temu |
 | `V14-area-unknown` | oblast zadatka nije oblast mape ispita koju fajl imenuje |
 | `V14-exam-unknown` | polje `exam` pokazuje na mapu ispita koja ne postoji |
+| `V14-main-topic-area` | glavna (prva) tema zadatka nije u oblasti zadatka u mapi ispita; sporedne teme smeju biti iz drugih oblasti |
 | `V14-source-shape` | `source` fajla ispitnih zadataka nije `https://` pokazivač |
 | `V14-source-unknown` | izvora nema u `exam_sources` u `data/curriculum/sources.json` |
 | `V14-task-duplicate` | isti broj zadatka dvaput u jednom fajlu |
@@ -856,7 +857,7 @@ Dva podatka o završnom ispitu: **mapa oblasti** (`data/math/exam/zavrsni-2027.j
 
 - Mapi ispita polje `dates` je neobavezno: objekat „id termina“ → datum `YYYY-MM-DD`; gradnja ga prenosi u indeks, a stranica `/zavrsni/` odatle čita dan probnog ispita.
 - Fajl zadataka nosi `exam` (koja mapa ispita važi), `year` (najmanje 2011), `test` (varijanta: `redovni`), `source` (https pokazivač na test, **upisan i u `exam_sources` u `data/curriculum/sources.json`**) i `tasks`.
-- Jedan zadatak: `task` (broj 1–20, jedinstven u fajlu), `area` (id oblasti iz mape ispita), `level` (`basic`/`medium`/`advanced` — nivo iz zvanične specifikacije: `MA.1.x.x` osnovni, `MA.2.x.x` srednji, `MA.3.x.x` napredni) i `topics` (1–3 postojeće teme; prva je ono što zadatak pre svega proverava).
+- Jedan zadatak: `task` (broj 1–20, jedinstven u fajlu), `area` (id oblasti iz mape ispita), `level` (`basic`/`medium`/`advanced` — nivo iz zvanične specifikacije: `MA.1.x.x` osnovni, `MA.2.x.x` srednji, `MA.3.x.x` napredni) i `topics` (1–3 postojeće teme; prva je ono što zadatak pre svega proverava i mora stajati u oblasti zadatka u mapi ispita, pravilo `V14-main-topic-area`; sporedne su teme koje rešenje stvarno koristi).
 - **U repozitorijum ne ulazi tekst zadatka** ni rešenje: samo broj, oblast, nivo, teme i pokazivač na test (odluka O3, `rule: "pointer"` u `exam_sources`). Zadaci na slikama čiji su podaci deo crteža mapirani su po oblasti i nivou iz specifikacije; brojeve ima PDF van repozitorijuma.
 - `lint` ne čita ove fajlove: nemaju tekst koji bi se proveravao.
 

@@ -596,6 +596,16 @@ def _exam_area_ids(corpus: Corpus, exam_id) -> set[str] | None:
     }
 
 
+def _exam_area_topics(corpus: Corpus, exam_id, area) -> set[str]:
+    """The topics the exam map ``exam_id`` lists under ``area``; empty when there are none."""
+    exam = corpus.exams.get(exam_id) if isinstance(exam_id, str) else None
+    areas = exam.get("areas") if isinstance(exam, dict) else None
+    for entry in areas if isinstance(areas, list) else []:
+        if isinstance(entry, dict) and entry.get("id") == area and isinstance(entry.get("topics"), list):
+            return {topic for topic in entry["topics"] if isinstance(topic, str)}
+    return set()
+
+
 def _exam_tasks(corpus: Corpus, issues: Issues) -> None:
     """Rule V14 over the exam-task files: real areas and topics, one pointer per test, tasks 1-20."""
     for exam_tasks_id, record in sorted(corpus.exam_tasks.items()):
@@ -653,8 +663,15 @@ def _exam_tasks(corpus: Corpus, issues: Issues) -> None:
                     issues.add(path, where, "V14-task-duplicate", f"zadatak broj {number} je dvaput naveden u „{exam_tasks_id}“")
                 seen.add(number)
             area = task.get("area")
-            if _text(area) and area_ids is not None and map_ok and area not in area_ids:
+            area_known = _text(area) and area_ids is not None and map_ok
+            if area_known and area not in area_ids:
                 issues.add(path, where, "V14-area-unknown", f"oblast „{area}“ nije oblast mape ispita „{exam_id}“")
+            # The main topic is what the task measures, so it must be one the map files under the
+            # task's area; side topics may come from anywhere. An unknown topic is reported below.
+            main = task["topics"][0] if _task_topics(task.get("topics")) else None
+            if area_known and area in area_ids and main in corpus.topics and main not in _exam_area_topics(corpus, exam_id, area):
+                issues.add(path, where, "V14-main-topic-area",
+                           f"glavna tema „{main}“ nije u oblasti „{area}“ mape ispita „{exam_id}“: ispravi temu ili oblast zadatka, ili dodaj temu oblasti")
             _check_enums("exam_task", task, where, path, issues)
             if _task_topics(task.get("topics")):
                 listed: set[str] = set()

@@ -771,6 +771,15 @@ class ExamTasksTest(unittest.TestCase):
         self.assertEqual(issues.codes(), {"V14-area-unknown"}, issues)
         self.assertEqual((issues[0].where), "tasks[0]")
 
+    def test_a_main_topic_outside_the_area_of_its_task_is_reported(self):
+        issues = self.codes_after(lambda record: record["tasks"][1].update(topics=["mat-sabiranje-do-100", "mat-geometrijski-oblici"]))
+        self.assertEqual(issues.codes(), {"V14-main-topic-area"}, issues)
+        self.assertEqual(issues[0].where, "tasks[1]")
+
+    def test_a_side_topic_may_come_from_another_area(self):
+        issues = self.codes_after(lambda record: record["tasks"][0].update(topics=["mat-sabiranje-do-10", "mat-geometrijski-oblici"]))
+        self.assertEqual(issues.codes(), set(), issues)
+
     def test_a_task_number_out_of_range_is_reported(self):
         for number in (0, 21):
             with self.subTest(number=number):

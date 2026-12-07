@@ -1,0 +1,45 @@
+name: "Povratna informacija o rezultatu"
+description: "Kako se rezultat dijagnostike slaže sa onim što znate o detetu. Šalje se samo sažetak rezultata, bez upisanih odgovora."
+title: "[povratna informacija] "
+labels: ["povratna-informacija"]
+body:
+  - type: markdown
+    attributes:
+      value: "Ovaj issue je **javan**: svako može da ga pročita. Sajt upisuje samo sažetak rezultata (razred, opseg, broj pitanja, presude, pismo i datum). Upisani odgovori se šalju samo ako ste na sajtu označili kućicu „Priloži tok odgovora“. Nemojte pisati ime deteta ni druge lične podatke."
+  - type: textarea
+    id: summary
+    attributes:
+      label: "Sažetak rezultata"
+      description: "Kad šaljete sa sajta, ovo polje je već popunjeno. Ako šaljete ručno, nalepite ovde sažetak koji je sajt prikazao."
+    validations:
+      required: true
+  - type: dropdown
+    id: role
+    attributes:
+      label: "Ko šalje?"
+      options:
+        - "Roditelj"
+        - "Nastavnik"
+        - "Učenik"
+    validations:
+      required: true
+  - type: dropdown
+    id: agrees
+    attributes:
+      label: "Da li se rezultat slaže sa onim što znate o detetu?"
+      options:
+        - "Da"
+        - "Delimično"
+        - "Ne"
+    validations:
+      required: true
+  - type: textarea
+    id: comment
+    attributes:
+      label: "Komentar (po želji)"
+      description: "Šta je rezultat pogodio, a što nije? Ovde nemojte pisati lične podatke."
+  - type: textarea
+    id: log
+    attributes:
+      label: "Tok odgovora (po želji)"
+      description: "Popunjava se samim samo ako ste na sajtu označili „Priloži tok odgovora“; inače ostavite prazno."

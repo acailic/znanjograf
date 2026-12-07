@@ -360,28 +360,24 @@
     "topic": "mat-izraz-sa-realnim-brojevima",
     "level": "basic",
     "type": "choice",
-    "prompt": "Koliko je $2\\sqrt{3} + 5\\sqrt{3}$?",
+    "prompt": "Pera je sabrao slične članove: $2\\sqrt{3} + 5\\sqrt{3} = 7\\sqrt{6}$. Da li je Pera dobro sabrao?",
     "choices": [
       {
         "id": "a",
-        "text": "$7\\sqrt{6}$"
+        "text": "Da."
       },
       {
         "id": "b",
-        "text": "$\\sqrt{87}$"
+        "text": "Ne."
       },
       {
         "id": "c",
-        "text": "$10\\sqrt{6}$"
-      },
-      {
-        "id": "d",
-        "text": "$7\\sqrt{3}$"
+        "text": "Ne može se proveriti."
       }
     ],
-    "answer": "d",
-    "check": "7\\sqrt{3}",
-    "explanation": "Članovi su slični, pa se sabiraju brojevi ispred korena: $2 + 5 = 7$. Rezultat je $7\\sqrt{3}$."
+    "answer": "b",
+    "check": "Ne.",
+    "explanation": "Članovi su slični jer imaju isti koren, pa se sabiraju samo brojevi ispred korena: $2 + 5 = 7$, a koren ostaje $\\sqrt{3}$. Zbir je $7\\sqrt{3}$, a ne $7\\sqrt{6}$, pa Pera nije dobro sabrao."
   },
   {
     "id": "mat-izraz-sa-realnim-brojevima-q3",
@@ -426,56 +422,48 @@
     "topic": "mat-zadaci-izrazom-sa-realnim-brojevima",
     "level": "basic",
     "type": "choice",
-    "prompt": "Kvadratni pano ima stranicu dugu $4$ dm. Koji izraz daje dužinu njegove dijagonale?",
+    "prompt": "Kvadratni pano ima stranicu dugu $4$ dm. Da li je njegova dijagonala duža od $5$ dm?",
     "choices": [
       {
         "id": "a",
-        "text": "$4 + 4$"
+        "text": "Da."
       },
       {
         "id": "b",
-        "text": "$4\\sqrt{2}$"
+        "text": "Ne."
       },
       {
         "id": "c",
-        "text": "$\\sqrt{8}$"
-      },
-      {
-        "id": "d",
-        "text": "$4^2$"
+        "text": "Ne može se proveriti."
       }
     ],
-    "answer": "b",
-    "check": "$4\\sqrt{2}$",
-    "explanation": "Dijagonala kvadrata je hipotenuza pravouglog trougla kome su katete dve stranice panoa: $\\sqrt{4^2 + 4^2} = \\sqrt{32} = \\sqrt{16 \\cdot 2} = 4\\sqrt{2}$. Zbir $4 + 4$ je zbir dve stranice, $\\sqrt{8}$ je koren tog zbira, a $4^2$ je površina panoa."
+    "answer": "a",
+    "check": "Da.",
+    "explanation": "Dijagonala je hipotenuza pravouglog trougla kome su katete dve stranice panoa: $\\sqrt{4^2 + 4^2} = \\sqrt{32} = 4\\sqrt{2}$. Kako je $5^2 = 25 < 32 < 36 = 6^2$, dužina dijagonale je između $5$ i $6$ dm, pa je duža od $5$ dm."
   },
   {
     "id": "mat-zadaci-izrazom-sa-realnim-brojevima-q2",
     "topic": "mat-zadaci-izrazom-sa-realnim-brojevima",
     "level": "basic",
     "type": "choice",
-    "prompt": "Travnjak je kvadrat čija je stranica duga $\\sqrt{12}$ m. Koji izraz daje dužinu ograde oko travnjaka, u metrima?",
+    "prompt": "Travnjak je kvadrat čija je stranica duga $\\sqrt{12}$ m. Da li je dužina ograde oko travnjaka veća od $13$ m? (Koristi da je $\\sqrt{12} \\approx 3{,}46$.)",
     "choices": [
       {
         "id": "a",
-        "text": "$\\sqrt{12} : 4$"
+        "text": "Da."
       },
       {
         "id": "b",
-        "text": "$4 + \\sqrt{12}$"
+        "text": "Ne."
       },
       {
         "id": "c",
-        "text": "$4 \\cdot \\sqrt{12}$"
-      },
-      {
-        "id": "d",
-        "text": "$\\sqrt{4 \\cdot 12}$"
+        "text": "Ne može se proveriti."
       }
     ],
-    "answer": "c",
-    "check": "$4 \\cdot \\sqrt{12}$",
-    "explanation": "Ograda ide po sve četiri jednake stranice kvadrata, pa se dužina jedne stranice množi sa $4$. Dužinu ograde daje izraz $4 \\cdot \\sqrt{12}$ metara."
+    "answer": "a",
+    "check": "Da.",
+    "explanation": "Ograda ide po sve četiri jednake stranice, pa je njena dužina $4 \\cdot \\sqrt{12} \\approx 4 \\cdot 3{,}46 = 13{,}84$ m. To je više od $13$ m, pa je ograda duža."
   },
   {
     "id": "mat-zadaci-izrazom-sa-realnim-brojevima-q3",
@@ -831,28 +819,24 @@
     "topic": "mat-konstrukcija-kvadratnih-korena",
     "level": "basic",
     "type": "choice",
-    "prompt": "Kroz tačku $3$ na brojevnoj pravoj s jedinicom $1\\text{ cm}$ nacrtana je normala na pravu i šestarom je od tačke $3$ na njoj naneta duž duga $1\\text{ cm}$ do tačke $B$. Tačka $B$ spojena je s nulom. Kolika je ta nova duž duga?",
+    "prompt": "Kroz tačku $3$ na brojevnoj pravoj s jedinicom $1\\text{ cm}$ nacrtana je normala na pravu i šestarom je od tačke $3$ na njoj naneta duž duga $1\\text{ cm}$ do tačke $B$. Tačka $B$ spojena je s nulom. Da li je ta nova duž kraća od $4\\text{ cm}$?",
     "choices": [
       {
         "id": "a",
-        "text": "Duga je $\\sqrt{3}$."
+        "text": "Da."
       },
       {
         "id": "b",
-        "text": "Duga je $\\sqrt{4}$."
+        "text": "Ne."
       },
       {
         "id": "c",
-        "text": "Duga je $\\sqrt{8}$."
-      },
-      {
-        "id": "d",
-        "text": "Duga je $\\sqrt{10}$."
+        "text": "Ne može se proveriti."
       }
     ],
-    "answer": "d",
-    "check": "Duga je $\\sqrt{10}$.",
-    "explanation": "Nova duž je hipotenuza pravouglog trougla s katetama $3$ i $1$. Pošto je $3^2 + 1^2 = 9 + 1 = 10$, ta duž je duga $\\sqrt{10}$. Pod koren idu kvadrati kateta, pa je svaki rezultat dobijen samo zbirom, proizvodom ili razlikom duži kraći od hipotenuze."
+    "answer": "a",
+    "check": "Da.",
+    "explanation": "Nova duž je hipotenuza pravouglog trougla s katetama $3$ i $1$: pošto je $3^2 + 1^2 = 10$, ta duž je duga $\\sqrt{10}$. Kako je $10 < 16 = 4^2$, važi $\\sqrt{10} < 4$, pa je nova duž kraća od $4\\text{ cm}$."
   },
   {
     "id": "mat-konstrukcija-kvadratnih-korena-q3",
@@ -1252,28 +1236,24 @@
     "topic": "mat-rastavljanje-polinoma-na-cinioce",
     "level": "basic",
     "type": "choice",
-    "prompt": "Rastavi polinom na činioce: $x^2 - 36$.",
+    "prompt": "Miloš je rastavio polinom $x^2 - 36$ na činioce i dobio $(x - 6)(x + 6)$. Ana je za isti polinom dobila $(x - 6)^2$. Koji je od njih dvoje dobro rastavio?",
     "choices": [
       {
         "id": "a",
-        "text": "$(x - 6)(x - 6)$"
+        "text": "Samo Miloš."
       },
       {
         "id": "b",
-        "text": "$(6 - x)(6 + x)$"
+        "text": "Samo Ana."
       },
       {
         "id": "c",
-        "text": "$(x + 6)(x + 6)$"
-      },
-      {
-        "id": "d",
-        "text": "$(x - 6)(x + 6)$"
+        "text": "Ni jedan ni drugi."
       }
     ],
-    "answer": "d",
-    "check": "(x - 6)(x + 6)",
-    "explanation": "$x^2 - 36$ je razlika kvadrata, jer je $36 = 6^2$. Zato je $x^2 - 36 = (x - 6)(x + 6)$."
+    "answer": "a",
+    "check": "Samo Miloš.",
+    "explanation": "$x^2 - 36$ je razlika kvadrata, jer je $36 = 6^2$, pa je $x^2 - 36 = (x - 6)(x + 6)$: Miloš je dobro rastavio. Anin zapis je kvadrat binoma, $(x - 6)^2 = x^2 - 12x + 36$, a to nije $x^2 - 36$, pa Ana nije."
   },
   {
     "id": "mat-rastavljanje-polinoma-na-cinioce-q3",
@@ -1673,12 +1653,12 @@
       },
       {
         "id": "c",
-        "text": "Bez dužina dijagonala to se ne može odrediti."
+        "text": "Ne može se proveriti."
       }
     ],
     "answer": "b",
     "check": "Nije pravilan.",
-    "explanation": "Pravilan mnogougao ima sve stranice jednake i sve uglove jednake. Ovaj romb ima jednake stranice, ali uglove od $60^\\circ$ i $120^\\circ$, pa nije pravilan. Za to dijagonale nisu potrebne: dovoljni su uglovi."
+    "explanation": "Pravilan mnogougao ima sve stranice jednake i sve uglove jednake. Ovaj romb ima jednake stranice, ali uglove od $60^\\circ$ i $120^\\circ$, pa nije pravilan. Za odluku su podaci iz zadatka dovoljni."
   },
   {
     "id": "mat-pravilni-mnogouglovi-q3",
@@ -2018,28 +1998,24 @@
     "topic": "mat-primena-podudarnosti-u-dokazima",
     "level": "standard",
     "type": "choice",
-    "prompt": "Nika je za zastavicu isekla jednakokraki trougao $ABC$ s krakovima $AB$ i $CB$. Simetralom duži našla je središte $M$ osnovice $AC$ i spojila ga s temenom $B$. Treba da dokaže da je $BM$ visina trougla. Koji dokaz je ispravan?",
+    "prompt": "Nika je za zastavicu isekla jednakokraki trougao $ABC$ s krakovima $AB$ i $CB$. Simetralom duži našla je središte $M$ osnovice $AC$ i spojila ga s temenom $B$. Želi da dokaže da je $BM$ visina trougla. Njen dokaz koristi stav $SUS$: $AB = CB$, $BM$ zajednička, $\\angle ABM = \\angle CBM$. Da li je ovaj dokaz ispravan?",
     "choices": [
       {
         "id": "a",
-        "text": "Po stavu $SUS$ ($AB = CB$, $\\angle ABM = \\angle CBM$, $BM$ zajednička) trouglovi $ABM$ i $CBM$ su podudarni, pa su uglovi $AMB$ i $CMB$ jednaki, a kao uporedni su pravi."
+        "text": "Da."
       },
       {
         "id": "b",
-        "text": "Po stavu $SSU$ ($AB = CB$, $BM$ zajednička, $\\angle BAM = \\angle BCM$) trouglovi $ABM$ i $CBM$ su podudarni, pa su uglovi $AMB$ i $CMB$ jednaki, a kao uporedni su pravi."
+        "text": "Ne."
       },
       {
         "id": "c",
-        "text": "Po stavu $SSS$ ($AB = CB$, $AM = CM$, $BM$ zajednička) trouglovi $ABM$ i $CBM$ su podudarni, pa su uglovi $AMB$ i $CMB$ jednaki, a kao uporedni su pravi."
-      },
-      {
-        "id": "d",
-        "text": "Po stavu $USU$ ($\\angle BAM = \\angle BCM$, $AM = CM$, $\\angle ABM = \\angle CBM$) trouglovi $ABM$ i $CBM$ su podudarni, pa su uglovi $AMB$ i $CMB$ jednaki, a kao uporedni su pravi."
+        "text": "Ne može se proveriti."
       }
     ],
-    "answer": "c",
-    "check": "Po stavu $SSS$ ($AB = CB$, $AM = CM$, $BM$ zajednička) trouglovi $ABM$ i $CBM$ su podudarni, pa su uglovi $AMB$ i $CMB$ jednaki, a kao uporedni su pravi.",
-    "explanation": "Poznate su tri para jednakih stranica: $AB = CB$, $AM = CM$ i zajednička stranica $BM$, pa trouglove povezuje stav $SSS$. Iz podudarnosti sledi da su uglovi $AMB$ i $CMB$ jednaki, a oni su susedni, pa je svaki od njih $180^\\circ : 2 = 90^\\circ$. Zato je $BM$ visina trougla."
+    "answer": "b",
+    "check": "Ne.",
+    "explanation": "Jednakost uglova $\\angle ABM = \\angle CBM$ nije poznata pre dokaza, jer Nika nije dobila simetralu ugla pri temenu $B$, pa stav $SUS$ ne može da se primeni: dokaz nije ispravan. Ispravan dokaz ide po stavu $SSS$: trouglovi $ABM$ i $CBM$ podudarni su po stranicama $AB = CB$, $AM = CM$ i zajedničkoj $BM$, pa su uglovi $AMB$ i $CMB$ jednaki, a kao uporedni su pravi, pa je $BM$ visina."
   },
   {
     "id": "mat-primena-podudarnosti-u-dokazima-q4",

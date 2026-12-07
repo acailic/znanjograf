@@ -225,7 +225,7 @@
     "topic": "mat-primena-podudarnosti-u-dokazima",
     "requires": "mat-podudarnost-trouglova",
     "strength": "soft",
-    "reason": "Za proveru pretpostavki u datim dokazima i eliminaciju ponuđenih stavova dovoljan je spisak stavova podudarnosti iz osnovnih zadataka te teme, pa standardni zadaci nisu potrebni."
+    "reason": "Jednostavan dokaz u delovima jedne slike traži da se stav prepozna iz datih jednakosti, a to proveravaju osnovni zadaci teme Podudarnost trouglova. Njeni standardni zadaci (prevrnut trougao, raspored dve stranice i ugla koji nije stav) pomažu, ali učenik bez njih još može da sprovede dokaz po stavu $SSS$ ili $SUS$, pa je grana meka."
   },
   {
     "topic": "mat-centralni-i-periferijski-ugao",

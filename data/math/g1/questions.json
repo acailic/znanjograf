@@ -1129,11 +1129,11 @@
       },
       {
         "id": "b",
-        "text": "Nije dovoljno pritisnuo lenjir."
+        "text": "Lenjir se pomerio dok je crtao."
       },
       {
         "id": "c",
-        "text": "Povukao je olovku predaleko."
+        "text": "Olovku je držao koso uz lenjir."
       }
     ]
   },
@@ -1402,7 +1402,7 @@
     "topic": "mat-redni-brojevi",
     "level": "standard",
     "type": "choice",
-    "prompt": "Od početka reda ispred škole stoje Ana, Pera, Luka i Mila. Ako se broji od kraja reda, koja je po redu Luka?",
+    "prompt": "Od početka reda ispred škole stoje Ana, Pera, Maja i Mila. Ako se broji od kraja reda, koja je po redu Maja?",
     "choices": [
       {
         "id": "a",
@@ -1419,7 +1419,7 @@
     ],
     "answer": "a",
     "check": "druga",
-    "explanation": "Od kraja reda: Mila je prva, Luka druga, Pera treća, a Ana četvrta. Luka je druga."
+    "explanation": "Od kraja reda: Mila je prva, Maja druga, Pera treća, a Ana četvrta. Maja je druga."
   },
   {
     "id": "mat-redni-brojevi-q4",
@@ -1913,10 +1913,10 @@
     "topic": "mat-brojevi-do-100",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Koji broj se čita „sedamdeset šest“? Upiši ga.",
+    "prompt": "Koji broj se čita „sedamdeset i šest“? Upiši ga.",
     "answer": "76",
     "check": "76",
-    "explanation": "„Sedamdeset šest“ se piše $76$."
+    "explanation": "„Sedamdeset i šest“ se piše $76$."
   },
   {
     "id": "mat-brojevi-do-100-q3",

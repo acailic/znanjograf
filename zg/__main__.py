@@ -492,11 +492,13 @@ def run_edges(args: argparse.Namespace) -> int:
 
 
 def run_ledger(args: argparse.Namespace) -> int:
-    """Record that a gate passed for one grade. ``verify`` is re-run first and must be clean."""
+    """``mark`` records that a gate passed for one grade; ``except`` records that a classify verdict stands."""
     ledger = _load("zg.ledger")
     if ledger is None:
         print("nije implementirano: zg.ledger")
         return NOT_IMPLEMENTED
+    if args.action == "except":
+        return _ledger_except(args, ledger)
     corpus = corpus_module.Corpus.load(args.subject, root=args.root)
     path = None if args.root is None else Path(args.root) / "data" / "ledger.json"
 
@@ -545,6 +547,49 @@ def run_ledger(args: argparse.Namespace) -> int:
         return 1
     print(f"zabeleženo: {len(ids)} zapisa")
     return 0
+
+
+def _ledger_except(args: argparse.Namespace, ledger) -> int:
+    """``ledger except``: the verdict stands, with the recorded reason, at the hash the judgment read."""
+    if args.gate != "classify":
+        print(f"izuzeci se za sada vode samo za kapiju „classify“, a ne za „{args.gate}“")
+        return 1
+    corpus = corpus_module.Corpus.load(args.subject, root=args.root)
+    try:
+        reasons = jsonio.load(args.reasons)
+    except jsonio.JsonError as exc:
+        print(str(exc))
+        return 1
+    if not isinstance(reasons, dict) or not all(isinstance(qid, str) and isinstance(reason, str) for qid, reason in reasons.items()):
+        print(f"{args.reasons}: sadržaj mora biti objekat „id zadatka“ → razlog")
+        return 1
+    refused = False
+    for qid, reason in reasons.items():
+        if qid not in corpus.questions:
+            print(f"{qid}: nema takvog zadatka u korpusu")
+            refused = True
+        elif not reason.strip():
+            print(f"{qid}: razlog ne sme biti prazan")
+            refused = True
+    if refused:
+        return 1  # nothing is written: the valid reasons wait for the list to be fixed
+    path = None if args.root is None else Path(args.root) / "data" / "ledger.json"
+    try:
+        ledger.except_records(args.gate, reasons, corpus.questions, path)
+    except jsonio.JsonError as exc:
+        print(str(exc))
+        return 1
+    print(f"zabeleženo: {len(reasons)} {_exception_word(len(reasons))}")
+    return 0
+
+
+def _exception_word(count: int) -> str:
+    """The right Serbian form after a count: 1 izuzetak, 2 izuzetka, 5 izuzetaka."""
+    if count % 10 == 1 and count % 100 != 11:
+        return "izuzetak"
+    if 2 <= count % 10 <= 4 and not 12 <= count % 100 <= 14:
+        return "izuzetka"
+    return "izuzetaka"
 
 
 def run_scan(args: argparse.Namespace) -> int:
@@ -735,6 +780,9 @@ def build_parser() -> argparse.ArgumentParser:
     mark.add_argument("--gate", choices=("verify", "blind-solve", "classify", "cueing", "edges"), required=True)
     mark.add_argument("--grade", type=int, required=True)
     mark.add_argument("--only-ids", type=Path, default=None, help="JSON niz id-ova koje je kapija prošla; ostali zapisi razreda ostaju nezabeleženi")
+    exception = ledger_action.add_parser("except", help="upiši da etiketa stoji uz zapisan razlog (za sada samo kapija „classify“)")
+    exception.add_argument("--gate", choices=("verify", "blind-solve", "classify", "cueing", "edges"), required=True)
+    exception.add_argument("--reasons", type=Path, required=True, help="JSON objekat „id zadatka“ → razlog zbog koga etiketa ostaje")
     scan = sub.add_parser("scan", help="sken odgovora vidljivog u tekstu: kandidate sudi čitalac s odgovorom pred sobom")
     scan.add_argument("--grade", type=int, required=True)
     scan.add_argument("--stale", action="store_true", help="samo zadaci promenjeni od poslednjeg slepog prolaza")

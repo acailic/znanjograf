@@ -173,6 +173,101 @@ class LedgerTest(unittest.TestCase):
             del self.corpus.questions[THIRD]
             self.assertEqual(ledger.stale("verify", self.corpus, path), [])
 
+    def test_an_exception_with_the_current_hash_is_passed_without_a_mark(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "ledger.json"
+            ledger.except_records("classify", {FIRST: "Čitalac je hteo drugi nivo; etiketa ostaje."}, self.corpus.questions, path)
+            # the gate has no section, so nothing can be stale, yet the exception is a verdict of its own
+            self.assertEqual(ledger.stale("classify", self.corpus, path), [])
+            self.assertEqual(ledger.passed("classify", self.corpus, path), {FIRST})
+
+    def test_an_exception_holds_the_record_after_its_content_changed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "ledger.json"
+            ledger.mark("classify", list(self.corpus.questions), self.corpus.questions, path)
+            self.corpus.questions[FIRST]["answer"] = "10"
+            self.assertEqual(ledger.stale("classify", self.corpus, path), [FIRST])
+            ledger.except_records("classify", {FIRST: "Etiketa stoji uz zapisan razlog."}, self.corpus.questions, path)
+            self.assertEqual(ledger.stale("classify", self.corpus, path), [])
+            self.assertIn(FIRST, ledger.passed("classify", self.corpus, path))
+            self.assertIn(SECOND, ledger.passed("classify", self.corpus, path))
+
+    def test_a_content_change_after_the_exception_stales_the_record_again(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "ledger.json"
+            ledger.mark("classify", list(self.corpus.questions), self.corpus.questions, path)
+            ledger.except_records("classify", {FIRST: "Etiketa stoji uz zapisan razlog."}, self.corpus.questions, path)
+            stored = ledger.load_ledger(path)["exceptions"]["classify"][FIRST]
+            self.corpus.questions[FIRST]["answer"] = "10"
+            self.assertEqual(ledger.stale("classify", self.corpus, path), [FIRST])
+            self.assertNotIn(FIRST, ledger.passed("classify", self.corpus, path))
+            # reading the ledger never refreshes an exception: only a fresh judgment may renew it
+            self.assertEqual(ledger.load_ledger(path)["exceptions"]["classify"][FIRST], stored)
+
+    def test_mark_does_not_touch_the_exceptions(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "ledger.json"
+            ledger.except_records("classify", {FIRST: "Etiketa stoji uz zapisan razlog."}, self.corpus.questions, path)
+            ledger.mark("classify", [FIRST], self.corpus.questions, path)
+            ledger.mark("verify", [SECOND], self.corpus.questions, path)
+            self.assertEqual(
+                ledger.load_ledger(path),
+                {
+                    "verify": hashes(self.corpus, (SECOND,)),
+                    "classify": hashes(self.corpus, (FIRST,)),
+                    "exceptions": {"classify": {FIRST: {"hash": hashes(self.corpus, (FIRST,))[FIRST], "reason": "Etiketa stoji uz zapisan razlog."}}},
+                },
+            )
+
+    def test_a_new_exception_for_the_same_id_replaces_the_previous_one(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "ledger.json"
+            ledger.except_records("classify", {FIRST: "stari razlog"}, self.corpus.questions, path)
+            ledger.except_records("classify", {FIRST: "novi razlog"}, self.corpus.questions, path)
+            section = ledger.load_ledger(path)["exceptions"]["classify"]
+            self.assertEqual(section, {FIRST: {"hash": hashes(self.corpus, (FIRST,))[FIRST], "reason": "novi razlog"}})
+
+    def test_file_bytes_do_not_depend_on_the_order_of_excepting(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            one, two = Path(tmp) / "one.json", Path(tmp) / "two.json"
+            ids = [FIRST, SECOND, THIRD, FOURTH]
+            records = self.corpus.questions
+            reasons = {record_id: f"razlog za {record_id}" for record_id in ids[:2]}
+            ledger.mark("classify", ids, records, one)
+            ledger.except_records("classify", reasons, records, one)
+            ledger.mark("classify", list(reversed(ids)), records, two)
+            ledger.except_records("classify", {key: reasons[key] for key in reversed(ids[:2])}, records, two)
+            self.assertEqual(one.read_bytes(), two.read_bytes())
+            saved = json.loads(one.read_text(encoding="utf-8"))
+            self.assertEqual(list(saved), ["classify", "exceptions"])
+            self.assertEqual(list(saved["exceptions"]), ["classify"])
+            self.assertEqual(list(saved["exceptions"]["classify"]), ids[:2])
+            self.assertEqual(list(saved["exceptions"]["classify"][FIRST]), ["hash", "reason"])
+
+    def test_load_ledger_accepts_the_exceptions_section(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "ledger.json"
+            saved = {"exceptions": {"classify": {FIRST: {"hash": "ab12", "reason": "razlog"}}}, "verify": {SECOND: "cd34"}}
+            jsonio.dump(saved, path)
+            self.assertEqual(ledger.load_ledger(path), saved)
+
+    def test_except_records_refuses_an_unknown_gate(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "ledger.json"
+            with self.assertRaises(ValueError):
+                ledger.except_records("Verify", {FIRST: "razlog"}, self.corpus.questions, path)
+            self.assertFalse(path.exists())
+
+    def test_an_exception_for_a_record_that_left_the_corpus_is_not_reported(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "ledger.json"
+            ledger.mark("classify", list(self.corpus.questions), self.corpus.questions, path)
+            ledger.except_records("classify", {FIRST: "Etiketa stoji uz zapisan razlog."}, self.corpus.questions, path)
+            del self.corpus.questions[FIRST]
+            self.assertEqual(ledger.stale("classify", self.corpus, path), [])
+            self.assertNotIn(FIRST, ledger.passed("classify", self.corpus, path))
+            self.assertIn(SECOND, ledger.passed("classify", self.corpus, path))
+
 
 class LedgerOnDiskTest(unittest.TestCase):
     """What a real tree loads is what was hashed in memory: the file round trip loses nothing."""

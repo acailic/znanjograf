@@ -554,6 +554,12 @@ Objekat „kapija“ → objekat „id zapisa“ → heš sadržaja zapisa. Kapi
 - Fajl čiji vrh nije objekat sekcija po kapiji je greška: `python3 -m zg status` je ispisuje i završava se kodom 1.
 - Od ostalih komandi čita ga samo `python3 -m zg build`: od tekućih zapisa pravi brojače u paketima (`passed` po kapiji u paketu razreda, `passedEdges` u indeksu), koje stranica teme pokazuje kao „Provera sadržaja“. `python3 -m zg all` ne pada na zastarelim zapisima; zastarelost se vidi samo kroz `status`.
 
+Fajl može imati i sekciju `exceptions`: objekat „kapija“ → objekat „id zadatka“ → objekat `{hash, reason}`. Za sada je upisuje samo kapija `classify`, komandom `python3 -m zg ledger except --gate classify --reasons <fajl>`, gde je `<fajl>` JSON objekat „id zadatka“ → razlog. Sekcija beleži odluku vlasnika da etiketa (nivo ili tema) stoji i onda kad je nezavisni čitalac osporio — „etiketa stoji uz razlog“; razlog mora biti neprazan, a nepoznat id alat odbija i ništa ne upisuje.
+
+- Izuzetak važi dok je upisani `hash` i dalje tekući heš zadatka. Kad se zadatak posle izmeni, ponovo je zastareo; upisani heš se nikad ne obnavlja sam od sebe, pa posle novog pregleda alatom treba upisati novi izuzetak.
+- `python3 -m zg ledger mark` izuzetke ne dira, a novi izuzetak za isti id zamenjuje prethodni.
+- `python3 -m zg status` za kapiju koja ima svoju sekciju pokazuje i `exceptions`: koliko izuzetaka nosi zadaci tog razreda. Izuzetak čiji je heš još tekući ne stoji na spisku zastarelih.
+
 ## 15. `lint/notation.json`
 
 ```json

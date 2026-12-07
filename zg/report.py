@@ -53,12 +53,15 @@ def status(corpus: Corpus, path: Path | str | None = None) -> dict:
     ``stale`` holds the ids that changed since they were marked or were never
     marked (question ids; ``topic>requires`` for the ``edges`` gate). A gate with
     no section in the ledger never ran: it verifies nothing and says so with
-    ``never_run``. Without ``path`` the ledger is the one in the corpus root, so
-    ``zg status --root X`` never reads this repository's own ledger.
+    ``never_run``. Where the gate has a section, ``exceptions`` counts the gate's
+    recorded exceptions among the grade's records. Without ``path`` the ledger is
+    the one in the corpus root, so ``zg status --root X`` never reads this
+    repository's own ledger.
     """
     path = _ledger_path(corpus, path)
     marks = ledger.load_ledger(path)
     stale = {gate: set(ledger.stale(gate, corpus, path)) for gate in ledger.GATES}
+    excepted = {gate: ledger.excepted_hashes(gate, marks) for gate in ledger.GATES}
     grades = {}
     for grade in sorted(corpus.grades):
         questions = [question.get("id") for question in questions_of_grade(corpus, grade)]
@@ -70,7 +73,11 @@ def status(corpus: Corpus, path: Path | str | None = None) -> dict:
                 continue
             ids = edges if gate == ledger.EDGES else questions
             outdated = [record_id for record_id in ids if record_id in stale[gate]]
-            gates[gate] = {"verified": len(ids) - len(outdated), "stale": outdated}
+            gates[gate] = {
+                "verified": len(ids) - len(outdated),
+                "stale": outdated,
+                "exceptions": sum(1 for record_id in ids if record_id in excepted[gate]),
+            }
         outcomes = [outcome_id for edition in corpus.editions.values() if edition.grade == grade for outcome_id in edition.outcomes]
         grades[str(grade)] = {
             "topics": len(_topics(corpus, grade)),

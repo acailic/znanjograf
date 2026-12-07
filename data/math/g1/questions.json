@@ -1118,22 +1118,22 @@
     "topic": "mat-crtanje-lenjirom",
     "level": "standard",
     "type": "choice",
-    "prompt": "Pera je hteo da nacrta pravu liniju kroz dve tačke. Prislonio je lenjir tako da dodiruje samo jednu tačku, pa je povukao olovku. Šta je Pera pogrešio?",
-    "answer": "a",
-    "check": "Lenjir nije prislonio na obe tačke.",
-    "explanation": "Lenjir treba da dodiruje obe tačke. Pera ga je prislonio samo na jednu. Zato njegova linija ne prolazi kroz obe tačke.",
+    "prompt": "Pera je obeležio dve tačke. Lenjir je prislonio tako da ivica dodiruje prvu tačku, a drugu ne dodiruje. Povukao je olovku duž ivice. Kroz koje tačke prolazi njegova linija?",
+    "answer": "b",
+    "check": "kroz prvu tačku",
+    "explanation": "Olovka ide duž ivice lenjira, pa linija prolazi samo kroz tačke koje ivica dodiruje. Ivica je dodirivala prvu tačku, a drugu nije, pa je linija prošla kroz prvu, a drugu je promašila. Zato lenjir pre crtanja prislonimo na obe tačke.",
     "choices": [
       {
         "id": "a",
-        "text": "Lenjir nije prislonio na obe tačke."
+        "text": "kroz obe tačke"
       },
       {
         "id": "b",
-        "text": "Lenjir se pomerio dok je crtao."
+        "text": "kroz prvu tačku"
       },
       {
         "id": "c",
-        "text": "Olovku je držao koso uz lenjir."
+        "text": "kroz drugu tačku"
       }
     ]
   },

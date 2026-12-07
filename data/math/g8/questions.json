@@ -1141,20 +1141,20 @@
         {
           "x": 0,
           "y": 2,
-          "label": "(0; 2)"
+          "label": ""
         },
         {
           "x": 1,
           "y": -1,
-          "label": "(1; -1)"
+          "label": ""
         },
         {
           "x": 2,
           "y": -4,
-          "label": "(2; -4)"
+          "label": ""
         }
       ],
-      "alt": "Koordinatni sistem sa osom x od -1 do 4 i osom y od -5 do 5. Označene su tri tačke grafika: (0; 2), (1; -1) i (2; -4)."
+      "alt": "Koordinatni sistem sa tri nacrtane tačke grafika opadajuće linearne funkcije."
     }
   },
   {

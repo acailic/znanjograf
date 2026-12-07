@@ -111,7 +111,7 @@ Stranica pripreme za završni ispit (`/zavrsni/`) počiva na `data/math/exam/zav
 
 Zvanična specifikacija testa za ciklus 2026/27 nije bila objavljena na dan provere, pa stranica navodi strukturu testa iz dokumenata ciklusa 2025/26 (koja je godinama stabilna) uz godinu i datum. Broj zadataka po oblasti na stranici služ za orijentaciju, ne kao najava pitanja.
 
-Dijagnostika i zbirka pokrivaju osnovni i srednji nivo gradiva. Zadaci naprednog nivoa (na testu poslednja četiri), kao što piše i u specifikaciji (§15), ovde se ne postavljaju; odluka vlasnika o eventualnom novom nivou zadataka („ispitni“) još nije doneta.
+Dijagnostika i zbirka pokrivaju osnovni i srednji nivo gradiva. Zadaci naprednog nivoa (na testu poslednja četiri), kao što piše i u §15 specifikacije, ovde se ne postavljaju; odluka vlasnika o eventualnom novom nivou zadataka („ispitni“) još nije doneta.
 
 Bodovanje: stranica pokazuje samo zvanično verifikovanu činjenicu da test iz matematike nosi najviše 14 od ukupno 100 bodova za upis (izvori prosveta.gov.rs i mojasrednjaskola.gov.rs, provereno 7. 12. 2026). Formula za opšti uspeh i prag od 50 bodova nisu pročiteni sa službenog teksta pravilnika i ne objavljuju se dok ih vlasnik ne potvrdi. Sajt ne nudi procenu bodova ni tvrdnju da je učenik „spreman“ za ispit: dijagnostika pokazuje gde je gradivo popustilo, a plan predlaže redosled vežbanja.
 

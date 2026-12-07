@@ -74,6 +74,12 @@ Gradnja sada piše po jednu stranicu za svaku temu, u oba pisma, i stranicu `/te
 
 Šta u ovom prolazu nije provereno: axe-core, čitač ekrana, pravi pregledači, 320 piksela, uvećan tekst, štampa i izgled na slici; stranice su ocenjene po strukturi i sadržaju HTML-a, ne vizuelno.
 
+## Provera od 7. decembra 2026 (priprema za završni ispit)
+
+Stranica `/zavrsni/` (pet oblasti testa, plan do probnog i proverene činjenice) proverena je u e2e vožnji (Playwright, Chromium) na širini od 360 piksela, u latinici i u ćirilici: bez horizontalnog prelivanja i bez grešaka u konzoli. Strukturno, ugradenom proverom izvora i stranice: jedan `h1` koji prima fokus, naslovi bez preskakanja nivoa; svaka oblast i svaki dan plana je odeljak imenovan sopstvenim naslovom (`aria-labelledby`), kartica ponavljanja ima svoje ime, a linija napretka po oblasti je `role="status"`; sve kontrole su veze, dugmad, sažetak i dugmad sa `aria-pressed` (ček-boksovi plana). Brisanje i zamena plana pitanjem ide kroz izvorni dijalog pregledača, kao i postojeće brisanje istorije.
+
+Šta u ovom prolazu nije provereno: axe-core i čitač ekrana nisu ponovljeni za ovu stranicu (poslednja puna tura: 30. novembar 2026), ni ručna tastatura, uvećan tekst, štampa i izgled na slici; stranica ne uvodi nove vrste kontrola.
+
 ## Šta nije provereno ili je ograničeno
 
 - **Čitač ekrana nije proban na živo.** Sve je provereno alatom i tasterima; kako VoiceOver, NVDA ili TalkBack zaista čitaju stranicu nije mereno.

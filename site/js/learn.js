@@ -291,6 +291,16 @@ export function togglePlanDone(plan, topicId, now) {
   return out;
 }
 
+/**
+ * True when the one plan slot holds a plan of the other kind than the page is about to start:
+ * the grade plan of /plan/ and the exam plan of /zavrsni/ share the slot, so starting the one
+ * would erase the other without a trace. The pages ask (window.confirm) before they overwrite.
+ */
+export function planOfOtherKind(stored, forExam) {
+  if (!isRecord(stored)) return false;
+  return forExam ? stored.exam !== true && Number.isInteger(stored.grade) : stored.exam === true;
+}
+
 // ----- an imported copy of the local data ----------------------------------------------------------
 
 const byId = (value) => (isRecord(value) ? value : {});

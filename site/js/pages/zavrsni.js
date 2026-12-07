@@ -8,13 +8,26 @@
 import { esc, focusHeading, hrefTo, initCommon, renderError, renderLoading, t } from "../common.js";
 import { loadIndex } from "../data.js";
 import { buildIndex } from "../engine/graph.js";
-import { PLAN_DAYS, PLAN_LIMIT, DAY, buildPlan, dueEntries, formatDate, togglePlanDone } from "../learn.js";
+import { PLAN_DAYS, PLAN_LIMIT, DAY, buildPlan, dueEntries, formatDate, planOfOtherKind, togglePlanDone } from "../learn.js";
 import { weakTopics } from "../plan.js";
 import { KEYS, loadMastery, loadNotebook, loadPlan, savePlan } from "../storage.js";
 import { dotMarkup } from "../ui/mastery.js";
 
 // Tasks per area on the official test (specification of the 2025/26 cycle, verified 2026-12-07).
 const TASKS = { brojevi: 5, algebra: 5, geometrija: 5, merenje: 2, podaci: 3 };
+
+/**
+ * The string for "n tasks on the test", by Serbian numeral government: 1 zadatak,
+ * 2-4 zadatka, otherwise zadataka (0, 5 and up, and 11-14).
+ */
+export function tasksKey(n) {
+  const count = Number.isInteger(n) ? n : 0;
+  const last = count % 10;
+  const lastTwo = count % 100;
+  if (last === 1 && lastTwo !== 11) return "zavrsni.area.tasks.one";
+  if (last >= 2 && last <= 4 && (lastTwo < 12 || lastTwo > 14)) return "zavrsni.area.tasks.few";
+  return "zavrsni.area.tasks.many";
+}
 // Friday, 19 March 2027, the day of the trial exam the plan leads to.
 const PROBNI = new Date(2027, 2, 19).getTime();
 
@@ -83,7 +96,7 @@ function areaMarkup(area, verdicts) {
   const mastered = topics.filter((topic) => verdicts[topic.id]?.status === "mastered").length;
   return `<section class="zg-card zg-stack" aria-labelledby="${id}">
   <h2 class="zg-subtitle" id="${id}">${esc(area.name)}</h2>
-  <p class="zg-hint">${esc(t("zavrsni.area.tasks", { n: TASKS[area.id] ?? 0 }))}</p>
+  <p class="zg-hint">${esc(t(tasksKey(TASKS[area.id] ?? 0), { n: TASKS[area.id] ?? 0 }))}</p>
   <p role="status">${esc(t("zavrsni.area.status", { done: mastered, total: topics.length, weak }))}</p>
   <div class="zg-actions"><a class="zg-btn zg-btn-primary" href="${esc(hrefTo("dijagnostika/", { exam: true, area: area.id }))}">${esc(t("zavrsni.area.diagnose"))}</a></div>
   <details class="zg-scope">
@@ -146,8 +159,8 @@ function planSection(chosen, stored, now) {
       <div class="zg-actions"><a class="zg-btn zg-btn-secondary" href="${esc(hrefTo("greske/"))}">${esc(t("plan.retest.link"))}</a></div>
     </section>
   </div>
-  ${plan.left > 0 ? `<p class="zg-hint">${esc(t("plan.left", { n: plan.left }))}</p>` : ""}
-  ${stored ? `<div class="zg-actions"><button type="button" class="zg-btn zg-btn-quiet" data-zg-drop>${esc(t("zavrsni.plan.drop"))}</button></div>` : ""}`}
+  ${plan.left > 0 ? `<p class="zg-hint">${esc(t("plan.left", { n: plan.left }))}</p>` : ""}`}
+  ${stored ? `<div class="zg-actions"><button type="button" class="zg-btn zg-btn-quiet" data-zg-drop>${esc(t("zavrsni.plan.drop"))}</button></div>` : ""}
 </section>`;
 }
 
@@ -168,7 +181,8 @@ function factsMarkup() {
     <p class="zg-note">${esc(t("zavrsni.levels.note"))}</p>
   </section>
   <section class="zg-card zg-stack" aria-labelledby="zg-zavrsni-points">
-    <h2 class="zg-subtitle" id="zg-zavrsni-points">${esc(t("zavrsni.points.text"))}</h2>
+    <h2 class="zg-subtitle" id="zg-zavrsni-points">${esc(t("zavrsni.points.title"))}</h2>
+    <p>${esc(t("zavrsni.points.text"))}</p>
     <p class="zg-hint">${esc(t("zavrsni.points.sources"))}</p>
   </section>
 </div>`;
@@ -206,6 +220,8 @@ function render() {
 
 function wirePlan() {
   main.querySelector("[data-zg-start]")?.addEventListener("click", () => {
+    // One plan slot: a grade plan stored by /plan/ is invisible here, so ask before it is erased.
+    if (typeof window.confirm === "function" && planOfOtherKind(loadPlan(), true) && !window.confirm(t("zavrsni.plan.start.confirm"))) return;
     savePlan({ exam: true, startedAt: Date.now(), done: {} });
     render();
     focusHeading(main);

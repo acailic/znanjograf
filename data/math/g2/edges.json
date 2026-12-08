@@ -135,7 +135,7 @@
     "topic": "mat-prikaz-podataka",
     "requires": "mat-sabiranje-preko-desetice",
     "strength": "soft",
-    "reason": "Sabiranje s prelaskom preko desetice pomaže u q3 pri sabiranju očitanih vrednosti $8+5+6=19$ i u q4 pri sabiranju kvadrata $5+4+2=11$, ali kretanje po brojevnoj pravoj iz standardnog zadatka te teme nije potrebno."
+    "reason": "Sabiranje s prelaskom preko desetice pomaže pri sabiranju očitanih vrednosti $8 + 5 + 6 = 19$ i broja kvadrata $5 + 4 + 2 = 11$, ali je dovoljno sabrati kao u osnovnom zadatku te teme, a rastavljanje uz dopunu do desetice i kretanje po brojevnoj pravoj nisu potrebni."
   },
   {
     "topic": "mat-prava-poluprava-duz",

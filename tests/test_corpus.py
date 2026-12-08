@@ -137,6 +137,7 @@ class ExamYearsTest(unittest.TestCase):
         years = Corpus.from_raw("math", raw).exam_years()
         self.assertEqual([exam_year.year for exam_year in years], [2025, 2026])
         self.assertEqual([task["task"] for task in years[1].tasks], [1, 2])
+        self.assertEqual((years[1].exam, years[1].test), (raw.exam_tasks["zavrsni-2026"]["exam"], raw.exam_tasks["zavrsni-2026"]["test"]))
 
     def test_malformed_files_and_tasks_are_left_out(self):
         raw = helpers.fixture_raw()

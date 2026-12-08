@@ -376,15 +376,18 @@ class Corpus:
         for exam_tasks_id in sorted(self.exam_tasks):
             record = self.exam_tasks[exam_tasks_id]
             if isinstance(record, dict) and isinstance(record.get("tasks"), list):
-                years.append(ExamYear(record.get("year"), [task for task in record["tasks"] if isinstance(task, dict)]))
+                tasks = [task for task in record["tasks"] if isinstance(task, dict)]
+                years.append(ExamYear(record.get("year"), tasks, record.get("exam"), record.get("test")))
         return years
 
 
 class ExamYear(NamedTuple):
-    """One mapped exam test: its year (as written in the file) and its tasks."""
+    """One mapped exam test: its year, its tasks, the exam map it is filed under and its variant (as written in the file)."""
 
     year: object
     tasks: list[dict]
+    exam: object = None
+    test: object = None
 
 
 def main_topic(task: dict) -> str | None:

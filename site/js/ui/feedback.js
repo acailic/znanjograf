@@ -164,12 +164,14 @@ export function feedbackHref(text, channel = "github", fields = {}) {
       const key = entries.find(([option]) => option === value)?.[1];
       return key ? t(key) : String(value ?? "");
     };
-    const mail = [["role", said(ROLES, role)], ["agrees", said(AGREES, agrees)], ["summary", text], ["comment", comment], ["log", log]];
+    // A mail body breaks its lines as CRLF (RFC 6068, section 5); a bare LF is merged into one line by some clients.
+    const crlf = (value) => String(value ?? "").replace(/\r?\n/g, "\r\n");
+    const mail = [["role", said(ROLES, role)], ["agrees", said(AGREES, agrees)], ["summary", crlf(text)], ["comment", crlf(comment)], ["log", log]];
     // What the body adds around the values when every field is kept: a name per field and
     // a blank line between fields. Reserving all of it keeps the cut on the safe side.
-    const frame = order.reduce((sum, [key]) => sum + encodedLength(label(key)), 0) + encodedLength("\n\n") * (order.length - 1);
+    const frame = order.reduce((sum, [key]) => sum + encodedLength(label(key)), 0) + encodedLength("\r\n\r\n") * (order.length - 1);
     const parts = fit(mail, LIMITS.mailto - `mailto:${MAILTO}?${subject}&body=`.length - frame);
-    const body = parts.map(([key, value]) => `${label(key)}${value}`).join("\n\n");
+    const body = parts.map(([key, value]) => `${label(key)}${value}`).join("\r\n\r\n");
     return `mailto:${MAILTO}?${subject}&body=${encodeURIComponent(body)}`;
   }
   const params = new URLSearchParams();
@@ -232,7 +234,7 @@ export function feedbackPanelMarkup() {
  * address goes to a new tab; a mail address starts the mail program and leaves the page
  * where it is, so the result stays on the screen while the mail is written.
  */
-function openInNewTab(url) {
+function followLink(url) {
   const link = document.createElement("a");
   link.href = url;
   if (/^https?:/i.test(url)) {
@@ -301,6 +303,6 @@ export function wireFeedback(root, build) {
       required.textContent = t("feedback.form.failed");
       return;
     }
-    openInNewTab(url);
+    followLink(url);
   });
 }

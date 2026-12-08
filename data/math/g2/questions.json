@@ -733,10 +733,10 @@
     "topic": "mat-prikaz-podataka",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Dijagram pokazuje koliko dece je izabralo koje voće. Luka pravi tabelu i u nju upisuje i red ukupno. Koliko treba da upiše u red ukupno?",
+    "prompt": "Dijagram pokazuje koliko dece je izabralo koje voće. Luka pravi tabelu i u nju upisuje i red „ukupno“. Koliko treba da upiše u red „ukupno“?",
     "answer": "19",
     "check": "(+ 8 5 6)",
-    "explanation": "U red ukupno ide zbir svih podataka: $8 + 5 + 6 = 19$. U taj red treba upisati $19$.",
+    "explanation": "U red „ukupno“ ide zbir svih podataka: $8 + 5 + 6 = 19$. U taj red treba upisati $19$.",
     "figure": {
       "kind": "bars",
       "title": "Najdraže voće",

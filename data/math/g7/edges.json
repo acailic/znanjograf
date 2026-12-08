@@ -159,13 +159,13 @@
     "topic": "mat-kvadrat-binoma-i-razlika-kvadrata",
     "requires": "mat-zbir-razlika-i-proizvod-polinoma",
     "strength": "soft",
-    "reason": "Kvadrat binoma i razlika kvadrata množe se i oduzimaju kao polinomi, ali zadatak s terenima ima stranice date izrazima i dostače mu množenje i oduzimanje binoma, dok samo zadatak s parkom traži prevođenje teksta u izraze kao standardni zadaci te teme."
+    "reason": "Množenje i oduzimanje polinoma pomaže u zadatku s terenima, gde su stranice već date izrazima pa je dovoljno pomnožiti binome i oduzeti površine, ali prevođenje teksta u izraze, koje proveravaju standardni zadaci te teme, potrebno je samo u zadatku s parkom."
   },
   {
     "topic": "mat-rastavljanje-polinoma-na-cinioce",
     "requires": "mat-kvadrat-binoma-i-razlika-kvadrata",
     "strength": "soft",
-    "reason": "Rastavljanje čita formule kvadrata binoma i razlike kvadrata s desna na levo, ali zadaci ne traže množenje formula ni model površina iz standardnih zadataka te teme."
+    "reason": "Formule za kvadrat binoma i razliku kvadrata pomažu da se $x^2 + 10x + 25$ prepozna kao $(x + 5)^2$, a $2x^2 - 8$ rastavi na $2(x - 2)(x + 2)$, ali postavljanje jednačine iz razlike dveju površina, koje proveravaju standardni zadaci te teme, nije potrebno."
   },
   {
     "topic": "mat-jednacine-preobrazavanjem-polinoma",

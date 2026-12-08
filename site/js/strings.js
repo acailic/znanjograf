@@ -556,7 +556,7 @@ export const strings = {
 
   "feedback.open": "Pošalji povratnu informaciju",
   "feedback.panel.title": "Povratna informacija",
-  "feedback.panel.text": "Šalje se samo sažetak rezultata: razred, opseg, broj pitanja, presude po temama, pismo i datum. Imejl stiže vlasniku projekta i ostaje privatan, a prijava na GitHub-u je javna; ništa ne napušta ovaj pregledač bez vašeg klika.",
+  "feedback.panel.text": "Šalje se samo sažetak rezultata: razred, opseg, broj pitanja, presude po temama, pismo i datum. Imejl stiže vlasniku projekta i ostaje privatan, a prijava na GitHubu je javna; ništa ne napušta ovaj pregledač bez vašeg klika.",
   "feedback.panel.text.issue": "Šalje se samo sažetak rezultata: razred, opseg, broj pitanja, presude po temama, pismo i datum. Prijava se otvara u javnom GitHub issue-u; ništa ne napušta ovaj pregledač bez vašeg klika.",
   "feedback.form.role": "Ko šalje?",
   "feedback.role.parent": "Roditelj",
@@ -647,7 +647,7 @@ export const strings = {
   "about.privacy.p1": "Nema naloga ni analitike. Odgovori se čuvaju samo u ovom pregledaču i ne šalju se na server.",
   "about.privacy.p2": "Ako podelite rezultat, veza sadrži opseg i odgovore u fragmentu adrese. Pregledač taj deo ne šalje serveru.",
   "about.privacy.p3Html": "Započetu proveru znanja, brojač pitanja, izbor pisma, svesku za vežbanje, procene tema, dane učenja i plan brišete dugmetom „Obriši istoriju“ u zaglavlju.",
-  "about.privacy.p4": "Od 7. 12. 2026. dugme „Pošalji povratnu informaciju“ na rezultatu dijagnostike šalje samo sažetak rezultata: razred, opseg, broj pitanja, presude po temama, pismo i datum. Od 8. 12. 2026. bira se između dva načina slanja: imejl vlasniku projekta, koji otvara vaš program za poštu sa popunjenom porukom (poruka je privatna, ali primaocu se vidi vaša adresa), ili javni GitHub issue. Ništa ne napušta ovaj pregledač bez klika, a tok odgovora (redosled pitanja i da li su tačno odgovoreni, nikad ono što je ukučano) ide samo uz označenu kućicu „Priloži tok odgovora“.",
+  "about.privacy.p4": "Dugme „Pošalji povratnu informaciju“ na rezultatu dijagnostike šalje samo sažetak rezultata: razred, opseg, broj pitanja, presude po temama, pismo i datum. Bira se između dva načina slanja: imejl vlasniku projekta, koji otvara vaš program za poštu sa popunjenom porukom (poruka je privatna, ali primaocu se vidi vaša adresa), ili javni GitHub issue. Ništa ne napušta ovaj pregledač bez klika, a tok odgovora (redosled pitanja i da li su tačno odgovoreni, nikad ono što je ukucano) ide samo uz označenu kućicu „Priloži tok odgovora“.",
   "about.data.title": "Vaši podaci u ovom pregledaču",
   "about.data.text": "Procene tema, svesku za vežbanje, dane učenja i plan možete poneti u drugi pregledač kao jednu JSON datoteku. Uvoz ih spaja: novije procene i zadaci koje ste duže vežbali imaju prednost, a postojeći podaci ostaju sačuvani.",
   "about.data.export": "Izvezi podatke (JSON)",

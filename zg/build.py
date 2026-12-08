@@ -455,13 +455,21 @@ def _deep(value, text, key=None, keep=KEEP_KEYS):
     return value
 
 
-def _exam(corpus: corpus_module.Corpus, text) -> dict | None:
-    """The exam-area map for the index bundle: ids stay, only area names are text; dates are machine values."""
+def _published_exam_id(corpus: corpus_module.Corpus) -> str | None:
+    """The id of the exam map the index bundle publishes: the first, in id order, that has a list of areas."""
     for exam_id in sorted(corpus.exams):
         record = corpus.exams[exam_id]
-        areas = record.get("areas") if isinstance(record, dict) else None
-        if not isinstance(areas, list):
-            continue
+        if isinstance(record, dict) and isinstance(record.get("areas"), list):
+            return exam_id
+    return None
+
+
+def _exam(corpus: corpus_module.Corpus, text) -> dict | None:
+    """The exam-area map for the index bundle: ids stay, only area names are text; dates are machine values."""
+    exam_id = _published_exam_id(corpus)
+    if exam_id is not None:
+        record = corpus.exams[exam_id]
+        areas = record["areas"]
         exam = {
             "exam": exam_id,
             "areas": [
@@ -489,11 +497,16 @@ def _exam_frequency(corpus: corpus_module.Corpus) -> tuple[dict, dict]:
     solution but is not what the task measures, so it carries no weight.
     ``examAreaTasks`` averages the tasks of an area over every mapped year, so the
     site can say how much of the test the area is worth. Both are machine values.
+    Only the June tests (``redovni``) filed under the published exam map count: a test of
+    another map or another variant would weigh topics against areas it does not share.
     """
+    published = _published_exam_id(corpus)
     counts: dict[str, int] = {}
     years: dict[str, set[int]] = {}
     per_year: list[dict[str, int]] = []
     for exam_year in corpus.exam_years():
+        if exam_year.exam != published or exam_year.test != "redovni":
+            continue
         area_counts: dict[str, int] = {}
         for task in exam_year.tasks:
             main = corpus_module.main_topic(task)

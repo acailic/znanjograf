@@ -365,6 +365,14 @@ class ExamWeightsTest(unittest.TestCase):
         index = self.index_of(self.two_years())
         self.assertEqual(index["examAreaTasks"], {"brojevi": 1.5, "geometrija": 0.5})
 
+    def test_only_june_tests_of_the_published_map_count(self):
+        raw = self.two_years()
+        raw.exam_tasks["zavrsni-2025-probni"] = dict(copy.deepcopy(raw.exam_tasks["zavrsni-2025"]), test="probni")
+        raw.exam_tasks["zavrsni-2025-druga-mapa"] = dict(copy.deepcopy(raw.exam_tasks["zavrsni-2025"]), exam="zavrsni-2099")
+        index = self.index_of(raw)
+        self.assertEqual(index["examWeights"]["mat-sabiranje-do-10"], {"count": 3, "years": [2025, 2026]})
+        self.assertEqual(index["examAreaTasks"], {"brojevi": 1.5, "geometrija": 0.5})
+
     def test_without_exam_tasks_the_index_carries_empty_maps(self):
         raw = helpers.fixture_raw()
         raw.exam_tasks = {}

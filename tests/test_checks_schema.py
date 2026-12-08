@@ -786,6 +786,21 @@ class ExamTasksTest(unittest.TestCase):
                 issues = self.codes_after(lambda record: record["tasks"][0].update(task=number))
                 self.assertEqual(issues.codes(), {"V14-task-range"}, issues)
 
+    def test_the_same_test_mapped_in_two_files_is_reported(self):
+        raw = helpers.fixture_raw()
+        raw.exam_tasks["zavrsni-2026-kopija"] = copy.deepcopy(raw.exam_tasks[self.FILE_ID])
+        issues = Issues()
+        schema.run(Corpus.from_raw("math", raw), issues)
+        self.assertEqual(issues.codes(), {"V14-test-duplicate"}, issues)
+        self.assertEqual(issues[0].where, "zavrsni-2026-kopija", "the later file in id order is the copy")
+
+    def test_the_same_year_in_another_variant_is_not_a_duplicate(self):
+        raw = helpers.fixture_raw()
+        raw.exam_tasks["zavrsni-2026-probni"] = dict(copy.deepcopy(raw.exam_tasks[self.FILE_ID]), test="probni")
+        issues = Issues()
+        schema.run(Corpus.from_raw("math", raw), issues)
+        self.assertEqual(issues.codes(), set(), issues)
+
     def test_a_task_number_used_twice_is_reported(self):
         issues = self.codes_after(lambda record: record["tasks"][1].update(task=1))
         self.assertEqual(issues.codes(), {"V14-task-duplicate"}, issues)

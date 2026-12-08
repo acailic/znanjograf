@@ -11,7 +11,7 @@ import { readFileSync } from "node:fs";
 import { weakTopics } from "../../site/js/plan.js";
 import { planOfOtherKind } from "../../site/js/learn.js";
 import { strings } from "../../site/js/strings.js";
-import { tasksKey } from "../../site/js/pages/zavrsni.js";
+import { examTimesKey, tasksKey } from "../../site/js/pages/zavrsni.js";
 
 import { loadEngineFixture } from "./helpers.js";
 
@@ -95,4 +95,9 @@ test("the tasks line picks the Serbian plural form: 1 zadatak, 2-4 zadatka, othe
   assert.equal(strings[tasksKey(2)], "${n} zadatka na testu", "the variants live in strings.js");
   assert.equal(strings[tasksKey(5)], "${n} zadataka na testu");
   assert.equal(strings[tasksKey(21)], "${n} zadatak na testu");
+});
+
+test("times on the tests: put after 1, 21, 31 (not 11), otherwise puta", () => {
+  for (const n of [1, 21, 31, 101]) assert.equal(examTimesKey(n), "zavrsni.topic.examTimes.one", String(n));
+  for (const n of [0, 2, 5, 11, 12, 111]) assert.equal(examTimesKey(n), "zavrsni.topic.examTimes.many", String(n));
 });

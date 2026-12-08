@@ -834,7 +834,7 @@ znanjograf-podaci-vGGGG.MM.DD/
 ```
 
 - Zip je deterministički: isti sadržaj uvek daje iste bajtove (fiksno vreme unosa, sortiran spisak); postojeći zip iste verzije odbija se bez `--force`.
-- `PODACI.md` je na srpskoj latinici; brojevi u njemu dolaze iz `zg report`, a stanje provera po razredima iz `zg status`. Sadrži licencu, red za citiranje i upozorenje da sadržaj nije pregledao nastavnik.
+- `PODACI.md` je na srpskoj latinici; brojevi u njemu dolaze iz `zg report` (tabela po razredima i, kad ima mapiranih testova, red „Ispitni zadaci“), a stanje provera po razredima iz `zg status`. Sadrži licencu, red za citiranje i upozorenje da sadržaj nije pregledao nastavnik.
 - Izdanje se objavljuje tagom `v*`: `.github/workflows/release.yml` gradi sajt, pravi zip i objavljuje ga kao GitHub Release.
 
 ## 21. `math/exam/` i `math/exam-tasks/`

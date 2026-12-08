@@ -31,6 +31,20 @@ def check_version(version: str) -> None:
         raise ValueError(f"verzija „{version}“ nosi datum koji ne postoji: {year:04d}-{month:02d}-{day:02d}") from None
 
 
+def exam_paragraph(corpus: Corpus) -> list[str]:
+    """The exam line under the counts table: empty while no exam test is mapped, so the README
+    names only what the package carries."""
+    line = report.exam_tasks_line(corpus)
+    if not line:
+        return []
+    return [
+        line + " — zadaci završnog ispita iz matematike po godinama (`izvor/data/math/exam-tasks/`):",
+        "za svaki zadatak samo broj, zvanična oblast, nivo i teme, bez teksta zadatka i bez rešenja;",
+        "mapa oblasti ispita je u `izvor/data/math/exam/`.",
+        "",
+    ]
+
+
 def data_readme(corpus: Corpus, version: str) -> str:
     """PODACI.md: what the package is, the counts, the gate state per grade, the licence and the caveat."""
     status = report.status(corpus)
@@ -55,6 +69,7 @@ def data_readme(corpus: Corpus, version: str) -> str:
         "",
         report.readme_block(corpus),
         "",
+        *exam_paragraph(corpus),
         "## Stanje provera po razredima",
         "",
         "| Razred | Kapije |",

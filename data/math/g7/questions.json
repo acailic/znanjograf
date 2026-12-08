@@ -1151,10 +1151,10 @@
     "topic": "mat-kvadrat-binoma-i-razlika-kvadrata",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Park ima oblik kvadrata čija je stranica za $2$ metra duža od dužine igrališta. Igralište je celo unutar parka i u obliku je pravougaonika čija je dužina $x$ metara, a širina za $3$ metra kraća. Deo parka van igrališta ima površinu $116\\text{ m}^2$. Kolika je dužina igrališta? Upiši broj u metrima.",
-    "answer": "16",
-    "check": "(/ (- 116 4) 7)",
-    "explanation": "Park je kvadrat strane $x + 2$, pa je njegova površina $(x + 2)^2 = x^2 + 4x + 4$. Površina igrališta je $x(x - 3) = x^2 - 3x$, pa je deo van igrališta $x^2 + 4x + 4 - x^2 + 3x = 7x + 4$. Zato je $7x + 4 = 116$, to jest $7x = 112$ i $x = 16$."
+    "prompt": "Koliko je $(x + 4)^2 - (x - 4)^2$ za $x = 125$? Najpre pojednostavi izraz, pa zameni $x$. Upiši broj.",
+    "answer": "2000",
+    "check": "(* 16 125)",
+    "explanation": "Po formulama za kvadrat binoma je $(x + 4)^2 = x^2 + 8x + 16$ i $(x - 4)^2 = x^2 - 8x + 16$, pa je razlika $x^2 + 8x + 16 - x^2 + 8x - 16 = 16x$. Za $x = 125$ vrednost je $16 \\cdot 125 = 2000$."
   },
   {
     "id": "mat-kvadrat-binoma-i-razlika-kvadrata-q4",

@@ -10,7 +10,7 @@
     {"task": 4, "area": "algebra", "level": "basic", "topics": ["mat-zbir-razlika-i-proizvod-polinoma", "mat-stepen-s-prirodnim-izloziocem", "mat-monomi-i-polinomi"]},
     {"task": 5, "area": "geometrija", "level": "basic", "topics": ["mat-povrsina-kvadrata-i-pravougaonika"]},
     {"task": 6, "area": "geometrija", "level": "basic", "topics": ["mat-povrsina-i-zapremina-kvadra-i-kocke", "mat-mreze-kvadra-i-kocke"]},
-    {"task": 7, "area": "geometrija", "level": "basic", "topics": ["mat-podudarnost-trouglova", "mat-podudarne-figure"]},
+    {"task": 7, "area": "geometrija", "level": "basic", "topics": ["mat-podudarne-figure"]},
     {"task": 8, "area": "merenje", "level": "basic", "topics": ["mat-jedinice-duzine-mm-i-km"]},
     {"task": 9, "area": "podaci", "level": "basic", "topics": ["mat-koordinatni-sistem"]},
     {"task": 10, "area": "brojevi", "level": "medium", "topics": ["mat-deljivost-po-zbiru-cifara", "mat-deljivost-po-poslednjim-ciframa", "mat-pismeno-deljenje"]},

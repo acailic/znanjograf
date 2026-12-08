@@ -493,13 +493,13 @@ def _exam_frequency(corpus: corpus_module.Corpus) -> tuple[dict, dict]:
     counts: dict[str, int] = {}
     years: dict[str, set[int]] = {}
     per_year: list[dict[str, int]] = []
-    for year, tasks in corpus.exam_years():
+    for exam_year in corpus.exam_years():
         area_counts: dict[str, int] = {}
-        for task in tasks:
+        for task in exam_year.tasks:
             main = corpus_module.main_topic(task)
             if main is not None:
                 counts[main] = counts.get(main, 0) + 1
-                years.setdefault(main, set()).add(year)
+                years.setdefault(main, set()).add(exam_year.year)
             area = task.get("area")
             if isinstance(area, str):
                 area_counts[area] = area_counts.get(area, 0) + 1

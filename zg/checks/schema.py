@@ -660,7 +660,7 @@ def _exam_tasks(corpus: Corpus, issues: Issues) -> None:
                 issues.add(path, where, "V14-area-unknown", f"oblast „{area}“ nije oblast mape ispita „{exam_id}“")
             # The main topic is what the task measures, so it must be one the map files under the
             # task's area; side topics may come from anywhere. An unknown topic is reported below.
-            main = main_topic(task) if _task_topics(task.get("topics")) else None
+            main = main_topic(task)
             if area_known and area in areas and main in corpus.topics and main not in areas[area]:
                 issues.add(path, where, "V14-main-topic-area",
                            f"glavna tema „{main}“ nije u oblasti „{area}“ mape ispita „{exam_id}“: ispravi temu ili oblast zadatka, ili dodaj temu oblasti")

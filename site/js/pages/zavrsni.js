@@ -3,7 +3,7 @@
 // stored verdicts and an entry into the diagnostics of that area (scope `exam`),
 // plus the plan toward the trial exam built from the weak topics of all five areas.
 // How many tasks an area carries and how often a topic was asked come from the
-// real tests of 2017-2026 (data/math/exam-tasks/, pointers in exam_sources), the
+// real tests of 2014-2026 (data/math/exam-tasks/, pointers in exam_sources), the
 // day of the trial exam from the dates of the exam map; the points line and the
 // facts around it are the ones verified on 7 December 2026 (the page shows the
 // source lines itself).
@@ -36,8 +36,8 @@ export function examTimesKey(n) {
 }
 
 /**
- * The years a topic was asked, as a run "2017-2026" when they follow one another,
- * as a list "2017, 2019" when they do not.
+ * The years a topic was asked, as a run "2014-2026" when they follow one another,
+ * as a list "2014, 2016" when they do not.
  */
 export function formatYears(years) {
   const dash = "\u2013"; // the en dash of a year run, written as an escape to keep this file ASCII

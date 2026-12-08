@@ -127,6 +127,33 @@
   "exam_sources": [
     {
       "exam": "zavrsni",
+      "year": 2014,
+      "test": "redovni",
+      "url": "https://ceo.edu.rs/wp-content/uploads/publikacije/zavrsni/ZI-2014/ZI-2014_Matematika_PDF/Matematika%20test%20%20ZI2014%20na%20srpskom.pdf",
+      "retrieved": "2026-12-08",
+      "rule": "pointer",
+      "evidence": "Stranice testa iz 2014. ne nose napomenu o zabrani umnožavanja koja se od 2020. nalazi na testovima Zavoda za vrednovanje kvaliteta obrazovanja i vaspitanja; test je ipak delo Zavoda, pa repozitorijum iz iste opreznosti čuva samo pokazivač: adresu testa i broj zadatka, bez teksta zadatka i bez rešenja."
+    },
+    {
+      "exam": "zavrsni",
+      "year": 2015,
+      "test": "redovni",
+      "url": "https://ceo.edu.rs/wp-content/uploads/publikacije/zavrsni/ZI-2015/ZI-2015_Matematika_PDF/Matematika%20test%20%20ZI2015%20na%20srpskom.pdf",
+      "retrieved": "2026-12-08",
+      "rule": "pointer",
+      "evidence": "Stranice testa iz 2015. ne nose napomenu o zabrani umnožavanja koja se od 2020. nalazi na testovima Zavoda za vrednovanje kvaliteta obrazovanja i vaspitanja; test je ipak delo Zavoda, pa repozitorijum iz iste opreznosti čuva samo pokazivač: adresu testa i broj zadatka, bez teksta zadatka i bez rešenja."
+    },
+    {
+      "exam": "zavrsni",
+      "year": 2016,
+      "test": "redovni",
+      "url": "https://ceo.edu.rs/wp-content/uploads/publikacije/zavrsni/ZI-2016/ZI-2016_Matematika_PDF/Matematika%20test%20%20ZI2016%20na%20srpskom.pdf",
+      "retrieved": "2026-12-08",
+      "rule": "pointer",
+      "evidence": "Stranice testa iz 2016. ne nose napomenu o zabrani umnožavanja koja se od 2020. nalazi na testovima Zavoda za vrednovanje kvaliteta obrazovanja i vaspitanja; test je ipak delo Zavoda, pa repozitorijum iz iste opreznosti čuva samo pokazivač: adresu testa i broj zadatka, bez teksta zadatka i bez rešenja."
+    },
+    {
+      "exam": "zavrsni",
       "year": 2017,
       "test": "redovni",
       "url": "https://ceo.edu.rs/wp-content/uploads/publikacije/zavrsni/ZI-2017/ZI-2017_Matematika_PDF/Matematika%20test%20ZI2017%20na%20srpskom.pdf",

@@ -40,7 +40,9 @@
         "mat-suprotan-broj-apsolutna-reciprocna",
         "mat-deljenje-sa-ostatkom",
         "mat-povrsina-kvadrata-i-pravougaonika",
-        "mat-grafik-funkcije-y-kx"
+        "mat-grafik-funkcije-y-kx",
+        "mat-mesna-vrednost-u-decimalnom-zapisu",
+        "mat-zadaci-izraz-jednacina-nejednacina"
       ]
     },
     {
@@ -73,7 +75,8 @@
         "mat-kvadratni-koren",
         "mat-izraz-sa-realnim-brojevima",
         "mat-linearna-jednacina-sa-jednom-nepoznatom",
-        "mat-grafik-funkcije-y-kx"
+        "mat-grafik-funkcije-y-kx",
+        "mat-obrnuta-proporcionalnost"
       ]
     },
     {
@@ -107,7 +110,9 @@
         "mat-merenje-ugla-i-crtanje-ugla",
         "mat-odnos-stranica-i-uglova",
         "mat-osnosimetricna-figura-i-osa",
-        "mat-povrsina-kvadrata-i-pravougaonika"
+        "mat-povrsina-kvadrata-i-pravougaonika",
+        "mat-obim-po-obrascu",
+        "mat-krug-tangenta-i-tetiva"
       ]
     },
     {
@@ -130,7 +135,8 @@
         "mat-direktna-proporcionalnost",
         "mat-sastavljanje-novca",
         "mat-zaokruzivanje-i-greska",
-        "mat-zadaci-izrazom-jednacinom-ili-nejednacinom"
+        "mat-zadaci-izrazom-jednacinom-ili-nejednacinom",
+        "mat-uporedjivanje-velicina"
       ]
     },
     {

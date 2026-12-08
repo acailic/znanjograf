@@ -1,0 +1,28 @@
+{
+  "exam": "zavrsni-2027",
+  "year": 2014,
+  "test": "redovni",
+  "source": "https://ceo.edu.rs/wp-content/uploads/publikacije/zavrsni/ZI-2014/ZI-2014_Matematika_PDF/Matematika%20test%20%20ZI2014%20na%20srpskom.pdf",
+  "tasks": [
+    {"task": 1, "area": "brojevi", "level": "basic", "topics": ["mat-mesna-vrednost-u-decimalnom-zapisu"]},
+    {"task": 2, "area": "brojevi", "level": "basic", "topics": ["mat-zadaci-izraz-jednacina-nejednacina"]},
+    {"task": 3, "area": "algebra", "level": "basic", "topics": ["mat-jednacina-i-nejednacina-u-q"]},
+    {"task": 4, "area": "algebra", "level": "basic", "topics": ["mat-zbir-razlika-i-proizvod-polinoma", "mat-stepen-s-prirodnim-izloziocem"]},
+    {"task": 5, "area": "geometrija", "level": "basic", "topics": ["mat-obim-po-obrascu"]},
+    {"task": 6, "area": "geometrija", "level": "basic", "topics": ["mat-krug-tangenta-i-tetiva"]},
+    {"task": 7, "area": "geometrija", "level": "basic", "topics": ["mat-povrsina-i-zapremina-kvadra-i-kocke"]},
+    {"task": 8, "area": "merenje", "level": "basic", "topics": ["mat-uporedjivanje-velicina", "mat-jedinice-povrsine"]},
+    {"task": 9, "area": "podaci", "level": "basic", "topics": ["mat-koordinatni-sistem"]},
+    {"task": 10, "area": "brojevi", "level": "medium", "topics": ["mat-izraz-sa-racionalnim-brojevima"]},
+    {"task": 11, "area": "algebra", "level": "medium", "topics": ["mat-stepen-s-prirodnim-izloziocem"]},
+    {"task": 12, "area": "algebra", "level": "medium", "topics": ["mat-grafik-funkcije-y-kx"]},
+    {"task": 13, "area": "geometrija", "level": "medium", "topics": ["mat-susedni-uporedni-unakrsni-uglovi"]},
+    {"task": 14, "area": "geometrija", "level": "medium", "topics": ["mat-zapremina-piramide"]},
+    {"task": 15, "area": "merenje", "level": "medium", "topics": ["mat-jedinice-duzine", "mat-uporedjivanje-velicina"]},
+    {"task": 16, "area": "podaci", "level": "medium", "topics": ["mat-procenat-velicine"]},
+    {"task": 17, "area": "brojevi", "level": "advanced", "topics": ["mat-izraz-sa-racionalnim-brojevima", "mat-suprotan-broj-apsolutna-reciprocna"]},
+    {"task": 18, "area": "algebra", "level": "advanced", "topics": ["mat-zadaci-linearnom-jednacinom-ili-nejednacinom", "mat-sistem-dve-linearne-jednacine"]},
+    {"task": 19, "area": "geometrija", "level": "advanced", "topics": ["mat-pitagorina-teorema", "mat-povrsina-mnogougla", "mat-obim-figure"]},
+    {"task": 20, "area": "podaci", "level": "advanced", "topics": ["mat-citanje-tabele-i-grafikona"]}
+  ]
+}

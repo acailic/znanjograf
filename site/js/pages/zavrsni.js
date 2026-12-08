@@ -29,10 +29,10 @@ export function tasksKey(n) {
   return "zavrsni.area.tasks.many";
 }
 
-/** The string for "n times on the tests": 1 put, otherwise puta (2-4, 5 and up, 11-14). */
+/** The string for "n times on the tests": put after 1, 21, 31 ... (not 11), otherwise puta. */
 export function examTimesKey(n) {
   const count = Number.isInteger(n) ? n : 0;
-  return count === 1 ? "zavrsni.topic.examTimes.one" : "zavrsni.topic.examTimes.many";
+  return count % 10 === 1 && count % 100 !== 11 ? "zavrsni.topic.examTimes.one" : "zavrsni.topic.examTimes.many";
 }
 
 /**

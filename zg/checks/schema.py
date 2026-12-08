@@ -599,7 +599,11 @@ def _exam_areas(corpus: Corpus, exam_id) -> dict[str, set[str]] | None:
 
 
 def _exam_tasks(corpus: Corpus, issues: Issues) -> None:
-    """Rule V14 over the exam-task files: real areas and topics, one pointer per test, tasks 1-20."""
+    """Rule V14 over the exam-task files: real areas and topics, one pointer per test, one file per test, tasks 1-20."""
+    # The exam maps and the pointer book are checked before this rule, so the paths they were
+    # reported under are known now; a broken map or book makes its silence mean nothing.
+    reported = {issue.path for issue in issues}
+    first_file: dict[tuple, str] = {}
     for exam_tasks_id, record in sorted(corpus.exam_tasks.items()):
         path = corpus.exam_task_file.get(exam_tasks_id) or f"data/{corpus.subject}/exam-tasks/{exam_tasks_id}.json"
         if not isinstance(record, dict):
@@ -620,7 +624,15 @@ def _exam_tasks(corpus: Corpus, issues: Issues) -> None:
                 issues.add(path, "exam", "V14-exam-unknown", f"„exam“ pokazuje na nepostojeću mapu ispita „{exam_id}“")
         # When the exam map itself is broken, its area ids mean nothing; the V13/V2 issues about
         # the map are reported first and the area check stays out.
-        map_ok = not any(issue.path == (corpus.exam_file.get(exam_id) or f"data/{corpus.subject}/exam/{exam_id}.json") for issue in issues) if _text(exam_id) else False
+        map_ok = _text(exam_id) and (corpus.exam_file.get(exam_id) or f"data/{corpus.subject}/exam/{exam_id}.json") not in reported
+        test = record.get("test")
+        if _text(exam_id) and _int(year) and _text(test):
+            key = (exam_id, year, test)
+            if key in first_file:
+                issues.add(path, exam_tasks_id, "V14-test-duplicate",
+                           f"test „{exam_id}“, {year}, „{test}“ već je mapiran u „{first_file[key]}“; jedan test, jedan fajl")
+            else:
+                first_file[key] = exam_tasks_id
         if "source" in record and not _text(source):
             issues.add(path, "source", "V2-type", f"„source“ mora biti neprazan tekst, a jest {_describe(source)}")
         elif _text(source) and not source.startswith("https://"):
@@ -628,7 +640,7 @@ def _exam_tasks(corpus: Corpus, issues: Issues) -> None:
         elif _text(source):
             # When the pointer book itself is broken, its silence means nothing; the V2 issues
             # about data/curriculum/sources.json are reported first and this check stays out.
-            pointer_book_ok = not any(issue.path == SOURCES_PATH for issue in issues)
+            pointer_book_ok = SOURCES_PATH not in reported
             entries = corpus.sources.get("exam_sources") if isinstance(corpus.sources, dict) else None
             known = any(isinstance(entry, dict) and entry.get("url") == source for entry in (entries if isinstance(entries, list) else []))
             if pointer_book_ok and not known:

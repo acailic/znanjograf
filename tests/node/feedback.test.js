@@ -139,13 +139,14 @@ test("the mail channel is on: it opens the owner's mail with the subject and the
   const params = new URLSearchParams(href.slice(cut + 1));
   assert.equal(params.get("subject"), strings["feedback.subject"]);
   // A mail is read by the owner, so it speaks the form's own words, not the template's ids.
-  const parts = params.get("body").split("\n\n");
+  const parts = params.get("body").split("\r\n\r\n");
   assert.equal(parts[0], `${strings["feedback.form.role"]}: ${strings["feedback.role.parent"]}`);
   assert.equal(parts[1], `${strings["feedback.form.agrees"]}: ${strings["feedback.agrees.yes"]}`);
-  assert.equal(parts[2], summary(), "the summary follows whole");
+  assert.equal(parts[2], summary().replace(/\n/g, "\r\n"), "the summary follows whole, its lines broken as CRLF");
   assert.equal(parts[3], `${strings["feedback.mail.comment"]}: Sviđa se.`);
   assert.equal(parts[4], feedbackLog(SCOPE, LOG), "the log keeps its own sentence");
   assert.equal(params.get("body").split("Tok odgovora:").length - 1, 1, "the log is named once");
+  assert.ok(!/(^|[^\r])\n/.test(params.get("body")), "every line break is CRLF (RFC 6068)");
 
   const bare = new URLSearchParams(feedbackHref("kratko", "mailto").split("?")[1]).get("body");
   assert.equal(bare, "kratko", "a field without text is left out of the mail");

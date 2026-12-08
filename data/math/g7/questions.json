@@ -1151,7 +1151,7 @@
     "topic": "mat-kvadrat-binoma-i-razlika-kvadrata",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Park ima oblik kvadrata čija je stranica za $2$ metra duža od dužine igrališta. Igralište je celo unutar parka i u obliku je pravougaonika čije je dužina $x$ metara, a širina za $3$ metra kraća. Deo parka van igrališta ima površinu $116\\text{ m}^2$. Kolika je dužina igrališta? Upiši broj u metrima.",
+    "prompt": "Park ima oblik kvadrata čija je stranica za $2$ metra duža od dužine igrališta. Igralište je celo unutar parka i u obliku je pravougaonika čija je dužina $x$ metara, a širina za $3$ metra kraća. Deo parka van igrališta ima površinu $116\\text{ m}^2$. Kolika je dužina igrališta? Upiši broj u metrima.",
     "answer": "16",
     "check": "(/ (- 116 4) 7)",
     "explanation": "Park je kvadrat strane $x + 2$, pa je njegova površina $(x + 2)^2 = x^2 + 4x + 4$. Površina igrališta je $x(x - 3) = x^2 - 3x$, pa je deo van igrališta $x^2 + 4x + 4 - x^2 + 3x = 7x + 4$. Zato je $7x + 4 = 116$, to jest $7x = 112$ i $x = 16$."

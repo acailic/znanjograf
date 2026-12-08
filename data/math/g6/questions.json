@@ -666,10 +666,10 @@
     "topic": "mat-koordinatni-sistem",
     "level": "standard",
     "type": "numeric",
-    "prompt": "U koordinatnom sistemu nacrtane su tačke $A$, $B$ i $C$, a razmak između susednih oznaka je $1$. Treba nacrtati još tačku $D$, koja je $5$ polja levo od vertikalne ose i $6$ polja ispod vodoravne ose. Koja od te četiri tačke će biti najniža? Upiši njenu prvu koordinatu.",
+    "prompt": "U koordinatnom sistemu nacrtane su tačke $A$, $B$ i $C$, a razmak između susednih oznaka je $1$. Treba nacrtati još tačku $D$, koja je $5$ polja levo od uspravne ose i $6$ polja ispod vodoravne ose. Koja od te četiri tačke će biti najniža? Upiši njenu prvu koordinatu.",
     "figure": {
       "kind": "axes",
-      "alt": "Koordinatne ose od -6 do 6 na obe ose. Tačka A stoji 3 polja desno od vertikalne ose i 2 polja ispod vodoravne ose. Tačka B stoji 4 polja levo od vertikalne ose i 1 polje iznad vodoravne ose. Tačka C stoji 2 polja levo od vertikalne ose i 5 polja ispod vodoravne ose.",
+      "alt": "Koordinatne ose od -6 do 6 na obe ose. Tačka A stoji 3 polja desno od uspravne ose i 2 polja ispod vodoravne ose. Tačka B stoji 4 polja levo od uspravne ose i 1 polje iznad vodoravne ose. Tačka C stoji 2 polja levo od uspravne ose i 5 polja ispod vodoravne ose.",
       "xmin": -6,
       "xmax": 6,
       "ymin": -6,

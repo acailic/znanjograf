@@ -42,7 +42,7 @@
     "topic": "mat-proporcionalne-velicine",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Za veličine $x$ i $y$ važi: kad je $x = 2$, onda je $y = 18$; kad je $x = 3$, onda je $y = 12$; kad je $x = 4$, onda je $y = 9$. Veličine su proporcionalne. Koliko je $y$ kad je $x = 6$? Upiši broj.",
+    "prompt": "Za veličine $x$ i $y$ važi: kad je $x = 2$, onda je $y = 18$; kad je $x = 3$, onda je $y = 12$; kad je $x = 4$, onda je $y = 9$. Veličine su direktno ili obrnuto proporcionalne. Koliko je $y$ kad je $x = 6$? Upiši broj.",
     "answer": "6",
     "check": "(/ (* 2 18) 6)",
     "explanation": "Količnik nije stalan ($18 : 2 = 9$, a $12 : 3 = 4$), ali proizvod jeste: $2 \\cdot 18 = 3 \\cdot 12 = 4 \\cdot 9 = 36$. Veličine su obrnuto proporcionalne, pa je $6 \\cdot y = 36$ i $y = 6$."
@@ -1619,9 +1619,9 @@
     "topic": "mat-zadaci-sa-telima",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Pera pravi prizmu osnove $6\\text{ cm} \\times 6\\text{ cm}$ i visine $10\\text{ cm}$, s krovom od pravilne četvorostrane piramide iste osnove i apoteme $5\\text{ cm}$; pored nje valjak obima osnove $31{,}4\\text{ cm}$ i visine $12\\text{ cm}$, s krovom od kupe poluprečnika $5\\text{ cm}$ i visine $12\\text{ cm}$; i loptu prečnika $6\\text{ cm}$. Koliko litara ukupno? Uzmi $\\pi \\approx 3{,}14$.",
+    "prompt": "Pera pravi prizmu osnove $6\\text{ cm} \\times 6\\text{ cm}$ i visine $10\\text{ cm}$, s krovom od pravilne četvorostrane piramide iste osnove i apoteme $5\\text{ cm}$; pored nje valjak obima osnove $31{,}4\\text{ cm}$ i visine $12\\text{ cm}$, s krovom od kupe istog poluprečnika i visine $12\\text{ cm}$; i loptu prečnika $6\\text{ cm}$. Kolika je ukupna zapremina u litrima? Uzmi $\\pi \\approx 3{,}14$.",
     "answer": "1.77704",
     "check": "(/ (+ 360 48 942 314 113.04) 1000)",
-    "explanation": "Zapremina prizme je $360$ cm$^3$. Piramida ima visinu $\\sqrt{5^2-3^2}=4$ cm i zapreminu $48$ cm$^3$. Valjak ima poluprečnik $31{,}4:6{,}28=5$ cm i zapreminu $942$ cm$^3$; kupa istog poluprečnika i visine ima zapreminu $314$ cm$^3$. Lopta ima poluprečnik $3$ cm i zapreminu $113{,}04$ cm$^3$. Zbir je $1777{,}04$ cm$^3$, odnosno $1{,}77704$ l."
+    "explanation": "Zapremina prizme je $360\\text{ cm}^3$. Piramida ima visinu $\\sqrt{5^2-3^2}=4$ i zapreminu $48\\text{ cm}^3$. Valjak ima poluprečnik $31{,}4:6{,}28=5$ i zapreminu $942\\text{ cm}^3$; kupa istog poluprečnika i visine ima zapreminu $314\\text{ cm}^3$. Lopta ima poluprečnik $3$ i zapreminu $113{,}04\\text{ cm}^3$. Zbir je $1777{,}04\\text{ cm}^3$, odnosno $1{,}77704\\text{ l}$."
   }
 ]

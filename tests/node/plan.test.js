@@ -92,9 +92,9 @@ test("the tasks line picks the Serbian plural form: 1 zadatak, 2-4 zadatka, othe
   assert.equal(tasksKey(21), "zavrsni.area.tasks.one");
   assert.equal(tasksKey(22), "zavrsni.area.tasks.few");
   assert.equal(tasksKey(100), "zavrsni.area.tasks.many");
-  assert.equal(strings[tasksKey(2)], "${n} zadatka na testu", "the variants live in strings.js");
-  assert.equal(strings[tasksKey(5)], "${n} zadataka na testu");
-  assert.equal(strings[tasksKey(21)], "${n} zadatak na testu");
+  assert.equal(strings[tasksKey(2)], "u proseku ${n} zadatka na testu", "the variants live in strings.js");
+  assert.equal(strings[tasksKey(5)], "u proseku ${n} zadataka na testu");
+  assert.equal(strings[tasksKey(21)], "u proseku ${n} zadatak na testu");
 });
 
 test("times on the tests: put after 1, 21, 31 (not 11), otherwise puta", () => {

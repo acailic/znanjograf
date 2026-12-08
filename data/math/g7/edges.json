@@ -159,13 +159,13 @@
     "topic": "mat-kvadrat-binoma-i-razlika-kvadrata",
     "requires": "mat-zbir-razlika-i-proizvod-polinoma",
     "strength": "soft",
-    "reason": "Množenje i oduzimanje polinoma pomaže u zadatku s terenima, gde su stranice već date izrazima pa je dovoljno pomnožiti binome i oduzeti površine, ali prevođenje teksta u izraze, koje proveravaju standardni zadaci te teme, potrebno je samo u zadatku s parkom."
+    "reason": "Oduzimanje i množenje polinoma pomaže da se $(x + 4)^2 - (x - 4)^2$ sredi na $16x$ i da se u zadatku s terenima sredi razlika površina $(x + 3)(x - 3) - x(x - 2)$, ali postavljanje jednačine iz teksta, koje proveravaju standardni zadaci te teme, nije potrebno za prvi zadatak, koji se rešava sređivanjem izraza ili neposrednim računom $129^2 - 121^2$."
   },
   {
     "topic": "mat-rastavljanje-polinoma-na-cinioce",
     "requires": "mat-kvadrat-binoma-i-razlika-kvadrata",
     "strength": "soft",
-    "reason": "Formule za kvadrat binoma i razliku kvadrata pomažu da se $x^2 + 10x + 25$ prepozna kao $(x + 5)^2$, a $2x^2 - 8$ rastavi na $2(x - 2)(x + 2)$, ali postavljanje jednačine iz razlike dveju površina, koje proveravaju standardni zadaci te teme, nije potrebno."
+    "reason": "Formule za kvadrat binoma i razliku kvadrata pomažu da se $x^2 + 10x + 25$ prepozna kao $(x + 5)^2$, a $2x^2 - 8$ rastavi na $2(x - 2)(x + 2)$, ali sređivanje razlike kvadrata dvaju binoma i postavljanje jednačine iz razlike dveju površina, koje proveravaju standardni zadaci te teme, nisu potrebni."
   },
   {
     "topic": "mat-jednacine-preobrazavanjem-polinoma",

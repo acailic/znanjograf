@@ -52,10 +52,10 @@
     "topic": "mat-kvadrat-racionalnog-broja",
     "level": "standard",
     "type": "numeric",
-    "prompt": "U školskom dvorištu su dve leje oblika kvadrata. Površina veće je $\\frac{9}{16}\\text{ m}^2$, a stranica manje je $\\frac{2}{3}$ stranice veće. Oko manje leje se postavlja niska ograda od letvica dužine $\\frac{2}{5}$ m, koje se ređaju jedna za drugom bez preklapanja. Koliko letvica treba za ogradu?",
-    "answer": "5",
-    "check": "(/ (* 4 (* (/ 2 3) (/ 3 4))) (/ 2 5))",
-    "explanation": "Stranica veće leje je $\\frac{3}{4}$ m, jer je $\\left(\\frac{3}{4}\\right)^2 = \\frac{9}{16}$. Stranica manje je $\\frac{2}{3} \\cdot \\frac{3}{4} = \\frac{1}{2}$ m, pa je obim $4 \\cdot \\frac{1}{2} = 2$ m. Broj letvica je $2 : \\frac{2}{5} = 5$."
+    "prompt": "U školskom dvorištu su dve leje oblika kvadrata. Stranica veće leje duga je $\\frac{3}{4}$ m, a stranica manje je $\\frac{2}{3}$ stranice veće. Kolika je površina manje leje? Upiši broj u kvadratnim metrima.",
+    "answer": "1/4",
+    "check": "(pow (* (/ 2 3) (/ 3 4)) 2)",
+    "explanation": "Stranica manje leje je $\\frac{2}{3} \\cdot \\frac{3}{4} = \\frac{1}{2}$ m. Površina kvadrata je kvadrat stranice: $\\left(\\frac{1}{2}\\right)^2 = \\frac{1}{2} \\cdot \\frac{1}{2} = \\frac{1}{4}$, pa je površina manje leje $\\frac{1}{4}\\text{ m}^2$."
   },
   {
     "id": "mat-jednacina-x2-jednako-a-q1",
@@ -71,29 +71,11 @@
     "id": "mat-jednacina-x2-jednako-a-q2",
     "topic": "mat-jednacina-x2-jednako-a",
     "level": "basic",
-    "type": "choice",
-    "prompt": "Učenici su se pitali da li jednačina $x^2 = 3$ ima rešenja među racionalnim brojevima. Ana kaže: „Ima: rešenja $\\sqrt{3}$ i $-\\sqrt{3}$ su racionalni brojevi.“ Boris kaže: „Ima: rešenja $1{,}5$ i $-1{,}5$ su racionalni brojevi.“ Vesna kaže: „Nema: rešenja $\\sqrt{3}$ i $-\\sqrt{3}$ su iracionalni brojevi.“ Goran kaže: „Nema: broj $3$ nije kvadrat, pa jednačina nema rešenja.“ Ko je u pravu?",
-    "choices": [
-      {
-        "id": "a",
-        "text": "Ana"
-      },
-      {
-        "id": "b",
-        "text": "Boris"
-      },
-      {
-        "id": "c",
-        "text": "Vesna"
-      },
-      {
-        "id": "d",
-        "text": "Goran"
-      }
-    ],
-    "answer": "c",
-    "check": "Vesna",
-    "explanation": "Jednačina $x^2 = a$ ima racionalna rešenja samo kad je $a$ kvadrat racionalnog broja. Broj $3$ nije kvadrat nijednog racionalnog broja, pa su rešenja $x = \\sqrt{3}$ i $x = -\\sqrt{3}$ iracionalni brojevi."
+    "type": "numeric",
+    "prompt": "Koliko rešenja ima jednačina $x^2 = -4$? Upiši broj.",
+    "answer": "0",
+    "check": "0",
+    "explanation": "Kvadrat nikad nije negativan, pa nijedan broj na kvadrat ne daje $-4$. Jednačina $x^2 = -4$ nema rešenja, pa broj rešenja je $0$."
   },
   {
     "id": "mat-jednacina-x2-jednako-a-q3",
@@ -239,29 +221,12 @@
     "id": "mat-kvadratni-koren-q4",
     "topic": "mat-kvadratni-koren",
     "level": "standard",
-    "type": "choice",
-    "prompt": "Na brojevnu pravu treba označiti broj $-\\sqrt{130}$. Koji iskaz o tom broju je tačan?",
-    "choices": [
-      {
-        "id": "a",
-        "text": "To je iracionalan broj između $-12$ i $-11$."
-      },
-      {
-        "id": "b",
-        "text": "To je iracionalan broj između $-11$ i $-10$."
-      },
-      {
-        "id": "c",
-        "text": "To je iracionalan broj između $11$ i $12$."
-      },
-      {
-        "id": "d",
-        "text": "To je iracionalan broj između $10$ i $11$."
-      }
-    ],
-    "answer": "a",
-    "check": "To je iracionalan broj između $-12$ i $-11$.",
-    "explanation": "Broj $130$ nije kvadrat racionalnog broja, pa je $-\\sqrt{130}$ iracionalan. Pošto je $11^2 = 121 < 130$, a $12^2 = 144 > 130$, važi $11 < \\sqrt{130} < 12$, a onda $-12 < -\\sqrt{130} < -11$."
+    "type": "numeric",
+    "prompt": "Travnjak je kvadrat površine $200\\text{ m}^2$ i treba ga podeliti na četiri jednaka kvadrata. Kolika je dužina stranice svakog od njih, zaokružena na jednu decimalu? Upiši broj metara.",
+    "answer": "7.1",
+    "check": "(round (sqrt (/ 200 4)) 1)",
+    "round_to": 1,
+    "explanation": "Površina svakog od četiri jednaka kvadrata je $200 : 4 = 50\\text{ m}^2$, pa je tražena stranica $\\sqrt{50}$ m. Pošto je $7{,}07^2 = 49{,}9849 < 50 < 50{,}1264 = 7{,}08^2$, druga decimala korena je $7$, pa se zaokružuje na $7{,}1$ m."
   },
   {
     "id": "mat-priblizna-vrednost-i-greska-q1",
@@ -400,24 +365,24 @@
     "choices": [
       {
         "id": "a",
-        "text": "$7\\sqrt{6}$"
-      },
-      {
-        "id": "b",
-        "text": "$\\sqrt{87}$"
-      },
-      {
-        "id": "c",
         "text": "$10\\sqrt{6}$"
       },
       {
-        "id": "d",
+        "id": "b",
         "text": "$7\\sqrt{3}$"
+      },
+      {
+        "id": "c",
+        "text": "$7\\sqrt{6}$"
+      },
+      {
+        "id": "d",
+        "text": "$10\\sqrt{3}$"
       }
     ],
-    "answer": "d",
-    "check": "7\\sqrt{3}",
-    "explanation": "Članovi su slični, pa se sabiraju brojevi ispred korena: $2 + 5 = 7$. Rezultat je $7\\sqrt{3}$."
+    "answer": "b",
+    "check": "$7\\sqrt{3}$",
+    "explanation": "Članovi su slični jer imaju isti koren, pa se sabiraju samo brojevi ispred korena: $2 + 5 = 7$, a koren ostaje $\\sqrt{3}$. Zbir je $7\\sqrt{3}$; brojevi pod korenom se ne sabiraju, a brojevi ispred korena se sabiraju, ne množe."
   },
   {
     "id": "mat-izraz-sa-realnim-brojevima-q3",
@@ -462,38 +427,20 @@
     "topic": "mat-zadaci-izrazom-sa-realnim-brojevima",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Za školski vašar Mila pravi kvadratni pano od kartona. Stranica panoa duga je $2\\sqrt{3}$ dm. Koliko kvadratnih decimetara kartona treba da iseče? Upiši broj.",
-    "answer": "12",
-    "check": "(* 4 3)",
-    "explanation": "Za pano treba površina kvadrata stranice $2\\sqrt{3}$: $\\left(2\\sqrt{3}\\right)^2 = 2^2 \\cdot \\left(\\sqrt{3}\\right)^2$. Koren i kvadrat se poništavaju, pa je površina $4 \\cdot 3 = 12\\text{ dm}^2$."
+    "prompt": "Kvadratni pano ima stranicu dugu $4$ dm. Kolika je njegova dijagonala u decimetrima? (Koristi da je $\\sqrt{2} \\approx 1{,}41$.)",
+    "answer": "5.64",
+    "check": "(* 4 1.41)",
+    "explanation": "Dijagonala je hipotenuza pravouglog trougla kome su katete dve stranice panoa: $\\sqrt{4^2 + 4^2} = \\sqrt{32} = 4\\sqrt{2} \\approx 4 \\cdot 1{,}41 = 5{,}64$ dm."
   },
   {
     "id": "mat-zadaci-izrazom-sa-realnim-brojevima-q2",
     "topic": "mat-zadaci-izrazom-sa-realnim-brojevima",
     "level": "basic",
-    "type": "choice",
-    "prompt": "Travnjak je kvadrat površine $12\\text{ m}^2$. Koji izraz daje dužinu ograde oko travnjaka, u metrima?",
-    "choices": [
-      {
-        "id": "a",
-        "text": "$\\sqrt{4 \\cdot 12}$"
-      },
-      {
-        "id": "b",
-        "text": "$4 \\cdot (12 : 4)$"
-      },
-      {
-        "id": "c",
-        "text": "$4 \\cdot \\sqrt{12}$"
-      },
-      {
-        "id": "d",
-        "text": "$4 \\cdot (12 : 2)$"
-      }
-    ],
-    "answer": "c",
-    "check": "4 \\cdot \\sqrt{12}",
-    "explanation": "Stranica travnjaka je $\\sqrt{12}$ m, jer je $\\left(\\sqrt{12}\\right)^2 = 12$. Kvadrat ima četiri jednake strane, pa je ograda duga $4 \\cdot \\sqrt{12}$ metara."
+    "type": "numeric",
+    "prompt": "Travnjak je kvadrat čija je stranica duga $\\sqrt{12}$ m. Koliko je metara duga ograda oko travnjaka? (Koristi da je $\\sqrt{12} \\approx 3{,}46$.)",
+    "answer": "13.84",
+    "check": "(* 4 3.46)",
+    "explanation": "Ograda ide po sve četiri jednake stranice, pa je njena dužina $4 \\cdot \\sqrt{12} \\approx 4 \\cdot 3{,}46 = 13{,}84$ m."
   },
   {
     "id": "mat-zadaci-izrazom-sa-realnim-brojevima-q3",
@@ -776,24 +723,24 @@
     "topic": "mat-pitagorina-teorema",
     "level": "basic",
     "type": "choice",
-    "prompt": "Stolar je od tri letvice dugačke $8\\text{ cm}$, $15\\text{ cm}$ i $17\\text{ cm}$ sastavio trougao i tvrdi da je ugao između kraćih letvica pravi. Koji iskaz je tačan?",
+    "prompt": "Trougao ima stranice duge $8\\text{ cm}$, $15\\text{ cm}$ i $17\\text{ cm}$. Kakav je taj trougao prema uglovima?",
     "choices": [
       {
         "id": "a",
-        "text": "Ugao je pravi, jer je zbir kvadrata kraćih letvica jednak kvadratu najduže."
+        "text": "Oštrougli."
       },
       {
         "id": "b",
-        "text": "Ugao je oštar, jer je zbir kvadrata kraćih letvica veći od kvadrata najduže."
+        "text": "Pravougli."
       },
       {
         "id": "c",
-        "text": "Ugao je tup, jer je zbir kvadrata kraćih letvica manji od kvadrata najduže."
+        "text": "Tupougli."
       }
     ],
-    "answer": "a",
-    "check": "Ugao je pravi, jer je zbir kvadrata kraćih letvica jednak kvadratu najduže.",
-    "explanation": "Obrat Pitagorine teoreme poredi kvadrate stranica: $8^2 + 15^2 = 64 + 225 = 289$ i $17^2 = 289$. Zbir kvadrata kraćih stranica jednak je kvadratu najduže, pa je trougao pravougli."
+    "answer": "b",
+    "check": "Pravougli.",
+    "explanation": "Obrnuta Pitagorina teorema poredi kvadrate stranica: $8^2 + 15^2 = 64 + 225 = 289$ i $17^2 = 289$. Zbir kvadrata kraćih stranica jednak je kvadratu najduže, pa je trougao pravougli."
   },
   {
     "id": "mat-pitagorina-teorema-q3",
@@ -820,39 +767,39 @@
     "id": "mat-konstrukcija-kvadratnih-korena-q1",
     "topic": "mat-konstrukcija-kvadratnih-korena",
     "level": "basic",
-    "type": "numeric",
-    "prompt": "Iznad duži čiji su krajevi u tačkama $0$ i $5$ na brojevnoj pravoj s jedinicom $1\\text{ cm}$ nacrtan je pravougaonik visine $12\\text{ cm}$, tako da je ta duž njegova donja stranica. Njegova dijagonala prenesena je šestarom s iglom u tački $0$ na pravu nadesno od te tačke. Na kom broju leži nova tačka? Upiši broj.",
-    "answer": "13",
-    "check": "(sqrt (+ (pow 5 2) (pow 12 2)))",
-    "explanation": "Dijagonala je hipotenuza pravouglog trougla s katetama $5$ i $12$, pa je duga $\\sqrt{5^2 + 12^2} = \\sqrt{169} = 13\\text{ cm}$. Prenesena šestarom s iglom u tačku $0$, ona od nule odlaže $13$ cm, pa nova tačka leži na broju $13$."
+    "type": "choice",
+    "prompt": "Na brojevnoj pravoj s jedinicom $1\\text{ cm}$ nacrtan je kvadrat stranice $1\\text{ cm}$ čija je donja stranica duž od $0$ do $1$. Dijagonala iz tačke $0$ prenesena je šestarom na pravu, nadesno od nule. Na kom broju leži nova tačka?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "Na broju $1$."
+      },
+      {
+        "id": "b",
+        "text": "Na broju $\\sqrt{2}$."
+      },
+      {
+        "id": "c",
+        "text": "Na broju $\\sqrt{3}$."
+      },
+      {
+        "id": "d",
+        "text": "Na broju $2$."
+      }
+    ],
+    "answer": "b",
+    "check": "Na broju $\\sqrt{2}$.",
+    "explanation": "Dijagonala kvadrata stranice $1$ hipotenuza je pravouglog trougla s katetama $1$ i $1$: duga je $\\sqrt{1^2 + 1^2} = \\sqrt{2}$. Šestar tu duž odlaže od nule nadesno, pa nova tačka leži na broju $\\sqrt{2}$."
   },
   {
     "id": "mat-konstrukcija-kvadratnih-korena-q2",
     "topic": "mat-konstrukcija-kvadratnih-korena",
     "level": "basic",
-    "type": "choice",
-    "prompt": "Tačka za $\\sqrt{2}$ već je nacrtana na brojevnoj pravoj. Kroz nju je nacrtana normala na pravu i šestarom je nanesena duž duga $1$ do tačke $B$. Tačka $B$ spojena je s nulom. Kolika je ta nova duž duga?",
-    "choices": [
-      {
-        "id": "a",
-        "text": "Duga je $5$."
-      },
-      {
-        "id": "b",
-        "text": "Duga je $\\sqrt{3}$."
-      },
-      {
-        "id": "c",
-        "text": "Duga je $3$."
-      },
-      {
-        "id": "d",
-        "text": "Duga je $\\sqrt{5}$."
-      }
-    ],
-    "answer": "b",
-    "check": "Duga je $\\sqrt{3}$.",
-    "explanation": "Nova duž je hipotenuza pravouglog trougla s katetama $\\sqrt{2}$ i $1$. Pošto je $\\left(\\sqrt{2}\\right)^2 = 2$, ona je duga $\\sqrt{2 + 1} = \\sqrt{3}$."
+    "type": "numeric",
+    "prompt": "Kroz tačku $8$ na brojevnoj pravoj s jedinicom $1\\text{ cm}$ nacrtana je normala na pravu i šestarom je od tačke $8$ na njoj naneta duž duga $6\\text{ cm}$ do tačke $B$. Tačka $B$ spojena je s nulom. Kolika je dužina te nove duži u centimetrima? Upiši broj centimetara.",
+    "answer": "10",
+    "check": "(sqrt (+ (* 8 8) (* 6 6)))",
+    "explanation": "Nova duž je hipotenuza pravouglog trougla s katetama $8$ i $6$: pošto je $8^2 + 6^2 = 64 + 36 = 100$, ta duž je duga $\\sqrt{100} = 10\\text{ cm}$."
   },
   {
     "id": "mat-konstrukcija-kvadratnih-korena-q3",
@@ -1251,29 +1198,11 @@
     "id": "mat-rastavljanje-polinoma-na-cinioce-q2",
     "topic": "mat-rastavljanje-polinoma-na-cinioce",
     "level": "basic",
-    "type": "choice",
-    "prompt": "Rastavi polinom na činioce: $x^2 - 36$.",
-    "choices": [
-      {
-        "id": "a",
-        "text": "$(x - 6)(x - 6)$"
-      },
-      {
-        "id": "b",
-        "text": "$(6 - x)(6 + x)$"
-      },
-      {
-        "id": "c",
-        "text": "$(x + 6)(x + 6)$"
-      },
-      {
-        "id": "d",
-        "text": "$(x - 6)(x + 6)$"
-      }
-    ],
-    "answer": "d",
-    "check": "(x - 6)(x + 6)",
-    "explanation": "$x^2 - 36$ je razlika kvadrata, jer je $36 = 6^2$. Zato je $x^2 - 36 = (x - 6)(x + 6)$."
+    "type": "numeric",
+    "prompt": "Polinom $x^2 - 36$ rastavlja se u oblik $(x - a)(x + a)$, gde je $a$ pozitivan broj. Koliko iznosi $a$? Upiši broj.",
+    "answer": "6",
+    "check": "6",
+    "explanation": "$x^2 - 36$ je razlika kvadrata, jer je $36 = 6^2$, pa je $x^2 - 36 = (x - 6)(x + 6)$. Zato je $a = 6$."
   },
   {
     "id": "mat-rastavljanje-polinoma-na-cinioce-q3",
@@ -1364,28 +1293,28 @@
     "topic": "mat-mnogougao-i-vrste",
     "level": "basic",
     "type": "choice",
-    "prompt": "Koji od navedenih mnogouglova nije uvek pravilan?",
+    "prompt": "Dati su uglovi četiri četvorougla. Četvorougao $ABCD$: $60^\\circ$, $45^\\circ$, $30^\\circ$ i $225^\\circ$. Četvorougao $EFGH$: $170^\\circ$, $100^\\circ$, $50^\\circ$ i $40^\\circ$. Četvorougao $KLMN$: $90^\\circ$, $90^\\circ$, $90^\\circ$ i $90^\\circ$. Četvorougao $PQRS$: $120^\\circ$, $120^\\circ$, $60^\\circ$ i $60^\\circ$. Koji od njih je nekonveksan?",
     "choices": [
       {
         "id": "a",
-        "text": "trougao kome su sve stranice jednake"
+        "text": "$EFGH$"
       },
       {
         "id": "b",
-        "text": "četvorougao kome su sve stranice i svi uglovi jednaki"
+        "text": "$PQRS$"
       },
       {
         "id": "c",
-        "text": "četvorougao kome su sve stranice jednake"
+        "text": "$KLMN$"
       },
       {
         "id": "d",
-        "text": "šestougao kome su sve stranice i svi uglovi jednaki"
+        "text": "$ABCD$"
       }
     ],
-    "answer": "c",
-    "check": "četvorougao kome su sve stranice jednake",
-    "explanation": "Pravilan mnogougao ima sve stranice i sve uglove jednake. Četvorougao sa jednakim stranicama je romb, a njegovi uglovi ne moraju biti jednaki, pa romb nije uvek pravilan. Trougao sa jednakim stranicama ima i sve uglove jednake, pa je uvek pravilan. Četvorougao sa jednakim stranicama i jednakim uglovima je kvadrat, a takav šestougao je pravilan, pa su i oni uvek pravilni."
+    "answer": "d",
+    "check": "$ABCD$",
+    "explanation": "Mnogougao je nekonveksan kad mu je neki ugao veći od $180^\\circ$. Samo četvorougao $ABCD$ ima takav ugao, od $225^\\circ$. Tupi ugao od $170^\\circ$ u $EFGH$ manji je od $180^\\circ$, pa je $EFGH$ konveksan."
   },
   {
     "id": "mat-mnogougao-i-vrste-q3",
@@ -1664,11 +1593,25 @@
     "id": "mat-pravilni-mnogouglovi-q2",
     "topic": "mat-pravilni-mnogouglovi",
     "level": "basic",
-    "type": "numeric",
-    "prompt": "Koliki je unutrašnji ugao pravilnog dvanaestougla? Upiši broj stepeni.",
-    "answer": "150",
-    "check": "(- 180 (/ 360 12))",
-    "explanation": "Ugao u centru između dva susedna temena iznosi $360^\\circ : 12 = 30^\\circ$. Duži do krajeva jedne stranice čine jednakokraki trougao s tim uglom pri vrhu, pa je svaki ugao uz osnovicu $(180^\\circ - 30^\\circ) : 2 = 75^\\circ$, a unutrašnji ugao dvanaestougla čine dva takva ugla: $75^\\circ + 75^\\circ = 150^\\circ$."
+    "type": "choice",
+    "prompt": "Mnogougao $A$ je romb sa stranicama dugim $5\\text{ cm}$ i uglovima od $60^\\circ$ i $120^\\circ$. Mnogougao $B$ je pravougaonik sa stranicama dugim $4\\text{ cm}$ i $6\\text{ cm}$. Mnogougao $C$ je šestougao čije su sve stranice duge $3\\text{ cm}$, a svi uglovi po $120^\\circ$. Koji od njih je pravilan mnogougao?",
+    "choices": [
+      {
+        "id": "a",
+        "text": "$B$"
+      },
+      {
+        "id": "b",
+        "text": "$C$"
+      },
+      {
+        "id": "c",
+        "text": "$A$"
+      }
+    ],
+    "answer": "b",
+    "check": "$C$",
+    "explanation": "Pravilan mnogougao ima sve stranice jednake i sve uglove jednake. Romb $A$ ima jednake stranice, ali ne i uglove; pravougaonik $B$ ima jednake uglove, ali ne i stranice. Samo šestougao $C$ ispunjava oba uslova."
   },
   {
     "id": "mat-pravilni-mnogouglovi-q3",
@@ -2008,28 +1951,24 @@
     "topic": "mat-primena-podudarnosti-u-dokazima",
     "level": "standard",
     "type": "choice",
-    "prompt": "Nika je za zastavicu isekla jednakokraki trougao $ABC$ s krakovima $AB$ i $CB$. Simetralom duži našla je središte $M$ osnovice $AC$ i spojila ga s temenom $B$. Treba da dokaže da je $BM$ visina trougla. Koji dokaz je ispravan?",
+    "prompt": "Nika je za zastavicu isekla jednakokraki trougao $ABC$ s krakovima $AB$ i $CB$. Simetralom duži našla je središte $M$ osnovice $AC$ i spojila ga s temenom $B$. Želi da dokaže da je $BM$ visina trougla. Po kom stavu sme da tvrdi da su trouglovi $ABM$ i $CBM$ podudarni, koristeći samo ono što zna?",
     "choices": [
       {
         "id": "a",
-        "text": "Po stavu $SUS$ ($AB = CB$, $\\angle ABM = \\angle CBM$, $BM$ zajednička) trouglovi $ABM$ i $CBM$ su podudarni, pa su uglovi $AMB$ i $CMB$ jednaki, a kao uporedni su pravi."
+        "text": "Po stavu $SSS$: $AB = CB$, $AM = CM$ i $BM$ je zajednička."
       },
       {
         "id": "b",
-        "text": "Po stavu $SSU$ ($AB = CB$, $BM$ zajednička, $\\angle BAM = \\angle BCM$) trouglovi $ABM$ i $CBM$ su podudarni, pa su uglovi $AMB$ i $CMB$ jednaki, a kao uporedni su pravi."
+        "text": "Po stavu $SUS$: $AB = CB$, $\\angle ABM = \\angle CBM$ i $BM$ je zajednička."
       },
       {
         "id": "c",
-        "text": "Po stavu $SSS$ ($AB = CB$, $AM = CM$, $BM$ zajednička) trouglovi $ABM$ i $CBM$ su podudarni, pa su uglovi $AMB$ i $CMB$ jednaki, a kao uporedni su pravi."
-      },
-      {
-        "id": "d",
-        "text": "Po stavu $USU$ ($\\angle BAM = \\angle BCM$, $AM = CM$, $\\angle ABM = \\angle CBM$) trouglovi $ABM$ i $CBM$ su podudarni, pa su uglovi $AMB$ i $CMB$ jednaki, a kao uporedni su pravi."
+        "text": "Po stavu $USU$: $\\angle BAM = \\angle BCM$, $AM = CM$ i $\\angle AMB = \\angle CMB$."
       }
     ],
-    "answer": "c",
-    "check": "Po stavu $SSS$ ($AB = CB$, $AM = CM$, $BM$ zajednička) trouglovi $ABM$ i $CBM$ su podudarni, pa su uglovi $AMB$ i $CMB$ jednaki, a kao uporedni su pravi.",
-    "explanation": "Poznate su tri para jednakih stranica: $AB = CB$, $AM = CM$ i zajednička stranica $BM$, pa trouglove povezuje stav $SSS$. Iz podudarnosti sledi da su uglovi $AMB$ i $CMB$ jednaki, a oni su susedni, pa je svaki od njih $180^\\circ : 2 = 90^\\circ$. Zato je $BM$ visina trougla."
+    "answer": "a",
+    "check": "Po stavu $SSS$: $AB = CB$, $AM = CM$ i $BM$ je zajednička.",
+    "explanation": "Nika zna da su krakovi jednaki, da je $M$ središte osnovice, pa je $AM = CM$, i da je $BM$ zajednička stranica: to je stav $SSS$. Jednakost $\\angle ABM = \\angle CBM$ ne zna, jer nije konstruisala simetralu ugla, a $\\angle AMB = \\angle CMB$ je upravo ono što dokazuje. Iz podudarnosti su uglovi $AMB$ i $CMB$ jednaki, a kao uporedni su pravi, pa je $BM$ visina."
   },
   {
     "id": "mat-primena-podudarnosti-u-dokazima-q4",

@@ -13,9 +13,9 @@ import { readyIds } from "../unlock.js";
 import { dotMarkup, legendMarkup, progressMarkup, verdictsOf } from "../ui/mastery.js";
 import { sectionTabsMarkup, syncSectionTabs } from "../ui/section-tabs.js";
 import { detailMarkup, edgeStates, fillDetail } from "../ui/topic-detail.js";
+import { ISSUES_NEW } from "../ui/report.js";
 
 const GRAPH_LIMIT = 60; // above this many topics around the selection only a list is shown
-const ISSUES_URL = "https://github.com/acailic/znanjograf/issues/new?title=";
 const DOT = " \u00b7 "; // a spaced middle dot, written as an escape to keep this file ASCII
 
 const AREA_KEYS = { numbers: "area.numbers", geometry: "area.geometry", data: "area.data" };
@@ -288,7 +288,7 @@ function bindExploreControls(panel, id) {
 function actionsMarkup(topic) {
   return `<a class="zg-btn zg-btn-primary" href="${esc(hrefTo("dijagnostika/", { topic: topic.id }))}">${esc(t("map.detail.diagnose"))}</a>
     <a class="zg-btn zg-btn-quiet" href="${esc(hrefTo("pregled/", { grade: topic.grade }))}">${esc(t("map.detail.reviewSheet"))}</a>
-    <a class="zg-btn zg-btn-quiet" href="${esc(ISSUES_URL + encodeURIComponent(`[${topic.id}] `))}" target="_blank" rel="noopener">${esc(t("map.detail.report"))}</a>`;
+    <a class="zg-btn zg-btn-quiet" href="${esc(`${ISSUES_NEW}?title=` + encodeURIComponent(`[${topic.id}] `))}" target="_blank" rel="noopener">${esc(t("map.detail.report"))}</a>`;
 }
 
 /** The part of the panel only this page can supply: its links, its graph and the reader's verdicts. */

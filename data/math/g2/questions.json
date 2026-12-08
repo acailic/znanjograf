@@ -456,20 +456,20 @@
     "topic": "mat-zadaci-sa-dve-operacije",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Mila ima $3$ kutije, a u svakoj kutiji su $4$ kocke. Koliko kocki ima Mila?",
-    "answer": "12",
-    "check": "(* 3 4)",
-    "explanation": "Kocke su po $4$ u svakoj od $3$ kutija: $3 \\cdot 4 = 12$ kocki."
+    "prompt": "Mila je imala $12$ kockica. Dobila je još $5$ kockica, a zatim je sestri dala $3$. Koliko kockica sada ima Mila?",
+    "answer": "14",
+    "check": "(- (+ 12 5) 3)",
+    "explanation": "Prvo je $12 + 5 = 17$ kockica, pa je $17 - 3 = 14$. Mila sada ima $14$ kockica."
   },
   {
     "id": "mat-zadaci-sa-dve-operacije-q2",
     "topic": "mat-zadaci-sa-dve-operacije",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Luka je imao $25$ sličica, a $7$ je poklonio. Koliko sličica ima sada? Upiši broj.",
-    "answer": "18",
-    "check": "(- 25 7)",
-    "explanation": "Luka je imao $25$ sličica, a $7$ je poklonio: $25 - 7 = 18$ sličica."
+    "prompt": "Luka je imao $25$ sličica. Poklonio je $8$ sličica, pa mu je drug dao još $6$. Koliko sličica sada ima Luka? Upiši broj.",
+    "answer": "23",
+    "check": "(+ (- 25 8) 6)",
+    "explanation": "Nakon poklona ima $25 - 8 = 17$ sličica, a s novih $6$ ukupno $17 + 6 = 23$ sličice."
   },
   {
     "id": "mat-zadaci-sa-dve-operacije-q3",
@@ -815,25 +815,11 @@
     "id": "mat-prava-poluprava-duz-q3",
     "topic": "mat-prava-poluprava-duz",
     "level": "standard",
-    "type": "choice",
-    "prompt": "Linija $AB$ počinje u tački $A$ i nastavlja se kroz tačku $B$ dalje, bez kraja. Koja je to linija?",
-    "answer": "b",
-    "check": "poluprava $AB$",
-    "explanation": "Linija ima jedan kraj, u tački $A$: to je poluprava $AB$.",
-    "choices": [
-      {
-        "id": "a",
-        "text": "duž $AB$"
-      },
-      {
-        "id": "b",
-        "text": "poluprava $AB$"
-      },
-      {
-        "id": "c",
-        "text": "prava $AB$"
-      }
-    ]
+    "type": "numeric",
+    "prompt": "Linija $AB$ počinje u tački $A$, a završava se u tački $B$. Linija $CD$ počinje u tački $C$ i ide kroz tačku $D$ bez kraja. Koliko krajeva ukupno imaju ove dve linije? Upiši broj.",
+    "answer": "3",
+    "check": "(+ 2 1)",
+    "explanation": "Linija $AB$ je duž i ima dva kraja, a linija $CD$ je poluprava i ima jedan kraj. Ukupno: $2 + 1 = 3$ kraja."
   },
   {
     "id": "mat-prava-poluprava-duz-q4",
@@ -1696,14 +1682,14 @@
       "min": 0,
       "max": 10,
       "marks": [
-        2,
-        8
+        0,
+        6
       ],
-      "alt": "Lenjir sa brojevima od 0 do 10. Jedna tačka stoji iznad broja 2, a druga iznad broja 8."
+      "alt": "Lenjir sa brojevima od 0 do 10. Jedna tačka stoji iznad broja 0, a druga iznad broja 6."
     },
     "answer": "6",
-    "check": "(- 8 2)",
-    "explanation": "Duž počinje kod broja $2$, a završava se kod broja $8$. Dugačka je $8 - 2 = 6$ centimetara."
+    "check": "6",
+    "explanation": "Duž počinje kod broja $0$, a završava se kod broja $6$. Dugačka je $6$ centimetara."
   },
   {
     "id": "mat-merenje-duzine-q2",
@@ -1800,35 +1786,17 @@
     "id": "mat-citanje-vremena-q3",
     "topic": "mat-citanje-vremena",
     "level": "standard",
-    "type": "choice",
-    "prompt": "Koje vreme pokazuje časovnik? Izaberi tačan odgovor.",
+    "type": "numeric",
+    "prompt": "Velika kazaljka na časovniku pokazuje minute. Za koliko minuta će ona stići do broja $12$? Upiši broj minuta.",
     "figure": {
       "kind": "clock",
       "alt": "Časovnik na kojem velika kazaljka pokazuje na broj 9, a mala kazaljka je između brojeva 8 i 9, bliže broju 9.",
       "hour": 8,
       "minute": 45
     },
-    "answer": "c",
-    "check": "$8$ sati i $45$ minuta",
-    "explanation": "Mala kazaljka je između brojeva $8$ i $9$: prošlo je $8$ sati. Velika kazaljka stoji na broju $9$, a to je $45$ minuta.",
-    "choices": [
-      {
-        "id": "a",
-        "text": "$8$ sati i $9$ minuta"
-      },
-      {
-        "id": "b",
-        "text": "$8$ sati i $50$ minuta"
-      },
-      {
-        "id": "c",
-        "text": "$8$ sati i $45$ minuta"
-      },
-      {
-        "id": "d",
-        "text": "$9$ sati i $50$ minuta"
-      }
-    ]
+    "answer": "15",
+    "check": "(- 60 45)",
+    "explanation": "Velika kazaljka stoji na broju $9$, a to je $45$ minuta. Do broja $12$ treba još $60 - 45 = 15$ minuta."
   },
   {
     "id": "mat-citanje-vremena-q4",

@@ -1,7 +1,8 @@
 """Structural rules over the whole corpus.
 
 V1: files that failed to load. V2: the fields of a record. V3: ids. V4: enumerations and grades.
-V10: formulas. V11: aliases. V13: the exam-area map.
+V10: formulas. V11: aliases. V13: the exam-area map. V14: the exam-task files and the
+``exam_sources`` pointers of ``data/curriculum/sources.json``.
 
 Records are the plain dicts ``Corpus`` holds, so ``check_record`` also serves the
 other gates wherever they meet a record of a known kind.
@@ -14,7 +15,7 @@ import re
 from collections.abc import Callable, Iterator
 
 from .. import paths
-from ..corpus import Corpus
+from ..corpus import Corpus, main_topic
 from ..issues import Issues
 
 MAX_ID_LENGTH = 48
@@ -38,6 +39,8 @@ ENUMS: dict[str, frozenset[str]] = {
     "outcome_level": frozenset({"basic", "medium", "advanced"}),
     "outcome_kind": frozenset({"cycle", "grade"}),
     "source_kind": frozenset({"book", "toc"}),
+    "exam_level": frozenset({"basic", "medium", "advanced"}),
+    "exam_rule": frozenset({"pointer"}),
 }
 
 # Every field a record of each kind may have, and which of them may be left out.
@@ -54,6 +57,8 @@ FIELDS: dict[str, set[str]] = {
     "textbook_mapping": {"topic", "publisher", "grade", "edition", "chapter", "page", "source"},
     "textbook_source": {"kind", "pointer", "retrieved"},
     "exam_area": {"id", "name", "topics"},
+    "exam_source": {"exam", "year", "test", "url", "retrieved", "rule", "evidence"},
+    "exam_task": {"task", "area", "level", "topics"},
 }
 OPTIONAL: dict[str, set[str]] = {
     "topic": {"root_reason"},
@@ -68,12 +73,18 @@ OPTIONAL: dict[str, set[str]] = {
     "textbook_mapping": {"edition", "page"},
     "textbook_source": set(),
     "exam_area": set(),
+    "exam_source": set(),
+    "exam_task": set(),
 }
 REQUIRED: dict[str, set[str]] = {kind: fields - OPTIONAL[kind] for kind, fields in FIELDS.items()}
 # Top level of an edition file (spec §5.3): the header plus the two lists.
 EDITION_FIELDS = {"edition", "grade", "applies_from", "themes", "outcomes", "notes"}
-# Top level of an exam-area map: which exam it is, and the areas of its test.
-EXAM_FIELDS = {"exam", "areas"}
+# Top level of an exam-area map: which exam it is, the areas of its test and, when
+# they are known from the data, the days of the trial and the real test.
+EXAM_FIELDS = {"exam", "areas", "dates"}
+# Top level of an exam-task file: the exam map it belongs to, which year's test it
+# describes, which variant, the pointer to the test, and the tasks themselves.
+EXAM_TASK_FIELDS = {"exam", "year", "test", "source", "tasks"}
 
 Predicate = Callable[[object], bool]
 
@@ -96,6 +107,11 @@ def _mastery(value) -> bool:
 
 def _texts(value) -> bool:
     return isinstance(value, list) and all(_text(item) for item in value)
+
+
+def _task_topics(value) -> bool:
+    """An exam task tests 1-3 topics; the first one is what the task primarily tests."""
+    return isinstance(value, list) and 1 <= len(value) <= 3 and all(_text(item) for item in value)
 
 
 def _points_to(value) -> bool:
@@ -129,9 +145,11 @@ _TEXT_FIELDS = {
     "textbook_mapping": {"topic", "publisher", "edition", "chapter"},
     "textbook_source": {"kind", "pointer", "retrieved"},
     "exam_area": {"id", "name"},
+    "exam_source": {"exam", "test", "url", "retrieved", "evidence"},
+    "exam_task": {"area"},
 }
 _INT_FIELDS = {"topic": {"grade"}, "question": {"round_to"}, "outcome": {"page"}, "theme": {"page"},
-               "textbook_mapping": {"grade", "page"}}
+               "textbook_mapping": {"grade", "page"}, "exam_source": {"year"}, "exam_task": {"task"}}
 _ENUM_FIELDS = {
     "topic": {"area": "area", "kind": "kind"},
     "edge": {"strength": "strength"},
@@ -140,6 +158,8 @@ _ENUM_FIELDS = {
     "outcome": {"level": "outcome_level", "kind": "outcome_kind", "area": "area"},
     "theme": {"area": "area"},
     "textbook_source": {"kind": "source_kind"},
+    "exam_source": {"rule": "exam_rule"},
+    "exam_task": {"level": "exam_level"},
 }
 _STRUCTURE_FIELDS: dict[tuple[str, str], tuple[Predicate, str]] = {
     ("topic", "mastery"): (_mastery, "mora biti niz od 2 do 3 neprazna teksta"),
@@ -152,6 +172,7 @@ _STRUCTURE_FIELDS: dict[tuple[str, str], tuple[Predicate, str]] = {
     ("outcome", "sub_outcomes"): (_texts, "mora biti niz nepraznih tekstova"),
     ("textbook_mapping", "source"): (_is_dict, "mora biti objekat, pokazivač na izvor"),
     ("exam_area", "topics"): (_texts, "mora biti niz nepraznih tekstova"),
+    ("exam_task", "topics"): (_task_topics, "mora biti niz od 1 do 3 neprazna teksta (id-jeva tema)"),
 }
 
 # A field that holds records of another kind; each one is checked as that kind.
@@ -490,6 +511,11 @@ def _reviews(corpus: Corpus, issues: Issues) -> None:
             issues.add(REVIEW_PATH, f"{topic_id}.note", "V2-type", "„note“ mora biti niska")
 
 
+def _dates(value) -> bool:
+    """``{"probni": "2027-03-19", …}``: a non-empty object of ISO dates (the days of the test)."""
+    return isinstance(value, dict) and bool(value) and all(_text(day) and _DATE.match(day) for day in value.values())
+
+
 def _exams(corpus: Corpus, issues: Issues) -> None:
     """Rule V13 over the exam-area maps: real topics, non-empty areas, unique ids."""
     for exam_id, exam in sorted(corpus.exams.items()):
@@ -504,6 +530,8 @@ def _exams(corpus: Corpus, issues: Issues) -> None:
                 issues.add(path, exam_id, "V2-missing-field", f"mapi ispita „{exam_id}“ nedostaje polje „{field}“")
         if "exam" in exam and not _text(exam["exam"]):
             issues.add(path, "exam", "V2-type", f"„exam“ mora biti neprazan tekst, a jest {_describe(exam['exam'])}")
+        if "dates" in exam and not _dates(exam["dates"]):
+            issues.add(path, "dates", "V2-type", "„dates“ mora biti objekat „id termina“ → datum u obliku YYYY-MM-DD")
         areas = exam.get("areas")
         if areas is not None and not isinstance(areas, list):
             issues.add(path, "areas", "V2-type", f"polje „areas“ mora biti niz, a jest {_describe(areas)}")
@@ -532,8 +560,124 @@ def _exams(corpus: Corpus, issues: Issues) -> None:
             _check_dollars(area, where, path, issues)
 
 
+SOURCES_PATH = "data/curriculum/sources.json"
+
+
+def _sources_exam(corpus: Corpus, issues: Issues) -> None:
+    """The ``exam_sources`` pointers: one per exam test, url only (rule V14, decision O3)."""
+    entries = corpus.sources.get("exam_sources") if isinstance(corpus.sources, dict) else None
+    if entries is None:
+        return
+    if not isinstance(entries, list):
+        issues.add(SOURCES_PATH, "exam_sources", "V2-type", f"polje „exam_sources“ mora biti niz, a jest {_describe(entries)}")
+        return
+    for index, entry in enumerate(entries):
+        where = f"exam_sources[{index}]"
+        check_record(entry, "exam_source", where, SOURCES_PATH, issues)
+        if not isinstance(entry, dict):
+            continue
+        url = entry.get("url")
+        if _text(url) and not url.startswith("https://"):
+            issues.add(SOURCES_PATH, where, "V14-url-shape", f"„url“ mora biti https:// pokazivač na test, a jest {_excerpt(url)}")
+        _check_enums("exam_source", entry, where, SOURCES_PATH, issues)
+        _check_dollars(entry, where, SOURCES_PATH, issues)
+
+
+def _exam_areas(corpus: Corpus, exam_id) -> dict[str, set[str]] | None:
+    """Area id → the topics listed under it, for the exam map ``exam_id`` names; ``None`` when no
+    map has that id. An area listed twice keeps its first entry (V13 reports the duplicate)."""
+    exam = corpus.exams.get(exam_id) if isinstance(exam_id, str) else None
+    if not isinstance(exam, dict):
+        return None
+    areas = exam.get("areas")
+    found: dict[str, set[str]] = {}
+    for area in areas if isinstance(areas, list) else []:
+        if isinstance(area, dict) and isinstance(area.get("id"), str) and area["id"] not in found:
+            topics = area.get("topics")
+            found[area["id"]] = {topic for topic in (topics if isinstance(topics, list) else []) if isinstance(topic, str)}
+    return found
+
+
+def _exam_tasks(corpus: Corpus, issues: Issues) -> None:
+    """Rule V14 over the exam-task files: real areas and topics, one pointer per test, tasks 1-20."""
+    for exam_tasks_id, record in sorted(corpus.exam_tasks.items()):
+        path = corpus.exam_task_file.get(exam_tasks_id) or f"data/{corpus.subject}/exam-tasks/{exam_tasks_id}.json"
+        if not isinstance(record, dict):
+            issues.add(path, exam_tasks_id, "V2-type", "sadržaj mora biti objekat s poljima „exam“, „year“, „test“, „source“ i „tasks“")
+            continue
+        for key in sorted(set(record) - EXAM_TASK_FIELDS):
+            issues.add(path, key, "V2-unknown-field", f"nepoznato polje „{key}“ u zaglavlju fajla ispitnih zadataka „{exam_tasks_id}“")
+        for field in sorted(EXAM_TASK_FIELDS):
+            if field not in record:
+                issues.add(path, exam_tasks_id, "V2-missing-field", f"zaglavlju „{exam_tasks_id}“ nedostaje polje „{field}“")
+        exam_id, source, year = record.get("exam"), record.get("source"), record.get("year")
+        if "exam" in record and not _text(exam_id):
+            issues.add(path, "exam", "V2-type", f"„exam“ mora biti neprazan tekst, a jest {_describe(exam_id)}")
+        areas = None
+        if _text(exam_id):
+            areas = _exam_areas(corpus, exam_id)
+            if areas is None:
+                issues.add(path, "exam", "V14-exam-unknown", f"„exam“ pokazuje na nepostojeću mapu ispita „{exam_id}“")
+        # When the exam map itself is broken, its area ids mean nothing; the V13/V2 issues about
+        # the map are reported first and the area check stays out.
+        map_ok = not any(issue.path == (corpus.exam_file.get(exam_id) or f"data/{corpus.subject}/exam/{exam_id}.json") for issue in issues) if _text(exam_id) else False
+        if "source" in record and not _text(source):
+            issues.add(path, "source", "V2-type", f"„source“ mora biti neprazan tekst, a jest {_describe(source)}")
+        elif _text(source) and not source.startswith("https://"):
+            issues.add(path, "source", "V14-source-shape", f"„source“ mora biti https:// pokazivač na test, a jest {_excerpt(source)}")
+        elif _text(source):
+            # When the pointer book itself is broken, its silence means nothing; the V2 issues
+            # about data/curriculum/sources.json are reported first and this check stays out.
+            pointer_book_ok = not any(issue.path == SOURCES_PATH for issue in issues)
+            entries = corpus.sources.get("exam_sources") if isinstance(corpus.sources, dict) else None
+            known = any(isinstance(entry, dict) and entry.get("url") == source for entry in (entries if isinstance(entries, list) else []))
+            if pointer_book_ok and not known:
+                issues.add(path, "source", "V14-source-unknown",
+                           f"izvora nema u {SOURCES_PATH} pod „exam_sources“ (isti url): {_excerpt(source)}")
+        if "year" in record and not _int(year):
+            issues.add(path, "year", "V2-type", f"„year“ mora biti ceo broj, a jest {_describe(year)}")
+        elif _int(year) and year < 2011:
+            issues.add(path, "year", "V14-year", f"„year“ mora biti najmanje 2011, a jest {year}")
+        tasks = record.get("tasks")
+        if "tasks" in record and not isinstance(tasks, list):
+            issues.add(path, "tasks", "V2-type", f"polje „tasks“ mora biti niz, a jest {_describe(tasks)}")
+        seen: set[int] = set()
+        for index, task in enumerate(tasks if isinstance(tasks, list) else []):
+            where = f"tasks[{index}]"
+            check_record(task, "exam_task", where, path, issues)
+            if not isinstance(task, dict):
+                continue
+            number = task.get("task")
+            if _int(number):
+                if not 1 <= number <= 20:
+                    issues.add(path, where, "V14-task-range", f"„task“ mora biti broj od 1 do 20, a jest {number}")
+                if number in seen:
+                    issues.add(path, where, "V14-task-duplicate", f"zadatak broj {number} je dvaput naveden u „{exam_tasks_id}“")
+                seen.add(number)
+            area = task.get("area")
+            area_known = _text(area) and areas is not None and map_ok
+            if area_known and area not in areas:
+                issues.add(path, where, "V14-area-unknown", f"oblast „{area}“ nije oblast mape ispita „{exam_id}“")
+            # The main topic is what the task measures, so it must be one the map files under the
+            # task's area; side topics may come from anywhere. An unknown topic is reported below.
+            main = main_topic(task)
+            if area_known and area in areas and main in corpus.topics and main not in areas[area]:
+                issues.add(path, where, "V14-main-topic-area",
+                           f"glavna tema „{main}“ nije u oblasti „{area}“ mape ispita „{exam_id}“: ispravi temu ili oblast zadatka, ili dodaj temu oblasti")
+            _check_enums("exam_task", task, where, path, issues)
+            if _task_topics(task.get("topics")):
+                listed: set[str] = set()
+                for topic_id in task["topics"]:
+                    if topic_id not in corpus.topics:
+                        issues.add(path, where, "V14-topic-unknown", f"zadatak pokazuje na nepostojeću temu „{topic_id}“")
+                    if topic_id in listed:
+                        issues.add(path, where, "V14-topic-duplicate", f"tema „{topic_id}“ je dvaput navedena u istom zadatku")
+                    listed.add(topic_id)
+            _check_dollars(task, where, path, issues)
+
+
 def run(corpus: Corpus, issues: Issues) -> None:
-    """V1–V4, V10, V11 and V13 over the whole corpus. Mutates nothing; appends to ``issues``."""
+    """V1–V4, V10, V11, V13 and V14 over the whole corpus. Mutates nothing; appends to ``issues``."""
     for path, message in corpus.load_errors:
         code = "V1-duplicate-key" if "dupliran ključ" in message else "V1-json"
         issues.add(path, "-", code, message)
@@ -545,3 +689,5 @@ def run(corpus: Corpus, issues: Issues) -> None:
     _registry(corpus, issues)
     _reviews(corpus, issues)
     _exams(corpus, issues)
+    _sources_exam(corpus, issues)
+    _exam_tasks(corpus, issues)

@@ -10,6 +10,7 @@ import copy
 import heapq
 import re
 from pathlib import Path
+from typing import NamedTuple
 
 from . import jsonio, paths
 
@@ -63,6 +64,7 @@ class RawCorpus:
         publishers: dict | None = None,
         textbooks: dict | None = None,
         exams: dict[str, dict] | None = None,
+        exam_tasks: dict[str, dict] | None = None,
     ) -> None:
         self.grades = grades
         self.topics = topics
@@ -79,6 +81,7 @@ class RawCorpus:
         self.publishers = publishers
         self.textbooks = textbooks
         self.exams = exams
+        self.exam_tasks = exam_tasks
 
     def copy(self) -> RawCorpus:
         return copy.deepcopy(self)
@@ -103,6 +106,7 @@ class Corpus:
         self.publishers: dict | None = None
         self.textbooks: dict | None = None
         self.exams: dict[str, dict] = {}
+        self.exam_tasks: dict[str, dict] = {}
         self.meta: dict = {}
         self.lexicon: dict[str, str] = {}
         self.notation: list[dict] = []
@@ -111,6 +115,7 @@ class Corpus:
         self.question_file: dict[str, str] = {}
         self.edition_file: dict[str, str] = {}
         self.exam_file: dict[str, str] = {}
+        self.exam_task_file: dict[str, str] = {}
         self.edge_file: dict[int, str] = {}
         self.edge_grade: list[int] = []
         self.load_errors: list[tuple[str, str]] = []
@@ -154,6 +159,9 @@ class Corpus:
         corpus.exams = copy.deepcopy(raw.exams) if raw.exams else {}
         for exam_id in corpus.exams:
             corpus.exam_file[exam_id] = f"data/{subject}/exam/{exam_id}.json"
+        corpus.exam_tasks = copy.deepcopy(raw.exam_tasks) if raw.exam_tasks else {}
+        for exam_tasks_id in corpus.exam_tasks:
+            corpus.exam_task_file[exam_tasks_id] = f"data/{subject}/exam-tasks/{exam_tasks_id}.json"
         corpus.lexicon = {} if raw.lexicon is None else dict(raw.lexicon)
         corpus.notation = [] if raw.notation is None else copy.deepcopy(raw.notation)
         if raw.lexicon is None or raw.notation is None:
@@ -223,6 +231,11 @@ class Corpus:
             if isinstance(data, dict):
                 corpus.exams[file.stem] = data
                 corpus.exam_file[file.stem] = corpus._rel(file)
+        for file in sorted((data_dir / "exam-tasks").glob("*.json")):
+            data = jsonio.load_or_none(file, corpus.load_errors, corpus._rel)
+            if isinstance(data, dict):
+                corpus.exam_tasks[file.stem] = data
+                corpus.exam_task_file[file.stem] = corpus._rel(file)
         corpus.load_lint_rules()
         return corpus
 
@@ -352,6 +365,33 @@ class Corpus:
 
     def bank(self, topic_id: str) -> list[dict]:
         return [q for q in self.question_list if q.get("topic") == topic_id]
+
+    def exam_years(self) -> list[ExamYear]:
+        """The mapped exam tests, in file-name order.
+
+        A file that is not an object, or whose ``tasks`` is not a list, is left out, and so
+        is every task that is not an object; the ``validate`` gate reports both.
+        """
+        years = []
+        for exam_tasks_id in sorted(self.exam_tasks):
+            record = self.exam_tasks[exam_tasks_id]
+            if isinstance(record, dict) and isinstance(record.get("tasks"), list):
+                years.append(ExamYear(record.get("year"), [task for task in record["tasks"] if isinstance(task, dict)]))
+        return years
+
+
+class ExamYear(NamedTuple):
+    """One mapped exam test: its year (as written in the file) and its tasks."""
+
+    year: object
+    tasks: list[dict]
+
+
+def main_topic(task: dict) -> str | None:
+    """The topic an exam task measures: the first one listed; ``None`` when there is none."""
+    topics = task.get("topics")
+    first = topics[0] if isinstance(topics, list) and topics else None
+    return first if isinstance(first, str) and first else None
 
 
 def _optional(file: Path, corpus: Corpus, kind: type) -> dict | list:

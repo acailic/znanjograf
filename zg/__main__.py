@@ -109,6 +109,9 @@ def run_report(args: argparse.Namespace) -> int:
     corpus = corpus_module.Corpus.load(args.subject, root=args.root)
     if not (args.check or args.write):
         print(report.dumps_stats(corpus))
+        line = report.exam_tasks_line(corpus)
+        if line:
+            print(line)
         return 0
     root = paths.ROOT if args.root is None else Path(args.root)
     readme, twin = root / "README.md", root / "README.cir.md"

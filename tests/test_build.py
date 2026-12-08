@@ -1,9 +1,11 @@
+import copy
 import re
 import tempfile
 import unittest
 from pathlib import Path
 
 from zg import build, jsonio, paths
+from zg.corpus import Corpus
 from tests import helpers
 
 PAGE = """<!doctype html>
@@ -333,3 +335,45 @@ class DraftNoticeTest(unittest.TestCase):
         self.assertEqual(names, [".", "dijagnostika", "graf", "greske", "indeks", "karta", "mapa", "o-projektu", "plan", "pregled", "razred", "zavrsni"])
         for page in pages:
             self.assertRegex(page.read_text(encoding="utf-8"), r"</header>\n" + re.escape(build.DRAFT_MARK) + r"\n<main", page.name)
+
+
+class ExamWeightsTest(unittest.TestCase):
+    """examWeights and examAreaTasks in the index bundle: what the real tests measured."""
+
+    def index_of(self, raw):
+        return build._index(Corpus.from_raw("math", raw), build._keep)
+
+    def two_years(self):
+        raw = helpers.fixture_raw()
+        raw.exam_tasks["zavrsni-2025"] = dict(copy.deepcopy(raw.exam_tasks["zavrsni-2026"]), year=2025, tasks=[
+            {"task": 1, "area": "brojevi", "level": "basic", "topics": ["mat-sabiranje-do-10", "mat-brojevi-do-10"]},
+            {"task": 2, "area": "brojevi", "level": "medium", "topics": ["mat-sabiranje-do-10"]},
+        ])
+        return raw
+
+    def test_weights_count_main_topics_and_collect_years(self):
+        index = self.index_of(self.two_years())
+        self.assertEqual(index["examWeights"]["mat-sabiranje-do-10"], {"count": 3, "years": [2025, 2026]})
+        self.assertEqual(index["examWeights"]["mat-geometrijski-oblici"], {"count": 1, "years": [2026]})
+
+    def test_a_topic_only_listed_beside_the_main_one_carries_no_weight(self):
+        index = self.index_of(self.two_years())
+        self.assertNotIn("mat-brojevi-do-10", index["examWeights"])
+        self.assertNotIn("mat-sabiranje-do-100", index["examWeights"])
+
+    def test_area_tasks_average_over_every_mapped_year(self):
+        index = self.index_of(self.two_years())
+        self.assertEqual(index["examAreaTasks"], {"brojevi": 1.5, "geometrija": 0.5})
+
+    def test_without_exam_tasks_the_index_carries_empty_maps(self):
+        raw = helpers.fixture_raw()
+        raw.exam_tasks = {}
+        index = self.index_of(raw)
+        self.assertEqual(index["examWeights"], {})
+        self.assertEqual(index["examAreaTasks"], {})
+
+    def test_weights_are_machine_values_and_ignore_the_script(self):
+        corpus = Corpus.from_raw("math", self.two_years())
+        cyrillic = build._index(corpus, lambda value: "Приказ " + str(value))
+        self.assertEqual(cyrillic["examWeights"], build._index(corpus, build._keep)["examWeights"])
+        self.assertEqual(cyrillic["examAreaTasks"], build._index(corpus, build._keep)["examAreaTasks"])

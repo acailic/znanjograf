@@ -21,8 +21,9 @@ const BUILT_DATA = join(repoRoot, "_site", "podaci");
 // The journey's scope and the one topic the scripted pupil is missing; both are
 // real topics of the built atlas, and the missing one sits on the scope's only
 // hard prerequisite edge - the walk-back must find it as the confirmed root.
-const SCOPE = { kind: "topic", id: "mat-brojevi-do-100" };
-const MISSING = "mat-brojevi-do-20";
+// (Grades 1 and 2 have had no hard edge since the edge review of 7 December 2026.)
+const SCOPE = { kind: "topic", id: "mat-uporedjivanje-razlomaka" };
+const MISSING = "mat-razlomci-oblika-m-preko-n";
 
 const index = JSON.parse(readFileSync(join(BUILT_DATA, "index.lat.json"), "utf8"));
 const graph = buildIndex(index.topics, index.edges, index.aliases);

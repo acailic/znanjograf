@@ -15,7 +15,7 @@
     "topic": "mat-realni-brojevi",
     "requires": "mat-jednacina-x2-jednako-a",
     "strength": "soft",
-    "reason": "Poznavanje jednačine $x^2=a$ pomaže pri tumačenju kvadratnih korena i stranice kvadrata, ali zadaci ne traže broj rešenja jednačine niti izbor između dva rešenja, jer su znak korena i traženi položaj broja već određeni zapisom i brojevnom pravom."
+    "reason": "Jednačina $x^2 = a$ pomaže da se u zadatku s igricom nađe stranica kvadrata površine $6{,}25$ polja, ali za zadatak s tri korena ona nije potrebna, jer se položaj brojeva određuje poređenjem $6{,}25 < 10 < 12{,}25$ i kvadratima celih brojeva."
   },
   {
     "topic": "mat-realni-brojevi",
@@ -27,7 +27,7 @@
     "topic": "mat-kvadratni-koren",
     "requires": "mat-realni-brojevi",
     "strength": "soft",
-    "reason": "Kvadratni koren broja koji nije kvadrat racionalnog broja je iracionalan broj, koji se u zadacima procenjuje između susednih prirodnih brojeva ($8$ i $9$ za $\\sqrt{70}$, $11$ i $12$ za $\\sqrt{130}$), a $\\sqrt{70}$ zatim i između decimala s jednom decimalom, ali zadaci ne traže redosled negativnih korena u mešovitom zapisu ni pomeraj po brojevnoj pravoj, koje proveravaju standardni zadaci te teme."
+    "reason": "Kvadratni koren broja koji nije kvadrat racionalnog broja iracionalan je broj, pa se u zadacima $\\sqrt{70}$ procenjuje između susednih prirodnih brojeva ($8$ i $9$), a zatim i između decimala s jednom decimalom, ali zadaci ne traže redosled negativnih korena u mešovitom zapisu ni pomeraj po brojevnoj pravoj, koje proveravaju standardni zadaci te teme."
   },
   {
     "topic": "mat-priblizna-vrednost-i-greska",
@@ -63,25 +63,25 @@
     "topic": "mat-zadaci-izrazom-sa-realnim-brojevima",
     "requires": "mat-izraz-sa-realnim-brojevima",
     "strength": "soft",
-    "reason": "Računanje brojnih izraza s približnim vrednostima korena pomaže da se izračunaju obim leje u q3 i zapremine akvarijuma u q4."
+    "reason": "Računanje izraza s korenima pomaže da se obim leje u q3 zapiše kao $6\\sqrt{5}$, a zapremina oba akvarijuma u q4 kao $30\\sqrt{20}$ sabiranjem sličnih članova, ali standardni zadaci te teme s redosledom operacija i $\\sqrt{a^2}$ nisu potrebni, jer se dalje samo množe date približne vrednosti korena."
   },
   {
     "topic": "mat-zadaci-izrazom-sa-realnim-brojevima",
     "requires": "mat-zadaci-izrazom-jednacinom-ili-nejednacinom",
     "strength": "soft",
-    "reason": "Prevođenje teksta u brojevni izraz pomaže da se iz odnosa u leji sastavi račun za obim u q3 i izračuna zbir zapremina u q4."
+    "reason": "Prevođenje teksta u izraz pomaže da se iz odnosa dužine i širine leje sastavi račun za ogradu i da se saberu zapremine akvarijuma, ali rešavanje jednačine ili nejednačine s razlomcima iz standardnih zadataka te teme nije potrebno."
   },
   {
     "topic": "mat-grafik-funkcije-y-kx",
     "requires": "mat-direktna-proporcionalnost",
     "strength": "soft",
-    "reason": "Grafičkom funkcijom $y = kx$ prikazuje se srazmernost, pa se jedinična cena i brzina čitaju kao kod direktne proporcionalnosti, ali su svi brojevi u zadacima celi, bez proporcija s razlomcima vremena iz standardnih zadataka te teme."
+    "reason": "Grafik funkcije $y = kx$ prikazuje direktnu proporcionalnost, pa se jedinična cena i brzina čitaju kao kod nje, ali su svi brojevi u zadacima celi, pa proporcija s razlomcima vremena iz standardnih zadataka te teme nije potrebna."
   },
   {
     "topic": "mat-produzena-proporcija",
     "requires": "mat-proporcija",
     "strength": "soft",
-    "reason": "Produžena proporcija rešava se kroz dve srazmernosti, ali su u zadacima svi brojevi celi, pa dostače osnovni zadatak te teme, bez proporcija s razlomcima i decimalama."
+    "reason": "Proporcija pomaže da se iz cene za $8$ kg ili $8$ kolača nađe ukupan iznos, ali su u zadacima svi brojevi celi, pa je dovoljan osnovni zadatak te teme, bez proporcija s razlomcima i decimalama."
   },
   {
     "topic": "mat-pitagorina-teorema",
@@ -92,8 +92,8 @@
   {
     "topic": "mat-pitagorina-teorema",
     "requires": "mat-kvadratni-koren",
-    "strength": "soft",
-    "reason": "Kvadratni koren pomaže da se stranica izrazi kao $\\sqrt{85}$ odnosno $\\sqrt{34}$, ali se obe vrednosti nalaze proverom kvadrata decimalnih kandidata, pa standardni zadaci te teme o proceni korena nisu potrebni."
+    "strength": "hard",
+    "reason": "Da bi izračunao nepoznatu stranicu pravouglog trougla ($AC = \\sqrt{85}$, odnosno $AB = \\sqrt{34}$) i zaokružio je na traženi broj decimala, učenik mora da proceni kvadratni koren broja koji nije potpun kvadrat, tražeći dva uzastopna decimalna broja čiji se kvadrati nalaze oko tog broja, a tu veštinu proveravaju standardni zadaci teme Kvadratni koren."
   },
   {
     "topic": "mat-konstrukcija-kvadratnih-korena",
@@ -105,7 +105,7 @@
     "topic": "mat-konstrukcija-kvadratnih-korena",
     "requires": "mat-normala-na-pravu",
     "strength": "soft",
-    "reason": "Poznavanje normale kao prave koja gradi ugao od $90^\\circ$ pomaže pri konstrukciji u q3 i q4, ali standardni zadaci o proveri normalnosti i računanju ugla od $30^\\circ$ nisu potrebni."
+    "reason": "Pojam normale kao prave pod uglom od $90^\\circ$ pomaže da se vidi da duž na normali i duž na brojevnoj pravoj čine katete pravouglog trougla, ali crtanje normale lenjirom i trouglom i račun s uglom uz normalu iz standardnih zadataka te teme nisu potrebni."
   },
   {
     "topic": "mat-rastojanje-dveju-tacaka",
@@ -141,7 +141,7 @@
     "topic": "mat-monomi-i-polinomi",
     "requires": "mat-izrazi-sa-promenljivom",
     "strength": "soft",
-    "reason": "Osnovno sastavljanje izraza pomaže da se q3 zapiše kao $a^2+a^2=2a^2$, dok q4 traži da se sastave i srede dužine tri reda kao $15a$; standardni izrazi s promenljivom zato pomažu, ali nisu čvrst preduslov."
+    "reason": "Sastavljanje izraza s promenljivom pomaže da se ukupna površina zapiše kao $2a^2$, a dužina tri reda kao $15a$, ali standardni nivo te teme nije potreban, jer se stranica $2{,}5$ dm i broj od $5$ pločica dobijaju i računom bez izraza."
   },
   {
     "topic": "mat-monomi-i-polinomi",
@@ -177,19 +177,19 @@
     "topic": "mat-jednacine-preobrazavanjem-polinoma",
     "requires": "mat-jednacina-i-nejednacina-u-q",
     "strength": "soft",
-    "reason": "Jednačina s razlomcima rešava se množenjem obe strane zajedničkim imeniocem, ali se u zadacima ona svodi na proizvod činilaca jednak nuli, pa dostače osnovno rešavanje jednačina."
+    "reason": "Rešavanje linearne jednačine s racionalnim koeficijentima pomaže da se reše činioci koji ostanu posle rastavljanja, na primer $\\frac{1}{2}(x - 1) = \\frac{2}{3}$, ali su to kratke jednačine na nivou osnovnih zadataka te teme, pa jednačine s više razlomaka iz njenih standardnih zadataka nisu potrebne."
   },
   {
     "topic": "mat-mnogougao-i-vrste",
     "requires": "mat-cetvorougao-i-zbir-uglova",
     "strength": "soft",
-    "reason": "Zbir uglova četvorougla ($360^\\circ$) koristi se kad su tri ugla data, ali zadaci ne traže računanje uglova preko dijagonale, koje proveravaju standardni zadaci te teme."
+    "reason": "Zbir uglova četvorougla pomaže da se nađe ugao u udubljenju strelice i ugao zida pri temenu $E$, ali je dovoljan osnovni zadatak te teme, četvrti ugao iz tri poznata, jer se ugao kućice zatim dobija samo sabiranjem s datim uglom krova."
   },
   {
     "topic": "mat-zbir-uglova-i-dijagonale-mnogougla",
     "requires": "mat-mnogougao-i-vrste",
     "strength": "soft",
-    "reason": "Prepoznavanje mnogougla i broja njegovih temena pomaže da se primene formule za zbir uglova i broj dijagonala, ali zadaci ne traže računanje ugla nekonveksnog četvorougla niti složenog petougla."
+    "reason": "Prepoznavanje mnogougla i brojanje njegovih temena pomaže da se primene obrasci za zbir uglova u q3 i za broj dijagonala u q4, ali računanje ugla u udubljenju nekonveksnog mnogougla nije potrebno, jer je u q3 taj ugao od $270^\\circ$ dat."
   },
   {
     "topic": "mat-pravilni-mnogouglovi",
@@ -225,7 +225,7 @@
     "topic": "mat-primena-podudarnosti-u-dokazima",
     "requires": "mat-podudarnost-trouglova",
     "strength": "soft",
-    "reason": "Za proveru pretpostavki u datim dokazima i eliminaciju ponuđenih stavova dovoljan je spisak stavova podudarnosti iz osnovnih zadataka te teme, pa standardni zadaci nisu potrebni."
+    "reason": "Prepoznavanje stava podudarnosti iz datih jednakosti, kao u osnovnim zadacima teme Podudarnost trouglova, pomaže da se u q3 primeni stav $SSS$, a u q4 stav $UUS$, ali prevrnut trougao i raspored dve stranice i ugla koji nije stav, iz standardnih zadataka te teme, nisu potrebni."
   },
   {
     "topic": "mat-centralni-i-periferijski-ugao",
@@ -273,6 +273,6 @@
     "topic": "mat-srednja-vrednost-medijana-i-mod",
     "requires": "mat-citanje-tabele-i-grafikona",
     "strength": "soft",
-    "reason": "Podaci se najčešće čitaju iz tabele."
+    "reason": "U q3 se podaci za srednju vrednost i medijanu čitaju iz tabele, što je osnovni nivo te teme, dok q4 sve podatke daje u tekstu, pa čitanje tačkastog i stubičastog dijagrama iz standardnih zadataka te teme nije potrebno."
   }
 ]

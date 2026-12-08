@@ -33,7 +33,7 @@
     "topic": "mat-oduzimanje-do-100-u-glavi",
     "requires": "mat-oduzimanje-preko-desetice",
     "strength": "soft",
-    "reason": "Oduzimanje s prelaskom preko desetice pomaže jer se i u okviru $100$ umanjilac rastavlja da se prvo dođe do desetice ($74 - 38$ je $74 - 4 = 70$, pa $70 - 34$), ali za to je dovoljan taj postupak u okviru $20$, pa rešavanje tekstualnih zadataka u okviru $20$ iz standardnih zadataka te teme nije potrebno."
+    "reason": "Oduzimanje s prelaskom preko desetice pomaže jer se i u okviru $100$ umanjilac rastavlja da se prvo dođe do desetice ($74 - 38$ je $74 - 4 = 70$, pa $70 - 34$), ali za to je dovoljan taj postupak u okviru $20$, pa izričito nalaženje ostatka koji se oduzima od desetice ($16 - 7$) iz standardnih zadataka te teme nije potrebno."
   },
   {
     "topic": "mat-oduzimanje-do-100-u-glavi",
@@ -140,8 +140,8 @@
   {
     "topic": "mat-prava-poluprava-duz",
     "requires": "mat-tacka-linija-duz",
-    "strength": "hard",
-    "reason": "Razlikovanje prave, poluprave i duži gradi se na pojmu duži kao dela prave s dva kraja."
+    "strength": "soft",
+    "reason": "Razlikovanje prave, poluprave i duži pomaže se osloncem na pojam duži kao dela prave s dva kraja i prave bez krajeva iz osnovnih zadataka te teme, ali prepoznavanje nacrtanih linija iz standardnih zadataka teme Tačka, linija i duž nije potrebno, jer se oba standardna zadatka teme Prava, poluprava i duž rešavaju iz tekstualnih opisa."
   },
   {
     "topic": "mat-duzina-izlomljene-linije",
@@ -177,7 +177,7 @@
     "topic": "mat-jedinice-duzine",
     "requires": "mat-brojevi-do-100",
     "strength": "soft",
-    "reason": "Brojevi do $100$ pomažu u oba zadatka, jer traci od $30\\text{ cm}$ do metra nedostaje $100 - 30 = 70\\text{ cm}$, a metar ($100\\text{ cm}$) duži je od $90\\text{ cm}$, ali standardni zadaci te teme (prebrojati $46$ tačaka, zapisati devedeset tri) nisu potrebni, jer se radi samo s okruglim deseticama."
+    "reason": "Brojevi do $100$ pomažu u oba zadatka, jer traci od $30\\text{ cm}$ do metra nedostaje $100 - 30 = 70\\text{ cm}$, a metar ($100\\text{ cm}$) duži je od $90\\text{ cm}$, ali standardni zadaci te teme (prebrojati $46$ tačaka po deseticama i naći koliko sličica ima pun album od $10$ stranica po $10$) nisu potrebni, jer se radi samo s okruglim deseticama."
   },
   {
     "topic": "mat-merenje-duzine",

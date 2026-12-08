@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 from zg import jsonio
-from zg.corpus import Corpus, CorpusError
+from zg.corpus import Corpus, CorpusError, main_topic
 from tests import helpers
 
 
@@ -126,3 +126,34 @@ class StrayCurriculumFileTest(unittest.TestCase):
         self.assertIn("notes", loaded.editions)
         self.assertEqual(loaded.editions["notes"].grade, 0)
         self.assertEqual(loaded.editions["notes"].outcomes, {})
+
+
+class ExamYearsTest(unittest.TestCase):
+    """exam_years(): the one walk over the mapped exam tests that build and report share."""
+
+    def test_years_come_in_file_order_with_their_tasks(self):
+        raw = helpers.fixture_raw()
+        raw.exam_tasks["zavrsni-2025"] = dict(raw.exam_tasks["zavrsni-2026"], year=2025)
+        years = Corpus.from_raw("math", raw).exam_years()
+        self.assertEqual([exam_year.year for exam_year in years], [2025, 2026])
+        self.assertEqual([task["task"] for task in years[1].tasks], [1, 2])
+
+    def test_malformed_files_and_tasks_are_left_out(self):
+        raw = helpers.fixture_raw()
+        raw.exam_tasks["zavrsni-2024"] = {"year": 2024, "tasks": "nije spisak"}
+        raw.exam_tasks["zavrsni-2025"] = {"year": 2025, "tasks": [{"task": 1}, "zadatak"]}
+        years = Corpus.from_raw("math", raw).exam_years()
+        self.assertEqual([exam_year.year for exam_year in years], [2025, 2026])
+        self.assertEqual(years[0].tasks, [{"task": 1}])
+
+
+class MainTopicTest(unittest.TestCase):
+    """main_topic(): the first listed topic is what an exam task measures."""
+
+    def test_the_first_topic_is_the_main_one(self):
+        self.assertEqual(main_topic({"topics": ["mat-a", "mat-b"]}), "mat-a")
+
+    def test_no_usable_first_topic_gives_none(self):
+        for task in ({}, {"topics": []}, {"topics": "mat-a"}, {"topics": [5]}, {"topics": [""]}):
+            with self.subTest(task=task):
+                self.assertIsNone(main_topic(task))

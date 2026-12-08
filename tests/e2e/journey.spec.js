@@ -66,19 +66,30 @@ test.describe("(h) priprema za završni ispit", () => {
     await page.goto("/zavrsni/#pismo=lat");
     await expect(page.locator("h1")).toHaveText(plain(s.lat["zavrsni.title"]));
     await assertNoHorizontalOverflow(page, "zavrsni (lat)");
-    const firstArea = page.locator("[aria-labelledby^='zg-zavrsni-area-']");
-    await expect(firstArea.getByRole("link", { name: s.lat["zavrsni.area.diagnose"] }).first()).toBeVisible();
+    const firstArea = page.locator("[aria-labelledby^='zg-zavrsni-area-']").first();
+    await expect(firstArea.getByRole("link", { name: s.lat["zavrsni.area.diagnose"] })).toBeVisible();
+
+    // The topics of the area carry the pill with their real-test frequency.
+    const topics = firstArea.locator("details");
+    await topics.locator("summary").click();
+    await expect(topics.getByText(/na testovima: \d+ put/).first()).toBeVisible();
+    await topics.locator("summary").click();
+
     await firstArea.getByRole("link", { name: s.lat["zavrsni.area.diagnose"] }).first().click();
     await expect(page.locator("[data-zg-quick]")).toBeVisible();
     await expect(page.locator("section:has([data-zg-quick]) h2")).toHaveText(
       plain(s.lat["diag.result.scope"]).replace("${scope}", plain(s.lat["diag.scope.exam"]).replace("${name}", "Brojevi i operacije sa njima")),
     );
 
-    // The mirror shows the same page, translated by the build.
+    // The mirror shows the same page, translated by the build — the pill included.
     await page.goto("/cir/zavrsni/#pismo=cir");
     await expect(page.locator("html")).toHaveAttribute("lang", "sr-Cyrl");
     await expect(page.locator("h1")).toHaveText(s.cyr["zavrsni.title"]);
     await assertNoHorizontalOverflow(page, "zavrsni (cyr)");
+    const cirTopics = page.locator("[aria-labelledby^='zg-zavrsni-area-']").first().locator("details");
+    await cirTopics.locator("summary").click();
+    await expect(cirTopics.getByText(/на тестовима: \d+ пут/).first()).toBeVisible();
+    await cirTopics.locator("summary").click();
 
     expect(problems, "the exam page must run without a console error").toEqual([]);
   });

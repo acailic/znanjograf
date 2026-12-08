@@ -12,6 +12,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
+import { feedbackPanelMarkup, wireFeedback } from "../../site/js/ui/feedback.js";
 import { progressMarkup } from "../../site/js/ui/progress.js";
 
 const read = (relative) => readFileSync(new URL(`../../${relative}`, import.meta.url), "utf8");
@@ -125,6 +126,30 @@ test("the legends of the map are groups, so that they may carry a name", () => {
   }
 });
 
+test("the feedback form names every control and takes the focus when it opens", () => {
+  const panel = feedbackPanelMarkup();
+  // The two radio groups are named by their legends, the comment and the checkbox
+  // by their labels, and every radio by the label that wraps it.
+  const legends = [...panel.matchAll(/<legend>([^<]*)<\/legend>/g)].map((found) => found[1]);
+  assert.deepEqual(legends.map((text) => text.length > 0), [true, true], "both groups have a name");
+  assert.match(panel, /<label for="zg-feedback-comment">/, "the comment field is labelled");
+  assert.match(panel, /id="zg-feedback-comment"/, "the label names the field that is there");
+  const boxes = [...panel.matchAll(/<label class="zg-radio"><input type="(radio|checkbox)"[^>]*>/g)].map((found) => found[1]);
+  assert.equal(boxes.filter((type) => type === "radio").length, 6, "every radio is wrapped in its label");
+  assert.equal(boxes.filter((type) => type === "checkbox").length, 1, "so is the answer-log checkbox");
+  // The closed panel is one section with a name, and opening it moves the focus
+  // into its own heading, which the page keeps focusable.
+  const section = tagWithClass(panel, "zg-feedback-panel");
+  assert.match(section, /aria-labelledby="zg-feedback-title"/);
+  assert.match(section, /hidden/);
+  assert.match(panel, /<h2 class="zg-subtitle" id="zg-feedback-title" data-zg-focus tabindex="-1">/);
+  const wiring = String(wireFeedback);
+  assert.match(wiring, /focusHeading\(panel\)/, "opening the form moves the focus to its heading");
+  assert.match(wiring, /open\.focus\(\)/, "closing it gives the focus back to the button");
+  assert.match(wiring, /input\[name=zg-feedback-role\]"\)\)\?\.focus\(\)/, "an incomplete form focuses the answer it waits for");
+  assert.match(wiring, /feedback\.form\.failed/, "a submit that opens nothing says so in the status note");
+});
+
 test("the exam preparation page names its areas, its plan days and its own state", () => {
   const source = page("zavrsni.js");
   // One h1 per screen, and it is the one the page moves the focus to.
@@ -144,6 +169,12 @@ test("the exam preparation page names its areas, its plan days and its own state
 
   // The per-area progress is a status, so a reader hears it change.
   assert.match(source, /<p role="status">/);
+
+  // How often a topic was on the real tests is a text badge next to its name, never a
+  // colour-only mark: the pill carries its sentence through strings.js.
+  assert.match(source, /zavrsni\.topic\.examTimes\.one/);
+  assert.match(source, /zavrsni\.topic\.examTimes\.many/);
+  assert.match(source, /esc\(t\(examTimesKey\(weight\.count\), \{ n: weight\.count, years: formatYears\(weight\.years\) \}\)\)/);
   const status = tagWithClass(source, "zg-hint");
   assert.doesNotMatch(status, /role="status"/, "the loading hint is not the live region");
 });

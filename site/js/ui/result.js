@@ -185,15 +185,18 @@ export function shareBoxMarkup(url) {
 
 /**
  * Draws the result into `container` and wires its three buttons: share, print and
- * export. The page decides what each of them does.
+ * export. The page decides what each of them does. `actions` is extra markup for
+ * the row of buttons (the feedback button of the diagnose page), and `after` is
+ * extra markup at the end (its hidden form); both are optional.
  */
-export function mountResult(container, summary, index, gradeData, { onShare, onPrint, onExport } = {}) {
-  const actions = section("result-actions", esc(t("result.actions.title")), `<div class="zg-actions">
+export function mountResult(container, summary, index, gradeData, { onShare, onPrint, onExport, actions = "", after = "" } = {}) {
+  const buttons = section("result-actions", esc(t("result.actions.title")), `<div class="zg-actions">
   <button type="button" class="zg-btn zg-btn-primary" data-zg-share>${esc(t("result.actions.share"))}</button>
   <button type="button" class="zg-btn zg-btn-secondary" data-zg-print>${esc(t("result.actions.print"))}</button>
   <button type="button" class="zg-btn zg-btn-secondary" data-zg-export>${esc(t("result.actions.export"))}</button>
+  ${actions}
 </div>`);
-  container.innerHTML = `<div class="zg-result">${resultSections(summary, index, gradeData)}${actions}<div data-zg-share-box hidden></div></div>`;
+  container.innerHTML = `<div class="zg-result">${resultSections(summary, index, gradeData)}${buttons}<div data-zg-share-box hidden></div>${after}</div>`;
   const on = (selector, handler) => container.querySelector(selector)?.addEventListener("click", handler);
   on("[data-zg-share]", () => onShare?.());
   on("[data-zg-print]", () => onPrint?.());

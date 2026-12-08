@@ -51,7 +51,7 @@
     "topic": "mat-racionalni-brojevi",
     "requires": "mat-uporedjivanje-razlomaka-razliciti-imenioci",
     "strength": "soft",
-    "reason": "Poređenje racionalnih brojeva svodi se na poređenje razlomaka, ali zadaci traže samo osnovno poređenje dva razlomka i poredak triju."
+    "reason": "Upoređivanje razlomaka s različitim imeniocima pomaže u zadatku s karticama, gde se $-\\frac{5}{6}$ poredi s $-0{,}8$ preko zajedničkog imenioca, ali su dovoljni osnovni zadaci te teme, jer nijedan zadatak ne traži poređenje tri razlomka."
   },
   {
     "topic": "mat-racionalni-brojevi",
@@ -147,7 +147,7 @@
     "topic": "mat-zadaci-izrazom-jednacinom-ili-nejednacinom",
     "requires": "mat-jednacina-i-nejednacina-u-q",
     "strength": "soft",
-    "reason": "Problem rešen jednačinom traži da učenik ume da je reši u skupu racionalnih brojeva, ali se standardni zadaci svode na iste korake kao osnovni zadaci te teme."
+    "reason": "Problem iz života traži da učenik sastavi i reši jednačinu ili nejednačinu u skupu racionalnih brojeva, pa mu ta tema pomaže, ali njeni standardni zadaci s razlomcima u zagradi nisu potrebni, jer se račun svodi na sabiranje i deljenje razlomaka iz ranijih tema."
   },
   {
     "topic": "mat-zadaci-izrazom-jednacinom-ili-nejednacinom",
@@ -171,7 +171,7 @@
     "topic": "mat-citanje-tabele-i-grafikona",
     "requires": "mat-stubicasti-tackasti-linijski-dijagram",
     "strength": "soft",
-    "reason": "Grafikon je jedan od tih dijagrama."
+    "reason": "Poznavanje stubičastog i tačkastog dijagrama pomaže da se razume šta stubić ili tačka prikazuje, ali prikazivanje podataka na dijagramu iz standardnih zadataka te teme nije potrebno, jer se vrednosti samo čitaju."
   },
   {
     "topic": "mat-proporcija",
@@ -243,13 +243,13 @@
     "topic": "mat-konstrukcija-trougla-po-elementima",
     "requires": "mat-konstrukcija-uglova",
     "strength": "soft",
-    "reason": "Konstrukcija ugla od $60^\\circ$ pomaže u q3 i pri određivanju ugla kod $B$ u q4, dok konstrukcija ugla od $45^\\circ$ prepolovljavanjem ugla od $90^\\circ$ dodatno pomaže u q4; druga nadovezivanja uglova nisu potrebna."
+    "reason": "Konstrukcija uglova pomaže da učenik razume korake „uz teme konstruiše ugao od $60^\\circ$“ ili „$45^\\circ$“ u zapisanom postupku, ali sama konstrukcija uglova nije potrebna, jer se tačan redosled u q3 bira po položaju ugla između stranica, a u q4 po zbiru uglova trougla."
   },
   {
     "topic": "mat-konstrukcija-trougla-po-elementima",
     "requires": "mat-sabiranje-i-oduzimanje-duzi",
     "strength": "soft",
-    "reason": "Stranice se prenose šestarom."
+    "reason": "Prenošenje dužine šestarom pomaže da se na krak ugla odloži zadata stranica, ali sabiranje i oduzimanje duži iz standardnih zadataka te teme nije potrebno."
   },
   {
     "topic": "mat-podudarnost-trouglova",
@@ -267,7 +267,7 @@
     "topic": "mat-podudarnost-trouglova",
     "requires": "mat-konstrukcija-trougla-po-elementima",
     "strength": "soft",
-    "reason": "Stavovi o podudarnosti odgovaraju konstrukcijama trougla."
+    "reason": "Konstrukcije trougla pomažu da se shvati zašto tri elementa iz stava podudarnosti određuju trougao, ali za zadatke nije potrebno konstruisati trougao, jer se obim čita iz jednakih stranica, a stav $SUS$ proverava po tome da li ugao leži između datih stranica."
   },
   {
     "topic": "mat-centar-opisane-i-upisane-kruznice",
@@ -297,13 +297,13 @@
     "topic": "mat-paralelogram-osobine-i-uslovi",
     "requires": "mat-paralelogram-osobine",
     "strength": "soft",
-    "reason": "Osobine paralelograma pomažu da se u q3 odredi susedni ugao, a u q4 da se iz obima postavi odnos stranica, ali q3 se rešava bez standardnih računskih zadataka o obimu iz teme B."
+    "reason": "Osnovna svojstva paralelograma pomažu u q4, gde se iz obima dobija zbir dve susedne stranice kao u standardnim zadacima te teme, ali nisu potrebna za q3, jer se ugao uz teme $B$ dobija kao dopuna ugla od $70^\\circ$ do $180^\\circ$."
   },
   {
     "topic": "mat-paralelogram-osobine-i-uslovi",
     "requires": "mat-cetvorougao-i-zbir-uglova",
     "strength": "soft",
-    "reason": "Paralelogram je četvorougao, pa važi zbir njegovih uglova."
+    "reason": "Zbir uglova četvorougla pomaže u q3, jer iz $\\angle A = \\angle C = 70^\\circ$ i $\\angle B = \\angle D$ sledi $\\angle B = (360^\\circ - 2 \\cdot 70^\\circ) : 2 = 110^\\circ$, ali nije potreban, jer se ugao uz teme $B$ dobija i kao dopuna ugla od $70^\\circ$ do $180^\\circ$, a zadatak s obimom ne koristi uglove."
   },
   {
     "topic": "mat-romb-pravougaonik-i-kvadrat",
@@ -321,7 +321,7 @@
     "topic": "mat-konstrukcija-paralelograma-i-trapeza",
     "requires": "mat-paralelogram-osobine-i-uslovi",
     "strength": "soft",
-    "reason": "Konstrukcija koristi polovljenje dijagonale i uslov da su naspravne stranice jednake, ali nijedan zadatak ne traži račun s uglom ili s obimom, koji proveravaju standardni zadaci te teme."
+    "reason": "Konstrukcija koristi polovljenje dijagonale i uslov da su naspramne stranice jednake, ali nijedan zadatak ne traži račun s uglom ili s obimom, koji proveravaju standardni zadaci te teme."
   },
   {
     "topic": "mat-konstrukcija-paralelograma-i-trapeza",

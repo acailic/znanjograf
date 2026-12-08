@@ -1,5 +1,9 @@
 {
   "exam": "zavrsni-2027",
+  "dates": {
+    "probni": "2027-03-19",
+    "ispit": "2027-06-15"
+  },
   "areas": [
     {
       "id": "brojevi",
@@ -20,7 +24,16 @@
         "mat-mnozenje-i-deljenje-razlomaka",
         "mat-kvadratni-koren",
         "mat-stepen-s-prirodnim-izloziocem",
-        "mat-realni-brojevi"
+        "mat-realni-brojevi",
+        "mat-nzss-i-nzd",
+        "mat-oduzimanje-decimalnih-brojeva",
+        "mat-izraz-sa-racionalnim-brojevima",
+        "mat-racionalni-brojevi",
+        "mat-izraz-sa-realnim-brojevima",
+        "mat-uporedjivanje-razlomaka-razliciti-imenioci",
+        "mat-deljivost-po-poslednjim-ciframa",
+        "mat-zadaci-izrazom-jednacinom-ili-nejednacinom",
+        "mat-zadaci-sa-dve-operacije"
       ]
     },
     {
@@ -46,7 +59,8 @@
         "mat-grafik-linearne-funkcije",
         "mat-linearna-jednacina-sa-dve-nepoznate",
         "mat-sistem-dve-linearne-jednacine",
-        "mat-zadaci-linearnom-jednacinom-ili-nejednacinom"
+        "mat-zadaci-linearnom-jednacinom-ili-nejednacinom",
+        "mat-stepen-s-prirodnim-izloziocem"
       ]
     },
     {
@@ -72,7 +86,10 @@
         "mat-zapremina-prave-prizme",
         "mat-valjak",
         "mat-kupa",
-        "mat-zadaci-sa-telima"
+        "mat-zadaci-sa-telima",
+        "mat-povrsina-i-zapremina-kvadra-i-kocke",
+        "mat-zapremina-piramide",
+        "mat-povrsina-zadatom-merom"
       ]
     },
     {
@@ -91,7 +108,10 @@
         "mat-jedinice-vremena-vek-i-sekund",
         "mat-jedinice-povrsine",
         "mat-povrsina-kvadrata-i-pravougaonika",
-        "mat-povrsina-i-zapremina-kvadra-i-kocke"
+        "mat-povrsina-i-zapremina-kvadra-i-kocke",
+        "mat-direktna-proporcionalnost",
+        "mat-sastavljanje-novca",
+        "mat-zaokruzivanje-i-greska"
       ]
     },
     {
@@ -107,7 +127,8 @@
         "mat-citanje-tabele-i-grafikona",
         "mat-koordinatni-sistem",
         "mat-srednja-vrednost-medijana-i-mod",
-        "mat-proporcionalne-velicine"
+        "mat-proporcionalne-velicine",
+        "mat-kvadratna-mreza"
       ]
     }
   ]

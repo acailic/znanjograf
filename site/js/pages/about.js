@@ -58,6 +58,7 @@ function markup() {
     <p>${esc(t("about.privacy.p1"))}</p>
     <p>${esc(t("about.privacy.p2"))}</p>
     <p>${html("about.privacy.p3Html")}</p>
+    <p>${esc(t("about.privacy.p4"))}</p>
   </section>
 
   <section class="zg-section" aria-labelledby="zg-about-data">

@@ -162,29 +162,11 @@
     "id": "mat-pismeno-deljenje-q2",
     "topic": "mat-pismeno-deljenje",
     "level": "basic",
-    "type": "choice",
-    "prompt": "Mila je pismeno podelila $936 : 24$ i dobila $39$. Drugari predlažu kako da proveri rezultat. Ana računa $39 + 24$, Boban $936 \\cdot 24$, Ceca $39 \\cdot 24$, a Dejan $936 + 24$. Čiji predlog je dobra provera?",
-    "choices": [
-      {
-        "id": "a",
-        "text": "Anin"
-      },
-      {
-        "id": "b",
-        "text": "Bobanov"
-      },
-      {
-        "id": "c",
-        "text": "Cecin"
-      },
-      {
-        "id": "d",
-        "text": "Dejanov"
-      }
-    ],
-    "answer": "c",
-    "check": "Cecin",
-    "explanation": "Deljenje se proverava množenjem količnika i delioca: $39 \\cdot 24 = 936$. Dobija se deljenik, pa je rezultat tačan. To je Cecin predlog."
+    "type": "numeric",
+    "prompt": "Izračunaj pismeno: $936 : 24$.",
+    "answer": "39",
+    "check": "(/ 936 24)",
+    "explanation": "Prvo podeli $93$ sa $24$: stane $3$ puta, jer je $24 \\cdot 3 = 72$, a ostaje $93 - 72 = 21$. Spusti $6$: $216 : 24 = 9$. Količnik je $39$."
   },
   {
     "id": "mat-pismeno-deljenje-q3",
@@ -292,29 +274,11 @@
     "id": "mat-izrazi-sa-promenljivom-q2",
     "topic": "mat-izrazi-sa-promenljivom",
     "level": "basic",
-    "type": "choice",
-    "prompt": "Sveska košta $35$ dinara. Koji izraz pokazuje koliko koštaju $n$ sveski?",
-    "choices": [
-      {
-        "id": "a",
-        "text": "$35 + n$"
-      },
-      {
-        "id": "b",
-        "text": "$35 : n$"
-      },
-      {
-        "id": "c",
-        "text": "$35 \\cdot n$"
-      },
-      {
-        "id": "d",
-        "text": "$n : 35$"
-      }
-    ],
-    "answer": "c",
-    "check": "35 \\cdot n",
-    "explanation": "Cena je $35$ dinara $n$ puta: $35 \\cdot n$. Ako je na primer $n = 3$, tri sveske koštaju $35 \\cdot 3 = 105$ dinara."
+    "type": "numeric",
+    "prompt": "Izračunaj vrednost izraza $5 \\cdot b - 8$, ako je $b = 6$.",
+    "answer": "22",
+    "check": "(- (* 5 6) 8)",
+    "explanation": "Umesto $b$ stavi $6$: $5 \\cdot 6 - 8$. Prvo je $5 \\cdot 6 = 30$, pa $30 - 8 = 22$."
   },
   {
     "id": "mat-izrazi-sa-promenljivom-q3",
@@ -1155,7 +1119,7 @@
     "topic": "mat-pogled-na-telo",
     "level": "basic",
     "type": "choice",
-    "prompt": "Kvadar na stolu nema nijednu stranu u obliku kvadrata. Šta se vidi kad se taj kvadar posmatra iz smera koji je upravan na jedan bok?",
+    "prompt": "Šta se vidi kad se kocka posmatra tačno s boka?",
     "choices": [
       {
         "id": "a",
@@ -1174,9 +1138,9 @@
         "text": "dva pravougaonika"
       }
     ],
-    "answer": "b",
-    "check": "jedan pravougaonik",
-    "explanation": "Bočne strane kvadra su pravougaonici. Kad se kvadar posmatra s boka, vidi se samo jedna bočna strana, pa se vidi jedan pravougaonik."
+    "answer": "c",
+    "check": "jedan kvadrat",
+    "explanation": "Svaka strana kocke je kvadrat. Kad se kocka posmatra tačno s boka, vidi se samo jedna bočna strana, pa se vidi jedan kvadrat."
   },
   {
     "id": "mat-pogled-na-telo-q3",

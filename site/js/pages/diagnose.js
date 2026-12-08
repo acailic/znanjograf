@@ -23,7 +23,8 @@ import { addMiss, markActivity, mergeMastery } from "../learn.js";
 import { KEYS, clearSession, loadActivity, loadHistory, loadMastery, loadNotebook, loadSession, pushHistory, saveActivity, saveMastery, saveNotebook, saveSession } from "../storage.js";
 import { newlyUnlocked } from "../unlock.js";
 import { mountUnlock } from "../ui/celebrate.js";
-import { feedbackMarkup, renderQuestion, wireQuestion } from "../ui/question.js";
+import { feedbackButtonMarkup, feedbackHref, feedbackLog, feedbackPanelMarkup, feedbackSummary, wireFeedback } from "../ui/feedback.js";
+import { feedbackMarkup as answerFeedbackMarkup, renderQuestion, wireQuestion } from "../ui/question.js";
 import { progressMarkup } from "../ui/progress.js";
 import { mountResult, outcomeItemMarkup, shareBoxMarkup } from "../ui/result.js";
 
@@ -604,7 +605,7 @@ function answerReceived(session, question, { correct, value, dontKnow }) {
   const gap = target && byId.has(target) ? { name: byId.get(target).name, href: hrefTo("mapa/", { topic: target }) } : null;
   main.querySelector("[data-zg-feedback]")?.remove();
   // Right or wrong only; the explanation comes once the topic is settled (spec 10.2).
-  main.querySelector("[data-zg-question]").insertAdjacentHTML("afterend", feedbackMarkup({ correct, dontKnow, gap, explanation: settled(session, question.topic) ? question.explanation : "" }));
+  main.querySelector("[data-zg-question]").insertAdjacentHTML("afterend", answerFeedbackMarkup({ correct, dontKnow, gap, explanation: settled(session, question.topic) ? question.explanation : "" }));
   const box = main.querySelector("[data-zg-feedback]");
   box.querySelector("[data-zg-next]").addEventListener("click", () => {
     if (run === session) advance(session);
@@ -641,6 +642,23 @@ function pauseScreen(session, asked) {
 }
 
 // ----- the result --------------------------------------------------------------------------------
+
+/**
+ * The address the feedback form's submit click opens: the summary of this result,
+ * with the form's answers as the fields of the issue template. Built here, on the
+ * click alone - opening the form builds nothing and writes nothing.
+ */
+function buildFeedbackLink(session, summary, { role, agrees, comment, withLog }) {
+  const text = feedbackSummary(summary, index, {
+    scope: session.scope,
+    log: session.log,
+    script,
+    date: Date.now(),
+    scopeLabel: scopeLabel(session.scope),
+  });
+  const log = withLog ? feedbackLog(session.scope, session.log) : "";
+  return feedbackHref(text, "github", { role, agrees, comment, log });
+}
 
 function brokenLink() {
   main.innerHTML = `<div class="zg-wrap zg-narrow">
@@ -702,11 +720,16 @@ function showResult(session, { shared = false } = {}) {
   </div>
 </div>`;
   if (unlocked.length > 0) mountUnlock(main.querySelector("[data-zg-unlock]"), { ids: unlocked, index });
+  // Povratna informacija: a normal result offers the button and the closed form; a demo
+  // and a shared result show neither, so nothing of theirs ever leaves the browser.
+  const feedback = shared || demo ? {} : { actions: feedbackButtonMarkup(), after: feedbackPanelMarkup() };
   mountResult(main.querySelector("[data-zg-result]"), summary, index, session.engine.gradeData, {
     onShare: () => share(session),
     onPrint: () => window.print(),
     onExport: () => exportJson(session, summary),
+    ...feedback,
   });
+  if (feedback.actions) wireFeedback(main.querySelector("[data-zg-result]"), (values) => buildFeedbackLink(session, summary, values));
   main.querySelector("[data-zg-resume]")?.addEventListener("click", () => {
     session.finished = false;
     session.extensions += 1;

@@ -380,28 +380,28 @@
     "topic": "mat-reci-i-ili-ne-svaki",
     "level": "basic",
     "type": "choice",
-    "prompt": "Dati su brojevi $k = 84$, $m = 78$, $n = 90$ i $p = 65$. Samo jedan od ova četiri iskaza važi. Koji?",
+    "prompt": "Da li važi iskaz: broj $45$ je deljiv sa $3$ ili je deljiv sa $8$?",
     "choices": [
       {
         "id": "a",
-        "text": "$k$ je deljiv sa $4$ i sa $9$."
+        "text": "Ne, jer $45$ nije deljiv sa $8$."
       },
       {
         "id": "b",
-        "text": "$m$ je deljiv sa $4$ ili sa $5$."
+        "text": "Da, jer je $45$ deljiv sa $3$."
       },
       {
         "id": "c",
-        "text": "$n$ nije deljiv ni sa $4$ ni sa $6$."
+        "text": "Ne, jer $45$ nije deljiv sa $3$."
       },
       {
         "id": "d",
-        "text": "$p$ nije deljiv ni sa $2$ ni sa $3$."
+        "text": "Da, jer je $45$ deljiv sa $8$."
       }
     ],
-    "answer": "d",
-    "check": "$p$ nije deljiv ni sa $2$ ni sa $3$.",
-    "explanation": "Kod „ni … ni“ moraju da važe oba dela: $65$ je neparan, a zbir cifara $11$ nije deljiv sa $3$, pa iskaz važi; za $90$ ne važi, jer je $90$ deljiv sa $6$. Kod „i“ moraju da važe oba dela, a $84$ nije deljiv sa $9$. Kod „ili“ mora da važi bar jedan deo, a $78$ nije deljiv ni sa $4$ ni sa $5$."
+    "answer": "b",
+    "check": "Da, jer je $45$ deljiv sa $3$.",
+    "explanation": "Iskaz sa „ili“ je tačan kad je tačan bar jedan njegov deo. Broj $45$ je deljiv sa $3$, jer je $4 + 5 = 9$ deljivo sa $3$, pa je iskaz tačan, iako $45$ nije deljiv sa $8$."
   },
   {
     "id": "mat-reci-i-ili-ne-svaki-q3",
@@ -467,49 +467,39 @@
     "id": "mat-zadaci-jednacinom-ili-nejednacinom-q1",
     "topic": "mat-zadaci-jednacinom-ili-nejednacinom",
     "level": "basic",
-    "type": "choice",
-    "prompt": "Mila kupuje sličice po $6$ dinara i ukupno plaća $42$ dinara. Važi jednačina $6 \\cdot x = 42$, gde je $x$ broj sličica. Da li je $x=7$ rešenje?",
-    "choices": [
-      {
-        "id": "a",
-        "text": "Da."
-      },
-      {
-        "id": "b",
-        "text": "Ne."
-      },
-      {
-        "id": "c",
-        "text": "Ne može se proveriti."
-      }
-    ],
-    "answer": "a",
-    "check": "Da.",
-    "explanation": "Uvrštavanjem dobijamo $6 \\cdot 7 = 42$, pa je $x=7$ rešenje jednačine."
+    "type": "numeric",
+    "prompt": "Mila kupuje sličice po $6$ dinara i ukupno plaća $42$ dinara. Broj sličica $x$ je rešenje jednačine $6 \\cdot x = 42$. Koliko je sličica Mila kupila?",
+    "answer": "7",
+    "check": "(/ 42 6)",
+    "explanation": "Iz $6 \\cdot x = 42$ sledi $x = 42 : 6 = 7$. Provera: $6 \\cdot 7 = 42$, pa je Mila kupila $7$ sličica."
   },
   {
     "id": "mat-zadaci-jednacinom-ili-nejednacinom-q2",
     "topic": "mat-zadaci-jednacinom-ili-nejednacinom",
     "level": "basic",
     "type": "choice",
-    "prompt": "Luka treba da skupi najmanje $12$ sličica. Uslov je $x \\ge 12$, gde je $x$ broj sličica koje je skupio. Da li $x=13$ zadovoljava uslov?",
+    "prompt": "Luka treba da skupi najmanje $12$ sličica. Uslov je $x \\ge 12$, gde je $x$ broj sličica koje je skupio. Za koji broj sličica uslov nije ispunjen?",
     "choices": [
       {
         "id": "a",
-        "text": "Ne može se proveriti."
+        "text": "$x = 12$"
       },
       {
         "id": "b",
-        "text": "Ne."
+        "text": "$x = 20$"
       },
       {
         "id": "c",
-        "text": "Da."
+        "text": "$x = 11$"
+      },
+      {
+        "id": "d",
+        "text": "$x = 13$"
       }
     ],
     "answer": "c",
-    "check": "Da.",
-    "explanation": "Pošto je $13 \\ge 12$, broj $13$ zadovoljava uslov."
+    "check": "$x = 11$",
+    "explanation": "Znak $\\ge$ znači „veće ili jednako“, pa uslov ispunjavaju $12$ i svaki veći broj. Jedino $11$ je manje od $12$, pa za $x = 11$ uslov nije ispunjen."
   },
   {
     "id": "mat-zadaci-jednacinom-ili-nejednacinom-q3",
@@ -842,28 +832,24 @@
     "topic": "mat-normala-na-pravu",
     "level": "standard",
     "type": "choice",
-    "prompt": "U kupatilu Milan proverava da li su dve susedne ivice jedne pločice normalne. Prislonio je pravi ugao trougla na ugao pločice, pa su se obe stranice trougla poklopile s obe ivice. Šta je Milan utvrdio?",
+    "prompt": "U kupatilu Milan menja pločice. Kroz tačku $T$ na ivici pločice treba da nacrta pravu normalnu na tu ivicu. Jednu kraću katetu pravouglog trougla već je prislonio uz ivicu. Šta Milan treba da uradi?",
     "choices": [
       {
         "id": "a",
-        "text": "Svake dve susedne ivice pločice su normalne."
+        "text": "Da pomera trougao uz lenjir dok druga kraća kateta ne prođe kroz $T$, pa uz nju prevuče pravu."
       },
       {
         "id": "b",
-        "text": "Te dve ivice pločice su jednako duge."
+        "text": "Da odmah uz drugu kraću katetu prevuče pravu, pa time završi crtanje."
       },
       {
         "id": "c",
-        "text": "Svake dve susedne ivice pločice su jednako duge."
-      },
-      {
-        "id": "d",
-        "text": "Te dve ivice pločice su normalne."
+        "text": "Da najdužu stranicu trougla prisloni uz ivicu, pa uz katetu kroz $T$ prevuče pravu."
       }
     ],
-    "answer": "d",
-    "check": "Te dve ivice pločice su normalne.",
-    "explanation": "Pravi ugao trougla poklopio se s uglom pločice, pa je i taj ugao pločice prav. Dve prave koje se seku pod pravim uglom su normalne. Milan je proverio samo jedan ugao i nije poredio dužine ivica, pa o ostalim uglovima i o dužinama ne zna ništa."
+    "answer": "a",
+    "check": "Da pomera trougao uz lenjir dok druga kraća kateta ne prođe kroz $T$, pa uz nju prevuče pravu.",
+    "explanation": "Tražena prava mora i da bude normalna na ivicu i da prođe kroz tačku $T$. Kateta koja je uz ivicu čuva pravi ugao prema ivici, pa se trougao pomera uz lenjir dok druga kraća kateta ne prođe kroz $T$. Prava uz tu drugu katetu je tražena normalna."
   },
   {
     "id": "mat-normala-na-pravu-q4",
@@ -948,10 +934,10 @@
     "topic": "mat-centralna-simetrija-i-translacija",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Duž $AB$ duga je $4\\text{ cm}$. Translacijom za $5\\text{ cm}$ udesno ona prelazi u duž $CD$. Koliko centimetara iznose zajedno dužine duži $AB$ i $CD$? Upiši broj.",
-    "answer": "8",
-    "check": "(+ 4 4)",
-    "explanation": "Translacija menja položaj duži, ali ne i njenu dužinu, pa je $CD = AB = 4\\text{ cm}$. Zajedno: $4 + 4 = 8\\text{ cm}$."
+    "prompt": "Duž $AB$ duga je $4\\text{ cm}$. Translacijom za $5\\text{ cm}$ udesno ona prelazi u duž $CD$. Koliko centimetara iznosi duž $CD$? Upiši broj.",
+    "answer": "4",
+    "check": "4",
+    "explanation": "Translacija menja položaj duži, ali ne i njenu dužinu: svaka tačka prelazi isti put u istom smeru. Zato je duž $CD$ duga $4\\text{ cm}$."
   },
   {
     "id": "mat-centralna-simetrija-i-translacija-q3",
@@ -1060,10 +1046,10 @@
     "topic": "mat-merenje-ugla-i-crtanje-ugla",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Jedan krak ugla leži na nultoj crtici transportera. Drugi krak pokazuje na $60$ na jednoj skali i na $120$ na drugoj. Ugao je oštar. Za koliko stepeni je mera tog ugla manja od pravog ugla? Upiši broj stepeni.",
-    "answer": "30",
-    "check": "(- 90 60)",
-    "explanation": "Ugao je oštar, pa od očitavanja $60$ i $120$ pravo je $60$, pa ugao meri $60^\\circ$. Pravi ugao meri $90^\\circ$, pa je mera tog ugla za $90^\\circ - 60^\\circ = 30^\\circ$ manja od pravog."
+    "prompt": "Jedan krak ugla leži na nultoj crtici transportera. Drugi krak pokazuje na $60$ na jednoj skali i na $120$ na drugoj. Ugao je tup. Koliko stepeni ima taj ugao? Upiši broj stepeni.",
+    "answer": "120",
+    "check": "120",
+    "explanation": "Tup ugao je veći od pravog ugla. Od brojeva $60$ i $120$ samo je $120$ veći od $90$, pa ugao ima $120$ stepeni."
   },
   {
     "id": "mat-merenje-ugla-i-crtanje-ugla-q3",
@@ -1151,31 +1137,17 @@
     "prompt": "U paralelogramu $ABCD$ stranica $AB$ je dugačka $7\\text{ cm}$. Koliko centimetara iznose stranice $AB$ i $CD$ zajedno? Upiši samo broj.",
     "answer": "14",
     "check": "(* 2 7)",
-    "explanation": "U paralelogramu su naspravne stranice jednake. Stranica $CD$ je naspram stranice $AB$, pa je i ona dugačka $7\\text{ cm}$. Zajedno iznose $14\\text{ cm}$."
+    "explanation": "U paralelogramu su naspramne stranice jednake. Stranica $CD$ je naspram stranice $AB$, pa je i ona dugačka $7\\text{ cm}$. Zajedno iznose $14\\text{ cm}$."
   },
   {
     "id": "mat-paralelogram-osobine-q2",
     "topic": "mat-paralelogram-osobine",
     "level": "basic",
-    "type": "choice",
-    "prompt": "U paralelogramu $ABCD$ ugao kod temena $A$ iznosi $70^\\circ$. Koliko iznosi ugao kod temena $B$?",
-    "choices": [
-      {
-        "id": "a",
-        "text": "$145^\\circ$"
-      },
-      {
-        "id": "b",
-        "text": "$110^\\circ$"
-      },
-      {
-        "id": "c",
-        "text": "$90^\\circ$"
-      }
-    ],
-    "answer": "b",
-    "check": "110^\\circ",
-    "explanation": "U paralelogramu je zbir susednih uglova $180^\\circ$. Uglovi kod temena $A$ i $B$ su susedni, pa ugao kod temena $B$ iznosi $180^\\circ - 70^\\circ = 110^\\circ$."
+    "type": "numeric",
+    "prompt": "U paralelogramu $ABCD$ ugao kod temena $A$ iznosi $70^\\circ$. Koliko stepeni iznosi ugao kod temena $C$? Upiši samo broj.",
+    "answer": "70",
+    "check": "70",
+    "explanation": "U paralelogramu su naspramni uglovi jednaki. Ugao kod temena $C$ je naspram ugla kod temena $A$, pa iznosi $70^\\circ$."
   },
   {
     "id": "mat-paralelogram-osobine-q3",
@@ -1185,7 +1157,7 @@
     "prompt": "Ploča na kapiji ima oblik paralelograma $ABCD$. Stranica $AB$ je dugačka $45$ cm, a stranica $BC$ je dugačka $30$ cm. Koliko centimetara iznosi obim ploče? Upiši samo broj.",
     "answer": "150",
     "check": "(* 2 (+ 45 30))",
-    "explanation": "Naspravne stranice paralelograma jednake su: $CD = AB = 45$ cm i $DA = BC = 30$ cm. Obim je $45 + 30 + 45 + 30 = 150$ cm."
+    "explanation": "Naspramne stranice paralelograma jednake su: $CD = AB = 45$ cm i $DA = BC = 30$ cm. Obim je $45 + 30 + 45 + 30 = 150$ cm."
   },
   {
     "id": "mat-paralelogram-osobine-q4",
@@ -1404,28 +1376,24 @@
     "topic": "mat-uporedjivanje-razlomaka-razliciti-imenioci",
     "level": "basic",
     "type": "choice",
-    "prompt": "Poredaj razlomke $\\frac{2}{3}$, $\\frac{5}{6}$ i $\\frac{7}{12}$ od najmanjeg do najvećeg.",
+    "prompt": "Uporedi razlomke $\\frac{2}{3}$ i $\\frac{5}{6}$. Koji znak treba da stoji između njih?",
     "choices": [
       {
         "id": "a",
-        "text": "$\\frac{7}{12}$, $\\frac{5}{6}$, $\\frac{2}{3}$"
+        "text": "$=$"
       },
       {
         "id": "b",
-        "text": "$\\frac{2}{3}$, $\\frac{7}{12}$, $\\frac{5}{6}$"
+        "text": "$<$"
       },
       {
         "id": "c",
-        "text": "$\\frac{2}{3}$, $\\frac{5}{6}$, $\\frac{7}{12}$"
-      },
-      {
-        "id": "d",
-        "text": "$\\frac{7}{12}$, $\\frac{2}{3}$, $\\frac{5}{6}$"
+        "text": "$>$"
       }
     ],
-    "answer": "d",
-    "check": "$\\frac{7}{12}$, $\\frac{2}{3}$, $\\frac{5}{6}$",
-    "explanation": "Proširi sve razlomke na imenilac $12$: $\\frac{2}{3} = \\frac{8}{12}$ i $\\frac{5}{6} = \\frac{10}{12}$, a $\\frac{7}{12}$ se ne menja. Pošto je $7 < 8 < 10$, redosled je $\\frac{7}{12}$, $\\frac{2}{3}$, $\\frac{5}{6}$."
+    "answer": "b",
+    "check": "<",
+    "explanation": "Proširi $\\frac{2}{3}$ na imenilac $6$: $\\frac{2}{3} = \\frac{4}{6}$. Pošto je $4 < 5$, važi $\\frac{2}{3} < \\frac{5}{6}$."
   },
   {
     "id": "mat-uporedjivanje-razlomaka-razliciti-imenioci-q3",

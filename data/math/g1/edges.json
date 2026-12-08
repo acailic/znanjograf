@@ -32,14 +32,14 @@
   {
     "topic": "mat-crtanje-lenjirom",
     "requires": "mat-tacka-linija-duz",
-    "strength": "hard",
-    "reason": "Da bi nacrtao duž, učenik mora da zna da je duž deo prave sa početkom i krajem."
+    "strength": "soft",
+    "reason": "Crtanje lenjirom pomaže znanje iz teme Tačka, linija i duž kad učenik imenuje šta je nacrtao, ali standardni zadaci traže samo postupak crtanja prave linije kroz dve tačke i izbor pomagala s ravnim ivicama, pa razlikovanje duži i prave linije iz standardnih zadataka te teme nije potrebno."
   },
   {
     "topic": "mat-brojevna-prava",
     "requires": "mat-brojevi-do-10",
     "strength": "soft",
-    "reason": "Poznavanje brojeva do $10$ i njihov redosled pomaže učeniku da nađe broj na brojevnoj pravoj, ali je za to dovoljno brojanje unapred, a nije potrebno nalaženje preskočenog broja pri brojanju unazad niti ispravka brojanja kad je jedan predmet preskočen."
+    "reason": "Poznavanje brojeva do $10$ i njihovog redosleda pomaže učeniku da nađe broj na brojevnoj pravoj, ali je za to dovoljno brojanje unapred, a nije potrebno ispravljanje brojanja kad je pri brojanju jedan predmet preskočen ili jedan predmet prebrojan dvaput."
   },
   {
     "topic": "mat-poredjenje-do-10",
@@ -51,13 +51,13 @@
     "topic": "mat-redni-brojevi",
     "requires": "mat-brojevi-do-10",
     "strength": "soft",
-    "reason": "Poznavanje brojeva do $10$ pomaže učeniku da odredi koji je predmet po redu i koliko ih je između dva predmeta, ali je za to dovoljno obično brojanje unapred, a nije potrebno nalaženje preskočenog broja pri brojanju unazad niti ispravka brojanja kad je jedan predmet preskočen."
+    "reason": "Poznavanje brojeva do $10$ pomaže učeniku da odredi koji je predmet po redu i koliko ih je između dva predmeta, ali je za to dovoljno obično brojanje unapred, a nije potrebno ispravljanje brojanja kad je pri brojanju jedan predmet preskočen ili prebrojan dvaput."
   },
   {
     "topic": "mat-rastavljanje-na-sabirke",
     "requires": "mat-brojevi-do-10",
     "strength": "soft",
-    "reason": "Poznavanje brojeva do $10$ pomaže pri rastavljanju broja na sabirke, ali je za standardne zadatke dovoljno brojanje unapred do $10$ (nedostajući sabirak $7$ nalazi se nastavljanjem brojanja od broja $2$ do broja $9$, a dva jednaka sabirka broja $10$ nalaze se probom uz brojanje), pa nalaženje preskočenog broja pri brojanju unazad i ispravka brojanja kad je jedan predmet preskočen nisu potrebni."
+    "reason": "Poznavanje brojeva do $10$ pomaže pri rastavljanju broja na sabirke, ali je za standardne zadatke dovoljno brojanje unapred do $10$ (nedostajući sabirak $7$ nalazi se nastavljanjem brojanja od broja $2$ do broja $9$, a dva jednaka sabirka broja $10$ nalaze se probom uz brojanje), pa ispravljanje brojanja kad je pri brojanju jedan predmet preskočen ili prebrojan dvaput nije potrebno."
   },
   {
     "topic": "mat-sabiranje-do-10",
@@ -81,7 +81,7 @@
     "topic": "mat-brojevi-do-20",
     "requires": "mat-brojevi-do-10",
     "strength": "soft",
-    "reason": "Poznavanje brojeva do $10$ pomaže pri obrazovanju brojeva druge desetice od jedne desetice i jedinica, ali je za to dovoljno brojanje unapred, a nije potrebno nalaženje preskočenog broja pri brojanju unazad niti ispravka brojanja kad je jedan predmet preskočen."
+    "reason": "Poznavanje brojeva do $10$ pomaže pri obrazovanju brojeva druge desetice od jedne desetice i jedinica, ali je za to dovoljno brojanje unapred, a nije potrebno ispravljanje brojanja kad je pri brojanju jedan predmet preskočen ili prebrojan dvaput."
   },
   {
     "topic": "mat-sabiranje-preko-desetice",
@@ -116,14 +116,14 @@
   {
     "topic": "mat-osobine-sabiranja",
     "requires": "mat-brojevi-do-20",
-    "strength": "hard",
-    "reason": "Združivanjem sabiraka dobijaju se zbirovi veći od $10$ ($13$, $17$), pa učenik mora da poznaje brojeve druge desetice."
+    "strength": "soft",
+    "reason": "Združivanje sabiraka daje zbirove druge desetice ($13$ i $17$), pa pri računanju takvih zbirova pomaže poznavanje brojeva do $20$, ali je dovoljno da učenik te zbirove čita i zapisuje, pa prebrojavanje predmeta grupisanih u deseticu i jedinice iz standardnih zadataka te teme nije potrebno."
   },
   {
     "topic": "mat-brojevi-do-100",
     "requires": "mat-brojevi-do-20",
-    "strength": "hard",
-    "reason": "Dvocifrene brojeve učenik čita i zapisuje tek posle brojeva druge desetice, od kojih polazi pojam desetice."
+    "strength": "soft",
+    "reason": "Brojevi do $20$ pomažu jer od njih učenik prvi upoznaje pojam desetice i prve dvocifrene brojeve, ali je dovoljan osnovni nivo te teme, pa prebrojavanje predmeta grupisanih u deseticu i jedinice iz standardnih zadataka te teme nije potrebno."
   },
   {
     "topic": "mat-brojanje-unapred-unazad",
@@ -135,7 +135,7 @@
     "topic": "mat-desetice-i-jedinice",
     "requires": "mat-brojevi-do-100",
     "strength": "soft",
-    "reason": "Brojevi do $100$ pomažu pri sastavljanju broja od desetica i jedinica, jer se pri tome čitaju i zapisuju dvocifreni brojevi, ali su u zadacima desetice i jedinice date ($6$ desetica i $4$ jedinice su $64$), pa prebrojavanje predmeta deseticama i zapisivanje broja izrečenog rečima iz standardnih zadataka te teme nisu potrebni."
+    "reason": "Brojevi do $100$ pomažu pri sastavljanju broja od desetica i jedinica, jer se pri tome čitaju i zapisuju dvocifreni brojevi, ali su u zadacima desetice i jedinice date ($6$ desetica i $4$ jedinice su $64$), pa prebrojavanje tačaka deseticama i brojanje desetica do $100$ iz standardnih zadataka te teme nisu potrebni."
   },
   {
     "topic": "mat-prethodnik-sledbenik",
@@ -219,13 +219,13 @@
     "topic": "mat-citanje-dijagrama-tabela",
     "requires": "mat-poredjenje-do-10",
     "strength": "soft",
-    "reason": "Poređenje brojeva pomaže u zadatku koji traži dan s najviše bicikala, jer se tri očitana broja porede, ali zadatak o razlici traži samo oduzimanje dva očitana broja ($9 - 6$), pa standardni zadaci te teme nisu potrebni."
+    "reason": "Poređenje brojeva pomaže da učenik u zadatku o razlici vidi da je u ponedeljak prošlo više bicikala nego u utorak ($9 > 6$), ali zadaci traže samo sabiranje i oduzimanje očitanih brojeva, pa poređenje više brojeva i ređanje po veličini nisu potrebni."
   },
   {
     "topic": "mat-citanje-dijagrama-tabela",
     "requires": "mat-oduzimanje-do-10",
     "strength": "soft",
-    "reason": "Oduzimanje pomaže kod pitanja koliko čega ima više, ali samo čitanje podataka ga ne traži."
+    "reason": "Oduzimanje do $10$ pomaže u zadatku koliko je više bicikala prošlo u ponedeljak nego u utorak ($9 - 6 = 3$), ali je za to dovoljno oduzimanje dva očitana broja iz osnovnih zadataka, a zadatak o zbiru ga ne traži, pa tekstualni zadaci s oduzimanjem nisu potrebni."
   },
   {
     "topic": "mat-zadaci-sa-sabiranjem",
@@ -292,12 +292,6 @@
     "requires": "mat-brojevna-prava",
     "strength": "soft",
     "reason": "Prethodnik i sledbenik su susedni brojevi na brojevnoj pravoj, što pomaže, ali se nalaze i običnim brojanjem."
-  },
-  {
-    "topic": "mat-citanje-dijagrama-tabela",
-    "requires": "mat-grupisanje",
-    "strength": "soft",
-    "reason": "Podaci u tabeli i dijagramu svrstani su u grupe, pa grupisanje pomaže, ali se vrednosti mogu pročitati i bez toga."
   },
   {
     "topic": "mat-merenje-nestandardnom-jedinicom",

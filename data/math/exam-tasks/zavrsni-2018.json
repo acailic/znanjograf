@@ -1,0 +1,28 @@
+{
+  "exam": "zavrsni-2027",
+  "year": 2018,
+  "test": "redovni",
+  "source": "https://ceo.edu.rs/wp-content/uploads/publikacije/zavrsni/ZI-2018/ZI-2018_Matematika_PDF/Matematika%20test%20ZI2018%20na%20srpskom.pdf",
+  "tasks": [
+    {"task": 1, "area": "brojevi", "level": "basic", "topics": ["mat-prirodni-brojevi-do-milion", "mat-mesna-vrednost-cifre"]},
+    {"task": 2, "area": "brojevi", "level": "basic", "topics": ["mat-oduzimanje-decimalnih-brojeva", "mat-sabiranje-decimalnih-brojeva", "mat-mnozenje-jednocifrenim-brojem"]},
+    {"task": 3, "area": "brojevi", "level": "basic", "topics": ["mat-grafik-funkcije-y-kx", "mat-direktna-proporcionalnost"]},
+    {"task": 4, "area": "algebra", "level": "basic", "topics": ["mat-stepen-s-prirodnim-izloziocem", "mat-monomi-i-polinomi"]},
+    {"task": 5, "area": "geometrija", "level": "basic", "topics": ["mat-povrsina-kvadrata-i-pravougaonika"]},
+    {"task": 6, "area": "geometrija", "level": "basic", "topics": ["mat-podudarne-figure"]},
+    {"task": 7, "area": "merenje", "level": "basic", "topics": ["mat-jedinice-vremena", "mat-pravilo-u-nizu"]},
+    {"task": 8, "area": "podaci", "level": "basic", "topics": ["mat-citanje-tabele-i-grafikona", "mat-koordinatni-sistem"]},
+    {"task": 9, "area": "podaci", "level": "basic", "topics": ["mat-tabela-i-kruzni-dijagram", "mat-procenat-velicine"]},
+    {"task": 10, "area": "brojevi", "level": "medium", "topics": ["mat-racionalni-brojevi", "mat-decimalni-zapis-razlomka", "mat-mesoviti-broj"]},
+    {"task": 11, "area": "brojevi", "level": "medium", "topics": ["mat-deljivost-po-zbiru-cifara", "mat-deljivost-po-poslednjim-ciframa"]},
+    {"task": 12, "area": "algebra", "level": "medium", "topics": ["mat-izraz-sa-realnim-brojevima", "mat-kvadratni-koren", "mat-kvadrat-racionalnog-broja"]},
+    {"task": 13, "area": "algebra", "level": "medium", "topics": ["mat-proporcija", "mat-razmera", "mat-jednacina-i-nejednacina-u-q"]},
+    {"task": 14, "area": "geometrija", "level": "medium", "topics": ["mat-uglovi-trougla", "mat-susedni-uporedni-unakrsni-uglovi"]},
+    {"task": 15, "area": "geometrija", "level": "medium", "topics": ["mat-zadaci-sa-telima", "mat-valjak", "mat-kupa"]},
+    {"task": 16, "area": "podaci", "level": "medium", "topics": ["mat-koordinatni-sistem", "mat-osna-simetrija", "mat-centralna-simetrija-i-translacija"]},
+    {"task": 17, "area": "brojevi", "level": "advanced", "topics": ["mat-izraz-sa-racionalnim-brojevima", "mat-kvadratni-koren", "mat-decimalni-zapis-razlomka"]},
+    {"task": 18, "area": "geometrija", "level": "advanced", "topics": ["mat-pitagorina-teorema", "mat-povrsina-paralelograma-trougla-i-trapeza", "mat-trapez"]},
+    {"task": 19, "area": "geometrija", "level": "advanced", "topics": ["mat-povrsina-i-zapremina-kvadra-i-kocke", "mat-mnozenje-i-deljenje-razlomaka", "mat-mesoviti-broj"]},
+    {"task": 20, "area": "podaci", "level": "advanced", "topics": ["mat-procenat-velicine", "mat-direktna-proporcionalnost"]}
+  ]
+}

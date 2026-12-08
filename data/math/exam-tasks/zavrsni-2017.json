@@ -1,0 +1,28 @@
+{
+  "exam": "zavrsni-2027",
+  "year": 2017,
+  "test": "redovni",
+  "source": "https://ceo.edu.rs/wp-content/uploads/publikacije/zavrsni/ZI-2017/ZI-2017_Matematika_PDF/Matematika%20test%20ZI2017%20na%20srpskom.pdf",
+  "tasks": [
+    {"task": 1, "area": "brojevi", "level": "basic", "topics": ["mat-racionalni-brojevi", "mat-mesna-vrednost-u-decimalnom-zapisu"]},
+    {"task": 2, "area": "brojevi", "level": "basic", "topics": ["mat-zadaci-izrazom-jednacinom-ili-nejednacinom"]},
+    {"task": 3, "area": "algebra", "level": "basic", "topics": ["mat-linearna-jednacina-i-nejednacina", "mat-osobine-pravougaonika-i-kvadrata"]},
+    {"task": 4, "area": "algebra", "level": "basic", "topics": ["mat-stepen-s-prirodnim-izloziocem"]},
+    {"task": 5, "area": "geometrija", "level": "basic", "topics": ["mat-povrsina-kruga-isecka-i-prstena"]},
+    {"task": 6, "area": "geometrija", "level": "basic", "topics": ["mat-povrsina-i-zapremina-kvadra-i-kocke", "mat-povrsina-kvadrata-i-pravougaonika"]},
+    {"task": 7, "area": "merenje", "level": "basic", "topics": ["mat-zaokruzivanje-i-greska", "mat-najbliza-desetica"]},
+    {"task": 8, "area": "podaci", "level": "basic", "topics": ["mat-koordinatni-sistem"]},
+    {"task": 9, "area": "podaci", "level": "basic", "topics": ["mat-citanje-tabele-i-grafikona"]},
+    {"task": 10, "area": "brojevi", "level": "medium", "topics": ["mat-deljivost-po-zbiru-cifara"]},
+    {"task": 11, "area": "algebra", "level": "medium", "topics": ["mat-zbir-razlika-i-proizvod-polinoma", "mat-monomi-i-polinomi"]},
+    {"task": 12, "area": "algebra", "level": "medium", "topics": ["mat-direktna-proporcionalnost", "mat-proporcija"]},
+    {"task": 13, "area": "geometrija", "level": "medium", "topics": ["mat-pitagorina-teorema", "mat-osobine-pravougaonika-i-kvadrata"]},
+    {"task": 14, "area": "geometrija", "level": "medium", "topics": ["mat-osna-simetrija"]},
+    {"task": 15, "area": "podaci", "level": "medium", "topics": ["mat-srednja-vrednost-medijana-i-mod", "mat-citanje-tabele-i-grafikona"]},
+    {"task": 16, "area": "podaci", "level": "medium", "topics": ["mat-procenat-velicine"]},
+    {"task": 17, "area": "brojevi", "level": "advanced", "topics": ["mat-izraz-sa-realnim-brojevima", "mat-kvadratni-koren", "mat-izraz-sa-racionalnim-brojevima"]},
+    {"task": 18, "area": "algebra", "level": "advanced", "topics": ["mat-linearna-jednacina-sa-jednom-nepoznatom", "mat-kvadrat-binoma-i-razlika-kvadrata", "mat-zbir-razlika-i-proizvod-polinoma"]},
+    {"task": 19, "area": "geometrija", "level": "advanced", "topics": ["mat-susedni-uporedni-unakrsni-uglovi", "mat-uglovi-trougla"]},
+    {"task": 20, "area": "geometrija", "level": "advanced", "topics": ["mat-zapremina-prave-prizme", "mat-povrsina-mnogougla", "mat-pitagorina-teorema"]}
+  ]
+}

@@ -127,6 +127,69 @@
   "exam_sources": [
     {
       "exam": "zavrsni",
+      "year": 2017,
+      "test": "redovni",
+      "url": "https://ceo.edu.rs/wp-content/uploads/publikacije/zavrsni/ZI-2017/ZI-2017_Matematika_PDF/Matematika%20test%20ZI2017%20na%20srpskom.pdf",
+      "retrieved": "2026-12-08",
+      "rule": "pointer",
+      "evidence": "Stranice testa iz 2017. ne nose napomenu o zabrani umnožavanja koja se od 2020. nalazi na testovima Zavoda za vrednovanje kvaliteta obrazovanja i vaspitanja; test je ipak delo Zavoda, pa repozitorijum iz iste opreznosti čuva samo pokazivač: adresu testa i broj zadatka, bez teksta zadatka i bez rešenja."
+    },
+    {
+      "exam": "zavrsni",
+      "year": 2018,
+      "test": "redovni",
+      "url": "https://ceo.edu.rs/wp-content/uploads/publikacije/zavrsni/ZI-2018/ZI-2018_Matematika_PDF/Matematika%20test%20ZI2018%20na%20srpskom.pdf",
+      "retrieved": "2026-12-08",
+      "rule": "pointer",
+      "evidence": "Stranice testa iz 2018. ne nose napomenu o zabrani umnožavanja koja se od 2020. nalazi na testovima Zavoda za vrednovanje kvaliteta obrazovanja i vaspitanja; test je ipak delo Zavoda, pa repozitorijum iz iste opreznosti čuva samo pokazivač: adresu testa i broj zadatka, bez teksta zadatka i bez rešenja."
+    },
+    {
+      "exam": "zavrsni",
+      "year": 2019,
+      "test": "redovni",
+      "url": "https://ceo.edu.rs/wp-content/uploads/publikacije/zavrsni/ZI-2019/ZI-2019_Matematika_PDF/Matematika%20test%20ZI2019%20na%20srpskom.pdf",
+      "retrieved": "2026-12-08",
+      "rule": "pointer",
+      "evidence": "Stranice testa iz 2019. ne nose napomenu o zabrani umnožavanja koja se od 2020. nalazi na testovima Zavoda za vrednovanje kvaliteta obrazovanja i vaspitanja; test je ipak delo Zavoda, pa repozitorijum iz iste opreznosti čuva samo pokazivač: adresu testa i broj zadatka, bez teksta zadatka i bez rešenja."
+    },
+    {
+      "exam": "zavrsni",
+      "year": 2020,
+      "test": "redovni",
+      "url": "https://ceo.edu.rs/wp-content/uploads/publikacije/zavrsni/ZI-2020/ZI-2020_Matematika_PDF/Matematika%20test%20ZI2020%20na%20srpskom.pdf",
+      "retrieved": "2026-12-08",
+      "rule": "pointer",
+      "evidence": "Na svakoj strani testa Zavod za vrednovanje kvaliteta obrazovanja i vaspitanja navodi da se test i njegovi delovi ne smeju umnožavati ni javno objavljivati bez njegove saglasnosti, pa repozitorijum čuva samo pokazivač: adresu testa i broj zadatka, bez teksta zadatka i bez rešenja."
+    },
+    {
+      "exam": "zavrsni",
+      "year": 2021,
+      "test": "redovni",
+      "url": "https://ceo.edu.rs/wp-content/uploads/publikacije/zavrsni/ZI-2021/2_Matematika/Testovi/1_Matematika%20na%20srpskom.pdf",
+      "retrieved": "2026-12-08",
+      "rule": "pointer",
+      "evidence": "Na svakoj strani testa Zavod za vrednovanje kvaliteta obrazovanja i vaspitanja navodi da se test i njegovi delovi ne smeju umnožavati ni javno objavljivati bez njegove saglasnosti, pa repozitorijum čuva samo pokazivač: adresu testa i broj zadatka, bez teksta zadatka i bez rešenja."
+    },
+    {
+      "exam": "zavrsni",
+      "year": 2022,
+      "test": "redovni",
+      "url": "https://ceo.edu.rs/wp-content/uploads/2022/06/1_Matematika-Srpski.pdf",
+      "retrieved": "2026-12-08",
+      "rule": "pointer",
+      "evidence": "Na svakoj strani testa Zavod za vrednovanje kvaliteta obrazovanja i vaspitanja navodi da se test i njegovi delovi ne smeju umnožavati ni javno objavljivati bez njegove saglasnosti, pa repozitorijum čuva samo pokazivač: adresu testa i broj zadatka, bez teksta zadatka i bez rešenja."
+    },
+    {
+      "exam": "zavrsni",
+      "year": 2023,
+      "test": "redovni",
+      "url": "https://ceo.edu.rs/wp-content/uploads/2023/06/2023_ZI_Matematika_Srpski_Jun.pdf",
+      "retrieved": "2026-12-08",
+      "rule": "pointer",
+      "evidence": "Na svakoj strani testa Zavod za vrednovanje kvaliteta obrazovanja i vaspitanja navodi da se test i njegovi delovi ne smeju umnožavati ni javno objavljivati bez njegove saglasnosti, pa repozitorijum čuva samo pokazivač: adresu testa i broj zadatka, bez teksta zadatka i bez rešenja."
+    },
+    {
+      "exam": "zavrsni",
       "year": 2024,
       "test": "redovni",
       "url": "https://ceo.edu.rs/wp-content/uploads/2024/06/2024_ZI_Matematika_Srpski_Jun.pdf",

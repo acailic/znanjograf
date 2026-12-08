@@ -11,7 +11,7 @@ Radi iz korena repozitorijuma. Ne koristi `git`. Čitaj samo fajlove navedene is
 - `data/math/g<R>/topics.json` — teme svih razreda: `id`, `name`, `summary` i `mastery`.
 - Lokalne kopije testa i ključa: `_work/ispit/pdf/zi<godina>-test.txt` i `zi<godina>-kljuc.txt`; ako tekst nije čitljiv, odgovarajući PDF u istoj fascikli. Kopije su izvan repozitorijuma i ne smeju u njega da uđu.
 
-**Ne prepisuj tekst zadatka ni rešenje** ni u svoj fajl ni u izveštaj. Na svakoj strani testa Zavod za vrednovanje kvaliteta obrazovanja i vaspitanja zabranjuje umnožavanje testa i njegovih delova. Kad opisuješ zadatak, piši sopstvenim rečima šta se traži, bez brojeva iz zadatka.
+**Ne prepisuj tekst zadatka ni rešenje** ni u svoj fajl ni u izveštaj. Testovi su delo Zavoda za vrednovanje kvaliteta obrazovanja i vaspitanja, koji od 2020. na svakoj strani testa zabranjuje umnožavanje testa i njegovih delova; stariji testovi tu napomenu nemaju, a pravilo je isto. Kad opisuješ zadatak, piši sopstvenim rečima šta se traži, bez brojeva iz zadatka.
 
 ## Šta proveravaš za svaki zadatak
 

@@ -1,0 +1,28 @@
+{
+  "exam": "zavrsni-2027",
+  "year": 2022,
+  "test": "redovni",
+  "source": "https://ceo.edu.rs/wp-content/uploads/2022/06/1_Matematika-Srpski.pdf",
+  "tasks": [
+    {"task": 1, "area": "brojevi", "level": "basic", "topics": ["mat-decimalni-zapis-razlomka", "mat-prosirivanje-i-skracivanje-razlomka"]},
+    {"task": 2, "area": "brojevi", "level": "basic", "topics": ["mat-deljenje-sa-ostatkom"]},
+    {"task": 3, "area": "algebra", "level": "basic", "topics": ["mat-stepen-s-prirodnim-izloziocem"]},
+    {"task": 4, "area": "algebra", "level": "basic", "topics": ["mat-zbir-razlika-i-proizvod-polinoma", "mat-povrsina-kvadrata-i-pravougaonika"]},
+    {"task": 5, "area": "geometrija", "level": "basic", "topics": ["mat-pitagorina-teorema", "mat-kvadratni-koren"]},
+    {"task": 6, "area": "geometrija", "level": "basic", "topics": ["mat-podudarne-figure"]},
+    {"task": 7, "area": "merenje", "level": "basic", "topics": ["mat-jedinice-vremena"]},
+    {"task": 8, "area": "podaci", "level": "basic", "topics": ["mat-citanje-tabele-i-grafikona"]},
+    {"task": 9, "area": "podaci", "level": "basic", "topics": ["mat-procenat-velicine"]},
+    {"task": 10, "area": "brojevi", "level": "medium", "topics": ["mat-izraz-sa-racionalnim-brojevima", "mat-izrazi-sa-promenljivom"]},
+    {"task": 11, "area": "algebra", "level": "medium", "topics": ["mat-stepen-s-prirodnim-izloziocem"]},
+    {"task": 12, "area": "algebra", "level": "medium", "topics": ["mat-zadaci-izrazom-jednacinom-ili-nejednacinom", "mat-citanje-tabele-i-grafikona"]},
+    {"task": 13, "area": "geometrija", "level": "medium", "topics": ["mat-uglovi-trougla", "mat-susedni-uporedni-unakrsni-uglovi"]},
+    {"task": 14, "area": "geometrija", "level": "medium", "topics": ["mat-zapremina-prave-prizme", "mat-povrsina-kvadrata-i-pravougaonika", "mat-oduzimanje-decimalnih-brojeva"]},
+    {"task": 15, "area": "merenje", "level": "medium", "topics": ["mat-direktna-proporcionalnost"]},
+    {"task": 16, "area": "podaci", "level": "medium", "topics": ["mat-aritmeticka-sredina", "mat-citanje-tabele-i-grafikona"]},
+    {"task": 17, "area": "brojevi", "level": "advanced", "topics": ["mat-deljivost-po-poslednjim-ciframa", "mat-deljivost-po-zbiru-cifara"]},
+    {"task": 18, "area": "algebra", "level": "advanced", "topics": ["mat-zbir-razlika-i-proizvod-polinoma", "mat-povrsina-kvadrata-i-pravougaonika"]},
+    {"task": 19, "area": "geometrija", "level": "advanced", "topics": ["mat-pitagorina-teorema", "mat-tezisna-duz-ortocentar-i-teziste", "mat-centar-opisane-i-upisane-kruznice"]},
+    {"task": 20, "area": "podaci", "level": "advanced", "topics": ["mat-procenat-velicine", "mat-linearna-jednacina-i-nejednacina"]}
+  ]
+}

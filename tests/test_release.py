@@ -93,6 +93,19 @@ class PackageTest(unittest.TestCase):
         self.assertIn("AI agenti", text)
         self.assertIn("Kapije", text)  # the gate column of the status table
 
+    def test_readme_names_the_mapped_exam_tests(self):
+        # The package carries data/math/exam-tasks/, so its README says how many exam tests are mapped.
+        line = "Ispitni zadaci: 3 godine, 60 zadataka mapirano"
+        with mock.patch.object(release.report, "exam_tasks_line", return_value=line):
+            text = release.data_readme(self.corpus, "v2026.11.28")
+        self.assertIn(line, text)
+        self.assertIn("exam-tasks", text)
+        self.assertIn("bez teksta zadatka", text)
+        with mock.patch.object(release.report, "exam_tasks_line", return_value=""):
+            text = release.data_readme(self.corpus, "v2026.11.28")
+        self.assertNotIn("Ispitni zadaci", text)
+        self.assertNotIn("exam-tasks", text)
+
 
 if __name__ == "__main__":
     unittest.main()

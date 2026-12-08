@@ -33,7 +33,14 @@
         "mat-uporedjivanje-razlomaka-razliciti-imenioci",
         "mat-deljivost-po-poslednjim-ciframa",
         "mat-zadaci-izrazom-jednacinom-ili-nejednacinom",
-        "mat-zadaci-sa-dve-operacije"
+        "mat-zadaci-sa-dve-operacije",
+        "mat-deljivost-po-zbiru-cifara",
+        "mat-prirodni-brojevi-do-milion",
+        "mat-celi-brojevi",
+        "mat-suprotan-broj-apsolutna-reciprocna",
+        "mat-deljenje-sa-ostatkom",
+        "mat-povrsina-kvadrata-i-pravougaonika",
+        "mat-grafik-funkcije-y-kx"
       ]
     },
     {
@@ -60,7 +67,13 @@
         "mat-linearna-jednacina-sa-dve-nepoznate",
         "mat-sistem-dve-linearne-jednacine",
         "mat-zadaci-linearnom-jednacinom-ili-nejednacinom",
-        "mat-stepen-s-prirodnim-izloziocem"
+        "mat-stepen-s-prirodnim-izloziocem",
+        "mat-direktna-proporcionalnost",
+        "mat-proporcija",
+        "mat-kvadratni-koren",
+        "mat-izraz-sa-realnim-brojevima",
+        "mat-linearna-jednacina-sa-jednom-nepoznatom",
+        "mat-grafik-funkcije-y-kx"
       ]
     },
     {
@@ -89,7 +102,12 @@
         "mat-zadaci-sa-telima",
         "mat-povrsina-i-zapremina-kvadra-i-kocke",
         "mat-zapremina-piramide",
-        "mat-povrsina-zadatom-merom"
+        "mat-povrsina-zadatom-merom",
+        "mat-podudarne-figure",
+        "mat-merenje-ugla-i-crtanje-ugla",
+        "mat-odnos-stranica-i-uglova",
+        "mat-osnosimetricna-figura-i-osa",
+        "mat-povrsina-kvadrata-i-pravougaonika"
       ]
     },
     {
@@ -111,7 +129,8 @@
         "mat-povrsina-i-zapremina-kvadra-i-kocke",
         "mat-direktna-proporcionalnost",
         "mat-sastavljanje-novca",
-        "mat-zaokruzivanje-i-greska"
+        "mat-zaokruzivanje-i-greska",
+        "mat-zadaci-izrazom-jednacinom-ili-nejednacinom"
       ]
     },
     {

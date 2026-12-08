@@ -131,8 +131,53 @@ test("every field of the link shares one budget, counted after encoding", () => 
   assert.equal(crowded.searchParams.get("log"), null);
 });
 
-test("the mailto channel stays off while no address is recorded (O4)", () => {
-  assert.equal(feedbackHref("tekst", "mailto"), "");
+test("the mail channel is on: it opens the owner's mail with the subject and the form's answers in the body (O4)", () => {
+  const href = feedbackHref(summary(), "mailto", { role: "Roditelj", agrees: "Da", comment: "Sviđa se.", log: feedbackLog(SCOPE, LOG) });
+  const cut = href.indexOf("?");
+  assert.match(href.slice(0, cut), /^mailto:[^@/?#]+@[^@/?#]+\.[a-z]{2,}$/, "the owner's address, and nothing else, before the question mark");
+  assert.ok(!href.includes(" "), "no raw space is left in the href");
+  const params = new URLSearchParams(href.slice(cut + 1));
+  assert.equal(params.get("subject"), strings["feedback.subject"]);
+  // A mail is read by the owner, so it speaks the form's own words, not the template's ids.
+  const parts = params.get("body").split("\n\n");
+  assert.equal(parts[0], `${strings["feedback.form.role"]}: ${strings["feedback.role.parent"]}`);
+  assert.equal(parts[1], `${strings["feedback.form.agrees"]}: ${strings["feedback.agrees.yes"]}`);
+  assert.equal(parts[2], summary(), "the summary follows whole");
+  assert.equal(parts[3], `${strings["feedback.mail.comment"]}: Sviđa se.`);
+  assert.equal(parts[4], feedbackLog(SCOPE, LOG), "the log keeps its own sentence");
+  assert.equal(params.get("body").split("Tok odgovora:").length - 1, 1, "the log is named once");
+
+  const bare = new URLSearchParams(feedbackHref("kratko", "mailto").split("?")[1]).get("body");
+  assert.equal(bare, "kratko", "a field without text is left out of the mail");
+});
+
+test("the mail shares one budget of 1800 characters, counted after encoding", () => {
+  const long = feedbackHref("x".repeat(9000), "mailto", { role: "Roditelj", agrees: "Ne", comment: "k".repeat(9000), log: feedbackLog(SCOPE, LOG) });
+  assert.ok(long.length <= 1800, `${long.length} characters is too long a mail address`);
+  const body = new URLSearchParams(long.slice(long.indexOf("?") + 1)).get("body");
+  assert.match(body, /Roditelj/, "who sends survives the cut");
+  assert.ok(body.includes("\u2026"), "the cut says it is a cut");
+  assert.equal(body.split("Tok odgovora:").length - 1, 0, "the log is left out whole when it does not fit");
+
+  // Cyrillic letters take six characters each once encoded; the budget counts that.
+  const cyrillic = feedbackHref("\u0436".repeat(3000), "mailto");
+  assert.ok(cyrillic.length <= 1800, `${cyrillic.length} characters is too long a mail address`);
+});
+
+test("the form offers the owner's mail first and the public issue second (O4)", () => {
+  const panel = feedbackPanelMarkup();
+  const submits = [...panel.matchAll(/<button type="submit" class="([^"]+)" value="([^"]+)">([^<]+)<\/button>/g)];
+  assert.deepEqual(submits.map((match) => match[2]), ["mailto", "github"], "the mail is the first channel, the issue the second");
+  assert.equal(submits[0][3], strings["feedback.form.submit.mail"]);
+  assert.equal(submits[1][3], strings["feedback.form.submit"]);
+  assert.match(submits[0][1], /zg-btn-primary/, "the first channel is the primary button");
+  assert.ok(panel.includes(strings["feedback.panel.text"]), "the panel's sentence names both channels");
+});
+
+test("the result page builds the link for the channel of the button that was pressed", () => {
+  const source = readFileSync(new URL("../../site/js/pages/diagnose.js", import.meta.url), "utf8");
+  assert.match(source, /function buildFeedbackLink\(session, summary, \{ role, agrees, comment, withLog, channel \}\)/);
+  assert.match(source, /feedbackHref\(text, channel, \{ role, agrees, comment, log \}\)/);
 });
 
 test("every sentence the module reads exists in strings.js and fills its placeholders", () => {

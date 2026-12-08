@@ -249,7 +249,7 @@ Sadržaj pišu agenti po `docs/autorski-vodic.md`. Svaka kapija je komanda. Pad 
 5. **Slepi prolaz na ćirilici** — `blind sheet` daje nezavisnom agentu samo tekstove ćirilicom. Za svaki zadatak on vraća: odgovor; svoj `check`; `unique` (da li je tačno jedan odgovor branjiv); `assumptions` (sve što je morao da pretpostavi); ocenu 0–3 branjivosti svake pogrešne ponude. `blind diff` pada ako se odgovor ili račun razlikuju, ako `unique` nije tačno, ako `assumptions` nije prazno ili ako je neka pogrešna ponuda ocenjena 2 ili 3. Nema adjudikacije: suma znači prepravku.
 6. **Slepi klasifikator** — vidi samo tekst i ponude, bez etiketa, i imenuje temu, nivo i najniži razred koji razume rečnik. Pad ako označena tema nije tema zadatka, ako se nivo ne slaže ili ako je najniži razred viši od razreda teme.
 7. **Test ponuda** — agent vidi samo ponude i pogađa tačnu. Ako je uspeh iznad slučaja (binomni test, `p < 0.05`), ponude odaju odgovor.
-8. **`ledger`** — heš svakog zadatka i svake grane po kapiji. Izmena posle prolaza vraća zapis na „neproveren“; `all` pada na bilo čemu zastarelom.
+8. **`ledger`** — heš svakog zadatka i svake grane po kapiji. Izmena posle prolaza vraća zapis na „neproveren“. `all` evidenciju ne čita: zastarele zapise pokazuje `python3 -m zg status`.
 9. **Ljudski pregled** — `review/teachers.json` napaja oznaku „Pregledao nastavnik“ po temi na sajtu. `review sheet` pravi stranicu za štampu po razredu. Svaka tema ima „Prijavi grešku“ s popunjenom oznakom.
 
 ## 10. Dijagnostički motor

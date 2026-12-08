@@ -11,7 +11,7 @@ Za sve fajlove važe dva pravila:
 
 Primeri su uzeti iz oglednog korpusa za testove (`tests/fixtures/raw.py`) ili su sastavljeni po istim pravilima. Id-jevi ishoda u tim primerima pripadaju oglednom korpusu i ne odgovaraju ishodima pravog izdanja `g1-2026`.
 
-U `data/` su u trenutku pisanja upisani `data/math/meta.json`, izdanja za svih osam razreda (`data/curriculum/math/g1-2026.json` do `g8-2026.json`), `data/curriculum/sources.json`, `data/curriculum/unmapped.json`, pravila u `data/lint/` i, za 1–4. razred, teme, grane i zadaci u `data/math/g1/` do `data/math/g4/`.
+U `data/` su upisani `data/math/meta.json`, izdanja programa za svih osam razreda (`data/curriculum/math/g1-2026.json` do `g8-2026.json`, uz `g1-2027` i `g5-2027`), `data/curriculum/sources.json`, `data/curriculum/unmapped.json`, pravila u `data/lint/`, teme, grane i zadaci svih osam razreda (`data/math/g1/` do `data/math/g8/`), podaci o završnom ispitu (`data/math/exam/`, `data/math/exam-tasks/`), udžbenici (`data/textbooks/`), dozvoljeni susedi klasifikatora (`data/classify-neighbors.json`) i evidencija prolaza (`data/ledger.json`). `data/aliases.json` i `data/review/teachers.json` još ne postoje; alat ih tada čita kao prazne.
 
 ## 1. Pregled fajlova
 
@@ -25,9 +25,13 @@ U `data/` su u trenutku pisanja upisani `data/math/meta.json`, izdanja za svih o
 | `data/curriculum/math/<izdanje>.json` | teme i ishode programa jednog razreda u jednom izdanju | `validate`, `lint` |
 | `data/curriculum/unmapped.json` | ishode bez teme, s razlogom | `validate` |
 | `data/registry.json` | svaki id teme ikad objavljen | `validate` |
-| `data/aliases.json` | stari idove i njihove današnje ciljeve | `validate` |
+| `data/aliases.json` | stari idove i njihove današnje ciljeve (izborni, još ne postoji) | `validate` |
 | `data/review/teachers.json` | ljudske preglede po temi | `validate`, `lint` |
 | `data/ledger.json` | hešove zapisa po kapiji | oblik pri čitanju (`python3 -m zg status`) |
+| `data/math/exam/<id>.json` | mapu oblasti završnog ispita (odeljak 21) | `validate` (V13) |
+| `data/math/exam-tasks/<id>.json` | zadatke jednog stvarnog testa mapirane na teme, samo pokazivač na test (odeljak 21) | `validate` (V14) |
+| `data/textbooks/*.json` | izdavače i mapiranje poglavlja udžbenika na teme | `validate` |
+| `data/classify-neighbors.json` | parove susednih tema koje slepi klasifikator sme da zameni, s razlogom i ishodima | pri čitanju (`python3 -m zg classify`) |
 | `data/lint/notation.json` | pravila notacije po razredu | `lint` |
 | `data/lint/digraphs.json` | rečnik reči s `lj`, `nj` ili `dž` | `lint` |
 
@@ -850,7 +854,7 @@ Dva podatka o završnom ispitu: **mapa oblasti** (`data/math/exam/zavrsni-2027.j
   "exam": "zavrsni-2027",
   "year": 2026,
   "test": "redovni",
-  "source": "https://ceo.edu.rs/…/2026_ZI_Matematika_Srpski_Test.pdf",
+  "source": "https://ceo.edu.rs/…/1-2026_ZI_Matematika_Srpski_Test.pdf",
   "tasks": [
     {"task": 1, "area": "brojevi", "level": "basic", "topics": ["mat-…"]}
   ]

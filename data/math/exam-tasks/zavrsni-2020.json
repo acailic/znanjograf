@@ -1,0 +1,28 @@
+{
+  "exam": "zavrsni-2027",
+  "year": 2020,
+  "test": "redovni",
+  "source": "https://ceo.edu.rs/wp-content/uploads/publikacije/zavrsni/ZI-2020/ZI-2020_Matematika_PDF/Matematika%20test%20ZI2020%20na%20srpskom.pdf",
+  "tasks": [
+    {"task": 1, "area": "brojevi", "level": "basic", "topics": ["mat-racionalni-brojevi", "mat-apsolutna-vrednost"]},
+    {"task": 2, "area": "brojevi", "level": "basic", "topics": ["mat-zadaci-izrazom-jednacinom-ili-nejednacinom", "mat-mnozenje-jednocifrenim-brojem"]},
+    {"task": 3, "area": "algebra", "level": "basic", "topics": ["mat-jednacine-sa-jednom-operacijom"]},
+    {"task": 4, "area": "algebra", "level": "basic", "topics": ["mat-izrazi-sa-promenljivom", "mat-obim-figure"]},
+    {"task": 5, "area": "geometrija", "level": "basic", "topics": ["mat-merenje-ugla-i-crtanje-ugla"]},
+    {"task": 6, "area": "geometrija", "level": "basic", "topics": ["mat-povrsina-i-zapremina-kvadra-i-kocke"]},
+    {"task": 7, "area": "merenje", "level": "basic", "topics": ["mat-jedinice-mase", "mat-jedinice-duzine-mm-i-km", "mat-jedinice-vremena"]},
+    {"task": 8, "area": "podaci", "level": "basic", "topics": ["mat-tabela-i-kruzni-dijagram"]},
+    {"task": 9, "area": "podaci", "level": "basic", "topics": ["mat-procenat-velicine"]},
+    {"task": 10, "area": "brojevi", "level": "medium", "topics": ["mat-sabiranje-i-oduzimanje-celih-brojeva", "mat-apsolutna-vrednost"]},
+    {"task": 11, "area": "brojevi", "level": "medium", "topics": ["mat-procenat-velicine", "mat-zadaci-izrazom-jednacinom-ili-nejednacinom", "mat-pismeno-mnozenje"]},
+    {"task": 12, "area": "algebra", "level": "medium", "topics": ["mat-linearna-jednacina-sa-jednom-nepoznatom"]},
+    {"task": 13, "area": "algebra", "level": "medium", "topics": ["mat-direktna-proporcionalnost"]},
+    {"task": 14, "area": "geometrija", "level": "medium", "topics": ["mat-pitagorina-teorema", "mat-povrsina-kvadrata-i-pravougaonika"]},
+    {"task": 15, "area": "geometrija", "level": "medium", "topics": ["mat-odnos-stranica-i-uglova", "mat-uglovi-trougla"]},
+    {"task": 16, "area": "merenje", "level": "medium", "topics": ["mat-direktna-proporcionalnost", "mat-pismeno-deljenje"]},
+    {"task": 17, "area": "brojevi", "level": "advanced", "topics": ["mat-izraz-sa-realnim-brojevima", "mat-izraz-sa-racionalnim-brojevima", "mat-kvadratni-koren"]},
+    {"task": 18, "area": "algebra", "level": "advanced", "topics": ["mat-kvadrat-binoma-i-razlika-kvadrata", "mat-zbir-razlika-i-proizvod-polinoma"]},
+    {"task": 19, "area": "geometrija", "level": "advanced", "topics": ["mat-zapremina-piramide", "mat-pitagorina-teorema", "mat-jednakokraki-i-jednakostranicni-trougao"]},
+    {"task": 20, "area": "merenje", "level": "advanced", "topics": ["mat-zadaci-izrazom-jednacinom-ili-nejednacinom", "mat-jedinice-mase"]}
+  ]
+}

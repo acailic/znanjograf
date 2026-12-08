@@ -72,6 +72,11 @@ Svaka tema ima **najmanje dva osnovna i dva standardna** zadatka.
 - Prvi `standardni` je direktan, gde god je moguće **upis broja**: „Mila ima $8$ kuvanica i kupi još $7$. Koliko kuvanica sada ima?“
 - Drugi `standardni` je višekorak ili prenos: „Koliko je $6 + 5 + 4$?“
 
+**Teme čija je građa tekstualni zadatak.** Neke teme ispituju upravo rešavanje zadatka iz teksta („Zadaci sa dve operacije“, „Zadaci sa izrazom ili jednačinom“, „Zadaci sa telima“ i slične) ili konstrukciju opisanu rečima („Konstrukcija kvadratnih korena“). U njima je prevođenje teksta u račun sama građa teme, pa ne podiže nivo: bez teksta zadatak više ne pripada toj temi. Nivo se tu određuje ovako:
+
+- `basic`: tekst se prevodi pravo u jedan poznat račun, formulu ili izraz, ili u dva koraka koja tekst navodi redom kojim se računaju; svi podaci su dati u jedinicama u kojima se računa. Primer: „Mila je imala $12$ kockica. Dobila je još $5$, a zatim je sestri dala $3$. Koliko kockica sada ima?“
+- `standard`: pre odgovora treba naći međuveličinu koju tekst ne daje, izdvojiti podatke iz tabele ili slike, pretvoriti jedinice, rešiti postavljenu jednačinu ili nejednačinu, zaokružiti po smislu ili sabrati više delova. Primer: „Luka je kupio $3$ sveske po $20$ dinara i lenjir od $25$ dinara. Koliko dinara je platio?“ (najpre cena svezaka).
+
 **Tipovi.** `numeric` (upis broja) je prvi izbor, jer se ne može pogoditi. `choice` služi tamo gde odgovor nije broj (naziv figure, znak poređenja) ili gde pojava pogrešnog odgovora govori o zabludi.
 
 **Jezik.** Kratke rečenice. Naredbe u drugom licu jednine: „Izračunaj.“, „Zaokruži.“, „Upiši broj.“. Konteksti su iz života dece: kuvanice, sličice, dinari, autobus, igralište, školsko dvorište. Bez termina iz viših razreda. Dužina teksta: najviše 200 znakova u 1–2. razredu, 300 u 3–4. i 400 u 5–8. Predlog s ispred reči koje počinju na s, z, š, ž piše se sa (sa sestrom, sa strane, sa satom), a ispred reči mnom uvek sa mnom. U ustaljenim izrazima redovno piše se s (s druge strane, s mukom), a u svim ostalim slučajevima s ili sa je po izboru. Isto pravilo važi za k: ispred k, g, h piše se ka (ka kući, ka hramu). Pravilo je iz Pravopisa Matice srpske 2010 (tačka 37a, podtačka 3).

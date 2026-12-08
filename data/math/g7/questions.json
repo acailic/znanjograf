@@ -427,22 +427,20 @@
     "topic": "mat-zadaci-izrazom-sa-realnim-brojevima",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Kvadratni pano ima stranicu dugu $4$ dm. Kolika je njegova dijagonala u decimetrima? Zaokruži na dve decimale.",
-    "answer": "5.66",
-    "check": "(round (* 4 (sqrt 2)) 2)",
-    "round_to": 2,
-    "explanation": "Dijagonala je hipotenuza pravouglog trougla kome su katete dve stranice panoa: $\\sqrt{4^2 + 4^2} = \\sqrt{32} = 4\\sqrt{2} \\approx 5{,}66$ dm."
+    "prompt": "Kvadratni pano ima stranicu dugu $4$ dm. Kolika je njegova dijagonala u decimetrima? (Koristi da je $\\sqrt{2} \\approx 1{,}41$.)",
+    "answer": "5.64",
+    "check": "(* 4 1.41)",
+    "explanation": "Dijagonala je hipotenuza pravouglog trougla kome su katete dve stranice panoa: $\\sqrt{4^2 + 4^2} = \\sqrt{32} = 4\\sqrt{2} \\approx 4 \\cdot 1{,}41 = 5{,}64$ dm."
   },
   {
     "id": "mat-zadaci-izrazom-sa-realnim-brojevima-q2",
     "topic": "mat-zadaci-izrazom-sa-realnim-brojevima",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Travnjak je kvadrat čija je stranica duga $\\sqrt{12}$ m. Koliko je metara duga ograda oko travnjaka? Zaokruži na dve decimale.",
-    "answer": "13.86",
-    "check": "(round (* 4 (sqrt 12)) 2)",
-    "round_to": 2,
-    "explanation": "Ograda ide po sve četiri jednake stranice, pa je njena dužina $4 \\cdot \\sqrt{12} = 8\\sqrt{3} \\approx 13{,}86$ m."
+    "prompt": "Travnjak je kvadrat čija je stranica duga $\\sqrt{12}$ m. Koliko je metara duga ograda oko travnjaka? (Koristi da je $\\sqrt{12} \\approx 3{,}46$.)",
+    "answer": "13.84",
+    "check": "(* 4 3.46)",
+    "explanation": "Ograda ide po sve četiri jednake stranice, pa je njena dužina $4 \\cdot \\sqrt{12} \\approx 4 \\cdot 3{,}46 = 13{,}84$ m."
   },
   {
     "id": "mat-zadaci-izrazom-sa-realnim-brojevima-q3",

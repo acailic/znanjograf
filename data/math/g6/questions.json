@@ -1470,7 +1470,7 @@
     "topic": "mat-odnos-stranica-i-uglova",
     "level": "basic",
     "type": "numeric",
-    "prompt": "Dve stranice trougla duge su $10\\text{ cm}$ i $15\\text{ cm}$. Treća stranica mora biti kraća od koliko centimetara? Upiši broj.",
+    "prompt": "Dve stranice trougla duge su $10\\text{ cm}$ i $15\\text{ cm}$. Od koliko centimetara mora biti kraća treća stranica? Upiši broj.",
     "answer": "25",
     "check": "(+ 10 15)",
     "explanation": "Svaka stranica trougla kraća je od zbira druge dve, pa je treća stranica kraća od $10 + 15 = 25\\text{ cm}$. Duž od $25\\text{ cm}$ ili duža ne bi mogla da zatvori trougao s ovim dvema stranicama."

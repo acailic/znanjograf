@@ -499,7 +499,7 @@
     ],
     "answer": "c",
     "check": "$x = 11$",
-    "explanation": "Znak $\\ge$ znači „veće ili jednako“, pa uslov ispunjavaju $12$ i svaki veći broj, a i $x = 12$ ga ispunjava. Jedino $11$ je manje od $12$, pa za $x = 11$ uslov nije ispunjen."
+    "explanation": "Znak $\\ge$ znači „veće ili jednako“, pa uslov ispunjavaju $12$ i svaki veći broj. Jedino $11$ je manje od $12$, pa za $x = 11$ uslov nije ispunjen."
   },
   {
     "id": "mat-zadaci-jednacinom-ili-nejednacinom-q3",

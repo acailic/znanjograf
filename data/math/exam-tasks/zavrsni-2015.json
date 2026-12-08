@@ -1,0 +1,28 @@
+{
+  "exam": "zavrsni-2027",
+  "year": 2015,
+  "test": "redovni",
+  "source": "https://ceo.edu.rs/wp-content/uploads/publikacije/zavrsni/ZI-2015/ZI-2015_Matematika_PDF/Matematika%20test%20%20ZI2015%20na%20srpskom.pdf",
+  "tasks": [
+    {"task": 1, "area": "brojevi", "level": "basic", "topics": ["mat-racionalni-brojevi", "mat-mesna-vrednost-u-decimalnom-zapisu", "mat-citanje-tabele-i-grafikona"]},
+    {"task": 2, "area": "brojevi", "level": "basic", "topics": ["mat-mnozenje-i-deljenje-razlomaka", "mat-decimalni-zapis-razlomka"]},
+    {"task": 3, "area": "algebra", "level": "basic", "topics": ["mat-izraz-sa-realnim-brojevima", "mat-stepen-s-prirodnim-izloziocem", "mat-sabiranje-i-oduzimanje-racionalnih-brojeva"]},
+    {"task": 4, "area": "algebra", "level": "basic", "topics": ["mat-zbir-razlika-i-proizvod-polinoma", "mat-stepen-s-prirodnim-izloziocem", "mat-monomi-i-polinomi"]},
+    {"task": 5, "area": "geometrija", "level": "basic", "topics": ["mat-povrsina-kvadrata-i-pravougaonika"]},
+    {"task": 6, "area": "geometrija", "level": "basic", "topics": ["mat-povrsina-i-zapremina-kvadra-i-kocke", "mat-mreze-kvadra-i-kocke"]},
+    {"task": 7, "area": "geometrija", "level": "basic", "topics": ["mat-podudarnost-trouglova", "mat-podudarne-figure"]},
+    {"task": 8, "area": "merenje", "level": "basic", "topics": ["mat-jedinice-duzine-mm-i-km"]},
+    {"task": 9, "area": "podaci", "level": "basic", "topics": ["mat-koordinatni-sistem"]},
+    {"task": 10, "area": "brojevi", "level": "medium", "topics": ["mat-deljivost-po-zbiru-cifara", "mat-deljivost-po-poslednjim-ciframa", "mat-pismeno-deljenje"]},
+    {"task": 11, "area": "algebra", "level": "medium", "topics": ["mat-linearna-jednacina-sa-jednom-nepoznatom", "mat-decimalni-zapis-razlomka", "mat-mesoviti-broj"]},
+    {"task": 12, "area": "algebra", "level": "medium", "topics": ["mat-direktna-proporcionalnost", "mat-razmera"]},
+    {"task": 13, "area": "geometrija", "level": "medium", "topics": ["mat-povrsina-kruga-isecka-i-prstena", "mat-obim-kruga-i-duzina-luka"]},
+    {"task": 14, "area": "geometrija", "level": "medium", "topics": ["mat-zapremina-piramide", "mat-povrsina-mnogougla", "mat-pitagorina-teorema"]},
+    {"task": 15, "area": "podaci", "level": "medium", "topics": ["mat-aritmeticka-sredina", "mat-citanje-tabele-i-grafikona"]},
+    {"task": 16, "area": "podaci", "level": "medium", "topics": ["mat-procenat-velicine"]},
+    {"task": 17, "area": "brojevi", "level": "advanced", "topics": ["mat-izraz-sa-racionalnim-brojevima", "mat-suprotan-broj-apsolutna-reciprocna", "mat-decimalni-zapis-razlomka"]},
+    {"task": 18, "area": "algebra", "level": "advanced", "topics": ["mat-obrnuta-proporcionalnost"]},
+    {"task": 19, "area": "algebra", "level": "advanced", "topics": ["mat-zadaci-linearnom-jednacinom-ili-nejednacinom", "mat-sistem-dve-linearne-jednacine", "mat-povrsina-kvadrata-i-pravougaonika"]},
+    {"task": 20, "area": "geometrija", "level": "advanced", "topics": ["mat-povrsina-paralelograma-trougla-i-trapeza", "mat-trapez", "mat-paralelogram-osobine-i-uslovi"]}
+  ]
+}

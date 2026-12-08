@@ -1,0 +1,28 @@
+{
+  "exam": "zavrsni-2027",
+  "year": 2016,
+  "test": "redovni",
+  "source": "https://ceo.edu.rs/wp-content/uploads/publikacije/zavrsni/ZI-2016/ZI-2016_Matematika_PDF/Matematika%20test%20%20ZI2016%20na%20srpskom.pdf",
+  "tasks": [
+    {"task": 1, "area": "brojevi", "level": "basic", "topics": ["mat-razlomak-oblika-a-preko-b"]},
+    {"task": 2, "area": "brojevi", "level": "basic", "topics": ["mat-deljenje-sa-ostatkom", "mat-pismeno-deljenje"]},
+    {"task": 3, "area": "algebra", "level": "basic", "topics": ["mat-jednacina-i-nejednacina-u-q"]},
+    {"task": 4, "area": "algebra", "level": "basic", "topics": ["mat-zbir-razlika-i-proizvod-polinoma", "mat-stepen-s-prirodnim-izloziocem"]},
+    {"task": 5, "area": "geometrija", "level": "basic", "topics": ["mat-povrsina-kvadrata-i-pravougaonika", "mat-obim-po-obrascu", "mat-osobine-pravougaonika-i-kvadrata"]},
+    {"task": 6, "area": "geometrija", "level": "basic", "topics": ["mat-povrsina-i-zapremina-kvadra-i-kocke"]},
+    {"task": 7, "area": "geometrija", "level": "basic", "topics": ["mat-podudarne-figure"]},
+    {"task": 8, "area": "merenje", "level": "basic", "topics": ["mat-jedinice-mase", "mat-pismeno-deljenje"]},
+    {"task": 9, "area": "podaci", "level": "basic", "topics": ["mat-koordinatni-sistem"]},
+    {"task": 10, "area": "brojevi", "level": "medium", "topics": ["mat-izraz-sa-racionalnim-brojevima", "mat-suprotan-broj-apsolutna-reciprocna"]},
+    {"task": 11, "area": "algebra", "level": "medium", "topics": ["mat-sistem-dve-linearne-jednacine"]},
+    {"task": 12, "area": "algebra", "level": "medium", "topics": ["mat-linearna-jednacina-sa-jednom-nepoznatom", "mat-proporcija"]},
+    {"task": 13, "area": "geometrija", "level": "medium", "topics": ["mat-susedni-uporedni-unakrsni-uglovi", "mat-sabiranje-i-oduzimanje-uglova"]},
+    {"task": 14, "area": "geometrija", "level": "medium", "topics": ["mat-pitagorina-teorema", "mat-obim-figure"]},
+    {"task": 15, "area": "merenje", "level": "medium", "topics": ["mat-zadaci-izrazom-jednacinom-ili-nejednacinom", "mat-pismeno-mnozenje"]},
+    {"task": 16, "area": "podaci", "level": "medium", "topics": ["mat-aritmeticka-sredina"]},
+    {"task": 17, "area": "brojevi", "level": "advanced", "topics": ["mat-izraz-sa-realnim-brojevima", "mat-kvadratni-koren", "mat-stepen-s-prirodnim-izloziocem"]},
+    {"task": 18, "area": "algebra", "level": "advanced", "topics": ["mat-linearna-jednacina-sa-jednom-nepoznatom", "mat-skupovi-unija-presek-razlika"]},
+    {"task": 19, "area": "geometrija", "level": "advanced", "topics": ["mat-pitagorina-teorema", "mat-povrsina-paralelograma-trougla-i-trapeza", "mat-jednakokraki-i-jednakostranicni-trougao"]},
+    {"task": 20, "area": "geometrija", "level": "advanced", "topics": ["mat-kupa", "mat-obim-kruga-i-duzina-luka", "mat-pitagorina-teorema"]}
+  ]
+}

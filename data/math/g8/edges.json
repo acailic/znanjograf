@@ -213,7 +213,7 @@
     "topic": "mat-zadaci-sa-telima",
     "requires": "mat-mreza-i-povrsina-prave-prizme",
     "strength": "soft",
-    "reason": "U trećem zadatku prizma ulazi samo s plohom, obimom osnove puta visinom, a u četvrtom samo zapreminom po osnovnoj formuli, pa standardni zadaci te teme (petougao sa slikom i mreža od kvadrata i pravougaonika) nisu potrebni."
+    "reason": "Mreža i površina prave prizme pomaže u trećem zadatku, gde kula ulazi samo plohom $24 \\cdot 10 = 240\\text{ cm}^2$ kao u osnovnom zadatku te teme, ali u četvrtom zadatku prizma ulazi samo zapreminom, koju ta tema ne proverava, pa njeni standardni zadaci (petougao sa slike, mreža kutije s kvadratnom osnovom) nisu potrebni."
   },
   {
     "topic": "mat-zadaci-sa-telima",

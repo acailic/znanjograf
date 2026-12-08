@@ -1619,9 +1619,9 @@
     "topic": "mat-zadaci-sa-telima",
     "level": "standard",
     "type": "numeric",
-    "prompt": "Pera pravi prizmu osnove $6\\text{ cm} \\times 6\\text{ cm}$ i visine $10\\text{ cm}$, s krovom od pravilne četvorostrane piramide iste osnove i apoteme $5\\text{ cm}$; pored nje valjak obima osnove $31{,}4\\text{ cm}$ i visine $12\\text{ cm}$, s krovom od kupe istog poluprečnika i visine $12\\text{ cm}$; i loptu prečnika $6\\text{ cm}$. Kolika je ukupna zapremina u litrima? Uzmi $\\pi \\approx 3{,}14$.",
-    "answer": "1.77704",
-    "check": "(/ (+ 360 48 942 314 113.04) 1000)",
-    "explanation": "Zapremina prizme je $360\\text{ cm}^3$. Piramida ima visinu $\\sqrt{5^2-3^2}=4$ i zapreminu $48\\text{ cm}^3$. Valjak ima poluprečnik $31{,}4:6{,}28=5$ i zapreminu $942\\text{ cm}^3$; kupa istog poluprečnika i visine ima zapreminu $314\\text{ cm}^3$. Lopta ima poluprečnik $3$ i zapreminu $113{,}04\\text{ cm}^3$. Zbir je $1777{,}04\\text{ cm}^3$, odnosno $1{,}77704\\text{ l}$."
+    "prompt": "Pera pravi prizmu osnove $6\\text{ cm} \\times 6\\text{ cm}$ i visine $10\\text{ cm}$, s krovom od pravilne četvorostrane piramide iste osnove i apoteme $5\\text{ cm}$; pored nje valjak obima osnove $31{,}4\\text{ cm}$ i visine $12\\text{ cm}$, s krovom od kupe istog poluprečnika i visine $12\\text{ cm}$; i loptu prečnika $6\\text{ cm}$. Kolika je ukupna zapremina u $\\text{cm}^3$? Za $\\pi$ uzmi $3{,}14$.",
+    "answer": "1777.04",
+    "check": "(+ 360 48 942 314 113.04)",
+    "explanation": "Zapremina prizme je $360\\text{ cm}^3$. Piramida ima visinu $\\sqrt{5^2-3^2}=4$ i zapreminu $48\\text{ cm}^3$. Valjak ima poluprečnik $31{,}4:6{,}28=5$ i zapreminu $942\\text{ cm}^3$; kupa istog poluprečnika i visine ima zapreminu $314\\text{ cm}^3$. Lopta ima poluprečnik $3$ i zapreminu $113{,}04\\text{ cm}^3$. Zbir je $1777{,}04\\text{ cm}^3$."
   }
 ]

@@ -95,6 +95,14 @@ test("(f) obrazac za povratnu informaciju ne piše ništa u localStorage, a veza
   expect(await storageEntries(page)).toEqual(before); // opening the form writes nothing
   await expect(panel.locator("a")).toHaveCount(0); // and no link exists before a submit click
 
+  // The owner's mail is the first channel (O4): its button is there from the start and,
+  // like the issue form, builds nothing and leaves no link until it is clicked. The click
+  // itself is not driven here - it would hand the address to the mail program.
+  const mail = panel.getByRole("button", { name: s["feedback.form.submit.mail"] });
+  await expect(mail).toBeVisible();
+  await expect(mail).toHaveAttribute("value", "mailto");
+  await expect(page.locator("a[href^='mailto:']")).toHaveCount(0);
+
   const submit = panel.getByRole("button", { name: s["feedback.form.submit"] });
   // The two required questions stand guard: without them the form stays and says so.
   await submit.click();

@@ -148,6 +148,7 @@ test("the feedback form names every control and takes the focus when it opens", 
   assert.match(wiring, /open\.focus\(\)/, "closing it gives the focus back to the button");
   assert.match(wiring, /input\[name=zg-feedback-role\]"\)\)\?\.focus\(\)/, "an incomplete form focuses the answer it waits for");
   assert.match(wiring, /feedback\.form\.failed/, "a submit that opens nothing says so in the status note");
+  assert.match(wiring, /event\.submitter/, "the button that was pressed names the channel the link is built for");
 });
 
 test("the exam preparation page names its areas, its plan days and its own state", () => {

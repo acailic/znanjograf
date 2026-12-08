@@ -1,8 +1,9 @@
 // site/js/ui/feedback.js - povratna informacija bez backenda (ideja C): a short
-// summary of a diagnosis result the reader sends with one click to the project's
-// GitHub issue form. Like report.js, the core is pure string building; only
-// wireFeedback touches the page, and it writes nothing anywhere - the link is
-// built on the submit click alone, and opening it leaves the browser.
+// summary of a diagnosis result the reader sends with one click, in a mail to the
+// owner or through the project's public GitHub issue form. Like report.js, the core
+// is pure string building; only wireFeedback touches the page, and it writes nothing
+// anywhere - the link is built on the submit click alone; opening it starts the mail
+// program or leaves the browser for the issue form.
 //
 // What the summary may say (decision C1 of the plan): the grade, the scope, the
 // question count, the directly verified and inferred counts, the root topic ids
@@ -18,11 +19,11 @@ import { ISSUES_NEW } from "./report.js";
 
 const TEMPLATE = "povratna-informacija.yml";
 
-// Plan decision O4 names mailto: to the owner as the first channel and a GitHub issue
-// as the second. No address is recorded in the repository yet, so while this constant
-// is empty feedbackHref returns "" for the mailto channel and the page offers only the
-// GitHub form. Recording the address here turns the mailto channel on.
-const MAILTO = "";
+// Plan decision O4 names mailto: to the owner as the first channel (private) and a GitHub
+// issue as the second (public). The owner recorded the address on 2026-12-08, so the form
+// offers both buttons. An empty constant turns the mail channel off again: feedbackHref
+// then returns "" for it and the page offers only the GitHub form.
+const MAILTO = "uddspring@gmail.com";
 
 // The longest address each channel opens, counted after encoding, because that is what
 // the receiver measures: mail clients refuse a mailto: link past roughly two thousand
@@ -146,19 +147,28 @@ function fit(entries, budget) {
  * povratna-informacija.yml: `text` goes into its `summary` field, and every
  * entry of `fields` (role, agrees, comment, log) into the field of the same id; a
  * field without text is left out. The mailto channel returns "" while MAILTO is
- * empty (decision O4); with an address it folds the fields into the body.
+ * empty (decision O4); with an address it folds the fields into the body of a
+ * mail to the owner.
  */
 export function feedbackHref(text, channel = "github", fields = {}) {
   const { role, agrees, comment, log } = fields ?? {};
   const order = [["role", role], ["agrees", agrees], ["summary", text], ["comment", comment], ["log", log]];
   if (channel === "mailto") {
-    if (!MAILTO) return ""; // inactive until the owner records an address above
+    if (!MAILTO) return ""; // off while no address is recorded above
     const subject = `subject=${encodeURIComponent(t("feedback.subject"))}`;
-    const label = (key) => (key === "summary" ? "" : `${key}: `);
-    // What the body adds around the values when every field is kept: a label per field and
+    // A mail is read by the owner, so it speaks the form's own words: each question of the
+    // form names its answer, while the summary and the log already say what they are.
+    const names = { role: `${t("feedback.form.role")}: `, agrees: `${t("feedback.form.agrees")}: `, comment: `${t("feedback.mail.comment")}: ` };
+    const label = (key) => names[key] ?? "";
+    const said = (entries, value) => {
+      const key = entries.find(([option]) => option === value)?.[1];
+      return key ? t(key) : String(value ?? "");
+    };
+    const mail = [["role", said(ROLES, role)], ["agrees", said(AGREES, agrees)], ["summary", text], ["comment", comment], ["log", log]];
+    // What the body adds around the values when every field is kept: a name per field and
     // a blank line between fields. Reserving all of it keeps the cut on the safe side.
     const frame = order.reduce((sum, [key]) => sum + encodedLength(label(key)), 0) + encodedLength("\n\n") * (order.length - 1);
-    const parts = fit(order, LIMITS.mailto - `mailto:${MAILTO}?${subject}&body=`.length - frame);
+    const parts = fit(mail, LIMITS.mailto - `mailto:${MAILTO}?${subject}&body=`.length - frame);
     const body = parts.map(([key, value]) => `${label(key)}${value}`).join("\n\n");
     return `mailto:${MAILTO}?${subject}&body=${encodeURIComponent(body)}`;
   }
@@ -176,6 +186,12 @@ export function feedbackButtonMarkup() {
   return `<button type="button" class="zg-btn zg-btn-secondary" data-zg-feedback-open aria-controls="zg-feedback-panel" aria-expanded="false">${esc(t("feedback.open"))}</button>`;
 }
 
+/** The submit buttons in the order of decision O4: the owner's mail first, the public issue second; only the issue while no address is recorded. */
+function feedbackSubmitMarkup() {
+  const issue = `<button type="submit" class="zg-btn ${MAILTO ? "zg-btn-secondary" : "zg-btn-primary"}" value="github">${esc(t("feedback.form.submit"))}</button>`;
+  return MAILTO ? `<button type="submit" class="zg-btn zg-btn-primary" value="mailto">${esc(t("feedback.form.submit.mail"))}</button>\n      ${issue}` : issue;
+}
+
 /**
  * The inline form: who is writing, whether the result agrees with what you know
  * about the child, an optional comment, and the answer-log checkbox, off by
@@ -186,7 +202,7 @@ export function feedbackPanelMarkup() {
     entries.map(([value, key]) => `<label class="zg-radio"><input type="radio" name="${name}" value="${esc(value)}"><span class="zg-radio-text">${esc(t(key))}</span></label>`).join("");
   return `<section class="zg-card zg-feedback-panel" id="zg-feedback-panel" data-zg-feedback-panel hidden aria-labelledby="zg-feedback-title">
   <h2 class="zg-subtitle" id="zg-feedback-title" data-zg-focus tabindex="-1">${esc(t("feedback.panel.title"))}</h2>
-  <p class="zg-hint">${esc(t("feedback.panel.text"))}</p>
+  <p class="zg-hint">${esc(t(MAILTO ? "feedback.panel.text" : "feedback.panel.text.issue"))}</p>
   <form data-zg-feedback-form novalidate>
     <fieldset class="zg-fieldset">
       <legend>${esc(t("feedback.form.role"))}</legend>
@@ -204,19 +220,25 @@ export function feedbackPanelMarkup() {
     <p class="zg-hint">${esc(t("feedback.form.log.hint"))}</p>
     <p class="zg-note zg-note-warn" role="status" data-zg-feedback-required hidden></p>
     <div class="zg-actions">
-      <button type="submit" class="zg-btn zg-btn-primary">${esc(t("feedback.form.submit"))}</button>
+      ${feedbackSubmitMarkup()}
       <button type="button" class="zg-btn zg-btn-quiet" data-zg-feedback-cancel>${esc(t("feedback.form.cancel"))}</button>
     </div>
   </form>
 </section>`;
 }
 
-/** Opens `url` in a new tab the way the JSON export opens a download: a link that clicks itself. */
+/**
+ * Opens `url` the way the JSON export opens a download: a link that clicks itself. A web
+ * address goes to a new tab; a mail address starts the mail program and leaves the page
+ * where it is, so the result stays on the screen while the mail is written.
+ */
 function openInNewTab(url) {
   const link = document.createElement("a");
   link.href = url;
-  link.target = "_blank";
-  link.rel = "noopener noreferrer";
+  if (/^https?:/i.test(url)) {
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+  }
   document.body.append(link);
   link.click();
   link.remove();
@@ -224,9 +246,9 @@ function openInNewTab(url) {
 
 /**
  * Wires the button and the panel that mountResult drew. `build(values)` is the
- * page's callback: it makes the address from {role, agrees, comment, withLog}
- * and returns a string (or "" when there is nothing to open). Nothing here
- * writes to storage - the only effect of a submit is the new tab.
+ * page's callback: it makes the address from {role, agrees, comment, withLog,
+ * channel} and returns a string (or "" when there is nothing to open). Nothing here
+ * writes to storage - the only effect of a submit is the new tab or the mail program.
  */
 export function wireFeedback(root, build) {
   const open = root?.querySelector?.("[data-zg-feedback-open]");
@@ -257,6 +279,10 @@ export function wireFeedback(root, build) {
       (role ?? agrees ?? form.querySelector("input[name=zg-feedback-role]"))?.focus();
       return;
     }
+    // The button that was pressed names the channel; a submit by keyboard takes the form's
+    // first submit button, which is the owner's mail.
+    const pressed = event.submitter ?? form.querySelector('button[type="submit"]');
+    const channel = pressed?.value === "mailto" ? "mailto" : "github";
     let url = "";
     try {
       url = build({
@@ -264,6 +290,7 @@ export function wireFeedback(root, build) {
         agrees: agrees.value,
         comment: form.querySelector("[data-zg-feedback-comment]")?.value ?? "",
         withLog: form.querySelector("[data-zg-feedback-log]")?.checked === true,
+        channel,
       });
     } catch (error) {
       console.error(error);

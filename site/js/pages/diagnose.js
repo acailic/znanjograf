@@ -645,10 +645,11 @@ function pauseScreen(session, asked) {
 
 /**
  * The address the feedback form's submit click opens: the summary of this result,
- * with the form's answers as the fields of the issue template. Built here, on the
- * click alone - opening the form builds nothing and writes nothing.
+ * with the form's answers as the fields of the issue template or of the mail to the
+ * owner - whichever button was pressed (`channel`). Built here, on the click alone
+ * - opening the form builds nothing and writes nothing.
  */
-function buildFeedbackLink(session, summary, { role, agrees, comment, withLog }) {
+function buildFeedbackLink(session, summary, { role, agrees, comment, withLog, channel }) {
   const text = feedbackSummary(summary, index, {
     scope: session.scope,
     log: session.log,
@@ -657,7 +658,7 @@ function buildFeedbackLink(session, summary, { role, agrees, comment, withLog })
     scopeLabel: scopeLabel(session.scope),
   });
   const log = withLog ? feedbackLog(session.scope, session.log) : "";
-  return feedbackHref(text, "github", { role, agrees, comment, log });
+  return feedbackHref(text, channel, { role, agrees, comment, log });
 }
 
 function brokenLink() {

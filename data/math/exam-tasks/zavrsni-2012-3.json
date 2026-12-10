@@ -1,0 +1,28 @@
+{
+  "exam": "zavrsni-2027",
+  "year": 2012,
+  "test": "redovni-3",
+  "source": "https://ceo.edu.rs/wp-content/uploads/publikacije/zavrsni/testovi%20na%20srpskom/Matematika%203%202012.pdf",
+  "tasks": [
+    {"task": 1, "area": "brojevi", "level": "basic", "topics": ["mat-decimalni-zapis-razlomka"]},
+    {"task": 2, "area": "brojevi", "level": "basic", "topics": ["mat-mnozenje-decimalnih-brojeva", "mat-sabiranje-decimalnih-brojeva"]},
+    {"task": 3, "area": "brojevi", "level": "medium", "topics": ["mat-racionalni-brojevi", "mat-decimalni-zapis-razlomka", "mat-mesoviti-broj"]},
+    {"task": 4, "area": "brojevi", "level": "advanced", "topics": ["mat-deljenje-decimalnih-brojeva", "mat-izraz-sa-racionalnim-brojevima"]},
+    {"task": 5, "area": "algebra", "level": "basic", "topics": ["mat-jednacina-i-nejednacina-u-q", "mat-sabiranje-i-oduzimanje-racionalnih-brojeva"]},
+    {"task": 6, "area": "algebra", "level": "basic", "topics": ["mat-stepen-s-prirodnim-izloziocem"]},
+    {"task": 7, "area": "algebra", "level": "medium", "topics": ["mat-zbir-razlika-i-proizvod-polinoma"]},
+    {"task": 8, "area": "algebra", "level": "advanced", "topics": ["mat-linearna-funkcija", "mat-sistem-dve-linearne-jednacine"]},
+    {"task": 9, "area": "geometrija", "level": "basic", "topics": ["mat-pitagorina-teorema"]},
+    {"task": 10, "area": "geometrija", "level": "basic", "topics": ["mat-zadaci-sa-telima", "mat-povrsina-i-zapremina-kvadra-i-kocke"]},
+    {"task": 11, "area": "geometrija", "level": "advanced", "topics": ["mat-kupa", "mat-valjak", "mat-lopta-i-sfera"]},
+    {"task": 12, "area": "geometrija", "level": "medium", "topics": ["mat-povrsina-paralelograma-trougla-i-trapeza", "mat-srednja-linija-trougla-i-trapeza", "mat-pitagorina-teorema"]},
+    {"task": 13, "area": "merenje", "level": "basic", "topics": ["mat-uporedjivanje-velicina", "mat-jedinice-povrsine"]},
+    {"task": 14, "area": "merenje", "level": "basic", "topics": ["mat-jedinice-duzine-mm-i-km", "mat-jedinice-mase", "mat-jedinice-vremena"]},
+    {"task": 15, "area": "merenje", "level": "medium", "topics": ["mat-zaokruzivanje-i-greska"]},
+    {"task": 16, "area": "merenje", "level": "advanced", "topics": ["mat-jedinice-zapremine", "mat-citanje-tabele-i-grafikona", "mat-pismeno-sabiranje-do-milion"]},
+    {"task": 17, "area": "podaci", "level": "basic", "topics": ["mat-koordinatni-sistem"]},
+    {"task": 18, "area": "podaci", "level": "basic", "topics": ["mat-citanje-tabele-i-grafikona"]},
+    {"task": 19, "area": "podaci", "level": "medium", "topics": ["mat-srednja-vrednost-medijana-i-mod"]},
+    {"task": 20, "area": "podaci", "level": "medium", "topics": ["mat-procenat-velicine", "mat-pismeno-oduzimanje-do-milion"]}
+  ]
+}

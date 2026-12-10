@@ -1,0 +1,28 @@
+{
+  "exam": "zavrsni-2027",
+  "year": 2012,
+  "test": "redovni-2",
+  "source": "https://ceo.edu.rs/wp-content/uploads/publikacije/zavrsni/testovi%20na%20srpskom/Matematika%202%202012.pdf",
+  "tasks": [
+    {"task": 1, "area": "brojevi", "level": "basic", "topics": ["mat-racionalni-brojevi"]},
+    {"task": 2, "area": "brojevi", "level": "basic", "topics": ["mat-izraz-sa-racionalnim-brojevima", "mat-mnozenje-i-deljenje-razlomaka", "mat-sabiranje-i-oduzimanje-racionalnih-brojeva"]},
+    {"task": 3, "area": "brojevi", "level": "medium", "topics": ["mat-deljivost-po-zbiru-cifara"]},
+    {"task": 4, "area": "brojevi", "level": "advanced", "topics": ["mat-izraz-sa-racionalnim-brojevima", "mat-sabiranje-i-oduzimanje-racionalnih-brojeva", "mat-mnozenje-i-deljenje-razlomaka"]},
+    {"task": 5, "area": "algebra", "level": "basic", "topics": ["mat-jednacina-i-nejednacina-u-q"]},
+    {"task": 6, "area": "algebra", "level": "basic", "topics": ["mat-stepen-s-prirodnim-izloziocem", "mat-izraz-sa-realnim-brojevima"]},
+    {"task": 7, "area": "algebra", "level": "medium", "topics": ["mat-direktna-proporcionalnost", "mat-mnozenje-decimalnih-brojeva"]},
+    {"task": 8, "area": "algebra", "level": "advanced", "topics": ["mat-zadaci-linearnom-jednacinom-ili-nejednacinom", "mat-sistem-dve-linearne-jednacine"]},
+    {"task": 9, "area": "geometrija", "level": "basic", "topics": ["mat-povrsina-kruga-isecka-i-prstena", "mat-mnozenje-decimalnih-brojeva"]},
+    {"task": 10, "area": "geometrija", "level": "basic", "topics": ["mat-mreza-i-povrsina-prave-prizme", "mat-povrsina-kvadrata-i-pravougaonika"]},
+    {"task": 11, "area": "geometrija", "level": "advanced", "topics": ["mat-uglovi-trougla", "mat-susedni-uporedni-unakrsni-uglovi"]},
+    {"task": 12, "area": "geometrija", "level": "medium", "topics": ["mat-mreza-i-povrsina-prave-prizme", "mat-zapremina-prave-prizme", "mat-pitagorina-teorema"]},
+    {"task": 13, "area": "merenje", "level": "basic", "topics": ["mat-uporedjivanje-velicina", "mat-jedinice-mase", "mat-jedinice-povrsine"]},
+    {"task": 14, "area": "merenje", "level": "basic", "topics": ["mat-zadaci-izrazom-jednacinom-ili-nejednacinom", "mat-sastavljanje-novca"]},
+    {"task": 15, "area": "merenje", "level": "medium", "topics": ["mat-zaokruzivanje-i-greska", "mat-visestruke-dekadne-jedinice"]},
+    {"task": 16, "area": "merenje", "level": "advanced", "topics": ["mat-jedinice-povrsine", "mat-jedinice-mase", "mat-direktna-proporcionalnost"]},
+    {"task": 17, "area": "podaci", "level": "basic", "topics": ["mat-procenat-velicine"]},
+    {"task": 18, "area": "podaci", "level": "basic", "topics": ["mat-citanje-tabele-i-grafikona"]},
+    {"task": 19, "area": "podaci", "level": "medium", "topics": ["mat-aritmeticka-sredina", "mat-deljenje-decimalnih-brojeva"]},
+    {"task": 20, "area": "podaci", "level": "medium", "topics": ["mat-citanje-tabele-i-grafikona", "mat-pismeno-oduzimanje-do-milion"]}
+  ]
+}

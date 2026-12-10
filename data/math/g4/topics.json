@@ -41,6 +41,46 @@
     ]
   },
   {
+    "id": "mat-pismeno-sabiranje-do-milion",
+    "grade": 4,
+    "area": "numbers",
+    "unit": "Brojevi",
+    "kind": "procedure",
+    "name": "Pismeno sabiranje do milion",
+    "summary": "Pismeno sabiranje brojeva od četiri do šest cifara: stupci se saberu od jedinica ka višim mestima, a zbir od deset prelazi na sledeće mesto, i preko nule ($39895 + 30215 = 70110$). Postupak je isti kao do $1000$, ali ima više mesta, pa se prenošenje može nastaviti kroz nekoliko stupaca zaredom.",
+    "mastery": [
+      "pismeno sabere brojeve do milion stupac po stupac s prenošenjem",
+      "sabere pismeno tri broja do milion, s prenošenjem kroz više mesta i preko nule"
+    ],
+    "curriculum": [
+      {
+        "edition": "g4-2026",
+        "outcome": "g4-2026-003",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-pismeno-oduzimanje-do-milion",
+    "grade": 4,
+    "area": "numbers",
+    "unit": "Brojevi",
+    "kind": "procedure",
+    "name": "Pismeno oduzimanje do milion",
+    "summary": "Pismeno oduzimanje brojeva od četiri do šest cifara: stupci se oduzimaju od jedinica ka višim mestima, a kad je cifra umanjenika manja od cifre umanjioca, pozajmi se desetica od sledećeg mesta, i preko nule ($40503 - 23847 = 16656$). Razlika se proverava sabiranjem razlike i umanjioca: $16656 + 23847 = 40503$.",
+    "mastery": [
+      "pismeno oduzme brojeve do milion stupac po stupac s pozajmicom",
+      "pozajmi preko nule i proveri razliku sabiranjem razlike i umanjioca"
+    ],
+    "curriculum": [
+      {
+        "edition": "g4-2026",
+        "outcome": "g4-2026-003",
+        "match": "partial"
+      }
+    ]
+  },
+  {
     "id": "mat-pismeno-mnozenje",
     "grade": 4,
     "area": "numbers",

@@ -37,6 +37,12 @@ Fajl `_work/ispit/pregled-<godina>.json` je JSON lista s po jednim objektom za s
 
 Jedan zadatak dobija jednu presudu, i to prvu koja važi ovim redom: `OBLAST`, `NIVO`, `TEMA`, `SPOREDNE`, `MAPA`, `OK`. Polja koja presuda ne traži izostavi. Id-jevi tema moraju postojati u `data/math/g<R>/topics.json`.
 
+## Paralelne forme 2011–2013
+
+Za 2011–2013. arhiva nosi po tri do četiri paralelne forme istog junskog testa. Forma 1 stoji u `zavrsni-<godina>.json`; ostale su u `zavrsni-<godina>-<n>.json` s `test: "redovni-<n>"`, a u težine na sajtu ne ulaze. Za oblik `<n>` čitaš `_work/ispit/pdf/zi<godina>-test<n>.txt` i ključ `zi<godina>-kljuc<n>` (za ključ bez tekstualnog sloja čitaš stranicu PDF-a), a presude upisuješ u `_work/ispit/pregled-<godina>-<n>.json`. Tabela specifikacije je zajednička svim formama godine.
+
+Obrasci koordinatora (blizanci, izbor jedinice, funkcija, kurs, više od dve operacije) stoje na kraju uputstva za mapere; presuda `NIVO` na formama ne menja nivo, jer je on prenet iz zajedničke tabele specifikacije.
+
 ## Red rada
 
 Idi zadatak po zadatak. Prvo pročitaj zadatak i ključ, pa sam odluči koju bi temu izabrao, i tek onda pogledaj mapiranje. Upiši fajl posle prvih nekoliko zadataka i dopunjuj ga. Na kraju proveri da je ispravan JSON i da ima tačno onoliko objekata koliko zadataka ima u fajlu godine.

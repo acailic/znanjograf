@@ -44,7 +44,11 @@
         "mat-mesna-vrednost-u-decimalnom-zapisu",
         "mat-zadaci-izraz-jednacina-nejednacina",
         "mat-mesoviti-broj",
-        "mat-apsolutna-vrednost"
+        "mat-apsolutna-vrednost",
+        "mat-mnozenje-decimalnih-brojeva",
+        "mat-deljenje-decimalnih-brojeva",
+        "mat-povrsina-kruga-isecka-i-prstena",
+        "mat-direktna-proporcionalnost"
       ]
     },
     {
@@ -78,7 +82,8 @@
         "mat-izraz-sa-realnim-brojevima",
         "mat-linearna-jednacina-sa-jednom-nepoznatom",
         "mat-grafik-funkcije-y-kx",
-        "mat-obrnuta-proporcionalnost"
+        "mat-obrnuta-proporcionalnost",
+        "mat-kvadrat-racionalnog-broja"
       ]
     },
     {
@@ -115,7 +120,9 @@
         "mat-povrsina-kvadrata-i-pravougaonika",
         "mat-obim-po-obrascu",
         "mat-krug-tangenta-i-tetiva",
-        "mat-cetvorougao-i-zbir-uglova"
+        "mat-cetvorougao-i-zbir-uglova",
+        "mat-mreza-i-povrsina-piramide",
+        "mat-mreza-i-povrsina-prave-prizme"
       ]
     },
     {
@@ -141,7 +148,11 @@
         "mat-zadaci-izrazom-jednacinom-ili-nejednacinom",
         "mat-uporedjivanje-velicina",
         "mat-merenje-ugla-i-crtanje-ugla",
-        "mat-priblizna-vrednost-i-greska"
+        "mat-priblizna-vrednost-i-greska",
+        "mat-zadaci-sa-telima",
+        "mat-visestruke-dekadne-jedinice",
+        "mat-pismeno-deljenje",
+        "mat-mnozenje-decimalnih-brojeva"
       ]
     },
     {

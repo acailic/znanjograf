@@ -186,21 +186,41 @@ def _carries_marker(path: Path) -> bool:
         return True  # the caller reads the file again and reports why it cannot
 
 
+def _year_span(years: list[int]) -> str:
+    """``2011–2013`` for the years parallel forms came from; a single year stands alone."""
+    years = sorted(set(years))
+    if not years:
+        return ""
+    return str(years[0]) if len(years) == 1 else f"{years[0]}–{years[-1]}"
+
+
 def exam_tasks_line(corpus: Corpus) -> str:
     """The „Ispitni zadaci“ line of ``zg report``: how many years are mapped and how many tasks.
 
-    Empty while no exam-task file is in the corpus, so the command prints nothing
-    it cannot back with data.
+    A year counts once, however many forms of its test are mapped. The tasks are those of the
+    regular (June) tests, the ones the site weighs; the parallel forms of the same tests
+    (variant ``redovni-N``) follow in a clause of their own, so the line never suggests
+    they weigh. Empty while no exam-task file is in the corpus, so the command prints
+    nothing it cannot back with data.
     """
     mapped = corpus.exam_years()
     if not mapped:
         return ""
-    years = len(mapped)
-    tasks = sum(len(exam_year.tasks) for exam_year in mapped)
-    return (
-        f"Ispitni zadaci: {wording.count_word(years, 'godina', 'godine', 'godina')}, "
-        f"{wording.count_word(tasks, 'zadatak', 'zadatka', 'zadataka')} mapirano"
-    )
+    years = [exam_year.year for exam_year in mapped if isinstance(exam_year.year, int)]
+    regular = [exam_year for exam_year in mapped if exam_year.test == "redovni"]
+    tasks = sum(len(exam_year.tasks) for exam_year in regular)
+    words = [
+        f"Ispitni zadaci: {wording.count_word(len(set(years)), 'godina', 'godine', 'godina')}, ",
+        f"{wording.count_word(tasks, 'zadatak', 'zadatka', 'zadataka')} mapirano",
+    ]
+    forms = [exam_year for exam_year in mapped if exam_year.test != "redovni"]
+    if forms:
+        form_tasks = sum(len(exam_year.tasks) for exam_year in forms)
+        words.append(f", uz {wording.count_word(form_tasks, 'zadatak', 'zadatka', 'zadataka')} paralelnih formi")
+        span = _year_span([exam_year.year for exam_year in forms if isinstance(exam_year.year, int)])
+        if span:
+            words.append(f" {span}")
+    return "".join(words)
 
 
 def dumps_stats(corpus: Corpus) -> str:

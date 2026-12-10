@@ -132,7 +132,25 @@
       "url": "https://ceo.edu.rs/wp-content/uploads/publikacije/zavrsni/testovi%20na%20srpskom/Matematika%201%202011.pdf",
       "retrieved": "2026-12-10",
       "rule": "pointer",
-      "evidence": "Stranice testa iz 2011. ne nose napomenu o zabrani umnožavanja koja se nalazi na testovima Zavoda za vrednovanje kvaliteta obrazovanja i vaspitanja iz 2013. i od 2020. nadalje; test je ipak delo Zavoda, pa repozitorijum iz iste opreznosti čuva samo pokazivač: adresu testa i broj zadatka, bez teksta zadatka i bez rešenja. Arhiva za 2011. nosi i dve paralelne forme istog testa (Matematika 2 i 3), koje se ne mapiraju."
+      "evidence": "Stranice testa iz 2011. ne nose napomenu o zabrani umnožavanja koja se nalazi na testovima Zavoda za vrednovanje kvaliteta obrazovanja i vaspitanja iz 2013. i od 2020. nadalje; test je ipak delo Zavoda, pa repozitorijum iz iste opreznosti čuva samo pokazivač: adresu testa i broj zadatka, bez teksta zadatka i bez rešenja. Arhiva za 2011. nosi i dve paralelne forme istog testa (Matematika 2 i 3); mapirane su kao varijante `redovni-2` i dalje, ali ne ulaze u učestanost tema na sajtu, koja broji samo prvu formu."
+    },
+    {
+      "exam": "zavrsni",
+      "year": 2011,
+      "test": "redovni-2",
+      "url": "https://ceo.edu.rs/wp-content/uploads/publikacije/zavrsni/testovi%20na%20srpskom/Matematika%202%202011.pdf",
+      "retrieved": "2026-12-10",
+      "rule": "pointer",
+      "evidence": "Stranice testa iz 2011. ne nose napomenu o zabrani umnožavanja koja se nalazi na testovima Zavoda za vrednovanje kvaliteta obrazovanja i vaspitanja iz 2013. i od 2020. nadalje; test je ipak delo Zavoda, pa repozitorijum iz iste opreznosti čuva samo pokazivač: adresu testa i broj zadatka, bez teksta zadatka i bez rešenja. Ovo je paralelna forma 2 od tri istog testa iz 2011. godine; mapirana je radi potpunosti, ali ne ulazi u učestanost tema na sajtu, koja broji samo prvu formu."
+    },
+    {
+      "exam": "zavrsni",
+      "year": 2011,
+      "test": "redovni-3",
+      "url": "https://ceo.edu.rs/wp-content/uploads/publikacije/zavrsni/testovi%20na%20srpskom/Matematika%203%202011.pdf",
+      "retrieved": "2026-12-10",
+      "rule": "pointer",
+      "evidence": "Stranice testa iz 2011. ne nose napomenu o zabrani umnožavanja koja se nalazi na testovima Zavoda za vrednovanje kvaliteta obrazovanja i vaspitanja iz 2013. i od 2020. nadalje; test je ipak delo Zavoda, pa repozitorijum iz iste opreznosti čuva samo pokazivač: adresu testa i broj zadatka, bez teksta zadatka i bez rešenja. Ovo je paralelna forma 3 od tri istog testa iz 2011. godine; mapirana je radi potpunosti, ali ne ulazi u učestanost tema na sajtu, koja broji samo prvu formu."
     },
     {
       "exam": "zavrsni",
@@ -141,7 +159,25 @@
       "url": "https://ceo.edu.rs/wp-content/uploads/publikacije/zavrsni/testovi%20na%20srpskom/Matematika%201%202012.pdf",
       "retrieved": "2026-12-10",
       "rule": "pointer",
-      "evidence": "Stranice testa iz 2012. ne nose napomenu o zabrani umnožavanja koja se nalazi na testovima Zavoda za vrednovanje kvaliteta obrazovanja i vaspitanja iz 2013. i od 2020. nadalje; test je ipak delo Zavoda, pa repozitorijum iz iste opreznosti čuva samo pokazivač: adresu testa i broj zadatka, bez teksta zadatka i bez rešenja. Arhiva za 2012. nosi i dve paralelne forme istog testa (Matematika 2 i 3), koje se ne mapiraju."
+      "evidence": "Stranice testa iz 2012. ne nose napomenu o zabrani umnožavanja koja se nalazi na testovima Zavoda za vrednovanje kvaliteta obrazovanja i vaspitanja iz 2013. i od 2020. nadalje; test je ipak delo Zavoda, pa repozitorijum iz iste opreznosti čuva samo pokazivač: adresu testa i broj zadatka, bez teksta zadatka i bez rešenja. Arhiva za 2012. nosi i dve paralelne forme istog testa (Matematika 2 i 3); mapirane su kao varijante `redovni-2` i dalje, ali ne ulaze u učestanost tema na sajtu, koja broji samo prvu formu."
+    },
+    {
+      "exam": "zavrsni",
+      "year": 2012,
+      "test": "redovni-2",
+      "url": "https://ceo.edu.rs/wp-content/uploads/publikacije/zavrsni/testovi%20na%20srpskom/Matematika%202%202012.pdf",
+      "retrieved": "2026-12-10",
+      "rule": "pointer",
+      "evidence": "Stranice testa iz 2012. ne nose napomenu o zabrani umnožavanja koja se nalazi na testovima Zavoda za vrednovanje kvaliteta obrazovanja i vaspitanja iz 2013. i od 2020. nadalje; test je ipak delo Zavoda, pa repozitorijum iz iste opreznosti čuva samo pokazivač: adresu testa i broj zadatka, bez teksta zadatka i bez rešenja. Ovo je paralelna forma 2 od tri istog testa iz 2012. godine; mapirana je radi potpunosti, ali ne ulazi u učestanost tema na sajtu, koja broji samo prvu formu."
+    },
+    {
+      "exam": "zavrsni",
+      "year": 2012,
+      "test": "redovni-3",
+      "url": "https://ceo.edu.rs/wp-content/uploads/publikacije/zavrsni/testovi%20na%20srpskom/Matematika%203%202012.pdf",
+      "retrieved": "2026-12-10",
+      "rule": "pointer",
+      "evidence": "Stranice testa iz 2012. ne nose napomenu o zabrani umnožavanja koja se nalazi na testovima Zavoda za vrednovanje kvaliteta obrazovanja i vaspitanja iz 2013. i od 2020. nadalje; test je ipak delo Zavoda, pa repozitorijum iz iste opreznosti čuva samo pokazivač: adresu testa i broj zadatka, bez teksta zadatka i bez rešenja. Ovo je paralelna forma 3 od tri istog testa iz 2012. godine; mapirana je radi potpunosti, ali ne ulazi u učestanost tema na sajtu, koja broji samo prvu formu."
     },
     {
       "exam": "zavrsni",
@@ -150,7 +186,34 @@
       "url": "https://ceo.edu.rs/wp-content/uploads/publikacije/zavrsni/testovi%20na%20srpskom/Matematika%201%202013.pdf",
       "retrieved": "2026-12-10",
       "rule": "pointer",
-      "evidence": "Na prvoj strani testa iz 2013. Zavod za vrednovanje kvaliteta obrazovanja i vaspitanja navodi da se test i njegovi delovi ne smeju umnožavati ni javno objavljivati bez njegove saglasnosti, pa repozitorijum čuva samo pokazivač: adresu testa i broj zadatka, bez teksta zadatka i bez rešenja. Arhiva za 2013. nosi i tri paralelne forme istog testa (Matematika 2, 3 i 4), koje se ne mapiraju."
+      "evidence": "Na prvoj strani testa iz 2013. Zavod za vrednovanje kvaliteta obrazovanja i vaspitanja navodi da se test i njegovi delovi ne smeju umnožavati ni javno objavljivati bez njegove saglasnosti, pa repozitorijum čuva samo pokazivač: adresu testa i broj zadatka, bez teksta zadatka i bez rešenja. Arhiva za 2013. nosi i tri paralelne forme istog testa (Matematika 2, 3 i 4); mapirane su kao varijante `redovni-2` i dalje, ali ne ulaze u učestanost tema na sajtu, koja broji samo prvu formu."
+    },
+    {
+      "exam": "zavrsni",
+      "year": 2013,
+      "test": "redovni-2",
+      "url": "https://ceo.edu.rs/wp-content/uploads/publikacije/zavrsni/testovi%20na%20srpskom/Matematika%202%202013.pdf",
+      "retrieved": "2026-12-10",
+      "rule": "pointer",
+      "evidence": "Na prvoj strani testa iz 2013. Zavod za vrednovanje kvaliteta obrazovanja i vaspitanja navodi da se test i njegovi delovi ne smeju umnožavati ni javno objavljivati bez njegove saglasnosti, pa repozitorijum čuva samo pokazivač: adresu testa i broj zadatka, bez teksta zadatka i bez rešenja. Ovo je paralelna forma 2 od četiri istog testa iz 2013. godine; mapirana je radi potpunosti, ali ne ulazi u učestanost tema na sajtu, koja broji samo prvu formu."
+    },
+    {
+      "exam": "zavrsni",
+      "year": 2013,
+      "test": "redovni-3",
+      "url": "https://ceo.edu.rs/wp-content/uploads/publikacije/zavrsni/testovi%20na%20srpskom/Matematika%203%202013.pdf",
+      "retrieved": "2026-12-10",
+      "rule": "pointer",
+      "evidence": "Na prvoj strani testa iz 2013. Zavod za vrednovanje kvaliteta obrazovanja i vaspitanja navodi da se test i njegovi delovi ne smeju umnožavati ni javno objavljivati bez njegove saglasnosti, pa repozitorijum čuva samo pokazivač: adresu testa i broj zadatka, bez teksta zadatka i bez rešenja. Ovo je paralelna forma 3 od četiri istog testa iz 2013. godine; mapirana je radi potpunosti, ali ne ulazi u učestanost tema na sajtu, koja broji samo prvu formu."
+    },
+    {
+      "exam": "zavrsni",
+      "year": 2013,
+      "test": "redovni-4",
+      "url": "https://ceo.edu.rs/wp-content/uploads/publikacije/zavrsni/testovi%20na%20srpskom/Matematika%204%202013.pdf",
+      "retrieved": "2026-12-10",
+      "rule": "pointer",
+      "evidence": "Na prvoj strani testa iz 2013. Zavod za vrednovanje kvaliteta obrazovanja i vaspitanja navodi da se test i njegovi delovi ne smeju umnožavati ni javno objavljivati bez njegove saglasnosti, pa repozitorijum čuva samo pokazivač: adresu testa i broj zadatka, bez teksta zadatka i bez rešenja. Ovo je paralelna forma 4 od četiri istog testa iz 2013. godine; mapirana je radi potpunosti, ali ne ulazi u učestanost tema na sajtu, koja broji samo prvu formu."
     },
     {
       "exam": "zavrsni",

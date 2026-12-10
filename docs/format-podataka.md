@@ -396,7 +396,7 @@ Ovaj fajl zapisuje odluku o tekstu ishoda (zašto se čuvaju kao parafraza) i sp
 | `exam_sources` | niz stavaka | jedan ispitni test po stavci (vidi odeljak 21) |
 | `exam` | tekst | vrsta ispita: za sada `zavrsni`; to nije id mape oblasti — fajl zadataka u svom polju `exam` nosi id mape (`zavrsni-2027`), a za stavku ovde ga vezuju `year`, `test` i `url` |
 | `year` | ceo broj | godina održavanja testa |
-| `test` | tekst | varijanta: `redovni` (junski rok); popravni dolazi kao nova vrednost |
+| `test` | tekst | varijanta: `redovni` (junski rok, prva forma); paralelna forma istog testa je `redovni-2`, `redovni-3` i dalje; popravni rok dolazi kao nova vrednost |
 | `rule` (u stavci) | tekst | `pointer`: u repozitorijum ulazi samo pokazivač, bez teksta zadatka |
 | `evidence` (u stavci) | tekst | zašto važi pravilo pokazivača, slobodnim tekstom |
 
@@ -839,7 +839,7 @@ znanjograf-podaci-vGGGG.MM.DD/
 
 ## 21. `math/exam/` i `math/exam-tasks/`
 
-Dva podatka o završnom ispitu: **mapa oblasti** (`data/math/exam/zavrsni-2027.json`, pravilo V13) vezuje pet zvaničnih oblasti testa za teme svih razreda, a **fajlovi zadataka** (`data/math/exam-tasks/zavrsni-<godina>.json`, pravilo V14) beleže po jedan održani test zadatak po zadatak. Fascikla `exam-tasks/` je odvojena namerno: `Corpus` čita svaki fajl iz `exam/` kao mapu oblasti.
+Dva podatka o završnom ispitu: **mapa oblasti** (`data/math/exam/zavrsni-2027.json`, pravilo V13) vezuje pet zvaničnih oblasti testa za teme svih razreda, a **fajlovi zadataka** (`data/math/exam-tasks/zavrsni-<godina>.json`, pravilo V14) beleže po jedan održani test zadatak po zadatak. Paralelna forma istog testa stoji u svom fajlu `zavrsni-<godina>-<n>.json`. Fascikla `exam-tasks/` je odvojena namerno: `Corpus` čita svaki fajl iz `exam/` kao mapu oblasti.
 
 ```json
 {
@@ -862,9 +862,9 @@ Dva podatka o završnom ispitu: **mapa oblasti** (`data/math/exam/zavrsni-2027.j
 ```
 
 - Mapi ispita polje `dates` je neobavezno: objekat „id termina“ → datum `YYYY-MM-DD`; gradnja ga prenosi u indeks, a stranica `/zavrsni/` odatle čita dan probnog ispita.
-- Fajl zadataka nosi `exam` (koja mapa ispita važi), `year` (najmanje 2011), `test` (varijanta: `redovni`), `source` (https pokazivač na test, **upisan i u `exam_sources` u `data/curriculum/sources.json`**) i `tasks`.
+- Fajl zadataka nosi `exam` (koja mapa ispita važi), `year` (najmanje 2011), `test` (varijanta: `redovni` je prva forma junskog testa, `redovni-<n>` je njegova paralelna forma `n`; jedan test, jedan fajl, `V14-test-duplicate`), `source` (https pokazivač na test, **upisan i u `exam_sources` u `data/curriculum/sources.json`**) i `tasks`.
 - Jedan zadatak: `task` (broj 1–20, jedinstven u fajlu), `area` (id oblasti iz mape ispita), `level` (`basic`/`medium`/`advanced` — nivo iz zvanične specifikacije: `MA.1.x.x` osnovni, `MA.2.x.x` srednji, `MA.3.x.x` napredni) i `topics` (1–3 postojeće teme; prva je ono što zadatak pre svega proverava i mora stajati u oblasti zadatka u mapi ispita, pravilo `V14-main-topic-area`; sporedne su teme koje rešenje stvarno koristi).
 - **U repozitorijum ne ulazi tekst zadatka** ni rešenje: samo broj, oblast, nivo, teme i pokazivač na test (odluka O3, `rule: "pointer"` u `exam_sources`). Zadaci na slikama čiji su podaci deo crteža mapirani su po oblasti i nivou iz specifikacije; brojeve ima PDF van repozitorijuma.
 - `lint` ne čita ove fajlove: nemaju tekst koji bi se proveravao.
 
-Iz tih fajlova gradnja računa deo indeksnog paketa: `examWeights` (tema → `{count, years}` — koliko je zadataka mapiranih testova tema bila glavna, prva navedena, i iz kojih godina; sporedna tema se koristi u rešenju, ali nije ono što zadatak meri, pa se ne broji) i `examAreaTasks` (oblast → prosečan broj zadataka po godini mapiranja). Oba broje samo redovne (junske, `test: redovni`) testove mapirane pod objavljenom mapom ispita, prvom po id-ju; test druge mape ili druge varijante (na primer probni) ne meša se u težine. Oba su brojevi i id-jevi, pa su istovetna u oba pisma. Motor (`buildIndex`) prima `examWeights` kao peti argument i izlazne teme oblasti (`examExits`) sortira po učestalosti opadajuće, pa po redu učenja; `/zavrsni/` iz `examAreaTasks` pokazuje koliko zadataka oblast nosi na testu, a uz temu pilulu „na testovima: N put/puta (godine)“. `zg report` ispisuje red „Ispitni zadaci: N godina, M zadataka mapirano“.
+Iz tih fajlova gradnja računa deo indeksnog paketa: `examWeights` (tema → `{count, years}` — koliko je zadataka mapiranih testova tema bila glavna, prva navedena, i iz kojih godina; sporedna tema se koristi u rešenju, ali nije ono što zadatak meri, pa se ne broji) i `examAreaTasks` (oblast → prosečan broj zadataka po godini mapiranja). Oba broje samo redovne (junske, `test: redovni`) testove mapirane pod objavljenom mapom ispita, prvom po id-ju; test druge mape ili druge varijante (na primer probni) ne meša se u težine. Oba su brojevi i id-jevi, pa su istovetna u oba pisma. Motor (`buildIndex`) prima `examWeights` kao peti argument i izlazne teme oblasti (`examExits`) sortira po učestalosti opadajuće, pa po redu učenja; `/zavrsni/` iz `examAreaTasks` pokazuje koliko zadataka oblast nosi na testu, a uz temu pilulu „na testovima: N put/puta (godine)“. `zg report` ispisuje red „Ispitni zadaci: N godina, M zadataka mapirano“, u kome je M broj zadataka redovnih testova; ako je mapirana i neka paralelna forma, red dobija klauzulu „uz K zadataka paralelnih formi <godine>“, jer te forme ne ulaze u težine.

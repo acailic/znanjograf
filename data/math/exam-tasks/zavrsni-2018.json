@@ -5,7 +5,7 @@
   "source": "https://ceo.edu.rs/wp-content/uploads/publikacije/zavrsni/ZI-2018/ZI-2018_Matematika_PDF/Matematika%20test%20ZI2018%20na%20srpskom.pdf",
   "tasks": [
     {"task": 1, "area": "brojevi", "level": "basic", "topics": ["mat-prirodni-brojevi-do-milion", "mat-mesna-vrednost-cifre"]},
-    {"task": 2, "area": "brojevi", "level": "basic", "topics": ["mat-oduzimanje-decimalnih-brojeva", "mat-sabiranje-decimalnih-brojeva", "mat-mnozenje-jednocifrenim-brojem"]},
+    {"task": 2, "area": "brojevi", "level": "basic", "topics": ["mat-oduzimanje-decimalnih-brojeva", "mat-sabiranje-decimalnih-brojeva", "mat-mnozenje-decimalnih-brojeva"]},
     {"task": 3, "area": "brojevi", "level": "basic", "topics": ["mat-grafik-funkcije-y-kx", "mat-direktna-proporcionalnost"]},
     {"task": 4, "area": "algebra", "level": "basic", "topics": ["mat-stepen-s-prirodnim-izloziocem", "mat-monomi-i-polinomi"]},
     {"task": 5, "area": "geometrija", "level": "basic", "topics": ["mat-povrsina-kvadrata-i-pravougaonika"]},

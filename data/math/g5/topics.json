@@ -769,6 +769,56 @@
     ]
   },
   {
+    "id": "mat-mnozenje-decimalnih-brojeva",
+    "grade": 5,
+    "area": "numbers",
+    "unit": "Razlomci",
+    "kind": "procedure",
+    "name": "Množenje decimalnih brojeva",
+    "summary": "Decimalni brojevi množe se kao celi brojevi, a u proizvodu se zarez piše iza onoliko cifara koliko ima decimala u oba činioca ($1{,}2 \\cdot 0{,}3 = 0{,}36$). Množenje brojem $10$, $100$ ili $1000$ pomera zarez udesno za onoliko mesta koliko nula množilac ima.",
+    "mastery": [
+      "pomnoži decimalni broj prirodnim brojem, među njima i brojem $10$, $100$ ili $1000$",
+      "pomnoži dva decimalna broja i postavi zarez u proizvodu"
+    ],
+    "curriculum": [
+      {
+        "edition": "g5-2026",
+        "outcome": "g5-2026-022",
+        "match": "partial"
+      },
+      {
+        "edition": "g5-2027",
+        "outcome": "g5-2027-099",
+        "match": "partial"
+      }
+    ]
+  },
+  {
+    "id": "mat-deljenje-decimalnih-brojeva",
+    "grade": 5,
+    "area": "numbers",
+    "unit": "Razlomci",
+    "kind": "procedure",
+    "name": "Deljenje decimalnih brojeva",
+    "summary": "Decimalni broj deli se prirodnim brojem tako što se zarez u količniku piše iznad zapisa u deljeniku ($0{,}8 : 5 = 0{,}16$). Decimalni broj deli se decimalnim brojem tako što se oba pomnože istim brojem $10$ ili $100$, pa se podele kao celi ($2{,}4 : 0{,}3 = 24 : 3$).",
+    "mastery": [
+      "podeli decimalni broj prirodnim brojem",
+      "podeli decimalni broj decimalnim brojem tako što oba pomnoži istim brojem"
+    ],
+    "curriculum": [
+      {
+        "edition": "g5-2026",
+        "outcome": "g5-2026-022",
+        "match": "partial"
+      },
+      {
+        "edition": "g5-2027",
+        "outcome": "g5-2027-099",
+        "match": "partial"
+      }
+    ]
+  },
+  {
     "id": "mat-procenat-velicine",
     "grade": 5,
     "area": "numbers",

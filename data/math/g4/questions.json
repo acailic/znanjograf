@@ -109,6 +109,86 @@
     "explanation": "Cifra $7$ mora stajati na mestu stotina. Na prvo mesto ne ide $0$, pa ide $2$, a zatim ostale cifre od najmanje ka najvećoj: $0$, $3$ i $5$. Taj broj je $20735$."
   },
   {
+    "id": "mat-pismeno-sabiranje-do-milion-q1",
+    "topic": "mat-pismeno-sabiranje-do-milion",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Izračunaj pismeno: $45327 + 52146$.",
+    "answer": "97473",
+    "check": "(+ 45327 52146)",
+    "explanation": "Jedinice: $7 + 6 = 13$, upiši $3$ i prenesi $1$. Desetice: $2 + 4 + 1 = 7$. Stotine: $3 + 1 = 4$, hiljade: $5 + 2 = 7$ i desetice hiljada: $4 + 5 = 9$. Zbir je $97473$."
+  },
+  {
+    "id": "mat-pismeno-sabiranje-do-milion-q2",
+    "topic": "mat-pismeno-sabiranje-do-milion",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Izračunaj pismeno: $29864 + 40547$.",
+    "answer": "70411",
+    "check": "(+ 29864 40547)",
+    "explanation": "Jedinice: $4 + 7 = 11$, upiši $1$ i prenesi $1$. Desetice: $6 + 4 + 1 = 11$, upiši $1$ i prenesi $1$. Stotine: $8 + 5 + 1 = 14$, upiši $4$ i prenesi $1$. Hiljade: $9 + 0 + 1 = 10$, upiši $0$ i prenesi $1$. Desetice hiljada: $2 + 4 + 1 = 7$. Zbir je $70411$."
+  },
+  {
+    "id": "mat-pismeno-sabiranje-do-milion-q3",
+    "topic": "mat-pismeno-sabiranje-do-milion",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "U jednom gradu živi $452318$ stanovnika, a u drugom $238655$ stanovnika. Koliko stanovnika živi u ta dva grada zajedno?",
+    "answer": "690973",
+    "check": "(+ 452318 238655)",
+    "explanation": "Saberi pismeno: jedinice $8 + 5 = 13$, upiši $3$ i prenesi $1$; desetice $1 + 5 + 1 = 7$; stotine $3 + 6 = 9$; hiljade $2 + 8 = 10$, upiši $0$ i prenesi $1$; desetice hiljada $5 + 3 + 1 = 9$; stotine hiljada $4 + 2 = 6$. U ta dva grada živi $690973$ stanovnika."
+  },
+  {
+    "id": "mat-pismeno-sabiranje-do-milion-q4",
+    "topic": "mat-pismeno-sabiranje-do-milion",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "U skladište je u ponedeljak stiglo $21345$ kutija, u utorak $8760$ kutija, a u sredu $4218$ kutija. Koliko je kutija ukupno stiglo u ta tri dana?",
+    "answer": "34323",
+    "check": "(+ 21345 8760 4218)",
+    "explanation": "Najpre saberi $21345 + 8760$: desetice $4 + 6 = 10$, upiši $0$ i prenesi $1$; stotine $3 + 7 + 1 = 11$, upiši $1$ i prenesi $1$; hiljade $1 + 8 + 1 = 10$, upiši $0$ i prenesi $1$. Dobije se $30105$. Pa $30105 + 4218$: jedinice $5 + 8 = 13$, upiši $3$ i prenesi $1$; desetice $0 + 1 + 1 = 2$. Ukupno je stiglo $34323$ kutija."
+  },
+  {
+    "id": "mat-pismeno-oduzimanje-do-milion-q1",
+    "topic": "mat-pismeno-oduzimanje-do-milion",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Izračunaj pismeno: $57681 - 24153$.",
+    "answer": "33528",
+    "check": "(- 57681 24153)",
+    "explanation": "Jedinice: od $1$ ne može se oduzeti $3$, pozajmi deseticu, pa je $11 - 3 = 8$. Desetice: od preostalih $7$ oduzmi $5$, ostaje $2$. Stotine: $6 - 1 = 5$, hiljade: $7 - 4 = 3$, desetice hiljada: $5 - 2 = 3$. Razlika je $33528$."
+  },
+  {
+    "id": "mat-pismeno-oduzimanje-do-milion-q2",
+    "topic": "mat-pismeno-oduzimanje-do-milion",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Izračunaj pismeno: $30052 - 13467$.",
+    "answer": "16585",
+    "check": "(- 30052 13467)",
+    "explanation": "Jedinice: od $2$ ne može se oduzeti $7$, pozajmi deseticu: $12 - 7 = 5$. Desetice: od $4$ ne može se oduzeti $6$, a stotina nema ni hiljada, pa se pozajmljuje od desetice hiljada: $14 - 6 = 8$. Stotine: $9 - 4 = 5$. Hiljade: $9 - 3 = 6$. Desetice hiljada: $2 - 1 = 1$. Razlika je $16585$."
+  },
+  {
+    "id": "mat-pismeno-oduzimanje-do-milion-q3",
+    "topic": "mat-pismeno-oduzimanje-do-milion",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Na računu školske zadruge bilo je $584320$ dinara. Za ekskurziju je s računa podignuto $147650$ dinara. Koliko dinara je ostalo na računu?",
+    "answer": "436670",
+    "check": "(- 584320 147650)",
+    "explanation": "Oduzmi pismeno: jedinice $0 - 0 = 0$; od $2$ ne može se oduzeti $5$, pozajmi stotinu: $12 - 5 = 7$; od $2$ stotina ne može se oduzeti $6$, pozajmi hiljadu: $12 - 6 = 6$; od $3$ hiljada ne može se oduzeti $7$, pozajmi deset hiljada: $13 - 7 = 6$; ostaje $7 - 4 = 3$ desetice hiljada i $5 - 1 = 4$ stotine hiljada. Na računu je ostalo $436670$ dinara. Provera: $436670 + 147650 = 584320$."
+  },
+  {
+    "id": "mat-pismeno-oduzimanje-do-milion-q4",
+    "topic": "mat-pismeno-oduzimanje-do-milion",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Štamparija treba da odštampa $500000$ primeraka udžbenika. U prvom mesecu je odštampala $213450$ primeraka, a u drugom $156780$ primeraka. Koliko još primeraka treba da odštampa?",
+    "answer": "129770",
+    "check": "(- 500000 (+ 213450 156780))",
+    "explanation": "U dva meseca odštampala je $213450 + 156780 = 370230$ primeraka. Pa oduzmi $500000 - 370230$: u stupcu desetica od $0$ ne može se oduzeti $3$, pa se pozajmica vuče preko nula do stotina hiljada: $10 - 3 = 7$, zatim $9 - 2 = 7$, $9 - 0 = 9$, $9 - 7 = 2$ i $4 - 3 = 1$; jedinice ostaju $0$. Ostalo je $129770$ primeraka."
+  },
+  {
     "id": "mat-pismeno-mnozenje-q1",
     "topic": "mat-pismeno-mnozenje",
     "level": "basic",

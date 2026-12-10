@@ -66,3 +66,23 @@ specifikacije, `topics` jedan do tri postojeća id-ja.
 - Potvrda da je fajl validan JSON sa 20 zadataka redom 1–20 i da nema znakova van ASCII.
 - Koliko zadataka mapiraš sigurno, a koliko uz dvoumljenje (brojevi zadataka).
 - Spisak zadataka bez teme, s razlogom, ako ih ima.
+
+## Paralelne forme 2011–2013
+
+Arhiva Zavoda za 2011, 2012. i 2013. nosi po jednu specifikaciju i tri do četiri paralelne forme istog junskog testa („Тест 1“ do „Тест 4“). Forma 1 je `test: "redovni"` i samo ona ulazi u težine na sajtu; ostale forme su `test: "redovni-2"` i dalje, u fajlu `zavrsni-<godina>-<n>.json`. Za njih sve važi isto, osim putanja:
+
+- `_work/ispit/pdf/zi<godina>-test<n>.txt` i `.pdf` — test te forme;
+- `_work/ispit/pdf/zi<godina>-kljuc<n>.pdf` — uputstvo za pregledanje te forme (za ključ bez tekstualnog sloja čitaj stranicu PDF-a);
+- `_work/ispit/review/spec-<godina>.txt` — tabela specifikacija godine, zajednička svim formama.
+
+Koordinator u zadatku navodi i odredište fajla; ako je ono van `data/`, fajl se upisuje tamo, u istom obliku.
+
+## Obrasci koordinatora
+
+Doneti pri čitanju testova u ulozi nastavnika (10. 12. 2026); važe za mapere, pregledače i čitaoce.
+
+- **Blizanci.** Zadaci s istim brojem nisu isti između formi jedne godine (sadržaj se menja), pa se mapa ne prenosi po broju. Zadatak koji je drugoj formi iste godine ili njenom redovnom testu jednak po obliku i pitanju, a razlikuje se samo u brojevima, nosi isti spisak tema istim redom.
+- **Izbor jedinice.** Zadatak koji za datu veličinu traži da se izabere merna jedinica nema svoju temu (zabeležena praznina): glavna je `mat-uporedjivanje-velicina`, uz najviše dve teme o jedinicama koje zadatak stvarno koristi.
+- **Funkcija.** Zadatak čije je pitanje o funkciji (vrednost za dato $x$, tabela, formula, nula, znak, grafik) nosi `mat-linearna-funkcija` kao glavnu i `mat-izrazi-sa-promenljivom` kao sporednu.
+- **Kurs valute.** Razmena novca po kursu nema svoju temu: glavna je `mat-direktna-proporcionalnost`, uz teme koje ključ stvarno koristi (izbor novčanice `mat-sastavljanje-novca`, pismeno deljenje kad se deli višecifreni broj).
+- **Više od dve operacije.** Tekstualni zadatak čije se rešenje ne svodi na izraz s najviše dve operacije pripada `mat-zadaci-izrazom-jednacinom-ili-nejednacinom`, a ne temi o zadacima s dve operacije.

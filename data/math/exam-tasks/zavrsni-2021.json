@@ -5,7 +5,7 @@
   "source": "https://ceo.edu.rs/wp-content/uploads/publikacije/zavrsni/ZI-2021/2_Matematika/Testovi/1_Matematika%20na%20srpskom.pdf",
   "tasks": [
     {"task": 1, "area": "brojevi", "level": "basic", "topics": ["mat-prirodni-brojevi-do-milion"]},
-    {"task": 2, "area": "brojevi", "level": "basic", "topics": ["mat-zadaci-sa-dve-operacije"]},
+    {"task": 2, "area": "brojevi", "level": "basic", "topics": ["mat-zadaci-izrazom-jednacinom-ili-nejednacinom"]},
     {"task": 3, "area": "algebra", "level": "basic", "topics": ["mat-izrazi-sa-promenljivom", "mat-stepen-s-prirodnim-izloziocem"]},
     {"task": 4, "area": "algebra", "level": "basic", "topics": ["mat-zbir-razlika-i-proizvod-polinoma", "mat-sabiranje-i-oduzimanje-celih-brojeva"]},
     {"task": 5, "area": "geometrija", "level": "basic", "topics": ["mat-povrsina-kruga-isecka-i-prstena"]},
@@ -23,6 +23,6 @@
     {"task": 17, "area": "brojevi", "level": "advanced", "topics": ["mat-izraz-sa-realnim-brojevima", "mat-izraz-sa-racionalnim-brojevima", "mat-kvadratni-koren"]},
     {"task": 18, "area": "algebra", "level": "advanced", "topics": ["mat-direktna-proporcionalnost", "mat-proporcija"]},
     {"task": 19, "area": "geometrija", "level": "advanced", "topics": ["mat-zadaci-sa-telima", "mat-zapremina-piramide", "mat-povrsina-i-zapremina-kvadra-i-kocke"]},
-    {"task": 20, "area": "podaci", "level": "advanced", "topics": ["mat-procenat-velicine", "mat-zadaci-izrazom-jednacinom-ili-nejednacinom"]}
+    {"task": 20, "area": "podaci", "level": "advanced", "topics": ["mat-procenat-velicine", "mat-zadaci-izrazom-jednacinom-ili-nejednacinom", "mat-pismeno-oduzimanje-do-milion"]}
   ]
 }

@@ -14,14 +14,14 @@
     {"task": 8, "area": "podaci", "level": "basic", "topics": ["mat-kvadratna-mreza", "mat-citanje-dijagrama-tabela"]},
     {"task": 9, "area": "podaci", "level": "basic", "topics": ["mat-procenat-velicine"]},
     {"task": 10, "area": "brojevi", "level": "medium", "topics": ["mat-suprotan-broj-apsolutna-reciprocna", "mat-sabiranje-i-oduzimanje-celih-brojeva"]},
-    {"task": 11, "area": "brojevi", "level": "medium", "topics": ["mat-zadaci-izrazom-jednacinom-ili-nejednacinom", "mat-pismeno-mnozenje"]},
+    {"task": 11, "area": "brojevi", "level": "medium", "topics": ["mat-zadaci-izrazom-jednacinom-ili-nejednacinom", "mat-pismeno-mnozenje", "mat-pismeno-oduzimanje-do-milion"]},
     {"task": 12, "area": "algebra", "level": "medium", "topics": ["mat-sistem-dve-linearne-jednacine"]},
     {"task": 13, "area": "algebra", "level": "medium", "topics": ["mat-stepen-s-prirodnim-izloziocem", "mat-kvadratni-koren", "mat-realni-brojevi"]},
     {"task": 14, "area": "geometrija", "level": "medium", "topics": ["mat-susedni-uporedni-unakrsni-uglovi", "mat-sabiranje-i-oduzimanje-uglova"]},
     {"task": 15, "area": "geometrija", "level": "medium", "topics": ["mat-pitagorina-teorema", "mat-kvadratni-koren"]},
     {"task": 16, "area": "merenje", "level": "medium", "topics": ["mat-direktna-proporcionalnost", "mat-pismeno-deljenje"]},
     {"task": 17, "area": "brojevi", "level": "advanced", "topics": ["mat-deljivost-po-poslednjim-ciframa", "mat-deljivost-po-zbiru-cifara", "mat-deljenje-sa-ostatkom"]},
-    {"task": 18, "area": "algebra", "level": "advanced", "topics": ["mat-zadaci-linearnom-jednacinom-ili-nejednacinom", "mat-linearna-jednacina-sa-jednom-nepoznatom"]},
+    {"task": 18, "area": "algebra", "level": "advanced", "topics": ["mat-zadaci-linearnom-jednacinom-ili-nejednacinom", "mat-linearna-jednacina-sa-jednom-nepoznatom", "mat-pismeno-sabiranje-do-milion"]},
     {"task": 19, "area": "geometrija", "level": "advanced", "topics": ["mat-povrsina-kruga-isecka-i-prstena", "mat-povrsina-mnogougla", "mat-pravilni-mnogouglovi"]},
     {"task": 20, "area": "geometrija", "level": "advanced", "topics": ["mat-kupa", "mat-valjak"]}
   ]

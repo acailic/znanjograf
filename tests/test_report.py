@@ -300,3 +300,25 @@ class ExamTasksLineTest(unittest.TestCase):
             report.exam_tasks_line(Corpus.from_raw("math", raw)),
             "Ispitni zadaci: 4 godine, 8 zadataka mapirano, uz 6 zadataka paralelnih formi 2011–2013",
         )
+
+    def test_a_year_mapped_only_by_a_parallel_form_counts_as_a_year_without_a_weighed_task(self):
+        # The year is named, but its tasks sit in the clause about forms: nothing of it is weighed.
+        raw = helpers.fixture_raw()
+        raw.exam_tasks["zavrsni-2025-2"] = dict(copy.deepcopy(raw.exam_tasks["zavrsni-2026"]), year=2025, test="redovni-2")
+        self.assertEqual(
+            report.exam_tasks_line(Corpus.from_raw("math", raw)),
+            "Ispitni zadaci: 2 godine, 2 zadatka mapirano, uz 2 zadatka paralelnih formi 2025",
+        )
+
+
+class YearSpanTest(unittest.TestCase):
+    """``_year_span`` names the years parallel forms came from: one year alone, several by their span."""
+
+    def test_no_year_gives_no_span(self):
+        self.assertEqual(report._year_span([]), "")
+
+    def test_one_year_stands_alone_even_when_repeated(self):
+        self.assertEqual(report._year_span([2013, 2013]), "2013")
+
+    def test_several_years_are_named_by_the_first_and_the_last(self):
+        self.assertEqual(report._year_span([2013, 2011, 2013]), "2011–2013")

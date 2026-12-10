@@ -7,7 +7,7 @@
     {"task": 1, "area": "brojevi", "level": "basic", "topics": ["mat-decimalni-zapis-razlomka", "mat-razlomak-oblika-a-preko-b"]},
     {"task": 2, "area": "brojevi", "level": "basic", "topics": ["mat-zadaci-sa-dve-operacije", "mat-razlomci-oblika-jedna-n"]},
     {"task": 3, "area": "algebra", "level": "basic", "topics": ["mat-stepen-s-prirodnim-izloziocem", "mat-kvadrat-racionalnog-broja"]},
-    {"task": 4, "area": "algebra", "level": "basic", "topics": ["mat-izrazi-sa-promenljivom", "mat-linearna-funkcija"]},
+    {"task": 4, "area": "algebra", "level": "basic", "topics": ["mat-linearna-funkcija", "mat-izrazi-sa-promenljivom"]},
     {"task": 5, "area": "geometrija", "level": "basic", "topics": ["mat-pitagorina-teorema", "mat-vrste-trouglova"]},
     {"task": 6, "area": "geometrija", "level": "basic", "topics": ["mat-povrsina-zadatom-merom", "mat-povrsina-kvadrata-i-pravougaonika", "mat-slaganje-figura"]},
     {"task": 7, "area": "merenje", "level": "basic", "topics": ["mat-zaokruzivanje-i-greska"]},

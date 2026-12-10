@@ -1,0 +1,28 @@
+{
+  "exam": "zavrsni-2027",
+  "year": 2013,
+  "test": "redovni-4",
+  "source": "https://ceo.edu.rs/wp-content/uploads/publikacije/zavrsni/testovi%20na%20srpskom/Matematika%204%202013.pdf",
+  "tasks": [
+    {"task": 1, "area": "brojevi", "level": "basic", "topics": ["mat-racionalni-brojevi", "mat-uporedjivanje-razlomaka-po-brojiocu"]},
+    {"task": 2, "area": "brojevi", "level": "basic", "topics": ["mat-deljivost-po-zbiru-cifara", "mat-deljivost-po-poslednjim-ciframa"]},
+    {"task": 3, "area": "brojevi", "level": "medium", "topics": ["mat-suprotan-broj-apsolutna-reciprocna", "mat-sabiranje-i-oduzimanje-racionalnih-brojeva"]},
+    {"task": 4, "area": "brojevi", "level": "advanced", "topics": ["mat-direktna-proporcionalnost", "mat-jedinice-povrsine", "mat-jedinice-mase"]},
+    {"task": 5, "area": "algebra", "level": "basic", "topics": ["mat-zbir-razlika-i-proizvod-polinoma", "mat-monomi-i-polinomi", "mat-stepen-s-prirodnim-izloziocem"]},
+    {"task": 6, "area": "algebra", "level": "basic", "topics": ["mat-linearna-funkcija", "mat-izrazi-sa-promenljivom"]},
+    {"task": 7, "area": "algebra", "level": "medium", "topics": ["mat-izraz-sa-realnim-brojevima", "mat-kvadrat-racionalnog-broja", "mat-kvadratni-koren"]},
+    {"task": 8, "area": "algebra", "level": "advanced", "topics": ["mat-zadaci-linearnom-jednacinom-ili-nejednacinom", "mat-sistem-dve-linearne-jednacine"]},
+    {"task": 9, "area": "geometrija", "level": "basic", "topics": ["mat-pitagorina-teorema", "mat-povrsina-kvadrata-i-pravougaonika", "mat-povrsina-paralelograma-trougla-i-trapeza"]},
+    {"task": 10, "area": "geometrija", "level": "basic", "topics": ["mat-podudarne-figure"]},
+    {"task": 11, "area": "geometrija", "level": "medium", "topics": ["mat-povrsina-kruga-isecka-i-prstena", "mat-jedinice-duzine"]},
+    {"task": 12, "area": "geometrija", "level": "advanced", "topics": ["mat-zapremina-piramide", "mat-piramida", "mat-izraz-sa-realnim-brojevima"]},
+    {"task": 13, "area": "merenje", "level": "basic", "topics": ["mat-jedinice-vremena"]},
+    {"task": 14, "area": "merenje", "level": "basic", "topics": ["mat-pismeno-deljenje", "mat-zaokruzivanje-i-greska"]},
+    {"task": 15, "area": "merenje", "level": "medium", "topics": ["mat-uporedjivanje-velicina", "mat-jedinice-duzine", "mat-jedinice-duzine-mm-i-km"]},
+    {"task": 16, "area": "merenje", "level": "medium", "topics": ["mat-direktna-proporcionalnost", "mat-pismeno-deljenje"]},
+    {"task": 17, "area": "podaci", "level": "basic", "topics": ["mat-citanje-tabele-i-grafikona"]},
+    {"task": 18, "area": "podaci", "level": "basic", "topics": ["mat-tabela-i-kruzni-dijagram", "mat-razlomci-oblika-m-preko-n"]},
+    {"task": 19, "area": "podaci", "level": "medium", "topics": ["mat-srednja-vrednost-medijana-i-mod"]},
+    {"task": 20, "area": "podaci", "level": "advanced", "topics": ["mat-procenat-velicine", "mat-mnozenje-decimalnih-brojeva"]}
+  ]
+}

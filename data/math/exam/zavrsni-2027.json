@@ -42,7 +42,9 @@
         "mat-povrsina-kvadrata-i-pravougaonika",
         "mat-grafik-funkcije-y-kx",
         "mat-mesna-vrednost-u-decimalnom-zapisu",
-        "mat-zadaci-izraz-jednacina-nejednacina"
+        "mat-zadaci-izraz-jednacina-nejednacina",
+        "mat-mesoviti-broj",
+        "mat-apsolutna-vrednost"
       ]
     },
     {
@@ -112,7 +114,8 @@
         "mat-osnosimetricna-figura-i-osa",
         "mat-povrsina-kvadrata-i-pravougaonika",
         "mat-obim-po-obrascu",
-        "mat-krug-tangenta-i-tetiva"
+        "mat-krug-tangenta-i-tetiva",
+        "mat-cetvorougao-i-zbir-uglova"
       ]
     },
     {
@@ -136,7 +139,9 @@
         "mat-sastavljanje-novca",
         "mat-zaokruzivanje-i-greska",
         "mat-zadaci-izrazom-jednacinom-ili-nejednacinom",
-        "mat-uporedjivanje-velicina"
+        "mat-uporedjivanje-velicina",
+        "mat-merenje-ugla-i-crtanje-ugla",
+        "mat-priblizna-vrednost-i-greska"
       ]
     },
     {

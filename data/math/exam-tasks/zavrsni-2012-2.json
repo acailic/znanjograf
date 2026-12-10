@@ -22,7 +22,7 @@
     {"task": 16, "area": "merenje", "level": "advanced", "topics": ["mat-jedinice-povrsine", "mat-jedinice-mase", "mat-direktna-proporcionalnost"]},
     {"task": 17, "area": "podaci", "level": "basic", "topics": ["mat-procenat-velicine"]},
     {"task": 18, "area": "podaci", "level": "basic", "topics": ["mat-citanje-tabele-i-grafikona"]},
-    {"task": 19, "area": "podaci", "level": "medium", "topics": ["mat-aritmeticka-sredina"]},
+    {"task": 19, "area": "podaci", "level": "medium", "topics": ["mat-aritmeticka-sredina", "mat-deljenje-decimalnih-brojeva"]},
     {"task": 20, "area": "podaci", "level": "medium", "topics": ["mat-citanje-tabele-i-grafikona"]}
   ]
 }

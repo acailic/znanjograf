@@ -7,7 +7,7 @@
     {"task": 1, "area": "brojevi", "level": "basic", "topics": ["mat-decimalni-zapis-razlomka", "mat-mesoviti-broj"]},
     {"task": 2, "area": "brojevi", "level": "basic", "topics": ["mat-oduzimanje-decimalnih-brojeva", "mat-zadaci-sa-oduzimanjem"]},
     {"task": 3, "area": "algebra", "level": "basic", "topics": ["mat-zbir-razlika-i-proizvod-polinoma", "mat-monomi-i-polinomi"]},
-    {"task": 4, "area": "algebra", "level": "basic", "topics": ["mat-linearna-funkcija"]},
+    {"task": 4, "area": "algebra", "level": "basic", "topics": ["mat-linearna-funkcija", "mat-izrazi-sa-promenljivom"]},
     {"task": 5, "area": "geometrija", "level": "basic", "topics": ["mat-povrsina-kruga-isecka-i-prstena"]},
     {"task": 6, "area": "geometrija", "level": "basic", "topics": ["mat-povrsina-i-zapremina-kvadra-i-kocke", "mat-povrsina-kvadrata-i-pravougaonika"]},
     {"task": 7, "area": "merenje", "level": "basic", "topics": ["mat-jedinice-mase"]},

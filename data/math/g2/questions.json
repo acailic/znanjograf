@@ -1871,5 +1871,15 @@
     "answer": "60",
     "check": "60",
     "explanation": "$1$ čas je $60$ minuta, a $60$ je više od $45$. Duže je igrao Luka, i to $60$ minuta."
+  },
+  {
+    "id": "mat-jedinice-vremena-q5",
+    "topic": "mat-jedinice-vremena",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Nedelja ima $7$ dana. Koliko dana ima $3$ nedelje? Upiši broj.",
+    "answer": "21",
+    "check": "(* 3 7)",
+    "explanation": "Jedna nedelja ima $7$ dana, pa tri nedelje imaju $3 \\cdot 7 = 21$ dan."
   }
 ]

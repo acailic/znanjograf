@@ -186,6 +186,30 @@
     "reason": "Zaokruživanje na desetinu ili stotinu nastavlja zaokruživanje iz 4. razreda, ali zadaci koriste samo osnovno pravilo najbliže jedinice."
   },
   {
+    "topic": "mat-mnozenje-decimalnih-brojeva",
+    "requires": "mat-pismeno-mnozenje",
+    "strength": "hard",
+    "reason": "Decimalni brojevi množe se kao celi brojevi, pa standardni zadatak s proizvodom dvocifrenih brojeva, poput $45 \\cdot 24$, zahteva pismeno množenje višecifrenim brojem."
+  },
+  {
+    "topic": "mat-mnozenje-decimalnih-brojeva",
+    "requires": "mat-mesna-vrednost-u-decimalnom-zapisu",
+    "strength": "soft",
+    "reason": "Mesna vrednost pomaže da se razume zašto zarez u proizvodu ide iza onoliko cifara koliko decimala imaju činioci, ali pravilo brojanja decimala radi i bez imenovanja vrednosti mesta."
+  },
+  {
+    "topic": "mat-deljenje-decimalnih-brojeva",
+    "requires": "mat-pismeno-deljenje",
+    "strength": "hard",
+    "reason": "Deljenje decimala svodi se na deljenje celih brojeva, pa standardni zadatak o ceni kilograma traži pismeno deljenje dvocifrenim delilcem ($1800 : 15$)."
+  },
+  {
+    "topic": "mat-deljenje-decimalnih-brojeva",
+    "requires": "mat-mnozenje-decimalnih-brojeva",
+    "strength": "soft",
+    "reason": "Da bi se oba broja podelila istim brojem, treba pomnožiti decimale brojem $10$ ili $100$, ali za zadatke ove teme dosta je osnovno pomeranje zareza, pa standardni zadaci množenja nisu potrebni."
+  },
+  {
     "topic": "mat-procenat-velicine",
     "requires": "mat-decimalni-zapis-razlomka",
     "strength": "soft",

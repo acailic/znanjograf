@@ -1611,6 +1611,86 @@
     "explanation": "Broj $248{,}75$ zaokružen na desetine metara je $248{,}8$. Greška zaokruživanja je $248{,}8 - 248{,}75 = 0{,}05\\text{ m}$."
   },
   {
+    "id": "mat-mnozenje-decimalnih-brojeva-q1",
+    "topic": "mat-mnozenje-decimalnih-brojeva",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Izračunaj: $2{,}4 \\cdot 1{,}3$.",
+    "answer": "3.12",
+    "check": "(* 2.4 1.3)",
+    "explanation": "Pomnoži kao celine: $24 \\cdot 13 = 312$. Činioci imaju ukupno dve decimale, pa zarez u proizvodu stoji iza dve cifre: $2{,}4 \\cdot 1{,}3 = 3{,}12$."
+  },
+  {
+    "id": "mat-mnozenje-decimalnih-brojeva-q2",
+    "topic": "mat-mnozenje-decimalnih-brojeva",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Izračunaj: $5{,}07 \\cdot 100$.",
+    "answer": "507",
+    "check": "(* 5.07 100)",
+    "explanation": "Množenje brojem $100$ pomera zarez za dva mesta udesno: $5{,}07 \\cdot 100 = 507$."
+  },
+  {
+    "id": "mat-mnozenje-decimalnih-brojeva-q3",
+    "topic": "mat-mnozenje-decimalnih-brojeva",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Staklenka meda je teška $0{,}45\\text{ kg}$. Koliko kilograma teže $4$ staklenke meda? Upiši broj.",
+    "answer": "1.8",
+    "check": "(* 0.45 4)",
+    "explanation": "Pomnoži kao celine: $45 \\cdot 4 = 180$, a činioci imaju ukupno dve decimale. Zato je $0{,}45 \\cdot 4 = 1{,}8$, pa četiri staklenke teže $1{,}8\\text{ kg}$."
+  },
+  {
+    "id": "mat-mnozenje-decimalnih-brojeva-q4",
+    "topic": "mat-mnozenje-decimalnih-brojeva",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Bašta ima oblik pravougaonika: dugačka je $4{,}5\\text{ m}$, a široka $2{,}4\\text{ m}$. Trava za travnjak košta $50$ dinara po kvadratnom metru. Koliko dinara košta trava za celu baštu?",
+    "answer": "540",
+    "check": "(* (* 4.5 2.4) 50)",
+    "explanation": "Površina bašte je $4{,}5 \\cdot 2{,}4 = 10{,}8$ kvadratnih metara. Kvadratni metar trave košta $50$ dinara, pa cela bašta košta $10{,}8 \\cdot 50 = 540$ dinara."
+  },
+  {
+    "id": "mat-deljenje-decimalnih-brojeva-q1",
+    "topic": "mat-deljenje-decimalnih-brojeva",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Izračunaj: $3{,}6 : 4$.",
+    "answer": "0.9",
+    "check": "(/ 3.6 4)",
+    "explanation": "Podeli kao celine: $36 : 4 = 9$. Zarez u količniku piše se iznad zareza u deljeniku, pa je $3{,}6 : 4 = 0{,}9$."
+  },
+  {
+    "id": "mat-deljenje-decimalnih-brojeva-q2",
+    "topic": "mat-deljenje-decimalnih-brojeva",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Izračunaj: $4{,}8 : 0{,}6$.",
+    "answer": "8",
+    "check": "(/ 4.8 0.6)",
+    "explanation": "Oba broja pomnoži sa $10$, pa podeli kao celine: $48 : 6 = 8$. Zato je $4{,}8 : 0{,}6 = 8$."
+  },
+  {
+    "id": "mat-deljenje-decimalnih-brojeva-q3",
+    "topic": "mat-deljenje-decimalnih-brojeva",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Mila je kupila $1{,}5\\text{ kg}$ jabuka i platila $180$ dinara. Koliko dinara košta $1\\text{ kg}$ jabuka? Upiši broj.",
+    "answer": "120",
+    "check": "(/ 180 1.5)",
+    "explanation": "Oba broja pomnoži sa $10$: $1800 : 15 = 120$. Kilogram jabuka košta $120$ dinara."
+  },
+  {
+    "id": "mat-deljenje-decimalnih-brojeva-q4",
+    "topic": "mat-deljenje-decimalnih-brojeva",
+    "level": "standard",
+    "type": "numeric",
+    "prompt": "Traka je dugačka $4{,}5\\text{ m}$. Lena od nje odseca najviše celih komada dužine $0{,}6\\text{ m}$. Koliko metara trake ostane? Odgovori decimalnim brojem.",
+    "answer": "0.3",
+    "check": "(- 4.5 (* 7 0.6))",
+    "explanation": "Osam komada ne staje, jer bi tražilo $8 \\cdot 0{,}6 = 4{,}8\\text{ m}$, više nego što traka ima. Sedam komada traži $7 \\cdot 0{,}6 = 4{,}2\\text{ m}$, pa ostane $4{,}5 - 4{,}2 = 0{,}3\\text{ m}$ trake."
+  },
+  {
     "id": "mat-procenat-velicine-q1",
     "topic": "mat-procenat-velicine",
     "level": "basic",

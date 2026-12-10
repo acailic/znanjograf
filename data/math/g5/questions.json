@@ -1651,6 +1651,16 @@
     "explanation": "Površina bašte je $4{,}5 \\cdot 2{,}4 = 10{,}8$ kvadratnih metara. Kvadratni metar trave košta $50$ dinara, pa cela bašta košta $10{,}8 \\cdot 50 = 540$ dinara."
   },
   {
+    "id": "mat-mnozenje-decimalnih-brojeva-q5",
+    "topic": "mat-mnozenje-decimalnih-brojeva",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Izračunaj: $3{,}5 \\cdot \\frac{2}{5}$. Odgovori decimalnim brojem.",
+    "answer": "1.4",
+    "check": "(* 3.5 (/ 2 5))",
+    "explanation": "Razlomak $\\frac{2}{5}$ zapiše se decimalno kao $0{,}4$. Zato je $3{,}5 \\cdot 0{,}4 = 1{,}4$."
+  },
+  {
     "id": "mat-deljenje-decimalnih-brojeva-q1",
     "topic": "mat-deljenje-decimalnih-brojeva",
     "level": "basic",
@@ -1689,6 +1699,16 @@
     "answer": "0.3",
     "check": "(- 4.5 (* 7 0.6))",
     "explanation": "Osam komada ne staje, jer bi tražilo $8 \\cdot 0{,}6 = 4{,}8\\text{ m}$, više nego što traka ima. Sedam komada traži $7 \\cdot 0{,}6 = 4{,}2\\text{ m}$, pa ostane $4{,}5 - 4{,}2 = 0{,}3\\text{ m}$ trake."
+  },
+  {
+    "id": "mat-deljenje-decimalnih-brojeva-q5",
+    "topic": "mat-deljenje-decimalnih-brojeva",
+    "level": "basic",
+    "type": "numeric",
+    "prompt": "Izračunaj: $0{,}9 : \\frac{3}{10}$. Odgovori decimalnim brojem.",
+    "answer": "3",
+    "check": "(/ 0.9 (/ 3 10))",
+    "explanation": "Razlomak $\\frac{3}{10}$ zapiše se decimalno kao $0{,}3$. Oba broja pomnoži sa $10$ i podeli kao celine: $9 : 3 = 3$."
   },
   {
     "id": "mat-procenat-velicine-q1",

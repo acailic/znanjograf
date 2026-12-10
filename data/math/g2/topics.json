@@ -529,9 +529,9 @@
     "unit": "Merenje i mere",
     "kind": "concept",
     "name": "Jedinice vremena",
-    "summary": "Vreme se meri u danima, nedeljama, mesecima, godinama, časovima i minutima: $1$ čas ima $60$ minuta, $1$ dan ima $24$ časa, nedelja ima $7$ dana, a godina $12$ meseci.",
+    "summary": "Vreme se meri u danima, mesecima, godinama, časovima i minutima: $1$ čas ima $60$ minuta, $1$ dan ima $24$ časa, a godina $12$ meseci.",
     "mastery": [
-      "zna koliko minuta ima čas, koliko časa dan, koliko dana nedelja i koliko meseci godina",
+      "zna koliko minuta ima čas, koliko časa dan i koliko meseci godina",
       "u jednostavnoj situaciji uporedi i sabere vremena izražena u časovima i minutima"
     ],
     "curriculum": [

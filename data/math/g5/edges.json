@@ -188,8 +188,8 @@
   {
     "topic": "mat-mnozenje-decimalnih-brojeva",
     "requires": "mat-pismeno-mnozenje",
-    "strength": "hard",
-    "reason": "Decimalni brojevi množe se kao celi brojevi, pa standardni zadatak s proizvodom dvocifrenih brojeva, poput $45 \\cdot 24$, zahteva pismeno množenje višecifrenim brojem."
+    "strength": "soft",
+    "reason": "Pismeno množenje pomaže da se proizvod izračuna bez zareza, poput $45 \\cdot 24$, ali za standardne zadatke ove teme dosta je osnovni nivo pismenog množenja."
   },
   {
     "topic": "mat-mnozenje-decimalnih-brojeva",
@@ -200,8 +200,8 @@
   {
     "topic": "mat-deljenje-decimalnih-brojeva",
     "requires": "mat-pismeno-deljenje",
-    "strength": "hard",
-    "reason": "Deljenje decimala svodi se na deljenje celih brojeva, pa standardni zadatak o ceni kilograma traži pismeno deljenje dvocifrenim delilcem ($1800 : 15$)."
+    "strength": "soft",
+    "reason": "Pismeno deljenje pomaže da se količnik izračuna bez zareza, poput $1800 : 15$, ali za standardne zadatke ove teme dosta je osnovni nivo pismenog deljenja."
   },
   {
     "topic": "mat-deljenje-decimalnih-brojeva",

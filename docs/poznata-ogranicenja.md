@@ -5,7 +5,7 @@ Ovo je spisak onoga što Znanjograf jeste, a šta nije, bez uljepšavanja. Namen
 U trenutku pisanja, 29. novembra 2026, upisana su izdanja nastavnog programa za svih osam razreda (parafraze ishoda), a stanje ostalog sadržaja proverava alat pri svakoj gradnji:
 
 <!-- zg:content -->
-U podacima: 235 tema, 359 grana i 941 zadatak; teme su upisane za sve razrede.
+U podacima: 235 tema, 359 grana i 942 zadatka; teme su upisane za sve razrede.
 <!-- /zg:content -->
 
 Programske kapije, slepi prolaz i protivnički pregled grana sprovedeni su na svemu; nijedan nastavnik ga još nije pregledao.

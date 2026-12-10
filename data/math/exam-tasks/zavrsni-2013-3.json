@@ -14,7 +14,7 @@
     {"task": 8, "area": "algebra", "level": "advanced", "topics": ["mat-zadaci-linearnom-jednacinom-ili-nejednacinom", "mat-razmera"]},
     {"task": 9, "area": "geometrija", "level": "basic", "topics": ["mat-povrsina-paralelograma-trougla-i-trapeza", "mat-mnozenje-decimalnih-brojeva"]},
     {"task": 10, "area": "geometrija", "level": "basic", "topics": ["mat-podudarne-figure"]},
-    {"task": 11, "area": "geometrija", "level": "medium", "topics": ["mat-povrsina-kruga-isecka-i-prstena"]},
+    {"task": 11, "area": "geometrija", "level": "medium", "topics": ["mat-povrsina-kruga-isecka-i-prstena", "mat-mnozenje-decimalnih-brojeva"]},
     {"task": 12, "area": "geometrija", "level": "advanced", "topics": ["mat-zapremina-prave-prizme", "mat-prizma", "mat-pitagorina-teorema"]},
     {"task": 13, "area": "merenje", "level": "basic", "topics": ["mat-uporedjivanje-velicina", "mat-jedinice-zapremine", "mat-jedinice-povrsine"]},
     {"task": 14, "area": "merenje", "level": "basic", "topics": ["mat-zaokruzivanje-i-greska"]},

@@ -4,9 +4,9 @@
   "test": "redovni",
   "source": "https://ceo.edu.rs/wp-content/uploads/publikacije/zavrsni/testovi%20na%20srpskom/Matematika%201%202013.pdf",
   "tasks": [
-    {"task": 1, "area": "brojevi", "level": "basic", "topics": ["mat-racionalni-brojevi", "mat-mesoviti-broj", "mat-uporedjivanje-razlomaka"]},
+    {"task": 1, "area": "brojevi", "level": "basic", "topics": ["mat-mesoviti-broj", "mat-uporedjivanje-razlomaka"]},
     {"task": 2, "area": "brojevi", "level": "basic", "topics": ["mat-deljenje-sa-ostatkom"]},
-    {"task": 3, "area": "brojevi", "level": "medium", "topics": ["mat-suprotan-broj-apsolutna-reciprocna", "mat-sabiranje-i-oduzimanje-celih-brojeva"]},
+    {"task": 3, "area": "brojevi", "level": "medium", "topics": ["mat-apsolutna-vrednost", "mat-sabiranje-i-oduzimanje-celih-brojeva"]},
     {"task": 4, "area": "brojevi", "level": "advanced", "topics": ["mat-zadaci-izraz-jednacina-nejednacina", "mat-razlomci-oblika-m-preko-n", "mat-pismeno-mnozenje"]},
     {"task": 5, "area": "algebra", "level": "basic", "topics": ["mat-zbir-razlika-i-proizvod-polinoma", "mat-stepen-s-prirodnim-izloziocem"]},
     {"task": 6, "area": "algebra", "level": "basic", "topics": ["mat-linearna-funkcija", "mat-izrazi-sa-promenljivom"]},

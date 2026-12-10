@@ -6,6 +6,8 @@ Radi iz korena repozitorijuma. Ne koristi `git`. Čitaj samo fajlove navedene is
 
 ## Šta dobijaš
 
+Za paralelnu formu godine (2011–2013.) mesto `<godina>` stoji `<godina>-<n>`: čitaš `data/math/exam-tasks/zavrsni-<godina>-<n>.json`, a presude upisuješ u `_work/ispit/citalac-<godina>-<n>.json`. Obrasci koordinatora (blizanci, izbor jedinice, funkcija, kurs valute, više od dve operacije) stoje na kraju [uputstva za mapere](ispitni-maper.md).
+
 - `data/math/exam-tasks/zavrsni-<godina>.json` za svoje godine — mapiranje koje čitaš: `task` (broj zadatka), `area` (oblast), `level` (`basic`, `medium` ili `advanced`) i `topics` (id-jevi tema, prva je glavna).
 - `data/math/exam/zavrsni-2027.json` — pet oblasti testa i teme koje im pripadaju.
 - `data/math/g<R>/topics.json` — teme svih razreda: `id`, `grade`, `name`, `summary` i `mastery`. Temu sudite po `summary` i `mastery`, ne po imenu.

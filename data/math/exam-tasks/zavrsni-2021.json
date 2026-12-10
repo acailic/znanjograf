@@ -23,6 +23,6 @@
     {"task": 17, "area": "brojevi", "level": "advanced", "topics": ["mat-izraz-sa-realnim-brojevima", "mat-izraz-sa-racionalnim-brojevima", "mat-kvadratni-koren"]},
     {"task": 18, "area": "algebra", "level": "advanced", "topics": ["mat-direktna-proporcionalnost", "mat-proporcija"]},
     {"task": 19, "area": "geometrija", "level": "advanced", "topics": ["mat-zadaci-sa-telima", "mat-zapremina-piramide", "mat-povrsina-i-zapremina-kvadra-i-kocke"]},
-    {"task": 20, "area": "podaci", "level": "advanced", "topics": ["mat-procenat-velicine", "mat-zadaci-izrazom-jednacinom-ili-nejednacinom"]}
+    {"task": 20, "area": "podaci", "level": "advanced", "topics": ["mat-procenat-velicine", "mat-zadaci-izrazom-jednacinom-ili-nejednacinom", "mat-pismeno-oduzimanje-do-milion"]}
   ]
 }

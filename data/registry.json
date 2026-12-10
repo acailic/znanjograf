@@ -92,6 +92,8 @@
     "mat-povrsina-zadatom-merom",
     "mat-prirodni-brojevi-do-milion",
     "mat-mesna-vrednost-cifre",
+    "mat-pismeno-sabiranje-do-milion",
+    "mat-pismeno-oduzimanje-do-milion",
     "mat-pismeno-mnozenje",
     "mat-pismeno-deljenje",
     "mat-svojstva-racunskih-operacija",

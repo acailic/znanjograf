@@ -595,5 +595,7 @@
   "smeštanje": "digraph",
   "travnjakom": "digraph",
   "svrstavanje": "digraph",
-  "prenošenju": "digraph"
+  "prenošenju": "digraph",
+  "udžbenika": "digraph",
+  "pozajmljuje": "digraph"
 }

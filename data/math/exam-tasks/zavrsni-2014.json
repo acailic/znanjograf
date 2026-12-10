@@ -5,7 +5,7 @@
   "source": "https://ceo.edu.rs/wp-content/uploads/publikacije/zavrsni/ZI-2014/ZI-2014_Matematika_PDF/Matematika%20test%20%20ZI2014%20na%20srpskom.pdf",
   "tasks": [
     {"task": 1, "area": "brojevi", "level": "basic", "topics": ["mat-racionalni-brojevi", "mat-mesna-vrednost-u-decimalnom-zapisu"]},
-    {"task": 2, "area": "brojevi", "level": "basic", "topics": ["mat-zadaci-izraz-jednacina-nejednacina"]},
+    {"task": 2, "area": "brojevi", "level": "basic", "topics": ["mat-zadaci-izraz-jednacina-nejednacina", "mat-pismeno-sabiranje-do-milion", "mat-pismeno-oduzimanje-do-milion"]},
     {"task": 3, "area": "algebra", "level": "basic", "topics": ["mat-jednacina-i-nejednacina-u-q"]},
     {"task": 4, "area": "algebra", "level": "basic", "topics": ["mat-zbir-razlika-i-proizvod-polinoma", "mat-stepen-s-prirodnim-izloziocem"]},
     {"task": 5, "area": "geometrija", "level": "basic", "topics": ["mat-obim-po-obrascu"]},
@@ -19,7 +19,7 @@
     {"task": 13, "area": "geometrija", "level": "medium", "topics": ["mat-susedni-uporedni-unakrsni-uglovi"]},
     {"task": 14, "area": "geometrija", "level": "medium", "topics": ["mat-zapremina-piramide", "mat-povrsina-paralelograma-trougla-i-trapeza", "mat-pitagorina-teorema"]},
     {"task": 15, "area": "merenje", "level": "medium", "topics": ["mat-jedinice-duzine", "mat-uporedjivanje-velicina"]},
-    {"task": 16, "area": "podaci", "level": "medium", "topics": ["mat-procenat-velicine"]},
+    {"task": 16, "area": "podaci", "level": "medium", "topics": ["mat-procenat-velicine", "mat-pismeno-oduzimanje-do-milion"]},
     {"task": 17, "area": "brojevi", "level": "advanced", "topics": ["mat-izraz-sa-racionalnim-brojevima", "mat-suprotan-broj-apsolutna-reciprocna"]},
     {"task": 18, "area": "algebra", "level": "advanced", "topics": ["mat-zadaci-linearnom-jednacinom-ili-nejednacinom", "mat-sistem-dve-linearne-jednacine"]},
     {"task": 19, "area": "geometrija", "level": "advanced", "topics": ["mat-pitagorina-teorema", "mat-povrsina-mnogougla", "mat-obim-figure"]},

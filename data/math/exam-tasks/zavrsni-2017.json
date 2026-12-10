@@ -19,7 +19,7 @@
     {"task": 13, "area": "geometrija", "level": "medium", "topics": ["mat-pitagorina-teorema", "mat-osobine-pravougaonika-i-kvadrata"]},
     {"task": 14, "area": "geometrija", "level": "medium", "topics": ["mat-osna-simetrija"]},
     {"task": 15, "area": "podaci", "level": "medium", "topics": ["mat-srednja-vrednost-medijana-i-mod", "mat-citanje-tabele-i-grafikona"]},
-    {"task": 16, "area": "podaci", "level": "medium", "topics": ["mat-procenat-velicine"]},
+    {"task": 16, "area": "podaci", "level": "medium", "topics": ["mat-procenat-velicine", "mat-pismeno-sabiranje-do-milion", "mat-pismeno-oduzimanje-do-milion"]},
     {"task": 17, "area": "brojevi", "level": "advanced", "topics": ["mat-izraz-sa-realnim-brojevima", "mat-kvadratni-koren", "mat-izraz-sa-racionalnim-brojevima"]},
     {"task": 18, "area": "algebra", "level": "advanced", "topics": ["mat-linearna-jednacina-sa-jednom-nepoznatom", "mat-kvadrat-binoma-i-razlika-kvadrata", "mat-zbir-razlika-i-proizvod-polinoma"]},
     {"task": 19, "area": "geometrija", "level": "advanced", "topics": ["mat-susedni-uporedni-unakrsni-uglovi", "mat-uglovi-trougla"]},

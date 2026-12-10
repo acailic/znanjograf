@@ -12,6 +12,30 @@
     "reason": "Za q3 poređenje brojeva do milion pomaže, ali je dovoljno uporediti već poznate trocifrene prefikse $345$, $346$ i $354$; u q4 je cifra $7$ fiksirana na mestu stotina, pa se ostale cifre mogu poređati bez standardnog slaganja šestocifrenog broja."
   },
   {
+    "topic": "mat-pismeno-sabiranje-do-milion",
+    "requires": "mat-pismeno-sabiranje",
+    "strength": "soft",
+    "reason": "Zbirovi se računaju po istom postupku stupca s prenošenjem kao do $1000$, pa zadatak o dva grada traži samo prepoznavanje zbira i taj postupak, dok nalaženje greške u prenošenju iz standardnih zadataka te teme nije potrebno."
+  },
+  {
+    "topic": "mat-pismeno-sabiranje-do-milion",
+    "requires": "mat-prirodni-brojevi-do-milion",
+    "strength": "soft",
+    "reason": "Mesna vrednost mesta u šestocifrenom broju pomaže da se razume zašto se sabira stupac po stupac, ali za sam račun je dovoljno da učenik sledi stupce, pa čitanje, poređenje i slaganje brojeva iz standardnih zadataka te teme nisu potrebni."
+  },
+  {
+    "topic": "mat-pismeno-oduzimanje-do-milion",
+    "requires": "mat-pismeno-oduzimanje",
+    "strength": "soft",
+    "reason": "Zadatak o računu zadruge traži samo pozajmicu od susednog mesta, kao osnovni zadaci te teme; pozajmica preko više nula u zadatku o štampariji novi je sloj ove teme, pa standardni zadaci pismenog oduzimanja do $1000$ nisu uslov."
+  },
+  {
+    "topic": "mat-pismeno-oduzimanje-do-milion",
+    "requires": "mat-pismeno-sabiranje-do-milion",
+    "strength": "soft",
+    "reason": "Pismeno sabiranje do milion pomaže u zadatku o štampariji, gde se najpre saberu dva broja odštampanih primeraka, pa i pri proveri razlike sabiranjem, ali je za obe svrhe dovoljan osnovni postupak te teme, pa njeni standardni zadaci nisu potrebni."
+  },
+  {
     "topic": "mat-pismeno-mnozenje",
     "requires": "mat-mnozenje-jednocifrenim-brojem",
     "strength": "soft",

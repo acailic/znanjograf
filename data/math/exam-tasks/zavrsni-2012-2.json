@@ -23,6 +23,6 @@
     {"task": 17, "area": "podaci", "level": "basic", "topics": ["mat-procenat-velicine"]},
     {"task": 18, "area": "podaci", "level": "basic", "topics": ["mat-citanje-tabele-i-grafikona"]},
     {"task": 19, "area": "podaci", "level": "medium", "topics": ["mat-aritmeticka-sredina", "mat-deljenje-decimalnih-brojeva"]},
-    {"task": 20, "area": "podaci", "level": "medium", "topics": ["mat-citanje-tabele-i-grafikona"]}
+    {"task": 20, "area": "podaci", "level": "medium", "topics": ["mat-citanje-tabele-i-grafikona", "mat-pismeno-oduzimanje-do-milion"]}
   ]
 }

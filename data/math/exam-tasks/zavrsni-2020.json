@@ -19,7 +19,7 @@
     {"task": 13, "area": "algebra", "level": "medium", "topics": ["mat-direktna-proporcionalnost"]},
     {"task": 14, "area": "geometrija", "level": "medium", "topics": ["mat-pitagorina-teorema", "mat-povrsina-kvadrata-i-pravougaonika"]},
     {"task": 15, "area": "geometrija", "level": "medium", "topics": ["mat-odnos-stranica-i-uglova", "mat-uglovi-trougla"]},
-    {"task": 16, "area": "merenje", "level": "medium", "topics": ["mat-direktna-proporcionalnost", "mat-pismeno-deljenje"]},
+    {"task": 16, "area": "merenje", "level": "medium", "topics": ["mat-direktna-proporcionalnost", "mat-pismeno-deljenje", "mat-pismeno-sabiranje-do-milion"]},
     {"task": 17, "area": "brojevi", "level": "advanced", "topics": ["mat-izraz-sa-realnim-brojevima", "mat-izraz-sa-racionalnim-brojevima", "mat-kvadratni-koren"]},
     {"task": 18, "area": "algebra", "level": "advanced", "topics": ["mat-kvadrat-binoma-i-razlika-kvadrata", "mat-zbir-razlika-i-proizvod-polinoma"]},
     {"task": 19, "area": "geometrija", "level": "advanced", "topics": ["mat-zapremina-piramide", "mat-pitagorina-teorema", "mat-jednakokraki-i-jednakostranicni-trougao"]},

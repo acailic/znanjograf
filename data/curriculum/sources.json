@@ -127,12 +127,39 @@
   "exam_sources": [
     {
       "exam": "zavrsni",
+      "year": 2011,
+      "test": "redovni",
+      "url": "https://ceo.edu.rs/wp-content/uploads/publikacije/zavrsni/testovi%20na%20srpskom/Matematika%201%202011.pdf",
+      "retrieved": "2026-12-10",
+      "rule": "pointer",
+      "evidence": "Stranice testa iz 2011. ne nose napomenu o zabrani umnožavanja koja se nalazi na testovima Zavoda za vrednovanje kvaliteta obrazovanja i vaspitanja iz 2013. i od 2020. nadalje; test je ipak delo Zavoda, pa repozitorijum iz iste opreznosti čuva samo pokazivač: adresu testa i broj zadatka, bez teksta zadatka i bez rešenja. Arhiva za 2011. nosi i dve paralelne forme istog testa (Matematika 2 i 3), koje se ne mapiraju."
+    },
+    {
+      "exam": "zavrsni",
+      "year": 2012,
+      "test": "redovni",
+      "url": "https://ceo.edu.rs/wp-content/uploads/publikacije/zavrsni/testovi%20na%20srpskom/Matematika%201%202012.pdf",
+      "retrieved": "2026-12-10",
+      "rule": "pointer",
+      "evidence": "Stranice testa iz 2012. ne nose napomenu o zabrani umnožavanja koja se nalazi na testovima Zavoda za vrednovanje kvaliteta obrazovanja i vaspitanja iz 2013. i od 2020. nadalje; test je ipak delo Zavoda, pa repozitorijum iz iste opreznosti čuva samo pokazivač: adresu testa i broj zadatka, bez teksta zadatka i bez rešenja. Arhiva za 2012. nosi i dve paralelne forme istog testa (Matematika 2 i 3), koje se ne mapiraju."
+    },
+    {
+      "exam": "zavrsni",
+      "year": 2013,
+      "test": "redovni",
+      "url": "https://ceo.edu.rs/wp-content/uploads/publikacije/zavrsni/testovi%20na%20srpskom/Matematika%201%202013.pdf",
+      "retrieved": "2026-12-10",
+      "rule": "pointer",
+      "evidence": "Na svakoj strani testa iz 2013. Zavod za vrednovanje kvaliteta obrazovanja i vaspitanja navodi da se test i njegovi delovi ne smeju umnožavati ni javno objavljivati bez njegove saglasnosti, pa repozitorijum čuva samo pokazivač: adresu testa i broj zadatka, bez teksta zadatka i bez rešenja. Arhiva za 2013. nosi i tri paralelne forme istog testa (Matematika 2, 3 i 4), koje se ne mapiraju."
+    },
+    {
+      "exam": "zavrsni",
       "year": 2014,
       "test": "redovni",
       "url": "https://ceo.edu.rs/wp-content/uploads/publikacije/zavrsni/ZI-2014/ZI-2014_Matematika_PDF/Matematika%20test%20%20ZI2014%20na%20srpskom.pdf",
       "retrieved": "2026-12-08",
       "rule": "pointer",
-      "evidence": "Stranice testa iz 2014. ne nose napomenu o zabrani umnožavanja koja se od 2020. nalazi na testovima Zavoda za vrednovanje kvaliteta obrazovanja i vaspitanja; test je ipak delo Zavoda, pa repozitorijum iz iste opreznosti čuva samo pokazivač: adresu testa i broj zadatka, bez teksta zadatka i bez rešenja."
+      "evidence": "Stranice testa iz 2014. ne nose napomenu o zabrani umnožavanja koja se nalazi na testovima Zavoda za vrednovanje kvaliteta obrazovanja i vaspitanja iz 2013. i od 2020. nadalje; test je ipak delo Zavoda, pa repozitorijum iz iste opreznosti čuva samo pokazivač: adresu testa i broj zadatka, bez teksta zadatka i bez rešenja."
     },
     {
       "exam": "zavrsni",
@@ -141,7 +168,7 @@
       "url": "https://ceo.edu.rs/wp-content/uploads/publikacije/zavrsni/ZI-2015/ZI-2015_Matematika_PDF/Matematika%20test%20%20ZI2015%20na%20srpskom.pdf",
       "retrieved": "2026-12-08",
       "rule": "pointer",
-      "evidence": "Stranice testa iz 2015. ne nose napomenu o zabrani umnožavanja koja se od 2020. nalazi na testovima Zavoda za vrednovanje kvaliteta obrazovanja i vaspitanja; test je ipak delo Zavoda, pa repozitorijum iz iste opreznosti čuva samo pokazivač: adresu testa i broj zadatka, bez teksta zadatka i bez rešenja."
+      "evidence": "Stranice testa iz 2015. ne nose napomenu o zabrani umnožavanja koja se nalazi na testovima Zavoda za vrednovanje kvaliteta obrazovanja i vaspitanja iz 2013. i od 2020. nadalje; test je ipak delo Zavoda, pa repozitorijum iz iste opreznosti čuva samo pokazivač: adresu testa i broj zadatka, bez teksta zadatka i bez rešenja."
     },
     {
       "exam": "zavrsni",
@@ -150,7 +177,7 @@
       "url": "https://ceo.edu.rs/wp-content/uploads/publikacije/zavrsni/ZI-2016/ZI-2016_Matematika_PDF/Matematika%20test%20%20ZI2016%20na%20srpskom.pdf",
       "retrieved": "2026-12-08",
       "rule": "pointer",
-      "evidence": "Stranice testa iz 2016. ne nose napomenu o zabrani umnožavanja koja se od 2020. nalazi na testovima Zavoda za vrednovanje kvaliteta obrazovanja i vaspitanja; test je ipak delo Zavoda, pa repozitorijum iz iste opreznosti čuva samo pokazivač: adresu testa i broj zadatka, bez teksta zadatka i bez rešenja."
+      "evidence": "Stranice testa iz 2016. ne nose napomenu o zabrani umnožavanja koja se nalazi na testovima Zavoda za vrednovanje kvaliteta obrazovanja i vaspitanja iz 2013. i od 2020. nadalje; test je ipak delo Zavoda, pa repozitorijum iz iste opreznosti čuva samo pokazivač: adresu testa i broj zadatka, bez teksta zadatka i bez rešenja."
     },
     {
       "exam": "zavrsni",
@@ -159,7 +186,7 @@
       "url": "https://ceo.edu.rs/wp-content/uploads/publikacije/zavrsni/ZI-2017/ZI-2017_Matematika_PDF/Matematika%20test%20ZI2017%20na%20srpskom.pdf",
       "retrieved": "2026-12-08",
       "rule": "pointer",
-      "evidence": "Stranice testa iz 2017. ne nose napomenu o zabrani umnožavanja koja se od 2020. nalazi na testovima Zavoda za vrednovanje kvaliteta obrazovanja i vaspitanja; test je ipak delo Zavoda, pa repozitorijum iz iste opreznosti čuva samo pokazivač: adresu testa i broj zadatka, bez teksta zadatka i bez rešenja."
+      "evidence": "Stranice testa iz 2017. ne nose napomenu o zabrani umnožavanja koja se nalazi na testovima Zavoda za vrednovanje kvaliteta obrazovanja i vaspitanja iz 2013. i od 2020. nadalje; test je ipak delo Zavoda, pa repozitorijum iz iste opreznosti čuva samo pokazivač: adresu testa i broj zadatka, bez teksta zadatka i bez rešenja."
     },
     {
       "exam": "zavrsni",
@@ -168,7 +195,7 @@
       "url": "https://ceo.edu.rs/wp-content/uploads/publikacije/zavrsni/ZI-2018/ZI-2018_Matematika_PDF/Matematika%20test%20ZI2018%20na%20srpskom.pdf",
       "retrieved": "2026-12-08",
       "rule": "pointer",
-      "evidence": "Stranice testa iz 2018. ne nose napomenu o zabrani umnožavanja koja se od 2020. nalazi na testovima Zavoda za vrednovanje kvaliteta obrazovanja i vaspitanja; test je ipak delo Zavoda, pa repozitorijum iz iste opreznosti čuva samo pokazivač: adresu testa i broj zadatka, bez teksta zadatka i bez rešenja."
+      "evidence": "Stranice testa iz 2018. ne nose napomenu o zabrani umnožavanja koja se nalazi na testovima Zavoda za vrednovanje kvaliteta obrazovanja i vaspitanja iz 2013. i od 2020. nadalje; test je ipak delo Zavoda, pa repozitorijum iz iste opreznosti čuva samo pokazivač: adresu testa i broj zadatka, bez teksta zadatka i bez rešenja."
     },
     {
       "exam": "zavrsni",
@@ -177,7 +204,7 @@
       "url": "https://ceo.edu.rs/wp-content/uploads/publikacije/zavrsni/ZI-2019/ZI-2019_Matematika_PDF/Matematika%20test%20ZI2019%20na%20srpskom.pdf",
       "retrieved": "2026-12-08",
       "rule": "pointer",
-      "evidence": "Stranice testa iz 2019. ne nose napomenu o zabrani umnožavanja koja se od 2020. nalazi na testovima Zavoda za vrednovanje kvaliteta obrazovanja i vaspitanja; test je ipak delo Zavoda, pa repozitorijum iz iste opreznosti čuva samo pokazivač: adresu testa i broj zadatka, bez teksta zadatka i bez rešenja."
+      "evidence": "Stranice testa iz 2019. ne nose napomenu o zabrani umnožavanja koja se nalazi na testovima Zavoda za vrednovanje kvaliteta obrazovanja i vaspitanja iz 2013. i od 2020. nadalje; test je ipak delo Zavoda, pa repozitorijum iz iste opreznosti čuva samo pokazivač: adresu testa i broj zadatka, bez teksta zadatka i bez rešenja."
     },
     {
       "exam": "zavrsni",

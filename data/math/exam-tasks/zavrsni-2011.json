@@ -1,0 +1,28 @@
+{
+  "exam": "zavrsni-2027",
+  "year": 2011,
+  "test": "redovni",
+  "source": "https://ceo.edu.rs/wp-content/uploads/publikacije/zavrsni/testovi%20na%20srpskom/Matematika%201%202011.pdf",
+  "tasks": [
+    {"task": 1, "area": "brojevi", "level": "basic", "topics": ["mat-uporedjivanje-razlomaka-razliciti-imenioci", "mat-celi-brojevi"]},
+    {"task": 2, "area": "brojevi", "level": "basic", "topics": ["mat-mnozenje-i-deljenje-razlomaka", "mat-sabiranje-razlomaka-jednaki-imenioci"]},
+    {"task": 3, "area": "algebra", "level": "basic", "topics": ["mat-stepen-s-prirodnim-izloziocem"]},
+    {"task": 4, "area": "algebra", "level": "basic", "topics": ["mat-linearna-funkcija", "mat-izrazi-sa-promenljivom"]},
+    {"task": 5, "area": "geometrija", "level": "basic", "topics": ["mat-povrsina-kruga-isecka-i-prstena"]},
+    {"task": 6, "area": "geometrija", "level": "basic", "topics": ["mat-povrsina-i-zapremina-kvadra-i-kocke"]},
+    {"task": 7, "area": "merenje", "level": "basic", "topics": ["mat-uporedjivanje-velicina", "mat-merenje-ugla-i-crtanje-ugla"]},
+    {"task": 8, "area": "merenje", "level": "basic", "topics": ["mat-zaokruzivanje-i-greska", "mat-priblizna-vrednost-i-greska", "mat-jedinice-duzine"]},
+    {"task": 9, "area": "podaci", "level": "basic", "topics": ["mat-citanje-tabele-i-grafikona"]},
+    {"task": 10, "area": "podaci", "level": "basic", "topics": ["mat-citanje-tabele-i-grafikona", "mat-prikaz-podataka"]},
+    {"task": 11, "area": "brojevi", "level": "medium", "topics": ["mat-mnozenje-i-deljenje-razlomaka"]},
+    {"task": 12, "area": "algebra", "level": "medium", "topics": ["mat-zbir-razlika-i-proizvod-polinoma"]},
+    {"task": 13, "area": "geometrija", "level": "medium", "topics": ["mat-susedni-uporedni-unakrsni-uglovi", "mat-cetvorougao-i-zbir-uglova"]},
+    {"task": 14, "area": "merenje", "level": "medium", "topics": ["mat-direktna-proporcionalnost"]},
+    {"task": 15, "area": "podaci", "level": "medium", "topics": ["mat-koordinatni-sistem"]},
+    {"task": 16, "area": "geometrija", "level": "medium", "topics": ["mat-zapremina-prave-prizme", "mat-zapremina-piramide", "mat-povrsina-mnogougla"]},
+    {"task": 17, "area": "podaci", "level": "medium", "topics": ["mat-procenat-velicine"]},
+    {"task": 18, "area": "brojevi", "level": "advanced", "topics": ["mat-izraz-sa-racionalnim-brojevima"]},
+    {"task": 19, "area": "algebra", "level": "advanced", "topics": ["mat-linearna-jednacina-sa-jednom-nepoznatom"]},
+    {"task": 20, "area": "merenje", "level": "advanced", "topics": ["mat-jedinice-povrsine"]}
+  ]
+}

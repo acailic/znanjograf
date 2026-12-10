@@ -1,3 +1,4 @@
+import copy
 import tempfile
 import unittest
 import zipfile
@@ -105,6 +106,18 @@ class PackageTest(unittest.TestCase):
             text = release.data_readme(self.corpus, "v2026.11.28")
         self.assertNotIn("Ispitni zadaci", text)
         self.assertNotIn("exam-tasks", text)
+
+    def test_readme_says_parallel_forms_do_not_weigh(self):
+        # The package carries the parallel forms too, so its README says they stay out of the site's counts.
+        line = "Ispitni zadaci: 3 godine, 60 zadataka mapirano"
+        raw = helpers.fixture_raw()
+        raw.exam_tasks["zavrsni-2025"] = dict(copy.deepcopy(raw.exam_tasks["zavrsni-2026"]), year=2025, test="redovni-2")
+        with mock.patch.object(release.report, "exam_tasks_line", return_value=line):
+            with_forms = release.exam_paragraph(Corpus.from_raw("math", raw))
+            without_forms = release.exam_paragraph(self.corpus)
+        self.assertIn(line, with_forms[0])
+        self.assertTrue(any("paraleln" in sentence for sentence in with_forms))
+        self.assertFalse(any("paraleln" in sentence for sentence in without_forms))
 
 
 if __name__ == "__main__":

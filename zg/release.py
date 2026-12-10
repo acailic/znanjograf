@@ -37,12 +37,14 @@ def exam_paragraph(corpus: Corpus) -> list[str]:
     line = report.exam_tasks_line(corpus)
     if not line:
         return []
-    return [
+    lines = [
         line + " — zadaci završnog ispita iz matematike po godinama (`izvor/data/math/exam-tasks/`):",
         "za svaki zadatak samo broj, zvanična oblast, nivo i teme, bez teksta zadatka i bez rešenja;",
-        "mapa oblasti ispita je u `izvor/data/math/exam/`.",
-        "",
     ]
+    if any(exam_year.test != "redovni" for exam_year in corpus.exam_years()):
+        lines.append("paralelne forme istog testa (varijanta `redovni-N`) mapirane su, ali ne ulaze u učestanost tema na sajtu;")
+    lines.extend(["mapa oblasti ispita je u `izvor/data/math/exam/`.", ""])
+    return lines
 
 
 def data_readme(corpus: Corpus, version: str) -> str:

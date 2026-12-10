@@ -280,3 +280,23 @@ class ExamTasksLineTest(unittest.TestCase):
         raw = helpers.fixture_raw()
         raw.exam_tasks = {}
         self.assertEqual(report.exam_tasks_line(Corpus.from_raw("math", raw)), "")
+
+    def test_a_parallel_form_counts_as_its_year_and_apart_from_the_regular_tasks(self):
+        # A second form of the same year's test is mapped, but only the regular test is weighed on the site.
+        raw = helpers.fixture_raw()
+        raw.exam_tasks["zavrsni-2025"] = dict(copy.deepcopy(raw.exam_tasks["zavrsni-2026"]), year=2025)
+        raw.exam_tasks["zavrsni-2025-2"] = dict(copy.deepcopy(raw.exam_tasks["zavrsni-2026"]), year=2025, test="redovni-2")
+        self.assertEqual(
+            report.exam_tasks_line(Corpus.from_raw("math", raw)),
+            "Ispitni zadaci: 2 godine, 4 zadatka mapirano, uz 2 zadatka paralelnih formi 2025",
+        )
+
+    def test_parallel_forms_of_several_years_are_named_by_their_span(self):
+        raw = helpers.fixture_raw()
+        for year in (2013, 2011, 2012):
+            raw.exam_tasks[f"zavrsni-{year}"] = dict(copy.deepcopy(raw.exam_tasks["zavrsni-2026"]), year=year)
+            raw.exam_tasks[f"zavrsni-{year}-2"] = dict(copy.deepcopy(raw.exam_tasks["zavrsni-2026"]), year=year, test="redovni-2")
+        self.assertEqual(
+            report.exam_tasks_line(Corpus.from_raw("math", raw)),
+            "Ispitni zadaci: 4 godine, 8 zadataka mapirano, uz 6 zadataka paralelnih formi 2011–2013",
+        )

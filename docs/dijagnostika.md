@@ -28,7 +28,7 @@ Svaka tema posle provere dobija jedno od pet stanja.
 
 | Na ekranu | Šta znači |
 |---|---|
-| savladano | Dete je tačno rešilo prvi standardni zadatak čiji se odgovor ne može pogoditi, ili je tačno rešilo oba standardna zadatka. |
+| savladano | Dete je tačno rešilo prvi standardni zadatak čiji se odgovor ne može pogoditi, ili je tačno rešilo oba postavljena standardna zadatka (motor postavlja najviše dva). |
 | nesigurno | Dete je promašilo standardni zadatak, a onda tačno rešilo osnovni iz iste teme. Ili je rešilo prvi standardni zadatak čiji se odgovor mogao pogoditi, a drugi standardni promašilo. |
 | nije savladano | Dete nije tačno rešilo ni osnovni zadatak iz te teme. |
 | nije direktno provereno (izvedeno) | Ovoj temi nije postavljeno pitanje. Dijagnostika je izvela da je dete zna, jer je rešilo zadatak iz teme koja se bez nje ne može uraditi. |

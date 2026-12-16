@@ -1708,7 +1708,7 @@
     "prompt": "Izračunaj: $1{,}8 : \\frac{3}{4}$. Odgovori decimalnim brojem.",
     "answer": "2.4",
     "check": "(/ 1.8 (/ 3 4))",
-    "explanation": "Razlomak $\\frac{3}{4}$ zapiše se decimalno kao $0{,}75$. Oba broja pomnože se sa $100$ i podeli kao celi: $180 : 75 = 2{,}4$."
+    "explanation": "Razlomak $\\frac{3}{4}$ zapiše se decimalno kao $0{,}75$. Oba broja pomnoži sa $100$ i podeli kao celi: $180 : 75 = 2{,}4$."
   },
   {
     "id": "mat-procenat-velicine-q1",

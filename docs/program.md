@@ -37,7 +37,7 @@ Novi programi imaju dva sloja ishoda, i to je razlog zašto ishodi ovih izdanja 
 - **Kodirani ishodi su ishodi ciklusa** (`kind: "cycle"`): opisuju šta učenik zna na kraju prvog ciklusa (kraj 4. razreda), odnosno na kraju osnovnog obrazovanja (kraj 8. razreda), i nose objavljeni ćirilički kod u polju `code` (npr. `МАТ.ОО1.О.2.8`, `МАТ.А.ОО.О.1.1`). Nivo je polje `level`: `basic`, `medium` ili `advanced` (О/С/Н iz akta). Kodovani ishodi 5. razreda (СПК1) imaju i razradu: parafrazirane pod-ishode u polju `sub_outcomes` (157 njih).
 - **Razredni ishodi** (`kind: "grade"`, polje se može izostaviti) nemaju kod ni nivo: 1. razred ih drži u starim trima temama (Geometrija, Brojevi, Merenje i mere), a peti razred uvodi oblasti А/Г/С, koje u kodovima nose samo kodovani ishodi.
 
-Obim: `g1-2027` ima 101 ishod (69 ciklusnih, 32 razredna), `g5-2027` 125 (82 ciklusna, 43 razredna, sa 157 pod-ishoda razrade). Tema je u 1. razredu 37 i u 5. razredu 33, i svaka je mapirana na novo izdanje: u 1. razredu 19 unosa `exact` i 63 `partial`, u petom 26 `exact` i 29 `partial`. Ishodi bez teme (53 u 1. i 83 u 5. razredu) stoje u `unmapped.json` s razlogom — pretežno ciklusni ishodi koje pokrivaju razredi čija izdanja za 2027/28 još nisu upisana (2–4, odnosno 6–8).
+Obim: `g1-2027` ima 101 ishod (69 ciklusnih, 32 razredna), `g5-2027` 125 (82 ciklusna, 43 razredna, sa 157 pod-ishoda razrade). Tema je u 1. razredu 37 i u 5. razredu 35. Na novo izdanje mapirano je 36 tema 1. razreda — tema „Precrtavanje u kvadratnu mrežu“ nema ishod u novom programu — i svih 35 tema 5. razreda: u 1. razredu 19 unosa `exact` i 63 `partial`, u petom 26 `exact` i 31 `partial`. Ishodi bez teme (53 u 1. i 82 u 5. razredu) stoje u `unmapped.json` s razlogom — pretežno ciklusni ishodi čiji se sadržaj poučava u razredima 2–4, odnosno 6–8, za koje program po razredima za 2027/28. do sada nije objavljen.
 
 Objavljene osobenosti akata zabeležene su u `notes` izdanja: dupli kod `МАТ.ОО1.С.1.4` nose dva različita ishoda, ispred koda `МАТ.ОО1.Н.1.10` akt doslovno nosi „0150“, a formula u ishodu `МАТ.ОО1.О.1.6` nečitava je u objavljenom PDF-u, pa parafraza prenosi samo objavljeno ograničenje $n \leq 10$.
 
@@ -88,7 +88,7 @@ Zašto je to tako:
 
 Zato repozitorijum čuva parafrazu svakog ishoda s uputom na akt i stranu, dok vlasnik prava ne odluči drugačije. Bukvalan tekst ne ulazi u repozitorijum.
 
-Odluka je zapisana u `data/curriculum/sources.json` (`rule`, `evidence`, `acts`). Planirano je da svaku parafrazu sa značenjem izvora poredi neko ko je nije pisao. Nijedna komanda ne proverava kako je parafraza napisana; alat proverava samo da ishod postoji i da je pokriven temom; strana stoji uz ishod kad je poznata.
+Odluka je zapisana u `data/curriculum/sources.json` (`rule`, `evidence`, `acts`). Svaku parafrazu je sa značenjem izvora uporedio čitalac koji je nije pisao; to nije nastavnik. Nijedna komanda ne proverava kako je parafraza napisana; alat proverava samo da ishod postoji i da je pokriven temom; strana stoji uz ishod kad je poznata.
 
 ## 8. Kako se proverava pokrivenost
 
@@ -120,6 +120,6 @@ Trenutno stanje sadržaja stoji u podacima i alat ga proverava pri svakoj gradnj
 U podacima: 237 tema, 363 grane i 950 zadataka; teme su upisane za sve razrede.
 <!-- /zg:content -->
 
-Svaki ishod izdanja `g1-2026` do `g8-2026` pokriva bar jedna tema. Izdanja `g1-2027` i `g5-2027` upisana su i mapirana (vidi §2): 136 njihovih ishoda — pretežno ciklusnih — ima razlog zašto ih nema tema u `unmapped.json`, jer se realizuju kroz razrede čija izdanja za 2027/28 još nisu upisana (2–4, odnosno 6–8). Koje je sadržaj još bez tema, kaže i `python3 -m zg status` (`outcomes_without_topic`).
+Svaki ishod izdanja `g1-2026` do `g8-2026` pokriva bar jedna tema. Izdanja `g1-2027` i `g5-2027` upisana su i mapirana (vidi §2): 135 njihovih ishoda — pretežno ciklusnih — ima razlog zašto ih nema tema u `unmapped.json`, jer se realizuju kroz razrede 2–4, odnosno 6–8, za koje program po razredima za 2027/28. do sada nije objavljen. Koje je sadržaj još bez tema, kaže i `python3 -m zg status` (`outcomes_without_topic`).
 
 Svaku parafrazu je alat uporedio s izvornikom i nije našao preuzete nizove reči, a čitalac koji nije pisao izdanje čita značenje naspram izvornika. To nije nastavnik.

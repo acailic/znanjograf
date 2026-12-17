@@ -27,6 +27,11 @@
         "edition": "g1-2027",
         "outcome": "g1-2027-020",
         "match": "partial"
+      },
+      {
+        "edition": "g1-2027",
+        "outcome": "g1-2027-012",
+        "match": "exact"
       }
     ],
     "root_reason": "Orijentacija u prostoru polazi od svakodnevnog iskustva deteta i ne treba joj nijedna druga tema iz razreda."
@@ -1096,6 +1101,11 @@
         "edition": "g1-2027",
         "outcome": "g1-2027-023",
         "match": "exact"
+      },
+      {
+        "edition": "g1-2027",
+        "outcome": "g1-2027-069",
+        "match": "partial"
       }
     ]
   },

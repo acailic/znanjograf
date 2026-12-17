@@ -152,6 +152,11 @@
         "edition": "g5-2027",
         "outcome": "g5-2027-001",
         "match": "partial"
+      },
+      {
+        "edition": "g5-2027",
+        "outcome": "g5-2027-031",
+        "match": "partial"
       }
     ]
   },
@@ -534,6 +539,11 @@
         "edition": "g5-2027",
         "outcome": "g5-2027-107",
         "match": "exact"
+      },
+      {
+        "edition": "g5-2027",
+        "outcome": "g5-2027-008",
+        "match": "partial"
       }
     ]
   },

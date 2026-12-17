@@ -20,7 +20,7 @@
       {
         "edition": "g5-2027",
         "outcome": "g5-2027-004",
-        "match": "exact"
+        "match": "partial"
       },
       {
         "edition": "g5-2027",

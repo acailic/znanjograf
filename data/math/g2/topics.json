@@ -217,7 +217,7 @@
       {
         "edition": "g1-2027",
         "outcome": "g1-2027-050",
-        "match": "exact"
+        "match": "partial"
       }
     ]
   },

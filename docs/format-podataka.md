@@ -129,6 +129,8 @@ Niz tema. Redosled u fajlu je redosled iz programa i ujedno redosled učenja unu
 
 Sva tri polja su obavezna.
 
+Tema može da navodi i ishod izdanja drugog razreda: npr. teme 2–4. razreda navode ishode kraja prvog ciklusa iz `g1-2027`, a teme 6–8. razreda ishode kraja osnovnog obrazovanja iz `g5-2027` (programi po razredima za 2027/28. za te razrede nisu objavljeni). Alat proverava samo da izdanje koje tema navodi ima ishod koji tema navodi.
+
 ## 4. `math/gN/edges.json`
 
 Niz grana. Grana stoji u fajlu razreda **zavisne** teme, one u polju `topic`.

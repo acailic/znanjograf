@@ -17,6 +17,11 @@
         "edition": "g4-2026",
         "outcome": "g4-2026-001",
         "match": "exact"
+      },
+      {
+        "edition": "g1-2027",
+        "outcome": "g1-2027-001",
+        "match": "exact"
       }
     ]
   },
@@ -37,6 +42,11 @@
         "edition": "g4-2026",
         "outcome": "g4-2026-002",
         "match": "exact"
+      },
+      {
+        "edition": "g1-2027",
+        "outcome": "g1-2027-025",
+        "match": "partial"
       }
     ]
   },
@@ -97,6 +107,11 @@
         "edition": "g4-2026",
         "outcome": "g4-2026-003",
         "match": "partial"
+      },
+      {
+        "edition": "g1-2027",
+        "outcome": "g1-2027-004",
+        "match": "partial"
       }
     ]
   },
@@ -116,6 +131,11 @@
       {
         "edition": "g4-2026",
         "outcome": "g4-2026-003",
+        "match": "partial"
+      },
+      {
+        "edition": "g1-2027",
+        "outcome": "g1-2027-004",
         "match": "partial"
       }
     ]
@@ -142,6 +162,11 @@
         "edition": "g5-2026",
         "outcome": "g5-2026-001",
         "match": "partial"
+      },
+      {
+        "edition": "g1-2027",
+        "outcome": "g1-2027-051",
+        "match": "partial"
       }
     ]
   },
@@ -167,6 +192,11 @@
         "edition": "g5-2026",
         "outcome": "g5-2026-001",
         "match": "partial"
+      },
+      {
+        "edition": "g1-2027",
+        "outcome": "g1-2027-050",
+        "match": "partial"
       }
     ]
   },
@@ -186,6 +216,16 @@
       {
         "edition": "g4-2026",
         "outcome": "g4-2026-005",
+        "match": "exact"
+      },
+      {
+        "edition": "g1-2027",
+        "outcome": "g1-2027-005",
+        "match": "exact"
+      },
+      {
+        "edition": "g1-2027",
+        "outcome": "g1-2027-052",
         "match": "exact"
       }
     ]
@@ -218,6 +258,21 @@
         "edition": "g5-2026",
         "outcome": "g5-2026-002",
         "match": "partial"
+      },
+      {
+        "edition": "g1-2027",
+        "outcome": "g1-2027-019",
+        "match": "partial"
+      },
+      {
+        "edition": "g1-2027",
+        "outcome": "g1-2027-048",
+        "match": "partial"
+      },
+      {
+        "edition": "g1-2027",
+        "outcome": "g1-2027-052",
+        "match": "partial"
       }
     ]
   },
@@ -238,6 +293,11 @@
         "edition": "g4-2026",
         "outcome": "g4-2026-008",
         "match": "exact"
+      },
+      {
+        "edition": "g1-2027",
+        "outcome": "g1-2027-025",
+        "match": "partial"
       }
     ]
   },
@@ -257,6 +317,16 @@
       {
         "edition": "g4-2026",
         "outcome": "g4-2026-010",
+        "match": "partial"
+      },
+      {
+        "edition": "g1-2027",
+        "outcome": "g1-2027-006",
+        "match": "partial"
+      },
+      {
+        "edition": "g1-2027",
+        "outcome": "g1-2027-027",
         "match": "partial"
       }
     ]
@@ -283,6 +353,11 @@
         "edition": "g5-2026",
         "outcome": "g5-2026-019",
         "match": "partial"
+      },
+      {
+        "edition": "g1-2027",
+        "outcome": "g1-2027-006",
+        "match": "partial"
       }
     ]
   },
@@ -302,6 +377,11 @@
       {
         "edition": "g4-2026",
         "outcome": "g4-2026-011",
+        "match": "exact"
+      },
+      {
+        "edition": "g1-2027",
+        "outcome": "g1-2027-057",
         "match": "exact"
       }
     ]
@@ -323,6 +403,16 @@
         "edition": "g4-2026",
         "outcome": "g4-2026-012",
         "match": "exact"
+      },
+      {
+        "edition": "g1-2027",
+        "outcome": "g1-2027-028",
+        "match": "partial"
+      },
+      {
+        "edition": "g1-2027",
+        "outcome": "g1-2027-044",
+        "match": "partial"
       }
     ]
   },
@@ -342,6 +432,16 @@
       {
         "edition": "g4-2026",
         "outcome": "g4-2026-013",
+        "match": "partial"
+      },
+      {
+        "edition": "g1-2027",
+        "outcome": "g1-2027-022",
+        "match": "partial"
+      },
+      {
+        "edition": "g1-2027",
+        "outcome": "g1-2027-058",
         "match": "partial"
       }
     ]
@@ -363,6 +463,11 @@
         "edition": "g4-2026",
         "outcome": "g4-2026-013",
         "match": "partial"
+      },
+      {
+        "edition": "g1-2027",
+        "outcome": "g1-2027-058",
+        "match": "partial"
       }
     ]
   },
@@ -383,6 +488,21 @@
         "edition": "g4-2026",
         "outcome": "g4-2026-017",
         "match": "exact"
+      },
+      {
+        "edition": "g1-2027",
+        "outcome": "g1-2027-007",
+        "match": "partial"
+      },
+      {
+        "edition": "g1-2027",
+        "outcome": "g1-2027-015",
+        "match": "partial"
+      },
+      {
+        "edition": "g1-2027",
+        "outcome": "g1-2027-029",
+        "match": "partial"
       }
     ]
   },
@@ -403,6 +523,16 @@
         "edition": "g4-2026",
         "outcome": "g4-2026-018",
         "match": "exact"
+      },
+      {
+        "edition": "g1-2027",
+        "outcome": "g1-2027-008",
+        "match": "partial"
+      },
+      {
+        "edition": "g1-2027",
+        "outcome": "g1-2027-040",
+        "match": "partial"
       }
     ]
   },
@@ -443,6 +573,11 @@
         "edition": "g4-2026",
         "outcome": "g4-2026-020",
         "match": "partial"
+      },
+      {
+        "edition": "g1-2027",
+        "outcome": "g1-2027-053",
+        "match": "partial"
       }
     ]
   },
@@ -462,6 +597,11 @@
       {
         "edition": "g4-2026",
         "outcome": "g4-2026-020",
+        "match": "partial"
+      },
+      {
+        "edition": "g1-2027",
+        "outcome": "g1-2027-053",
         "match": "partial"
       }
     ]
@@ -487,6 +627,11 @@
       {
         "edition": "g6-2026",
         "outcome": "g6-2026-017",
+        "match": "partial"
+      },
+      {
+        "edition": "g1-2027",
+        "outcome": "g1-2027-032",
         "match": "partial"
       }
     ]
@@ -518,6 +663,16 @@
         "edition": "g8-2026",
         "outcome": "g8-2026-008",
         "match": "partial"
+      },
+      {
+        "edition": "g1-2027",
+        "outcome": "g1-2027-032",
+        "match": "partial"
+      },
+      {
+        "edition": "g1-2027",
+        "outcome": "g1-2027-055",
+        "match": "exact"
       }
     ]
   }

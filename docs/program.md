@@ -26,7 +26,7 @@ Znak „…“ u tabeli znači da je naziv ili spisak brojeva glasnika ovde skra
 
 „Službeni glasnik RS – Prosvetni glasnik“ broj 1/2026 od 26.2.2026. donosi nove programe za 1. i 5. razred (matematika je među njima), novi plan za 7–8. razred i novi plan za 1–4. i 5–6. razred. Član 2 kaže da se sva tri primenjuju od školske 2027/2028. godine. Reč „pilot“ ne stoji ni u jednom od njih.
 
-To znači da se u školskoj 2026/27. novi programi još ne primenjuju. Sadržaj Znanjografa prati programe koji važe u 2026/27, a teme 1. i 5. razreda nose i izdanje po novom programu, da ne zastare za godinu dana (vidi §5).
+To znači da se u školskoj 2026/27. novi programi još ne primenjuju. Sadržaj Znanjografa prati programe koji važe u 2026/27, a teme 1. i 5. razreda nose i izdanje po novom programu, a teme ostalih razreda ishode kraja ciklusa iz njega, da ne zastare za godinu dana (vidi §5).
 
 ### Izdanja 2027/28 za 1. i 5. razred (upisana 7. decembra 2026)
 
@@ -37,9 +37,21 @@ Novi programi imaju dva sloja ishoda, i to je razlog zašto ishodi ovih izdanja 
 - **Kodirani ishodi su ishodi ciklusa** (`kind: "cycle"`): opisuju šta učenik zna na kraju prvog ciklusa (kraj 4. razreda), odnosno na kraju osnovnog obrazovanja (kraj 8. razreda), i nose objavljeni ćirilički kod u polju `code` (npr. `МАТ.ОО1.О.2.8`, `МАТ.А.ОО.О.1.1`). Nivo je polje `level`: `basic`, `medium` ili `advanced` (О/С/Н iz akta). Kodovani ishodi 5. razreda (СПК1) imaju i razradu: parafrazirane pod-ishode u polju `sub_outcomes` (157 njih).
 - **Razredni ishodi** (`kind: "grade"`, polje se može izostaviti) nemaju kod ni nivo: 1. razred ih drži u starim trima temama (Geometrija, Brojevi, Merenje i mere), a peti razred uvodi oblasti А/Г/С, koje u kodovima nose samo kodovani ishodi.
 
-Obim: `g1-2027` ima 101 ishod (69 ciklusnih, 32 razredna), `g5-2027` 125 (82 ciklusna, 43 razredna, sa 157 pod-ishoda razrade). Tema je u 1. razredu 37 i u 5. razredu 35. Na novo izdanje mapirano je 36 tema 1. razreda — tema „Precrtavanje u kvadratnu mrežu“ nema ishod u novom programu — i svih 35 tema 5. razreda: u 1. razredu 19 unosa `exact` i 63 `partial`, u petom 26 `exact` i 31 `partial`. Ishodi bez teme (53 u 1. i 82 u 5. razredu) stoje u `unmapped.json` s razlogom — pretežno ciklusni ishodi čiji se sadržaj poučava u razredima 2–4, odnosno 6–8, za koje program po razredima za 2027/28. do sada nije objavljen.
+Obim: `g1-2027` ima 101 ishod (69 ciklusnih, 32 razredna), `g5-2027` 125 (82 ciklusna, 43 razredna, sa 157 pod-ishoda razrade). Tema je u 1. razredu 37 i u 5. razredu 35. Na novo izdanje mapirano je 36 tema 1. razreda — tema „Precrtavanje u kvadratnu mrežu“ nema ishod u novom programu — i svih 35 tema 5. razreda: u 1. razredu 20 unosa `exact` i 64 `partial`, u petom 26 `exact` i 33 `partial` (stanje posle dopune od 17. decembra 2026). Ishodi bez teme (23 u 1. i 66 u 5. razredu) stoje u `unmapped.json` s razlogom: pretežno opšti ishodi ciklusa, koje ne prati nijedna tema, a od sadržajnih oni kojima u banci nema teme (vidi niže).
 
 Objavljene osobenosti akata zabeležene su u `notes` izdanja: dupli kod `МАТ.ОО1.С.1.4` nose dva različita ishoda, ispred koda `МАТ.ОО1.Н.1.10` akt doslovno nosi „0150“, a formula u ishodu `МАТ.ОО1.О.1.6` nečitava je u objavljenom PDF-u, pa parafraza prenosi samo objavljeno ograničenje $n \leq 10$.
+
+### Teme razreda 2–4. i 6–8. vezane za ishode kraja ciklusa (upisano 17. decembra 2026)
+
+Pravilnici iz „Prosvetnog glasnika“ 1/2026 donose po razredima nove programe samo za 1. i 5. razred; za razrede 2–4. i 6–8. objavljeni su, u ta dva pravilnika, samo ishodi kraja ciklusa (kodirani ishodi izdanja `g1-2027`, odnosno `g5-2027`). Zato su teme tih razreda za program 2027/28. vezane za ishode kraja ciklusa: svaka tema navodi one ishode čijem se sadržaju doprinosi njenim učenjem, gotovo uvek kao `partial`, jer su ti ishodi široki. Kad budu objavljeni programi po razredima, teme dobijaju i razredne ishode svog izdanja.
+
+Obim: od 165 tema razreda 2–4. i 6–8. njih 161 navodi 260 ishoda (8 `exact` i 252 `partial`): u 2. razredu 24 od 25 tema i 35 ishoda, u 3. 28 od 28 i 46, u 4. 21 od 24 i 31, u 6. 35 od 35 i 56, u 7. 30 od 30 i 51, u 8. 23 od 23 i 41. Bez ishoda kraja ciklusa ostaju četiri teme: rimske cifre (2. razred) i pogled na telo sa različitih strana (4. razred), jer novi program taj sadržaj nema među ishodima ciklusa, i pismeno sabiranje i pismeno oduzimanje do milion (4. razred), jer novi program traži računanje sabiranjem i oduzimanjem samo u okviru prve hiljade (`g1-2027-003`); sve četiri i dalje navode ishod programa 2026/27.
+
+U drugoj prilici, za ishode koji su posle toga ostali bez teme, dva su čitaoca nezavisno pretražila sve teme ciklusa: sedam ishoda dobilo je vezu (po jedna dodatna veza na četiri teme 1. i 5. razreda — položaj u prostoru, čitanje dijagrama i tabela, merenje ugla, skupovi — i po jedna na jednu temu u 3., 7. i 8. razredu), a deset ih je ostalo bez teme; gde su se čitaoci razšli, odlučio je koordinator. Sve skupa je u ovom talasu dodato 264 veze.
+
+Kako je rađeno i provereno: svaki razred mapiran je dvaput, nezavisno — jedan maper i jedan pregledač, po uputstvu [`briefs/program-mapiranje.md`](briefs/program-mapiranje.md); pregledač je prvo sam mapirao sve teme, tek onda uporedio s predlogom i presudio o svakoj temi. Od 247 predloga mapera sedam je odbačeno, devetnaest je dodato i šest je promenilo `match`; koordinator je odluke pregledača prihvatio sve. Završni protivnički pregled grane prošao je svaku vezu: tri su spuštene s `exact` na `partial` (tema ne pokriva sve što ishod traži), a dve su uklonjene (pismeno računanje do milion bilo je vezano za ishod koji traži računanje samo u okviru prve hiljade). Nijedan čovek, ni nastavnik, ovo mapiranje nije pregledao.
+
+Sadržajnih ishoda kraja ciklusa ima 53 u prvom i 31 u drugom ciklusu; teme ih pokrivaju 47, odnosno 27. Ostalih 6, odnosno 4 u banci nema temu i stoje u `unmapped.json` s razlogom: МАТ.ОО1.С.1.3 (026), МАТ.ОО1.С.3.4 (046), МАТ.ОО1.С.3.7 (049), МАТ.ОО1.Н.1.5 (054), МАТ.ОО1.Н.1.10 (059), МАТ.ОО1.Н.3.2 (066) u prvom ciklusu, МАТ.С.ОО.О.1.12 (012), МАТ.С.ОО.С.1.11 (041), МАТ.С.ОО.Н.1.7 (065), МАТ.С.ОО.Н.1.8 (066) u drugom.
 
 ## 3. Fond časova matematike
 
@@ -65,7 +77,7 @@ Jedno **izdanje** (edition) jeste program nastave i učenja jednog razreda onaka
 
 Za svako izdanje postoji jedan fajl, `data/curriculum/math/<id izdanja>.json`, s temama programa i ishodima. U njemu polje `applies_from` nosi školsku godinu od koje program važi, npr. `2026/27`; za 1. i 5. razred sada postoje po dva fajla, po jedan za svako izdanje.
 
-Svaka tema navodi bar jedan ishod i izdanje kome on pripada. Id teme nema razred u sebi i ne menja se, pa ista tema može stajati u starom i u novom izdanju ako se njeno znanje nije promenilo. Za 1. i 5. razred teme su mapirane na oba izdanja: drugi unosi u listi `curriculum` nose `edition: "g1-2027"`, odnosno `"g5-2027"`.
+Svaka tema navodi bar jedan ishod i izdanje kome on pripada. Id teme nema razred u sebi i ne menja se, pa ista tema može stajati u starom i u novom izdanju ako se njeno znanje nije promenilo. Za 1. i 5. razred teme su mapirane na oba izdanja: drugi unosi u listi `curriculum` nose `edition: "g1-2027"`, odnosno `"g5-2027"`. Teme ostalih razreda navode ishode kraja ciklusa iz tih izdanja (vidi §2), iako je to izdanje drugog razreda: pravilo je samo da izdanje koje tema navodi ima ishod koji tema navodi.
 
 ## 6. Kako se gradi id ishoda
 
@@ -120,6 +132,6 @@ Trenutno stanje sadržaja stoji u podacima i alat ga proverava pri svakoj gradnj
 U podacima: 237 tema, 363 grane i 950 zadataka; teme su upisane za sve razrede.
 <!-- /zg:content -->
 
-Svaki ishod izdanja `g1-2026` do `g8-2026` pokriva bar jedna tema. Izdanja `g1-2027` i `g5-2027` upisana su i mapirana (vidi §2): 135 njihovih ishoda — pretežno ciklusnih — ima razlog zašto ih nema tema u `unmapped.json`, jer se realizuju kroz razrede 2–4, odnosno 6–8, za koje program po razredima za 2027/28. do sada nije objavljen. Koje je sadržaj još bez tema, kaže i `python3 -m zg status` (`outcomes_without_topic`).
+Svaki ishod izdanja `g1-2026` do `g8-2026` pokriva bar jedna tema. Izdanja `g1-2027` i `g5-2027` upisana su i mapirana (vidi §2), a od 17. decembra 2026. i teme razreda 2–4. i 6–8. navode ishode kraja ciklusa iz njih; neobjavljeni su programi po razredima za 2–4. i 6–8. razred, pa te teme za sada nemaju razredne ishode izdanja 2027/28. Za 89 ishoda novih izdanja u `unmapped.json` stoji razlog zašto ih nema tema: 65 su opšti ishodi ciklusa, koje ne prati nijedna tema, 14 razredni ishodi 1. i 5. razreda i 10 sadržajnih ishoda kraja ciklusa kojima u banci nema teme. Koje je sadržaj još bez tema, kaže i `python3 -m zg status` (`outcomes_without_topic`).
 
 Svaku parafrazu je alat uporedio s izvornikom i nije našao preuzete nizove reči, a čitalac koji nije pisao izdanje čita značenje naspram izvornika. To nije nastavnik.

@@ -2,11 +2,16 @@
 // the reader, and the helpers around the URL fragment.
 //
 // Importing the module touches no DOM. Only initCommon, setScript, announce, focusHeading,
-// go and replaceHash read or change the page, and each checks that there is one.
+// go and replaceHash read or change the page, and each checks that there is one. initCommon
+// also starts the visit counter in stats.js, which stays inert where the reader asked not to
+// be counted.
 
 import { DataError, currentScript, dataBase } from "./data.js";
 import { clearAll, getPrefs, setPrefs } from "./storage.js";
+import { initStats, stat } from "./stats.js";
 import { strings } from "./strings.js";
+
+export { stat };
 
 const hasDom = () => typeof document !== "undefined" && !!document.body;
 const hasLocation = () => typeof location !== "undefined";
@@ -217,6 +222,7 @@ export function setScript(script) {
   const path = twinPath(location.pathname, treeRoot(), target);
   if (path === null) return false;
   const hash = formatHash({ ...parseHash(location.hash), script: target });
+  stat("script-switch", target);
   location.href = location.origin === "null" ? path + hash : location.origin + path + hash;
   return true;
 }
@@ -387,6 +393,9 @@ export function initCommon() {
   }
   if (plan.adopt) setPrefs({ script: plan.script });
   buildChrome(page, document.body.dataset.page || "");
+  // After the redirect above, or a first visit would be counted once here and once in the tree
+  // the browser was sent to.
+  initStats();
   return { script: page, page: document.body.dataset.page || "" };
 }
 

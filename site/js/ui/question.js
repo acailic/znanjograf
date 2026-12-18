@@ -5,7 +5,7 @@
 // wireQuestion is the only function here that touches the DOM. The right answer never
 // enters the markup: wireQuestion hands the response to the engine and reports back.
 
-import { esc, t } from "../common.js";
+import { esc, stat, t } from "../common.js";
 import { isCorrect } from "../engine/answer.js";
 import { parseRat } from "../engine/rational.js";
 import { renderFigure } from "../figure.js";
@@ -204,10 +204,13 @@ export function wireQuestion(container, onAnswer, question = container?.zgQuesti
   const form = container?.querySelector("form");
   if (!form || !question || typeof question !== "object") return;
   let answered = false;
+  stat("question-show", question.id);
 
   const finish = (response, picked) => {
     if (answered) return;
     answered = true;
+    // Only that an answer was given. The verdict stays in this browser.
+    stat("question-submit", question.id);
     let correct = false;
     if (!picked?.dontKnow) {
       try {

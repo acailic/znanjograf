@@ -10,7 +10,7 @@
 // lives only in this tab so that a demo never touches the pupil's own data.
 
 import {
-  announce, esc, focusHeading, fold, formatHash, hrefTo, initCommon, parseHash, renderError, renderLoading, replaceHash, selfHref, t,
+  announce, esc, focusHeading, fold, formatHash, hrefTo, initCommon, parseHash, renderError, renderLoading, replaceHash, selfHref, stat, t,
 } from "../common.js";
 import { bankOf, loadGrades, loadIndex, loadOutcomes, mergeGrades, resolveAlias } from "../data.js";
 import { filterTopics } from "../catalog.js";
@@ -469,8 +469,17 @@ function startScreen({ wanted = null, other = null, stale = false, missing = fal
   if (focus) focusHeading(main);
 }
 
+// What a diagnosis was started on, as ASCII parts only. A unit is named in Serbian, so that
+// scope is counted by its kind alone rather than by a name that would leak free text.
+function scopeParts(scope) {
+  if (scope.kind === "topic" && scope.id) return [scope.kind, scope.id];
+  if (scope.grade !== undefined && scope.grade !== null) return [scope.kind, String(scope.grade)];
+  return [scope.kind];
+}
+
 async function start(scope, button, { demo = false } = {}) {
   const my = ++ticket;
+  stat("diagnose-start", ...(demo ? ["demo", scope.kind] : scopeParts(scope)));
   if (button) button.disabled = true;
   try {
     const engine = await makeEngine(gradesNeeded(scopeTopics(scope)));
@@ -696,6 +705,8 @@ async function showShared(text, my) {
 function showResult(session, { shared = false } = {}) {
   const summary = summarise(session.state);
   const demo = !persistable(session);
+  // A shared result is somebody else's run, and a demo saves nothing: neither is a completion.
+  if (!shared && !demo) stat("diagnose-done", session.scope?.kind);
   // The verdicts color the map from now on; a shared or demo result changes nothing on this device.
   const before = loadMastery();
   const after = mergeMastery(before, statusesOf(session.state), Date.now());

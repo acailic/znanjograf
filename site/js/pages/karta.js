@@ -4,7 +4,7 @@
 // landing hero; the camera helpers are the ones the map explorer uses, so gestures behave
 // the same. A click or a tap selects the topic on the plate; nothing navigates away.
 
-import { esc, formatHash, go, hrefTo, initCommon, parseHash, renderError, renderLoading, replaceHash, t } from "../common.js";
+import { esc, formatHash, go, hrefTo, initCommon, parseHash, renderError, renderLoading, replaceHash, stat, t } from "../common.js";
 import { currentScript, loadIndex, resolveAlias } from "../data.js";
 import { buildIndex } from "../engine/graph.js";
 import { centerCamera, clampCamera, fitCamera, neighbourInDirection, panCamera, zoomAt } from "../explore.js";
@@ -278,6 +278,7 @@ function mount() {
   const select = (id, { focus = false, center = false, scroll = false } = {}) => {
     const topic = byId.get(id);
     if (!topic) return;
+    stat("topic-open", id);
     selection.show(id);
     fillPanel(topic);
     if (center) centerOn(topic);

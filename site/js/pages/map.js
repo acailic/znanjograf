@@ -2,7 +2,7 @@
 // with a search and filters; the graph around the selected topic; and what that topic
 // is about, what it asks of the pupil, what comes before it and what is built on it.
 
-import { esc, formatHash, go, hrefTo, initCommon, parseHash, renderError, renderLoading, replaceHash, searchKey, t, withScript } from "../common.js";
+import { esc, formatHash, go, hrefTo, initCommon, parseHash, renderError, renderLoading, replaceHash, searchKey, stat, t, withScript } from "../common.js";
 import { loadIndex, resolveAlias } from "../data.js";
 import { buildIndex } from "../engine/graph.js";
 import { centerCamera, chainToRoot, depthAddsNothing, expand, fitCamera, neighbourInDirection, panCamera, zoomAt } from "../explore.js";
@@ -321,6 +321,7 @@ async function renderDetail(moveFocus) {
     return;
   }
   const topic = byId.get(id);
+  stat("topic-open", id);
   panel.innerHTML = detailMarkup(topic, panelContext(topic, requested !== id ? requested : null, targets));
   bindExploreControls(panel, id);
   drawGraph(panel, topic);

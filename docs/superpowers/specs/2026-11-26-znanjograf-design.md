@@ -22,7 +22,7 @@ Znanjograf je otvoreni skup podataka i statičan sajt koji za matematiku osnovne
 | Obim prve isporuke | matematika, 1–8. razred osnovne škole |
 | Pisma | latinica je izvor istine; ćirilica se generiše. Oba su prvorazredna na sajtu, s prekidačem |
 | Sajt | statičan, GitHub Pages, bez frejmvorka; izgradnja samo Python alatom |
-| Privatnost | bez naloga, bez analitike, bez backenda; odgovori deteta ne napuštaju pregledač |
+| Privatnost | bez naloga, bez kolačića, bez profila, bez backenda na sajtu; agregatno brojanje poseta skriptom koja se servira sa samog sajta (GoatCounter, ISC) i koja se ne učitava kad pregledač traži da ga se ne prati; tačnost odgovora deteta ne napušta pregledač |
 | Zavisnosti | Python standardna biblioteka; Node ugrađen test runner; KaTeX serviran lokalno; nijedan CDN |
 | Imenovanje | identifikatori (fajlovi, ključeve, komande, kod) na engleskom; sav sadržaj i UI na srpskom |
 | Repo | `ZCodeProject/znanjograf`; javni `acailic/znanjograf` kad temelji prođu |
@@ -404,7 +404,7 @@ Unutar razreda redosled je teme → grane → zadaci → slepi prolaz, s komitom
 
 ## 15. Namerno nije urađeno
 
-Lekcije i vežbe. Nalozi, sinhronizacija i pregledi za nastavnike na mreži. Mobilna aplikacija. Gimnazija i drugi predmeti. Zadaci „naprednog“ nivoa. Slike geometrijskih tela, konstrukcija i transformacija. Service worker i rad bez interneta. Izvoz u CSV ili grafovske baze. Više jezika od srpskog. Analitika i A/B pokusi. Ocena ili sertifikat na kraju. Renderovanje formula na serveru. Pretraga po sadržaju zadataka. Backend bilo koje vrste.
+Lekcije i vežbe. Nalozi, sinhronizacija i pregledi za nastavnike na mreži. Mobilna aplikacija. Gimnazija i drugi predmeti. Zadaci „naprednog“ nivoa. Slike geometrijskih tela, konstrukcija i transformacija. Service worker i rad bez interneta. Izvoz u CSV ili grafovske baze. Više jezika od srpskog. A/B pokusi, profilisanje i praćenje pojedinca. Ocena ili sertifikat na kraju. Renderovanje formula na serveru. Pretraga po sadržaju zadataka. Backend bilo koje vrste.
 
 ## 16. Poznata ograničenja (stajaće na sajtu)
 

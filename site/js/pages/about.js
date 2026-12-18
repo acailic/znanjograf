@@ -7,7 +7,7 @@ import { esc, hrefTo, initCommon, t } from "../common.js";
 import { dayKey } from "../learn.js";
 import { exportData, importData, parseBackup } from "../storage.js";
 
-const NAMES = { mit: "MIT", ccby: "CC BY 4.0", katex: "KaTeX" };
+const NAMES = { mit: "MIT", ccby: "CC BY 4.0", katex: "KaTeX", isc: "ISC", goatcounter: "GoatCounter" };
 const LIMITS = ["about.limits.1", "about.limits.2", "about.limits.3", "about.limits.4", "about.limits.5"];
 
 // Keys ending in Html hold simple markup from strings.js and go in unescaped.
@@ -40,6 +40,7 @@ function markup() {
     <p>${html("about.licence.codeHtml", { mit: NAMES.mit })}</p>
     <p>${html("about.licence.dataHtml", { ccby: NAMES.ccby })}</p>
     <p>${html("about.licence.katexHtml", { katex: NAMES.katex, mit: NAMES.mit })}</p>
+    <p>${html("about.licence.goatcounterHtml", { goatcounter: NAMES.goatcounter, isc: NAMES.isc })}</p>
   </section>
 
   <section class="zg-section" aria-labelledby="zg-about-limits">
@@ -56,6 +57,7 @@ function markup() {
   <section class="zg-section" aria-labelledby="zg-about-privacy">
     <h2 class="zg-subtitle" id="zg-about-privacy">${esc(t("about.privacy.title"))}</h2>
     <p>${esc(t("about.privacy.p1"))}</p>
+    <p>${esc(t("about.privacy.counter"))}</p>
     <p>${esc(t("about.privacy.p2"))}</p>
     <p>${html("about.privacy.p3Html")}</p>
     <p>${esc(t("about.privacy.p4"))}</p>

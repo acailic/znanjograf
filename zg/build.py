@@ -11,6 +11,7 @@ import html
 import re
 import shutil
 import tempfile
+import threading
 from datetime import datetime, timezone
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -96,15 +97,26 @@ def check_site(root: Path | str | None = None, out: Path | str | None = None, si
         return _diff_trees(fresh, out)
 
 
-def serve(root: Path | str | None = None, port: int = 8765) -> None:
-    """Local server that rebuilds whenever a source file is newer than the built site."""
+class _Server(ThreadingHTTPServer):
+    # A browser opens about six connections at once and the browser tests run several browsers.
+    # The default backlog of five overflows, and macOS answers an overflowed backlog with a
+    # reset rather than a retry, so a page loses its module scripts and never starts.
+    request_queue_size = 128
+
+
+def make_server(root: Path | str | None = None, port: int = 8765) -> ThreadingHTTPServer:
+    """The server of ``serve``, bound but not started; it rebuilds whenever a source file is newer than the built site."""
     root = Path(root) if root is not None else paths.ROOT
     out = root / "_site"
+    rebuilding = threading.Lock()
 
     class Handler(SimpleHTTPRequestHandler):
         def do_GET(self) -> None:  # noqa: N802 — the name is the http.server API
-            if _stale(root, out):
-                build_site(root, out)
+            # One rebuild at a time: build_site removes _site before writing it again, and a
+            # second request rebuilding beside it would delete or serve half a tree.
+            with rebuilding:
+                if _stale(root, out):
+                    build_site(root, out)
             super().do_GET()
 
     def factory(*args, **kwargs) -> Handler:
@@ -112,7 +124,12 @@ def serve(root: Path | str | None = None, port: int = 8765) -> None:
 
     if not out.exists():
         build_site(root, out)
-    with ThreadingHTTPServer(("127.0.0.1", port), factory) as httpd:
+    return _Server(("127.0.0.1", port), factory)
+
+
+def serve(root: Path | str | None = None, port: int = 8765) -> None:
+    """Local server that rebuilds whenever a source file is newer than the built site."""
+    with make_server(root, port) as httpd:
         print(f"Znanjograf: http://127.0.0.1:{port}/  (Ctrl+C za kraj)")
         try:
             httpd.serve_forever()

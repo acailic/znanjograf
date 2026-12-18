@@ -7,7 +7,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { eventName, shouldTrack } from "../../site/js/stats.js";
+import { eventName, repeats, shouldTrack } from "../../site/js/stats.js";
 
 const nav = (extra = {}) => ({ doNotTrack: null, globalPrivacyControl: false, ...extra });
 const loc = (extra = {}) => ({ protocol: "https:", hostname: "znanjograf.com", hash: "", ...extra });
@@ -105,4 +105,16 @@ test("every event name is ASCII, so the Cyrillic mirror cannot change it", () =>
     assert.ok(name, kind);
     assert.match(name, /^[\x20-\x7e]+$/, kind);
   }
+});
+
+test("selecting the topic already open again is one visit, not several", () => {
+  // An arrow key at the edge of the plate keeps the same topic, and the map draws the open
+  // panel again when the fragment changes around it: neither is a new visit.
+  const open = eventName("topic-open", ["m1-x"]);
+  assert.equal(repeats("topic-open", open, open), true);
+  assert.equal(repeats("topic-open", open, eventName("topic-open", ["m1-y"])), false);
+  assert.equal(repeats("topic-open", open, null), false);
+  // A question shown again or a diagnosis started again is a new event of its own.
+  assert.equal(repeats("question-show", "question-show/q1", "question-show/q1"), false);
+  assert.equal(repeats("diagnose-start", "diagnose-start/topic", "diagnose-start/topic"), false);
 });

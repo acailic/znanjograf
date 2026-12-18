@@ -27,6 +27,11 @@ const PRIVATE_HOST = /^(?:localhost|127\.[\d.]+|10\.[\d.]+|192\.168\.[\d.]+|0\.0
 
 const QUEUE_LIMIT = 50;
 
+// Kinds that count where the reader is rather than something they did. An arrow key at the
+// edge of the plate keeps the topic that is open, and the map draws the open panel again when
+// the fragment changes around it; neither is a second visit.
+const ONCE_IN_A_ROW = new Set(["topic-open"]);
+
 // A build served from a private host is never counted. Set this key to "t" in the browser
 // console to watch the counter work before a release; it survives the move between the two
 // script trees, which a fragment does not.
@@ -34,6 +39,7 @@ const FORCE_KEY = "zg.stats.force";
 
 let active = false;
 let loaded = false;
+let lastPlace = null;
 const queue = [];
 
 /**
@@ -69,6 +75,11 @@ export function eventName(kind, ids = []) {
     if (typeof id !== "string" || !SAFE_ID.test(id)) return null;
   }
   return [kind, ...ids].join("/");
+}
+
+/** Whether an event only repeats the place counted just before it, so it is not sent again. */
+export function repeats(kind, name, previous) {
+  return ONCE_IN_A_ROW.has(kind) && name === previous;
 }
 
 function send(path) {
@@ -132,6 +143,10 @@ export function initStats() {
 export function stat(kind, ...ids) {
   const name = eventName(kind, ids);
   if (name === null || !active) return;
+  if (ONCE_IN_A_ROW.has(kind)) {
+    if (repeats(kind, name, lastPlace)) return;
+    lastPlace = name;
+  }
   if (loaded) send(name);
   else if (queue.length < QUEUE_LIMIT) queue.push(name);
 }

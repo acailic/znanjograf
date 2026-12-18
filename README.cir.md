@@ -140,6 +140,7 @@ node --test "tests/node/**/*.test.js"         # testovi motora dijagnostike
 - Код (алат и сајт): [MIT](LICENSE).
 - Подаци (теме, везе, задаци, исходи програма): [CC BY 4.0](LICENSE-DATA).
 - Формуле приказује [KaTeX](https://katex.org/), под MIT лиценцом.
+- Посете броји [GoatCounter](https://www.goatcounter.com/); његова скрипта је под ISC лиценцом и сервира се са сајта.
 
 ## Цитирање
 

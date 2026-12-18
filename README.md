@@ -140,6 +140,7 @@ Pogrešan zadatak, pogrešna tema ili veza, predlog: počinje se od [obrazaca za
 - Kod (alat i sajt): [MIT](LICENSE).
 - Podaci (teme, veze, zadaci, ishodi programa): [CC BY 4.0](LICENSE-DATA).
 - Formule prikazuje [KaTeX](https://katex.org/), pod MIT licencom.
+- Posete broji [GoatCounter](https://www.goatcounter.com/); njegova skripta je pod ISC licencom i servira se sa sajta.
 
 ## Citiranje
 

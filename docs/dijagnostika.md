@@ -12,7 +12,7 @@ Dijagnostika polazi od onoga što izaberete: jedne teme s mape, svih tema jedne 
 
 Detetu se najpre postavi teži zadatak (standardni) iz prve teme na redu. Ako ga tačno reši, dijagnostika zaključuje da zna i sve što toj temi obavezno prethodi, i ide dalje. Ako ga ne reši, dete dobije lakši zadatak (osnovni) iz iste teme. Ako ni njega ne reši, dijagnostika odlazi unazad, ka temama koje ovoj prethode, i ponavlja isto: sve dok ne nađe prvu temu koju dete nije savladalo.
 
-Odgovori ostaju u vašem pregledaču. Nema naloga, analitike ni servera koji pamti odgovore.
+Odgovori ostaju u vašem pregledaču. Nema naloga ni servera koji pamti odgovore. Sajt broji samo anonimne posete i to da je na zadatak odgovoreno, nikad šta je odgovoreno ni da li je tačno; ako pregledač traži da ga se ne prati, ne broji se ništa.
 
 ### Zašto postoji dugme „Ne znam“
 

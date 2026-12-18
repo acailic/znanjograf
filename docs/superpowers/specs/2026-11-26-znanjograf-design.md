@@ -366,6 +366,7 @@ Pregled grafa (`/graf/`) čita samo indeks. Filteri razred, oblast, jedinica, vr
 | `plan.js` | `weakTopics(mastery, topics, grade)` → `weak` i `shaky` teme razreda i nižih, u redosledu indeksa |
 | `overview.js` | `overviewOf(index, gradeData, grade)` → jedinice i teme razreda s opisom i brojem zadataka (model pregleda razreda) |
 | `common.js` | prekidač pisma, duboke veze, navigacija |
+| `stats.js` | `shouldTrack`, `eventName`, `initStats`, `stat` (agregatno brojanje poseta i događaja; ne učitava se pod Do Not Track ni Global Privacy Control, a događaj nosi samo poznatu vrstu i ASCII oznake, nikad odgovor ni tekst) |
 | `ui/question.js`, `ui/progress.js`, `ui/result.js`, `ui/mastery.js` | prikaz jedinica interfejsa; `ui/mastery.js` crta presude iz memorije: legendu, napredak razreda, traku jedinice i tačku uz ime teme |
 | `pages/home.js`, `pages/map.js`, `pages/karta.js`, `pages/dashboard.js`, `pages/diagnose.js`, `pages/notebook.js`, `pages/grade.js`, `pages/plan.js`, `pages/about.js` | stranice |
 
@@ -374,6 +375,7 @@ Pregled grafa (`/graf/`) čita samo indeks. Filteri razred, oblast, jedinica, vr
 - **Slike:** zatvoren skup vrsta `numberline`, `fractionbar`, `pie`, `dots`, `bars`, `pictogram`, `grid`, `polygon`, `angle`, `axes`, `clock`, `table`. Obavezan `alt`. Samo opis mora biti dovoljan za rešavanje. Geometrijska tela, konstrukcije i transformacije u prvoj isporoci nemaju slike.
 - **Graf:** ručni SVG. `x` je sloj po najdužem lokalnom putu (+1 po grani). `y` je pojas razreda s onoliko redova koliko najšira ćelija pojasa traži, do osam redova, s viškom prikazanim kao „+N“. Mapa crta izabranu okolinu (jedan do tri nivoa ili sve povezane teme) na platnu koje se pomera i zumira; iznad 60 čvorova prikaz je skraćen, a prevelik prvi nivo zamenjuje spisak. Čvrste grane su pune, meke isprekidane.
 - **Formule:** KaTeX 0.19.1 (MIT) u `site/vendor/katex/`. `throwOnError: true` u omotaču. MathML izlaz za čitače ekrana. Tri najčešća fonta predučitana. Licenca fontova uz paket.
+- **Brojanje poseta:** GoatCounter `count.js` (ISC) u `site/vendor/goatcounter/`, s licencom uz skriptu. Učitava ga samo `stats.js`, posle provere privatnosti; na lokalnom računaru i kad pregledač traži da ga se ne prati skripta se ne preuzima.
 - **Pisma:** `zg build` emituje latinično stablo i `cir/` ogledalo s paketima po razredu za svako pismo. Prekidač pamti izbor i prenosi ga u veze.
 - **Font:** tri porodice, sve SIL OFL 1.1 i sve vendirane: Inter za telo (`site/vendor/inter/`, varijabilan, latin/latin-ext/ćirilica), Playfair Display za naslove i krupne brojke (`site/vendor/playfair/`, varijabilan 400–900, normal i kurziv, ista tri podskupa) i IBM Plex Mono za labele, legende i potpise ploča (`site/vendor/plexmono/`, težine 400/500/600, ista tri podskupa). `zg build` u svakom drvetu zadržava samo preloadove svog pisma (`data-zg-font="lat|cyr"`); latin-ext se učitava bez preloada. Hero i priča crtaju se iz indeksa u pregledaču, bez ijednog spoljnog zahteva.
 
